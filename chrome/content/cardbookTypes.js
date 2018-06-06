@@ -823,13 +823,18 @@ if ("undefined" == typeof(cardbookTypes)) {
 			var addedCards = [];
 			if (aCard.version == "4.0") {
 				for (var i = 0; i < aCard.member.length; i++) {
-					var uid = aCard.member[i].replace("urn:uuid:", "");
-					if (cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+uid]) {
-						var cardFound = cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+uid];
-						if (cardFound.isAList) {
-							addedCards.push([cardbookUtils.getName(cardFound), [""], cardFound.dirPrefId+"::"+cardFound.uid]);
-						} else {
-							addedCards.push([cardbookUtils.getName(cardFound), cardFound.emails, cardFound.dirPrefId+"::"+cardFound.uid]);
+					if (aCard.member[i].startsWith("mailto:")) {
+						var email = aCard.member[i].replace("mailto:", "");
+						addedCards.push(["", [email.toLowerCase()], ""]);
+					} else {
+						var uid = aCard.member[i].replace("urn:uuid:", "");
+						if (cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+uid]) {
+							var cardFound = cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+uid];
+							if (cardFound.isAList) {
+								addedCards.push([cardbookUtils.getName(cardFound), [""], cardFound.dirPrefId+"::"+cardFound.uid]);
+							} else {
+								addedCards.push([cardbookUtils.getName(cardFound), cardFound.emails, cardFound.dirPrefId+"::"+cardFound.uid]);
+							}
 						}
 					}
 				}
@@ -842,12 +847,17 @@ if ("undefined" == typeof(cardbookTypes)) {
 						var header = aCard.others[i].substr(0,localDelim1);
 						var trailer = aCard.others[i].substr(localDelim1+1,aCard.others[i].length);
 						if (header == memberCustom) {
-							if (cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+trailer.replace("urn:uuid:", "")]) {
-								var cardFound = cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+trailer.replace("urn:uuid:", "")];
-								if (cardFound.isAList) {
-									addedCards.push([cardbookUtils.getName(cardFound), [""], cardFound.dirPrefId+"::"+cardFound.uid]);
-								} else {
-									addedCards.push([cardbookUtils.getName(cardFound), cardFound.emails, cardFound.dirPrefId+"::"+cardFound.uid]);
+							if (trailer.startsWith("mailto:")) {
+								var email = trailer.replace("mailto:", "");
+								addedCards.push(["", [email.toLowerCase()], ""]);
+							} else {
+								if (cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+trailer.replace("urn:uuid:", "")]) {
+									var cardFound = cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+trailer.replace("urn:uuid:", "")];
+									if (cardFound.isAList) {
+										addedCards.push([cardbookUtils.getName(cardFound), [""], cardFound.dirPrefId+"::"+cardFound.uid]);
+									} else {
+										addedCards.push([cardbookUtils.getName(cardFound), cardFound.emails, cardFound.dirPrefId+"::"+cardFound.uid]);
+									}
 								}
 							}
 						}

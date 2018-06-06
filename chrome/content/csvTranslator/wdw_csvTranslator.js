@@ -167,10 +167,10 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 		},
 
 		displayListTrees: function (aTreeName) {
-			var availableCardsTreeView = {
+			var columnsTreeView = {
 				get rowCount() { return wdw_csvTranslator.cardbookeditlists[aTreeName].length; },
 				isContainer: function(idx) { return false },
-				canDrop: function(idx) { return (aTreeName == "addedColumns") },
+				canDrop: function(idx) { return true },
 				cycleHeader: function(idx) { return false },
 				isEditable: function(idx, column) { return false },
 				getCellText: function(idx, column) {
@@ -182,7 +182,22 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 					}
 				}
 			}
-			document.getElementById(aTreeName + 'Tree').view = availableCardsTreeView;
+			document.getElementById(aTreeName + 'Tree').view = columnsTreeView;
+		},
+
+		getSelectedColumnsForList: function (aTree) {
+			var myTreeName = aTree.id.replace("Tree", "");
+			var listOfUid = [];
+			var numRanges = aTree.view.selection.getRangeCount();
+			var start = new Object();
+			var end = new Object();
+			for (var i = 0; i < numRanges; i++) {
+				aTree.view.selection.getRangeAt(i,start,end);
+				for (var j = start.value; j <= end.value; j++){
+					listOfUid.push([aTree.view.getCellText(j, {id: myTreeName + "Id"}), aTree.view.getCellText(j, {id: myTreeName + "Name"}), j]);
+				}
+			}
+			return listOfUid;
 		},
 
 		modifyLists: function (aMenuOrTree) {
@@ -199,8 +214,8 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 			}
 			var myAvailableColumnsTree = document.getElementById('availableColumnsTree');
 			var myAddedColumnsTree = document.getElementById('addedColumnsTree');
-			var myAvailableColumns = cardbookUtils.getSelectedColumnsForList(myAvailableColumnsTree);
-			var myAddedColumns = cardbookUtils.getSelectedColumnsForList(myAddedColumnsTree);
+			var myAvailableColumns = wdw_csvTranslator.getSelectedColumnsForList(myAvailableColumnsTree);
+			var myAddedColumns = wdw_csvTranslator.getSelectedColumnsForList(myAddedColumnsTree);
 			switch (myAction) {
 				case "appendlistavailableColumnsTree":
 					for (var i = 0; i < myAvailableColumns.length; i++) {
@@ -271,35 +286,36 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 						listOfUid.push(j+"::"+myId);
 					}
 				}
-				aEvent.dataTransfer.setData("text/plain", myTree.id+"::"+listOfUid.join("@@@@@"));
+				aEvent.dataTransfer.setData("text/plain", listOfUid.join("@@@@@"));
 			}
 			catch (e) {
 				wdw_cardbooklog.updateStatusProgressInformation("wdw_csvTranslator.startDrag error : " + e, "Error");
 			}
 		},
 
-		dragCards: function (aEvent) {
-			var myTree = document.getElementById('addedColumnsTree');
-			var myTarget = myTree.treeBoxObject.getRowAt(aEvent.clientX, aEvent.clientY);
-
+		dragCards: function (aEvent, aTreeName) {
 			var myData = aEvent.dataTransfer.getData("text/plain");
-			var localDelim1 = myData.indexOf("::",0);
-			var myTreeSource = myData.substr(0,localDelim1);
-			var myColumns = myData.substr(localDelim1+2,myData.length).split("@@@@@");
+			var myColumns = myData.split("@@@@@");
 
-			if (myTreeSource == "addedColumnsTree") {
+			if (aTreeName == "availableColumnsTree") {
 				for (var i = myColumns.length-1; i >= 0; i--) {
 					var myTempArray = myColumns[i].split("::");
-					var myIndex = myTempArray[0];
-					wdw_csvTranslator.cardbookeditlists.addedColumns.splice(myIndex,1);
+					wdw_csvTranslator.cardbookeditlists.addedColumns.splice(myTempArray[0], 1);
 				}
-			}
-				
-			for (var i = 0; i < myColumns.length; i++) {
-				var myTempArray = myColumns[i].split("::");
-				var myValue = myTempArray[1];
-				wdw_csvTranslator.cardbookeditlists.addedColumns.splice(myTarget, 0, [myValue, wdw_csvTranslator.getTranslatedField(myValue)]);
-				myTarget++;
+			} else if (aTreeName == "addedColumnsTree") {
+				var myTree = document.getElementById('addedColumnsTree');
+				var myTarget = myTree.treeBoxObject.getRowAt(aEvent.clientX, aEvent.clientY);
+					
+				for (var i = 0; i < myColumns.length; i++) {
+					var myTempArray = myColumns[i].split("::");
+					var myValue = myTempArray[1];
+					if (myTarget == -1) {
+						wdw_csvTranslator.cardbookeditlists.addedColumns.push([myValue, wdw_csvTranslator.getTranslatedField(myValue)]);
+					} else {
+						wdw_csvTranslator.cardbookeditlists.addedColumns.splice(myTarget, 0, [myValue, wdw_csvTranslator.getTranslatedField(myValue)]);
+						myTarget++;
+					}
+				}
 			}
 			wdw_csvTranslator.displayListTrees("addedColumns");
 		},

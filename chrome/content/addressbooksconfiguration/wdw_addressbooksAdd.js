@@ -610,6 +610,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			aRow.appendChild(aCheckbox);
 			aCheckbox.setAttribute('checked', true);
 			aCheckbox.setAttribute('id', 'namesCheckbox' + aId);
+			aCheckbox.setAttribute("aria-labelledby", "namesPageSelectedLabel");
 			aCheckbox.addEventListener("command", function() {
 					var aTextBox = document.getElementById('namesTextbox' + this.id.replace("namesCheckbox",""));
 					if (this.checked) {
@@ -623,6 +624,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			var aTextbox = document.createElement('textbox');
 			aRow.appendChild(aTextbox);
 			aTextbox.setAttribute('id', 'namesTextbox' + aId);
+			aTextbox.setAttribute("aria-labelledby", "namesPageNameLabel");
 			aTextbox.setAttribute('flex', '1');
 			aTextbox.setAttribute('required', true);
 			aTextbox.value = aName;
@@ -633,6 +635,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			var aColorbox =  document.createElementNS("http://www.w3.org/1999/xhtml","input");
 			aRow.appendChild(aColorbox);
 			aColorbox.setAttribute('id', 'serverColorInput' + aId);
+			aColorbox.setAttribute("aria-labelledby", "namesPageColorLabel");
 			aColorbox.setAttribute('class', "small-margin");
 			aColorbox.setAttribute('type', "color");
 			aColorbox.value = cardbookUtils.randomColor(100);
@@ -640,6 +643,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			var aMenuList = document.createElement('menulist');
 			aRow.appendChild(aMenuList);
 			aMenuList.setAttribute('id', 'vCardVersionPageName' + aId);
+			aMenuList.setAttribute("aria-labelledby", "namesPageVCardVersionLabel");
 			var aMenuPopup = document.createElement('menupopup');
 			aMenuList.appendChild(aMenuPopup);
 			aMenuPopup.setAttribute('id', 'vCardVersionPageNameMenupopup' + aId);
@@ -657,6 +661,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			var aMenuList = document.createElement('menulist');
 			aRow.appendChild(aMenuList);
 			aMenuList.setAttribute('id', 'dateFormatMenuList' + aId);
+			aMenuList.setAttribute("aria-labelledby", "namesPageDateFormatLabel");
 			aMenuList.setAttribute('hidden', 'true');
 			var aMenuPopup = document.createElement('menupopup');
 			aMenuList.appendChild(aMenuPopup);
@@ -670,6 +675,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			var aTextbox = document.createElement('textbox');
 			aRow.appendChild(aTextbox);
 			aTextbox.setAttribute('id', 'URLTextbox' + aId);
+			aTextbox.setAttribute("aria-labelledby", "namesPageURLLabel");
 			aTextbox.setAttribute('hidden', 'true');
 			aTextbox.value = aURL;
 
@@ -677,10 +683,12 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			aRow.appendChild(aCheckbox1);
 			aCheckbox1.setAttribute('checked', false);
 			aCheckbox1.setAttribute('id', 'readonlyCheckbox' + aId);
+			aCheckbox1.setAttribute("aria-labelledby", "namesPageReadonlyLabel");
 			var aCheckbox2 = document.createElement('checkbox');
-			aRow.appendChild(aCheckbox2);
+			aRow.appendChild(aCheckbox2);                                              
 			aCheckbox2.setAttribute('checked', false);
 			aCheckbox2.setAttribute('id', 'urnuuidCheckbox' + aId);
+			aCheckbox2.setAttribute("aria-labelledby", "namesPageUrnuuidLabel");
 		},
 
 		loadNames: function () {

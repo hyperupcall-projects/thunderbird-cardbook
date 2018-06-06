@@ -1468,48 +1468,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return dataForExport;
 		},
 
-		getSelectedColumnsForList: function (aTree) {
-			var myTreeName = aTree.id.replace("Tree", "");
-			var listOfUid = [];
-			var numRanges = aTree.view.selection.getRangeCount();
-			var start = new Object();
-			var end = new Object();
-			for (var i = 0; i < numRanges; i++) {
-				aTree.view.selection.getRangeAt(i,start,end);
-				for (var j = start.value; j <= end.value; j++){
-					listOfUid.push([aTree.view.getCellText(j, {id: myTreeName + "Id"}), aTree.view.getCellText(j, {id: myTreeName + "Name"}), j]);
-				}
-			}
-			return listOfUid;
-		},
-
-		getSelectedCardsForList: function (aTree) {
-			var myTreeName = aTree.id.replace("Tree", "");
-			var listOfUid = [];
-			var numRanges = aTree.view.selection.getRangeCount();
-			var start = new Object();
-			var end = new Object();
-			for (var i = 0; i < numRanges; i++) {
-				aTree.view.selection.getRangeAt(i,start,end);
-				for (var j = start.value; j <= end.value; j++){
-					listOfUid.push(aTree.view.getCellText(j, {id: myTreeName + "Uid"}));
-				}
-			}
-			return listOfUid;
-		},
-
-		setSelectedCardsForList: function (aTree, aListOfUid) {
-			var myTreeName = aTree.id.replace("Tree", "");
-			for (let i = 0; i < aTree.view.rowCount; i++) {
-				for (let j = 0; j < aListOfUid.length; j++) {
-					if (aTree.view.getCellText(i, {id: myTreeName + "Id"}) == aListOfUid[j]) {
-						aTree.view.selection.rangedSelect(i,i,true);
-						break;
-					}
-				}
-			}
-		},
-
 		getSelectedCards: function () {
 			var myTree = document.getElementById('cardsTree');
 			var listOfSelectedCard = [];
@@ -1961,14 +1919,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return myFile;
 		},
 
-		purgeEditionPhotoTempFile: function () {
-			var myFile = Services.dirsvc.get("TmpD", Components.interfaces.nsIFile);
-			myFile.append("cardbook");
-			if (myFile.exists()) {
-				myFile.remove(true);
-			}
-		},
-
 		getFileExtension: function (aFile) {
 			var myFileArray = aFile.split("/");
 			var myFileArray1 = myFileArray[myFileArray.length-1].split("\\");
@@ -2187,10 +2137,15 @@ if ("undefined" == typeof(cardbookUtils)) {
 				recursiveList.push(aList.fn);
 				if (aList.version == "4.0") {
 					for (var k = 0; k < aList.member.length; k++) {
-						var uid = aList.member[k].replace("urn:uuid:", "");
-						if (cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid]) {
-							var myTargetCard = cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid];
-							_getEmails(myTargetCard);
+						if (aList.member[k].startsWith("mailto:")) {
+							var email = aList.member[k].replace("mailto:", "");
+							emailResult.push(["", [email.toLowerCase()]]);
+						} else {
+							var uid = aList.member[k].replace("urn:uuid:", "");
+							if (cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid]) {
+								var myTargetCard = cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid];
+								_getEmails(myTargetCard);
+							}
 						}
 					}
 				} else if (aList.version == "3.0") {
@@ -2201,9 +2156,15 @@ if ("undefined" == typeof(cardbookUtils)) {
 							var header = aList.others[k].substr(0,localDelim1);
 							var trailer = aList.others[k].substr(localDelim1+1,aList.others[k].length);
 							if (header == memberCustom) {
-								if (cardbookRepository.cardbookCards[aList.dirPrefId+"::"+trailer.replace("urn:uuid:", "")]) {
-									var myTargetCard = cardbookRepository.cardbookCards[aList.dirPrefId+"::"+trailer.replace("urn:uuid:", "")];
-									_getEmails(myTargetCard);
+								if (trailer.startsWith("mailto:")) {
+									var email = trailer.replace("mailto:", "");
+									emailResult.push(["", [email.toLowerCase()]]);
+								} else {
+									var uid = trailer.replace("urn:uuid:", "");
+									if (cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid]) {
+										var myTargetCard = cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid];
+										_getEmails(myTargetCard);
+									}
 								}
 							}
 						}

@@ -23,30 +23,31 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		workingCard : {},
 
 		displayListTrees: function (aTreeName) {
-			var availableCardsTreeView = {
+			var cardsTreeView = {
 				get rowCount() { return wdw_cardEdition.cardbookeditlists[aTreeName].length; },
 				isContainer: function(idx) { return false },
+				canDrop: function(idx) { return true },
 				cycleHeader: function(idx) { return false },
 				isEditable: function(idx, column) { return false },
 				getCellText: function(idx, column) {
 					if (column.id == aTreeName + "Uid") {
-						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx].uid;
+						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx][0];
 					}
 					else if (column.id == aTreeName + "Name") {
-						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return cardbookUtils.getName(wdw_cardEdition.cardbookeditlists[aTreeName][idx]);
+						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx][4];
 					}
 					else if (column.id == aTreeName + "Fn") {
-						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx].fn;
+						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx][1];
 					}
 					else if (column.id == aTreeName + "Firstname") {
-						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx].firstname;
+						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx][3];
 					}
 					else if (column.id == aTreeName + "Lastname") {
-						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx].lastname;
+						if (wdw_cardEdition.cardbookeditlists[aTreeName][idx]) return wdw_cardEdition.cardbookeditlists[aTreeName][idx][2];
 					}
 				}
 			}
-			document.getElementById(aTreeName + 'Tree').view = availableCardsTreeView;
+			document.getElementById(aTreeName + 'Tree').view = cardsTreeView;
 		},
 
 		displayLists: function (aCard) {
@@ -57,9 +58,12 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			if (aCard.version == "4.0") {
 				document.getElementById('kindTextBox').value = aCard.kind;
 				for (var i = 0; i < aCard.member.length; i++) {
-					var uid = aCard.member[i].replace("urn:uuid:", "");
-					if (cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+uid]) {
-						wdw_cardEdition.cardbookeditlists.addedCards.push(cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+uid]);
+					if (aCard.member[i].startsWith("mailto:")) {
+						var email = aCard.member[i].replace("mailto:", "");
+						wdw_cardEdition.addEmailToAdded(email.toLowerCase());
+					} else {
+						var uid = aCard.member[i].replace("urn:uuid:", "");
+						wdw_cardEdition.addUidToAdded(uid);
 					}
 				}
 			} else if (aCard.version == "3.0") {
@@ -74,8 +78,12 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 						if (header == kindCustom) {
 							document.getElementById('kindTextBox').value = trailer;
 						} else if (header == memberCustom) {
-							if (cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+trailer.replace("urn:uuid:", "")]) {
-								wdw_cardEdition.cardbookeditlists.addedCards.push(cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+trailer.replace("urn:uuid:", "")]);
+							if (trailer.startsWith("mailto:")) {
+								var email = trailer.replace("mailto:", "");
+								wdw_cardEdition.addEmailToAdded(email.toLowerCase());
+							} else {
+								var uid = trailer.replace("urn:uuid:", "");
+								wdw_cardEdition.addUidToAdded(uid);
 							}
 						}
 					}
@@ -101,7 +109,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			// get selected cards
 			var listOfUid = {};
 			if (!(aSelectedList != null && aSelectedList !== undefined && aSelectedList != "")) {
-				listOfUid[aTreeName] = cardbookUtils.getSelectedCardsForList(myTree);
+				listOfUid[aTreeName] = wdw_cardEdition.getSelectedCardsForList(myTree);
 			} else {
 				listOfUid[aTreeName] = aSelectedList;
 			}
@@ -120,9 +128,30 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				columnName = myTree.getAttribute("sortResource");
 			}
 			
-			var sortColumnName = columnName.replace(aTreeName, "").toLowerCase();
+			switch(columnName) {
+				case "availableCardsName":
+				case "addedCardsName":
+					columnArray=4;
+					break;
+				case "availableCardsUid":
+				case "addedCardsUid":
+					columnArray=0;
+					break;
+				case "availableCardsFn":
+				case "addedCardsFn":
+					columnArray=1;
+					break;
+				case "availableCardsLastname":
+				case "addedCardsLastname":
+					columnArray=2;
+					break;
+				case "availableCardsFirstname":
+				case "addedCardsFirstname":
+					columnArray=3;
+					break;
+			}
 			if (wdw_cardEdition.cardbookeditlists[aTreeName]) {
-				wdw_cardEdition.cardbookeditlists[aTreeName] = cardbookUtils.sortCardsTreeArrayByString(wdw_cardEdition.cardbookeditlists[aTreeName], sortColumnName, order);
+				wdw_cardEdition.cardbookeditlists[aTreeName] = cardbookUtils.sortArrayByString(wdw_cardEdition.cardbookeditlists[aTreeName], columnArray, order);
 			} else {
 				return;
 			}
@@ -141,27 +170,73 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			document.getElementById(columnName).setAttribute("sortDirection", order == 1 ? "ascending" : "descending");
 
 			// select Cards back
-			cardbookUtils.setSelectedCardsForList(myTree, listOfUid[aTreeName]);
+			wdw_cardEdition.setSelectedCardsForList(myTree, listOfUid[aTreeName]);
 		},
 
 		addUidToAdded: function (aCardUid) {
 			var found = false;
 			for (var j = 0; j < wdw_cardEdition.cardbookeditlists.addedCards.length; j++) {
-				if (wdw_cardEdition.cardbookeditlists.addedCards[j].uid == aCardUid) {
+				if (wdw_cardEdition.cardbookeditlists.addedCards[j][0] == aCardUid) {
+					found = true;
+					break;
+				}
+			}
+			if (!found && cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+aCardUid]) {
+				var myCard = cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+aCardUid];
+				wdw_cardEdition.cardbookeditlists.addedCards.splice(0, 0, [myCard.uid, myCard.fn, myCard.lastname, myCard.firstname, cardbookUtils.getName(myCard), "CARD"]);
+			}
+		},
+
+		addEmailToAdded: function (aEmail) {
+			var found = false;
+			for (var j = 0; j < wdw_cardEdition.cardbookeditlists.addedCards.length; j++) {
+				if (wdw_cardEdition.cardbookeditlists.addedCards[j][1] == aEmail && wdw_cardEdition.cardbookeditlists.addedCards[j][5] == "EMAIL") {
 					found = true;
 					break;
 				}
 			}
 			if (!found) {
-				wdw_cardEdition.cardbookeditlists.addedCards.splice(0, 0, cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+aCardUid]);
+				var myCard = {};
+				myCard.uid = cardbookUtils.getUUID();;
+				myCard.fn = aEmail;
+				myCard.lastname = "";
+				myCard.firstname = "";
+				wdw_cardEdition.cardbookeditlists.addedCards.splice(0, 0, [myCard.uid, myCard.fn, myCard.lastname, myCard.firstname, cardbookUtils.getName(myCard), "EMAIL"]);
 			}
 		},
 
 		removeUidFromAdded: function (aCardUid) {
 			function removeCardList(element) {
-				return (element.uid != aCardUid);
+				return (element[0] != aCardUid);
 			}
 			wdw_cardEdition.cardbookeditlists.addedCards = wdw_cardEdition.cardbookeditlists.addedCards.filter(removeCardList);
+		},
+
+		getSelectedCardsForList: function (aTree) {
+			var myTreeName = aTree.id.replace("Tree", "");
+			var listOfUid = [];
+			var numRanges = aTree.view.selection.getRangeCount();
+			var start = new Object();
+			var end = new Object();
+			for (var i = 0; i < numRanges; i++) {
+				aTree.view.selection.getRangeAt(i,start,end);
+				for (var j = start.value; j <= end.value; j++){
+					listOfUid.push(aTree.view.getCellText(j, {id: myTreeName + "Uid"}));
+				}
+			}
+			return listOfUid;
+		},
+
+		setSelectedCardsForList: function (aTree, aListOfUid) {
+			var myTreeName = aTree.id.replace("Tree", "");
+			for (let i = 0; i < aTree.view.rowCount; i++) {
+				for (let j = 0; j < aListOfUid.length; j++) {
+					if (aTree.view.getCellText(i, {id: myTreeName + "Id"}) == aListOfUid[j]) {
+						aTree.view.selection.rangedSelect(i,i,true);
+						break;
+					}
+				}
+			}
 		},
 
 		modifyLists: function (aMenuOrTree) {
@@ -178,12 +253,25 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			}
 			var myAvailableCardsTree = document.getElementById('availableCardsTree');
 			var myAddedCardsTree = document.getElementById('addedCardsTree');
-			var myAvailableCards = cardbookUtils.getSelectedCardsForList(myAvailableCardsTree);
-			var myAddedCards = cardbookUtils.getSelectedCardsForList(myAddedCardsTree);
+			var myAvailableCards = wdw_cardEdition.getSelectedCardsForList(myAvailableCardsTree);
+			var myAddedCards = wdw_cardEdition.getSelectedCardsForList(myAddedCardsTree);
+			var emailAction = false;
 			switch (myAction) {
 				case "appendlistavailableCardsTree":
-					for (var i = 0; i < myAvailableCards.length; i++) {
-						wdw_cardEdition.addUidToAdded(myAvailableCards[i]);
+					var myEmails = document.getElementById('addEmailGroupboxInput').value;
+					if (myEmails != "") {
+						emailAction = true;
+						var addresses = {}, names = {}, fullAddresses = {};
+						MailServices.headerParser.parseHeadersWithArray(myEmails, addresses, names, fullAddresses);
+						for (var i = 0; i < addresses.value.length; i++) {
+							if (addresses.value[i].includes("@")) {
+								wdw_cardEdition.addEmailToAdded(addresses.value[i].toLowerCase());
+							}
+						}
+					} else {
+						for (var i = 0; i < myAvailableCards.length; i++) {
+							wdw_cardEdition.addUidToAdded(myAvailableCards[i]);
+						}
 					}
 					break;
 				case "deletelistaddedCardsTree":
@@ -195,14 +283,18 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					break;
 			}
 			wdw_cardEdition.sortCardsTreeCol('addedCards', null, myAddedCards);
-			wdw_cardEdition.searchAvailableCards(myAvailableCards);
+			if (emailAction) {
+				document.getElementById('addEmailGroupboxInput').value = "";
+			} else {
+				wdw_cardEdition.searchAvailableCards(myAvailableCards);
+			}
 		},
 
 		searchAvailableCards: function (aSelectedList) {
 			var listOfUid = [];
 			if (!(aSelectedList != null && aSelectedList !== undefined && aSelectedList != "")) {
 				var myTree = document.getElementById('availableCardsTree');
-				listOfUid = cardbookUtils.getSelectedCardsForList(myTree);
+				listOfUid = wdw_cardEdition.getSelectedCardsForList(myTree);
 			} else {
 				listOfUid = aSelectedList;
 			}
@@ -217,13 +309,13 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 							if (myCard.dirPrefId == myCurrentDirPrefId) {
 								var found = false;
 								for (var k = 0; k < wdw_cardEdition.cardbookeditlists.addedCards.length; k++) {
-									if (wdw_cardEdition.cardbookeditlists.addedCards[k].uid == myCard.uid) {
+									if (wdw_cardEdition.cardbookeditlists.addedCards[k][0] == myCard.uid) {
 										found = true;
 										break;
 									}
 								}
 								if (!found && myCard.uid != document.getElementById('uidTextBox').value) {
-									wdw_cardEdition.cardbookeditlists.availableCards.push(myCard);
+									wdw_cardEdition.cardbookeditlists.availableCards.push([myCard.uid, myCard.fn, myCard.lastname, myCard.firstname, cardbookUtils.getName(myCard), "CARD"]);
 								}
 							}
 						}
@@ -231,6 +323,47 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				}
 			}
 			wdw_cardEdition.sortCardsTreeCol('availableCards', null, listOfUid);
+		},
+
+		availableCardsTreeContextShowing: function (aEvent) {
+			if (cardbookUtils.displayColumnsPicker()) {
+				var myTree = document.getElementById('availableCardsTree');
+				var myAvailableCards = wdw_cardEdition.getSelectedCardsForList(myTree);
+				if (myAvailableCards.length > 1) {
+					return;
+				}
+				var row = { }, col = { }, child = { };
+				myTree.treeBoxObject.getCellAt(aEvent.clientX, aEvent.clientY, row, col, child);
+				var myUid = myTree.view.getCellText(row.value, {id: "availableCardsUid"});
+				// clean up
+				var myPopup = document.getElementById("availableCardsTreeContextMenu");
+				var i = 0;
+				while (true) {
+					if (document.getElementById('appendEmail' + i)) {
+						myPopup.removeChild(document.getElementById('appendEmail' + i));
+						i++;
+					} else {
+						break;
+					}
+				}
+				// then add
+				if (cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+myUid]) {
+					var strBundle = document.getElementById("cardbook-strings");
+					var myCard = cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+myUid];
+					for (var i = 0; i < myCard.email.length; i++) {
+						var menuItem = document.createElement("menuitem");
+						menuItem.setAttribute("id", 'appendEmail' + i);
+						menuItem.setAttribute("label", strBundle.getFormattedString("appendEmailLabel", [myCard.email[i][0][0]]));
+						menuItem.setAttribute("value", myCard.email[i][0][0]);
+						menuItem.addEventListener("command", function(aEvent) {
+								wdw_cardEdition.addEmailToAdded(this.value.toLowerCase());
+								wdw_cardEdition.sortCardsTreeCol('addedCards', null, null);
+								aEvent.stopPropagation();
+							}, false);
+						myPopup.appendChild(menuItem);
+					}
+				}
+			}
 		},
 
 		loadCategories: function (aCategoryList) {
@@ -619,6 +752,21 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			cardbookTypes.disableButtons(wdw_cardEdition.currentAdrId[0], wdw_cardEdition.currentAdrId[1], document.getElementById("versionTextBox").value);
 		},
 
+		noValidateEmailAddress: function () {
+			cardbookNotifications.setNotification("resultNotifications", "OK");
+		},
+
+		validateEmailAddress: function () {
+			var myValue = document.getElementById('addEmailGroupboxInput').value.trim();
+			if (myValue.length > 0 && (myValue.indexOf("@") <= 0 || myValue.indexOf("@") == myValue.length - 1)) {
+				cardbookNotifications.setNotification("resultNotifications", "invalidEmail", myValue);
+				return false;
+			} else {
+				cardbookNotifications.setNotification("resultNotifications", "OK");
+				return true;
+			}
+		},
+
 		displayCard: function (aCard) {
 			wdw_cardEdition.clearCard();
 			var aReadOnly = cardbookPreferences.getReadOnly(aCard.dirPrefId);
@@ -802,10 +950,54 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			document.getElementById('mailPopularityTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.mailPopularityTabView"));
 		},
 
+		startDrag: function (aEvent, aTreeChildren) {
+			try {
+				if (aTreeChildren.id == "availableCardsTreeChildren") {
+					var myTree = document.getElementById('availableCardsTree');
+				} else if (aTreeChildren.id == "addedCardsTreeChildren") {
+					var myTree = document.getElementById('addedCardsTree');
+				} else {
+					return;
+				}
+				var myUids = wdw_cardEdition.getSelectedCardsForList(myTree);
+				for (var i = 0; i < myUids.length; i++) {
+					aEvent.dataTransfer.mozSetDataAt("text/x-moz-cardbook-id", myUids[i], i);
+				}
+			}
+			catch (e) {
+				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardEdition.startDrag error : " + e, "Error");
+			}
+		},
+
+		dragCards: function (aEvent, aTreeName) {
+			try {
+				aEvent.preventDefault();
+				for (var i = 0; i < aEvent.dataTransfer.mozItemCount; i++) {
+					var types = aEvent.dataTransfer.mozTypesAt(i);
+					for (var j = 0; j < types.length; j++) {
+						if (types[j] == "text/x-moz-cardbook-id") {
+							var myId = aEvent.dataTransfer.mozGetDataAt("text/x-moz-cardbook-id", i);
+							if (aTreeName == "availableCardsTree") {
+								wdw_cardEdition.removeUidFromAdded(myId);
+							} else if (aTreeName == "addedCardsTree") {
+								wdw_cardEdition.addUidToAdded(myId);
+							} else {
+								return;
+							}
+						}
+					}
+				}
+				wdw_cardEdition.sortCardsTreeCol('addedCards', null, null);
+				wdw_cardEdition.searchAvailableCards();
+			}
+			catch (e) {
+				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardEdition.dragCards error : " + e, "Error");
+			}
+		},
+
 		load: function () {
 			cardBookEditionPrefObserver.register();
 			wdw_cardEdition.showCorrectTabs();
-			cardbookUtils.purgeEditionPhotoTempFile();
 
 			wdw_cardEdition.workingCard = new cardbookCardParser();
 			cardbookUtils.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
@@ -847,6 +1039,10 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				}
 			};
 			document.getElementById('adrPanel').addEventListener("popuphidden", firePopupHiddenAdr, false);
+			
+			// for temporary photo
+			var editionWindow = Services.wm.getMostRecentWindow("CardBook:contactEditionWindow");
+			wdw_imageEdition.windowId = editionWindow.getInterface(Components.interfaces.nsIDOMWindowUtils).outerWindowID;
 		},
 
 		saveMailPopularity: function () {
@@ -984,7 +1180,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 			var myMembers = [];
 			for (var i = 0; i < wdw_cardEdition.cardbookeditlists.addedCards.length; i++) {
-				myMembers.push(["urn:uuid:" + wdw_cardEdition.cardbookeditlists.addedCards[i].uid]);
+				if (wdw_cardEdition.cardbookeditlists.addedCards[i][5] == "EMAIL") {
+					myMembers.push(["mailto:" + wdw_cardEdition.cardbookeditlists.addedCards[i][1]]);
+				} else {
+					myMembers.push(["urn:uuid:" + wdw_cardEdition.cardbookeditlists.addedCards[i][0]]);
+				}
 			}
 			cardbookUtils.parseLists(aCard, myMembers, document.getElementById('kindTextBox').value.trim());
 		},
@@ -1001,7 +1201,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					window.arguments[0].editionCallback(window.arguments[0].cardIn, window.arguments[0].cardOut, window.arguments[0].editionSource);
 				}
 				cardBookEditionPrefObserver.unregister();
-				close();
+				wdw_cardEdition.closeWindow();
 			}
 		},
 
@@ -1033,6 +1233,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		cancel: function () {
 			window.arguments[0].cardEditionAction = "CANCEL";
 			cardBookEditionPrefObserver.unregister();
+			wdw_cardEdition.closeWindow();
+		},
+
+		closeWindow: function () {
+			wdw_imageEdition.purgeEditionPhotoTempFile();
 			close();
 		}
 

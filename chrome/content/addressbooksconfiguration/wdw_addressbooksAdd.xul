@@ -167,7 +167,7 @@
 					<separator class="groove-thin"/>
 					<description>&remotePage.credentials.description;</description>
 					<row align="center">
-						<label value="&usernameLabel;" control="remotePageUsername"/>
+						<label id="usernameLabel" value="&usernameLabel;" control="remotePageUsername"/>
 						<textbox id="remotePageUsername"
 							required="true"
 							oninput="wdw_addressbooksAdd.remotePageTextboxInput();"/>
@@ -203,7 +203,7 @@
 				<vbox id="searchTerms" flex="3" persist="height">
 					<vbox>
 						<hbox align="center" flex="1">
-							<label value="&abSearchHeading.label;" accesskey="&abSearchHeading.accesskey;" control="abPopup"/>
+							<label id="addressbookMenulistLabel" value="&abSearchHeading.label;" accesskey="&abSearchHeading.accesskey;" control="abPopup"/>
 							<menulist id="addressbookMenulist" flex="1">
 								<menupopup id="addressbookMenupopup"/>
 							</menulist>
@@ -240,14 +240,14 @@
 			</columns>
 			<rows>
 				<row id="nameRow" align="center">
-					<label value="&namePage.name.label;" control="namePageName"/>
+					<label id="namePageNameLabel" value="&namePage.name.label;" control="namePageName"/>
 					<textbox id="namePageName"
 						required="true"
 						oninput="wdw_addressbooksAdd.checkRequired();"/>
 				</row>
 				<separator class="groove-thin"/>
 				<row id="colorRow" align="center">
-					<label value="&namePage.color.label;" control="cardbook-color"/>
+					<label id="serverColorLabel" value="&namePage.color.label;" control="cardbook-color"/>
 					<hbox align="center">
 						<html:input id="serverColorInput"
 							class="small-margin"
@@ -256,7 +256,7 @@
 				</row>
 				<separator class="groove-thin"/>
 				<row id="vcardVersionRow" align="center">
-					<label value="&namePage.vCardVersion.label;" control="vCardVersionPageName"/>
+					<label id="vCardVersionPageNameLabel" value="&namePage.vCardVersion.label;" control="vCardVersionPageName"/>
 					<hbox align="center" flex="1">
 						<menulist id="vCardVersionPageName" onpopuphiding="wdw_addressbooksAdd.vCardHidingMenu(this);">
 							<menupopup id="vCardVersionPageNameMenupopup"/>
@@ -265,24 +265,24 @@
 				</row>
 				<separator class="groove-thin" hidden="true"/>
 				<row id="dateFormatRow" align="center" hidden="true">
-					<label control="dateFormatMenuList" hidden="true"/>
+					<label id="dateFormatMenuListLabel" control="dateFormatMenuList" hidden="true"/>
 					<menulist id="dateFormatMenuList" hidden="true">
 						<menupopup id="dateFormatMenuPopup"/>
 					</menulist>
 				</row>
 				<separator class="groove-thin" hidden="true"/>
 				<row id="URLRow" align="center" hidden="true">
-					<label control="URLPageName" hidden="true"/>
+					<label id="URLPageNameLabel" control="URLPageName" hidden="true"/>
 					<textbox id="URLPageName" hidden="true"/>
 				</row>
 				<separator class="groove-thin"/>
 				<row id="readonlyRow" align="center">
-					<label value="&namePage.readonly.label;" control="readonlyPageName"/>
+					<label id="readonlyPageNameLabel" value="&namePage.readonly.label;" control="readonlyPageName"/>
 					<checkbox id="readonlyPageName"/>
 				</row>
 				<separator class="groove-thin"/>
 				<row id="urnuuidRow" align="center">
-					<label value="&namePage.urnuuid.label;" control="urnuuidPageName"/>
+					<label id="urnuuidPageNameLabel" value="&namePage.urnuuid.label;" control="urnuuidPageName"/>
 					<checkbox id="urnuuidPageName"/>
 				</row>
 			</rows>
@@ -312,14 +312,14 @@
 			</columns>
 			<rows id="namesRows">
 				<row id="headersRow">
-					<label value="&namePage.selected.label;"/>
-					<label flex="1" value="&namePage.name.label;"/>
-					<label value="&namePage.color.label;"/>
-					<label value="&namePage.vCardVersion.label;"/>
-					<label hidden="true"/>
-					<label hidden="true"/>
-					<label value="&namePage.readonly.label;"/>
-					<label value="&namePage.urnuuid.label;"/>
+					<label id="namesPageSelectedLabel" value="&namePage.selected.label;"/>
+					<label id="namesPageNameLabel" flex="1" value="&namePage.name.label;"/>
+					<label id="namesPageColorLabel" value="&namePage.color.label;"/>
+					<label id="namesPageVCardVersionLabel" value="&namePage.vCardVersion.label;"/>
+					<label id="namesPageDateFormatLabel" hidden="true"/>
+					<label id="namesPageURLLabel" hidden="true"/>
+					<label id="namesPageReadonlyLabel" value="&namePage.readonly.label;"/>
+					<label id="namesPageUrnuuidLabel" value="&namePage.urnuuid.label;"/>
 				</row>
 			</rows>
 		</grid>

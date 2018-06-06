@@ -79,10 +79,15 @@ if ("undefined" == typeof(cardbookListConversion)) {
 							this.recursiveList.push(names.value[i]);
 							if (myCard.version == "4.0") {
 								for (var k = 0; k < myCard.member.length; k++) {
-									var uid = myCard.member[k].replace("urn:uuid:", "");
-									if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+uid]) {
-										var myTargetCard = cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+uid];
-										this._getEmails(myTargetCard, useOnlyEmail);
+									if (myCard.member[k].startsWith("mailto:")) {
+										var email = myCard.member[k].replace("mailto:", "");
+										this.emailResult.push([email.toLowerCase()]);
+									} else {
+										var uid = myCard.member[k].replace("urn:uuid:", "");
+										if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+uid]) {
+											var myTargetCard = cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+uid];
+											this._getEmails(myTargetCard, useOnlyEmail);
+										}
 									}
 								}
 							} else if (myCard.version == "3.0") {
@@ -92,9 +97,15 @@ if ("undefined" == typeof(cardbookListConversion)) {
 										var header = myCard.others[k].substr(0,localDelim1);
 										var trailer = myCard.others[k].substr(localDelim1+1,myCard.others[k].length);
 										if (header == memberCustom) {
-											if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+trailer.replace("urn:uuid:", "")]) {
-												var myTargetCard = cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+trailer.replace("urn:uuid:", "")];
-												this._getEmails(myTargetCard, useOnlyEmail);
+											if (trailer.startsWith("mailto:")) {
+												var email = trailer.replace("mailto:", "");
+												this.emailResult.push([email.toLowerCase()]);
+											} else {
+												var uid = trailer.replace("urn:uuid:", "");
+												if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+uid]) {
+													var myTargetCard = cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+uid];
+													this._getEmails(myTargetCard, useOnlyEmail);
+												}
 											}
 										}
 									}

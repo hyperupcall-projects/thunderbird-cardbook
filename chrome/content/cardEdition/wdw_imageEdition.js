@@ -11,6 +11,8 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 	}
 	
 	var wdw_imageEdition = {
+		
+		windowId: 0,
 
 		writeImageToFile: function (aFile, aDataValue, aExtension) {
 			// remove an existing image (overwrite)
@@ -28,14 +30,22 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 		},
 
 		getEditionPhotoTempFile: function (aExtension) {
-			var myFile = Services.dirsvc.get("TmpD", Components.interfaces.nsIFile);
-			myFile.append("cardbook");
+			var myFile = cardbookUtils.getTempFile("cardbook");
 			if (!myFile.exists() || !myFile.isDirectory()) {
 				// read and write permissions to owner and group, read-only for others.
 				myFile.create(Components.interfaces.nsIFile.DIRECTORY_TYPE, 0o774);
 			}
+			myFile.append(wdw_imageEdition.windowId);
 			myFile.append(cardbookUtils.getUUID() + "." + aExtension);
 			return myFile;
+		},
+
+		purgeEditionPhotoTempFile: function () {
+			var myFile = cardbookUtils.getTempFile("cardbook");
+			myFile.append(wdw_imageEdition.windowId);
+			if (myFile.exists()) {
+				myFile.remove(true);
+			}
 		},
 
 		clearImageCard: function () {
