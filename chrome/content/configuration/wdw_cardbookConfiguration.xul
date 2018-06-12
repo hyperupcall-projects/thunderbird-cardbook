@@ -563,6 +563,8 @@
 				name="extensions.cardbook.requestsTimeout" type="string"/>
 			<preference id="extensions.cardbook.multiget"
 				name="extensions.cardbook.multiget" type="string"/>
+			<preference id="extensions.cardbook.maxModifsPushed"
+				name="extensions.cardbook.maxModifsPushed" type="string"/>
 			<preference id="extensions.cardbook.discoveryAccountsNameList"
 				name="extensions.cardbook.discoveryAccountsNameList" type="string"/>
 			<preference id="extensions.cardbook.decodeReport"
@@ -593,12 +595,22 @@
 					control="solveConflictsRadiogroup"
 					id="solveConflicts"/>
 			</hbox>
+			<separator class="thin"/>
 			<hbox flex="1" align="center">
 				<radiogroup id="solveConflictsRadiogroup" orient="horizontal" preference="extensions.cardbook.solveConflicts" class="indent">
 					<radio value="Local" label="&solveConflictsLocalLabel;" accesskey="&solveConflictsLocalAccesskey;"/>
 					<radio value="Remote" label="&solveConflictsRemoteLabel;" accesskey="&solveConflictsRemoteAccesskey;"/>
 					<radio value="User" label="&solveConflictsUserLabel;" accesskey="&solveConflictsUserAccesskey;"/>
 				</radiogroup>
+			</hbox>
+			<separator class="thin"/>
+			<hbox align="center">
+				<label value="&maxModifsPushedLabel;"
+					accesskey="&maxModifsPushedAccesskey;"
+					control="maxModifsPushedTextBox"
+					id="maxModifsPushed"/>
+				<textbox id="maxModifsPushedTextBox"
+					preference="extensions.cardbook.maxModifsPushed"/>
 			</hbox>
 		</groupbox>
 

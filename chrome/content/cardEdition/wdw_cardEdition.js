@@ -592,8 +592,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				myPopup.appendChild(menuItem);
 				document.getElementById('contactMenulist').selectedIndex = 0;
 				var mySortedContacts = [];
-				for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myAddressBookId].length; i++) {
-					var myCard = cardbookRepository.cardbookDisplayCards[myAddressBookId][i];
+				for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myAddressBookId].cards.length; i++) {
+					var myCard = cardbookRepository.cardbookDisplayCards[myAddressBookId].cards[i];
 					if (!myCard.isAList) {
 						mySortedContacts.push([myCard.fn, myCard.uid]);
 					}

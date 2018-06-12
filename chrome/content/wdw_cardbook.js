@@ -271,8 +271,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			var mySelectedAccount = cardbookRepository.cardbookSearchValue;
 			if (cardbookRepository.cardbookDisplayCards[mySelectedAccount]) {
 				wdw_cardbook.sortCardsTreeCol();
-				if (cardbookRepository.cardbookDisplayCards[mySelectedAccount].length == 1) {
-					wdw_cardbook.displayCard(cardbookRepository.cardbookCards[cardbookRepository.cardbookDisplayCards[mySelectedAccount][0].cbid]);
+				if (cardbookRepository.cardbookDisplayCards[mySelectedAccount].cards.length == 1) {
+					wdw_cardbook.displayCard(cardbookRepository.cardbookCards[cardbookRepository.cardbookDisplayCards[mySelectedAccount].cards[0].cbid]);
 					if (myTree.currentIndex != 0) {
 						myTree.view.selection.select(0);
 					}
@@ -536,7 +536,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		generateFn: function (aAccountId) {
 			try {
-				var myCards = cardbookRepository.cardbookDisplayCards[aAccountId];
+				var myCards = cardbookRepository.cardbookDisplayCards[aAccountId].cards;
 				for (var i = 0; i < myCards.length; i++) {
 					var myCard = myCards[i];
 					var myOutCard = new cardbookCardParser();
@@ -1352,7 +1352,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 			}
 			if (cardbookRepository.cardbookDisplayCards[mySelectedAccount]) {
-				cardbookRepository.cardbookDisplayCards[mySelectedAccount] = cardbookUtils.sortCardsTreeArrayByString(cardbookRepository.cardbookDisplayCards[mySelectedAccount], columnName, order);
+				cardbookRepository.cardbookDisplayCards[mySelectedAccount].cards = cardbookUtils.sortCardsTreeArrayByString(cardbookRepository.cardbookDisplayCards[mySelectedAccount].cards, columnName, order);
 			} else {
 				return;
 			}
@@ -1362,7 +1362,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			myTree.setAttribute("sortDirection", order == 1 ? "ascending" : "descending");
 			myTree.setAttribute("sortResource", columnName);
 			
-			wdw_cardbook.displayAccountOrCat(cardbookRepository.cardbookDisplayCards[mySelectedAccount]);
+			wdw_cardbook.displayAccountOrCat(cardbookRepository.cardbookDisplayCards[mySelectedAccount].cards);
 			
 			//set the appropriate attributes to show to indicator
 			var cols = myTree.getElementsByTagName("treecol");
@@ -1437,10 +1437,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				} else {
 					var myAccountPrefId = myTree.view.getCellText(myTree.currentIndex, {id: "accountId"});
 				}
-				for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myAccountPrefId].length; i++) {
-					var myId = cardbookRepository.cardbookDisplayCards[myAccountPrefId][i].cbid;
+				for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myAccountPrefId].cards.length; i++) {
+					var myId = cardbookRepository.cardbookDisplayCards[myAccountPrefId].cards[i].cbid;
 					listOfUid.push(myId);
-					var myCard = cardbookRepository.cardbookDisplayCards[myAccountPrefId][i];
+					var myCard = cardbookRepository.cardbookDisplayCards[myAccountPrefId].cards[i];
 					var vCard = encodeURIComponent(cardbookUtils.getvCardForEmail(myCard));
 					var emails = cardbookUtils.getMimeEmailsFromCardsAndLists([myCard], useOnlyEmail);
 					aEvent.dataTransfer.mozSetDataAt("text/vcard", vCard, myCount);
@@ -1582,14 +1582,15 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			cardbookRepository.cardbookSearchValue = cardbookRepository.makeSearchString(document.getElementById('cardbookSearchInput').value);
 
 			var myRegexp = new RegExp(cardbookRepository.cardbookSearchValue.replace("*", "(.*)"), "i");
-			cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue] = [];
+			cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue] = {modified: 0, cards: []};
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
 				if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
 					var myDirPrefId = cardbookRepository.cardbookAccounts[i][4];
 					for (var j in cardbookRepository.cardbookCardLongSearch[myDirPrefId]) {
 						if (cardbookRepository.cardbookSearchValue == "" || j.search(myRegexp) != -1) {
 							for (var k = 0; k < cardbookRepository.cardbookCardLongSearch[myDirPrefId][j].length; k++) {
-								cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].push(cardbookRepository.cardbookCardLongSearch[myDirPrefId][j][k]);
+								cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards.push(cardbookRepository.cardbookCardLongSearch[myDirPrefId][j][k]);
+								cardbookRepository.addCardToDisplayModified(cardbookRepository.cardbookCardLongSearch[myDirPrefId][j][k], cardbookRepository.cardbookSearchValue);
 							}
 						}
 					}
@@ -2156,7 +2157,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					} else {
 						var myDirPrefIdName = cardbookPreferences.getName(aDirPrefId);
 						
-						var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName];
+						var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards;
 						for (var i = 0; i < myCards.length; i++) {
 							var myCard = myCards[i];
 							// as it is possible to rename a category from a virtual folder
@@ -2196,14 +2197,14 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 				var confirmTitle = strBundle.GetStringFromName("confirmTitle");
-				var cardsCount = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].length;
+				var cardsCount = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards.length;
 				var confirmMsg = PluralForm.get(cardsCount, strBundle.GetStringFromName("catDeletionsConfirmMessagePF"));
 				confirmMsg = confirmMsg.replace("%1", cardsCount).replace("%2", aCategoryName);
 
 				if (Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
 					var myDirPrefIdName = cardbookPreferences.getName(aDirPrefId);
 					
-					var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName];
+					var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards;
 					for (var i = 0; i < myCards.length; i++) {
 						var myCard = myCards[i];
 						// as it is possible to remove a category from a virtual folder
@@ -2242,7 +2243,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					return;
 				}
 
-				var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName];
+				var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards;
 				var myDirPrefIds = {}
 				for (var i = 0; i < myCards.length; i++) {
 					var myCard = myCards[i];
@@ -2882,14 +2883,22 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (cardbookRepository.cardbookSearchMode === "SEARCH") {
 					var myAccountId = cardbookRepository.cardbookSearchValue;
 					if (cardbookRepository.cardbookDisplayCards[myAccountId]) {
-						var myMessage = strBundle.getFormattedString("numberContactsFound", [cardbookRepository.cardbookDisplayCards[myAccountId].length]);
+						if (cardbookRepository.cardbookDisplayCards[myAccountId].modified > 0) {
+							var myMessage = strBundle.getFormattedString("numberContactsFoundModified", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length, cardbookRepository.cardbookDisplayCards[myAccountId].modified]);
+						} else {
+							var myMessage = strBundle.getFormattedString("numberContactsFound", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length]);
+						}
 					} else {
 						var myMessage = "";
 					}
 				} else {
 					try {
 						var myAccountId = myTree.view.getCellText(myTree.currentIndex, {id: "accountId"});
-						var myMessage = strBundle.getFormattedString("numberContacts", [cardbookRepository.cardbookDisplayCards[myAccountId].length]);
+						if (cardbookRepository.cardbookDisplayCards[myAccountId].modified > 0) {
+							var myMessage = strBundle.getFormattedString("numberContactsModified", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length, cardbookRepository.cardbookDisplayCards[myAccountId].modified]);
+						} else {
+							var myMessage = strBundle.getFormattedString("numberContacts", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length]);
+						}
 					}
 					catch(e) {
 						var myMessage = "";
@@ -3031,10 +3040,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					}
 				}
 				if (cardbookRepository.cardbookDisplayCards[myAccountId]) {
-					if (cardbookRepository.cardbookDisplayCards[myAccountId].length == 1) {
+					if (cardbookRepository.cardbookDisplayCards[myAccountId].cards.length == 1) {
 						var myTree = document.getElementById('cardsTree');
-						cardbookUtils.setSelectedCards([cardbookRepository.cardbookDisplayCards[myAccountId][0]], myTree.boxObject.getFirstVisibleRow(), myTree.boxObject.getLastVisibleRow());
-						wdw_cardbook.displayCard(cardbookRepository.cardbookDisplayCards[myAccountId][0]);
+						cardbookUtils.setSelectedCards([cardbookRepository.cardbookDisplayCards[myAccountId].cards[0]], myTree.boxObject.getFirstVisibleRow(), myTree.boxObject.getLastVisibleRow());
+						wdw_cardbook.displayCard(cardbookRepository.cardbookDisplayCards[myAccountId].cards[0]);
 					}
 				}
 			}

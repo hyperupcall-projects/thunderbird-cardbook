@@ -140,6 +140,7 @@ var cardbookRepository = {
 	cardbookImageGetResponse : {},
 	cardbookImageGetError : {},
 	cardbookSyncMode : {},
+	cardbookServerNotPushed : {},
 	
 	cardbookServerChangedPwd : {},
 	
@@ -605,7 +606,7 @@ var cardbookRepository = {
 		
 		cardbookRepository.cardbookAccounts.push([aAccountName, true, aExpanded, true, aAccountId, aEnabled, aAccountType, aReadOnly]);
 		cardbookRepository.cardbookAccounts = cardbookUtils.sortArrayByString(cardbookRepository.cardbookAccounts,0,1);
-		cardbookRepository.cardbookDisplayCards[aAccountId] = [];
+		cardbookRepository.cardbookDisplayCards[aAccountId] = {modified: 0, cards: []};
 		cardbookRepository.cardbookAccountsCategories[aAccountId] = [];
 	},
 
@@ -688,10 +689,10 @@ var cardbookRepository = {
 					return (element[4] != myAccountId);
 				}
 				cardbookRepository.cardbookAccounts = cardbookRepository.cardbookAccounts.filter(searchCard1);
-				cardbookRepository.cardbookDisplayCards[myAccountId] = [];
+				cardbookRepository.cardbookDisplayCards[myAccountId] = {modified: 0, cards: []};
 			}
 			cardbookRepository.cardbookAccountsCategories[aAccountId] = [];
-			cardbookRepository.cardbookDisplayCards[aAccountId] = [];
+			cardbookRepository.cardbookDisplayCards[aAccountId] = {modified: 0, cards: []};
 		}
 		cardbookRepository.setEmptyContainer(aAccountId);
 
@@ -717,10 +718,10 @@ var cardbookRepository = {
 					return (element[4] != myAccountId);
 				}
 				cardbookRepository.cardbookAccounts = cardbookRepository.cardbookAccounts.filter(searchCard1);
-				cardbookRepository.cardbookDisplayCards[myAccountId] = [];
+				cardbookRepository.cardbookDisplayCards[myAccountId] = {modified: 0, cards: []};
 			}
 			cardbookRepository.cardbookAccountsCategories[aAccountId] = [];
-			cardbookRepository.cardbookDisplayCards[aAccountId] = [];
+			cardbookRepository.cardbookDisplayCards[aAccountId] = {modified: 0, cards: []};
 		}
 		cardbookRepository.setEmptyContainer(aAccountId);
 	},
@@ -728,9 +729,9 @@ var cardbookRepository = {
 	removeAccountFromComplexSearch: function (aDirPrefId) {
 		if (cardbookRepository.cardbookDisplayCards[aDirPrefId]) {
 			for (var i in cardbookRepository.cardbookComplexSearch) {
-				if (cardbookRepository.cardbookDisplayCards[i].length != 0) {
-					for (var j = 0; j < cardbookRepository.cardbookDisplayCards[aDirPrefId].length; j++) {
-						var myCard = cardbookRepository.cardbookDisplayCards[aDirPrefId][j];
+				if (cardbookRepository.cardbookDisplayCards[i].cards.length != 0) {
+					for (var j = 0; j < cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.length; j++) {
+						var myCard = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[j];
 						cardbookRepository.removeCardFromCategories(myCard, i);
 						cardbookRepository.removeCardFromDisplay(myCard, i);
 					}
@@ -979,10 +980,10 @@ var cardbookRepository = {
 					function searchCategory(element) {
 						if (element != aCard.categories[j]) {
 							return true;
-						} else if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].length > 1) {
+						} else if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].cards.length > 1) {
 							return true;
-						} else if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].length == 1) {
-							if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element][0].dirPrefId+"::"+cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element][0].uid == aCard.dirPrefId+"::"+aCard.uid) {
+						} else if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].cards.length == 1) {
+							if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].cards[0].dirPrefId+"::"+cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].cards[0].uid == aCard.dirPrefId+"::"+aCard.uid) {
 								return false;
 							} else {
 								return true;
@@ -996,7 +997,7 @@ var cardbookRepository = {
 			var uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
 			if (cardbookRepository.cardbookAccountsCategories[aDirPrefId]) {
 				function searchCategory(element) {
-					return ((element == uncategorizedCards && cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].length > 1)
+					return ((element == uncategorizedCards && cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards.length > 1)
 							|| (element != uncategorizedCards));
 				}
 				cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookRepository.cardbookAccountsCategories[aDirPrefId].filter(searchCategory);
@@ -1039,23 +1040,28 @@ var cardbookRepository = {
 	},
 
 	addCardToDisplay: function(aCard, aDirPrefId) {
-		cardbookRepository.cardbookDisplayCards[aDirPrefId].push(aCard);
+		cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.push(aCard);
+		cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId);
 		if (aCard.categories.length != 0) {
 			for (let j = 0; j < aCard.categories.length; j++) {
 				if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]]) {
-					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].push(aCard);
+					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards.push(aCard);
+					cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId+"::"+aCard.categories[j]);
 				} else {
-					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]] = [];
-					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].push(aCard);
+					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]] = {modified: 0, cards: []};
+					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards.push(aCard);
+					cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId+"::"+aCard.categories[j]);
 				}
 			}
 		} else {
 			var uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
 			if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards]) {
-				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].push(aCard);
+				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards.push(aCard);
+				cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId+"::"+uncategorizedCards);
 			} else {
-				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards] = [];
-				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].push(aCard);
+				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards] = {modified: 0, cards: []};
+				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards.push(aCard);
+				cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId+"::"+uncategorizedCards);
 			}
 		}
 		var myPrefName = cardbookUtils.getPrefNameFromPrefId(aDirPrefId);
@@ -1063,7 +1069,8 @@ var cardbookRepository = {
 
 		if (cardbookRepository.cardbookSearchMode === "SEARCH") {
 			if (cardbookRepository.getLongSearchString(aCard).indexOf(cardbookRepository.cardbookSearchValue) >= 0) {
-				cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].push(aCard);
+				cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards.push(aCard);
+				cardbookRepository.addCardToDisplayModified(aCard, cardbookRepository.cardbookSearchValue);
 			}
 			wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " added to display search");
 		}
@@ -1074,16 +1081,19 @@ var cardbookRepository = {
 			function searchCard(element) {
 				return (element.dirPrefId+"::"+element.uid != aCard.dirPrefId+"::"+aCard.uid);
 			}
-			cardbookRepository.cardbookDisplayCards[aDirPrefId] = cardbookRepository.cardbookDisplayCards[aDirPrefId].filter(searchCard);
+			cardbookRepository.cardbookDisplayCards[aDirPrefId].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.filter(searchCard);
+			cardbookRepository.removeCardFromDisplayModified(aCard, aDirPrefId);
 			if (aCard.categories.length != 0) {
 				for (let j = 0; j < aCard.categories.length; j++) {
 					if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]]) {
 						function searchCard(element) {
 							return (element.dirPrefId+"::"+element.uid != aCard.dirPrefId+"::"+aCard.uid);
 						}
-						cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]] = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].filter(searchCard);
-						if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].length == 0) {
+						cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards.filter(searchCard);
+						if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards.length == 0) {
 							delete cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]];
+						} else {
+							cardbookRepository.removeCardFromDisplayModified(aCard, aDirPrefId+"::"+aCard.categories[j]);
 						}
 					}
 				}
@@ -1093,7 +1103,8 @@ var cardbookRepository = {
 					function searchCard(element) {
 						return (element.dirPrefId+"::"+element.uid != aCard.dirPrefId+"::"+aCard.uid);
 					}
-					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards] = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].filter(searchCard);
+					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards.filter(searchCard);
+					cardbookRepository.removeCardFromDisplayModified(aCard, aDirPrefId+"::"+uncategorizedCards);
 				}
 			}
 			var myPrefName = cardbookUtils.getPrefNameFromPrefId(aDirPrefId);
@@ -1103,12 +1114,25 @@ var cardbookRepository = {
 			function searchCard(element) {
 				return (element.dirPrefId+"::"+element.uid != aDirPrefId+"::"+aCard.uid);
 			}
-			cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue] = cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].filter(searchCard);
+			cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards = cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards.filter(searchCard);
+			cardbookRepository.removeCardFromDisplayModified(aCard, cardbookRepository.cardbookSearchValue);
 			var myPrefName = cardbookUtils.getPrefNameFromPrefId(aDirPrefId);
 			wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " deleted from display search");
 		}
 	},
 	
+	addCardToDisplayModified: function(aCard, aAccountId) {
+		if (aCard.updated || aCard.created) {
+			cardbookRepository.cardbookDisplayCards[aAccountId].modified = cardbookRepository.cardbookDisplayCards[aAccountId].modified + 1;
+		}
+	},
+
+	removeCardFromDisplayModified: function(aCard, aAccountId) {
+		if (aCard.updated || aCard.created) {
+			cardbookRepository.cardbookDisplayCards[aAccountId].modified = cardbookRepository.cardbookDisplayCards[aAccountId].modified -1 ;
+		}
+	},
+
 	addCardToEmails: function(aCard) {
 		for (var i = 0; i < aCard.email.length; i++) {
 			var myEmail = aCard.email[i][0][0].toLowerCase();
@@ -1580,7 +1604,7 @@ var cardbookRepository = {
 		var listOfFilesToRewrite = cardbookRepository.arrayUnique(aListOfFiles);
 		for (var i = 0; i < listOfFilesToRewrite.length; i++) {
 			if (cardbookPreferences.getType(listOfFilesToRewrite[i]) === "FILE" && !cardbookPreferences.getReadOnly(listOfFilesToRewrite[i])) {
-				cardbookSynchronization.writeCardsToFile(cardbookPreferences.getUrl(listOfFilesToRewrite[i]), cardbookRepository.cardbookDisplayCards[listOfFilesToRewrite[i]], true);
+				cardbookSynchronization.writeCardsToFile(cardbookPreferences.getUrl(listOfFilesToRewrite[i]), cardbookRepository.cardbookDisplayCards[listOfFilesToRewrite[i]].cards, true);
 			}
 		}
 	},

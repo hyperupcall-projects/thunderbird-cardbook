@@ -393,8 +393,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var defaultIndex = 0;
 			var j = 0;
 			var sortedContacts = [];
-			for (var i = 0; i < cardbookRepository.cardbookDisplayCards[aDirPrefId].length; i++) {
-				sortedContacts.push([cardbookRepository.cardbookDisplayCards[aDirPrefId][i].fn, cardbookRepository.cardbookDisplayCards[aDirPrefId][i].uid]);
+			for (var i = 0; i < cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.length; i++) {
+				sortedContacts.push([cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].fn, cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].uid]);
 			}
 			sortedContacts = cardbookUtils.sortArrayByString(sortedContacts,0,1);
 			for (var i = 0; i < sortedContacts.length; i++) {

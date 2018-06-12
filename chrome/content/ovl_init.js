@@ -39,6 +39,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("solveConflicts", "User");
 			prefs.setCharPref("discoveryAccountsNameList", "");
 			prefs.setCharPref("multiget", "40");
+			prefs.setCharPref("maxModifsPushed", "40");
 			prefs.setBoolPref("decodeReport", true);
 			
 			prefs.setBoolPref("preferEmailPref", true);
@@ -94,7 +95,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "29.4");
+			prefs.setCharPref("addonVersion", "29.5");
 		},
 
 		lEventTimerSync : { notify: function(lTimerSync) {

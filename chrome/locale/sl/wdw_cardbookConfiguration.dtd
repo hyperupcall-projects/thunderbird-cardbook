@@ -193,6 +193,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "e">
 <!ENTITY solveConflictsUserLabel "vprašaj uporabnika">
 <!ENTITY solveConflictsUserAccesskey "V">
+<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
+<!ENTITY maxModifsPushedAccesskey "??M??">
 <!ENTITY requestsGroupboxLabel "Zahteve">
 <!ENTITY requestsTimeoutLabel "Časovna omejitev (sekunde)">
 <!ENTITY requestsTimeoutAccesskey "Č">

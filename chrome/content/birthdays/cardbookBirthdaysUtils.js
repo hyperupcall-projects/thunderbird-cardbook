@@ -192,6 +192,8 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				iCalString += "CATEGORIES:" + calendarEntryCategories + "\n";
 			}
 			
+			iCalString += "TRANSP:TRANSPARENT\n";
+			
 			var eventEntryWholeDay = cardbookPreferences.getBoolPref("extensions.cardbook.eventEntryWholeDay");
 			if (eventEntryWholeDay) {
 				iCalString += "DTSTART:" + aDate + "\n";

@@ -1594,8 +1594,8 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		getPositionOfCardId: function(aAccountId, aCardId) {
-			for (var i = 0; i < cardbookRepository.cardbookDisplayCards[aAccountId].length; i++) {
-				if (cardbookRepository.cardbookDisplayCards[aAccountId][i].uid == aCardId) {
+			for (var i = 0; i < cardbookRepository.cardbookDisplayCards[aAccountId].cards.length; i++) {
+				if (cardbookRepository.cardbookDisplayCards[aAccountId].cards[i].uid == aCardId) {
 					return i;
 				}
 			}
@@ -1781,8 +1781,8 @@ if ("undefined" == typeof(cardbookUtils)) {
 				} else {
 					var myAccountPrefId = myTree.view.getCellText(myTree.currentIndex, {id: "accountId"});
 				}
-				for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myAccountPrefId].length; i++) {
-					listOfSelectedCard.push(cardbookRepository.cardbookDisplayCards[myAccountPrefId][i]);
+				for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myAccountPrefId].cards.length; i++) {
+					listOfSelectedCard.push(cardbookRepository.cardbookDisplayCards[myAccountPrefId].cards[i]);
 				}
 				return listOfSelectedCard;
 			}

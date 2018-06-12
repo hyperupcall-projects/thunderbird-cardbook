@@ -193,6 +193,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "s">
 <!ENTITY solveConflictsUserLabel "Fråga användaren">
 <!ENTITY solveConflictsUserAccesskey "a">
+<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
+<!ENTITY maxModifsPushedAccesskey "??M??">
 <!ENTITY requestsGroupboxLabel "Förfrågningar">
 <!ENTITY requestsTimeoutLabel "Avbrott (sekunder)">
 <!ENTITY requestsTimeoutAccesskey "A">

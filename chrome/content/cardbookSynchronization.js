@@ -89,6 +89,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookImageGetRequest[aPrefId] = 0;
 			cardbookRepository.cardbookImageGetResponse[aPrefId] = 0;
 			cardbookRepository.cardbookImageGetError[aPrefId] = 0;
+			cardbookRepository.cardbookServerNotPushed[aPrefId] = 0;
 		},
 
 		finishMultipleOperations: function(aPrefId) {
@@ -264,6 +265,12 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
+		getModifsPushed: function(aPrefId) {
+			return cardbookRepository.cardbookServerUpdatedRequest[aPrefId] +
+					cardbookRepository.cardbookServerCreatedRequest[aPrefId] +
+					cardbookRepository.cardbookServerDeletedRequest[aPrefId];
+		},
+		
 		finishOpenFile: function(aPrefId, aPrefName) {
 			var errorNum = cardbookRepository.cardbookServerUpdatedError[aPrefId] + cardbookRepository.cardbookServerCreatedError[aPrefId];
 			if (errorNum === 0) {
@@ -296,9 +303,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookUtils.formatStringForOutput("synchroModifGetOKFromServer", [aPrefName, cardbookRepository.cardbookServerGetResponse[aPrefId]]);
 						cardbookUtils.formatStringForOutput("synchroModifGetKOFromServer", [aPrefName, cardbookRepository.cardbookServerGetError[aPrefId]]);
 						var error = cardbookRepository.cardbookServerCreatedError[aPrefId] + cardbookRepository.cardbookServerUpdatedError[aPrefId] + cardbookRepository.cardbookServerDeletedError[aPrefId];
-						var success = cardbookRepository.cardbookServerCreatedResponse[aPrefId] + cardbookRepository.cardbookServerUpdatedResponse[aPrefId] + cardbookRepository.cardbookServerDeletedResponse[aPrefId] - error;
-						cardbookUtils.formatStringForOutput("synchroModifPutOKFromServer", [aPrefName, success]);
-						cardbookUtils.formatStringForOutput("synchroModifPutKOFromServer", [aPrefName, error]);
+						var success = cardbookRepository.cardbookServerCreatedResponse[aPrefId] + cardbookRepository.cardbookServerUpdatedResponse[aPrefId] + cardbookRepository.cardbookServerDeletedResponse[aPrefId] - error - cardbookRepository.cardbookServerNotPushed[aPrefId];
+						cardbookUtils.formatStringForOutput("synchroModifPutOKToServer", [aPrefName, success]);
+						cardbookUtils.formatStringForOutput("synchroModifPutKOToServer", [aPrefName, error]);
 						cardbookUtils.formatStringForOutput("imageGetResponse", [aPrefName, cardbookRepository.cardbookImageGetResponse[aPrefId]]);
 						cardbookUtils.formatStringForOutput("imageGetError", [aPrefName, cardbookRepository.cardbookImageGetError[aPrefId]]);
 					} else {
@@ -724,10 +731,16 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookRepository.cardbookServerDeletedResponse[aConnection.connPrefId]++;
 				}
 			};
-			cardbookUtils.nullifyTagModification(aCard);
-			var request = new cardbookWebDAV(aConnection, listener_delete);
-			cardbookUtils.formatStringForOutput("serverCardSendingDeletion", [aConnection.connDescription, aCard.fn]);
-			request.delete();
+			if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookPreferences.getMaxModifsPushed()) {
+				cardbookUtils.nullifyTagModification(aCard);
+				var request = new cardbookWebDAV(aConnection, listener_delete);
+				cardbookUtils.formatStringForOutput("serverCardSendingDeletion", [aConnection.connDescription, aCard.fn]);
+				request.delete();
+			} else {
+				cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId]++;
+				cardbookRepository.cardbookServerDeletedResponse[aConnection.connPrefId]++;
+				cardbookRepository.cardbookServerNotPushed[aConnection.connPrefId]++;
+			}
 		},
 
 		serverUpdate: function(aConnection, aMode, aCard, aModifiedCard, aPrefIdType) {
@@ -756,12 +769,17 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookRepository.cardbookServerUpdatedResponse[aConnection.connPrefId]++;
 				}
 			};
-			cardbookUtils.nullifyTagModification(aModifiedCard);
-
-			var request = new cardbookWebDAV(aConnection, listener_update, aModifiedCard.etag);
-			var cardContent = cardbookUtils.getvCardForServer(aModifiedCard, true);
-			cardbookUtils.formatStringForOutput("serverCardSendingUpdate", [aConnection.connDescription, aModifiedCard.fn]);
-			request.put(cardContent, "text/vcard; charset=utf-8");
+			if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookPreferences.getMaxModifsPushed()) {
+				cardbookUtils.nullifyTagModification(aModifiedCard);
+				var request = new cardbookWebDAV(aConnection, listener_update, aModifiedCard.etag);
+				var cardContent = cardbookUtils.getvCardForServer(aModifiedCard, true);
+				cardbookUtils.formatStringForOutput("serverCardSendingUpdate", [aConnection.connDescription, aModifiedCard.fn]);
+				request.put(cardContent, "text/vcard; charset=utf-8");
+			} else {
+				cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId]++;
+				cardbookRepository.cardbookServerUpdatedResponse[aConnection.connPrefId]++;
+				cardbookRepository.cardbookServerNotPushed[aConnection.connPrefId]++;
+			}
 		},
 
 		serverCreate: function(aConnection, aMode, aCard, aPrefIdType) {
@@ -791,15 +809,20 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId]++;
 				}
 			};
-			cardbookUtils.prepareCardForCreation(aCard, aPrefIdType, aConnection.connUrl);
-			aConnection.connUrl = aCard.cardurl;
-			cardbookUtils.nullifyTagModification(aCard);
-			cardbookUtils.addEtag(aCard, "0");
-
-			var request = new cardbookWebDAV(aConnection, listener_create, aCard.etag);
-			var cardContent = cardbookUtils.getvCardForServer(aCard, true);
-			cardbookUtils.formatStringForOutput("serverCardSendingCreate", [aConnection.connDescription, aCard.fn]);
-			request.put(cardContent, "text/vcard; charset=utf-8");
+			if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookPreferences.getMaxModifsPushed()) {
+				cardbookUtils.prepareCardForCreation(aCard, aPrefIdType, aConnection.connUrl);
+				aConnection.connUrl = aCard.cardurl;
+				cardbookUtils.nullifyTagModification(aCard);
+				cardbookUtils.addEtag(aCard, "0");
+				var request = new cardbookWebDAV(aConnection, listener_create, aCard.etag);
+				var cardContent = cardbookUtils.getvCardForServer(aCard, true);
+				cardbookUtils.formatStringForOutput("serverCardSendingCreate", [aConnection.connDescription, aCard.fn]);
+				request.put(cardContent, "text/vcard; charset=utf-8");
+			} else {
+				cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId]++;
+				cardbookRepository.cardbookServerCreatedResponse[aConnection.connPrefId]++;
+				cardbookRepository.cardbookServerNotPushed[aConnection.connPrefId]++;
+			}
 		},
 
 		serverGetForMerge: function(aConnection, aMode, aEtag, aCacheCard, aPrefIdType) {

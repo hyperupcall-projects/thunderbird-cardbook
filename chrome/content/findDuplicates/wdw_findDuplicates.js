@@ -141,8 +141,8 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				var myTmpResultDirPrefId = [];
 				wdw_findDuplicates.gResultsDirPrefId = [];
 				if (aDirPrefId != null && aDirPrefId !== undefined && aDirPrefId != "") {
-					for (var i = 0; i < cardbookRepository.cardbookDisplayCards[aDirPrefId].length; i++) {
-						var myCard = cardbookRepository.cardbookDisplayCards[aDirPrefId][i];
+					for (var i = 0; i < cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.length; i++) {
+						var myCard = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i];
 						if (!myCard.isAList) {
 							myCardArray.push([wdw_findDuplicates.generateCardArray(myCard), myCard, true]);
 						}

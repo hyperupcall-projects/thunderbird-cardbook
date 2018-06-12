@@ -193,6 +193,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "z">
 <!ENTITY solveConflictsUserLabel "Zapytaj użytkownika">
 <!ENTITY solveConflictsUserAccesskey "u">
+<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
+<!ENTITY maxModifsPushedAccesskey "??M??">
 <!ENTITY requestsGroupboxLabel "Połączenia">
 <!ENTITY requestsTimeoutLabel "Czas oczekiwania (w sekundach)">
 <!ENTITY requestsTimeoutAccesskey "C">

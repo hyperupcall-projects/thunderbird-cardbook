@@ -205,8 +205,8 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 																					wdw_cardbookContactsSidebar.catExclRestrictions, wdw_cardbookContactsSidebar.catInclRestrictions)) {
 											var myEmails = [] ;
 											var myFormattedEmails = [];
-											for (var k = 0; k < cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].length; k++) {
-												var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory][k];
+											for (var k = 0; k < cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].cards.length; k++) {
+												var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].cards[k];
 												if (myCard.isAList) {
 													myEmails.push(myCard.fn);
 													myFormattedEmails.push(MailServices.headerParser.makeMimeAddress(myCard.fn, myCard.fn));
@@ -262,8 +262,8 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 								if (cardbookRepository.makeSearchString(myCategory).includes(searchInput) || searchInput == "") {
 									var myEmails = [] ;
 									var myFormattedEmails = [];
-									for (var k = 0; k < cardbookRepository.cardbookDisplayCards[searchCategory].length; k++) {
-										var myCard = cardbookRepository.cardbookDisplayCards[searchCategory][k];
+									for (var k = 0; k < cardbookRepository.cardbookDisplayCards[searchCategory].cards.length; k++) {
+										var myCard = cardbookRepository.cardbookDisplayCards[searchCategory].cards[k];
 										if (wdw_cardbookContactsSidebar.catExclRestrictions[myDirPrefId]) {
 											var add = true;
 											for (var l in wdw_cardbookContactsSidebar.catExclRestrictions[myDirPrefId]) {
@@ -295,10 +295,10 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 						if (cardbookRepository.verifyABRestrictions(myDirPrefId, searchAB, wdw_cardbookContactsSidebar.ABExclRestrictions, wdw_cardbookContactsSidebar.ABInclRestrictions)) {
 							// first add cards
 							if ((searchCategory === "allCategories") || (searchCategory === "noCategory") || (searchCategory === "onlyCategories")) {
-								for (var j = 0; j < cardbookRepository.cardbookDisplayCards[myDirPrefId].length; j++) {
+								for (var j = 0; j < cardbookRepository.cardbookDisplayCards[myDirPrefId].cards.length; j++) {
 									// All No categories
 									if (searchCategory !== "onlyCategories") {
-										var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId][j];
+										var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId].cards[j];
 										var myDirPrefName = cardbookUtils.getPrefNameFromPrefId(myCard.dirPrefId);
 										if (cardbookRepository.getLongSearchString(myCard).includes(searchInput) || searchInput == "") {
 											if (wdw_cardbookContactsSidebar.catExclRestrictions[myDirPrefId]) {
@@ -341,8 +341,8 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 							} else {
 								var mySepPosition = searchCategory.indexOf("::",0);
 								var myCategory = searchCategory.substr(mySepPosition+2,searchCategory.length);
-								for (var j = 0; j < cardbookRepository.cardbookDisplayCards[myDirPrefId+'::'+myCategory].length; j++) {
-									var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId+'::'+myCategory][j];
+								for (var j = 0; j < cardbookRepository.cardbookDisplayCards[myDirPrefId+'::'+myCategory].cards.length; j++) {
+									var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId+'::'+myCategory].cards[j];
 									var myDirPrefName = cardbookUtils.getPrefNameFromPrefId(myCard.dirPrefId);
 									// All No categories
 									if (searchCategory !== "onlyCategories") {
@@ -398,8 +398,8 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 									}
 									var myEmails = [] ;
 									var myFormattedEmails = [];
-									for (var k = 0; k < cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].length; k++) {
-										var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory][k];
+									for (var k = 0; k < cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].cards.length; k++) {
+										var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].cards[k];
 										if (myCard.isAList) {
 											myEmails.push(myCard.fn);
 											myFormattedEmails.push(MailServices.headerParser.makeMimeAddress(myCard.fn, myCard.fn));

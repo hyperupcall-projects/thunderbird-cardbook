@@ -811,6 +811,15 @@ if ("undefined" == typeof(cardbookPreferences)) {
 			}
 		},
 
+		getMaxModifsPushed: function () {
+			let maxModifsPushed = this.getStringPref(this.prefCardBookRoot + "maxModifsPushed");
+			if (maxModifsPushed != null && maxModifsPushed !== undefined && maxModifsPushed != "") {
+				return maxModifsPushed;
+			} else {
+				return "60";
+			}
+		},
+
 		delBranch: function (aDirPrefId) {
 			try {
 				Services.prefs.deleteBranch(this.prefCardBookData + aDirPrefId);

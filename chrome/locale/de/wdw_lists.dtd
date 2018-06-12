@@ -5,6 +5,6 @@
 <!ENTITY availableCardsGroupboxLabel "Verfügbare Kontakte">
 <!ENTITY addedCardsGroupboxLabel "Ausgewählte Einträge">
 <!ENTITY nameOrEmailLabel "Name oder E-Mail-Adresse">
-<!ENTITY appendContactLabel "??Add to list??">
+<!ENTITY appendContactLabel "Zur liste hinzufügen">
 <!ENTITY deletelistTreeLabel "Aus Liste entfernen">
 <!ENTITY editCardFromListLabel "Kontakt bearbeiten">

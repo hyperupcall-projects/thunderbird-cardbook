@@ -193,6 +193,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "사용자에게 묻기">
 <!ENTITY solveConflictsUserAccesskey "A">
+<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
+<!ENTITY maxModifsPushedAccesskey "??M??">
 <!ENTITY requestsGroupboxLabel "요청">
 <!ENTITY requestsTimeoutLabel "제한 시간 (초)">
 <!ENTITY requestsTimeoutAccesskey "T">

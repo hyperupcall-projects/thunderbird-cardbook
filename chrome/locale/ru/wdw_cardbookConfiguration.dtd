@@ -193,6 +193,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "с">
 <!ENTITY solveConflictsUserLabel "Спрашивать">
 <!ENTITY solveConflictsUserAccesskey "С">
+<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
+<!ENTITY maxModifsPushedAccesskey "??M??">
 <!ENTITY requestsGroupboxLabel "Запросы к серверу">
 <!ENTITY requestsTimeoutLabel "Таймаут (секунд)">
 <!ENTITY requestsTimeoutAccesskey "Т">

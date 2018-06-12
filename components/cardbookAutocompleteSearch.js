@@ -73,8 +73,8 @@ cardbookAutocompleteResult.prototype = {
 			var myCardList = [] ;
 			var myDirPrefId = this.getDirPrefIdAt(aIndex);
 			var myCategory = this.getValueAt(aIndex);
-			for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].length; i++) {
-				var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory][i];
+			for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].cards.length; i++) {
+				var myCard = cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+myCategory].cards[i];
 				myCardList.push(myCard);
 			}
 			var result = cardbookUtils.getMimeEmailsFromCardsAndLists(myCardList, useOnlyEmail).notEmptyResults;

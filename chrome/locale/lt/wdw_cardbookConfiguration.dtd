@@ -193,6 +193,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "s">
 <!ENTITY solveConflictsUserLabel "Paklausti naudotojo">
 <!ENTITY solveConflictsUserAccesskey "P">
+<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
+<!ENTITY maxModifsPushedAccesskey "??M??">
 <!ENTITY requestsGroupboxLabel "Prašymai">
 <!ENTITY requestsTimeoutLabel "Intervalas (sekundės)">
 <!ENTITY requestsTimeoutAccesskey "t">
