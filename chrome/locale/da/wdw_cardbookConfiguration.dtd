@@ -193,7 +193,7 @@
 <!ENTITY solveConflictsRemoteAccesskey "o">
 <!ENTITY solveConflictsUserLabel "Spørg bruger">
 <!ENTITY solveConflictsUserAccesskey "S">
-<!ENTITY maxModifsPushedLabel "Maximum antal ændringer sendt per synchronisering">
+<!ENTITY maxModifsPushedLabel "Maximum antal ændringer sendt per synkronisering">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Forespørgsler">
 <!ENTITY requestsTimeoutLabel "Tidsudløb (sekunder)">
