@@ -193,8 +193,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "s">
 <!ENTITY solveConflictsUserLabel "Kérdezze felhasználó">
 <!ENTITY solveConflictsUserAccesskey "K">
-<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
-<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY maxModifsPushedLabel "A maximális módosítások száma per összehangolás">
+<!ENTITY maxModifsPushedAccesskey "m">
 <!ENTITY requestsGroupboxLabel "Kérések">
 <!ENTITY requestsTimeoutLabel "Időkorlát (másodperc)">
 <!ENTITY requestsTimeoutAccesskey "I">
