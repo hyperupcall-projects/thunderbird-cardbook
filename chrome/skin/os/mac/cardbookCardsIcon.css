@@ -21,3 +21,10 @@ treechildren::-moz-tree-image(cardIcon, MailList) {
 		-moz-image-region: rect(0px 64px 32px 32px);
 	}
 }
+
+menuitem[isAList="false"] {
+	list-style-image: url("chrome://messenger/skin/addressbook/icons/abcard.png");
+}
+menuitem[isAList="true"] {
+	list-style-image: url("chrome://messenger/skin/addressbook/icons/ablist.png");
+}

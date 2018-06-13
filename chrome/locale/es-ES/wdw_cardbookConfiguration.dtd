@@ -194,7 +194,7 @@
 <!ENTITY solveConflictsUserLabel "Preguntar al usuario">
 <!ENTITY solveConflictsUserAccesskey "U">
 <!ENTITY maxModifsPushedLabel "Número máximo de modificaciones enviadas en cada sincronización">
-<!ENTITY maxModifsPushedAccesskey "M">
+<!ENTITY maxModifsPushedAccesskey "m">
 <!ENTITY requestsGroupboxLabel "Consultas">
 <!ENTITY requestsTimeoutLabel "Tiempo máximo (segundos)">
 <!ENTITY requestsTimeoutAccesskey "D">

@@ -9,3 +9,10 @@ treechildren::-moz-tree-image(cardIcon) {
 treechildren::-moz-tree-image(cardIcon, MailList) {
 	list-style-image: url("chrome://messenger/skin/addressbook/icons/ablist.png");
 }
+
+menuitem[isAList="false"] {
+	list-style-image: url("chrome://messenger/skin/addressbook/icons/abcard.png");
+}
+menuitem[isAList="true"] {
+	list-style-image: url("chrome://messenger/skin/addressbook/icons/ablist.png");
+}

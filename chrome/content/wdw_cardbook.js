@@ -1299,11 +1299,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 			
 			for (var i = 0; i < listOfURLs.length; i++) {
-				var url = listOfURLs[i];
-				if (!url.startsWith("http://") && !url.startsWith("https://")) {
-					url = "http://" + url;
-				}
-				cardbookUtils.openURL(url);
+				cardbookUtils.openURL(listOfURLs[i]);
 			}
 		},
 

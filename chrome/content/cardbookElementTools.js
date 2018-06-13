@@ -394,13 +394,16 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var j = 0;
 			var sortedContacts = [];
 			for (var i = 0; i < cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.length; i++) {
-				sortedContacts.push([cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].fn, cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].uid]);
+				sortedContacts.push([cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].fn, cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].uid,
+										cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].isAList]);
 			}
 			sortedContacts = cardbookUtils.sortArrayByString(sortedContacts,0,1);
 			for (var i = 0; i < sortedContacts.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedContacts[i][0]);
 				menuItem.setAttribute("value", sortedContacts[i][1]);
+				menuItem.setAttribute("isAList", sortedContacts[i][2].toString());
+				menuItem.setAttribute("class", "menuitem-iconic");
 				myPopup.appendChild(menuItem);
 				if (sortedContacts[i][1] == aDefaultId) {
 					defaultIndex=j;
