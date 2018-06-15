@@ -3,7 +3,7 @@
 <!ENTITY kindAccesskey "F">
 <!ENTITY addEmailGroupboxLabel "Adresa de e-mail">
 <!ENTITY availableCardsGroupboxLabel "Contactele disponibile">
-<!ENTITY addedCardsGroupboxLabel "??Selected items??">
+<!ENTITY addedCardsGroupboxLabel "Elemente selectate">
 <!ENTITY nameOrEmailLabel "Nume sau e-mail">
 <!ENTITY appendContactLabel "Adaugă la listă">
 <!ENTITY deletelistTreeLabel "Şterge din listă">

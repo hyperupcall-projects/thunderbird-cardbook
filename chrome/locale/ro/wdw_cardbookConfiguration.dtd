@@ -193,8 +193,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "s">
 <!ENTITY solveConflictsUserLabel "Întrebați utilizatorul">
 <!ENTITY solveConflictsUserAccesskey "Î">
-<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
-<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY maxModifsPushedLabel "Numărul maxim de modificări transmise pe sincronizare">
+<!ENTITY maxModifsPushedAccesskey "N">
 <!ENTITY requestsGroupboxLabel "Cereri">
 <!ENTITY requestsTimeoutLabel "Pauză (secunde)">
 <!ENTITY requestsTimeoutAccesskey "P">
