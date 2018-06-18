@@ -66,12 +66,14 @@ Main contributors:
 * Sisim Biva
 * [Günter Gersdorf](https://addons.mozilla.org/thunderbird/user/guenter-gersdorf/)
 * [R. Kent James](https://github.com/rkent)
+* Axel Liedtke
 * Timothe Litt
 * Christoph Mair
 * Günther Palfinger
 * Boris Prüssmann
 * Michael Roland
 * Lukáš Tyrychtr
+* Marco Zehe
 
 Translations by:
 * Lukáš Tyrychtr ([cs](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/cs)) [Stáhnout](https://addons.mozilla.org/cs/thunderbird/addon/cardbook/)
