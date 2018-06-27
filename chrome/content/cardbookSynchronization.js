@@ -888,9 +888,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookRepository.cardbookServerGetError[aConnection.connPrefId]++;
 							if (e.message == "") {
 								var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-								cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, strBundle.GetStringFromName(e.code), cardContent], "Error");
+								cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, strBundle.GetStringFromName(e.code), response], "Error");
 							} else {
-								cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, e.message, cardContent], "Error");
+								cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, e.message, response], "Error");
 							}
 							return;
 						}
@@ -2302,6 +2302,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					}
 					cardbookRepository.importConflictChoicePersist = false;
 					cardbookRepository.importConflictChoice = "write";
+					var cardContent = "";
 					for (let i = 0; i < fileContentArrayLength; i++) {
 						if (fileContentArray[i].startsWith("BEGIN:VCARD")) {
 							cardContent = fileContentArray[i];

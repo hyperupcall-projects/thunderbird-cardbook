@@ -36,6 +36,10 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				myFile.create(Components.interfaces.nsIFile.DIRECTORY_TYPE, 0o774);
 			}
 			myFile.append(wdw_imageEdition.windowId);
+			if (!myFile.exists() || !myFile.isDirectory()) {
+				// read and write permissions to owner and group, read-only for others.
+				myFile.create(Components.interfaces.nsIFile.DIRECTORY_TYPE, 0o774);
+			}
 			myFile.append(cardbookUtils.getUUID() + "." + aExtension);
 			return myFile;
 		},
