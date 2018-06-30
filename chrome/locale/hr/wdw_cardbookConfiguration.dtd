@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Općenito">
 <!ENTITY CardBookTabLabel "Kontakti karticu">
-<!ENTITY typesTabLabel "Vrste">
 <!ENTITY IMPPsTabLabel "Internet komunikacija">
 <!ENTITY customFieldsTabLabel "Prilagodi polja">
 <!ENTITY listsTabLabel "Popisi">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Tekstualni oblik datuma:">
 <!ENTITY dateDisplayedFormatAccesskey "d">
+<!ENTITY preferenceGroupboxLabel "Polje PREF">
+<!ENTITY usePreferenceValueLabel "Koristite željenu vrijednost (samo za vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "ž">
+<!ENTITY preferenceValueLabel "Naziv vrijednosti polja PREF (samo za vCard 4.0)">
+<!ENTITY preferenceValueAccesskey "V">
 
-<!ENTITY typesGroupboxLabel "Vrste">
-<!ENTITY typesCategoryAdrLabel "Adresa">
-<!ENTITY typesCategoryAdrAccesskey "S">
-<!ENTITY typesCategoryEmailLabel "E-pošta">
-<!ENTITY typesCategoryEmailAccesskey "m">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "H">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Rod">
-<!ENTITY typesCategoryGenderAccesskey "R">
-<!ENTITY typesCodeLabel "Kod">
-<!ENTITY typesLabelLabel "Oznaka">
 <!ENTITY addTypeLabel "Add">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Uredi">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Izbriši">
 <!ENTITY deleteTypeAccesskey "D">
-<!ENTITY resetTypeLabel "Vrati na uobičajeno">
-<!ENTITY resetTypeAccesskey "j">
-<!ENTITY preferenceGroupboxLabel "Polje PREF">
-<!ENTITY usePreferenceValueLabel "Koristite željenu vrijednost (samo za vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "ž">
-<!ENTITY preferenceValueLabel "Naziv vrijednosti polja PREF (samo za vCard 4.0)">
-<!ENTITY preferenceValueAccesskey "V">
 
 <!ENTITY IMPPGroupboxWarn "Ovako programirano omogućava komunikaciju putem Interneta koristeći željeni protokol.">
 <!ENTITY IMPPGroupboxLabel "Internet komunikacije">

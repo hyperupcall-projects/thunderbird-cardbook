@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Utama">
 <!ENTITY CardBookTabLabel "Tab Kontak">
-<!ENTITY typesTabLabel "Jenis">
 <!ENTITY IMPPsTabLabel "Komunikasi Internet">
 <!ENTITY customFieldsTabLabel "Bidang Khusus">
 <!ENTITY listsTabLabel "Daftar">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "K">
 <!ENTITY dateDisplayedFormatLabel "Format Teks Tanggal:">
 <!ENTITY dateDisplayedFormatAccesskey "F">
+<!ENTITY preferenceGroupboxLabel "Lapangan PREFERENSI">
+<!ENTITY usePreferenceValueLabel "Gunakan nilai preferensi (hanya untuk vKartu 4,0)">
+<!ENTITY usePreferenceValueAccesskey "p">
+<!ENTITY preferenceValueLabel "Beri label pada bidang nilai PREFERENSI">
+<!ENTITY preferenceValueAccesskey "n">
 
-<!ENTITY typesGroupboxLabel "Jenis">
-<!ENTITY typesCategoryAdrLabel "Alamat">
-<!ENTITY typesCategoryAdrAccesskey "A">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "Ngobrol">
 <!ENTITY typesCategoryImppAccesskey "N">
 <!ENTITY typesCategoryTelLabel "Telepon">
 <!ENTITY typesCategoryTelAccesskey "T">
-<!ENTITY typesCategoryUrlLabel "Alamat URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Jenis Kelamin">
-<!ENTITY typesCategoryGenderAccesskey "J">
-<!ENTITY typesCodeLabel "Kode">
-<!ENTITY typesLabelLabel "Label">
 <!ENTITY addTypeLabel "Tambah">
 <!ENTITY addTypeAccesskey "T">
 <!ENTITY renameTypeLabel "Ubah">
 <!ENTITY renameTypeAccesskey "h">
 <!ENTITY deleteTypeLabel "Hapus">
 <!ENTITY deleteTypeAccesskey "H">
-<!ENTITY resetTypeLabel "Kembalikan Nilai Default">
-<!ENTITY resetTypeAccesskey "K">
-<!ENTITY preferenceGroupboxLabel "Lapangan PREFERENSI">
-<!ENTITY usePreferenceValueLabel "Gunakan nilai preferensi (hanya untuk vKartu 4,0)">
-<!ENTITY usePreferenceValueAccesskey "p">
-<!ENTITY preferenceValueLabel "Beri label pada bidang nilai PREFERENSI">
-<!ENTITY preferenceValueAccesskey "n">
 
 <!ENTITY IMPPGroupboxWarn "Pengaturan ini memungkinkan komunikasi internet menggunakan protokol yang dimaksud.">
 <!ENTITY IMPPGroupboxLabel "Komunikasi Internet">

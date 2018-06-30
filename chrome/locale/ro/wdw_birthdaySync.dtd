@@ -1,5 +1,5 @@
 <!ENTITY calendarNameLabel "Calendar">
-<!ENTITY calendarIdLabel "Identificarea calendarului">
+<!ENTITY calendarIdLabel "ID calendar">
 <!ENTITY existingLabel "Existent">
-<!ENTITY failedLabel "A eșuat">
+<!ENTITY failedLabel "Eșuat">
 <!ENTITY succeededLabel "Reușit">

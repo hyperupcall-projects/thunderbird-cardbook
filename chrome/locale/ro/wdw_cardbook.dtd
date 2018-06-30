@@ -1,63 +1,63 @@
-<!ENTITY wdw_cardbookWindowLabel "Contacte">
+<!ENTITY wdw_cardbookWindowLabel "CardBook">
 
-<!ENTITY enableAccountsTooltip "Activează sau dezactivează căutarea şi sincronizarea cărţilor de adrese.">
-<!ENTITY colorAccountsTooltip "Rezultatele căutării cărților de adrese color (atunci când căutările se întind pe mai multe cărţi de adrese)">
-<!ENTITY readonlyAccountsTooltip "Setați cărți de adrese în mod read-only sau read-write.">
+<!ENTITY enableAccountsTooltip "Activează sau dezactivează căutarea şi sincronizarea agendelor.">
+<!ENTITY colorAccountsTooltip "Colorează rezultatele căutării în agende (atunci când căutările se fac în mai multe agende)">
+<!ENTITY readonlyAccountsTooltip "Setează agendele în mod „doar citire” sau „citire-scriere”.">
 
-<!ENTITY cardbookAccountMenuLabel "Carte de adrese">
+<!ENTITY cardbookAccountMenuLabel "Agendă">
 
-<!ENTITY cardbookAccountMenuAddServerLabel "Carte de adrese nouă">
-<!ENTITY cardbookAccountMenuEditServerLabel "Editați carte de adrese">
-<!ENTITY cardbookAccountMenuCloseServerLabel "Ștergeți carte de adrese">
-<!ENTITY cardbookAccountMenuSyncLabel "Sincronizați carte de adrese">
-<!ENTITY cardbookAccountMenuSyncsLabel "Sincronizați toate cărțile de adrese">
+<!ENTITY cardbookAccountMenuAddServerLabel "Agendă nouă">
+<!ENTITY cardbookAccountMenuEditServerLabel "Editează agenda">
+<!ENTITY cardbookAccountMenuCloseServerLabel "Șterge agenda">
+<!ENTITY cardbookAccountMenuSyncLabel "Sincronizează agenda">
+<!ENTITY cardbookAccountMenuSyncsLabel "Sincronizează toate agendele">
 
 <!ENTITY cardbookContactsMenuLabel "Contacte">
 
 <!ENTITY cardbookToolsMenuLabel "Unelte">
-<!ENTITY cardbookToolsMenuBirthdayListLabel "Vedeți lista aniversară">
-<!ENTITY cardbookToolsMenuSyncLightningLabel "Adăugați aniversări în calendar">
-<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Găsiți contacte duplicat în toate cărțile de adrese">
-<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Găsiți contacte duplicat în carte de adrese curentă">
-<!ENTITY cardbookToolsMenuPrefsLabel "Preferinţe Contacte">
+<!ENTITY cardbookToolsMenuBirthdayListLabel "Vezi lista aniversărilor">
+<!ENTITY cardbookToolsMenuSyncLightningLabel "Adăugă aniversări în calendar">
+<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Găsește contacte duplicat în toate agendele">
+<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Găsește contacte duplicat în agenda curentă">
+<!ENTITY cardbookToolsMenuPrefsLabel "Preferinţe CardBook">
 
-<!ENTITY cardbookToolbarLabel "Bară de unelte pentru contacte">
-<!ENTITY cardbookToolbarAccesskey "c">
-<!ENTITY cardbookABPaneToolbarLabel "Bara de instrumente carte de adrese">
-<!ENTITY cardbookABPaneToolbarAccesskey "i">
+<!ENTITY cardbookToolbarLabel "Bară de unelte pentru CardBook">
+<!ENTITY cardbookToolbarAccesskey "a">
+<!ENTITY cardbookABPaneToolbarLabel "Bară de unelte pentru agendă CardBook">
+<!ENTITY cardbookABPaneToolbarAccesskey "d">
 <!ENTITY CustomizeCardBookToolbarLabel "Personalizare…">
 <!ENTITY CustomizeCardBookToolbarAccesskey "P">
-<!ENTITY cardbookToolbarAddServerButtonLabel "Carte de adrese nouă">
-<!ENTITY cardbookToolbarAddServerButtonTooltip "Adăugați o carte de adrese la distanță sau locală">
-<!ENTITY cardbookToolbarSyncButtonLabel "Sincroniza">
-<!ENTITY cardbookToolbarSyncButtonTooltip "Sincronizați toate cărți de adrese la distanță">
-<!ENTITY cardbookToolbarWriteButtonLabel "Scrie mesaj">
+<!ENTITY cardbookToolbarAddServerButtonLabel "Agendă nouă">
+<!ENTITY cardbookToolbarAddServerButtonTooltip "Adaugă o agendă la distanță sau locală">
+<!ENTITY cardbookToolbarSyncButtonLabel "Sincronizează">
+<!ENTITY cardbookToolbarSyncButtonTooltip "Sincronizează toate agendele la distanță">
+<!ENTITY cardbookToolbarWriteButtonLabel "Scrie">
 <!ENTITY cardbookToolbarWriteButtonTooltip "Creează un mesaj nou">
-<!ENTITY cardbookToolbarChatButtonLabel "Conectează la">
-<!ENTITY cardbookToolbarChatButtonTooltip "Trimiteți un mesaj instant sau chat">
+<!ENTITY cardbookToolbarChatButtonLabel "Mesaj instant">
+<!ENTITY cardbookToolbarChatButtonTooltip "Trimite un mesaj instant sau chat">
 <!ENTITY cardbookToolbarConfigurationButtonLabel "Preferinţe">
-<!ENTITY cardbookToolbarConfigurationButtonTooltip "Preferințe Contacte">
+<!ENTITY cardbookToolbarConfigurationButtonTooltip "Preferințe CardBook">
 <!ENTITY cardbookToolbarAddContactButtonLabel "Contact nou">
-<!ENTITY cardbookToolbarAddContactButtonTooltip "Creați un contact nou în carte de adrese">
+<!ENTITY cardbookToolbarAddContactButtonTooltip "Creează un contact nou în agendă">
 <!ENTITY cardbookToolbarAddListButtonLabel "Listă nouă">
-<!ENTITY cardbookToolbarAddListButtonTooltip "Listă nouă">
-<!ENTITY cardbookToolbarEditButtonLabel "Editare">
-<!ENTITY cardbookToolbarEditButtonTooltip "Editați contactul selectat">
+<!ENTITY cardbookToolbarAddListButtonTooltip "Creează o listă nouă cu adrese de email">
+<!ENTITY cardbookToolbarEditButtonLabel "Modifică">
+<!ENTITY cardbookToolbarEditButtonTooltip "Modifică contactul selectat">
 <!ENTITY cardbookToolbarRemoveButtonLabel "Şterge">
-<!ENTITY cardbookToolbarRemoveButtonTooltip "Ștergeți contactul selectat">
+<!ENTITY cardbookToolbarRemoveButtonTooltip "Șterge contactul selectat">
 <!ENTITY cardbookToolbarPrintButtonLabel "Previzualizează tipărirea">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Previzualizează tipărirea selecției">
-<!ENTITY cardbookToolbarAppMenuButtonLabel "Contacte meniu">
-<!ENTITY cardbookToolbarAppMenuButtonTooltip "Contacte meniu">
-<!ENTITY cardbookToolbarSearchBoxLabel "Căutarea contactelor">
-<!ENTITY cardbookToolbarSearchBoxTooltip "Căutarea contactelor">
-<!ENTITY cardbookToolbarComplexSearchLabel "Căutări salvate">
-<!ENTITY cardbookToolbarComplexSearchTooltip "Creați un nou dosar de căutare salvat">
+<!ENTITY cardbookToolbarAppMenuButtonLabel "Meniu CardBook">
+<!ENTITY cardbookToolbarAppMenuButtonTooltip "Meniu CardBook">
+<!ENTITY cardbookToolbarSearchBoxLabel "Caută contacte">
+<!ENTITY cardbookToolbarSearchBoxTooltip "Caută contacte">
+<!ENTITY cardbookToolbarComplexSearchLabel "Căutare salvată">
+<!ENTITY cardbookToolbarComplexSearchTooltip "Creează un dosar nou de căutare salvată">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
-<!ENTITY cardbookToolbarThMenuButtonTooltip "Afişare meniu &brandShortName;">
+<!ENTITY cardbookToolbarThMenuButtonTooltip "Afişează meniu &brandShortName;">
 
 <!ENTITY generalTabLabel "General">
-<!ENTITY mailPopularityTabLabel "Poştă popularitate">
+<!ENTITY mailPopularityTabLabel "Popularitate email">
 <!ENTITY technicalTabLabel "Tehnic">
 <!ENTITY vCardTabLabel "vCard">
 
@@ -74,20 +74,20 @@
 <!ENTITY mailerLabel "Mailere">
 <!ENTITY agentLabel "Agent">
 <!ENTITY keyLabel "Cheie">
-<!ENTITY photolocalURILabel "Fotografie locală">
-<!ENTITY logolocalURILabel "Logo local">
+<!ENTITY photolocalURILabel "Poză locală">
+<!ENTITY logolocalURILabel "Siglă locală">
 <!ENTITY soundlocalURILabel "Sunet local">
-<!ENTITY photoURILabel "Fotografie">
-<!ENTITY logoURILabel "Logo">
+<!ENTITY photoURILabel "Poză">
+<!ENTITY logoURILabel "Siglă">
 <!ENTITY soundURILabel "Sunet">
-<!ENTITY prodidLabel "Identificatorul produsului">
-<!ENTITY sortstringLabel "Sortați șirul">
-<!ENTITY uidLabel "Uid">
+<!ENTITY prodidLabel "ID produs">
+<!ENTITY sortstringLabel "Cuvănt sortare">
+<!ENTITY uidLabel "ID Contact">
 <!ENTITY versionLabel "Versiune">
 <!ENTITY tzLabel "Fus orar">
 
-<!ENTITY dirPrefIdLabel "Identificarea preferințelor în director">
-<!ENTITY cardurlLabel "Adresa URL a cartelei">
+<!ENTITY dirPrefIdLabel "ID Agendă">
+<!ENTITY cardurlLabel "Adresă URL a cartelei">
 <!ENTITY cacheuriLabel "Cache URI">
 <!ENTITY revLabel "Ultima actualizare">
 <!ENTITY etagLabel "Etag">
@@ -95,47 +95,47 @@
 <!ENTITY localizeadrTreeLabel "Arată pe hartă">
 <!ENTITY toEmailEmailTreeLabel "Scrie un mesaj nou">
 <!ENTITY ccEmailEmailTreeLabel "Scrie un mesaj nou (copie / cc)">
-<!ENTITY bccemailemailTreeLabel "Scrie un mesaj nou (copie ascunsă)">
-<!ENTITY findemailemailTreeLabel "Găseşte poştă electronică uri legate de această poştă electronică adresă">
-<!ENTITY findeventemailTreeLabel "Găsiți evenimente din calendar legate de această poştă electronică adresă">
-<!ENTITY openURLTreeLabel "Deschideți adresa URL">
+<!ENTITY bccemailemailTreeLabel "Scrie un mesaj nou (copie ascunsă / bcc)">
+<!ENTITY findemailemailTreeLabel "Găseşte email-uri în legătură cu această adresă">
+<!ENTITY findeventemailTreeLabel "Găsește evenimente din calendar în legătură cu această adresă">
+<!ENTITY openURLTreeLabel "Deschide adresa URL">
 
-<!ENTITY copyCardTreeLabel "Copiază câmp">
-<!ENTITY pasteCardTreeLabel "Lipeşte câmp">
+<!ENTITY copyCardTreeLabel "Copiază înregistrarea">
+<!ENTITY pasteCardTreeLabel "Lipeşte înregistrarea">
 
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Scrie un mesaj nou">
 <!ENTITY toEmailCardFromCardsLabel "Scrie un mesaj nou">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Scrie un mesaj nou (copie / cc)">
 <!ENTITY ccEmailCardFromCardsLabel "Scrie un mesaj nou (copie / cc)">
-<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Scrie un mesaj nou (copie ascunsă)">
-<!ENTITY bccEmailCardFromCardsLabel "Scrie un mesaj nou (copie ascunsă)">
-<!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Trimiteți prin poştă electronică">
-<!ENTITY shareCardByEmailFromCardsLabel "Trimiteți prin poştă electronică">
+<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Scrie un mesaj nou (copie ascunsă / bcc)">
+<!ENTITY bccEmailCardFromCardsLabel "Scrie un mesaj nou (copie ascunsă/ bcc)">
+<!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Distribuie prin email">
+<!ENTITY shareCardByEmailFromCardsLabel "Distribuie prin email">
 <!ENTITY categoryLabel "Categorie">
-<!ENTITY findEmailsFromCardsLabel "Găseşte poştă electronică uri legate de acest contact">
-<!ENTITY findEventsFromCardsLabel "Găsiți evenimente din calendar legate de acest contact">
+<!ENTITY findEmailsFromCardsLabel "Găseşte email-uri în legătură cu acest contact">
+<!ENTITY findEventsFromCardsLabel "Găsește evenimente în calendar în legătură cu acest contact">
 <!ENTITY localizeCardFromCardsLabel "Arată pe hartă">
-<!ENTITY openURLCardFromCardsLabel "Deschideți adrese URL">
+<!ENTITY openURLCardFromCardsLabel "Deschide adresele URL">
 <!ENTITY cutCardFromAccountsOrCatsLabel "Taie">
 <!ENTITY cutCardFromCardsLabel "Taie">
 <!ENTITY copyCardFromAccountsOrCatsLabel "Copiază">
 <!ENTITY copyCardFromCardsLabel "Copiază">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Lipeşte">
 <!ENTITY pasteCardFromCardsLabel "Lipeşte">
-<!ENTITY exportCardToFileLabel "Exportați într-un fișier">
-<!ENTITY exportCardToDirLabel "Exportați într-un director">
-<!ENTITY importCardFromFileLabel "Importați contacte dintr-un fișier">
-<!ENTITY importCardFromDirLabel "Importați contacte dintr-un director">
-<!ENTITY renameCatFromAccountsOrCatsLabel "Redenumiți categoria">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Convertiți categoria în listă">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Eliminați categoria">
-<!ENTITY findDuplicatesFromAccountsOrCatsLabel "Găsiți contacte duplicat în carte de adrese curentă">
-<!ENTITY generateFnFromAccountsOrCatsLabel "Generați nume afișate">
-<!ENTITY mergeCardsFromCardsLabel "Îmbinați contactele">
-<!ENTITY duplicateCardFromCardsLabel "Contact dublu">
-<!ENTITY convertListToCategoryFromCardsLabel "Convertiți lista în categorie">
-<!ENTITY editAccountFromAccountsOrCatsLabel "Editați carte de adrese">
-<!ENTITY syncAccountFromAccountsOrCatsLabel "Sincronizați carte de adrese">
-<!ENTITY removeAccountFromAccountsOrCatsLabel "Ștergeți carte de adrese">
+<!ENTITY exportCardToFileLabel "Exportă agenda într-un fișier">
+<!ENTITY exportCardToDirLabel "Exportă agenda într-un director">
+<!ENTITY importCardFromFileLabel "Importă contacte dintr-un fișier">
+<!ENTITY importCardFromDirLabel "Importă contacte dintr-un director">
+<!ENTITY renameCatFromAccountsOrCatsLabel "Redenumește categoria">
+<!ENTITY convertCatFromAccountsOrCatsLabel "Convertește categoria în listă">
+<!ENTITY removeCatFromAccountsOrCatsLabel "Elimină categoria">
+<!ENTITY findDuplicatesFromAccountsOrCatsLabel "Găsește contacte duplicat în agenda curentă">
+<!ENTITY generateFnFromAccountsOrCatsLabel "Generează nume afișate">
+<!ENTITY mergeCardsFromCardsLabel "Îmbină contactele">
+<!ENTITY duplicateCardFromCardsLabel "Dublează contactul">
+<!ENTITY convertListToCategoryFromCardsLabel "Convertește lista în categorie">
+<!ENTITY editAccountFromAccountsOrCatsLabel "Editează agenda">
+<!ENTITY syncAccountFromAccountsOrCatsLabel "Sincronizează agenda">
+<!ENTITY removeAccountFromAccountsOrCatsLabel "Șterge agenda">
 
-<!ENTITY IMPPMenuLabel "Conectează la">
+<!ENTITY IMPPMenuLabel "Mesaj instant">

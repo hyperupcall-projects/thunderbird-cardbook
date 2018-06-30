@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Bendrasis">
 <!ENTITY CardBookTabLabel "Kontaktų kortelė">
-<!ENTITY typesTabLabel "Tipai">
 <!ENTITY IMPPsTabLabel "Interneto pokalbiai">
 <!ENTITY customFieldsTabLabel "Pasirinktiniai laukai">
 <!ENTITY listsTabLabel "Sąrašai">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "S">
 <!ENTITY dateDisplayedFormatLabel "Datos formatas:">
 <!ENTITY dateDisplayedFormatAccesskey "D">
+<!ENTITY preferenceGroupboxLabel "Laukas „PREF“">
+<!ENTITY usePreferenceValueLabel "Naudoti parinkties reikšmę (tik „vCard 4.0“)">
+<!ENTITY usePreferenceValueAccesskey "r">
+<!ENTITY preferenceValueLabel "„PREF“ vertės lauko etiketė">
+<!ENTITY preferenceValueAccesskey "e">
 
-<!ENTITY typesGroupboxLabel "Tipai">
-<!ENTITY typesCategoryAdrLabel "Adresas">
-<!ENTITY typesCategoryAdrAccesskey "A">
-<!ENTITY typesCategoryEmailLabel "Elektroninis paštas">
-<!ENTITY typesCategoryEmailAccesskey "p">
 <!ENTITY typesCategoryImppLabel "Momentinių pranešimų ir dalyvavimo protokolas">
 <!ENTITY typesCategoryImppAccesskey "M">
 <!ENTITY typesCategoryTelLabel "Telefonas">
 <!ENTITY typesCategoryTelAccesskey "f">
-<!ENTITY typesCategoryUrlLabel "Tinklalapis">
-<!ENTITY typesCategoryUrlAccesskey "T">
-<!ENTITY typesCategoryGenderLabel "Lytis">
-<!ENTITY typesCategoryGenderAccesskey "L">
-<!ENTITY typesCodeLabel "Kodas">
-<!ENTITY typesLabelLabel "Etiketė">
 <!ENTITY addTypeLabel "Pridėti">
 <!ENTITY addTypeAccesskey "P">
 <!ENTITY renameTypeLabel "Keisti">
 <!ENTITY renameTypeAccesskey "K">
 <!ENTITY deleteTypeLabel "Pašalinti">
 <!ENTITY deleteTypeAccesskey "š">
-<!ENTITY resetTypeLabel "Atstatyti numatytąjį">
-<!ENTITY resetTypeAccesskey "A">
-<!ENTITY preferenceGroupboxLabel "Laukas „PREF“">
-<!ENTITY usePreferenceValueLabel "Naudoti parinkties reikšmę (tik „vCard 4.0“)">
-<!ENTITY usePreferenceValueAccesskey "r">
-<!ENTITY preferenceValueLabel "„PREF“ vertės lauko etiketė">
-<!ENTITY preferenceValueAccesskey "e">
 
 <!ENTITY IMPPGroupboxWarn "Ši sąranka leidžia vykti internetiniams pokalbiams naudojant numatytą protokolą.">
 <!ENTITY IMPPGroupboxLabel "Internetiniai pokalbiai">

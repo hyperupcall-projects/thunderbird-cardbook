@@ -1,24 +1,24 @@
-<!ENTITY viewResultEditionLabel "Afișați rezultatul">
+<!ENTITY viewResultEditionLabel "Afișează rezultatul">
 <!ENTITY viewResultEditionAccesskey "A">
-<!ENTITY createEditionLabel "Crea">
+<!ENTITY createEditionLabel "Creează">
 <!ENTITY createEditionAccesskey "r">
-<!ENTITY createAndReplaceEditionLabel "Creați și înlocuiți">
+<!ENTITY createAndReplaceEditionLabel "Creează și înlocuiește">
 <!ENTITY createAndReplaceEditionAccesskey "n">
-<!ENTITY saveEditionLabel "Salva">
+<!ENTITY saveEditionLabel "Salvează">
 <!ENTITY saveEditionAccesskey "S">
-<!ENTITY validateEditionLabel "Valida">
+<!ENTITY validateEditionLabel "Validează">
 <!ENTITY validateEditionAccesskey "V">
 <!ENTITY cancelEditionLabel "Anulează">
 <!ENTITY cancelEditionAccesskey "u">
 <!ENTITY closeEditionLabel "Închide">
-<!ENTITY closeEditionAccesskey "Î">
-<!ENTITY buttonAppendToListLabel "Nou">
-<!ENTITY buttonAppendToListAccesskey "N">
+<!ENTITY closeEditionAccesskey "i">
+<!ENTITY buttonAppendToListLabel "Adaugă">
+<!ENTITY buttonAppendToListAccesskey "A">
 <!ENTITY buttonRemoveFromListLabel "Şterge">
 <!ENTITY buttonRemoveFromListAccesskey "g">
-<!ENTITY buttonGuessFromListLabel "Ghici">
+<!ENTITY buttonGuessFromListLabel "Ghicește">
 <!ENTITY buttonGuessFromListAccesskey "G">
-<!ENTITY loadTemplateLabel "Selectați șablonul">
-<!ENTITY loadTemplateAccesskey "ș">
-<!ENTITY saveTemplateLabel "Salvați șablonul">
+<!ENTITY loadTemplateLabel "Selectează șablonul">
+<!ENTITY loadTemplateAccesskey "S">
+<!ENTITY saveTemplateLabel "Salvează șablonul">
 <!ENTITY saveTemplateAccesskey "a">

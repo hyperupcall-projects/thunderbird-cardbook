@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Splošno">
 <!ENTITY CardBookTabLabel "Zavihek CardBook">
-<!ENTITY typesTabLabel "Vrste">
 <!ENTITY IMPPsTabLabel "Int. komunikacija">
 <!ENTITY customFieldsTabLabel "Polja po meri">
 <!ENTITY listsTabLabel "Seznami">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Oblika zapisa datuma:">
 <!ENTITY dateDisplayedFormatAccesskey "z">
+<!ENTITY preferenceGroupboxLabel "Polje PREF">
+<!ENTITY usePreferenceValueLabel "??Use a preference value?? (samo za vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "??p??">
+<!ENTITY preferenceValueLabel "Oznaka polja vrednosti PREF">
+<!ENTITY preferenceValueAccesskey "z">
 
-<!ENTITY typesGroupboxLabel "Vrste">
-<!ENTITY typesCategoryAdrLabel "Naslov">
-<!ENTITY typesCategoryAdrAccesskey "N">
-<!ENTITY typesCategoryEmailLabel "E-pošta">
-<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "M">
 <!ENTITY typesCategoryTelLabel "Tel. številka">
 <!ENTITY typesCategoryTelAccesskey "T">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Spol">
-<!ENTITY typesCategoryGenderAccesskey "S">
-<!ENTITY typesCodeLabel "Koda">
-<!ENTITY typesLabelLabel "Oznaka">
 <!ENTITY addTypeLabel "Dodaj">
 <!ENTITY addTypeAccesskey "D">
 <!ENTITY renameTypeLabel "Uredi">
 <!ENTITY renameTypeAccesskey "U">
 <!ENTITY deleteTypeLabel "Izbriši">
 <!ENTITY deleteTypeAccesskey "b">
-<!ENTITY resetTypeLabel "Obnovi na privzeto">
-<!ENTITY resetTypeAccesskey "O">
-<!ENTITY preferenceGroupboxLabel "Polje PREF">
-<!ENTITY usePreferenceValueLabel "??Use a preference value?? (samo za vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "??p??">
-<!ENTITY preferenceValueLabel "Oznaka polja vrednosti PREF">
-<!ENTITY preferenceValueAccesskey "z">
 
 <!ENTITY IMPPGroupboxWarn "Te nastavitve omogočajo internetno komunikacijo z uporabo namenskega protokola.">
 <!ENTITY IMPPGroupboxLabel "Int. komunikacija">

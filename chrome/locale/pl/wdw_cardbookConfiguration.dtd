@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Ogólne">
 <!ENTITY CardBookTabLabel "Karta CardBook">
-<!ENTITY typesTabLabel "Typy">
 <!ENTITY IMPPsTabLabel "Komunikatory internetowe">
 <!ENTITY customFieldsTabLabel "Własne pola">
 <!ENTITY listsTabLabel "Listy">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Format daty:">
 <!ENTITY dateDisplayedFormatAccesskey "y">
+<!ENTITY preferenceGroupboxLabel "Oznaczenie Podstawowy">
+<!ENTITY usePreferenceValueLabel "Używaj wartości ustawienia (tylko vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "Y">
+<!ENTITY preferenceValueLabel "Etykieta oznaczenia Podstawowy">
+<!ENTITY preferenceValueAccesskey "o">
 
-<!ENTITY typesGroupboxLabel "Typy">
-<!ENTITY typesCategoryAdrLabel "Adres">
-<!ENTITY typesCategoryAdrAccesskey "S">
-<!ENTITY typesCategoryEmailLabel "E-mail">
-<!ENTITY typesCategoryEmailAccesskey "m">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "T">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "R">
-<!ENTITY typesCategoryGenderLabel "Płeć">
-<!ENTITY typesCategoryGenderAccesskey "P">
-<!ENTITY typesCodeLabel "Kod">
-<!ENTITY typesLabelLabel "Etykieta">
 <!ENTITY addTypeLabel "Dodaj">
 <!ENTITY addTypeAccesskey "D">
 <!ENTITY renameTypeLabel "Edytuj">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Usuń">
 <!ENTITY deleteTypeAccesskey "U">
-<!ENTITY resetTypeLabel "Przywróć domyślne">
-<!ENTITY resetTypeAccesskey "Z">
-<!ENTITY preferenceGroupboxLabel "Oznaczenie Podstawowy">
-<!ENTITY usePreferenceValueLabel "Używaj wartości ustawienia (tylko vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "Y">
-<!ENTITY preferenceValueLabel "Etykieta oznaczenia Podstawowy">
-<!ENTITY preferenceValueAccesskey "o">
 
 <!ENTITY IMPPGroupboxWarn "Te ustawienia pozwalają na korzystanie z komunikatorów internetowych przy pomocy odpowiedniego protokołu.">
 <!ENTITY IMPPGroupboxLabel "Komunikatory internetowe">

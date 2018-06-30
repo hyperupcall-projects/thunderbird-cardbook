@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Geral">
 <!ENTITY CardBookTabLabel "CardBook">
-<!ENTITY typesTabLabel "Tipos">
 <!ENTITY IMPPsTabLabel "Endereços de mensagem instantanea">
 <!ENTITY customFieldsTabLabel "Campos customizaveis">
 <!ENTITY listsTabLabel "Listas">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "E">
 <!ENTITY dateDisplayedFormatLabel "Formato de texto da data:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
+<!ENTITY preferenceGroupboxLabel "Campo PREFerido">
+<!ENTITY usePreferenceValueLabel "Usar valor predefinido (só para vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "p">
+<!ENTITY preferenceValueLabel "Etiqueta do campo PREFerido">
+<!ENTITY preferenceValueAccesskey "Q">
 
-<!ENTITY typesGroupboxLabel "Tipos">
-<!ENTITY typesCategoryAdrLabel "Moradas">
-<!ENTITY typesCategoryAdrAccesskey "M">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "L">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefone">
 <!ENTITY typesCategoryTelAccesskey "T">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Género">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "Codigo">
-<!ENTITY typesLabelLabel "Etiqueta">
 <!ENTITY addTypeLabel "Adicionar">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Editar">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Apagar">
 <!ENTITY deleteTypeAccesskey "G">
-<!ENTITY resetTypeLabel "Restaurar para origem">
-<!ENTITY resetTypeAccesskey "R">
-<!ENTITY preferenceGroupboxLabel "Campo PREFerido">
-<!ENTITY usePreferenceValueLabel "Usar valor predefinido (só para vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "p">
-<!ENTITY preferenceValueLabel "Etiqueta do campo PREFerido">
-<!ENTITY preferenceValueAccesskey "Q">
 
 <!ENTITY IMPPGroupboxWarn "Esta configuração permite abrir uma mensagem instantanea usando o protocolo seleccionado.">
 <!ENTITY IMPPGroupboxLabel "Endereços de mensagem instantanea">

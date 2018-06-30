@@ -1,60 +1,60 @@
-<!ENTITY wizard.title "Adăugați o nouă carte de adrese">
-<!ENTITY wizard.label "Adăugați o nouă carte de adrese">
+<!ENTITY wizard.title "Adăugă o agendă nouă">
+<!ENTITY wizard.label "Adăugă o agendă nouă">
 
-<!ENTITY welcomePage.wizard.description "Bine ati venit!">
-<!ENTITY welcomePage.description "Se pare că este prima dată când utilizați Contacte, așa că vom încerca să importem contactele din agenda telefonică standard Thunderbird în Contacte.">
+<!ENTITY welcomePage.wizard.description "Bine ai venit!">
+<!ENTITY welcomePage.description "Se pare că este prima dată când utilizezi CardBook, așa că vom încerca să importăm contactele din agenda standard Thunderbird în CardBook.">
 
-<!ENTITY initialPage.wizard.description "Locația pentru noul carte de adrese.">
-<!ENTITY initialPage.description "Este carte de adrese locală sau la distanță?">
+<!ENTITY initialPage.wizard.description "Locația pentru agenda nouă.">
+<!ENTITY initialPage.description "Locație agendă nouă">
 <!ENTITY initialPage.computer.label "Locală">
 <!ENTITY initialPage.network.label "La distanță">
-<!ENTITY initialPage.standard.label "Importați cărți de adrese standard din Thunderbird">
-<!ENTITY initialPage.search.label "Căutați utilizând cărți de adrese existente">
+<!ENTITY initialPage.standard.label "Importă agendele standard din Thunderbird">
+<!ENTITY initialPage.search.label "Căută în agendele existente">
 
-<!ENTITY localPage.wizard.description "Tipul și locația noului carte de adrese locală.">
-<!ENTITY localPage.type.description "Care este tipul carte de adresei ta locale?">
+<!ENTITY localPage.wizard.description "Tipul și locația agendei locale nouă.">
+<!ENTITY localPage.type.description "Tipul agendei locale:">
 <!ENTITY localPage.type.label "Tip">
-<!ENTITY localPage.createDB.label "Creați o nouă carte de adrese">
-<!ENTITY localPage.createDirectory.label "Creați o nouă carte de adrese (director)">
-<!ENTITY localPage.createFile.label "Creați o nouă carte de adrese (fişier)">
-<!ENTITY localPage.openDirectory.label "Deschideți o carte de adrese existentă (director)">
-<!ENTITY localPage.openFile.label "Deschideți o carte de adrese existentă (fişier)">
+<!ENTITY localPage.createDB.label "Creează o agendă nouă">
+<!ENTITY localPage.createDirectory.label "Creează o agendă nouă (director)">
+<!ENTITY localPage.createFile.label "Creează o agendă nouă (fişier)">
+<!ENTITY localPage.openDirectory.label "Deschide o agendă existentă (director)">
+<!ENTITY localPage.openFile.label "Deschide o agendă existentă (fişier)">
 <!ENTITY localPage.uri.label "Director sau fișier">
-<!ENTITY localPage.uri.description "Alegeți locația noului carte de adrese locală. Dacă creați un fișier nou, specificați .vcf ca extensie de fișier.">
+<!ENTITY localPage.uri.description "Alege locația pentru noua agendă locală. Dacă creezi un fișier nou, specifică .vcf ca extensie de fișier.">
 <!ENTITY localPage.uributton.label "Răsfoiește">
 
-<!ENTITY remotePage.wizard.description "Tipul și locația noului carte de adrese de la distanță.">
-<!ENTITY remotePage.description "Care este tipul carte de adresei de la distanță? (Atenție: Google nu se conformează standardului vCard)">
+<!ENTITY remotePage.wizard.description "Tipul și locația agendei la distanță nouă.">
+<!ENTITY remotePage.description "Care este tipul agendei la distanță? (Atenție: Google nu se conformează standardului vCard)">
 <!ENTITY remotePage.type.label "Tip">
 <!ENTITY remotePage.carddav.label "CardDAV">
 <!ENTITY remotePage.google.label "Google">
 <!ENTITY remotePage.apple.label "Apple">
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Conexiune">
-<!ENTITY remotePage.url.description "For a CardDAV type, enter the URL of the remote address card. Puteți încerca să utilizați o adresă URL parțială (de exemplu : http(s)://carddav.exemplu.org.ro). For a Google Address Book, do not specify this field.">
+<!ENTITY remotePage.url.description "Pentru agenda de tip CardDAV, introdu adresa URL a agendei la distanță. Poți încerca să utilizezi o adresă URL parțială (de exemplu : http(s)://carddav.exemplu.org). Pentru o agendă Google, nu introduce acest câmp.">
 <!ENTITY remotePage.url.label "Adresa URL">
-<!ENTITY remotePage.credentials.description "Introduceți acreditările pentru accesarea carte de adresei dvs. For a Google Address Book, your username should be your Google email.">
-<!ENTITY remotePage.validatebutton.label "Valida">
+<!ENTITY remotePage.credentials.description "Introdu acreditările pentru accesarea agendei tale. Pentru o agendă Google, numele de utilizator ar trebui să fie adresa de email Google.">
+<!ENTITY remotePage.validatebutton.label "Validează">
 
-<!ENTITY locationSearchPage.wizard.description "Definirea căutărilor salvate">
-<!ENTITY locationSearchPage.label "Căutări salvate">
+<!ENTITY locationSearchPage.wizard.description "Definirea căutării salvate">
+<!ENTITY locationSearchPage.label "Căutare salvată">
 
 <!ENTITY googleOauthPage.wizard.description "Autentificare Google">
 
-<!ENTITY namePage.wizard.description "Proprietăți carte de adrese">
+<!ENTITY namePage.wizard.description "Proprietăți agendă">
 <!ENTITY namePage.selected.label "Selectat">
 <!ENTITY namePage.name.label "Nume">
 <!ENTITY namePage.color.label "Culoare">
-<!ENTITY namePage.urnuuid.label "Utilizați urn:uuid">
-<!ENTITY namePage.readonly.label "Mod numai pentru citire">
+<!ENTITY namePage.urnuuid.label "Utilizează urn:uuid">
+<!ENTITY namePage.readonly.label "Mod numai citire">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
-<!ENTITY namesPage.wizard.description "Proprietăți cărți de adrese">
-<!ENTITY namesPage.name.label "Numele">
-<!ENTITY namesPage.name.description "Au fost descoperite mai multe cărți de adrese. Alegeți cărțile de adrese pe care doriți să le deschideți și numele acestora :">
+<!ENTITY namesPage.wizard.description "Proprietăți agendă">
+<!ENTITY namesPage.name.label "Nume">
+<!ENTITY namesPage.name.description "Au fost descoperite mai multe agende. Alege agendele pe care dorești să le deschizi și numele lor :">
 
-<!ENTITY finishPage.wizard.description "Carte cu adrese este configurată">
-<!ENTITY finishPage.description "Noua dvs. carte de adrese a fost configurată cu succes.">
+<!ENTITY finishPage.wizard.description "Agendă configurată">
+<!ENTITY finishPage.description "Noua ta agendă a fost configurată cu succes.">
 
-<!ENTITY finishsPage.wizard.description "Carte cu adrese este configurată">
-<!ENTITY finishsPage.description "Noua dvs. carte de adrese a fost configurată cu succes.">
+<!ENTITY finishsPage.wizard.description "Agende configurate">
+<!ENTITY finishsPage.description "Noile tale agende au fost configurate cu succes.">

@@ -1,77 +1,76 @@
 <!ENTITY generalTabLabel "General">
-<!ENTITY CardBookTabLabel "Filă Contacte">
-<!ENTITY typesTabLabel "Tipuri">
-<!ENTITY IMPPsTabLabel "Comunicatii pe Internet">
-<!ENTITY customFieldsTabLabel "Câmpuri customizate">
+<!ENTITY CardBookTabLabel "Filă CardBook">
+<!ENTITY IMPPsTabLabel "Comunicații">
+<!ENTITY customFieldsTabLabel "Câmpuri personalizate">
 <!ENTITY listsTabLabel "Liste">
 <!ENTITY syncTabLabel "Sincronizare">
-<!ENTITY emailTabLabel "Poştă electronică">
+<!ENTITY emailTabLabel "Email">
 <!ENTITY birthdaylistTabLabel "Aniversare">
-<!ENTITY synclistTabLabel "Aniversarea Memento">
+<!ENTITY synclistTabLabel "Memento aniversare">
 
-<!ENTITY integrationGroupboxLabel "Integrarea în Thunderbird">
-<!ENTITY autocompletionLabel "Completarea automată a adreselor de poştă electronică adresă">
+<!ENTITY integrationGroupboxLabel "Integrare în Thunderbird">
+<!ENTITY autocompletionLabel "Completare automată a adreselor de email">
 <!ENTITY autocompletionAccesskey "o">
-<!ENTITY autocompletionTooltip "Extinde completarea automată standard a contactelor în cărți de adrese Thunderbird cu o completare automată a Contacte în cărți de adrese de contacte.">
-<!ENTITY autocompleteSortByPopularityLabel "Sortați adresele de poştă electronică adrese după popularitate">
+<!ENTITY autocompletionTooltip "Extinde completarea automată standard a contactelor din agendele Thunderbird cu o completare automată a contactelor din agendele CardBook.">
+<!ENTITY autocompleteSortByPopularityLabel "Sortează adresele de email după popularitate">
 <!ENTITY autocompleteSortByPopularityAccesskey "p">
-<!ENTITY autocompleteProposeConcatEmailsLabel "Sugerați poştă electronică uri concatenate pentru fiecare contact">
-<!ENTITY autocompleteProposeConcatEmailsAccesskey "c">
-<!ENTITY autocompleteShowAddressbookLabel "Afișați numele carte de adrese">
-<!ENTITY autocompleteShowAddressbookAccesskey "A">
-<!ENTITY autocompleteWithColorLabel "Utilizați culoarea carte de adresei">
+<!ENTITY autocompleteProposeConcatEmailsLabel "Sugerează email-uri concatenate pentru fiecare contact">
+<!ENTITY autocompleteProposeConcatEmailsAccesskey "m">
+<!ENTITY autocompleteShowAddressbookLabel "Afișează numele agendei">
+<!ENTITY autocompleteShowAddressbookAccesskey "n">
+<!ENTITY autocompleteWithColorLabel "Utilizează culoarea agendei">
 <!ENTITY autocompleteWithColorAccesskey "c">
-<!ENTITY autocompleteRestrictSearchLabel "Restricționați câmpurile de căutare">
+<!ENTITY autocompleteRestrictSearchLabel "Restricționează câmpurile de căutare">
 <!ENTITY autocompleteRestrictSearchAccesskey "R">
-<!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "Editare">
+<!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "Editează">
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "E">
-<!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "Desemnează ca implicit">
-<!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "D">
-<!ENTITY useColorLabel "Utilizați culoarea cărții de adrese pentru:">
-<!ENTITY useColorBackgroundLabel "Culoare de fundal">
+<!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "Resetează">
+<!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "z">
+<!ENTITY useColorLabel "Utilizează culoarea agendei pentru:">
+<!ENTITY useColorBackgroundLabel "Fundal">
 <!ENTITY useColorBackgroundAccesskey "f">
-<!ENTITY useColorTextLabel "Culoarea textului">
+<!ENTITY useColorTextLabel "Text">
 <!ENTITY useColorTextAccesskey "t">
 <!ENTITY exclusiveLabel "Sursă unică pentru contacte">
 <!ENTITY exclusiveAccesskey "u">
-<!ENTITY exclusiveTooltip "Dacă este dezactivată, această opțiune permite preluarea contactelor din carte de adrese standard Thunderbird pentru stelele galbene, pentru afișarea numelui de e-mail și pentru completarea automată a poştă electronicăului.">
-<!ENTITY accountsRestrictionsLabel "Restricții de cont poștal">
+<!ENTITY exclusiveTooltip "Dacă este dezactivată, această opțiune permite preluarea contactelor în agenda standard Thunderbird pentru stelele galbene, pentru afișarea numelui afisat al email-ului și pentru completarea automată a adresei de email.">
+<!ENTITY accountsRestrictionsLabel "Restricții cont de email">
 <!ENTITY accountsRestrictionsEnabledLabel "Activat">
-<!ENTITY accountsRestrictionsMailNameLabel "Contul de corespondență">
-<!ENTITY accountsRestrictionsABNameLabel "Carte de adrese">
+<!ENTITY accountsRestrictionsMailNameLabel "Cont de email">
+<!ENTITY accountsRestrictionsABNameLabel "Agendă">
 <!ENTITY accountsRestrictionsCatNameLabel "Categorie">
 <!ENTITY accountsRestrictionsIncludeNameLabel "Tip">
-<!ENTITY addRestrictionLabel "Nou">
-<!ENTITY addRestrictionAccesskey "N">
-<!ENTITY renameRestrictionLabel "Editare">
+<!ENTITY addRestrictionLabel "Adaugă">
+<!ENTITY addRestrictionAccesskey "A">
+<!ENTITY renameRestrictionLabel "Editează">
 <!ENTITY renameRestrictionAccesskey "E">
 <!ENTITY deleteRestrictionLabel "Şterge">
 <!ENTITY deleteRestrictionAccesskey "g">
-<!ENTITY emailsCollectionLabel "Collect e-mail outputs">
-<!ENTITY emailsCollectionTooltip "Extends standard e-mail address collection from Thunderbird. Dacă această opțiune este activată, poştă electronică adrese care nu sunt prezente în agenda de contacte vor fi adăugate în agendele de adrese selectate.">
+<!ENTITY emailsCollectionLabel "Colectare adrese de email la expediere">
+<!ENTITY emailsCollectionTooltip "Extinde colectarea Thunderbird standard a adreselor de email. Dacă această opțiune este activată, adresele de email care nu sunt prezente în agenda CardBook vor fi adăugate în agendele selectate.">
 <!ENTITY emailsCollectionEnabledLabel "Activat">
-<!ENTITY emailsCollectionMailNameLabel "Contul de corespondență">
-<!ENTITY emailsCollectionABNameLabel "Carte de adrese">
+<!ENTITY emailsCollectionMailNameLabel "Cont de email">
+<!ENTITY emailsCollectionABNameLabel "Agendă">
 <!ENTITY emailsCollectionCatNameLabel "Categorie">
-<!ENTITY addEmailsCollectionLabel "Nou">
-<!ENTITY addEmailsCollectionAccesskey "N">
-<!ENTITY renameEmailsCollectionLabel "Editare">
+<!ENTITY addEmailsCollectionLabel "Adaugă">
+<!ENTITY addEmailsCollectionAccesskey "A">
+<!ENTITY renameEmailsCollectionLabel "Editează">
 <!ENTITY renameEmailsCollectionAccesskey "E">
 <!ENTITY deleteEmailsCollectionLabel "Şterge">
 <!ENTITY deleteEmailsCollectionAccesskey "g">
-<!ENTITY logGroupboxLabel "Log">
-<!ENTITY debugModeLabel "Modul de depanare">
+<!ENTITY logGroupboxLabel "Registru evenimente">
+<!ENTITY debugModeLabel "Mod de depanare">
 <!ENTITY debugModeAccesskey "d">
-<!ENTITY debugModeTooltip "Activați modul de depanare pentru înregistrarea extinsă.">
-<!ENTITY statusInformationLineNumberLabel "Numărul de linii păstrate în fișierul jurnal">
+<!ENTITY debugModeTooltip "Activează modul de depanare pentru înregistrarea extinsă a evenimentelor.">
+<!ENTITY statusInformationLineNumberLabel "Numărul de linii păstrate în fișierul registru">
 <!ENTITY statusInformationLineNumberAccesskey "p">
 
-<!ENTITY tabsEditingGroupboxLabel "Afișați filele">
+<!ENTITY tabsEditingGroupboxLabel "File afișate">
 <!ENTITY noteTabLabel "Notițe">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Listă">
 <!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "Poştă popularitate">
+<!ENTITY mailPopularityTabLabel "Popularitate email">
 <!ENTITY mailPopularityTabAccesskey "P">
 <!ENTITY technicalTabLabel "Tehnic">
 <!ENTITY technicalTabAccesskey "T">
@@ -79,19 +78,19 @@
 <!ENTITY vCardTabAccesskey "v">
 <!ENTITY advancedTabLabel "Avansat">
 <!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "Harta cu:">
+<!ENTITY localizeEditingGroupboxLabel "Afișează pe harta cu:">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
-<!ENTITY localizeEngineOpenStreetMapAccesskey "D">
+<!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Hărți Google">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Hărți Bing">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Deschideți legături externe:">
-<!ENTITY localizeTargetInLabel "În interiorul Thunderbird">
+<!ENTITY localizeTargetLabel "Deschide legăturile externe:">
+<!ENTITY localizeTargetInLabel "În interiorul Thunderbird-lui">
 <!ENTITY localizeTargetInAccesskey "i">
-<!ENTITY localizeTargetOutLabel "Afară de Thunderbird">
-<!ENTITY localizeTargetOutAccesskey "A">
-<!ENTITY showNameAsLabel "Afișați numele ca">
+<!ENTITY localizeTargetOutLabel "În exteriorul Thunderbird-lui">
+<!ENTITY localizeTargetOutAccesskey "U">
+<!ENTITY showNameAsLabel "Afișează numele ca">
 <!ENTITY showNameAsLFLabel "Nume de familie Prenume">
 <!ENTITY showNameAsLFAccesskey "f">
 <!ENTITY showNameAsLFCommaLabel "Nume de familie, Prenume">
@@ -100,173 +99,160 @@
 <!ENTITY showNameAsFLAccesskey "P">
 <!ENTITY showNameAsDSPLabel "Numele afișat">
 <!ENTITY showNameAsDSPAccesskey "N">
-<!ENTITY adrLabelExplanation "Este posibil să personalizați modul în care Contacte formatează adresele sale. Această formulă constă în blocuri închise de „()”. În aceste blocuri, există două părți delimitate de „|”. Prima parte se aplică atunci când termenul implicat, de exemplu {{1}}, nu este nul, a doua parte se aplică atunci când termenul implicat este nul.">
-<!ENTITY adrFormulaLabel "Formula formulei de adrese">
+<!ENTITY adrLabelExplanation "Este posibil să personalizați modul în care CardBook formatează adresele sale. Această formulă constă în blocuri închise de „()”. În aceste blocuri, există două părți delimitate de „|”. Prima parte se aplică atunci când termenul implicat, de exemplu {{1}}, nu este nul, a doua parte se aplică atunci când termenul implicat este nul.">
+<!ENTITY adrFormulaLabel "Formula pentru formatul adresei">
 <!ENTITY adrFormulaAccesskey "r">
-<!ENTITY resetAdrFormulaLabel "Desemnează ca implicit">
-<!ENTITY resetAdrFormulaAccesskey "D">
+<!ENTITY resetAdrFormulaLabel "Resetează">
+<!ENTITY resetAdrFormulaAccesskey "z">
 <!ENTITY miscEditingGroupboxLabel "Diverse">
-<!ENTITY preferEmailEditionLabel "Dublu click pe o persoană de contact editează în loc de poştă electronică-l">
+<!ENTITY preferEmailEditionLabel "Dublu click pe un contact îl editează în loc îi timită email">
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Formatul datei:">
 <!ENTITY dateDisplayedFormatAccesskey "F">
+<!ENTITY preferenceGroupboxLabel "Preferința câmpului">
+<!ENTITY usePreferenceValueLabel "Utilizați o valoare de preferință (numai pentru vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "p">
+<!ENTITY preferenceValueLabel "Eticheta câmpului valoare de preferință">
+<!ENTITY preferenceValueAccesskey "v">
 
-<!ENTITY typesGroupboxLabel "Tipuri">
-<!ENTITY typesCategoryAdrLabel "Adresă">
-<!ENTITY typesCategoryAdrAccesskey "A">
-<!ENTITY typesCategoryEmailLabel "Poştă electronică">
-<!ENTITY typesCategoryEmailAccesskey "e">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "T">
-<!ENTITY typesCategoryUrlLabel "Adresa URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Gen">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "Cod">
-<!ENTITY typesLabelLabel "Eticheta">
-<!ENTITY addTypeLabel "Nou">
-<!ENTITY addTypeAccesskey "N">
-<!ENTITY renameTypeLabel "Editare">
+<!ENTITY addTypeLabel "Adaugă">
+<!ENTITY addTypeAccesskey "A">
+<!ENTITY renameTypeLabel "Editează">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Şterge">
 <!ENTITY deleteTypeAccesskey "g">
-<!ENTITY resetTypeLabel "Desemnează ca implicit">
-<!ENTITY resetTypeAccesskey "D">
-<!ENTITY preferenceGroupboxLabel "Preferința câmpului">
-<!ENTITY usePreferenceValueLabel "Utilizați o valoare de preferință (numai pentru vCard 4,0)">
-<!ENTITY usePreferenceValueAccesskey "p">
-<!ENTITY preferenceValueLabel "Eticheta câmpului de valoare preferință">
-<!ENTITY preferenceValueAccesskey "v">
 
-<!ENTITY IMPPGroupboxWarn "Această configurare permite comunicațiilor pe Internet utilizând protocolul dorit.">
-<!ENTITY IMPPGroupboxLabel "Comunicatii pe Internet">
-<!ENTITY preferIMPPPrefLabel "Preferă comunicațiile prin Internet marcate cu ">
+<!ENTITY IMPPGroupboxWarn "Această configurare permite comunicații pe Internet utilizând protocolul dorit.">
+<!ENTITY IMPPGroupboxLabel "Comunicații pe Internet">
+<!ENTITY preferIMPPPrefLabel "Preferă comunicațiile pe Internet marcate cu ">
 <!ENTITY preferIMPPPrefAccesskey "P">
 <!ENTITY preferIMPPPrefWarn "Dacă nu este marcată nici o adresă, se propune o conexiune pentru toate adresele contactului.">
 <!ENTITY IMPPCodeLabel "Cod">
-<!ENTITY IMPPLabelLabel "Eticheta">
+<!ENTITY IMPPLabelLabel "Etichetă">
 <!ENTITY IMPPProtocolLabel "Protocol">
-<!ENTITY addIMPPLabel "Nou">
-<!ENTITY addIMPPAccesskey "N">
-<!ENTITY renameIMPPLabel "Editare">
+<!ENTITY addIMPPLabel "Adaugă">
+<!ENTITY addIMPPAccesskey "A">
+<!ENTITY renameIMPPLabel "Editează">
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "Şterge">
 <!ENTITY deleteIMPPAccesskey "g">
 
 <!ENTITY customFieldRankLabel "Rang">
-<!ENTITY customFieldCodeLabel "Numele domeniului">
-<!ENTITY customFieldLabelLabel "Câmp de etichetă">
-<!ENTITY customFieldsPersTitleLabel "Informatii personale">
+<!ENTITY customFieldCodeLabel "Nume câmp">
+<!ENTITY customFieldLabelLabel "Etichetă câmp">
+<!ENTITY customFieldsPersTitleLabel "Informații personale">
 <!ENTITY customFieldsPersTitleAccesskey "p">
 <!ENTITY customFieldsOrgTitleLabel "Informații profesionale">
-<!ENTITY customFieldsOrgTitleAccesskey "o">
-<!ENTITY addCustomFieldsLabel "Nou">
-<!ENTITY addCustomFieldsAccesskey "N">
-<!ENTITY renameCustomFieldsLabel "Editare">
+<!ENTITY customFieldsOrgTitleAccesskey "r">
+<!ENTITY addCustomFieldsLabel "Adaugă">
+<!ENTITY addCustomFieldsAccesskey "A">
+<!ENTITY renameCustomFieldsLabel "Editează">
 <!ENTITY renameCustomFieldsAccesskey "E">
 <!ENTITY deleteCustomFieldsLabel "Şterge">
 <!ENTITY deleteCustomFieldsAccesskey "g">
 
-<!ENTITY orgWarn "Câmpul ORG poate conține o valoare de text structurată care constă din componente separate prin caracterul PUNCT ŞI VIRGULĂ (de exemplu : CompaniaDvs;DerviciulDvs;DepartamentulDvs).Câmpurile de mai jos descriu etichetele componente ale acestei structuri.">
+<!ENTITY orgWarn "Câmpul ORG poate conține o valoare de text structurată care constă din componente separate prin caracterul PUNCT ŞI VIRGULĂ (de exemplu: companiaDvs;serviciulDvs;departamentulDvs). Câmpurile de mai jos descriu etichetele componente ale acestei structuri.">
 
-<!ENTITY listPanelLabel "Dacă serverul dvs. nu acceptă categorii (cum ar fi Google, Apple, Zimbra, etcetera), listele sunt o modalitate bună de a trimite e-mailuri către grupuri. VCard 3,0 nu suportă liste în mod nativ, dar acest lucru se poate realiza cu câmpuri personalizate, deci dacă doriți să utilizați liste în vCard 3,0, trebuie să definiți aceste câmpuri.">
+<!ENTITY listPanelLabel "Dacă serverul tău nu acceptă categorii (cum ar fi Google, Apple, Zimbra, etc…), listele sunt o modalitate bună de a trimite email-uri către grupuri. VCard 3.0 nu suportă liste în mod nativ, dar acest lucru poate fi realizat cu ajutorul câmpurilor personalizate, deci dacă dorești să utilizezi liste în vCard 3.0, trebuie să definești aceste câmpuri.">
 <!ENTITY listGroupboxLabel "Câmpuri personalizate pentru liste">
-<!ENTITY kindCustomLabel "Fel">
-<!ENTITY kindCustomAccesskey "F">
+<!ENTITY kindCustomLabel "Tip">
+<!ENTITY kindCustomAccesskey "T">
 <!ENTITY memberCustomLabel "Membru">
 <!ENTITY memberCustomAccesskey "M">
-<!ENTITY resetListLabel "Desemnează ca implicit">
-<!ENTITY resetListAccesskey "D">
+<!ENTITY resetListLabel "Resetează">
+<!ENTITY resetListAccesskey "z">
 
 <!ENTITY syncGroupboxLabel "Sincronizare">
-<!ENTITY syncWarn "Sincronizarea vă propagă modificările la un server de la distanță și modificările serverului către dvs.">
-<!ENTITY initialSyncLabel "Rulați sincronizarea la pornirea Thunderbird">
+<!ENTITY syncWarn "Sincronizarea propagă modificările tale către un server la distanță și modificările de pe server către tine.">
+<!ENTITY initialSyncLabel "Rulează sincronizarea la pornirea Thunderbird">
 <!ENTITY initialSyncAccesskey "R">
-<!ENTITY initialSyncDelayLabel "Sincronizare întârziere (secunde)">
+<!ENTITY initialSyncDelayLabel "Întârzierea inițială a sincronizării (secunde)">
 <!ENTITY initialSyncDelayAccesskey "z">
-<!ENTITY solveConflictsLabel "Dacă un contact a fost actualizat atât pe server, cât și pe plan local:">
-<!ENTITY solveConflictsLocalLabel "Preferați modificarea locală">
+<!ENTITY solveConflictsLabel "Dacă un contact a fost actualizat atât pe server, cât și local:">
+<!ENTITY solveConflictsLocalLabel "Preferă modificarea locală">
 <!ENTITY solveConflictsLocalAccesskey "l">
-<!ENTITY solveConflictsRemoteLabel "Preferă modificarea serverului">
+<!ENTITY solveConflictsRemoteLabel "Preferă modificarea de pe server">
 <!ENTITY solveConflictsRemoteAccesskey "s">
-<!ENTITY solveConflictsUserLabel "Întrebați utilizatorul">
-<!ENTITY solveConflictsUserAccesskey "Î">
+<!ENTITY solveConflictsUserLabel "Întrebă utilizatorul">
+<!ENTITY solveConflictsUserAccesskey "a">
 <!ENTITY maxModifsPushedLabel "Numărul maxim de modificări transmise pe sincronizare">
-<!ENTITY maxModifsPushedAccesskey "N">
+<!ENTITY maxModifsPushedAccesskey "m">
 <!ENTITY requestsGroupboxLabel "Cereri">
-<!ENTITY requestsTimeoutLabel "Pauză (secunde)">
-<!ENTITY requestsTimeoutAccesskey "P">
-<!ENTITY multigetLabel "Pentru solicitările OBȚINE, contacte de grup prin">
-<!ENTITY multigetAccesskey "O">
-<!ENTITY discoveryGroupboxLabel "Descoperirea cărților de adrese">
-<!ENTITY discoveryWarn "La fiecare sincronizare, se va verifica adresele URL de mai jos pentru a căuta cărți de adrese noi sau șterse">
+<!ENTITY requestsTimeoutLabel "Timp de așteptare (secunde)">
+<!ENTITY requestsTimeoutAccesskey "T">
+<!ENTITY multigetLabel "Pentru solicitările GET, cere contactele în grupuri de ">
+<!ENTITY multigetAccesskey "G">
+<!ENTITY discoveryGroupboxLabel "Descoperirea agendelor">
+<!ENTITY discoveryWarn "La fiecare sincronizare, se vor verifica adresele URL de mai jos pentru a căuta agende noi sau șterse">
 <!ENTITY discoveryAccountsGroupboxLabel "Conturi">
 <!ENTITY advancedSyncGroupboxLabel "Proprietăți avansate">
-<!ENTITY decodeReportLabel "Decodează adresele URL pentru solicitările RAPORT">
+<!ENTITY decodeReportLabel "Decodează adresele URL pentru solicitările REPORT">
 <!ENTITY decodeReportAccesskey "D">
 
-<!ENTITY miscEmailGroupboxLabel "Trimiterea de poştă electronică uri">
-<!ENTITY preferEmailPrefLabel "Prefer poştă electronică adrese marcate cu ">
+<!ENTITY miscEmailGroupboxLabel "Trimitere email-uri">
+<!ENTITY preferEmailPrefLabel "Preferă adresele de email marcate cu ">
 <!ENTITY preferEmailPrefAccesskey "P">
 <!ENTITY preferEmailPrefWarn "Dacă nu este marcată nici o adresă, mesajul este trimis la toate adresele contactului.">
-<!ENTITY warnEmptyEmailsLabel "Avertizați mă când încerc să trimiteți prin poştă electronică persoane de contact fără o poştă electronică adresă">
+<!ENTITY warnEmptyEmailsLabel "Avertizează-mă când încerc să trimit email către un contact fără adresă de email">
 <!ENTITY warnEmptyEmailsAccesskey "A">
-<!ENTITY useOnlyEmailLabel "Utilizați numai poştă electronică adrese fără numele lor de afișare">
-<!ENTITY useOnlyEmailAccesskey "ă">
-<!ENTITY attachVCardWarn "Pentru a adăuga automat o vCard la poştă electronică le dvs., selectaţi o vCard pentru fiecare cont de poştă electronică.">
-<!ENTITY attachVCardGroupboxLabel "Alăturați-vă unei vCard-uri">
+<!ENTITY useOnlyEmailLabel "Utilizează numai adresele de email, fără numele lor de afișare">
+<!ENTITY useOnlyEmailAccesskey "U">
+<!ENTITY attachVCardWarn "Pentru a adăuga automat un vCard la email-urile tale, selectează cate un vCard pentru fiecare cont de email. Dacă înregistrarea este activată, CardBook va atașa acest vCard fiecărui email trimis din acest cont.">
+<!ENTITY attachVCardGroupboxLabel "Adăugare vCard la email-uri">
 <!ENTITY accountsVCardsEnabledLabel "Activat">
-<!ENTITY accountsVCardsMailLabel "Contul de corespondență">
-<!ENTITY accountsVCardsABNameLabel "Carte de adrese">
-<!ENTITY accountsVCardsFileNameLabel "Fisier atasat">
+<!ENTITY accountsVCardsMailLabel "Cont de email">
+<!ENTITY accountsVCardsABNameLabel "Agendă">
+<!ENTITY accountsVCardsFileNameLabel "Fișier atasat">
 <!ENTITY accountsVCardsFnLabel "Contact">
-<!ENTITY addVCardLabel "Nou">
-<!ENTITY addVCardAccesskey "N">
-<!ENTITY renameVCardLabel "Editare">
+<!ENTITY addVCardLabel "Adaugă">
+<!ENTITY addVCardAccesskey "A">
+<!ENTITY renameVCardLabel "Editează">
 <!ENTITY renameVCardAccesskey "E">
 <!ENTITY deleteVCardLabel "Şterge">
 <!ENTITY deleteVCardAccesskey "g">
 
-<!ENTITY birthdayListWarn "Aniversările sunt căutate doar în Contacte carte de adrese. Formatele de date aniversare sunt configurate în proprietățile agendei de adrese.">
-<!ENTITY addressBooksGroupboxLabel "Cărți de adrese">
+<!ENTITY birthdayListWarn "Aniversările sunt căutate doar în agendele CardBook. Formatele pentru datele aniversare sunt configurate în proprietățile agendei.">
+<!ENTITY addressBooksGroupboxLabel "Agende">
 <!ENTITY calendarsGroupboxLabel "Calendare">
 <!ENTITY searchGroupboxLabel "Căutare">
-<!ENTITY searchInNoteLabel "Căutați aniversarea evenimentului în câmpul de notițe">
-<!ENTITY searchInNoteTooltip1 "Adăugați astfel de linii în câmpul notițe (separator ar trebui să fie: și formatul datei ar trebui să fie cel definit pentru carte de adrese) :">
+<!ENTITY searchInNoteLabel "Căută aniversările evenimentului în câmpul de Notițe">
+<!ENTITY searchInNoteTooltip1 "Adăugă astfel de linii în câmpul Notițe (separatorul ar trebui să fie : și formatul datei ar trebui să fie cel definit pentru agengă) :">
 <!ENTITY searchInNoteTooltip2 "Eveniment:Descriere:ZZ.LL.AAAA">
-<!ENTITY searchInNoteAccesskey "E">
+<!ENTITY searchInNoteAccesskey "C">
 
 <!ENTITY remindersTabLabel "Mementouri">
-<!ENTITY remindViaPopupWindowGroupboxLabel "Amintiți-vă prin fereastra pop-up">
-<!ENTITY numberOfDaysForSearchingLabel "Numărul de zile pentru verificarea aniversărilor pentru">
+<!ENTITY remindViaPopupWindowGroupboxLabel "Reamintire prin fereastră pop-up">
+<!ENTITY numberOfDaysForSearchingLabel "Numărul de zile pentru verificarea aniversărilor">
 <!ENTITY numberOfDaysForSearchingAccesskey "N">
-<!ENTITY showPopupOnStartupLabel "Afișați fereastra pop-up la pornire">
+<!ENTITY showPopupOnStartupLabel "Afișează pop-up la pornire">
 <!ENTITY showPopupOnStartupAccesskey "A">
-<!ENTITY showPeriodicPopupLabel "Afișați pop-up zilnic">
+<!ENTITY showPeriodicPopupLabel "Afișează pop-up zilnic">
 <!ENTITY showPeriodicPopupAccesskey "z">
-<!ENTITY periodicPopupTimeLabel "Afișați ora (oo:mm)">
+<!ENTITY periodicPopupTimeLabel "Afișează la ora (oo:mm)">
 <!ENTITY periodicPopupTimeAccesskey "i">
-<!ENTITY showPopupEvenIfNoBirthdayLabel "Afișați fereastra pop-up atunci când lista aniversărilor este goală">
+<!ENTITY showPopupEvenIfNoBirthdayLabel "Afișează pop-up atunci când lista aniversărilor este goală">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "g">
-<!ENTITY remindViaLightningGroupboxLabel "Reamintiți prin extensia Thunderbird Lightning Calendar">
+<!ENTITY remindViaLightningGroupboxLabel "Reamintire prin extensia Thunderbird Lightning Calendar">
 <!ENTITY numberOfDaysForWritingLabel "Numărul de zile pentru a scrie aniversări">
 <!ENTITY numberOfDaysForWritingAccesskey "s">
-<!ENTITY syncWithLightningOnStartupLabel "Sincronizați cu Lightning la pornire">
+<!ENTITY syncWithLightningOnStartupLabel "Sincronizează cu Lightning la pornire">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Titlul pentru evenimentul din calendar">
-<!ENTITY calendarEntryTitleTooltip "Titlul șablonului pentru evenimentul din calendar. Ar trebui să conțină doi substituenți &#37;S, respectiv înlocuiți cu numele și vârsta. Dacă câmpul este gol, se utilizează un mesaj standard.">
+<!ENTITY calendarEntryTitleTooltip "Titlul șablonului pentru evenimentul din calendar. Ar trebui să conțină doi substituenți &#37;S, respectiv înlocuiți de nume și vârstă. Dacă acest câmp este gol, se utilizează un mesaj standard.">
 <!ENTITY calendarEntryTitleAccesskey "T">
-<!ENTITY resetCalendarEntryTitleButtonLabel "Desemnează ca implicit">
-<!ENTITY resetCalendarEntryTitleButtonAccesskey "D">
+<!ENTITY resetCalendarEntryTitleButtonLabel "Resetează">
+<!ENTITY resetCalendarEntryTitleButtonAccesskey "z">
 <!ENTITY calendarEntryTimeLabel "Ora pentru evenimentul din calendar (oo:mm)">
 <!ENTITY calendarEntryTimeAccesskey "O">
 <!ENTITY calendarEntryWholeDayLabel "Eveniment calendaristic pentru întreaga zi">
-<!ENTITY calendarEntryWholeDayAccesskey "z">
-<!ENTITY calendarEntryAlarmLabel "Alarmă la n zile înainte de evenimentul din calendar">
-<!ENTITY calendarEntryAlarmTooltip "Introduceți cu câte zile înainte de alarmarea aniversării Lightning ar trebui să vă reamintesc. Fără data. Dacă câmpul este gol, nu ar exista nicio alarmă.">
+<!ENTITY calendarEntryWholeDayAccesskey "r">
+<!ENTITY calendarEntryAlarmLabel "Alarmă la n ore înaintea evenimentul din calendar (Exemplu: 4,+1)">
+<!ENTITY calendarEntryAlarmTooltip "Introdu cu câte ore înainte de aniversare trebuie sa îți reamintească Lightning. Dacă acest câmp este gol, nu va exista nici o alarmă. Dacă vrei mai multe alarme, introdu alarmele într-o listă separată prin virgulă.">
 <!ENTITY calendarEntryAlarmAccesskey "n">
 <!ENTITY calendarEntryCategoriesLabel "Categorii pentru evenimentul din calendar">
-<!ENTITY calendarEntryCategoriesTooltip "Una sau mai multe categorii separate prin virgulă. Dacă câmpul este gol, nu ar exista nici o categorie.">
+<!ENTITY calendarEntryCategoriesTooltip "Una sau mai multe categorii separate prin virgulă. Dacă acest câmp este gol, nu va exista nici o categorie.">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

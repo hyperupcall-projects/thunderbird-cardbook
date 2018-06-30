@@ -377,7 +377,6 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			var httpChannel = new XMLHttpRequest();
 			httpChannel.loadFlags |= Components.interfaces.nsIRequest.LOAD_ANONYMOUS | Components.interfaces.nsIRequest.LOAD_BYPASS_CACHE | Components.interfaces.nsIRequest.INHIBIT_PERSISTENT_CACHING;
 			httpChannel.notificationCallbacks = this;
-
 			if (this.timeout != null && this.timeout !== undefined && this.timeout != "") {
 				httpChannel.timeout = this.timeout;
 			}
@@ -398,7 +397,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : body : ", aCleanBody);
 			} else {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : body : ", body);
-			}	
+			}
 			wdw_cardbooklog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : username : ", this.username);
 			wdw_cardbooklog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : url : ", this.url);
 
@@ -416,7 +415,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 		sendHTTPRequest: function(method, body, headers, aCleanBody, aXhrOrig, aOverrideMime) {
 			try {
 				var xhr = this.makeHTTPRequest(method, body, headers, aCleanBody, aXhrOrig);
-	
+
 				var this_ = this;
 				xhr.onerror = function(aEvent) {
 					if (this_.isItADigestCandidate(xhr, aXhrOrig)) {
@@ -437,7 +436,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 						this_.handleHTTPResponse(xhr, aEvent.target.status, aEvent.target.responseText.length, aEvent.target.responseText);
 					}
 				};
-	
+
 				if (aOverrideMime) {
 					xhr.overrideMimeType('text/plain; charset=x-user-defined');
 				}

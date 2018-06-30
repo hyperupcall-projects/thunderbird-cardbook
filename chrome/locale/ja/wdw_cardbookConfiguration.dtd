@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "一般">
 <!ENTITY CardBookTabLabel "タブ">
-<!ENTITY typesTabLabel "タイプ">
 <!ENTITY IMPPsTabLabel "コミュニケーション">
 <!ENTITY customFieldsTabLabel "追加情報">
 <!ENTITY listsTabLabel "リスト">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "K">
 <!ENTITY dateDisplayedFormatLabel "日付テキスト形式：">
 <!ENTITY dateDisplayedFormatAccesskey "X">
+<!ENTITY preferenceGroupboxLabel "フィールド設定">
+<!ENTITY usePreferenceValueLabel "優先度値を使用する〈仮想カード「vCard」4.0のみ〉">
+<!ENTITY usePreferenceValueAccesskey "P">
+<!ENTITY preferenceValueLabel "プリファレンス値フィールドのラベル">
+<!ENTITY preferenceValueAccesskey "V">
 
-<!ENTITY typesGroupboxLabel "タイプ">
-<!ENTITY typesCategoryAdrLabel "住所">
-<!ENTITY typesCategoryAdrAccesskey "S">
-<!ENTITY typesCategoryEmailLabel "メール">
-<!ENTITY typesCategoryEmailAccesskey "M">
 <!ENTITY typesCategoryImppLabel "インスタントメッセージングとプレゼンスプロトコル「IMPP」">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "電話">
 <!ENTITY typesCategoryTelAccesskey "H">
-<!ENTITY typesCategoryUrlLabel "ユニフォームリソースロケータ「URL」">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "性別">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "コード">
-<!ENTITY typesLabelLabel "ラベル">
 <!ENTITY addTypeLabel "追加">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "編集">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "削除">
 <!ENTITY deleteTypeAccesskey "D">
-<!ENTITY resetTypeLabel "デフォルトに戻す">
-<!ENTITY resetTypeAccesskey "R">
-<!ENTITY preferenceGroupboxLabel "フィールド設定">
-<!ENTITY usePreferenceValueLabel "優先度値を使用する〈仮想カード「vCard」4.0のみ〉">
-<!ENTITY usePreferenceValueAccesskey "P">
-<!ENTITY preferenceValueLabel "プリファレンス値フィールドのラベル">
-<!ENTITY preferenceValueAccesskey "V">
 
 <!ENTITY IMPPGroupboxWarn "この設定により、意図したプロトコルを使用したインターネット通信が可能になります。">
 <!ENTITY IMPPGroupboxLabel "インターネット通信">

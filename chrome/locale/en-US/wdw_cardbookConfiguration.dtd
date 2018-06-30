@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Tab">
-<!ENTITY typesTabLabel "Types">
 <!ENTITY IMPPsTabLabel "Communicate">
 <!ENTITY customFieldsTabLabel "Custom Fields">
 <!ENTITY listsTabLabel "Lists">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Date Text Format:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
+<!ENTITY preferenceGroupboxLabel "Field PREF">
+<!ENTITY usePreferenceValueLabel "Use a preference value (only for vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "p">
+<!ENTITY preferenceValueLabel "Label of the PREF value field">
+<!ENTITY preferenceValueAccesskey "V">
 
-<!ENTITY typesGroupboxLabel "Types">
-<!ENTITY typesCategoryAdrLabel "Address">
-<!ENTITY typesCategoryAdrAccesskey "S">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "m">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Phone">
 <!ENTITY typesCategoryTelAccesskey "H">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Gender">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "Code">
-<!ENTITY typesLabelLabel "Label">
 <!ENTITY addTypeLabel "Add">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Edit">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Delete">
 <!ENTITY deleteTypeAccesskey "D">
-<!ENTITY resetTypeLabel "Restore to Default">
-<!ENTITY resetTypeAccesskey "R">
-<!ENTITY preferenceGroupboxLabel "Field PREF">
-<!ENTITY usePreferenceValueLabel "Use a preference value (only for vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "p">
-<!ENTITY preferenceValueLabel "Label of the PREF value field">
-<!ENTITY preferenceValueAccesskey "V">
 
 <!ENTITY IMPPGroupboxWarn "This setup allows Internet communications using the intended protocol.">
 <!ENTITY IMPPGroupboxLabel "Internet Communications">

@@ -1,43 +1,43 @@
-<!ENTITY cardbookMenuItemLabel "Contacte">
-<!ENTITY cardbookMenuItemAccesskey "C">
-<!ENTITY cardbookMenuItemKey "C">
-<!ENTITY cardbookMenuItemTooltip "Treceți la filă Contacte">
+<!ENTITY cardbookMenuItemLabel "CardBook">
+<!ENTITY cardbookMenuItemAccesskey "b">
+<!ENTITY cardbookMenuItemKey "b">
+<!ENTITY cardbookMenuItemTooltip "Deschide/Treci la fila CardBook">
 
-<!ENTITY cardbookToolbarButtonLabel "Contacte">
-<!ENTITY cardbookToolbarButtonTooltip "Treceți la filă Contacte">
+<!ENTITY cardbookToolbarButtonLabel "CardBook">
+<!ENTITY cardbookToolbarButtonTooltip "Deschide/Treci la fila CardBook">
 
-<!ENTITY cardbookTabButtonLabel "Contacte">
-<!ENTITY cardbookTabButtonTooltip "Treceți la filă Contacte">
+<!ENTITY cardbookTabButtonLabel "CardBook">
+<!ENTITY cardbookTabButtonTooltip "Deschide/Treci la fila CardBook">
 
-<!ENTITY newCardBookCardMenuLabel "Contact…">
-<!ENTITY newCardBookCardMenuAccesskey "c">
+<!ENTITY newCardBookCardMenuLabel "Contact în CardBook…">
+<!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">
-<!ENTITY newCardBookSearchMenuLabel "Căutați contacte…">
+<!ENTITY newCardBookSearchMenuLabel "Caută în CardBook…">
 <!ENTITY newCardBookSearchMenuAccesskey "C">
-<!ENTITY addToCardBookMenuLabel "Adaugă contact">
+<!ENTITY addToCardBookMenuLabel "Adaugă contact în CardBook">
 <!ENTITY addToCardBookMenuAccesskey "d">
-<!ENTITY editInCardBookMenuLabel "Editați contact">
+<!ENTITY editInCardBookMenuLabel "Editează contact din CardBook">
 <!ENTITY editInCardBookMenuAccesskey "E">
-<!ENTITY deleteInCardBookMenuLabel "Ștergeți contact">
-<!ENTITY deleteInCardBookMenuAccesskey "g">
+<!ENTITY deleteInCardBookMenuLabel "Șterge contact din CardBook">
+<!ENTITY deleteInCardBookMenuAccesskey "D">
 <!ENTITY IMPPMenuLabel "Conectează la">
 <!ENTITY IMPPMenuAccesskey "o">
-<!ENTITY findAllEmailsFromContactMessengerLabel "Găsiți poştă electronică uri legate de acest contact">
-<!ENTITY findAllEmailsFromContactMessengerAccesskey "">
-<!ENTITY findEmailsFromEmailMessengerLabel "Găsiți poştă electronică uri legate de acest poştă electronică adresă">
-<!ENTITY findEmailsFromEmailMessengerAccesskey "">
-<!ENTITY findAllEventsFromContactMessengerLabel "Găsiți evenimente din calendar legate de acest contact">
-<!ENTITY findAllEventsFromContactMessengerAccesskey "">
-<!ENTITY findEventsFromEmailMessengerLabel "Găsiți evenimente din calendar legate de acest poştă electronică adresă">
-<!ENTITY findEventsFromEmailMessengerAccesskey "">
+<!ENTITY findAllEmailsFromContactMessengerLabel "Găsește email-uri în legătură cu acest contact">
+<!ENTITY findAllEmailsFromContactMessengerAccesskey "c">
+<!ENTITY findEmailsFromEmailMessengerLabel "Găsește email-uri în legătură cu adresă">
+<!ENTITY findEmailsFromEmailMessengerAccesskey "e">
+<!ENTITY findAllEventsFromContactMessengerLabel "Găsește evenimente în calendar în legătură cu acest contact">
+<!ENTITY findAllEventsFromContactMessengerAccesskey "c">
+<!ENTITY findEventsFromEmailMessengerLabel "Găsește evenimente în calendar în legătură cu aceasă adresă">
+<!ENTITY findEventsFromEmailMessengerAccesskey "e">
 
-<!ENTITY mailContext-addToCardBookMenuLabel "Adaugă contact…">
+<!ENTITY mailContext-addToCardBookMenuLabel "Adaugă contact în CardBook…">
 <!ENTITY mailContext-addToCardBookMenuAccesskey "d">
 
-<!ENTITY addAllAttachementsToCardBookMenuLabel "Toate contactele…">
-<!ENTITY addAttachementToCardBookMenuLabel "La Contacte…">
+<!ENTITY addAllAttachementsToCardBookMenuLabel "Adaugă-le pe toate în CardBook…">
+<!ENTITY addAttachementToCardBookMenuLabel "Adaugă-l în CardBook…">
 
-<!ENTITY cardbookABPaneItemLabel "Panoul cu cărți de adrese">
+<!ENTITY cardbookABPaneItemLabel "Panou agendă">
 <!ENTITY cardbookABPaneItemAccesskey "a">
-<!ENTITY cardbookContactPaneItemLabel "Panoul cu contacte">
+<!ENTITY cardbookContactPaneItemLabel "Panou contacte">
 <!ENTITY cardbookContactPaneItemAccesskey "c">

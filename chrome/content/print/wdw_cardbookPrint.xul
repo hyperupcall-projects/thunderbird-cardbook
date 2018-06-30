@@ -93,6 +93,6 @@
 	
 		<splitter/>
 
-		<browser id="content" type="content-primary" name="content" src="about:blank" flex="1" disablehistory="true" disablesecurity="true"/>
+		<browser id="wdw_cardbookContent" type="content" name="content" src="about:blank" flex="1" disablehistory="true" disablesecurity="true"/>
 	</hbox>
 </window>

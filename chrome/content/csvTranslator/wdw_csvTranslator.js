@@ -68,11 +68,11 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 				}
 			}
 			for (var i = 0; i < cardbookRepository.allColumns.arrayColumns.length; i++) {
-				var myPrefTypes = cardbookPreferences.getAllTypesByType(cardbookRepository.allColumns.arrayColumns[i][0]);
+				var myPrefTypes = cardbookTypes.getTypesOrCategories("type", cardbookRepository.allColumns.arrayColumns[i][0]);
 				for (var j = 0; j < myPrefTypes.length; j++) {
 					for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
-						if (cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + "." + myPrefTypes[j][0] == aField) {
-							return strBundle.GetStringFromName(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + myPrefTypes[j][1] + ")";
+						if (cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + "." + myPrefTypes[j][1] == aField) {
+							return strBundle.GetStringFromName(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + myPrefTypes[j][0] + ")";
 						}
 					}
 				}

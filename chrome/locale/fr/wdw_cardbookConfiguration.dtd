@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Général">
 <!ENTITY CardBookTabLabel "Onglet">
-<!ENTITY typesTabLabel "Types">
 <!ENTITY IMPPsTabLabel "Communications">
 <!ENTITY customFieldsTabLabel "Champs personnalisés">
 <!ENTITY listsTabLabel "Listes">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "A">
 <!ENTITY dateDisplayedFormatLabel "Format de la date :">
 <!ENTITY dateDisplayedFormatAccesskey "d">
+<!ENTITY preferenceGroupboxLabel "Champ PREF">
+<!ENTITY usePreferenceValueLabel "Utiliser une valeur pour les préférences (seulement pour vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "v">
+<!ENTITY preferenceValueLabel "Label de la valeur du champ PREF">
+<!ENTITY preferenceValueAccesskey "L">
 
-<!ENTITY typesGroupboxLabel "Types">
-<!ENTITY typesCategoryAdrLabel "Adresse">
-<!ENTITY typesCategoryAdrAccesskey "D">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Téléphone">
 <!ENTITY typesCategoryTelAccesskey "T">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Genre">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "Code">
-<!ENTITY typesLabelLabel "Label">
 <!ENTITY addTypeLabel "Ajouter">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Modifier">
 <!ENTITY renameTypeAccesskey "M">
 <!ENTITY deleteTypeLabel "Supprimer">
 <!ENTITY deleteTypeAccesskey "S">
-<!ENTITY resetTypeLabel "Réinitialiser">
-<!ENTITY resetTypeAccesskey "R">
-<!ENTITY preferenceGroupboxLabel "Champ PREF">
-<!ENTITY usePreferenceValueLabel "Utiliser une valeur pour les préférences (seulement pour vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "v">
-<!ENTITY preferenceValueLabel "Label de la valeur du champ PREF">
-<!ENTITY preferenceValueAccesskey "L">
 
 <!ENTITY IMPPGroupboxWarn "Ce paramétrage permet d'ouvrir directement l'adresse de messagerie instantanée en suivant le protocole désiré.">
 <!ENTITY IMPPGroupboxLabel "Communications internet">

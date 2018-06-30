@@ -1,13 +1,13 @@
-<!ENTITY categoriesPicker.label "Filtru de categorie:">
+<!ENTITY categoriesPicker.label "Filtru categorie:">
 <!ENTITY categoriesPicker.accesskey "t">
-<!ENTITY editAddrBookCard.label "Editare">
+<!ENTITY editAddrBookCard.label "Editează">
 <!ENTITY editAddrBookCard.accesskey "E">
-<!ENTITY searchContacts.label "Căutare:">
+<!ENTITY searchContacts.label "Caută:">
 <!ENTITY searchContacts.accesskey "C">
 <!ENTITY nameLabel "Nume">
-<!ENTITY ABLabel "Carte de adrese">
-<!ENTITY emailLabel "Poştă electronică">
+<!ENTITY ABLabel "Agendă">
+<!ENTITY emailLabel "Email-uri">
 <!ENTITY addtoReplytoFieldMenu.label "Adaugă la câmpul Răspuns către">
 <!ENTITY addtoReplytoFieldMenu.accesskey "R">
 <!ENTITY replytoButton.label "Adaugă la Răspuns către:">
-<!ENTITY replytoButton.accesskey "R">
+<!ENTITY replytoButton.accesskey "c">

@@ -72,8 +72,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		addTreeColumns: function () {
 			if (cardbookRepository.cardbookReorderMode == "NOREORDER") {
 				cardbookRepository.cardbookReorderMode = "REORDER";
-				var myTreecols = document.getElementById('cardsTreecols');
+
 				var myColumns = cardbookUtils.getAllAvailableColumns("cardstree");
+				var myTreecols = document.getElementById('cardsTreecols');
 				cardbookElementTools.deleteRows(myTreecols.id)
 				
 				var myOrdinal = 0;
@@ -173,7 +174,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				getCellText: function(row, column){
 					if (column.id == "cardIcon") return "";
 					else if (column.id == "name") return cardbookUtils.getName(aCardList[row]);
-					else if (column.id == "gender") return cardbookRepository.currentTypes.gender[aCardList[row].gender];
+					else if (column.id == "gender") return cardbookRepository.cardbookGenderLookup[aCardList[row].gender];
 					else if (column.id == "bday") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
 					else if (column.id == "anniversary") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
 					else if (column.id == "deathdate") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
@@ -2390,7 +2391,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var myCard = listOfSelectedCard[i];
 				var myOutCard = new cardbookCardParser();
 				cardbookUtils.cloneCard(myCard, myOutCard);
-				cardbookUtils.addTypeToCard(myOutCard, wdw_cardbook.currentCopiedEntry[0][0], wdw_cardbook.currentCopiedEntry[0][1]);
+				myOutCard[wdw_cardbook.currentCopiedEntry[0][0]].push(wdw_cardbook.currentCopiedEntry[0][1]);
+				cardbookTypes.rebuildAllPGs(myOutCard);
 				cardbookRepository.saveCard(myCard, myOutCard, "cardbook.cardAddedDirect");
 				wdw_cardbooklog.updateStatusProgressInformation(strBundle.formatStringFromName("linePastedToCard", [myOutCard.fn], 1));
 			}

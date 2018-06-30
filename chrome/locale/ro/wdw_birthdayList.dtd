@@ -1,12 +1,12 @@
 <!ENTITY daysLeftColumnLabel "Zile rămase">
 <!ENTITY nameColumnLabel "Nume">
 <!ENTITY ageColumnLabel "Vârstă">
-<!ENTITY dateOfBirthColumnLabel "Data evenimentului">
-<!ENTITY dateOfBirthFoundColumnLabel "Data găsită">
-<!ENTITY emailColumnLabel "Poştă electronică">
+<!ENTITY dateOfBirthColumnLabel "Dată eveniment">
+<!ENTITY dateOfBirthFoundColumnLabel "Dată găsită">
+<!ENTITY emailColumnLabel "Email">
 <!ENTITY sendEmailLabel "Scrie un mesaj nou">
 <!ENTITY sendEmailAccesskey "m">
-<!ENTITY syncLightningMenuItemLabel "Sincronizați cu Lightning">
+<!ENTITY syncLightningMenuItemLabel "Sincronizează cu Lightning">
 <!ENTITY syncLightningMenuAccesskey "S">
-<!ENTITY configurationButtonLabel "Configurație">
+<!ENTITY configurationButtonLabel "Configurează">
 <!ENTITY configurationButtonAccesskey "o">

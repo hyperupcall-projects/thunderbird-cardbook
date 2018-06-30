@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Algemeen">
 <!ENTITY CardBookTabLabel "CardBook tabblad">
-<!ENTITY typesTabLabel "Types">
 <!ENTITY IMPPsTabLabel "Instant Messenger adressen">
 <!ENTITY customFieldsTabLabel "Eigen rubrieken">
 <!ENTITY listsTabLabel "Lijsten">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Datumtekstnotatie:">
 <!ENTITY dateDisplayedFormatAccesskey "k">
+<!ENTITY preferenceGroupboxLabel "Rubriek „Voorkeur”">
+<!ENTITY usePreferenceValueLabel "Gebruik voorkeurswaarde (uitsluitend voor vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "k">
+<!ENTITY preferenceValueLabel "Naam van de rubriek „Voorkeur”">
+<!ENTITY preferenceValueAccesskey "R">
 
-<!ENTITY typesGroupboxLabel "Verschillende types gegevens">
-<!ENTITY typesCategoryAdrLabel "Adressen">
-<!ENTITY typesCategoryAdrAccesskey "A">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefoonnummer">
 <!ENTITY typesCategoryTelAccesskey "F">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Geslacht">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "Code">
-<!ENTITY typesLabelLabel "Naam">
 <!ENTITY addTypeLabel "Toevoegen">
 <!ENTITY addTypeAccesskey "T">
 <!ENTITY renameTypeLabel "Bewerken">
 <!ENTITY renameTypeAccesskey "B">
 <!ENTITY deleteTypeLabel "Verwijderen">
 <!ENTITY deleteTypeAccesskey "V">
-<!ENTITY resetTypeLabel "Herstellen naar standaardwaarde">
-<!ENTITY resetTypeAccesskey "H">
-<!ENTITY preferenceGroupboxLabel "Rubriek „Voorkeur”">
-<!ENTITY usePreferenceValueLabel "Gebruik voorkeurswaarde (uitsluitend voor vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "k">
-<!ENTITY preferenceValueLabel "Naam van de rubriek „Voorkeur”">
-<!ENTITY preferenceValueAccesskey "R">
 
 <!ENTITY IMPPGroupboxWarn "Deze instelling opent een IM-adres met gebruikmaking van het protocol.">
 <!ENTITY IMPPGroupboxLabel "Instant Messenger adressen">

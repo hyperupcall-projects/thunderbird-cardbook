@@ -182,7 +182,9 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var defaultIndex = 0;
 			var j = 0;
 			var myResult = [["", ""]];
-			myResult = myResult.concat(cardbookPreferences.getAllTypesByType("gender"));
+			for (var type in cardbookRepository.cardbookGenderLookup) {
+				myResult.push([type, cardbookRepository.cardbookGenderLookup[type]]);
+			}
 			for (var i = 0; i < myResult.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", myResult[i][1]);
@@ -543,7 +545,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			return aPrefButton;
 		},
 
-		addMenuTypelist: function (aParent, aType, aIndex, aArray, aCheckedArray) {
+		addMenuTypelist: function (aParent, aType, aIndex, aCheckedArray) {
 			var aMenulist = document.createElement('menulist');
 			aParent.appendChild(aMenulist);
 			aMenulist.setAttribute('id', aType + '_' + aIndex + '_MenulistType');
@@ -554,7 +556,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aMenulist.appendChild(aPanel);
 			// need to wait this end of load to populate
 			aPanel.addEventListener("load", function() {
-				this.loadItems(aType + '_' + aIndex, aArray, aCheckedArray, true);
+				this.loadItems(aType, aIndex, [], aCheckedArray, 'type');
 				cardbookUtils.updatePanelMenulist("type", this);
 			}, false);
 			function firePopuphiding(event) {

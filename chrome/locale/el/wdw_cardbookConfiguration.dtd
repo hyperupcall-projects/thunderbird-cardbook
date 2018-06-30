@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Γενικα">
 <!ENTITY CardBookTabLabel "Καρτέλας">
-<!ENTITY typesTabLabel "Τύποι">
 <!ENTITY IMPPsTabLabel "Επικοινωνω">
 <!ENTITY customFieldsTabLabel "Προσαρμοσμένα πεδία">
 <!ENTITY listsTabLabel "Λίστες">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "Κ">
 <!ENTITY dateDisplayedFormatLabel "Μορφή κειμένου ημερομηνίας:">
 <!ENTITY dateDisplayedFormatAccesskey "Μ">
+<!ENTITY preferenceGroupboxLabel "Πεδίο προτιμήσεων">
+<!ENTITY usePreferenceValueLabel "Χρησιμοποιήστε μια τιμή προτίμησης (μόνο για εικονική κάρτα (vCard) 4,0)">
+<!ENTITY usePreferenceValueAccesskey "Χ">
+<!ENTITY preferenceValueLabel "Επισήμανση του πεδίου τιμών προτίμησης">
+<!ENTITY preferenceValueAccesskey "Ε">
 
-<!ENTITY typesGroupboxLabel "Τύποι">
-<!ENTITY typesCategoryAdrLabel "Διεύθυνση">
-<!ENTITY typesCategoryAdrAccesskey "Δ">
-<!ENTITY typesCategoryEmailLabel "Ηλεκτρονικό ταχυδρομείο">
-<!ENTITY typesCategoryEmailAccesskey "Η">
 <!ENTITY typesCategoryImppLabel "Πρωτόκολλο άμεσης ανταλλαγής μηνυμάτων και παρουσίας (IMPP)">
 <!ENTITY typesCategoryImppAccesskey "Π">
 <!ENTITY typesCategoryTelLabel "Τηλέφωνο">
 <!ENTITY typesCategoryTelAccesskey "Τ">
-<!ENTITY typesCategoryUrlLabel "Παγκόσμιο εντοπισμό πόρων">
-<!ENTITY typesCategoryUrlAccesskey "ε">
-<!ENTITY typesCategoryGenderLabel "Γένος">
-<!ENTITY typesCategoryGenderAccesskey "Γ">
-<!ENTITY typesCodeLabel "Κώδικας">
-<!ENTITY typesLabelLabel "Ετικέτα">
 <!ENTITY addTypeLabel "Νέα">
 <!ENTITY addTypeAccesskey "Ν">
 <!ENTITY renameTypeLabel "Επεξεργασία">
 <!ENTITY renameTypeAccesskey "Ε">
 <!ENTITY deleteTypeLabel "Διαγραφή">
 <!ENTITY deleteTypeAccesskey "φ">
-<!ENTITY resetTypeLabel "Επαναφέρετε τις προεπιλογές">
-<!ENTITY resetTypeAccesskey "ρ">
-<!ENTITY preferenceGroupboxLabel "Πεδίο προτιμήσεων">
-<!ENTITY usePreferenceValueLabel "Χρησιμοποιήστε μια τιμή προτίμησης (μόνο για εικονική κάρτα (vCard) 4,0)">
-<!ENTITY usePreferenceValueAccesskey "Χ">
-<!ENTITY preferenceValueLabel "Επισήμανση του πεδίου τιμών προτίμησης">
-<!ENTITY preferenceValueAccesskey "Ε">
 
 <!ENTITY IMPPGroupboxWarn "Αυτή η ρύθμιση επιτρέπει επικοινωνίες μέσω Internet χρησιμοποιώντας το προβλεπόμενο πρωτόκολλο.">
 <!ENTITY IMPPGroupboxLabel "Διαδικτυακές επικοινωνίες">

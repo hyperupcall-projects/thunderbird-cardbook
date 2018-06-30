@@ -210,6 +210,11 @@
 				name="extensions.cardbook.preferEmailEdition" type="bool"/>
 			<preference id="extensions.cardbook.dateDisplayedFormat"
 				name="extensions.cardbook.dateDisplayedFormat" type="string"/>
+			<!-- who use this ? -->
+			<!-- <preference id="extensions.cardbook.usePreferenceValue" -->
+				<!-- name="extensions.cardbook.usePreferenceValue" type="bool"/> -->
+			<!-- <preference id="extensions.cardbook.preferenceValueLabel" -->
+				<!-- name="extensions.cardbook.preferenceValueLabel" type="string"/> -->
 		</preferences>
 		
 		<groupbox>
@@ -317,69 +322,24 @@
 				</menulist>
 			</hbox>
 		</groupbox>
-	</prefpane>
 
-	<prefpane id="typesTab" label="&typesTabLabel;" index="types">
-
-		<preferences id="cardbookTypesPreferences">
-			<preference id="extensions.cardbook.usePreferenceValue"
-				name="extensions.cardbook.usePreferenceValue" type="bool"/>
-			<preference id="extensions.cardbook.preferenceValueLabel"
-				name="extensions.cardbook.preferenceValueLabel" type="string"/>
-		</preferences>
-
-		<groupbox>
-			<caption label="&typesGroupboxLabel;"/>
-			<hbox align="center">
-				<radiogroup id="typesCategoryRadiogroup" orient="horizontal" onselect="wdw_cardbookConfiguration.sortTrees(null, 'typesTree');">
-					<radio value="adr" label="&typesCategoryAdrLabel;" accesskey="&typesCategoryAdrAccesskey;" selected="true"/>
-					<radio value="email" label="&typesCategoryEmailLabel;" accesskey="&typesCategoryEmailAccesskey;"/>
-					<radio value="impp" label="&typesCategoryImppLabel;" accesskey="&typesCategoryImppAccesskey;"/>
-					<radio value="tel" label="&typesCategoryTelLabel;" accesskey="&typesCategoryTelAccesskey;"/>
-					<radio value="url" label="&typesCategoryUrlLabel;" accesskey="&typesCategoryUrlAccesskey;"/>
-					<radio value="gender" label="&typesCategoryGenderLabel;" accesskey="&typesCategoryGenderAccesskey;"/>
-				</radiogroup>
-			</hbox>
-
-			<hbox flex="1">
-				<vbox flex="1">
-					<hbox flex="1">
-						<tree id="typesTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" seltype="single" enableColumnDrag="false" onselect="wdw_cardbookConfiguration.selectTypes();" sortDirection="ascending" sortResource="typesCode">
-							<treecols id="typesTreeCols">
-								<treecol id="typesCode" label="&typesCodeLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'typesTree');" persist="width ordinal hidden" style="text-align:left"/>
-								<splitter class="tree-splitter"/>
-								<treecol id="typesLabel" label="&typesLabelLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'typesTree');" flex="1" persist="width ordinal hidden" style="text-align:left"/>
-							</treecols>
-							<treechildren id="typesTreeChildren" ondblclick="wdw_cardbookConfiguration.doubleClickTree(event, 'typesTree');"/>
-						</tree>
-					</hbox>
-				</vbox>
-				<hbox align="top">
-					<vbox flex="1">
-						<button id="addTypeLabel" label="&addTypeLabel;" accesskey="&addTypeAccesskey;" oncommand="wdw_cardbookConfiguration.addType();"/>
-						<button id="renameTypeLabel" label="&renameTypeLabel;" accesskey="&renameTypeAccesskey;" oncommand="wdw_cardbookConfiguration.renameType();" disabled="true"/>
-						<button id="deleteTypeLabel" label="&deleteTypeLabel;" accesskey="&deleteTypeAccesskey;" oncommand="wdw_cardbookConfiguration.deleteType();" disabled="true"/>
-						<button id="resetTypeLabel" label="&resetTypeLabel;" accesskey="&resetTypeAccesskey;" oncommand="wdw_cardbookConfiguration.resetType();"/>
-					</vbox>
-				</hbox>
-			</hbox>
-		</groupbox>
-		<groupbox>
-			<caption label="&preferenceGroupboxLabel;"/>
-			<hbox align="center">
-				<checkbox id="usePreferenceValueCheckBox" label="&usePreferenceValueLabel;"
-					accesskey="&usePreferenceValueAccesskey;" oncommand="wdw_cardbookConfiguration.showPreferenceValue();"
-					preference="extensions.cardbook.usePreferenceValue"/>
-			</hbox>
-			<hbox flex="1" align="center" class="indent">
-				<label value="&preferenceValueLabel;"
-					accesskey="&preferenceValueAccesskey;"
-					control="preferenceValueTextbox"
-					id="preferenceValueLabel"/>
-				<textbox id="preferenceValueTextbox"
-					preference="extensions.cardbook.preferenceValueLabel"/>
-			</hbox>
-		</groupbox>
+		<!-- who use this ? -->
+		<!-- <groupbox> -->
+			<!-- <caption label="&preferenceGroupboxLabel;"/> -->
+			<!-- <hbox align="center"> -->
+				<!-- <checkbox id="usePreferenceValueCheckBox" label="&usePreferenceValueLabel;" -->
+					<!-- accesskey="&usePreferenceValueAccesskey;" oncommand="wdw_cardbookConfiguration.showPreferenceValue();" -->
+					<!-- preference="extensions.cardbook.usePreferenceValue"/> -->
+			<!-- </hbox> -->
+			<!-- <hbox flex="1" align="center" class="indent"> -->
+				<!-- <label value="&preferenceValueLabel;" -->
+					<!-- accesskey="&preferenceValueAccesskey;" -->
+					<!-- control="preferenceValueTextbox" -->
+					<!-- id="preferenceValueLabel"/> -->
+				<!-- <textbox id="preferenceValueTextbox" -->
+					<!-- preference="extensions.cardbook.preferenceValueLabel"/> -->
+			<!-- </hbox> -->
+		<!-- </groupbox> -->
 	</prefpane>
 
 	<prefpane id="IMPPTab" label="&IMPPsTabLabel;" index="IMPP">

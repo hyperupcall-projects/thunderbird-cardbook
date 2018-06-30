@@ -91,29 +91,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return cardbookUtils.cleanArray(myAdrResultArray).join("\n");
 		},
 
-		// Due to this fucking Property Group, this is not easy
-		addTypeToCard: function (aCard, aType, aTypeArray) {
-			var myMaxPg = 0;
-			var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-			for (var i in typesList) {
-				for (var j = 0; j < aCard[typesList[i]].length; j++) {
-					var myTempString = aCard[typesList[i]][j][2];
-					if (myTempString.startsWith("ITEM")) {
-						var myNumber = parseInt(myTempString.replace("ITEM", ""));
-						if (myNumber > myMaxPg) {
-							myMaxPg = myNumber;
-						}
-					}
-				}
-			}
-			if (myMaxPg == 0) {
-				aCard[aType].push(aTypeArray);
-			} else {
-				myMaxPg++;
-				aCard[aType].push([aTypeArray[0], aTypeArray[1], "ITEM" + myMaxPg, aTypeArray[3]]);
-			}
-		},
-
 		// allow the keyboard navigation for the type and category panel
 		enterPanelMenulist: function (aType, aEvent, aMenulist) {
 			let myPanel = document.getElementById(aMenulist.id.replace("Menulist", "Panel"));
@@ -140,10 +117,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 			} else if (aEvent.key == "Tab" && aEvent.shiftKey) {
 				if (myTextBox.hasAttribute("focused")) {
 					myPanel.hidePopup();
-				} else {
-					if (aType === "type") {
-						myPanel.hidePopup();
-					}
 				}
 			} else if (aEvent.key == "Escape") {
 				aMenulist.focus();
@@ -166,8 +139,12 @@ if ("undefined" == typeof(cardbookUtils)) {
 					let found = false;
 					// first try to find if there is a matching entry
 					for (var i = 0; i < myListBox.itemCount; i++) {
-						if (myListBox.getItemAtIndex(i).getAttribute("label").substr(0,1).toLowerCase() == aEvent.key.toLowerCase()) {
-							myListBox.getItemAtIndex(i).checked = !myListBox.getItemAtIndex(i).checked;
+						var myItem = myListBox.getItemAtIndex(i);
+						if (myItem.getAttribute("label").substr(0,1).toLowerCase() == aEvent.key.toLowerCase()) {
+							myItem.checked = !myListBox.getItemAtIndex(i).checked;
+							if (myItem.checked) {
+								myPanel.validateCheckboxes(myItem.getAttribute("id"));
+							}
 							myListBox.selectedItem = myListBox.getItemAtIndex(i);
 							found = true;
 							break;
@@ -265,7 +242,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			function compare3(a, b) { return collator.compareString(0, cardbookUtils.getName(a), cardbookUtils.getName(b))*aInvert; };
 			function compare4(a, b) { return ((a.isAList === b.isAList)? 0 : a.isAList? -1 : 1)*aInvert; };
 			function compare5(a, b) { return collator.compareString(0, cardbookUtils.getCardValueByField(a, aIndex), cardbookUtils.getCardValueByField(b, aIndex))*aInvert; };
-			function compare6(a, b) { return collator.compareString(0, cardbookRepository.currentTypes.gender[a.gender], cardbookRepository.currentTypes.gender[b.gender])*aInvert; };
+			function compare6(a, b) { return collator.compareString(0, cardbookRepository.cardbookGenderLookup[a.gender], cardbookRepository.cardbookGenderLookup[b.gender])*aInvert; };
 			function compare7(a, b) { return (cardbookDates.getDateForCompare(a, aIndex)*aInvert > cardbookDates.getDateForCompare(b, aIndex)*aInvert); };
 			function compare8(a, b) { return (cardbookUtils.getCardValueByField(a, aIndex) - cardbookUtils.getCardValueByField(b, aIndex))*aInvert; };
 			if (aIndex != -1) {
@@ -922,7 +899,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 				}
 			}
 			if (aCard.gender != "") {
-				document.getElementById('genderTextBox').value = cardbookRepository.currentTypes.gender[aCard.gender];
+				document.getElementById('genderTextBox').value = cardbookRepository.cardbookGenderLookup[aCard.gender];
 			}
 
 			var myRemainingOthers = [];
@@ -957,7 +934,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			for (var i in typesList) {
 				if (aReadOnly) {
 					if (aCard[typesList[i]].length > 0) {
-						cardbookTypes.constructStaticRows(typesList[i], aCard[typesList[i]], aCard.version, aFollowLink);
+						cardbookTypes.constructStaticRows(aCard.dirPrefId, typesList[i], aCard[typesList[i]], aCard.version, aFollowLink);
 					} else {
 						cardbookElementTools.deleteRowsAllTypes(typesList[i]);
 					}
@@ -1227,15 +1204,21 @@ if ("undefined" == typeof(cardbookUtils)) {
 					}
 				} else {
 					if (aCard[myField]) {
+						var ABType = cardbookPreferences.getType(aCard.dirPrefId);
+						var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
 						for (var i = 0; i < aCard[myField].length; i++) {
-							if (aCard[myField][i][1].length == 0 && myType == "notype") {
-								result.push(aCard[myField][i][0][myPosition]);
+							if (myType == "notype") {
+								if (aCard[myField][i][1].length == 0 && aCard[myField][i][3].length == 0 && aCard[myField][i][2] == "") {
+									result.push(aCard[myField][i][0][myPosition]);
+								}
 							} else {
-								for (var j = 0; j < aCard[myField][i][1].length; j++) {
-									if (aCard[myField][i][1][j].toLowerCase() == "type=" + myType.toLowerCase()) {
-										result.push(aCard[myField][i][0][myPosition]);
-										break;
-									}
+								if (aCard[myField][i][3].length != 0 && aCard[myField][i][2] != "") {
+									var myInputTypes = [ aCard[myField][i][3][0] ];
+								} else {
+									var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
+								}
+								if (cardbookTypes.isMyCodePresent(myField, myType, ABTypeFormat, myInputTypes)) {
+									result.push(aCard[myField][i][0][myPosition]);
 								}
 							}
 						}
@@ -1421,14 +1404,17 @@ if ("undefined" == typeof(cardbookUtils)) {
 			var result = [];
 			for (var i = 0; i < aArray.length; i++) {
 				var upperElement = aArray[i].toUpperCase();
-				if (upperElement === "PREF" || upperElement === "TYPE=PREF") {
+				if (upperElement == "PREF" || upperElement == "TYPE=PREF") {
 					continue;
-				} else if (upperElement === "HOME" || upperElement === "FAX" || upperElement === "CELL" || upperElement === "WORK" || upperElement === "PHONE" || upperElement === "BUSINESS"
-					 || upperElement === "VOICE"|| upperElement === "OTHER") {
+				} else if (upperElement == "HOME" || upperElement == "FAX" || upperElement == "CELL" || upperElement == "WORK" || upperElement == "PHONE" || upperElement == "BUSINESS"
+					 || upperElement == "OTHER") {
 					result.push(aArray[i]);
 				} else if (upperElement.replace(/^TYPE=/i,"") !== upperElement) {
 					var tmpArray = aArray[i].replace(/^TYPE=/ig,"").split(",").filter(deletePrefs);
 					for (var j = 0; j < tmpArray.length; j++) {
+						if (tmpArray[j] == "VOICE" || tmpArray[j] == "INTERNET") {
+							continue;
+						}
 						result.push(tmpArray[j]);
 					}
 				}
@@ -2377,11 +2363,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 					result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + ".notype",
 												strBundle.getString(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + strBundle.getString("importNoTypeLabel") + ")"]);
 				}
-				var myPrefTypes = cardbookPreferences.getAllTypesByType(cardbookRepository.allColumns.arrayColumns[i][0]);
+				var myPrefTypes = cardbookTypes.getTypesOrCategories("type", cardbookRepository.allColumns.arrayColumns[i][0]);
 				for (var j = 0; j < myPrefTypes.length; j++) {
 					for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
-						result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + "." + myPrefTypes[j][0],
-													strBundle.getString(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + myPrefTypes[j][1] + ")"]);
+						result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + "." + myPrefTypes[j][1],
+													strBundle.getString(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + myPrefTypes[j][0] + ")"]);
 					}
 				}
 			}

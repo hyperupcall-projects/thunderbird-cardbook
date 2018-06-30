@@ -10,15 +10,18 @@ if ("undefined" == typeof(cardbookPrint)) {
 		result: "",
 		indentation: "",
 
-		getTypes: function (aType, aInputTypes, aPgType, aCardValue) {
+		getTypes: function (aDirPrefId, aType, aInputTypes, aPgType, aPgName, aCardValue) {
 			var myInputTypes = [];
 			myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aInputTypes);
 			var myDisplayedTypes = [];
-			for (let i = 0; i < myInputTypes.length; i++) {
-				myDisplayedTypes.push(cardbookPreferences.getTypeLabel(aType, myInputTypes[i]));
-			}
-			if (aPgType[0]) {
-				myDisplayedTypes.push(aPgType[0]);
+			if (aPgType.length != 0 && aPgName != "") {
+				myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(aType, aDirPrefId, aPgType));
+			} else {
+				var myCheckedArrayTypes = [];
+				for (var j = 0; j < myInputTypes.length; j++) {
+					myCheckedArrayTypes.push(myInputTypes[j]);
+				}
+				myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(aType, aDirPrefId, myInputTypes));
 			}
 			if (aType == "impp") {
 				var serviceCode = cardbookTypes.getIMPPCode(aInputTypes);
@@ -235,7 +238,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 										cardbookPrint.openTag("td", 'class="typevalue"', myCheck);
 										cardbookPrint.closeTag("td", false);
 										if (aColumnChoice.types) {
-											cardbookPrint.openTag("td", 'class="typevalue"', cardbookPrint.getTypes(myField, aListOfCards[i][myField][m][1], aListOfCards[i][myField][m][3], aListOfCards[i][myField][m][0][0]).join(" "));
+											cardbookPrint.openTag("td", 'class="typevalue"', cardbookPrint.getTypes(aListOfCards[i].dirPrefId, myField, aListOfCards[i][myField][m][1], aListOfCards[i][myField][m][3], aListOfCards[i][myField][m][2], aListOfCards[i][myField][m][0][0]).join(" "));
 										} else {
 											cardbookPrint.openTag("td", 'class="typevalue"', "");
 										}

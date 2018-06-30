@@ -9,7 +9,7 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 	var wdw_cardbookPrint = {
 		
 		refreshHTML: function () {
-			var iframeDoc = document.getElementById("content").contentDocument;
+			var iframeDoc = document.getElementById("wdw_cardbookContent").contentDocument;
 			cardbookRepository.reloadCss("chrome://cardbook/skin/cardbookDataPrint.css");
 			var myHTML = cardbookPrint.buildHTML(window.arguments[0].listOfCards, document.getElementById("titleTextBox").value,
 																		{ display: document.getElementById("displayCheckBox").checked,
@@ -84,17 +84,23 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 		InitPrintEngineWindow: function() {
 			var PrintPreviewListener = {
 				getPrintPreviewBrowser: function () {
-					return document.getElementById("content");
+					return document.getElementById("wdw_cardbookContent");
+				},
+				getSimplifiedPrintPreviewBrowser: function () {
+					return document.getElementById("wdw_cardbookContent");
+				},
+				getSimplifiedSourceBrowser: function () {
+					return document.getElementById("wdw_cardbookContent");
 				},
 				getSourceBrowser: function () {
-					return document.getElementById("content");
+					return document.getElementById("wdw_cardbookContent");
 				},
 				getNavToolbox: function () {
 					return document.getElementById("wdw_cardbookPrintToolbox");
 				},
 				onEnter: function () {
 					wdw_cardbookPrint.refreshHTML();
-					document.getElementById("content").collapsed = true;
+					document.getElementById("wdw_cardbookContent").collapsed = true;
 					wdw_cardbookPrint.printEngine.showWindow(true);
 				},
 				onExit: function () {

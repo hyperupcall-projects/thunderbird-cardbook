@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Allgemein">
 <!ENTITY CardBookTabLabel "CardBook Tab">
-<!ENTITY typesTabLabel "Typen">
 <!ENTITY IMPPsTabLabel "IM Adressen">
 <!ENTITY customFieldsTabLabel "Benutzerdefinierte Felder">
 <!ENTITY listsTabLabel "Listen">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Datums-Textformat:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
+<!ENTITY preferenceGroupboxLabel "Feld PREF">
+<!ENTITY usePreferenceValueLabel "Benutze einen Präferenzwert (vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "P">
+<!ENTITY preferenceValueLabel "Label des Werts des Felds PREF">
+<!ENTITY preferenceValueAccesskey "W">
 
-<!ENTITY typesGroupboxLabel "Typen">
-<!ENTITY typesCategoryAdrLabel "Adresse">
-<!ENTITY typesCategoryAdrAccesskey "A">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "Instant Messenger">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "T">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "R">
-<!ENTITY typesCategoryGenderLabel "Geschlecht">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "Code">
-<!ENTITY typesLabelLabel "Label">
 <!ENTITY addTypeLabel "Hinzufügen">
 <!ENTITY addTypeAccesskey "H">
 <!ENTITY renameTypeLabel "Bearbeiten">
 <!ENTITY renameTypeAccesskey "B">
 <!ENTITY deleteTypeLabel "Löschen">
 <!ENTITY deleteTypeAccesskey "L">
-<!ENTITY resetTypeLabel "Zurücksetzen auf Standard">
-<!ENTITY resetTypeAccesskey "Z">
-<!ENTITY preferenceGroupboxLabel "Feld PREF">
-<!ENTITY usePreferenceValueLabel "Benutze einen Präferenzwert (vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "P">
-<!ENTITY preferenceValueLabel "Label des Werts des Felds PREF">
-<!ENTITY preferenceValueAccesskey "W">
 
 <!ENTITY IMPPGroupboxWarn "Diese Einstellungen ermöglichen das direkte Öffnen einer IM Adresse mit dem angegebenen Protokoll.">
 <!ENTITY IMPPGroupboxLabel "IM Adressen">

@@ -95,7 +95,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "29.8");
+			prefs.setCharPref("addonVersion", "29.9");
 		},
 
 		lEventTimerSync : { notify: function(lTimerSync) {
@@ -125,13 +125,12 @@ if ("undefined" == typeof(ovl_synchro)) {
 				cardbookRepository.autocompleteRestrictSearch = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteRestrictSearch");
 				cardbookRepository.autocompleteRestrictSearchFields = cardbookPreferences.getStringPref("extensions.cardbook.autocompleteRestrictSearchFields").split('|');
 
-				// setting currentTypes for having lookups
-				cardbookRepository.currentTypes = cardbookPreferences.getAllTypesCurrent();
+				// setting cardbookGenderLookup for having lookups
+				cardbookRepository.setGenderLookup();
 
 				// migration functions (should be removed)
 				// removed : cardbookRepository.setSolveConflicts();
 				cardbookRepository.setCollected();
-				cardbookRepository.setTypes();
 				cardbookRepository.loadCustoms();
 				cardbookRepository.setCalendarEntryAlarm();
 				cardbookRepository.setEventEntryTitle();

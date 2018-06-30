@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Основные">
 <!ENTITY CardBookTabLabel "Вкладка CardBook">
-<!ENTITY typesTabLabel "Типы">
 <!ENTITY IMPPsTabLabel "Интернет–вызовы">
 <!ENTITY customFieldsTabLabel "Пользовательсткие поля">
 <!ENTITY listsTabLabel "Списки">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "щ">
 <!ENTITY dateDisplayedFormatLabel "Формат даты:">
 <!ENTITY dateDisplayedFormatAccesskey "д">
+<!ENTITY preferenceGroupboxLabel "Поле ПРИОРитет">
+<!ENTITY usePreferenceValueLabel "Использовать предпочитаемое значение (только для vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "п">
+<!ENTITY preferenceValueLabel "Метка для значения поля ПРИОРитет">
+<!ENTITY preferenceValueAccesskey "з">
 
-<!ENTITY typesGroupboxLabel "Типы">
-<!ENTITY typesCategoryAdrLabel "Адрес">
-<!ENTITY typesCategoryAdrAccesskey "А">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Телефон">
 <!ENTITY typesCategoryTelAccesskey "Т">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Пол">
-<!ENTITY typesCategoryGenderAccesskey "П">
-<!ENTITY typesCodeLabel "Код">
-<!ENTITY typesLabelLabel "Метка">
 <!ENTITY addTypeLabel "Добавить">
 <!ENTITY addTypeAccesskey "Д">
 <!ENTITY renameTypeLabel "Редактировать">
 <!ENTITY renameTypeAccesskey "Р">
 <!ENTITY deleteTypeLabel "Удалить">
 <!ENTITY deleteTypeAccesskey "У">
-<!ENTITY resetTypeLabel "Сбросить до значений по умолчанию">
-<!ENTITY resetTypeAccesskey "C">
-<!ENTITY preferenceGroupboxLabel "Поле ПРИОРитет">
-<!ENTITY usePreferenceValueLabel "Использовать предпочитаемое значение (только для vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "п">
-<!ENTITY preferenceValueLabel "Метка для значения поля ПРИОРитет">
-<!ENTITY preferenceValueAccesskey "з">
 
 <!ENTITY IMPPGroupboxWarn "Эти настройки позволяют осуществлять связь через Интернет, используя указанный протокол.">
 <!ENTITY IMPPGroupboxLabel "Интернет–связь">

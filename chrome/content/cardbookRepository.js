@@ -43,7 +43,35 @@ var cardbookRepository = {
 
 	typesSeed : {"adr": ["HOME", "WORK"], "email": ["HOME", "WORK"], "impp": ["HOME", "WORK"], "tel": ["CELL", "FAX", "HOME","WORK"], "url": ["HOME", "WORK"],
 					"gender": ["F", "M", "N", "O", "U"]},
-	currentTypes : {},
+
+	cardbookGenderLookup : { "F": "", "M": "", "N": "", "O": "", "U": "" },
+	cardbookCoreTypes : { "GOOGLE": { "adr" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+										"email" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+										"tel" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["celltype", "CELL"], ["faxtype", "FAX"], ["pagertype", "PAGER"], ["workfaxtype", "FAX,WORK"], ["homefaxtype", "FAX,HOME"] ],
+										"url" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["blogtype", "BLOG", "PG"], ["homepagetype", "HOMEPAGE", "PG"], ["profiletype", "PROFILE", "PG"] ],
+										"impp" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+										"addnew" : true },
+						"APPLE": { "adr" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+									"email" : [ ["hometype", "HOME;HOME,INTERNET"], ["worktype", "WORK;WORK,INTERNET"], ["othertype", "OTHER;OTHER,INTERNET"] ],
+									"tel" : [ ["hometype", "HOME;HOME,VOICE"], ["worktype", "WORK;WORK,VOICE"], ["celltype", "CELL;CELL,VOICE"], ["faxtype", "FAX;FAX,VOICE"], ["pagertype", "PAGER"],
+												["workfaxtype", "FAX,WORK;FAX,WORK,VOICE"], ["homefaxtype", "FAX,HOME;FAX,HOME,VOICE"],
+												["othertype", "OTHER;OTHER,VOICE"], ["maintype", "MAIN"], ["iphonetype", "CELL,IPHONE;CELL,IPHONE,VOICE"] ],
+									"url" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["othertype", "OTHER"] ],
+									"impp" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+									"addnew" : true },
+						"YAHOO": { "adr" : [ ["hometype", "HOME;HOME,POSTAL,PARCEL,WORK"], ["worktype", "WORK;WORK,POSTAL,PARCEL"] ],
+									"email" : [ ["hometype", "HOME;HOME,INTERNET"], ["worktype", "WORK;WORK,INTERNET"] ],
+									"tel" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["faxtype", "FAX"], ["pagertype", "PAGER"] ],
+									"url" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+									"impp" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+									"addnew" : false },
+						"CARDDAV": { "adr" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+									"email" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["othertype", "OTHER"] ],
+									"tel" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["celltype", "CELL;CELL,IPHONE"], ["faxtype", "FAX"], ["pagertype", "PAGER"], ["workfaxtype", "FAX,WORK"], ["homefaxtype", "FAX,HOME"],
+												["othertype", "OTHER"], ["maintype", "MAIN"] ],
+									"url" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["othertype", "OTHER"] ],
+									"impp" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
+									"addnew" : true } },
 
 	supportedVersion : ["3.0", "4.0"],
 
@@ -274,132 +302,6 @@ var cardbookRepository = {
 		}
 	},
 		
-    setTypes: function () {
-		var myTypes = [];
-		var myOldTypes = [];
-		myTypes = cardbookPreferences.getAllTypesCategory();
-		// for file opened with version <= 4.0
-		for (var i = 0; i < myTypes.length; i++) {
-			if (!myTypes[i].includes(".")) {
-				myOldTypes.push(cardbookPreferences.getTypes(myTypes[i]));
-				cardbookPreferences.delTypes(myTypes[i]);
-				myTypes.splice(i,1);
-				i--;
-			}
-		}
-		for (var i = 0; i < myOldTypes.length; i++) {
-				cardbookPreferences.setTypes("adr", i, myOldTypes[i]);
-				cardbookPreferences.setTypes("email", i, myOldTypes[i]);
-				cardbookPreferences.setTypes("tel", i, myOldTypes[i]);
-				cardbookPreferences.setTypes("impp", i, myOldTypes[i]);
-				cardbookPreferences.setTypes("url", i, myOldTypes[i]);
-		}
-		// for file opened with version <= 4.8
-		var myPhoneTypes = [];
-		myTypes = cardbookPreferences.getAllTypesCategory();
-		for (var i = 0; i < myTypes.length; i++) {
-			if (myTypes[i].includes("phone.")) {
-				myPhoneTypes.push(cardbookPreferences.getTypes(myTypes[i]));
-				cardbookPreferences.delTypes(myTypes[i]);
-				myTypes.splice(i,1);
-				i--;
-			}
-		}
-		for (var i = 0; i < myPhoneTypes.length; i++) {
-			cardbookPreferences.setTypes("tel", i, myPhoneTypes[i]);
-		}
-		// for file opened with version <= 4.8
-		var notfound = true;
-		myTypes = cardbookPreferences.getAllTypesCategory();
-		for (var i = 0; i < myTypes.length; i++) {
-			if (myTypes[i].includes("url.")) {
-				notfound = false;
-				break;
-			}
-		}
-		if (notfound) {
-			for (var i = 0; i < cardbookRepository.typesSeed.url.length; i++) {
-				cardbookPreferences.setTypes("url", i, cardbookRepository.typesSeed.url[i]);
-			}
-		}
-		// for file opened with version <= 4.8
-		var notfound = true;
-		myTypes = cardbookPreferences.getAllTypesCategory();
-		for (var i = 0; i < myTypes.length; i++) {
-			if (myTypes[i].includes("tel.")) {
-				notfound = false;
-				break;
-			}
-		}
-		if (notfound) {
-			for (var i = 0; i < cardbookRepository.typesSeed.tel.length; i++) {
-				cardbookPreferences.setTypes("tel", i, cardbookRepository.typesSeed.tel[i]);
-			}
-		}
-		// for file opened with version <= 4.8
-		var notfound = true;
-		myTypes = cardbookPreferences.getAllTypesCategory();
-		for (var i = 0; i < myTypes.length; i++) {
-			if (myTypes[i].includes("impp.")) {
-				notfound = false;
-				break;
-			}
-		}
-		if (notfound) {
-			for (var i = 0; i < cardbookRepository.typesSeed.impp.length; i++) {
-				cardbookPreferences.setTypes("impp", i, cardbookRepository.typesSeed.impp[i]);
-			}
-		}
-		// for file opened with version <= 4.8
-		var notfound = true;
-		myTypes = cardbookPreferences.getAllTypesCategory();
-		for (var i = 0; i < myTypes.length; i++) {
-			if (myTypes[i].includes("email.")) {
-				notfound = false;
-				break;
-			}
-		}
-		if (notfound) {
-			for (var i = 0; i < cardbookRepository.typesSeed.email.length; i++) {
-				cardbookPreferences.setTypes("email", i, cardbookRepository.typesSeed.email[i]);
-			}
-		}
-		// for file opened with version <= 11.6
-		var notfound = true;
-		myTypes = cardbookPreferences.getAllTypesCategory();
-		for (var i = 0; i < myTypes.length; i++) {
-			if (myTypes[i].includes("adr.")) {
-				notfound = false;
-				break;
-			}
-		}
-		if (notfound) {
-			for (var i = 0; i < cardbookRepository.typesSeed.adr.length; i++) {
-				cardbookPreferences.setTypes("adr", i, cardbookRepository.typesSeed.adr[i]);
-			}
-		}
-		// for file opened with version <= 15.3
-		var myIMPPs = [];
-		myIMPPs = cardbookPreferences.getAllIMPPs();
-		if (myIMPPs.length == 0) {
-			cardbookPreferences.insertIMPPsSeed();
-		}
-		// for file opened with version <= 23.4
-		var notfound = true;
-		myTypes = cardbookPreferences.getAllTypesCategory();
-		for (var i = 0; i < myTypes.length; i++) {
-			if (myTypes[i].includes("gender.")) {
-				notfound = false;
-				break;
-			}
-		}
-		if (notfound) {
-			for (var i = 0; i < cardbookRepository.typesSeed.gender.length; i++) {
-				cardbookPreferences.setTypes("gender", i, cardbookRepository.typesSeed.gender[i]);
-			}
-		}
-	},
-
 	setCalendarEntryAlarm: function() {
 		try {
 			// for file opened with version <= 24.2
@@ -475,6 +377,13 @@ var cardbookRepository = {
 		}
 		catch (e) {
 			return "";
+		}
+	},
+
+	setGenderLookup: function() {
+		var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
+		for (var type in cardbookRepository.cardbookGenderLookup) {
+			cardbookRepository.cardbookGenderLookup[type] = strBundle.GetStringFromName("types.gender." + type.toLowerCase());
 		}
 	},
 
@@ -1703,6 +1612,20 @@ var cardbookRepository = {
 				break;
 			case "SEARCH":
 				return "search";
+				break;
+		};
+		return aType;
+	},
+
+	getABTypeFormat: function (aType) {
+		switch(aType) {
+			case "CACHE":
+			case "DIRECTORY":
+			case "FILE":
+			case "LOCALDB":
+			case "CARDDAV":
+			case "SEARCH":
+				return "CARDDAV";
 				break;
 		};
 		return aType;

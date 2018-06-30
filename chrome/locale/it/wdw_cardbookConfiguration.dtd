@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Generale">
 <!ENTITY CardBookTabLabel "CardBook scheda">
-<!ENTITY typesTabLabel "Tipi">
 <!ENTITY IMPPsTabLabel "Indirizzi di messaggistica istantanea">
 <!ENTITY customFieldsTabLabel "Campi personalizzati">
 <!ENTITY listsTabLabel "Liste">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Formato testo data:">
 <!ENTITY dateDisplayedFormatAccesskey "F">
+<!ENTITY preferenceGroupboxLabel "Campo PREF">
+<!ENTITY usePreferenceValueLabel "Usa un valore preferito (solo per vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "p">
+<!ENTITY preferenceValueLabel "Etichetta del valore campo PREF">
+<!ENTITY preferenceValueAccesskey "V">
 
-<!ENTITY typesGroupboxLabel "Tipi">
-<!ENTITY typesCategoryAdrLabel "Indirizzo">
-<!ENTITY typesCategoryAdrAccesskey "S">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "l">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefono">
 <!ENTITY typesCategoryTelAccesskey "H">
-<!ENTITY typesCategoryUrlLabel "URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Genere">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "Codice">
-<!ENTITY typesLabelLabel "Etichetta">
 <!ENTITY addTypeLabel "Aggiungi">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Rinomina">
 <!ENTITY renameTypeAccesskey "R">
 <!ENTITY deleteTypeLabel "Elimina">
 <!ENTITY deleteTypeAccesskey "E">
-<!ENTITY resetTypeLabel "Ripristina al Default">
-<!ENTITY resetTypeAccesskey "R">
-<!ENTITY preferenceGroupboxLabel "Campo PREF">
-<!ENTITY usePreferenceValueLabel "Usa un valore preferito (solo per vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "p">
-<!ENTITY preferenceValueLabel "Etichetta del valore campo PREF">
-<!ENTITY preferenceValueAccesskey "V">
 
 <!ENTITY IMPPGroupboxWarn "Questa impostazione permette di aprire direttamente un profilo di messaggistica istantanea (IM) utilizzando il protocollo selezionato.">
 <!ENTITY IMPPGroupboxLabel "Indirizzi di messaggistica istantanea">

@@ -1,6 +1,6 @@
-<!ENTITY persTitleLabel "Informatii personale">
+<!ENTITY persTitleLabel "Informații personale">
 <!ENTITY nameLabel "Nume">
-<!ENTITY fnLabel "Numele afișat">
+<!ENTITY fnLabel "Nume afișat">
 <!ENTITY lastnameLabel "Nume de familie">
 <!ENTITY firstnameLabel "Prenume">
 <!ENTITY othernameLabel "Alt nume">
@@ -8,9 +8,9 @@
 <!ENTITY prefixnameLabel "Prefix">
 <!ENTITY nicknameLabel "Poreclă">
 <!ENTITY genderLabel "Gen">
-<!ENTITY bdayLabel "Zi de nastere">
-<!ENTITY birthplaceLabel "Locul nasterii">
+<!ENTITY bdayLabel "Dată naștere">
+<!ENTITY birthplaceLabel "Loc naștere">
 <!ENTITY anniversaryLabel "Aniversare">
-<!ENTITY deathdateLabel "Data mortii">
-<!ENTITY deathplaceLabel "Locul decesului">
-<!ENTITY uidLabel "Uid">
+<!ENTITY deathdateLabel "Dată deces">
+<!ENTITY deathplaceLabel "Loc deces">
+<!ENTITY uidLabel "ID Contact">

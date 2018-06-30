@@ -92,7 +92,11 @@
 					<vbox flex="1">
 						<hbox flex="1">
 							<vbox flex="1">
-								<groupbox id="addressbookMenulistGroupbox" flex="1">
+								<groupbox id="addressbookMenulistReadOnlyGroupbox">
+									<caption id="addressbookLabel" class="header"/>
+									<textbox id="addressbookTextBox" flex="1" style="min-height:36px;" readonly="true"/>
+								</groupbox>
+								<groupbox id="addressbookMenulistReadWriteGroupbox" flex="1">
 									<caption id="addressbookMenulistLabel" class="header"/>
 									<hbox align="center" flex="1" style="min-height:36px;">
 										<menulist id="addressbookMenulist" flex="1" oncommand="wdw_cardEdition.changeAddressbook();">

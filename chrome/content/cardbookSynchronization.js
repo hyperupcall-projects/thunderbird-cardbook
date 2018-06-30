@@ -40,7 +40,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookComplexSearchResponse[aPrefId] = 0;
 			cardbookRepository.cardbookComplexSearchReloadRequest[aPrefId] = 0;
 			cardbookRepository.cardbookComplexSearchReloadResponse[aPrefId] = 0;
-			cardbookRepository.filesFromCacheDB[aPrefId] = [];
+			cardbookRepository.filesFromCacheDB[aPrefId] = {};
 			cardbookRepository.cardbookServerDiscoveryRequest[aPrefId] = 0;
 			cardbookRepository.cardbookServerDiscoveryResponse[aPrefId] = 0;
 			cardbookRepository.cardbookServerDiscoveryError[aPrefId] = 0;
@@ -1020,13 +1020,16 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 
 		getCacheFiles: function (aPrefId) {
 			if (!(cardbookRepository.filesFromCacheDB[aPrefId])) {
-				cardbookRepository.filesFromCacheDB[aPrefId] = [];
+				cardbookRepository.filesFromCacheDB[aPrefId] = {};
 			}
+			var length = 0;
 			if (cardbookRepository.cardbookFileCacheCards[aPrefId]) {
 				for (var i in cardbookRepository.cardbookFileCacheCards[aPrefId]) {
-					cardbookRepository.filesFromCacheDB[aPrefId].push(i);
+					cardbookRepository.filesFromCacheDB[aPrefId][i] = "1";
+					length++;
 				}
 			}
+			return length;
 		},
 
 		getFilesFromDir: function (aDirName) {
@@ -1126,14 +1129,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 
 		handleRemainingCache: function (aPrefIdType, aConnection, aMode) {
 			if (cardbookRepository.filesFromCacheDB[aConnection.connPrefId]) {
-				for (var i = 0; i < cardbookRepository.filesFromCacheDB[aConnection.connPrefId].length; i++) {
+				for (var i in cardbookRepository.filesFromCacheDB[aConnection.connPrefId]) {
 					var params = {};
 					params["showError"] = true;
 					params["aConnection"] = aConnection;
 					params["aMode"] = aMode;
 					params["aPrefIdType"] = aPrefIdType;
 					params["aDirPrefId"] = aConnection.connPrefId;
-					cardbookIndexedDB.getItemByCacheuri(cardbookRepository.filesFromCacheDB[aConnection.connPrefId][i], cardbookSynchronization.handleRemainingCacheAsync, params);
+					cardbookIndexedDB.getItemByCacheuri(i, cardbookSynchronization.handleRemainingCacheAsync, params);
 				}
 			}
 		},
@@ -1330,8 +1333,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
 						try {
-							cardbookSynchronization.getCacheFiles(aConnection.connPrefId);
-							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = cardbookRepository.filesFromCacheDB[aConnection.connPrefId].length;
+							var length = cardbookSynchronization.getCacheFiles(aConnection.connPrefId);
+							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = length;
 							let jsonResponses = response["multistatus"][0]["response"];
 							for (var prop in jsonResponses) {
 								var jsonResponse = jsonResponses[prop];
@@ -1355,11 +1358,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 											var myFileName = cardbookUtils.getFileNameFromUrl(myUrl);
 											var aCardConnection = {accessToken: aConnection.accessToken, connPrefId: aConnection.connPrefId, connUrl: myUrl, connDescription: aConnection.connDescription};
 											cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aMode, aPrefIdType, myUrl, etag, myFileName);
-											function filterFileName(element) {
-												return (element != myFileName);
+											if (cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName]) {
+												delete cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName];
+												cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId]--;
 											}
-											cardbookRepository.filesFromCacheDB[aConnection.connPrefId] = cardbookRepository.filesFromCacheDB[aConnection.connPrefId].filter(filterFileName);
-											cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = cardbookRepository.filesFromCacheDB[aConnection.connPrefId].length;
 										}
 									}
 								}
@@ -1413,8 +1415,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
 						try {
-							cardbookSynchronization.getCacheFiles(aConnection.connPrefId);
-							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = cardbookRepository.filesFromCacheDB[aConnection.connPrefId].length;
+							var length = cardbookSynchronization.getCacheFiles(aConnection.connPrefId);
+							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = length;
 							let jsonResponses = response["multistatus"][0]["response"];
 							for (var prop in jsonResponses) {
 								var jsonResponse = jsonResponses[prop];
@@ -1450,11 +1452,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 													cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aConnection.connPrefId]++;
 													var aCardConnection = {connPrefId: aConnection.connPrefId, connUrl: myUrl, connDescription: aConnection.connDescription};
 													cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aMode, aPrefIdType, myUrl, etag, myFileName);
-													function filterFileName(element) {
-														return (element != myFileName);
+													if (cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName]) {
+														delete cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName];
+														cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId]--;
 													}
-													cardbookRepository.filesFromCacheDB[aConnection.connPrefId] = cardbookRepository.filesFromCacheDB[aConnection.connPrefId].filter(filterFileName);
-													cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = cardbookRepository.filesFromCacheDB[aConnection.connPrefId].length;
 												}
 											}
 										}

@@ -1,16 +1,16 @@
-<!ENTITY settingsTitlelabel "Setările de imprimare">
-<!ENTITY titleLabel "Rubrică:">
-<!ENTITY titleAccesskey "R">
-<!ENTITY displayHeadersLabel "Afișați antetele paragrafelor">
+<!ENTITY settingsTitlelabel "Setări de tipărire">
+<!ENTITY titleLabel "Titlu:">
+<!ENTITY titleAccesskey "T">
+<!ENTITY displayHeadersLabel "Afișează antetele paragrafelor">
 <!ENTITY displayHeadersAccesskey "p">
-<!ENTITY displayFieldNamesLabel "Numele câmpurilor">
+<!ENTITY displayFieldNamesLabel "Afișează numele câmpurilor">
 <!ENTITY displayFieldNamesAccesskey "c">
-<!ENTITY displayTypesLabel "Tipuri și preferințe">
+<!ENTITY displayTypesLabel "Afișează tipuri și preferințe">
 <!ENTITY displayTypesAccesskey "u">
-<!ENTITY fieldsToPrintGroupboxLabel "Ce să tipăriți">
-<!ENTITY displayLabel "Numele afișat">
+<!ENTITY fieldsToPrintGroupboxLabel "Câmpuri de tipărit">
+<!ENTITY displayLabel "Nume afișat">
 <!ENTITY displayAccesskey "N">
-<!ENTITY personalLabel "Informatii personale">
+<!ENTITY personalLabel "Informații personale">
 <!ENTITY personalAccesskey "p">
 <!ENTITY orgLabel "Informații profesionale">
 <!ENTITY orgAccesskey "o">
@@ -20,9 +20,9 @@
 <!ENTITY adrAccesskey "A">
 <!ENTITY telLabel "Numere de telefon">
 <!ENTITY telAccesskey "t">
-<!ENTITY emailLabel "Poştă electronică adrese">
+<!ENTITY emailLabel "Adresă de email">
 <!ENTITY emailAccesskey "e">
-<!ENTITY imppLabel "Comunicatii pe Internet">
+<!ENTITY imppLabel "Comunicații pe Internet">
 <!ENTITY imppAccesskey "I">
 <!ENTITY urlLabel "Adrese URL">
 <!ENTITY urlAccesskey "U">

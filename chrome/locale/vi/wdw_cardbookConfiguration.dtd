@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Tổng quát">
 <!ENTITY CardBookTabLabel "Thẻ">
-<!ENTITY typesTabLabel "Loại">
 <!ENTITY IMPPsTabLabel "Giao tiếp">
 <!ENTITY customFieldsTabLabel "Tùy biến">
 <!ENTITY listsTabLabel "Danh sách">
@@ -110,35 +109,22 @@
 <!ENTITY preferEmailEditionAccesskey "p">
 <!ENTITY dateDisplayedFormatLabel "Định dạng Văn bản Ngày:">
 <!ENTITY dateDisplayedFormatAccesskey "V">
+<!ENTITY preferenceGroupboxLabel "Sở thích trường">
+<!ENTITY usePreferenceValueLabel "Sử dụng một giá trị ưu đãi (chỉ dành cho Thẻ Ảo 4,0)">
+<!ENTITY usePreferenceValueAccesskey "S">
+<!ENTITY preferenceValueLabel "Nhãn của trường giá trị ưu tiên">
+<!ENTITY preferenceValueAccesskey "g">
 
-<!ENTITY typesGroupboxLabel "Loại">
-<!ENTITY typesCategoryAdrLabel "Địa chỉ">
-<!ENTITY typesCategoryAdrAccesskey "a">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Điện thoại">
 <!ENTITY typesCategoryTelAccesskey "t">
-<!ENTITY typesCategoryUrlLabel "Địa chỉ URL">
-<!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesCategoryGenderLabel "Giới tính">
-<!ENTITY typesCategoryGenderAccesskey "G">
-<!ENTITY typesCodeLabel "Mã">
-<!ENTITY typesLabelLabel "Nhãn">
 <!ENTITY addTypeLabel "Mới">
 <!ENTITY addTypeAccesskey "M">
 <!ENTITY renameTypeLabel "Chỉnh sửa">
 <!ENTITY renameTypeAccesskey "C">
 <!ENTITY deleteTypeLabel "Xóa">
 <!ENTITY deleteTypeAccesskey "X">
-<!ENTITY resetTypeLabel "Khôi phục về Mặc định">
-<!ENTITY resetTypeAccesskey "M">
-<!ENTITY preferenceGroupboxLabel "Sở thích trường">
-<!ENTITY usePreferenceValueLabel "Sử dụng một giá trị ưu đãi (chỉ dành cho Thẻ Ảo 4,0)">
-<!ENTITY usePreferenceValueAccesskey "S">
-<!ENTITY preferenceValueLabel "Nhãn của trường giá trị ưu tiên">
-<!ENTITY preferenceValueAccesskey "g">
 
 <!ENTITY IMPPGroupboxWarn "Thiết lập này cho phép truyền thông Internet sử dụng giao thức dự định.">
 <!ENTITY IMPPGroupboxLabel "Truyền thông Internet">
