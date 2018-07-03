@@ -945,10 +945,12 @@ if ("undefined" == typeof(cardbookUtils)) {
 					cardbookTypes.constructDynamicRows(typesList[i], aCard[typesList[i]], aCard.version);
 				}
 			}
-			if (aReadOnly) {
-				cardbookTypes.loadStaticList(aCard, aFollowLink);
-			} else {
-				wdw_cardEdition.displayLists(aCard);
+			if (aCard.isAList) {
+				if (aReadOnly) {
+					cardbookTypes.loadStaticList(aCard, aFollowLink);
+				} else {
+					wdw_cardEdition.displayLists(aCard);
+				}
 			}
 			cardbookTypes.loadMailPopularity(aCard, aReadOnly);
 		},

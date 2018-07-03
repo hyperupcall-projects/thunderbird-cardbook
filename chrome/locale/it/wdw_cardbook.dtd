@@ -94,8 +94,8 @@
 
 <!ENTITY localizeadrTreeLabel "Localizza">
 <!ENTITY toEmailEmailTreeLabel "Scrivi un nuovo messaggio">
-<!ENTITY ccEmailEmailTreeLabel "Scrivi un nuovo messaggio (in copia/CC)">
-<!ENTITY bccemailemailTreeLabel "Scrivi un nuovo messaggio (in copia nascosta/BCC)">
+<!ENTITY ccEmailEmailTreeLabel "Scrivi un nuovo messaggio (in copia/Cc)">
+<!ENTITY bccemailemailTreeLabel "Scrivi un nuovo messaggio (in copia nascosta/Ccn)">
 <!ENTITY findemailemailTreeLabel "Trova email collegate a questo indirizzo email">
 <!ENTITY findeventemailTreeLabel "Trova eventi del calendario collegati a questo indirizzo email">
 <!ENTITY openURLTreeLabel "Apri URL">
@@ -105,10 +105,10 @@
 
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Scrivi un nuovo messaggio">
 <!ENTITY toEmailCardFromCardsLabel "Scrivi un nuovo messaggio">
-<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Scrivi un nuovo messaggio (in copia/CC)">
-<!ENTITY ccEmailCardFromCardsLabel "Scrivi un nuovo messaggio (in copia/CC)">
-<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Scrivi un nuovo messaggio (in copia nascosta/BCC)">
-<!ENTITY bccEmailCardFromCardsLabel "Scrivi un nuovo messaggio (in copia nascosta/BCC)">
+<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Scrivi un nuovo messaggio (in copia/Cc)">
+<!ENTITY ccEmailCardFromCardsLabel "Scrivi un nuovo messaggio (in copia/Cc)">
+<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Scrivi un nuovo messaggio (in copia nascosta/Ccn)">
+<!ENTITY bccEmailCardFromCardsLabel "Scrivi un nuovo messaggio (in copia nascosta/Ccn)">
 <!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Condividi con email">
 <!ENTITY shareCardByEmailFromCardsLabel "Condividi con email">
 <!ENTITY categoryLabel "Categoria">

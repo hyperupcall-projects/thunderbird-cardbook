@@ -612,9 +612,10 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			document.getElementById('dirPrefIdTextBox').value = document.getElementById('addressbookMenulist').selectedItem.value;
 			wdw_cardEdition.workingCard = null;
 			wdw_cardEdition.workingCard = new cardbookCardParser();
-			cardbookUtils.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
+			wdw_cardEdition.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
 			wdw_cardEdition.workingCard.dirPrefId = document.getElementById('addressbookMenulist').selectedItem.value;
 			wdw_cardEdition.loadDefaultVersion();
+			wdw_cardEdition.showCorrectTabs();
 			wdw_cardEdition.loadDateFormatLabels();
 			wdw_cardEdition.displayCard(wdw_cardEdition.workingCard);
 		},
@@ -625,14 +626,14 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			if (myUid != null && myUid !== undefined && myUid != "") {
 				wdw_cardEdition.workingCard = null;
 				wdw_cardEdition.workingCard = new cardbookCardParser();
-				cardbookUtils.cloneCard(cardbookRepository.cardbookCards[myDirPrefId+"::"+myUid], wdw_cardEdition.workingCard);
+				wdw_cardEdition.cloneCard(cardbookRepository.cardbookCards[myDirPrefId+"::"+myUid], wdw_cardEdition.workingCard);
 				if (window.arguments[0].editionMode == "AddEmail" ) {
 					wdw_cardEdition.workingCard.email.push(wdw_cardEdition.emailToAdd);
 				}
 			} else {
 				wdw_cardEdition.workingCard = null;
 				wdw_cardEdition.workingCard = new cardbookCardParser();
-				cardbookUtils.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
+				wdw_cardEdition.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
 			}
 			wdw_cardEdition.displayCard(wdw_cardEdition.workingCard);
 		},
@@ -944,8 +945,19 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		showCorrectTabs: function () {
-			document.getElementById('advancedTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.advancedTabView"));
+			if (wdw_cardEdition.workingCard.version == "3.0") {
+				document.getElementById('advancedTab').setAttribute("collapsed", "true");
+			} else {
+				document.getElementById('advancedTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.advancedTabView"));
+			}
 			document.getElementById('mailPopularityTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.mailPopularityTabView"));
+		},
+
+		cloneCard: function (aSourceCard, aTargetCard) {
+			// we need to keep the list flag as the normal cloneCard function may not find this information
+			// for new cards
+			cardbookUtils.cloneCard(aSourceCard, aTargetCard);
+			aTargetCard.isAList = aSourceCard.isAList;
 		},
 
 		startDrag: function (aEvent, aTreeChildren) {
@@ -995,10 +1007,10 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 		load: function () {
 			cardBookEditionPrefObserver.register();
-			wdw_cardEdition.showCorrectTabs();
 
 			wdw_cardEdition.workingCard = new cardbookCardParser();
-			cardbookUtils.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
+			wdw_cardEdition.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
+
 			var ABList = document.getElementById('addressbookMenulist');
 			var ABPopup = document.getElementById('addressbookMenupopup');
 			cardbookElementTools.loadAddressBooks(ABPopup, ABList, wdw_cardEdition.workingCard.dirPrefId, true, false,
@@ -1010,6 +1022,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 			wdw_cardEdition.chooseCalendarPanel();
 			wdw_cardEdition.loadDefaultVersion();
+			wdw_cardEdition.showCorrectTabs();
 			wdw_cardEdition.displayCard(wdw_cardEdition.workingCard);
 			wdw_cardEdition.loadDateFormatLabels();
 			wdw_cardEdition.loadEditionMode();
@@ -1101,7 +1114,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		calculateResult: function (aCard) {
-			cardbookUtils.cloneCard(wdw_cardEdition.workingCard, aCard);
+			wdw_cardEdition.cloneCard(wdw_cardEdition.workingCard, aCard);
 			aCard.dirPrefId = document.getElementById('addressbookMenulist').selectedItem.value;
 
 			aCard.version = document.getElementById("versionTextBox").value;
@@ -1174,17 +1187,19 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 																document.getElementById('roleTextBox').value.trim()]);
 			}
 					
-			cardbookUtils.setCalculatedFields(aCard);
-
-			var myMembers = [];
-			for (var i = 0; i < wdw_cardEdition.cardbookeditlists.addedCards.length; i++) {
-				if (wdw_cardEdition.cardbookeditlists.addedCards[i][5] == "EMAIL") {
-					myMembers.push(["mailto:" + wdw_cardEdition.cardbookeditlists.addedCards[i][1]]);
-				} else {
-					myMembers.push(["urn:uuid:" + wdw_cardEdition.cardbookeditlists.addedCards[i][0]]);
+			if (aCard.isAList) {
+				var myMembers = [];
+				for (var i = 0; i < wdw_cardEdition.cardbookeditlists.addedCards.length; i++) {
+					if (wdw_cardEdition.cardbookeditlists.addedCards[i][5] == "EMAIL") {
+						myMembers.push(["mailto:" + wdw_cardEdition.cardbookeditlists.addedCards[i][1]]);
+					} else {
+						myMembers.push(["urn:uuid:" + wdw_cardEdition.cardbookeditlists.addedCards[i][0]]);
+					}
 				}
+				cardbookUtils.parseLists(aCard, myMembers, document.getElementById('kindTextBox').value.trim());
 			}
-			cardbookUtils.parseLists(aCard, myMembers, document.getElementById('kindTextBox').value.trim());
+
+			cardbookUtils.setCalculatedFields(aCard);
 		},
 
 		saveFinal: function () {

@@ -179,8 +179,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "δ">
 <!ENTITY solveConflictsUserLabel "Ρωτήστε το χρήστη">
 <!ENTITY solveConflictsUserAccesskey "χ">
-<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
-<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY maxModifsPushedLabel "Μέγιστος αριθμός αλλαγών που προωθούνται ανά συγχρονισμό">
+<!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Αιτήσεων">
 <!ENTITY requestsTimeoutLabel "Τέλος χρόνου (1 δευτερόλεπτο)">
 <!ENTITY requestsTimeoutAccesskey "Τ">

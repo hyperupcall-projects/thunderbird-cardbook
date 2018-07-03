@@ -179,8 +179,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "m">
 <!ENTITY solveConflictsUserLabel "Hỏi người dùng">
 <!ENTITY solveConflictsUserAccesskey "H">
-<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
-<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY maxModifsPushedLabel "Số lần sửa đổi tối đa được đẩy cho mỗi lần đồng bộ hóa">
+<!ENTITY maxModifsPushedAccesskey "l">
 <!ENTITY requestsGroupboxLabel "Yêu cầu">
 <!ENTITY requestsTimeoutLabel "Thời gian chờ (giây)">
 <!ENTITY requestsTimeoutAccesskey "T">

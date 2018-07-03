@@ -179,8 +179,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "Chiedi all'utente">
 <!ENTITY solveConflictsUserAccesskey "A">
-<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
-<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY maxModifsPushedLabel "Numero massimo di modifiche inviate per sincronizzazione">
+<!ENTITY maxModifsPushedAccesskey "N">
 <!ENTITY requestsGroupboxLabel "Richieste">
 <!ENTITY requestsTimeoutLabel "Timeout (Secondi)">
 <!ENTITY requestsTimeoutAccesskey "T">

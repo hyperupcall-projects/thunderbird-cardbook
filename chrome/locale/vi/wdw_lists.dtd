@@ -3,7 +3,7 @@
 <!ENTITY kindAccesskey "L">
 <!ENTITY addEmailGroupboxLabel "Địa chỉ Email">
 <!ENTITY availableCardsGroupboxLabel "Địa chỉ liên hệ sẵn có">
-<!ENTITY addedCardsGroupboxLabel "??Selected items??">
+<!ENTITY addedCardsGroupboxLabel "Các mục đã chọn">
 <!ENTITY nameOrEmailLabel "Tên hoặc Email">
 <!ENTITY appendContactLabel "Thêm vào danh sách">
 <!ENTITY deletelistTreeLabel "Xóa từ danh sách">

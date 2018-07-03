@@ -1649,6 +1649,7 @@ loader.loadSubScript("chrome://cardbook/content/cardbookDates.js");
 loader.loadSubScript("chrome://cardbook/content/cardbookIndexedDB.js");
 loader.loadSubScript("chrome://cardbook/content/cardbookSynchronization.js");
 loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
+loader.loadSubScript("chrome://cardbook/content/cardbookTypes.js");
 loader.loadSubScript("chrome://cardbook/content/complexSearch/cardbookComplexSearch.js");
 loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
 loader.loadSubScript("chrome://cardbook/content/wdw_log.js");

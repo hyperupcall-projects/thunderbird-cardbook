@@ -3,7 +3,7 @@
 <!ENTITY kindAccesskey "J">
 <!ENTITY addEmailGroupboxLabel "Alamat Email">
 <!ENTITY availableCardsGroupboxLabel "Kontak yang tersedia">
-<!ENTITY addedCardsGroupboxLabel "??Selected items??">
+<!ENTITY addedCardsGroupboxLabel "Item yang dipilih">
 <!ENTITY nameOrEmailLabel "Nama atau Email">
 <!ENTITY appendContactLabel "Tambahkan ke Daftar">
 <!ENTITY deletelistTreeLabel "Hapus dari Daftar">

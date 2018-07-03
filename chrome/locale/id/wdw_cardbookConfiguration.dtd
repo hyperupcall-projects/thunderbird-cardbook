@@ -179,8 +179,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "s">
 <!ENTITY solveConflictsUserLabel "Tanya pengguna">
 <!ENTITY solveConflictsUserAccesskey "T">
-<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
-<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY maxModifsPushedLabel "Jumlah perubahan maksimum yang dipromosikan per sinkronisasi">
+<!ENTITY maxModifsPushedAccesskey "p">
 <!ENTITY requestsGroupboxLabel "Permintaan">
 <!ENTITY requestsTimeoutLabel "Waktu habis (detik)">
 <!ENTITY requestsTimeoutAccesskey "">

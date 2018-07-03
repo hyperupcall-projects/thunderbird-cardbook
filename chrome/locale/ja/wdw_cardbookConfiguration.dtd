@@ -179,8 +179,8 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "ユーザーに尋ねる">
 <!ENTITY solveConflictsUserAccesskey "A">
-<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
-<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY maxModifsPushedLabel "同期ごとにプッシュされる変更の最大数">
+<!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "リクエスト">
 <!ENTITY requestsTimeoutLabel "タイムアウト〈秒〉">
 <!ENTITY requestsTimeoutAccesskey "T">

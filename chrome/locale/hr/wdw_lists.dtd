@@ -3,7 +3,7 @@
 <!ENTITY kindAccesskey "K">
 <!ENTITY addEmailGroupboxLabel "Adresa e-pošte">
 <!ENTITY availableCardsGroupboxLabel "Dostupni kontakti">
-<!ENTITY addedCardsGroupboxLabel "??Selected items??">
+<!ENTITY addedCardsGroupboxLabel "Odabrane stavke">
 <!ENTITY nameOrEmailLabel "Ime ili adresa e-pošte">
 <!ENTITY appendContactLabel "Dodaj na popis">
 <!ENTITY deletelistTreeLabel "Izbaci s popisa">
