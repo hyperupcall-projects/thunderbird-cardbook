@@ -17,7 +17,7 @@ You can get CardBook from the [official Thunderbird add-on page](https://addons.
 
 Once CardBook is installed, you can also run CardBook as a standalone program:<br>
 Windows `thunderbird.exe -cardbook`<br>
-OSX `TBA`<br>
+OSX `thunderbird -cardbook`<br>
 Linux `thunderbird -cardbook`
 
 ### Compatible and complementary add-ons
