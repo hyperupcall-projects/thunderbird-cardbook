@@ -610,9 +610,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		changeAddressbook: function () {
 			wdw_cardEdition.removeContacts();
 			document.getElementById('dirPrefIdTextBox').value = document.getElementById('addressbookMenulist').selectedItem.value;
-			wdw_cardEdition.workingCard = null;
-			wdw_cardEdition.workingCard = new cardbookCardParser();
-			wdw_cardEdition.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
+			if (window.arguments[0].editionMode == "AddEmail") {
+				wdw_cardEdition.workingCard = null;
+				wdw_cardEdition.workingCard = new cardbookCardParser();
+				wdw_cardEdition.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
+			}
 			wdw_cardEdition.workingCard.dirPrefId = document.getElementById('addressbookMenulist').selectedItem.value;
 			wdw_cardEdition.loadDefaultVersion();
 			wdw_cardEdition.showCorrectTabs();
