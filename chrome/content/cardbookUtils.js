@@ -901,7 +901,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			if (aCard.gender != "") {
 				document.getElementById('genderTextBox').value = cardbookRepository.cardbookGenderLookup[aCard.gender];
 			}
-
+            
 			var myRemainingOthers = [];
 			myRemainingOthers = cardbookTypes.constructCustom(aReadOnly, 'pers', aCard.others);
 			
@@ -914,7 +914,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			} else {
 				document.getElementById('othersTextBox').removeAttribute('readonly');
 			}
-
+            
 			var fieldArray = [ [ "photo", "localURI" ] , [ "photo", "URI" ], [ "logo", "localURI" ] , [ "logo", "URI" ], [ "sound", "localURI" ] , [ "sound", "URI" ] ];
 			for (var i = 0; i < fieldArray.length; i++) {
 				if (document.getElementById(fieldArray[i][0] + fieldArray[i][1] + 'TextBox')) {
@@ -929,27 +929,28 @@ if ("undefined" == typeof(cardbookUtils)) {
 			
 			wdw_imageEdition.displayImageCard(aCard, !aReadOnly);
 			wdw_cardEdition.display40(aCard.version, aReadOnly);
-			
-			var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-			for (var i in typesList) {
-				if (aReadOnly) {
-					if (aCard[typesList[i]].length > 0) {
-						cardbookTypes.constructStaticRows(aCard.dirPrefId, typesList[i], aCard[typesList[i]], aCard.version, aFollowLink);
-					} else {
-						cardbookElementTools.deleteRowsAllTypes(typesList[i]);
-					}
-				} else {
-					if (typesList[i] === "impp") {
-						cardbookTypes.loadIMPPs(aCard[typesList[i]]);
-					}
-					cardbookTypes.constructDynamicRows(typesList[i], aCard[typesList[i]], aCard.version);
-				}
-			}
+
 			if (aCard.isAList) {
 				if (aReadOnly) {
 					cardbookTypes.loadStaticList(aCard, aFollowLink);
 				} else {
 					wdw_cardEdition.displayLists(aCard);
+				}
+			} else {
+				var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
+				for (var i in typesList) {
+					if (aReadOnly) {
+						if (aCard[typesList[i]].length > 0) {
+							cardbookTypes.constructStaticRows(aCard.dirPrefId, typesList[i], aCard[typesList[i]], aCard.version, aFollowLink);
+						} else {
+							cardbookElementTools.deleteRowsAllTypes(typesList[i]);
+						}
+					} else {
+						if (typesList[i] === "impp") {
+							cardbookTypes.loadIMPPs(aCard[typesList[i]]);
+						}
+						cardbookTypes.constructDynamicRows(typesList[i], aCard[typesList[i]], aCard.version);
+					}
 				}
 			}
 			cardbookTypes.loadMailPopularity(aCard, aReadOnly);

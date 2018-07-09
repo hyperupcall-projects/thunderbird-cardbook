@@ -248,8 +248,8 @@ if ("undefined" == typeof(cardbookTypes)) {
 					var j = 0;
 					while (true) {
 						if (document.getElementById(typesList[i] + '_' + j + '_prefWeightBox')) {
-							var field = document.getElementById(typesList[i] + '_' + j + '_prefWeightBoxLabel').getAttribute('value').toLowerCase();
-							var data = document.getElementById(typesList[i] + '_' + j + '_prefWeightBox').getAttribute('value');
+							var field = document.getElementById(typesList[i] + '_' + j + '_prefWeightBoxLabel').value.toLowerCase();
+							var data = document.getElementById(typesList[i] + '_' + j + '_prefWeightBox').value;
 							var dummy = data.replace(/[0-9]*/g, "");
 							if (data == "") {
 								j++;
@@ -280,7 +280,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			while (true) {
 				if (document.getElementById('mailPopularity_' + i + '_row')) {
 					var field = document.getElementById('mailPopularityTab').label.toLowerCase();
-					var data = document.getElementById('popularity_' + i + '_Textbox').getAttribute('value');
+					var data = document.getElementById('popularity_' + i + '_Textbox').value;
 					var dummy = data.replace(/[0-9]*/g, "");
 					if (data == "") {
 						i++;
@@ -308,9 +308,9 @@ if ("undefined" == typeof(cardbookTypes)) {
 			var myLineTypeResult = [];
 			
 			var myPrefButton = document.getElementById(aType + '_' + aIndex + '_PrefImage');
-			if (document.getElementById('versionTextBox').getAttribute('value') === "4.0") {
+			if (document.getElementById('versionTextBox').value === "4.0") {
 				if (myPrefButton.getAttribute('haspref')) {
-					var aPrefWeightBoxValue = document.getElementById(aType + '_' + aIndex + '_prefWeightBox').getAttribute('value');
+					var aPrefWeightBoxValue = document.getElementById(aType + '_' + aIndex + '_prefWeightBox').value;
 					if (aPrefWeightBoxValue != null && aPrefWeightBoxValue !== undefined && aPrefWeightBoxValue != "") {
 						myLineTypeResult.push("PREF=" + aPrefWeightBoxValue);
 					} else {
@@ -323,7 +323,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				}
 			}
 
-			var myLineOtherType = document.getElementById(aType + '_' + aIndex + '_othersTypesBox').getAttribute('value');
+			var myLineOtherType = document.getElementById(aType + '_' + aIndex + '_othersTypesBox').value;
 			if (myLineOtherType != null && myLineOtherType !== undefined && myLineOtherType != "") {
 				myLineTypeResult = myLineTypeResult.concat(myLineOtherType.split(','));
 			}
@@ -352,7 +352,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				var myLineTypeValue = [];
 				while (true) {
 					if (document.getElementById(aType + '_' + aIndex + '_valueBox_' + j)) {
-						var myTypeValue = document.getElementById(aType + '_' + aIndex + '_valueBox_' + j).getAttribute('value').replace(/\\n/g, "\n").trim();
+						var myTypeValue = document.getElementById(aType + '_' + aIndex + '_valueBox_' + j).value.replace(/\\n/g, "\n").trim();
 						myLineTypeValue.push(myTypeValue);
 						j++;
 					} else {
@@ -360,7 +360,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 					}
 				}
 			} else {
-				var myLineTypeValue = [document.getElementById(aType + '_' + aIndex + '_valueBox').getAttribute('value').trim()];
+				var myLineTypeValue = [document.getElementById(aType + '_' + aIndex + '_valueBox').value.trim()];
 			}
 			
 			if (aType == "impp" && document.getElementById(aType + '_' + aIndex + '_menulistIMPP').selectedItem) {
@@ -419,7 +419,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 
 		disableButtons: function (aType, aIndex, aVersion) {
 			if (aIndex == 0) {
-				if (document.getElementById(aType + '_' + aIndex + '_valueBox').getAttribute('value') == "") {
+				if (document.getElementById(aType + '_' + aIndex + '_valueBox').value == "") {
 					document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookremoveButton').disabled = true;
 					document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookaddButton').disabled = true;
 				} else {
@@ -612,7 +612,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			var aPrefButton = cardbookElementTools.addPrefStar(aHBox, aType, aIndex, cardbookUtils.getPrefBooleanFromTypes(aInputTypes))
 			
 			cardbookElementTools.addLabel(aHBox, aType + '_' + aIndex + '_prefWeightBoxLabel', cardbookPreferences.getPrefValueLabel(), aType + '_' + aIndex + '_prefWeightBox', {tooltip: strBundle.getString("prefWeightTooltip")});
-			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_prefWeightBox', cardbookUtils.getPrefValueFromTypes(aInputTypes, document.getElementById('versionTextBox').getAttribute('value')), {size: "5"});
+			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_prefWeightBox', cardbookUtils.getPrefValueFromTypes(aInputTypes, document.getElementById('versionTextBox').value), {size: "5"});
 			if (aPrefButton.getAttribute('haspref')) {
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBoxLabel').disabled = false;
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').disabled = false;
@@ -622,7 +622,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			}
 
 			var usePreferenceValue = cardbookPreferences.getBoolPref("extensions.cardbook.usePreferenceValue");
-			if (document.getElementById('versionTextBox').getAttribute('value') === "4.0" && usePreferenceValue) {
+			if (document.getElementById('versionTextBox').value === "4.0" && usePreferenceValue) {
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBoxLabel').removeAttribute('hidden');
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').removeAttribute('hidden');
 			} else {
@@ -757,7 +757,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 					return;
 				}
 				var myIdArray = this.id.split('_');
-				var myValue = document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_valueBox').getAttribute('value');
+				var myValue = document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_valueBox').value;
 				if (myValue == "") {
 					return;
 				}
@@ -811,9 +811,9 @@ if ("undefined" == typeof(cardbookTypes)) {
 			if (aFollowLink) {
 				myContextMenu = aType + 'TreeContextMenu';
 			}
-			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_prefWeightBox', cardbookUtils.getPrefValueFromTypes(aInputTypes, document.getElementById('versionTextBox').getAttribute('value')),
+			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_prefWeightBox', cardbookUtils.getPrefValueFromTypes(aInputTypes, document.getElementById('versionTextBox').value),
 										{readonly: 'true'});
-			if (document.getElementById('versionTextBox').getAttribute('value') === "4.0") {
+			if (document.getElementById('versionTextBox').value === "4.0") {
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').setAttribute('hidden', 'false');
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').setAttribute('width', '3');
 			} else {

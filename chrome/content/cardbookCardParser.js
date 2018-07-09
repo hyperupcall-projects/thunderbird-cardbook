@@ -165,7 +165,8 @@ if ("undefined" == typeof(cardbookCardParser)) {
 			
 			var re = /[\n\u0085\u2028\u2029]|\r\n?/;
 			var vCardDataArray = cardbookUtils.cleanArrayWithoutTrim(vCardData.split(re));
-			if (vCardDataArray.indexOf("VERSION:3.0") >= 0 || vCardDataArray.indexOf("VERSION:4.0") >= 0) {
+			if (vCardDataArray.indexOf("VERSION:3.0") >= 0 || vCardDataArray.indexOf("VERSION:4.0") >= 0
+				|| vCardDataArray.indexOf("version:3.0") >= 0 || vCardDataArray.indexOf("version:4.0") >= 0) {
 				try {
 					// For multilines data
 					var limit = vCardDataArray.length-1;

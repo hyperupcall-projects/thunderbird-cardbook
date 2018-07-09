@@ -1862,6 +1862,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					break;
 				}
 			}
+			wdw_cardbook.clearCard();
 			wdw_cardbook.clearAccountOrCat();
 			wdw_cardbook.setNoSearchMode();
 			wdw_cardbook.loadCssRules();

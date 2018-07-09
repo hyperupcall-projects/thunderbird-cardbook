@@ -2296,7 +2296,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					var fileContentArrayLength = fileContentArray.length
 					if (aParams.aImportMode.endsWith("FILE")) {
 						for (let i = 0; i < fileContentArrayLength; i++) {
-							if (fileContentArray[i] == "BEGIN:VCARD") {
+							if (fileContentArray[i].toUpperCase() == "BEGIN:VCARD") {
 								cardbookRepository.cardbookServerSyncTotal[aParams.aPrefId]++;
 							}
 						}
@@ -2305,9 +2305,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookRepository.importConflictChoice = "write";
 					var cardContent = "";
 					for (let i = 0; i < fileContentArrayLength; i++) {
-						if (fileContentArray[i].startsWith("BEGIN:VCARD")) {
+						if (fileContentArray[i].toUpperCase().startsWith("BEGIN:VCARD")) {
 							cardContent = fileContentArray[i];
-						} else if (fileContentArray[i].startsWith("END:VCARD")) {
+						} else if (fileContentArray[i].toUpperCase().startsWith("END:VCARD")) {
 							cardContent = cardContent + "\r\n" + fileContentArray[i];
 							try {
 								var myCard = new cardbookCardParser(cardContent, "", "", aParams.aPrefId);
