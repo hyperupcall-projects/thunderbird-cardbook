@@ -2432,7 +2432,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 									}
 								}
 								myCard.version = cardbookPreferences.getVCardVersion(aParams.aPrefId);
-								cardbookUtils.setCardUUID(myCard);
 								cardbookUtils.setCalculatedFields(myCard);
 								if (myCard.fn == "") {
 									cardbookUtils.getDisplayedName(myCard, myCard.dirPrefId,

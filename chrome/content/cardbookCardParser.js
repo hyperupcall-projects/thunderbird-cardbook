@@ -12,6 +12,8 @@ if ("undefined" == typeof(cardbookCardParser)) {
 		if (vCardData != null && vCardData !== undefined && vCardData != "") {
 			this._parseCard(vCardData, vSiteUrl, vEtag, vDirPrefId);
 		}
+
+		this._finish();
 	}
 	
 	cardbookCardParser.prototype = {
@@ -73,7 +75,13 @@ if ("undefined" == typeof(cardbookCardParser)) {
 			this.pgname = "";
 			this.pg = {};
 		},
-	
+
+		_finish: function () {
+			if (this.uid == "") {
+				cardbookUtils.setCardUUID(this);
+			}
+		},
+
 		formatNote: function (vString) {
 			return vString.replace(/\\:/g,":").replace(/\\;/g,";").replace(/\\,/g,",").split(/\\n/i).join("\n");
 		},

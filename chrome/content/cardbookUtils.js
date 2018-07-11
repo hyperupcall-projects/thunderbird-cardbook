@@ -2643,9 +2643,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 		
 		openEditionWindow: function(aCard, aMode, aSource) {
 			try {
-				if (aCard.uid == "") {
-					cardbookUtils.setCardUUID(aCard);
-				}
 				var windowsList = Services.wm.getEnumerator("CardBook:contactEditionWindow");
 				var found = false;
 				while (windowsList.hasMoreElements()) {

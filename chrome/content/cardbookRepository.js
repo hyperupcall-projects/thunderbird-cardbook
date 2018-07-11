@@ -718,9 +718,11 @@ var cardbookRepository = {
 			cardbookRepository.removeCardFromEmails(aCard);
 			cardbookRepository.removeCardFromCategories(aCard, aCard.dirPrefId);
 			cardbookRepository.removeCardFromDisplay(aCard, aCard.dirPrefId);
-			for (var i in cardbookRepository.cardbookComplexSearch) {
-				cardbookRepository.removeCardFromCategories(aCard, i);
-				cardbookRepository.removeCardFromDisplay(aCard, i);
+			for (var dirPrefId in cardbookRepository.cardbookComplexSearch) {
+				if (cardbookPreferences.getEnabled(dirPrefId)) {
+					cardbookRepository.removeCardFromCategories(aCard, dirPrefId);
+					cardbookRepository.removeCardFromDisplay(aCard, dirPrefId);
+				}
 			}
 			if (aCacheDeletion) {
 				cardbookRepository.removeCardFromCache(aCard);
@@ -1094,7 +1096,6 @@ var cardbookRepository = {
 			var myNewCard = new cardbookCardParser();
 			myNewCard.dirPrefId = aDirPrefId;
 			myNewCard.version = myDirPrefIdVCard;
-			cardbookUtils.setCardUUID(myNewCard);
 			myNewCard.fn = aDisplayName;
 			if (myNewCard.fn == "") {
 				myNewCard.fn = aEmail.substr(0, aEmail.indexOf("@")).replace("."," ").replace("_"," ");
@@ -1388,7 +1389,6 @@ var cardbookRepository = {
 				var myDirPrefIdName = cardbookPreferences.getName(aNewCard.dirPrefId);
 				var myDirPrefIdType = cardbookPreferences.getType(aNewCard.dirPrefId);
 				aNewCard.cardurl = "";
-				cardbookUtils.setCardUUID(aNewCard);
 				if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookUtils.nullifyEtag(aNewCard);
@@ -1407,9 +1407,6 @@ var cardbookRepository = {
 				cardbookUtils.notifyObservers(aSource, "cardid:" + aNewCard.dirPrefId + "::" + aNewCard.uid);
 			// New card
 			} else {
-				if (aNewCard.uid == "") {
-					cardbookUtils.setCardUUID(aNewCard);
-				}
 				if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookUtils.nullifyEtag(aNewCard);

@@ -40,7 +40,6 @@ if ("undefined" == typeof(wdw_migrate)) {
 				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 				var myCard = new cardbookCardParser();
 				myCard.dirPrefId = aDirPrefIdTarget;
-				cardbookUtils.setCardUUID(myCard);
 				myCard.version = aVersion;
 				var myMap = [ ["FirstName", "firstname"], ["LastName", "lastname"], ["DisplayName", "fn"], ["NickName", "nickname"], ["JobTitle", "title"], ["Notes", "note"] ];
 				for (var i = 0; i < myMap.length; i++) {
@@ -204,7 +203,6 @@ if ("undefined" == typeof(wdw_migrate)) {
 							var myList = wdw_migrate.allLists[listName].list;
 							var myCard = new cardbookCardParser();
 							myCard.dirPrefId = aDirPrefIdTarget;
-							cardbookUtils.setCardUUID(myCard);
 							myCard.version = aVersion;
 							var myMap = [ ["dirName", "fn"], ["listNickName", "nickname"], ["description", "note"] ];
 							for (var i = 0; i < myMap.length; i++) {
