@@ -107,6 +107,8 @@ Translations by:
 * Peter Klofutar ([sl](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/sl)) [Prenesi zdaj](https://addons.mozilla.org/sl/thunderbird/addon/cardbook/)
 * Anders ([sv-SE](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/sv-SE)) [Hämta nu](https://addons.mozilla.org/sv-SE/thunderbird/addon/cardbook/)
 * Kire Dyfvelsten ([sv-SE](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/sv-SE)) [Hämta nu](https://addons.mozilla.org/sv-SE/thunderbird/addon/cardbook/)
+* Валентина ([uk](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/uk)) [Завантажити зараз](https://addons.mozilla.org/uk/thunderbird/addon/cardbook/)
+* Христина ([uk](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/uk)) [Завантажити зараз](https://addons.mozilla.org/uk/thunderbird/addon/cardbook/)
 * Loan ([vi](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/vi)) [Tải xuống ngay](https://addons.mozilla.org/vi/thunderbird/addon/cardbook/)
 * Nguyễn ([vi](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/vi)) [Tải xuống ngay](https://addons.mozilla.org/vi/thunderbird/addon/cardbook/)
 * Thanh ([vi](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/vi)) [Tải xuống ngay](https://addons.mozilla.org/vi/thunderbird/addon/cardbook/)
