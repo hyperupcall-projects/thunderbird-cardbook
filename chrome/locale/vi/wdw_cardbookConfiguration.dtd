@@ -221,7 +221,7 @@
 <!ENTITY searchGroupboxLabel "Tìm kiếm">
 <!ENTITY searchInNoteLabel "Trường ghi chú Ghi chú về sự kiện">
 <!ENTITY searchInNoteTooltip1 "Thêm các dòng như vậy vào trường Lưu ý (tách nên được : và định dạng ngày phải là một trong những định nghĩa cho sổ địa chỉ):">
-<!ENTITY searchInNoteTooltip2 "Sự kiện:Sự miêu tả:nn/TT/NNNN">
+<!ENTITY searchInNoteTooltip2 "Sự kiện:Sự miêu tả:2006-12-24">
 <!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "Nhắc nhở">

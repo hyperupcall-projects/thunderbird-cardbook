@@ -102,20 +102,19 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			}
 		},
 
-		addKeyTextbox: function (aParent, aId, aValue, aParameters, aVersion, aIndex) {
+		addKeyTextbox: function (aParent, aId, aValue, aParameters, aIndex) {
 			var myKexTextBox = cardbookElementTools.addTextbox(aParent, aId, aValue, aParameters);
-			myKexTextBox.version = aVersion;
 
 			if (aIndex == 0) {
 				function checkKeyTextBox(event) {
 					var myIdArray = this.id.split('_');
-					if (!document.getElementById(myIdArray[0] + '_1_' + this.version + '_cardbookaddButton')) {
+					if (!document.getElementById(myIdArray[0] + '_1_addButton')) {
 						if (this.value == "") {
-							document.getElementById(myIdArray[0] + '_0_' + this.version + '_cardbookaddButton').disabled = true;
-							document.getElementById(myIdArray[0] + '_0_' + this.version + '_cardbookremoveButton').disabled = true;
+							document.getElementById(myIdArray[0] + '_0_addButton').disabled = true;
+							document.getElementById(myIdArray[0] + '_0_removeButton').disabled = true;
 						} else {
-							document.getElementById(myIdArray[0] + '_0_' + this.version + '_cardbookaddButton').disabled = false;
-							document.getElementById(myIdArray[0] + '_0_' + this.version + '_cardbookremoveButton').disabled = false;
+							document.getElementById(myIdArray[0] + '_0_addButton').disabled = false;
+							document.getElementById(myIdArray[0] + '_0_removeButton').disabled = false;
 						}
 					}
 				};
@@ -633,10 +632,10 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			}
 		},
 
-		addMenuTermlist: function (aParent, aType, aIndex, aVersion, aValue, aParameters) {
+		addMenuTermlist: function (aParent, aType, aIndex, aValue, aParameters) {
 			var aMenulist = document.createElement('menulist');
 			aParent.appendChild(aMenulist);
-			aMenulist.setAttribute('id', aType + '_' + aIndex + '_' + aVersion + '_menulistTerm');
+			aMenulist.setAttribute('id', aType + '_' + aIndex + '_menulistTerm');
 			for (var prop in aParameters) {
 				aMenulist.setAttribute(prop, aParameters[prop]);
 			}
@@ -669,16 +668,16 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				}
 				cardbookComplexSearch.showOrHideForEmpty(this.id);
 				var myIdArray = this.id.split('_');
-				cardbookComplexSearch.disableButtons(myIdArray[0], myIdArray[1], myIdArray[2]);
+				cardbookComplexSearch.disableButtons(myIdArray[0], myIdArray[1]);
 			};
 			aMenulist.addEventListener("command", fireMenuTerm, false);
 		},
 
-		addEditButton: function (aParent, aType, aIndex, aVersion, aButtonType, aFunction) {
+		addEditButton: function (aParent, aType, aIndex, aButtonType, aButtonName, aFunction) {
 			var strBundle = document.getElementById("cardbook-strings");
 			var aEditButton = document.createElement('button');
 			aParent.appendChild(aEditButton);
-			aEditButton.setAttribute('id', aType + '_' + aIndex + '_' + aVersion + '_cardbook' + aButtonType + 'Button');
+			aEditButton.setAttribute('id', aType + '_' + aIndex + '_' + aButtonName + 'Button');
 			if (aButtonType == "add") {
 				aEditButton.setAttribute('label', '+');
 			} else if (aButtonType == "remove") {
@@ -687,6 +686,12 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				aEditButton.setAttribute('label', '↑');
 			} else if (aButtonType == "down") {
 				aEditButton.setAttribute('label', '↓');
+			} else if (aButtonType == "validated") {
+				aEditButton.setAttribute('label', '✔');
+			} else if (aButtonType == "notValidated") {
+				aEditButton.setAttribute('label', '!');
+			} else if (aButtonType == "noValidated") {
+				aEditButton.setAttribute('label', '?');
 			}
 			aEditButton.setAttribute('class', 'small-button');
 			aEditButton.setAttribute('tooltiptext', strBundle.getString(aButtonType + "EntryTooltip"));

@@ -221,7 +221,7 @@
 <!ENTITY searchGroupboxLabel "Căutare">
 <!ENTITY searchInNoteLabel "Căută aniversările evenimentului în câmpul de Notițe">
 <!ENTITY searchInNoteTooltip1 "Adăugă astfel de linii în câmpul Notițe (separatorul ar trebui să fie : și formatul datei ar trebui să fie cel definit pentru agengă) :">
-<!ENTITY searchInNoteTooltip2 "Eveniment:Descriere:ZZ.LL.AAAA">
+<!ENTITY searchInNoteTooltip2 "Eveniment:Descriere:2006-12-24">
 <!ENTITY searchInNoteAccesskey "C">
 
 <!ENTITY remindersTabLabel "Mementouri">

@@ -6,8 +6,9 @@ component  {823f4516-885f-492d-b8d3-d5e8c8316be1}  components/cmd-line-handler.j
 contract   @mozilla.org/commandlinehandler/general-startup;1?type=cardbook  {823f4516-885f-492d-b8d3-d5e8c8316be1}
 category   command-line-handler   m-cardbook   @mozilla.org/commandlinehandler/general-startup;1?type=cardbook
 
-resource cardbook-modules    modules/
-resource cardbook-locale-US  chrome/locale/en-US/
+resource cardbook-phonenumbers  modules/formautofill/phonenumberutils/
+resource cardbook-modules       modules/
+resource cardbook-locale-US     chrome/locale/en-US/
 
 content  cardbook       chrome/content/
 

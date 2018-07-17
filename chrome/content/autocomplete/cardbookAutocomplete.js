@@ -115,10 +115,34 @@ if ("undefined" == typeof(cardbookAutocomplete)) {
 
 		setCompletion: function(aTextBox) {
 			try {
+				let attrArray = aTextBox.getAttribute('autocompletesearch').split(" ");
 				if (cardbookPreferences.getBoolPref("extensions.cardbook.autocompletion")) {
-					aTextBox.setAttribute('autocompletesearch', 'addrbook-cardbook');
+					let index1 = attrArray.indexOf('addrbook');
+					if (index1 > -1) {
+						attrArray.splice(index1, 1);
+					}
+					let index2 = attrArray.indexOf('ldap');
+					if (index2 > -1) {
+						attrArray.splice(index2, 1);
+					}
+					if (attrArray.indexOf('addrbook-cardbook') == -1) {
+						attrArray.push('addrbook-cardbook');
+					}
+					let resultArray = cardbookUtils.cleanArray(attrArray);
+					aTextBox.setAttribute('autocompletesearch', resultArray.join(' '));
 				} else {
-					aTextBox.setAttribute('autocompletesearch', 'addrbook ldap');
+					let index1 = attrArray.indexOf('addrbook-cardbook');
+					if (index1 > -1) {
+						attrArray.splice(index1, 1);
+					}
+					if (attrArray.indexOf('addrbook') == -1) {
+						attrArray.push('addrbook');
+					}
+					if (attrArray.indexOf('ldap') == -1) {
+						attrArray.push('ldap');
+					}
+					let resultArray = cardbookUtils.cleanArray(attrArray);
+					aTextBox.setAttribute('autocompletesearch', resultArray.join(' '));
 				}
 				if (cardbookPreferences.getBoolPref("extensions.cardbook.debugMode") || cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteShowAddressbook")) {
 					aTextBox.showCommentColumn = true;

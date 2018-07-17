@@ -417,24 +417,24 @@ if ("undefined" == typeof(cardbookTypes)) {
 			return myResult;
 		},
 
-		disableButtons: function (aType, aIndex, aVersion) {
+		disableButtons: function (aType, aIndex) {
 			if (aIndex == 0) {
 				if (document.getElementById(aType + '_' + aIndex + '_valueBox').value == "") {
-					document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookremoveButton').disabled = true;
-					document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookaddButton').disabled = true;
+					document.getElementById(aType + '_' + aIndex + '_removeButton').disabled = true;
+					document.getElementById(aType + '_' + aIndex + '_addButton').disabled = true;
 				} else {
-					document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookaddButton').disabled = false;
-					document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookremoveButton').disabled = false;
+					document.getElementById(aType + '_' + aIndex + '_addButton').disabled = false;
+					document.getElementById(aType + '_' + aIndex + '_removeButton').disabled = false;
 				}
 			} else {
-				document.getElementById(aType + '_0_' + aVersion + '_cardbookremoveButton').disabled = false;
+				document.getElementById(aType + '_0_removeButton').disabled = false;
 				for (var i = 0; i < aIndex; i++) {
-					document.getElementById(aType + '_' + i + '_' + aVersion + '_cardbookaddButton').disabled = true;
-					document.getElementById(aType + '_' + i + '_' + aVersion + '_cardbookdownButton').disabled = false;
+					document.getElementById(aType + '_' + i + '_addButton').disabled = true;
+					document.getElementById(aType + '_' + i + '_downButton').disabled = false;
 				}
 			}
-			document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookdownButton').disabled = true;
-			document.getElementById(aType + '_0_' + aVersion + '_cardbookupButton').disabled = true;
+			document.getElementById(aType + '_' + aIndex + '_downButton').disabled = true;
+			document.getElementById(aType + '_0_upButton').disabled = true;
 		},
 
 		findNextLine: function (aType) {
@@ -664,7 +664,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 						myValue = myValue.replace(myRegexp, "");
 					}
 				}
-				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', myValue, {flex: "1"}, aVersion, aIndex);
+				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', myValue, {flex: "1"}, aIndex);
 			} else if (aType == "adr") {
 				var myTmpArray = [];
 				for (var i = 0; i < aCardValue.length; i++) {
@@ -672,15 +672,15 @@ if ("undefined" == typeof(cardbookTypes)) {
 						myTmpArray.push(aCardValue[i].replace(/\n/g, " "));
 					}
 				}
-				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', myTmpArray.join(" "), {flex: "1"}, aVersion, aIndex);
+				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', myTmpArray.join(" "), {flex: "1"}, aIndex);
 			} else {
-				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', cardbookUtils.cleanArray(aCardValue).join(" "), {flex: "1"}, aVersion, aIndex);
+				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', cardbookUtils.cleanArray(aCardValue).join(" "), {flex: "1"}, aIndex);
 			}
 
 			if (aType == "adr") {
 				function fireEditAdr(event) {
 					var myIdArray = this.id.split('_');
-					var myTempResult = cardbookTypes.getTypeForLine(myIdArray[0], myIdArray[1]);
+					var myTempResult = cardbookTypes.getTypeForLine(aType, aIndex);
 					if (myTempResult.length == 0) {
 						var adrLine = [ ["", "", "", "", "", "", ""], [""], "", [""] ];
 					} else {
@@ -700,73 +700,108 @@ if ("undefined" == typeof(cardbookTypes)) {
 					}
 					i++;
 				}
+			} else if (aType == "tel") {
+				function fireEditTel(event) {
+					var strBundle = document.getElementById("cardbook-strings");
+					var myTextBox = document.getElementById(aType + '_' + aIndex + '_validateButton');
+					myTextBox.setAttribute('label', '?');
+					myTextBox.setAttribute('tooltiptext', strBundle.getString("noValidatedEntryTooltip"));
+				};
+				document.getElementById(aType + '_' + aIndex + '_valueBox').addEventListener("input", fireEditTel, false);
 			}
 		
+			if (aType == "tel") {
+				function fireValidateButton(event) {
+					if (document.getElementById(this.id).disabled) {
+						return;
+					}
+					var strBundle = document.getElementById("cardbook-strings");
+					var myIdArray = this.id.split('_');
+					var myTelTextBox = document.getElementById(aType + '_' + aIndex + '_valueBox');
+					var tel = PhoneNumber.Parse(myTelTextBox.value, wdw_cardEdition.cardRegion);
+					if (tel && tel.internationalFormat) {
+						myTelTextBox.value = tel.internationalFormat;
+						this.setAttribute('label', '✔');
+						this.setAttribute('tooltiptext', strBundle.getString("validatedEntryTooltip"));
+					} else {
+						this.setAttribute('label', '!');
+						this.setAttribute('tooltiptext', strBundle.getString("notValidatedEntryTooltip"));
+					}
+				};
+				var myTelTextBoxValue = document.getElementById(aType + '_' + aIndex + '_valueBox').value;
+				if (myTelTextBoxValue == "") {
+					cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'noValidated', 'validate', fireValidateButton);
+				} else {
+					var tel = PhoneNumber.Parse(myTelTextBoxValue, wdw_cardEdition.cardRegion);
+					if (tel && tel.internationalFormat) {
+						cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'validated', 'validate', fireValidateButton);
+					} else {
+						cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'notValidated', 'validate', fireValidateButton);
+					}
+				}
+			}
+			
 			function fireUpButton(event) {
 				if (document.getElementById(this.id).disabled) {
 					return;
 				}
-				var myIdArray = this.id.split('_');
-				var myAllValuesArray = cardbookTypes.getAllTypes(myIdArray[0], false);
+				var myAllValuesArray = cardbookTypes.getAllTypes(aType, false);
 				if (myAllValuesArray.length <= 1) {
 					return;
 				}
-				var temp = myAllValuesArray[myIdArray[1]*1-1];
-				myAllValuesArray[myIdArray[1]*1-1] = myAllValuesArray[myIdArray[1]];
-				myAllValuesArray[myIdArray[1]] = temp;
-				cardbookElementTools.deleteRowsType(myIdArray[0]);
-				cardbookTypes.constructDynamicRows(myIdArray[0], myAllValuesArray, myIdArray[2]);
+				var temp = myAllValuesArray[aIndex*1-1];
+				myAllValuesArray[aIndex*1-1] = myAllValuesArray[aIndex];
+				myAllValuesArray[aIndex] = temp;
+				cardbookElementTools.deleteRowsType(aType);
+				cardbookTypes.constructDynamicRows(aType, myAllValuesArray, aVersion);
 			};
-			cardbookElementTools.addEditButton(aHBox, aType, aIndex, aVersion, "up", fireUpButton);
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'up', 'up', fireUpButton);
 			
 			function fireDownButton(event) {
 				if (document.getElementById(this.id).disabled) {
 					return;
 				}
-				var myIdArray = this.id.split('_');
-				var myAllValuesArray = cardbookTypes.getAllTypes(myIdArray[0], false);
+				var myAllValuesArray = cardbookTypes.getAllTypes(aType, false);
 				if (myAllValuesArray.length <= 1) {
 					return;
 				}
-				var temp = myAllValuesArray[myIdArray[1]*1+1];
-				myAllValuesArray[myIdArray[1]*1+1] = myAllValuesArray[myIdArray[1]];
-				myAllValuesArray[myIdArray[1]] = temp;
-				cardbookElementTools.deleteRowsType(myIdArray[0]);
-				cardbookTypes.constructDynamicRows(myIdArray[0], myAllValuesArray, myIdArray[2]);
+				var temp = myAllValuesArray[aIndex*1+1];
+				myAllValuesArray[aIndex*1+1] = myAllValuesArray[aIndex];
+				myAllValuesArray[aIndex] = temp;
+				cardbookElementTools.deleteRowsType(aType);
+				cardbookTypes.constructDynamicRows(aType, myAllValuesArray, aVersion);
 			};
-			cardbookElementTools.addEditButton(aHBox, aType, aIndex, aVersion, "down", fireDownButton);
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'down', 'down', fireDownButton);
 
 			function fireRemoveButton(event) {
 				if (document.getElementById(this.id).disabled) {
 					return;
 				}
-				var myIdArray = this.id.split('_');
-				var myAllValuesArray = cardbookTypes.getAllTypes(myIdArray[0], false);
-				cardbookElementTools.deleteRowsType(myIdArray[0]);
+				var myAllValuesArray = cardbookTypes.getAllTypes(aType, false);
+				cardbookElementTools.deleteRowsType(aType);
 				if (myAllValuesArray.length == 0) {
-					cardbookTypes.constructDynamicRows(myIdArray[0], myAllValuesArray, myIdArray[2]);
+					cardbookTypes.constructDynamicRows(aType, myAllValuesArray, aVersion);
 				} else {
-					var removed = myAllValuesArray.splice(myIdArray[1], 1);
-					cardbookTypes.constructDynamicRows(myIdArray[0], myAllValuesArray, myIdArray[2]);
+					var removed = myAllValuesArray.splice(aIndex, 1);
+					cardbookTypes.constructDynamicRows(aType, myAllValuesArray, aVersion);
 				}
 			};
-			cardbookElementTools.addEditButton(aHBox, aType, aIndex, aVersion, "remove", fireRemoveButton);
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'remove', 'remove', fireRemoveButton);
 			
 			function fireAddButton(event) {
 				if (document.getElementById(this.id).disabled) {
 					return;
 				}
-				var myIdArray = this.id.split('_');
-				var myValue = document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_valueBox').value;
-				if (myValue == "") {
+				var myValue = document.getElementById(aType + '_' + aIndex + '_valueBox').value;
+				if (myValue == "") {                                                                                       
 					return;
 				}
-				var myNextIndex = 1+ 1*myIdArray[1];
-				cardbookTypes.loadDynamicTypes(myIdArray[0], myNextIndex, [], "", [], [""], myIdArray[2]);
+				var myNextIndex = 1+ 1*aIndex;
+				cardbookTypes.loadDynamicTypes(aType, myNextIndex, [], "", [], [""], aVersion);
 			};
-			cardbookElementTools.addEditButton(aHBox, aType, aIndex, aVersion, "add", fireAddButton);
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'add', 'add', fireAddButton);
 
-			cardbookTypes.disableButtons(aType, aIndex, aVersion);
+			cardbookTypes.disableButtons(aType, aIndex);
 		},
 
 		loadStaticTypes: function (aDirPrefId, aType, aIndex, aInputTypes, aPgName, aPgType, aCardValue, aVersion, aFollowLink) {

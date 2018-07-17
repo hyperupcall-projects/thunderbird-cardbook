@@ -221,7 +221,7 @@
 <!ENTITY searchGroupboxLabel "Пошук">
 <!ENTITY searchInNoteLabel "Пошук примітки поля для ювілеїв подій">
 <!ENTITY searchInNoteTooltip1 "Додайте такі рядки в полі примітки (сепаратор повинен бути : і формат дати повинен бути визначений для адресної книги):">
-<!ENTITY searchInNoteTooltip2 "Подію:Опис:dd.mm.yyyy">
+<!ENTITY searchInNoteTooltip2 "Подію:Опис:2006-12-24">
 <!ENTITY searchInNoteAccesskey "П">
 
 <!ENTITY remindersTabLabel "Сповіщення">

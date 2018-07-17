@@ -221,7 +221,7 @@
 <!ENTITY searchGroupboxLabel "Cari">
 <!ENTITY searchInNoteLabel "Lapangan Catatan Penelusuran untuk ulang tahun acara">
 <!ENTITY searchInNoteTooltip1 "Tambahkan baris tersebut di bidang Catatan (pemisah harus: dan format tanggal harus ditetapkan untuk buku alamat):">
-<!ENTITY searchInNoteTooltip2 "Peristiwa:Deskripsi:HH/BB/TTTT">
+<!ENTITY searchInNoteTooltip2 "Peristiwa:Deskripsi:2006-12-24">
 <!ENTITY searchInNoteAccesskey "P">
 
 <!ENTITY remindersTabLabel "Pengingat">

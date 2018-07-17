@@ -37,7 +37,7 @@
 	style="min-width:500px;min-height:600px;">
 	
 	<stringbundleset id="stringbundleset"/>
-
+    
 	<script src="chrome://cardbook/content/cardbookObserver.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookClipboard.js"/>

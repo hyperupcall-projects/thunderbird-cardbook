@@ -345,7 +345,12 @@ if ("undefined" == typeof(cardbookUtils)) {
 				if (aArray[i][2] != null && aArray[i][2] !== undefined && aArray[i][2] != "") {
 					if (cardbookUtils.getPrefBooleanFromTypes(aArray[i][1])) {
 						if (aVersion == "4.0") {
-							var lString = "PREF=" + cardbookUtils.getPrefValueFromTypes(aArray[i][1], aVersion) + ":";
+							var myPrefValue = cardbookUtils.getPrefValueFromTypes(aArray[i][1], aVersion);
+							if (myPrefValue != "") {
+								var lString = "PREF=" + myPrefValue + ":";
+							} else {
+								var lString = "PREF:";
+							}
 						} else {
 							var lString = "TYPE=PREF:";
 						}
@@ -1409,8 +1414,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 				var upperElement = aArray[i].toUpperCase();
 				if (upperElement == "PREF" || upperElement == "TYPE=PREF") {
 					continue;
-				} else if (upperElement == "HOME" || upperElement == "FAX" || upperElement == "CELL" || upperElement == "WORK" || upperElement == "PHONE" || upperElement == "BUSINESS"
-					 || upperElement == "OTHER") {
+				} else if (upperElement == "HOME" || upperElement == "FAX" || upperElement == "CELL" || upperElement == "WORK") {
 					result.push(aArray[i]);
 				} else if (upperElement.replace(/^TYPE=/i,"") !== upperElement) {
 					var tmpArray = aArray[i].replace(/^TYPE=/ig,"").split(",").filter(deletePrefs);
@@ -1431,8 +1435,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 				var upperElement = aArray[i].toUpperCase();
 				if (upperElement === "PREF" || upperElement === "TYPE=PREF") {
 					continue;
-				} else if (upperElement === "HOME" || upperElement === "FAX" || upperElement === "CELL" || upperElement === "WORK" || upperElement === "PHONE" || upperElement === "BUSINESS"
-					 || upperElement === "VOICE"|| upperElement === "OTHER") {
+				} else if (upperElement === "HOME" || upperElement === "FAX" || upperElement === "CELL" || upperElement === "WORK") {
 					continue;
 				} else if (upperElement.replace(/PREF=[0-9]*/i,"PREF") == "PREF") {
 					continue;

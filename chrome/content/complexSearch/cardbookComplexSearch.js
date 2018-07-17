@@ -110,14 +110,14 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 			}
 		},
 
-		getAllArray: function (aType, aVersion) {
+		getAllArray: function (aType) {
 			var i = 0;
 			var myResult = [];
 			while (true) {
 				if (document.getElementById(aType + '_' + i + '_hbox')) {
 					var mySearchCase = document.getElementById(aType + '_' + i + '_menulistCase').selectedItem.value;
 					var mySearchObj = document.getElementById(aType + '_' + i + '_menulistObj').selectedItem.value;
-					var mySearchTerm = document.getElementById(aType + '_' + i + '_' + aVersion + '_menulistTerm').selectedItem.value;
+					var mySearchTerm = document.getElementById(aType + '_' + i + '_menulistTerm').selectedItem.value;
 					var mySearchValue = document.getElementById(aType + '_' + i + '_valueBox').value;
 					myResult.push([mySearchCase, mySearchObj, mySearchTerm, mySearchValue]);
 					i++;
@@ -128,30 +128,30 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 			return myResult;
 		},
 
-		disableButtons: function (aType, aIndex, aVersion) {
+		disableButtons: function (aType, aIndex) {
 			if (aIndex == 0) {
 				if (document.getElementById(aType + '_' + aIndex + '_valueBox').value == "") {
-					if (document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_menulistTerm').selectedItem.value == "IsntEmpty" ||
-							document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_menulistTerm').selectedItem.value == "IsEmpty") {
-						document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookaddButton').disabled = false;
-						document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookremoveButton').disabled = false;
+					if (document.getElementById(aType + '_' + aIndex + '_menulistTerm').selectedItem.value == "IsntEmpty" ||
+							document.getElementById(aType + '_' + aIndex + '_menulistTerm').selectedItem.value == "IsEmpty") {
+						document.getElementById(aType + '_' + aIndex + '_addButton').disabled = false;
+						document.getElementById(aType + '_' + aIndex + '_removeButton').disabled = false;
 					} else {
-						document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookaddButton').disabled = true;
-						document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookremoveButton').disabled = true;
+						document.getElementById(aType + '_' + aIndex + '_addButton').disabled = true;
+						document.getElementById(aType + '_' + aIndex + '_removeButton').disabled = true;
 					}
 				} else {
-					document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookaddButton').disabled = false;
-					document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookremoveButton').disabled = false;
+					document.getElementById(aType + '_' + aIndex + '_addButton').disabled = false;
+					document.getElementById(aType + '_' + aIndex + '_removeButton').disabled = false;
 				}
 			} else {
-				document.getElementById(aType + '_0_' + aVersion + '_cardbookremoveButton').disabled = false;
+				document.getElementById(aType + '_0_removeButton').disabled = false;
 				for (var i = 0; i < aIndex; i++) {
-					document.getElementById(aType + '_' + i + '_' + aVersion + '_cardbookaddButton').disabled = true;
-					document.getElementById(aType + '_' + i + '_' + aVersion + '_cardbookdownButton').disabled = false;
+					document.getElementById(aType + '_' + i + '_addButton').disabled = true;
+					document.getElementById(aType + '_' + i + '_downButton').disabled = false;
 				}
 			}
-			document.getElementById(aType + '_' + aIndex + '_' + aVersion + '_cardbookdownButton').disabled = true;
-			document.getElementById(aType + '_0_' + aVersion + '_cardbookupButton').disabled = true;
+			document.getElementById(aType + '_' + aIndex + '_downButton').disabled = true;
+			document.getElementById(aType + '_0_upButton').disabled = true;
 		},
 
 		showOrHideForEmpty: function (aId) {
@@ -165,7 +165,7 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 			}
 		},
 
-		loadDynamicTypes: function (aType, aIndex, aArray, aVersion) {
+		loadDynamicTypes: function (aType, aIndex, aArray) {
 			var strBundle = document.getElementById("cardbook-strings");
 			var aOrigBox = document.getElementById(aType + 'Groupbox');
 			
@@ -177,85 +177,81 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 
 			cardbookElementTools.addMenuCaselist(aHBox, aType, aIndex, aArray[0], {flex: "1"});
 			cardbookElementTools.addMenuObjlist(aHBox, aType, aIndex, aArray[1], {flex: "1"});
-			cardbookElementTools.addMenuTermlist(aHBox, aType, aIndex, aVersion, aArray[2], {flex: "1"});
-			cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', aArray[3], {flex: "1"}, aVersion, aIndex);
+			cardbookElementTools.addMenuTermlist(aHBox, aType, aIndex, aArray[2], {flex: "1"});
+			cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', aArray[3], {flex: "1"}, aIndex);
 
 			function fireUpButton(event) {
 				if (document.getElementById(this.id).disabled) {
 					return;
 				}
-				var myIdArray = this.id.split('_');
-				var myAllValuesArray = cardbookComplexSearch.getAllArray(myIdArray[0], myIdArray[2]);
+				var myAllValuesArray = cardbookComplexSearch.getAllArray(aType);
 				if (myAllValuesArray.length <= 1) {
 					return;
 				}
-				var temp = myAllValuesArray[myIdArray[1]*1-1];
-				myAllValuesArray[myIdArray[1]*1-1] = myAllValuesArray[myIdArray[1]];
-				myAllValuesArray[myIdArray[1]] = temp;
-				cardbookElementTools.deleteRowsType(myIdArray[0]);
-				cardbookComplexSearch.constructDynamicRows(myIdArray[0], myAllValuesArray, myIdArray[2]);
+				var temp = myAllValuesArray[aIndex*1-1];
+				myAllValuesArray[aIndex*1-1] = myAllValuesArray[aIndex];
+				myAllValuesArray[aIndex] = temp;
+				cardbookElementTools.deleteRowsType(aType);
+				cardbookComplexSearch.constructDynamicRows(aType, myAllValuesArray);
 			};
-			cardbookElementTools.addEditButton(aHBox, aType, aIndex, aVersion, "up", fireUpButton);
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'up', 'up', fireUpButton);
 			
 			function fireDownButton(event) {
 				if (document.getElementById(this.id).disabled) {
 					return;
 				}
-				var myIdArray = this.id.split('_');
-				var myAllValuesArray = cardbookComplexSearch.getAllArray(myIdArray[0], myIdArray[2]);
+				var myAllValuesArray = cardbookComplexSearch.getAllArray(aType);
 				if (myAllValuesArray.length <= 1) {
 					return;
 				}
-				var temp = myAllValuesArray[myIdArray[1]*1+1];
-				myAllValuesArray[myIdArray[1]*1+1] = myAllValuesArray[myIdArray[1]];
-				myAllValuesArray[myIdArray[1]] = temp;
-				cardbookElementTools.deleteRowsType(myIdArray[0]);
-				cardbookComplexSearch.constructDynamicRows(myIdArray[0], myAllValuesArray, myIdArray[2]);
+				var temp = myAllValuesArray[aIndex*1+1];
+				myAllValuesArray[aIndex*1+1] = myAllValuesArray[aIndex];
+				myAllValuesArray[aIndex] = temp;
+				cardbookElementTools.deleteRowsType(aType);
+				cardbookComplexSearch.constructDynamicRows(aType, myAllValuesArray);
 			};
-			cardbookElementTools.addEditButton(aHBox, aType, aIndex, aVersion, "down", fireDownButton);
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'down', 'down', fireDownButton);
 
 			function fireRemoveButton(event) {
 				if (document.getElementById(this.id).disabled) {
 					return;
 				}
-				var myIdArray = this.id.split('_');
-				var myAllValuesArray = cardbookComplexSearch.getAllArray(myIdArray[0], myIdArray[2]);
-				cardbookElementTools.deleteRowsType(myIdArray[0]);
+				var myAllValuesArray = cardbookComplexSearch.getAllArray(aType);
+				cardbookElementTools.deleteRowsType(aType);
 				if (myAllValuesArray.length == 0) {
-					cardbookComplexSearch.constructDynamicRows(myIdArray[0], myAllValuesArray, myIdArray[2]);
+					cardbookComplexSearch.constructDynamicRows(aType, myAllValuesArray);
 				} else {
-					var removed = myAllValuesArray.splice(myIdArray[1], 1);
-					cardbookComplexSearch.constructDynamicRows(myIdArray[0], myAllValuesArray, myIdArray[2]);
+					var removed = myAllValuesArray.splice(aIndex, 1);
+					cardbookComplexSearch.constructDynamicRows(aType, myAllValuesArray);
 				}
 			};
-			cardbookElementTools.addEditButton(aHBox, aType, aIndex, aVersion, "remove", fireRemoveButton);
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'remove', 'remove', fireRemoveButton);
 			
 			function fireAddButton(event) {
 				if (document.getElementById(this.id).disabled) {
 					return;
 				}
-				var myIdArray = this.id.split('_');
-				var myValue = document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_valueBox').value;
-				var myTerm = document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_' + myIdArray[2] + '_menulistTerm').selectedItem.value;
+				var myValue = document.getElementById(aType + '_' + aIndex + '_valueBox').value;
+				var myTerm = document.getElementById(aType + '_' + aIndex + '_menulistTerm').selectedItem.value;
 				if (myValue == "" && myTerm !== "IsEmpty" && myTerm !== "IsntEmpty") {
 					return;
 				}
-				var myNextIndex = 1+ 1*myIdArray[1];
-				cardbookComplexSearch.loadDynamicTypes(myIdArray[0], myNextIndex, ["","","",""], myIdArray[2]);
+				var myNextIndex = 1+ 1*aIndex;
+				cardbookComplexSearch.loadDynamicTypes(aType, myNextIndex, ["","","",""]);
 			};
-			cardbookElementTools.addEditButton(aHBox, aType, aIndex, aVersion, "add", fireAddButton);
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'add', 'add', fireAddButton);
 
-			cardbookComplexSearch.showOrHideForEmpty(aType + '_' + aIndex + '_' + aVersion + '_menulistTerm');
-			cardbookComplexSearch.disableButtons(aType, aIndex, aVersion);
+			cardbookComplexSearch.showOrHideForEmpty(aType + '_' + aIndex + '_menulistTerm');
+			cardbookComplexSearch.disableButtons(aType, aIndex);
 		},
 
-		constructDynamicRows: function (aType, aArray, aVersion) {
+		constructDynamicRows: function (aType, aArray) {
 			cardbookElementTools.deleteRowsType(aType);
 			for (var i = 0; i < aArray.length; i++) {
-				cardbookComplexSearch.loadDynamicTypes(aType, i, aArray[i], aVersion);
+				cardbookComplexSearch.loadDynamicTypes(aType, i, aArray[i]);
 			}
 			if (aArray.length == 0) {
-				cardbookComplexSearch.loadDynamicTypes(aType, 0, ["","","",""], aVersion);
+				cardbookComplexSearch.loadDynamicTypes(aType, 0, ["","","",""]);
 			}
 		},
 
@@ -324,7 +320,7 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 			var searchAll = document.getElementById('booleanAndGroup').selectedItem.value == "and" ? "true" : "false";
 			result = result + ":searchAll:" + searchAll;
 			var found = false;
-			var allRules = cardbookComplexSearch.getAllArray("searchTerms", "3.0");
+			var allRules = cardbookComplexSearch.getAllArray("searchTerms");
 			for (var i = 0; i < allRules.length; i++) {
 				if (allRules[i][2] == "IsEmpty") {
 					found = true;

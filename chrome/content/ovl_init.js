@@ -67,7 +67,6 @@ if ("undefined" == typeof(ovl_synchro)) {
 			// localized
 			cardbookRepository.defaultAdrFormula = strBundle.GetStringFromName("addressFormatFormula");
 			prefs.setCharPref("adrFormula", cardbookRepository.defaultAdrFormula);
-			
 			prefs.setCharPref("dateDisplayedFormat", "0");
 			
 			prefs.setCharPref("addressBooksNameList", "allAddressBooks");
@@ -95,7 +94,10 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "30.2");
+			prefs.setCharPref("addonVersion", "30.3");
+			
+			// not UI accessible prefs
+			prefs.setBoolPref("convertOldCustomTypes", false);
 		},
 
 		lEventTimerSync : { notify: function(lTimerSync) {

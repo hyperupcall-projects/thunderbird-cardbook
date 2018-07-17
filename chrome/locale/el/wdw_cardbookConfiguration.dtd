@@ -221,7 +221,7 @@
 <!ENTITY searchGroupboxLabel "Αναζήτηση">
 <!ENTITY searchInNoteLabel "Αναζήτηση σημειώσεων για επετείους">
 <!ENTITY searchInNoteTooltip1 "Προσθέστε τέτοιες γραμμές στο πεδίο Σημειώσεις (ο διαχωριστής πρέπει να είναι : και η μορφή ημερομηνίας πρέπει να είναι αυτή που έχει καθοριστεί για το βιβλίο διευθύνσεων):">
-<!ENTITY searchInNoteTooltip2 "Εκδήλωση:Περιγραφή:ηη/μμ/έέέέ">
+<!ENTITY searchInNoteTooltip2 "Εκδήλωση:Περιγραφή:2006-12-24">
 <!ENTITY searchInNoteAccesskey "Ε">
 
 <!ENTITY remindersTabLabel "Υπενθυμίσεις">
