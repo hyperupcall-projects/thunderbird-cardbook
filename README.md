@@ -39,7 +39,7 @@
 [Yahoo!](https://login.yahoo.com), 
 [Zimbra](https://www.zimbra.com/), 
 and more
-* Available in many [languages](https://gitlab.com/CardBook/CardBook/README.md#translators)
+* Available in many [languages](https://gitlab.com/CardBook/CardBook#translators)
 * Supported operating systems 
 [Apple macOS](https://en.wikipedia.org/wiki/MacOS), 
 [BSD](https://en.wikipedia.org/wiki/Berkeley_Software_Distribution), 
