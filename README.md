@@ -23,6 +23,7 @@ Linux `thunderbird -cardbook`
 ### Compatible and complementary add-ons
 * [Mail Merge](https://addons.mozilla.org/thunderbird/addon/mail-merge/)
 * [Mail Redirect](https://addons.mozilla.org/thunderbird/addon/mailredirect/)
+* [TbSync (Provider for Exchange ActiveSync)](https://addons.thunderbird.net/thunderbird/addon/tbsync/)
 
 
 ### Issues
@@ -63,6 +64,7 @@ You are welcomed to contribute to this project by:
 Main contributors:
 * Philippe Vigneau (author and maintainer)
 * [Alexander Bergmann](https://addons.mozilla.org/thunderbird/user/tempuser/)
+* [John Bieling](https://github.com/jobisoft)
 * Sisim Biva
 * [Günter Gersdorf](https://addons.mozilla.org/thunderbird/user/guenter-gersdorf/)
 * [R. Kent James](https://github.com/rkent)
