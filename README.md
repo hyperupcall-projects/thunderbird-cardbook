@@ -15,29 +15,54 @@
 * Address panel
 * Show address on map
 * Phone number validation
-* Integrated phone calls with [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
+* Unlimited phone, addresses, etc per contact
+* Connect directly to chat programs (Google, [Jabber](https://www.jabber.org/), [Skype](https://www.skype.com/), [QQ](http://www.imqq.com/)) to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presence_Protocol)
+* Connect directly to softphone ([Linphone](https://www.linphone.org/), [Ring](https://ring.cx/)) to make phone calls using [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
 * [Digest access authentication](https://en.wikipedia.org/wiki/Digest_access_authentication)
 * [Drag and drop](https://en.wikipedia.org/wiki/Drag_and_drop) support
 * [Saved search](https://en.wikipedia.org/wiki/Saved_search)
 * Filter
-* Duplicate and merge contacts
+* Merge contacts modified both locally and on the server
+* Find and merge duplicate contacts
+* Find all emails related to a contact
+* Find all calendar entries related to a contact
+* Find ignoring diacritical marks
 * Share contacts by email
+* Collect outgoing emails
 * Contacts stored in [IndexedDB](https://en.wikipedia.org/wiki/Indexed_Database_API)
 * Customizable printouts
+* Import Thunderbird standard address books
 * [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) file export and import
+* [VCF](https://en.wikipedia.org/wiki/VCard) file export and import
 * Functional [GUI](https://en.wikipedia.org/wiki/Graphical_user_interface)
 * Classic and vertical layout
 * Anniversary manager
+* Export birthdays to [Lightning](https://addons.thunderbird.net/addon/lightning/) add-on
 * Task manager
 * Works with 
+[1&1 MailXchange](https://www.1and1.com/webmail), 
+[Baïkal Server](http://sabre.io/baikal/), 
 [Cozy](https://cozy.io/), 
+[DAVdroid](https://www.davdroid.com/), 
+[DAViCal](https://www.davical.org/), 
+[Deepen Dhulla OpenSync App for Android](https://deependhulla.com/android-apps/opensync-app), 
+[Fastmail](https://www.fastmail.com/), 
+[Framagenda](https://framagenda.org/), 
+[GMX](https://www.gmx.com/), 
 [Google](https://www.google.com/), 
 [iCloud](https://www.icloud.com/), 
+[mailbox.org](https://mailbox.org/), 
 [Memotoo](https://www.memotoo.com/), 
+[MyPhoneExplorer](https://www.fjsoft.at/), 
 [Nextcloud](https://nextcloud.com/), 
 [ownCloud](https://owncloud.org/), 
+[Posteo](https://posteo.de/), 
+[Radicale](https://radicale.org/), 
+[Synology](https://www.synology.com/), 
 [Yahoo!](https://login.yahoo.com), 
+[Yandex](https://yandex.com/), 
 [Zimbra](https://www.zimbra.com/), 
+macOS Contacts Server, 
 and more
 * Available in many [languages](https://gitlab.com/CardBook/CardBook#translators)
 * Supported operating systems 
@@ -45,7 +70,12 @@ and more
 [BSD](https://en.wikipedia.org/wiki/Berkeley_Software_Distribution), 
 [Linux](https://en.wikipedia.org/wiki/Linux), 
 [Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows)
+* Standalone or fully integrated within Thunderbird
+* Fully integrated in the main Thunderbird window (yellow
+stars, possibility to edit|remove|add standard and CardBook contacts)
 * [Free/Libre Open Source Software (FLOSS)](https://www.gnu.org/philosophy/floss-and-foss.en.html)
+* [User Forum](https://cardbook.6660.eu/)
+* [@CardBook](https://twitter.com/CardBookAddon) twitter
 * *And many more…*
 
 
@@ -90,13 +120,15 @@ Community efforts:
 ### Contribution
 
 You are welcomed to contribute to this project by:
-* adding or improving the localizations (i.e. translations) at [locale](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale) or by emailing (in English or French) [cardbook.thunderbird@gmail.com](mailto:cardbook.thunderbird@gmail.com),
-* creating [issues](https://gitlab.com/CardBook/CardBook/issues) about problems,
-* creating [issues](https://gitlab.com/CardBook/CardBook/issues) about possible improvements,
-* helping people who have problems or questions,
-* improving the documentation,
-* working on the code ([Mozilla Coding Style Guide](https://developer.mozilla.org/docs/Mozilla_Coding_Style_Guide)),
-* or simply spreading the word about this great add-on.
+* adding or improving the localizations (i.e. translations) at [locale](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale) or by emailing (in English or French) [cardbook.thunderbird@gmail.com](mailto:cardbook.thunderbird@gmail.com)
+* creating [issues](https://gitlab.com/CardBook/CardBook/issues) about problems
+* creating [issues](https://gitlab.com/CardBook/CardBook/issues) about possible improvements
+* helping people who have problems or questions
+* improving the documentation
+* working on the code ([Mozilla Coding Style Guide](https://developer.mozilla.org/docs/Mozilla_Coding_Style_Guide))
+* emailing [cardbook.thunderbird@gmail.com](mailto:cardbook.thunderbird@gmail.com) news and media article links about CardBook which can be shared [@CardBook](https://twitter.com/CardBookAddon)
+* spreading the word about this great add-on
+
 
 ### Coders
 * Philippe Vigneau (author and maintainer)
