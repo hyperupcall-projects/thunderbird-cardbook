@@ -89,6 +89,8 @@ OSX `thunderbird -cardbook`<br>
 Linux `thunderbird -cardbook`
 
 ### Compatible and complementary add-ons
+
+* [Lightning](https://addons.thunderbird.net/addon/lightning/)
 * [Mail Merge](https://addons.thunderbird.net/addon/mail-merge/)
 * [Mail Redirect](https://addons.thunderbird.net/addon/mailredirect/)
 * [TbSync (Provider for Exchange ActiveSync)](https://addons.thunderbird.net/addon/tbsync/)
@@ -108,13 +110,22 @@ When you are creating an issue, please give the following information:
 * if possible: the **relevant** output of the error console (found at `Tools → Developer Tools → Error Console` / `Ctrl-Shift-J`)
 
 
+### [Manual](https://gitlab.com/CardBook/CardBook/wikis/home)
+CardBook provides an integrated contact management solution with a fully functional and logical [UX](https://en.wikipedia.org/wiki/User_experience) and [UI](https://en.wikipedia.org/wiki/User_interface).
+
+CardBook has been designed to be an efficient and effective tool that does not need a manual to become productive. However, the [CardBook Manual](https://gitlab.com/CardBook/CardBook/wikis/home) may enable the discovery of the features, benefits and workflows of this tool.
+
+You are encouraged to contribute to the [CardBook Manual](https://gitlab.com/CardBook/CardBook/wikis/home) by:
+* writing a page about a [feature](https://gitlab.com/CardBook/CardBook#features)
+* something else
+
+
 ### Roadmap
 
-Planned features:
+* Place phone calls directly from CardBook’s address book, eg. [TBDialOut](https://addons.thunderbird.net/addon/tbdialout/)
+* Displays the contact photo/image/picture of the sender/recipient while reading or composing a message, eg. [Display Contact Photo](https://addons.thunderbird.net/addon/display-contact-photo/)
 * Better integration with the standard Thunderbird address book
-
-Community efforts:
-* A project wiki (in [GitLab](https://gitlab.com/CardBook/CardBook/wikis/home))
+* About the future of Thunderbird, whatever would be the path to the new Thunderbird, I’m [[Philippe Vigneau](https://mail.mozilla.org/pipermail/tb-planning/2017-April/005378.html)] ready and open to work to make CardBook the new Thunderbird addressbook
 
 
 ### Contribution
@@ -128,6 +139,8 @@ You are welcomed to contribute to this project by:
 * working on the code ([Mozilla Coding Style Guide](https://developer.mozilla.org/docs/Mozilla_Coding_Style_Guide))
 * emailing [cardbook.thunderbird@gmail.com](mailto:cardbook.thunderbird@gmail.com) news and media article links about CardBook which can be shared [@CardBook](https://twitter.com/CardBookAddon)
 * spreading the word about this great add-on
+* improving the [CardBook Manual](https://gitlab.com/CardBook/CardBook/wikis/home)
+* adding or improving the localizations (i.e. translations) of the [CardBook Manual](https://gitlab.com/CardBook/CardBook/wikis/home)
 
 
 ### Coders
