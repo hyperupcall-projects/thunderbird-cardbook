@@ -8,5 +8,3 @@
 <!ENTITY sendEmailAccesskey "E">
 <!ENTITY syncLightningMenuItemLabel "Synch. s Lightningem">
 <!ENTITY syncLightningMenuAccesskey "S">
-<!ENTITY configurationButtonLabel "Konfigurace">
-<!ENTITY configurationButtonAccesskey "o">

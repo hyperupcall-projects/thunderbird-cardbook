@@ -483,6 +483,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var aMenulist = document.createElement('menulist');
 			aParent.appendChild(aMenulist);
 			aMenulist.setAttribute('id', aType + '_' + aIndex + '_menulistIMPP');
+			aMenulist.setAttribute('sizetopopup', 'none');
 			var aMenupopup = document.createElement('menupopup');
 			aMenulist.appendChild(aMenupopup);
 			aMenupopup.setAttribute('id', aType + '_' + aIndex + '_menupopupIMPP');
@@ -549,12 +550,17 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aParent.appendChild(aMenulist);
 			aMenulist.setAttribute('id', aType + '_' + aIndex + '_MenulistType');
 			aMenulist.setAttribute('type', 'cardbookPanelMenulist');
+			aMenulist.setAttribute('sizetopopup', 'none');
 			var aPanel = document.createElement('panel');
 			aPanel.setAttribute('id', aType + '_' + aIndex + '_PanelType');
 			aPanel.setAttribute('type', 'cardbookItemPanel');
 			aMenulist.appendChild(aPanel);
 			// need to wait this end of load to populate
 			aPanel.addEventListener("load", function() {
+				this.loadItems(aType, aIndex, [], aCheckedArray, 'type');
+				cardbookUtils.updatePanelMenulist("type", this);
+			}, false);
+			aPanel.addEventListener("popupshowing", function() {
 				this.loadItems(aType, aIndex, [], aCheckedArray, 'type');
 				cardbookUtils.updatePanelMenulist("type", this);
 			}, false);

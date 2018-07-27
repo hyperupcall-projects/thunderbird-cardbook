@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Allgemein">
 <!ENTITY CardBookTabLabel "CardBook Tab">
+<!ENTITY typesTabLabel "Typen">
 <!ENTITY IMPPsTabLabel "IM Adressen">
 <!ENTITY customFieldsTabLabel "Benutzerdefinierte Felder">
 <!ENTITY listsTabLabel "Listen">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Label des Werts des Felds PREF">
 <!ENTITY preferenceValueAccesskey "W">
 
+<!ENTITY ABtypesGroupboxLabel "Adressbuch">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Anderes">
+<!ENTITY typesCategoryOthersAccesskey "n">
+<!ENTITY typesGroupboxLabel "Typen">
+<!ENTITY typesCategoryAdrLabel "Adresse">
+<!ENTITY typesCategoryAdrAccesskey "d">
+<!ENTITY typesCategoryEmailLabel "Email">
+<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "Instant Messenger">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "T">
+<!ENTITY typesCategoryUrlLabel "URL">
+<!ENTITY typesCategoryUrlAccesskey "R">
+<!ENTITY typesLabelLabel "Label">
 <!ENTITY addTypeLabel "Hinzufügen">
 <!ENTITY addTypeAccesskey "H">
 <!ENTITY renameTypeLabel "Bearbeiten">
 <!ENTITY renameTypeAccesskey "B">
 <!ENTITY deleteTypeLabel "Löschen">
 <!ENTITY deleteTypeAccesskey "L">
+<!ENTITY resetTypeLabel "Zurücksetzen auf Standard">
+<!ENTITY resetTypeAccesskey "Z">
 
 <!ENTITY IMPPGroupboxWarn "Diese Einstellungen ermöglichen das direkte Öffnen einer IM Adresse mit dem angegebenen Protokoll.">
 <!ENTITY IMPPGroupboxLabel "IM Adressen">

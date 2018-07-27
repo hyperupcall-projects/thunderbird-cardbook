@@ -851,7 +851,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						}
 						cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, myCard.fn]);
 						var myArgs = {cardsIn: [myCard, aCacheCard], cardsOut: [], hideCreate: true, action: ""};
-						var myWindow = window.openDialog("chrome://cardbook/content/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
+						var myWindow = window.openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
 						if (myArgs.action == "CREATEANDREPLACE") {
 							myArgs.cardsOut[0].uid = aCacheCard.uid;
 							cardbookUtils.addEtag(myArgs.cardsOut[0], aEtag);
@@ -2536,7 +2536,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					case "merge":
 						var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
 						var myArgs = {cardsIn: [myTargetCard, aNewCard], cardsOut: [], hideCreate: false, action: ""};
-						var myWindow = window.openDialog("chrome://cardbook/content/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
+						var myWindow = window.openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
 						if (myArgs.action == "CREATE") {
 							var myNullCard = new cardbookCardParser();
 							cardbookRepository.saveCard(myNullCard, myArgs.cardsOut[0], "cardbook.cardAddedDirect");

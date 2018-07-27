@@ -36,6 +36,9 @@ radio[pane=generalTab] {
 radio[pane=CardBookTab] {
 	list-style-image: url("chrome://cardbook-config/skin/CardBookTab.png");
 }
+radio[pane=typesTab] {
+	list-style-image: url("chrome://cardbook-config/skin/typesTab.png");
+}
 radio[pane=IMPPTab] {
 	list-style-image: url("chrome://cardbook-config/skin/IMPPTab.png");
 }

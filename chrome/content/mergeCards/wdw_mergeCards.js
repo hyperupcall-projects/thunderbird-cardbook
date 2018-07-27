@@ -140,7 +140,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			}
 		},
 
-		createMultilineTextBox: function (aRow, aName, aValue, aSelected) {
+		createMultilineTextBox: function (aRow, aName, aValue, aSelected, aLength) {
 			var aTextbox = document.createElement('textbox');
 			aRow.appendChild(aTextbox);
 			aTextbox.setAttribute('multiline', true);
@@ -149,6 +149,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			aTextbox.setAttribute('value', aValue);
 			aTextbox.setAttribute('flex', '1');
 			aTextbox.setAttribute('mergeSelected', aSelected);
+			aTextbox.setAttribute('rows', aLength);
 		},
 
 		createImageBox: function (aRow, aName, aValue, aSelected) {
@@ -240,7 +241,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			if (multiples) {
 				var aRow = document.createElement('row');
 				aParent.appendChild(aRow);
-				wdw_mergeCards.createLabel(aRow, 'dirPrefIdLabel', 'dirPrefIdLabel');
+				wdw_mergeCards.createLabel(aRow, 'ABNameLabel', 'ABNameLabel');
 				var selected = true;
 				for (var j = 0; j < listOfCards.length; j++) {
 					wdw_mergeCards.createCheckBox3(aRow, 'dirPrefId' + 'Checkbox' + j, selected);
@@ -441,8 +442,80 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 								}
 								wdw_mergeCards.createCheckBox2(aRow, listOfFields[i] + '_' + j + '_' + k + '_Checkbox0', selected);
 								var aHbox = wdw_mergeCards.createHbox(aRow);
-								wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox0', listOfCards[k][listOfFields[i]][j][1].join(","), selected, true);
-								wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox1', listOfCards[k][listOfFields[i]][j][0].join(","), selected, true, listOfCards[k][listOfFields[i]][j]);
+								
+								var aCardValue = listOfCards[k][listOfFields[i]][j][0];
+								var aInputTypes = listOfCards[k][listOfFields[i]][j][1];
+								var aPgType = listOfCards[k][listOfFields[i]][j][3];
+								var aPgName = listOfCards[k][listOfFields[i]][j][2];
+								var myInputTypes = [];
+								myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aInputTypes);
+								var aPrefImage = document.createElement('image');
+								aHbox.appendChild(aPrefImage);
+								aPrefImage.setAttribute('id', listOfFields[i] + '_' + j + '_' + k + '_PrefImage');
+								if (cardbookUtils.getPrefBooleanFromTypes(aInputTypes)) {
+									aPrefImage.setAttribute('class', 'cardbookPrefStarClass');
+									aPrefImage.setAttribute('haspref', 'true');
+								} else {
+									aPrefImage.setAttribute('class', 'cardbookNoPrefStarClass');
+									aPrefImage.removeAttribute('haspref');
+								}
+								var myDisplayedTypes = [];
+								if (aPgType.length != 0 && aPgName != "") {
+									myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(listOfFields[i], listOfCards[k].dirPrefId, aPgType));
+								} else {
+									var myCheckedArrayTypes = [];
+									for (var l = 0; l < myInputTypes.length; l++) {
+										myCheckedArrayTypes.push(myInputTypes[l]);
+									}
+									myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(listOfFields[i], listOfCards[k].dirPrefId, myInputTypes));
+								}
+								if (listOfFields[i] == "impp") {
+									var serviceCode = cardbookTypes.getIMPPCode(aInputTypes);
+									var serviceProtocol = cardbookTypes.getIMPPProtocol(aCardValue);
+									var myValue = aCardValue.join(" ");
+									if (serviceCode != "") {
+										var serviceLine = [];
+										serviceLine = cardbookTypes.getIMPPLineForCode(serviceCode)
+										if (serviceLine[0]) {
+											myDisplayedTypes = myDisplayedTypes.concat(serviceLine[1]);
+											wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+											var myRegexp = new RegExp("^" + serviceLine[2] + ":");
+											myValue = myValue.replace(myRegexp, "");
+											wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][listOfFields[i]][j]);
+										} else {
+											myDisplayedTypes = myDisplayedTypes.concat(serviceCode);
+											wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+											wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][listOfFields[i]][j]);
+										}
+									} else if (serviceProtocol != "") {
+										var serviceLine = [];
+										serviceLine = cardbookTypes.getIMPPLineForProtocol(serviceProtocol)
+										if (serviceLine[0]) {
+											myDisplayedTypes = myDisplayedTypes.concat(serviceLine[1]);
+											wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+											var myRegexp = new RegExp("^" + serviceLine[2] + ":");
+											myValue = myValue.replace(myRegexp, "");
+											wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][listOfFields[i]][j]);
+										} else {
+											myDisplayedTypes = myDisplayedTypes.concat(serviceCode);
+											wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+											wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][listOfFields[i]][j]);
+										}
+									} else {
+										wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+										wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][listOfFields[i]][j]);
+									}
+								} else {
+									wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+									if (listOfFields[i] == "adr") {
+										var re = /[\n\u0085\u2028\u2029]|\r\n?/;
+										var myAdrResult = cardbookUtils.formatAddress(aCardValue);
+										var myAdrResultArray = myAdrResult.split(re);
+										wdw_mergeCards.createMultilineTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox1', myAdrResult, selected, myAdrResultArray.length);
+									} else {
+										wdw_mergeCards.createTextBox(aHbox, listOfFields[i] + '_' + j + '_' + k + '_Textbox1', cardbookUtils.cleanArray(aCardValue).join(" "), selected, true, listOfCards[k][listOfFields[i]][j]);
+									}
+								}
 							} else {
 								wdw_mergeCards.createHbox(aRow);
 								wdw_mergeCards.createHbox(aRow);
@@ -460,7 +533,9 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					for (var j = 0; j < listOfCards.length; j++) {
 						if (listOfCards[j][listOfFields[i]]) {
 							wdw_mergeCards.createCheckBox1(aRow, listOfFields[i] + 'Checkbox' + j, selected);
-							wdw_mergeCards.createMultilineTextBox(aRow, listOfFields[i] + 'Textbox' + j, listOfCards[j][listOfFields[i]], selected, false, false);
+							var re = /[\n\u0085\u2028\u2029]|\r\n?/;
+							var myNoteResultArray = listOfCards[j][listOfFields[i]].split(re);
+							wdw_mergeCards.createMultilineTextBox(aRow, listOfFields[i] + 'Textbox' + j, listOfCards[j][listOfFields[i]], selected, myNoteResultArray.length);
 							selected = false;
 						} else {
 							wdw_mergeCards.createHbox(aRow);

@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Загальні">
 <!ENTITY CardBookTabLabel "Вкладка">
+<!ENTITY typesTabLabel "??Types??">
 <!ENTITY IMPPsTabLabel "Спілкуватися">
 <!ENTITY customFieldsTabLabel "Користувацькі поля">
 <!ENTITY listsTabLabel "Списки">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Мітка поля PREF">
 <!ENTITY preferenceValueAccesskey "М">
 
-<!ENTITY typesCategoryImppLabel "IMPP">
-<!ENTITY typesCategoryImppAccesskey "I">
+<!ENTITY ABtypesGroupboxLabel "Адресна книга">
+<!ENTITY typesCategoryGoogleLabel "Гугл">
+<!ENTITY typesCategoryGoogleAccesskey "Г">
+<!ENTITY typesCategoryAppleLabel "Яблучний">
+<!ENTITY typesCategoryAppleAccesskey "Я">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Інше">
+<!ENTITY typesCategoryOthersAccesskey "І">
+<!ENTITY typesGroupboxLabel "??Types??">
+<!ENTITY typesCategoryAdrLabel "Адреси">
+<!ENTITY typesCategoryAdrAccesskey "А">
+<!ENTITY typesCategoryEmailLabel "Електронні листи">
+<!ENTITY typesCategoryEmailAccesskey "Е">
+<!ENTITY typesCategoryImppLabel "Миттєві повідомлення">
+<!ENTITY typesCategoryImppAccesskey "М">
 <!ENTITY typesCategoryTelLabel "Телефон">
 <!ENTITY typesCategoryTelAccesskey "Т">
+<!ENTITY typesCategoryUrlLabel "URL-адреса">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Мітка">
 <!ENTITY addTypeLabel "Додати">
 <!ENTITY addTypeAccesskey "Д">
 <!ENTITY renameTypeLabel "Змінити">
 <!ENTITY renameTypeAccesskey "З">
 <!ENTITY deleteTypeLabel "Видалити">
 <!ENTITY deleteTypeAccesskey "В">
+<!ENTITY resetTypeLabel "Відновити типові">
+<!ENTITY resetTypeAccesskey "т">
 
 <!ENTITY IMPPGroupboxWarn "Ця установка дозволяє використовувати Інтернет-з'єднання за допомогою передбаченого протоколу.">
 <!ENTITY IMPPGroupboxLabel "Інтернет-комунікації">

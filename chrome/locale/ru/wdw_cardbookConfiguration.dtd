@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Основные">
 <!ENTITY CardBookTabLabel "Вкладка CardBook">
+<!ENTITY typesTabLabel "Типы">
 <!ENTITY IMPPsTabLabel "Интернет–вызовы">
 <!ENTITY customFieldsTabLabel "Пользовательсткие поля">
 <!ENTITY listsTabLabel "Списки">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Метка для значения поля ПРИОРитет">
 <!ENTITY preferenceValueAccesskey "з">
 
+<!ENTITY ABtypesGroupboxLabel "Адресная книга">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Другое">
+<!ENTITY typesCategoryOthersAccesskey "Д">
+<!ENTITY typesGroupboxLabel "Типы">
+<!ENTITY typesCategoryAdrLabel "Адрес">
+<!ENTITY typesCategoryAdrAccesskey "А">
+<!ENTITY typesCategoryEmailLabel "Email">
+<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Телефон">
 <!ENTITY typesCategoryTelAccesskey "Т">
+<!ENTITY typesCategoryUrlLabel "URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Метка">
 <!ENTITY addTypeLabel "Добавить">
 <!ENTITY addTypeAccesskey "Д">
 <!ENTITY renameTypeLabel "Редактировать">
 <!ENTITY renameTypeAccesskey "Р">
 <!ENTITY deleteTypeLabel "Удалить">
 <!ENTITY deleteTypeAccesskey "У">
+<!ENTITY resetTypeLabel "Сбросить до значений по умолчанию">
+<!ENTITY resetTypeAccesskey "C">
 
 <!ENTITY IMPPGroupboxWarn "Эти настройки позволяют осуществлять связь через Интернет, используя указанный протокол.">
 <!ENTITY IMPPGroupboxLabel "Интернет–связь">

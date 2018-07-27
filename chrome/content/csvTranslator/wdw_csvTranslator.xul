@@ -11,7 +11,7 @@
 	onload="wdw_csvTranslator.load();" resizable="true"
 	onclose="wdw_csvTranslator.cancel();"
 	id="wdw_csvTranslator"
-	persist="screenX screenY width height"
+	persist="screenX screenY width height sizemode"
 	style="min-width:500px;min-height:400px;">
 	
 	<stringbundleset id="stringbundleset"/>

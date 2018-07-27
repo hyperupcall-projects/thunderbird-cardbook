@@ -66,8 +66,8 @@
 <!ENTITY advancedTabLabel "Napredan">
 
 <!ENTITY miscGroupboxLabel "Sve i svašta">
-<!ENTITY othersGroupboxLabel "Other">
-<!ENTITY techGroupboxLabel "Technical">
+<!ENTITY othersGroupboxLabel "Drugi">
+<!ENTITY techGroupboxLabel "Tehnički">
 <!ENTITY labelGroupboxLabel "Oznake">
 <!ENTITY class1Label "Klasa">
 <!ENTITY geoLabel "Geo">

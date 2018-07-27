@@ -8,5 +8,3 @@
 <!ENTITY sendEmailAccesskey "ü">
 <!ENTITY syncLightningMenuItemLabel "Lightning szinkronizálása">
 <!ENTITY syncLightningMenuAccesskey "s">
-<!ENTITY configurationButtonLabel "Beállítás">
-<!ENTITY configurationButtonAccesskey "B">

@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "一般">
 <!ENTITY CardBookTabLabel "タブ">
+<!ENTITY typesTabLabel "タイプ">
 <!ENTITY IMPPsTabLabel "コミュニケーション">
 <!ENTITY customFieldsTabLabel "追加情報">
 <!ENTITY listsTabLabel "リスト">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "プリファレンス値フィールドのラベル">
 <!ENTITY preferenceValueAccesskey "V">
 
+<!ENTITY ABtypesGroupboxLabel "アドレス帳">
+<!ENTITY typesCategoryGoogleLabel "グーグル">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "リンゴ">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "ヤフー">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "その他">
+<!ENTITY typesCategoryOthersAccesskey "O">
+<!ENTITY typesGroupboxLabel "タイプ">
+<!ENTITY typesCategoryAdrLabel "住所">
+<!ENTITY typesCategoryAdrAccesskey "S">
+<!ENTITY typesCategoryEmailLabel "メール">
+<!ENTITY typesCategoryEmailAccesskey "M">
 <!ENTITY typesCategoryImppLabel "インスタントメッセージングとプレゼンスプロトコル「IMPP」">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "電話">
 <!ENTITY typesCategoryTelAccesskey "H">
+<!ENTITY typesCategoryUrlLabel "ユニフォームリソースロケータ「URL」">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "ラベル">
 <!ENTITY addTypeLabel "追加">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "編集">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "削除">
 <!ENTITY deleteTypeAccesskey "D">
+<!ENTITY resetTypeLabel "デフォルトに戻す">
+<!ENTITY resetTypeAccesskey "R">
 
 <!ENTITY IMPPGroupboxWarn "この設定により、意図したプロトコルを使用したインターネット通信が可能になります。">
 <!ENTITY IMPPGroupboxLabel "インターネット通信">

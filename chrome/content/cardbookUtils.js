@@ -56,6 +56,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		formatTypesForDisplay: function (aTypeList) {
+			aTypeList = cardbookUtils.cleanArray(aTypeList);
 			return cardbookUtils.sortArrayByString(aTypeList,-1,1).join("    ");
 		},
 

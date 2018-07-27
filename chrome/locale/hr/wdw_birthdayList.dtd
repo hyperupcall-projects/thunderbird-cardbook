@@ -8,5 +8,3 @@
 <!ENTITY sendEmailAccesskey "E">
 <!ENTITY syncLightningMenuItemLabel "Sinhroniziraj s Lightning-om">
 <!ENTITY syncLightningMenuAccesskey "S">
-<!ENTITY configurationButtonLabel "Konfiguracija">
-<!ENTITY configurationButtonAccesskey "o">

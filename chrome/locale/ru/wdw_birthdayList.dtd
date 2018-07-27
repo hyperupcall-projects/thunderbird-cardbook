@@ -8,5 +8,3 @@
 <!ENTITY sendEmailAccesskey "О">
 <!ENTITY syncLightningMenuItemLabel "Синхронизировать с Lightning">
 <!ENTITY syncLightningMenuAccesskey "С">
-<!ENTITY configurationButtonLabel "Настройки">
-<!ENTITY configurationButtonAccesskey "Н">

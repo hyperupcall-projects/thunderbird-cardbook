@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Γενικα">
 <!ENTITY CardBookTabLabel "Καρτέλας">
+<!ENTITY typesTabLabel "Τύποι">
 <!ENTITY IMPPsTabLabel "Επικοινωνω">
 <!ENTITY customFieldsTabLabel "Προσαρμοσμένα πεδία">
 <!ENTITY listsTabLabel "Λίστες">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Επισήμανση του πεδίου τιμών προτίμησης">
 <!ENTITY preferenceValueAccesskey "Ε">
 
+<!ENTITY ABtypesGroupboxLabel "βιβλίο διευθύνσεων">
+<!ENTITY typesCategoryGoogleLabel "Γκούγκλαρε">
+<!ENTITY typesCategoryGoogleAccesskey "Γ">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Άλλο">
+<!ENTITY typesCategoryOthersAccesskey "Ά">
+<!ENTITY typesGroupboxLabel "Τύποι">
+<!ENTITY typesCategoryAdrLabel "Διεύθυνση">
+<!ENTITY typesCategoryAdrAccesskey "Δ">
+<!ENTITY typesCategoryEmailLabel "Ηλεκτρονικό ταχυδρομείο">
+<!ENTITY typesCategoryEmailAccesskey "Η">
 <!ENTITY typesCategoryImppLabel "Πρωτόκολλο άμεσης ανταλλαγής μηνυμάτων και παρουσίας (IMPP)">
 <!ENTITY typesCategoryImppAccesskey "Π">
 <!ENTITY typesCategoryTelLabel "Τηλέφωνο">
 <!ENTITY typesCategoryTelAccesskey "Τ">
+<!ENTITY typesCategoryUrlLabel "Παγκόσμιο εντοπισμό πόρων">
+<!ENTITY typesCategoryUrlAccesskey "ε">
+<!ENTITY typesLabelLabel "Ετικέτα">
 <!ENTITY addTypeLabel "Νέα">
 <!ENTITY addTypeAccesskey "Ν">
 <!ENTITY renameTypeLabel "Επεξεργασία">
 <!ENTITY renameTypeAccesskey "Ε">
 <!ENTITY deleteTypeLabel "Διαγραφή">
 <!ENTITY deleteTypeAccesskey "φ">
+<!ENTITY resetTypeLabel "Επαναφέρετε τις προεπιλογές">
+<!ENTITY resetTypeAccesskey "ρ">
 
 <!ENTITY IMPPGroupboxWarn "Αυτή η ρύθμιση επιτρέπει επικοινωνίες μέσω Internet χρησιμοποιώντας το προβλεπόμενο πρωτόκολλο.">
 <!ENTITY IMPPGroupboxLabel "Διαδικτυακές επικοινωνίες">

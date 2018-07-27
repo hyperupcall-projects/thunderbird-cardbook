@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Pestaña">
+<!ENTITY typesTabLabel "Tipos">
 <!ENTITY IMPPsTabLabel "Comunicaciones">
 <!ENTITY customFieldsTabLabel "Campos personalizados">
 <!ENTITY listsTabLabel "Listas">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Etiqueta del valor del campo PREF">
 <!ENTITY preferenceValueAccesskey "L">
 
+<!ENTITY ABtypesGroupboxLabel "Directorio">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "p">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Otros">
+<!ENTITY typesCategoryOthersAccesskey "O">
+<!ENTITY typesGroupboxLabel "Tipos">
+<!ENTITY typesCategoryAdrLabel "Dirección">
+<!ENTITY typesCategoryAdrAccesskey "D">
+<!ENTITY typesCategoryEmailLabel "Dirección de correo electrónico">
+<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Teléfono">
 <!ENTITY typesCategoryTelAccesskey "T">
+<!ENTITY typesCategoryUrlLabel "URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Etiqueta">
 <!ENTITY addTypeLabel "Añadir">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Modificar">
 <!ENTITY renameTypeAccesskey "M">
 <!ENTITY deleteTypeLabel "Eliminar">
 <!ENTITY deleteTypeAccesskey "S">
+<!ENTITY resetTypeLabel "Vaciar">
+<!ENTITY resetTypeAccesskey "R">
 
 <!ENTITY IMPPGroupboxWarn "Este parámetro permite abrir directamente la dirección de mensajería instantánea usando el protocolo deseado.">
 <!ENTITY IMPPGroupboxLabel "Comunicaciones Internet">

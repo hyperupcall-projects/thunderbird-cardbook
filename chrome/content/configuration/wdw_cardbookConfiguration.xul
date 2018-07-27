@@ -38,9 +38,9 @@
 	<script src="chrome://cardbook/content/birthdays/cardbookBirthdaysUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/csvTranslator/wdw_csvTranslator.js"/>
+	<script src="chrome://cardbook/content/cardbookTypes.js"/>
 
 	<prefpane id="generalTab" label="&generalTabLabel;" index="general">
-		
 		<preferences id="cardbookGeneralPreferences">
 			<preference id="extensions.cardbook.exclusive"
 				name="extensions.cardbook.exclusive" type="bool"/>
@@ -188,7 +188,6 @@
 	</prefpane>
 
 	<prefpane id="CardBookTab" label="&CardBookTabLabel;" index="CardBook">
-
 		<preferences id="cardbookCardBookPreferences">
 			<preference id="extensions.cardbook.mailPopularityTabView"
 				name="extensions.cardbook.mailPopularityTabView" type="bool"/>
@@ -342,8 +341,57 @@
 		<!-- </groupbox> -->
 	</prefpane>
 
-	<prefpane id="IMPPTab" label="&IMPPsTabLabel;" index="IMPP">
+	<prefpane id="typesTab" label="&typesTabLabel;" index="types">
+		<groupbox>
+			<caption label="&typesGroupboxLabel;"/>
+			<groupbox>
+				<caption label="&ABtypesGroupboxLabel;"/>
+				<hbox align="center">
+					<radiogroup id="ABtypesCategoryRadiogroup" orient="horizontal" onselect="wdw_cardbookConfiguration.sortTrees(null, 'typesTree');">
+						<radio value="GOOGLE" label="&typesCategoryGoogleLabel;" accesskey="&typesCategoryGoogleAccesskey;" selected="true"/>
+						<radio value="APPLE" label="&typesCategoryAppleLabel;" accesskey="&typesCategoryAppleAccesskey;"/>
+						<radio value="YAHOO" label="&typesCategoryYahooLabel;" accesskey="&typesCategoryYahooAccesskey;"/>
+						<radio value="CARDDAV" label="&typesCategoryOthersLabel;" accesskey="&typesCategoryOthersAccesskey;"/>
+					</radiogroup>
+				</hbox>
+			</groupbox>
+			<groupbox>
+				<caption label="&typesGroupboxLabel;"/>
+				<hbox align="center">
+					<radiogroup id="typesCategoryRadiogroup" orient="horizontal" onselect="wdw_cardbookConfiguration.sortTrees(null, 'typesTree');">
+						<radio value="adr" label="&typesCategoryAdrLabel;" accesskey="&typesCategoryAdrAccesskey;" selected="true"/>
+						<radio value="email" label="&typesCategoryEmailLabel;" accesskey="&typesCategoryEmailAccesskey;"/>
+						<radio value="impp" label="&typesCategoryImppLabel;" accesskey="&typesCategoryImppAccesskey;"/>
+						<radio value="tel" label="&typesCategoryTelLabel;" accesskey="&typesCategoryTelAccesskey;"/>
+						<radio value="url" label="&typesCategoryUrlLabel;" accesskey="&typesCategoryUrlAccesskey;"/>
+					</radiogroup>
+				</hbox>
+			</groupbox>
 
+			<hbox flex="1">
+				<vbox flex="1">
+					<hbox flex="1">
+						<tree id="typesTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" seltype="single" enableColumnDrag="false" onselect="wdw_cardbookConfiguration.selectType();" sortDirection="ascending" sortResource="typesLabel">
+							<treecols id="typesTreeCols">
+								<treecol id="typesLabel" label="&typesLabelLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'typesTree');" flex="1" persist="width ordinal hidden" style="text-align:left"/>
+							</treecols>
+							<treechildren id="typesTreeChildren" ondblclick="wdw_cardbookConfiguration.doubleClickTree(event, 'typesTree');"/>
+						</tree>
+					</hbox>
+				</vbox>
+				<hbox align="top">
+					<vbox flex="1">
+						<button id="addTypeLabel" label="&addTypeLabel;" accesskey="&addTypeAccesskey;" oncommand="wdw_cardbookConfiguration.addType();"/>
+						<button id="renameTypeLabel" label="&renameTypeLabel;" accesskey="&renameTypeAccesskey;" oncommand="wdw_cardbookConfiguration.renameType();" disabled="true"/>
+						<button id="deleteTypeLabel" label="&deleteTypeLabel;" accesskey="&deleteTypeAccesskey;" oncommand="wdw_cardbookConfiguration.deleteType();" disabled="true"/>
+						<button id="resetTypeLabel" label="&resetTypeLabel;" accesskey="&resetTypeAccesskey;" oncommand="wdw_cardbookConfiguration.resetType();"/>
+					</vbox>
+				</hbox>
+			</hbox>
+		</groupbox>
+	</prefpane>
+
+	<prefpane id="IMPPTab" label="&IMPPsTabLabel;" index="IMPP">
 		<preferences id="cardbookIMPPPreferences">
 			<preference id="extensions.cardbook.preferIMPPPref"
 				name="extensions.cardbook.preferIMPPPref" type="bool"/>
@@ -400,7 +448,6 @@
 	</prefpane>
 
 	<prefpane id="customFieldsTab" label="&customFieldsTabLabel;" index="customFields">
-
 		<groupbox>
 			<caption label="&customFieldsTabLabel;"/>
 			<hbox align="center">
@@ -460,7 +507,6 @@
 	</prefpane>
 
 	<prefpane id="listsTab" label="&listsTabLabel;" index="lists">
-
 		<preferences id="cardbookListsPreferences">
 			<preference id="extensions.cardbook.kindCustom"
 				name="extensions.cardbook.kindCustom" type="string"/>
@@ -511,7 +557,6 @@
 	</prefpane>
 
 	<prefpane id="syncTab" label="&syncTabLabel;" index="sync">
-
 		<preferences id="cardbookSyncPreferences">
 			<preference id="extensions.cardbook.initialSync"
 				name="extensions.cardbook.initialSync" type="bool"/>
@@ -619,7 +664,6 @@
 	</prefpane>
 
 	<prefpane id="emailTab" label="&emailTabLabel;" index="email">
-
 		<preferences id="cardbookEmailPreferences">
 			<preference id="extensions.cardbook.preferEmailPref"
 				name="extensions.cardbook.preferEmailPref" type="bool"/>
@@ -730,7 +774,6 @@
 	</prefpane>
 
 	<prefpane id="birthdaylistTab" label="&birthdaylistTabLabel;" index="birthdaylist">
-
 		<preferences id="cardbookBirthdaylistPreferences">
 			<preference id="extensions.cardbook.addressBooksNameList"
 				name="extensions.cardbook.addressBooksNameList" type="string"/>
@@ -772,7 +815,6 @@
 	</prefpane>
 
 	<prefpane id="synclistTab" label="&synclistTabLabel;" index="synclist">
-
 		<preferences id="cardbookSynclistPreferences">
 			<preference id="extensions.cardbook.numberOfDaysForSearching"
 				name="extensions.cardbook.numberOfDaysForSearching" type="string"/>

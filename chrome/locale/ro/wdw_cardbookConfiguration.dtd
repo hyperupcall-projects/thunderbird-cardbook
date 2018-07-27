@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Filă CardBook">
+<!ENTITY typesTabLabel "Tipuri">
 <!ENTITY IMPPsTabLabel "Comunicații">
 <!ENTITY customFieldsTabLabel "Câmpuri personalizate">
 <!ENTITY listsTabLabel "Liste">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Eticheta câmpului valoare de preferință">
 <!ENTITY preferenceValueAccesskey "v">
 
-<!ENTITY typesCategoryImppLabel "IMPP">
-<!ENTITY typesCategoryImppAccesskey "I">
+<!ENTITY ABtypesGroupboxLabel "Agendă">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Alte">
+<!ENTITY typesCategoryOthersAccesskey "l">
+<!ENTITY typesGroupboxLabel "Tipuri">
+<!ENTITY typesCategoryAdrLabel "Adresă">
+<!ENTITY typesCategoryAdrAccesskey "d">
+<!ENTITY typesCategoryEmailLabel "Email">
+<!ENTITY typesCategoryEmailAccesskey "E">
+<!ENTITY typesCategoryImppLabel "Mesaj instant">
+<!ENTITY typesCategoryImppAccesskey "M">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "T">
+<!ENTITY typesCategoryUrlLabel "Adresa URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Eticheta">
 <!ENTITY addTypeLabel "Adaugă">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Editează">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Şterge">
 <!ENTITY deleteTypeAccesskey "g">
+<!ENTITY resetTypeLabel "Resetează">
+<!ENTITY resetTypeAccesskey "z">
 
 <!ENTITY IMPPGroupboxWarn "Această configurare permite comunicații pe Internet utilizând protocolul dorit.">
 <!ENTITY IMPPGroupboxLabel "Comunicații pe Internet">

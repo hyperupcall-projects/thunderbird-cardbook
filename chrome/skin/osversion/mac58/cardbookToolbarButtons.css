@@ -13,13 +13,13 @@
 	stroke-opacity: 0;
 }
 #cardbookToolbarConfigurationButton {
-	list-style-image: url("chrome://messenger/skin/icons/compact.svg");
+	list-style-image: url("chrome://cardbook-toolbar/skin/prefs.svg");
 }
 #cardbookToolbarPrintButton {
 	list-style-image: url("chrome://messenger/skin/icons/print.svg");
 }
 #cardbookToolbarComplexSearch {
-	list-style-image: url("chrome://messenger/skin/icons/newmsg.svg");
+	list-style-image: url("chrome://cardbook-toolbar/skin/search.svg");
 }
 #cardbookToolbarAddContactButton {
 	list-style-image: url("chrome://messenger/skin/icons/addcontact.svg");

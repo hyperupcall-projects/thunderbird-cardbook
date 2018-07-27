@@ -10,7 +10,7 @@
 	onload="wdw_logEdition.load();" resizable="true"
 	onclose="wdw_logEdition.cancel();"
 	id="wdw_logEdition" title="&wdw_logEditionTitle;"
-	persist="screenX screenY width height"
+	persist="screenX screenY width height sizemode"
 	windowtype="CardBook:logEditionWindow"
 	style="min-width:400px;min-height:100px;">
 	

@@ -8,5 +8,3 @@
 <!ENTITY sendEmailAccesskey "V">
 <!ENTITY syncLightningMenuItemLabel "Đồng bộ với Lightning">
 <!ENTITY syncLightningMenuAccesskey "L">
-<!ENTITY configurationButtonLabel "Cấu hình">
-<!ENTITY configurationButtonAccesskey "C">

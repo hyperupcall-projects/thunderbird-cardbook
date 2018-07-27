@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Ogólne">
 <!ENTITY CardBookTabLabel "Karta CardBook">
+<!ENTITY typesTabLabel "Typy">
 <!ENTITY IMPPsTabLabel "Komunikatory internetowe">
 <!ENTITY customFieldsTabLabel "Własne pola">
 <!ENTITY listsTabLabel "Listy">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Etykieta oznaczenia Podstawowy">
 <!ENTITY preferenceValueAccesskey "o">
 
+<!ENTITY ABtypesGroupboxLabel "Książka adresowa">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Inne">
+<!ENTITY typesCategoryOthersAccesskey "n">
+<!ENTITY typesGroupboxLabel "Typy">
+<!ENTITY typesCategoryAdrLabel "Adres">
+<!ENTITY typesCategoryAdrAccesskey "S">
+<!ENTITY typesCategoryEmailLabel "E-mail">
+<!ENTITY typesCategoryEmailAccesskey "m">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "T">
+<!ENTITY typesCategoryUrlLabel "URL">
+<!ENTITY typesCategoryUrlAccesskey "R">
+<!ENTITY typesLabelLabel "Etykieta">
 <!ENTITY addTypeLabel "Dodaj">
 <!ENTITY addTypeAccesskey "D">
 <!ENTITY renameTypeLabel "Edytuj">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Usuń">
 <!ENTITY deleteTypeAccesskey "U">
+<!ENTITY resetTypeLabel "Przywróć domyślne">
+<!ENTITY resetTypeAccesskey "Z">
 
 <!ENTITY IMPPGroupboxWarn "Te ustawienia pozwalają na korzystanie z komunikatorów internetowych przy pomocy odpowiedniego protokołu.">
 <!ENTITY IMPPGroupboxLabel "Komunikatory internetowe">

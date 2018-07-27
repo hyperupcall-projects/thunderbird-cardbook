@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Općenito">
 <!ENTITY CardBookTabLabel "Kontakti karticu">
+<!ENTITY typesTabLabel "Vrste">
 <!ENTITY IMPPsTabLabel "Internet komunikacija">
 <!ENTITY customFieldsTabLabel "Prilagodi polja">
 <!ENTITY listsTabLabel "Popisi">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Naziv vrijednosti polja PREF (samo za vCard 4.0)">
 <!ENTITY preferenceValueAccesskey "V">
 
+<!ENTITY ABtypesGroupboxLabel "Adresar">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Drugi">
+<!ENTITY typesCategoryOthersAccesskey "D">
+<!ENTITY typesGroupboxLabel "Vrste">
+<!ENTITY typesCategoryAdrLabel "Adresa">
+<!ENTITY typesCategoryAdrAccesskey "S">
+<!ENTITY typesCategoryEmailLabel "E-pošta">
+<!ENTITY typesCategoryEmailAccesskey "m">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "H">
-<!ENTITY addTypeLabel "Add">
+<!ENTITY typesCategoryUrlLabel "URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Oznaka">
+<!ENTITY addTypeLabel "Dodaj">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Uredi">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Izbriši">
 <!ENTITY deleteTypeAccesskey "D">
+<!ENTITY resetTypeLabel "Vrati na uobičajeno">
+<!ENTITY resetTypeAccesskey "j">
 
 <!ENTITY IMPPGroupboxWarn "Ovako programirano omogućava komunikaciju putem Interneta koristeći željeni protokol.">
 <!ENTITY IMPPGroupboxLabel "Internet komunikacije">

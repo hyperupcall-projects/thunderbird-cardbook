@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/mergeSelected.css" type="text/css"?>
+<!-- for the toolbarbutton-icon-fill-attention var -->
+<?xml-stylesheet href="chrome://messenger/skin/messenger.css" type="text/css"?>
+<!-- for the preference star -->
+<?xml-stylesheet href="chrome://cardbook-pref/skin/cardbookPrefStar.css" type="text/css"?>
 <?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % mergeCardsDTD SYSTEM "chrome://cardbook/locale/wdw_mergeCards.dtd"> %mergeCardsDTD;
@@ -14,16 +18,16 @@
 	onload="wdw_mergeCards.load();" resizable="true"
 	onclose="wdw_mergeCards.cancel();"
 	id="wdw_mergeCards" title="&wdw_mergeCardsTitle;"
-	persist="screenX screenY width height" class="cardbookMergeSelectedClass"
+	persist="screenX screenY width height sizemode" class="cardbookMergeSelectedClass"
 	style="min-width:400px;min-height:100px;">
 	
 	<stringbundleset id="stringbundleset"/>
 
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
-	<script src="wdw_mergeCards.js"/>
-	<script src="cardbookUtils.js"/>
-	<script src="cardbookTypes.js"/>
-	<script src="cardbookCardParser.js"/>
+	<script src="chrome://cardbook/content/mergeCards/wdw_mergeCards.js"/>
+	<script src="chrome://cardbook/content/cardbookUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookTypes.js"/>
+	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
 
 	<keyset id="wdw_mergeCards-keys">
 		<key keycode="VK_ESCAPE" oncommand="wdw_mergeCards.cancel();"/>
@@ -39,13 +43,7 @@
 			<separator class="thin"/>
 			<hbox align="center" flex="1">
 				<grid flex="1">
-					<columns flex="1">
-						<column/>
-						<column/>
-						<column/>
-						<column/>
-						<column/>
-					</columns>
+					<columns flex="1"/>
 					<rows id="fieldsVbox" align="left" flex="1"/>
 				</grid>
 			</hbox>

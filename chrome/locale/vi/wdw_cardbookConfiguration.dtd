@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Tổng quát">
 <!ENTITY CardBookTabLabel "Thẻ">
+<!ENTITY typesTabLabel "Loại">
 <!ENTITY IMPPsTabLabel "Giao tiếp">
 <!ENTITY customFieldsTabLabel "Tùy biến">
 <!ENTITY listsTabLabel "Danh sách">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Nhãn của trường giá trị ưu tiên">
 <!ENTITY preferenceValueAccesskey "g">
 
+<!ENTITY ABtypesGroupboxLabel "Sổ Địa Chỉ">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Khác">
+<!ENTITY typesCategoryOthersAccesskey "K">
+<!ENTITY typesGroupboxLabel "Loại">
+<!ENTITY typesCategoryAdrLabel "Địa chỉ">
+<!ENTITY typesCategoryAdrAccesskey "a">
+<!ENTITY typesCategoryEmailLabel "Email">
+<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Điện thoại">
 <!ENTITY typesCategoryTelAccesskey "t">
+<!ENTITY typesCategoryUrlLabel "Địa chỉ URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Nhãn">
 <!ENTITY addTypeLabel "Mới">
 <!ENTITY addTypeAccesskey "M">
 <!ENTITY renameTypeLabel "Chỉnh sửa">
 <!ENTITY renameTypeAccesskey "C">
 <!ENTITY deleteTypeLabel "Xóa">
 <!ENTITY deleteTypeAccesskey "X">
+<!ENTITY resetTypeLabel "Khôi phục về Mặc định">
+<!ENTITY resetTypeAccesskey "M">
 
 <!ENTITY IMPPGroupboxWarn "Thiết lập này cho phép truyền thông Internet sử dụng giao thức dự định.">
 <!ENTITY IMPPGroupboxLabel "Truyền thông Internet">

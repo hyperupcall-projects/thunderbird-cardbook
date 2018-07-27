@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Tab">
+<!ENTITY typesTabLabel "Types">
 <!ENTITY IMPPsTabLabel "Communicate">
 <!ENTITY customFieldsTabLabel "Custom Fields">
 <!ENTITY listsTabLabel "Lists">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Label of the PREF value field">
 <!ENTITY preferenceValueAccesskey "V">
 
+<!ENTITY ABtypesGroupboxLabel "Address book">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "p">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Other">
+<!ENTITY typesCategoryOthersAccesskey "O">
+<!ENTITY typesGroupboxLabel "Types">
+<!ENTITY typesCategoryAdrLabel "Address">
+<!ENTITY typesCategoryAdrAccesskey "S">
+<!ENTITY typesCategoryEmailLabel "Email">
+<!ENTITY typesCategoryEmailAccesskey "m">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Phone">
 <!ENTITY typesCategoryTelAccesskey "H">
+<!ENTITY typesCategoryUrlLabel "URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Label">
 <!ENTITY addTypeLabel "Add">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Edit">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Delete">
 <!ENTITY deleteTypeAccesskey "D">
+<!ENTITY resetTypeLabel "Restore to Default">
+<!ENTITY resetTypeAccesskey "R">
 
 <!ENTITY IMPPGroupboxWarn "This setup allows Internet communications using the intended protocol.">
 <!ENTITY IMPPGroupboxLabel "Internet Communications">

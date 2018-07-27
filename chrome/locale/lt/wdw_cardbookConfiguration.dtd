@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Bendrasis">
 <!ENTITY CardBookTabLabel "Kontaktų kortelė">
+<!ENTITY typesTabLabel "Tipai">
 <!ENTITY IMPPsTabLabel "Interneto pokalbiai">
 <!ENTITY customFieldsTabLabel "Pasirinktiniai laukai">
 <!ENTITY listsTabLabel "Sąrašai">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "„PREF“ vertės lauko etiketė">
 <!ENTITY preferenceValueAccesskey "e">
 
+<!ENTITY ABtypesGroupboxLabel "Adresų knyga">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Kita">
+<!ENTITY typesCategoryOthersAccesskey "K">
+<!ENTITY typesGroupboxLabel "Tipai">
+<!ENTITY typesCategoryAdrLabel "Adresas">
+<!ENTITY typesCategoryAdrAccesskey "d">
+<!ENTITY typesCategoryEmailLabel "Elektroninis paštas">
+<!ENTITY typesCategoryEmailAccesskey "p">
 <!ENTITY typesCategoryImppLabel "Momentinių pranešimų ir dalyvavimo protokolas">
 <!ENTITY typesCategoryImppAccesskey "M">
 <!ENTITY typesCategoryTelLabel "Telefonas">
 <!ENTITY typesCategoryTelAccesskey "f">
+<!ENTITY typesCategoryUrlLabel "Tinklalapis">
+<!ENTITY typesCategoryUrlAccesskey "T">
+<!ENTITY typesLabelLabel "Etiketė">
 <!ENTITY addTypeLabel "Pridėti">
 <!ENTITY addTypeAccesskey "P">
 <!ENTITY renameTypeLabel "Keisti">
 <!ENTITY renameTypeAccesskey "K">
 <!ENTITY deleteTypeLabel "Pašalinti">
 <!ENTITY deleteTypeAccesskey "š">
+<!ENTITY resetTypeLabel "Atstatyti numatytąjį">
+<!ENTITY resetTypeAccesskey "A">
 
 <!ENTITY IMPPGroupboxWarn "Ši sąranka leidžia vykti internetiniams pokalbiams naudojant numatytą protokolą.">
 <!ENTITY IMPPGroupboxLabel "Internetiniai pokalbiai">

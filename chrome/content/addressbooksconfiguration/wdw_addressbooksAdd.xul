@@ -21,7 +21,7 @@
 	onwizardfinish="wdw_addressbooksAdd.closeWizard();"
 	windowtype="CardBook:addressbookAddWindow"
 	style="min-height:600px;min-width:1200px;"
-	persist="screenX screenY">
+	persist="screenX screenY width height sizemode">
 
 	<stringbundleset id="stringbundleset">
 		<stringbundle id="cardbook-strings" src="chrome://cardbook/locale/cardbook.properties"/>

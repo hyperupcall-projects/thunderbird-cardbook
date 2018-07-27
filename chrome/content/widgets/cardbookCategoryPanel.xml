@@ -2,6 +2,7 @@
 <!-- adapted from Lightning -->
 <!DOCTYPE dialog [
 	<!ENTITY % cardbookCategoryPanelDTD SYSTEM "chrome://cardbook/locale/wdw_categoriesEdition.dtd"> %cardbookCategoryPanelDTD;
+	<!ENTITY % cardbookDTD SYSTEM "chrome://cardbook/locale/wdw_cardbook.dtd"> %cardbookDTD;
 ]>
 
 <bindings id="cardbookCategoryPanel"
@@ -25,14 +26,20 @@
 	<binding id="cardbookItemPanel" extends="chrome://global/content/bindings/popup.xml#panel">
 		<resources>
 			<stylesheet src="chrome://cardbook/skin/cardbookCategoryPanel.css"/>
+			<!-- for the small-button class -->
+			<stylesheet src="chrome://messenger/skin/searchDialog.css"/>
 		</resources>
 		<content>
-			<xul:textbox anonid="addItemTextbox"
-				class="addItemTextboxClass"
-				type="search"
-				searchbutton="true"
-				oncommand="document.getBindingParent(this).addNewItem();"
-				flex="1"/>
+			<xul:hbox flex="1">
+				<xul:textbox anonid="addItemTextbox"
+					class="addItemTextboxClass"
+					type="search"
+					searchbutton="true"
+					oncommand="document.getBindingParent(this).addNewItem();"
+					flex="1"/>
+				<xul:button anonid="prefsButton" class="small-button" label="⚙" tooltiptext="&cardbookToolbarConfigurationButtonTooltip;"
+					oncommand="document.getBindingParent(this).showPrefs();"/>
+			</xul:hbox>
 			<xul:listbox anonid="itemsListbox" class="itemsListboxClass" selType="single"/>
 		</content>
 		<implementation>
@@ -59,6 +66,12 @@
 					return this.getTypes();
 				]]></getter>
 			</property>
+			<method name="showPrefs">
+				<body><![CDATA[
+					var myArgs = {showTab: "typesTab"};
+					var MyWindows = window.openDialog("chrome://cardbook/content/configuration/wdw_cardbookConfiguration.xul", "", cardbookRepository.windowParams, myArgs);
+				]]></body>
+			</method>
 			<method name="getItems">
 				<!-- aValue : value|label -->
 				<parameter name="aValue"/>
@@ -173,11 +186,14 @@
 					var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 					addItemTextbox.setAttribute('placeholder', strBundle.GetStringFromName(this.panelType + "AddNew"));
 
+					let prefsButton = document.getAnonymousElementByAttribute(this, "anonid", "prefsButton");
 					let itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
 					// does not work so we should handle this manually with validateCheckboxes
 					if (this.panelType == "category") {
+						prefsButton.setAttribute('hidden', 'true');
 						itemsListbox.setAttribute('selType', 'multiple');
 					} else if (this.panelType == "type") {
+						prefsButton.removeAttribute('hidden');
 						itemsListbox.setAttribute('selType', 'single');
 						var ABType = cardbookPreferences.getType(this.dirPrefId);
 						var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);

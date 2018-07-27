@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Általános">
 <!ENTITY CardBookTabLabel "Névjegyzék lap">
+<!ENTITY typesTabLabel "Típusok">
 <!ENTITY IMPPsTabLabel "Internetes kommunikáció">
 <!ENTITY customFieldsTabLabel "Egyéni mezők">
 <!ENTITY listsTabLabel "Listák">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Preferenciális mező érték címke">
 <!ENTITY preferenceValueAccesskey "é">
 
+<!ENTITY ABtypesGroupboxLabel "Névjegytár">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Más">
+<!ENTITY typesCategoryOthersAccesskey "s">
+<!ENTITY typesGroupboxLabel "Típusok">
+<!ENTITY typesCategoryAdrLabel "Cím">
+<!ENTITY typesCategoryAdrAccesskey "C">
+<!ENTITY typesCategoryEmailLabel "E-mail">
+<!ENTITY typesCategoryEmailAccesskey "m">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "f">
+<!ENTITY typesCategoryUrlLabel "Webcím">
+<!ENTITY typesCategoryUrlAccesskey "W">
+<!ENTITY typesLabelLabel "Címke">
 <!ENTITY addTypeLabel "Új…">
 <!ENTITY addTypeAccesskey "j">
 <!ENTITY renameTypeLabel "Szerkesztés…">
 <!ENTITY renameTypeAccesskey "z">
 <!ENTITY deleteTypeLabel "Törlés…">
 <!ENTITY deleteTypeAccesskey "T">
+<!ENTITY resetTypeLabel "Alapértelmezés">
+<!ENTITY resetTypeAccesskey "A">
 
 <!ENTITY IMPPGroupboxWarn "Internet kommunikációs Jegyzőkönyv beállítási.">
 <!ENTITY IMPPGroupboxLabel "Internetes kommunikáció">

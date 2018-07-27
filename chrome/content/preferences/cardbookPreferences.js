@@ -18,6 +18,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		prefCardBookAccountVCards: "extensions.cardbook.vcards.",
 		prefCardBookAccountRestrictions: "extensions.cardbook.accountsRestrictions.",
 		prefCardBookEmailsCollection: "extensions.cardbook.emailsCollection.",
+		prefCardBookCustomTypes: "extensions.cardbook.customTypes.",
 
 		_arrayUnique: function (array) {
 			var a = array.concat();
@@ -82,7 +83,6 @@ if ("undefined" == typeof(cardbookPreferences)) {
 			this.setIMPPs(1,"jabber:" + strBundle.GetStringFromName("impp.jabber") + ":xmpp");
 			this.setIMPPs(2,"googletalk:" + strBundle.GetStringFromName("impp.googletalk") + ":gtalk");
 			this.setIMPPs(3,"qq:" + strBundle.GetStringFromName("impp.qq") + ":qq");
-			this.setIMPPs(4,"yahoo:" + strBundle.GetStringFromName("impp.yahoo") + ":ymsgr");
 		},
 
 		getAllCustomFieldsByType: function (aType) {

@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Utama">
 <!ENTITY CardBookTabLabel "Tab Kontak">
+<!ENTITY typesTabLabel "Jenis">
 <!ENTITY IMPPsTabLabel "Komunikasi Internet">
 <!ENTITY customFieldsTabLabel "Bidang Khusus">
 <!ENTITY listsTabLabel "Daftar">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Beri label pada bidang nilai PREFERENSI">
 <!ENTITY preferenceValueAccesskey "n">
 
+<!ENTITY ABtypesGroupboxLabel "Buku Alamat">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Lain">
+<!ENTITY typesCategoryOthersAccesskey "i">
+<!ENTITY typesGroupboxLabel "Jenis">
+<!ENTITY typesCategoryAdrLabel "Alamat">
+<!ENTITY typesCategoryAdrAccesskey "l">
+<!ENTITY typesCategoryEmailLabel "Email">
+<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "Ngobrol">
 <!ENTITY typesCategoryImppAccesskey "N">
 <!ENTITY typesCategoryTelLabel "Telepon">
 <!ENTITY typesCategoryTelAccesskey "T">
+<!ENTITY typesCategoryUrlLabel "Alamat URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Label">
 <!ENTITY addTypeLabel "Tambah">
 <!ENTITY addTypeAccesskey "T">
 <!ENTITY renameTypeLabel "Ubah">
 <!ENTITY renameTypeAccesskey "h">
 <!ENTITY deleteTypeLabel "Hapus">
 <!ENTITY deleteTypeAccesskey "H">
+<!ENTITY resetTypeLabel "Kembalikan Nilai Default">
+<!ENTITY resetTypeAccesskey "K">
 
 <!ENTITY IMPPGroupboxWarn "Pengaturan ini memungkinkan komunikasi internet menggunakan protokol yang dimaksud.">
 <!ENTITY IMPPGroupboxLabel "Komunikasi Internet">

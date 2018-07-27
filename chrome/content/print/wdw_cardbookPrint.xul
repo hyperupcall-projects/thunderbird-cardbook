@@ -10,7 +10,7 @@
 
 <window id="printEngineWin"
 		onload="wdw_cardbookPrint.load();"
-		persist="screenX screenY width height"
+		persist="screenX screenY width height sizemode"
 		style="min-width:500px;min-height:600px;"
 		xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
 		windowtype="mail:printEngine">

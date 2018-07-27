@@ -8,5 +8,3 @@
 <!ENTITY sendEmailAccesskey "E">
 <!ENTITY syncLightningMenuItemLabel "번개(Lightning)와 동기화">
 <!ENTITY syncLightningMenuAccesskey "S">
-<!ENTITY configurationButtonLabel "구성">
-<!ENTITY configurationButtonAccesskey "o">

@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Splošno">
 <!ENTITY CardBookTabLabel "Zavihek CardBook">
+<!ENTITY typesTabLabel "Vrste">
 <!ENTITY IMPPsTabLabel "Int. komunikacija">
 <!ENTITY customFieldsTabLabel "Polja po meri">
 <!ENTITY listsTabLabel "Seznami">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Oznaka polja vrednosti PREF">
 <!ENTITY preferenceValueAccesskey "z">
 
+<!ENTITY ABtypesGroupboxLabel "Imenik">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Drugo">
+<!ENTITY typesCategoryOthersAccesskey "D">
+<!ENTITY typesGroupboxLabel "Vrste">
+<!ENTITY typesCategoryAdrLabel "Naslov">
+<!ENTITY typesCategoryAdrAccesskey "N">
+<!ENTITY typesCategoryEmailLabel "E-pošta">
+<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "M">
 <!ENTITY typesCategoryTelLabel "Tel. številka">
 <!ENTITY typesCategoryTelAccesskey "T">
+<!ENTITY typesCategoryUrlLabel "URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Oznaka">
 <!ENTITY addTypeLabel "Dodaj">
 <!ENTITY addTypeAccesskey "D">
 <!ENTITY renameTypeLabel "Uredi">
 <!ENTITY renameTypeAccesskey "U">
 <!ENTITY deleteTypeLabel "Izbriši">
 <!ENTITY deleteTypeAccesskey "b">
+<!ENTITY resetTypeLabel "Obnovi na privzeto">
+<!ENTITY resetTypeAccesskey "O">
 
 <!ENTITY IMPPGroupboxWarn "Te nastavitve omogočajo internetno komunikacijo z uporabo namenskega protokola.">
 <!ENTITY IMPPGroupboxLabel "Int. komunikacija">

@@ -8,5 +8,3 @@
 <!ENTITY sendEmailAccesskey "m">
 <!ENTITY syncLightningMenuItemLabel "Synkronisera med kalender">
 <!ENTITY syncLightningMenuAccesskey "S">
-<!ENTITY configurationButtonLabel "Konfiguration">
-<!ENTITY configurationButtonAccesskey "K">

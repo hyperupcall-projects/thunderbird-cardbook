@@ -454,7 +454,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				listOfSelectedCard = cardbookUtils.getCardsFromCards();
 
 				var myArgs = {cardsIn: listOfSelectedCard, cardsOut: [], hideCreate: false, action: ""};
-				var myWindow = window.openDialog("chrome://cardbook/content/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
+				var myWindow = window.openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
 				if (myArgs.action == "CREATE") {
 					var myNullCard = new cardbookCardParser();
 					cardbookRepository.saveCard(myNullCard, myArgs.cardsOut[0], "cardbook.cardAddedDirect");

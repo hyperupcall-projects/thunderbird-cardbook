@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "일반">
 <!ENTITY CardBookTabLabel "연락처 탭">
+<!ENTITY typesTabLabel "종류">
 <!ENTITY IMPPsTabLabel "인터넷 통신">
 <!ENTITY customFieldsTabLabel "사용자 정의 필드">
 <!ENTITY listsTabLabel "목록">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "환경 설정 값 필드의 레이블">
 <!ENTITY preferenceValueAccesskey "V">
 
+<!ENTITY ABtypesGroupboxLabel "주소록">
+<!ENTITY typesCategoryGoogleLabel "구글">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "사과">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "야후!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "다른">
+<!ENTITY typesCategoryOthersAccesskey "O">
+<!ENTITY typesGroupboxLabel "종류">
+<!ENTITY typesCategoryAdrLabel "주소">
+<!ENTITY typesCategoryAdrAccesskey "S">
+<!ENTITY typesCategoryEmailLabel "이메일">
+<!ENTITY typesCategoryEmailAccesskey "m">
 <!ENTITY typesCategoryImppLabel "인스턴트 메시징 및 현재 상태 프로토콜">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "전화">
 <!ENTITY typesCategoryTelAccesskey "H">
+<!ENTITY typesCategoryUrlLabel "URL 주소">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "태그">
 <!ENTITY addTypeLabel "추가">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "수정">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "삭제">
 <!ENTITY deleteTypeAccesskey "D">
+<!ENTITY resetTypeLabel "초기 설정">
+<!ENTITY resetTypeAccesskey "R">
 
 <!ENTITY IMPPGroupboxWarn "이 설정은 의도 한 프로토콜을 사용하여 인터넷 통신을 허용합니다.">
 <!ENTITY IMPPGroupboxLabel "인터넷 통신">

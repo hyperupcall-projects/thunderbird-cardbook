@@ -14,7 +14,7 @@
 	onload="wdw_addressbooksEdit.load();" resizable="true"
 	onclose="wdw_addressbooksEdit.cancel();"
 	id="wdw_addressbooksEdit" title="&wdw_addressbooksEditTitle;"
-	persist="screenX screenY width height" class="cardbookBackgroundColorClass dialog-content-box"
+	persist="screenX screenY width height sizemode" class="cardbookBackgroundColorClass dialog-content-box"
 	windowtype="CardBook:addressbookEditionWindow"
 	style="max-width:700px;max-height:400px;">
 	

@@ -8,5 +8,3 @@
 <!ENTITY sendEmailAccesskey "Γ">
 <!ENTITY syncLightningMenuItemLabel "Συγχρονίστε με την Αστραπή (Lightning)">
 <!ENTITY syncLightningMenuAccesskey "Σ">
-<!ENTITY configurationButtonLabel "Διαμόρφωση">
-<!ENTITY configurationButtonAccesskey "Δ">

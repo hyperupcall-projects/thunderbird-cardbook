@@ -80,7 +80,6 @@ if ("undefined" == typeof(cardbookTypes)) {
 			if (aSourceArray.length == 0) {
 				return "";
 			} else {
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 				var ABType = cardbookPreferences.getType(aDirPrefId);
 				var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
 				var match = false;
@@ -97,7 +96,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 								// here we are sure that aSourceArray in included in possibility
 								if (aSourceArray.length == possibility.length) {
 									match = true;
-									return strBundle.GetStringFromName(code);
+									return cardbookTypes.getTypeLabelFromTypeCode(ABTypeFormat, aType, code);
 								}
 							}
 						}
@@ -133,6 +132,60 @@ if ("undefined" == typeof(cardbookTypes)) {
 			return false;
 		},
 
+		getTypeLabelFromTypeCode: function (aABType, aType, aTypeCode) {
+			var prefResult = cardbookPreferences.getStringPref(cardbookPreferences.prefCardBookCustomTypes + aABType + "." + aType + "." + aTypeCode + ".value");
+			if (prefResult != "") {
+				return prefResult;
+			} else {
+				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
+				return strBundle.GetStringFromName(aTypeCode);
+			}
+			return aTypeCode;
+		},
+
+		getTypeDisabledFromTypeCode: function (aABType, aType, aTypeCode) {
+			return cardbookPreferences.getBoolPref(cardbookPreferences.prefCardBookCustomTypes + aABType + "." + aType + "." + aTypeCode + ".disabled", false);
+		},
+
+		getTypes: function (aABType, aType, aResetToCore) {
+			var result = [];
+			for (let k = 0; k < cardbookRepository.cardbookCoreTypes[aABType][aType].length; k++) {
+				var myCoreCodeType = cardbookRepository.cardbookCoreTypes[aABType][aType][k][0];
+				var myDisabled = cardbookTypes.getTypeDisabledFromTypeCode(aABType, aType, myCoreCodeType);
+				if (!myDisabled || aResetToCore) {
+					var myLabel = cardbookTypes.getTypeLabelFromTypeCode(aABType, aType, myCoreCodeType);
+					result.push([myLabel, myCoreCodeType]);
+				}
+			}
+			if (!aResetToCore) {
+				var count = {};
+				var customTypes = Services.prefs.getChildList(cardbookPreferences.prefCardBookCustomTypes + aABType + "." + aType + ".", count);
+				var tmpArray = [];
+				for (let k = 0; k < customTypes.length; k++) {
+					var tmpValue = customTypes[k].replace(cardbookPreferences.prefCardBookCustomTypes + aABType + "." + aType + ".", "");
+					if (tmpValue.endsWith(".value")) {
+						tmpArray.push(tmpValue.replace(".value", ""));
+					}
+				}
+				for (let k = 0; k < tmpArray.length; k++) {
+					var myCustomType = tmpArray[k];
+					var isItACore = false;
+					for (let l = 0; l < cardbookRepository.cardbookCoreTypes[aABType][aType].length; l++) {
+						var myCoreCodeType = cardbookRepository.cardbookCoreTypes[aABType][aType][l][0];
+						if (myCustomType == myCoreCodeType) {
+							isItACore = true;
+							break;
+						}
+					}
+					if (!isItACore) {
+						var myLabel = cardbookPreferences.getStringPref(cardbookPreferences.prefCardBookCustomTypes + aABType + "." + aType + "." + myCustomType + ".value");
+						result.push([myLabel, myCustomType]);
+					}
+				}
+			}
+			return result;
+		},
+
 		getTypesOrCategories: function (aPanelType, aType, aDirPrefId, aSourceItems) {
 			var result = [];
 			if (aPanelType == "category") {
@@ -142,16 +195,12 @@ if ("undefined" == typeof(cardbookTypes)) {
 				}
 			} else if (aPanelType == "type") {
 				if (aDirPrefId != null && aDirPrefId !== undefined && aDirPrefId != "") {
-					var ABType = cardbookPreferences.getType(aDirPrefId);
-					var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
+					var myABType = cardbookPreferences.getType(aDirPrefId);
+					var myABTypeFormat = cardbookRepository.getABTypeFormat(myABType);
 				} else {
-					var ABTypeFormat = "CARDDAV";
+					var myABTypeFormat = "CARDDAV";
 				}
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-				for (var i = 0; i < cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType].length; i++) {
-					var code = cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][0];
-					result.push([strBundle.GetStringFromName(code), code]);
-				}
+				result = cardbookTypes.getTypes(myABTypeFormat, aType, false);
 			}
 			return cardbookUtils.sortArrayByString(result,-1,1);
 		},

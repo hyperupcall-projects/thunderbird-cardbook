@@ -3,12 +3,14 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		ChromeUtils.import("resource://gre/modules/Services.jsm");
 		ChromeUtils.import("resource://gre/modules/FormHistory.jsm");
 		ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
+		ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 	catch(e) {
 		Components.utils.import("resource://gre/modules/Services.jsm");
 		Components.utils.import("resource://gre/modules/FormHistory.jsm");
 		Components.utils.import("resource://gre/modules/AddonManager.jsm");
+		Components.utils.import("resource://gre/modules/XPCOMUtils.jsm");
 		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 	XPCOMUtils.defineLazyModuleGetter(this, "PhoneNumber", "resource://cardbook-phonenumbers/PhoneNumber.jsm");

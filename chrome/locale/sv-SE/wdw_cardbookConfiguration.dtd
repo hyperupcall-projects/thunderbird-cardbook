@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Allmänt">
 <!ENTITY CardBookTabLabel "Kontakter">
+<!ENTITY typesTabLabel "Typer">
 <!ENTITY IMPPsTabLabel "Internet Chatt">
 <!ENTITY customFieldsTabLabel "Anpassade fält">
 <!ENTITY listsTabLabel "Listor">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Namn på värdet för preferensvärdesfält">
 <!ENTITY preferenceValueAccesskey "N">
 
+<!ENTITY ABtypesGroupboxLabel "Adressbok">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Annat">
+<!ENTITY typesCategoryOthersAccesskey "n">
+<!ENTITY typesGroupboxLabel "Typer">
+<!ENTITY typesCategoryAdrLabel "Adress">
+<!ENTITY typesCategoryAdrAccesskey "d">
+<!ENTITY typesCategoryEmailLabel "Mejl">
+<!ENTITY typesCategoryEmailAccesskey "M">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "T">
+<!ENTITY typesCategoryUrlLabel "Webbadress">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Etikett">
 <!ENTITY addTypeLabel "Lägg till">
 <!ENTITY addTypeAccesskey "L">
 <!ENTITY renameTypeLabel "Redigera">
 <!ENTITY renameTypeAccesskey "R">
 <!ENTITY deleteTypeLabel "Ta bort">
 <!ENTITY deleteTypeAccesskey "T">
+<!ENTITY resetTypeLabel "Återställ till standard">
+<!ENTITY resetTypeAccesskey "i">
 
 <!ENTITY IMPPGroupboxWarn "De här inställningarna tillåter att chattprogrammen använder det avsedda protokollet">
 <!ENTITY IMPPGroupboxLabel "Internet Chatt">

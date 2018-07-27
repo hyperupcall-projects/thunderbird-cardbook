@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Generale">
 <!ENTITY CardBookTabLabel "CardBook scheda">
+<!ENTITY typesTabLabel "Tipi">
 <!ENTITY IMPPsTabLabel "Indirizzi di messaggistica istantanea">
 <!ENTITY customFieldsTabLabel "Campi personalizzati">
 <!ENTITY listsTabLabel "Liste">
@@ -115,16 +116,35 @@
 <!ENTITY preferenceValueLabel "Etichetta del valore campo PREF">
 <!ENTITY preferenceValueAccesskey "V">
 
+<!ENTITY ABtypesGroupboxLabel "Rubrica">
+<!ENTITY typesCategoryGoogleLabel "Google">
+<!ENTITY typesCategoryGoogleAccesskey "G">
+<!ENTITY typesCategoryAppleLabel "Apple">
+<!ENTITY typesCategoryAppleAccesskey "A">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
+<!ENTITY typesCategoryYahooAccesskey "Y">
+<!ENTITY typesCategoryOthersLabel "Altro">
+<!ENTITY typesCategoryOthersAccesskey "o">
+<!ENTITY typesGroupboxLabel "Tipi">
+<!ENTITY typesCategoryAdrLabel "Indirizzo">
+<!ENTITY typesCategoryAdrAccesskey "S">
+<!ENTITY typesCategoryEmailLabel "Email">
+<!ENTITY typesCategoryEmailAccesskey "l">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefono">
 <!ENTITY typesCategoryTelAccesskey "H">
+<!ENTITY typesCategoryUrlLabel "URL">
+<!ENTITY typesCategoryUrlAccesskey "U">
+<!ENTITY typesLabelLabel "Etichetta">
 <!ENTITY addTypeLabel "Aggiungi">
 <!ENTITY addTypeAccesskey "A">
 <!ENTITY renameTypeLabel "Rinomina">
 <!ENTITY renameTypeAccesskey "R">
 <!ENTITY deleteTypeLabel "Elimina">
 <!ENTITY deleteTypeAccesskey "E">
+<!ENTITY resetTypeLabel "Ripristina al Default">
+<!ENTITY resetTypeAccesskey "R">
 
 <!ENTITY IMPPGroupboxWarn "Questa impostazione permette di aprire direttamente un profilo di messaggistica istantanea (IM) utilizzando il protocollo selezionato.">
 <!ENTITY IMPPGroupboxLabel "Indirizzi di messaggistica istantanea">
