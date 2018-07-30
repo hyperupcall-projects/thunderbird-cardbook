@@ -21,6 +21,7 @@
 	ondialogcancel="wdw_cardbookConfiguration.cancel();"
 	ondialogaccept="wdw_cardbookConfiguration.accept();"
 	ondialogdisclosure="wdw_cardbookConfiguration.cancel();"
+	windowtype="CardBook:configurationWindow"
 	id="wdw_cardbookConfigurationWindow" flex="1">
 
 	<stringbundleset id="stringbundleset"/>

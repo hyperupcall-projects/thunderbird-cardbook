@@ -68,8 +68,7 @@
 			</property>
 			<method name="showPrefs">
 				<body><![CDATA[
-					var myArgs = {showTab: "typesTab"};
-					var MyWindows = window.openDialog("chrome://cardbook/content/configuration/wdw_cardbookConfiguration.xul", "", cardbookRepository.windowParams, myArgs);
+					cardbookUtils.openConfigurationWindow("typesTab");
 				]]></body>
 			</method>
 			<method name="getItems">

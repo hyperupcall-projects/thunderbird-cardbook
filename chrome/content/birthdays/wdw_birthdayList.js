@@ -124,8 +124,7 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 		},
 	
 		configure: function () {
-			var myArgs = {showTab: "birthdaylistTab"};
-			var MyWindows = window.openDialog("chrome://cardbook/content/configuration/wdw_cardbookConfiguration.xul", "", cardbookRepository.windowParams, myArgs);
+			cardbookUtils.openConfigurationWindow("birthdaylistTab");
 			wdw_birthdayList.displayAllBirthdays();
 		},
 	

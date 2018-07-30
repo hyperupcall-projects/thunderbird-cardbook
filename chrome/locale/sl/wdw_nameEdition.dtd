@@ -9,8 +9,8 @@
 <!ENTITY nicknameLabel "Vzdevek">
 <!ENTITY genderLabel "Spol">
 <!ENTITY bdayLabel "Rojstni dan">
-<!ENTITY birthplaceLabel "??Birth Place??">
-<!ENTITY anniversaryLabel "??Anniversary??">
-<!ENTITY deathdateLabel "??Deathday??">
-<!ENTITY deathplaceLabel "??Death Place??">
+<!ENTITY birthplaceLabel "Kraj rojstva">
+<!ENTITY anniversaryLabel "Obletnica">
+<!ENTITY deathdateLabel "Dan smrti">
+<!ENTITY deathplaceLabel "Kraj smrti">
 <!ENTITY uidLabel "Uid">

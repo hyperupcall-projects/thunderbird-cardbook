@@ -2677,6 +2677,27 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 		},
 
+		openConfigurationWindow: function(aTab) {
+			try {
+				var found = false;
+				var myWindow = Services.wm.getMostRecentWindow("CardBook:configurationWindow");
+				if (myWindow) {
+					myWindow.focus();
+					if (aTab) {
+						myWindow.document.documentElement.showPane(document.getElementById(aTab));
+					}
+					found = true;
+				}
+				if (!found) {
+					var myArgs = {showTab: aTab};
+					var MyWindows = window.openDialog("chrome://cardbook/content/configuration/wdw_cardbookConfiguration.xul", "", cardbookRepository.windowParams, myArgs);
+				}
+			}
+			catch (e) {
+				wdw_cardbooklog.updateStatusProgressInformation("cardbookUtils.openEditionWindow error : " + e, "Error");
+			}
+		},
+
 		setCardUUID: function (aCard) {
 			var result = cardbookUtils.getUUID();
 			if (aCard.dirPrefId != null && aCard.dirPrefId !== undefined && aCard.dirPrefId != "") {

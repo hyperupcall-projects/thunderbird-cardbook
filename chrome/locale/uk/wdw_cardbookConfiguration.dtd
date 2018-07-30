@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "Загальні">
 <!ENTITY CardBookTabLabel "Вкладка">
-<!ENTITY typesTabLabel "??Types??">
+<!ENTITY typesTabLabel "Типи">
 <!ENTITY IMPPsTabLabel "Спілкуватися">
 <!ENTITY customFieldsTabLabel "Користувацькі поля">
 <!ENTITY listsTabLabel "Списки">
@@ -125,7 +125,7 @@
 <!ENTITY typesCategoryYahooAccesskey "Y">
 <!ENTITY typesCategoryOthersLabel "Інше">
 <!ENTITY typesCategoryOthersAccesskey "І">
-<!ENTITY typesGroupboxLabel "??Types??">
+<!ENTITY typesGroupboxLabel "Типи">
 <!ENTITY typesCategoryAdrLabel "Адреси">
 <!ENTITY typesCategoryAdrAccesskey "А">
 <!ENTITY typesCategoryEmailLabel "Електронні листи">

@@ -1674,10 +1674,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 		},
 
-		openOptionsEdition: function () {
-			var myWindow = window.openDialog("chrome://cardbook/content/configuration/wdw_cardbookConfiguration.xul", "", cardbookRepository.windowParams);
-		},
-
 		openPrintEdition: function (aListOfCards, aTitle) {
 			var statusFeedback = Components.classes["@mozilla.org/messenger/statusfeedback;1"].createInstance();
 			statusFeedback = statusFeedback.QueryInterface(Components.interfaces.nsIMsgStatusFeedback);
