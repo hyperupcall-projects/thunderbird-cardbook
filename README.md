@@ -16,8 +16,8 @@
 * Show address on map
 * Phone number validation
 * Unlimited phone, addresses, etc per contact
-* Connect directly to chat programs (
-Google, 
+* Connect directly to chat programs 
+(Google, 
 [Jabber](https://www.jabber.org/), 
 [Skype](https://www.skype.com/), 
 [QQ](http://www.imqq.com/)) 
@@ -112,11 +112,12 @@ Linux `thunderbird -cardbook`
 
 ### Compatible and complementary add-ons
 
-* [Lightning](https://addons.thunderbird.net/addon/lightning/)
-* [Mail Merge](https://addons.thunderbird.net/addon/mail-merge/)
-* [Mail Redirect](https://addons.thunderbird.net/addon/mailredirect/)
-* [TbSync (Provider for Exchange ActiveSync)](https://addons.thunderbird.net/addon/tbsync/)
-
+[Lightning](https://addons.thunderbird.net/addon/lightning/), 
+[Mail Merge](https://addons.thunderbird.net/addon/mail-merge/), 
+[Mail Redirect](https://addons.thunderbird.net/addon/mailredirect/), 
+[Security Settings from Address Book 2.0](https://addons.thunderbird.net/addon/security-settings-from-addr/), 
+[TbSync (Provider for Exchange ActiveSync)](https://addons.thunderbird.net/addon/tbsync/), 
+and more
 
 ### Issues
 
