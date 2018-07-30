@@ -16,7 +16,12 @@
 * Show address on map
 * Phone number validation
 * Unlimited phone, addresses, etc per contact
-* Connect directly to chat programs (Google, [Jabber](https://www.jabber.org/), [Skype](https://www.skype.com/), [QQ](http://www.imqq.com/)) to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presence_Protocol)
+* Connect directly to chat programs (
+Google, 
+[Jabber](https://www.jabber.org/), 
+[Skype](https://www.skype.com/), 
+[QQ](http://www.imqq.com/)) 
+to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presence_Protocol)
 * Connect directly to softphone ([Linphone](https://www.linphone.org/), [Ring](https://ring.cx/)) to make phone calls using [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
 * [Digest access authentication](https://en.wikipedia.org/wiki/Digest_access_authentication)
 * [Drag and drop](https://en.wikipedia.org/wiki/Drag_and_drop) support
@@ -41,6 +46,7 @@
 * Task manager
 * Works with 
 [1&1 MailXchange](https://www.1and1.com/webmail), 
+[atmail](https://www.atmail.com/), 
 [Baïkal Server](http://sabre.io/baikal/), 
 [Cozy](https://cozy.io/), 
 [DAVdroid](https://www.davdroid.com/), 
@@ -50,19 +56,33 @@
 [Framagenda](https://framagenda.org/), 
 [GMX](https://www.gmx.com/), 
 [Google](https://www.google.com/), 
+[Hover](https://www.hover.com/), 
 [iCloud](https://www.icloud.com/), 
+[Kolab](https://kolab.org/), 
+[Kolab Now](https://kolabnow.com/), 
+macOS Contacts Server, 
+[Mail Fence](https://mailfence.com/), 
+[Mail-in-a-Box](https://mailinabox.email/), 
 [mailbox.org](https://mailbox.org/), 
+[MDaemon](http://www.altn.com/), 
 [Memotoo](https://www.memotoo.com/), 
 [MyPhoneExplorer](https://www.fjsoft.at/), 
 [Nextcloud](https://nextcloud.com/), 
+[Open-Xchange](https://www.open-xchange.com/), 
 [ownCloud](https://owncloud.org/), 
 [Posteo](https://posteo.de/), 
 [Radicale](https://radicale.org/), 
+[sabre/dav](http://sabre.io/), 
+[SecureBlackbox](https://www.secureblackbox.com/), 
 [Synology](https://www.synology.com/), 
+[Tine 2.0](http://www.tine20.org/), 
+[WebDAVBlackbox](https://www.secureblackbox.com/sbb/WebDAVBlackbox/), 
+[Xandikos](https://www.xandikos.org/), 
 [Yahoo!](https://login.yahoo.com), 
 [Yandex](https://yandex.com/), 
+[Zentyal](http://www.zentyal.org/), 
 [Zimbra](https://www.zimbra.com/), 
-macOS Contacts Server, 
+[Zoho](https://www.zoho.com/), 
 and more
 * Available in many [languages](https://gitlab.com/CardBook/CardBook#translators)
 * Supported operating systems 
@@ -71,6 +91,8 @@ and more
 [Linux](https://en.wikipedia.org/wiki/Linux), 
 [Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows)
 * Standalone or fully integrated within Thunderbird
+* [Compatible and complementary with add-ons](https://gitlab.com/CardBook/CardBook#compatible-and-complementary-add-ons) 
+in the [ATN](https://addons.thunderbird.net/) [ecosystem](https://en.wikipedia.org/wiki/Software_ecosystem)
 * Fully integrated in the main Thunderbird window (yellow
 stars, possibility to edit|remove|add standard and CardBook contacts)
 * [Free/Libre Open Source Software (FLOSS)](https://www.gnu.org/philosophy/floss-and-foss.en.html)
@@ -81,9 +103,9 @@ stars, possibility to edit|remove|add standard and CardBook contacts)
 
 ### Installation
 
-You can get CardBook from the [official Thunderbird add-on page](https://addons.thunderbird.net/addon/cardbook/)!
+Download CardBook from the [official Thunderbird add-on page](https://addons.thunderbird.net/addon/cardbook/).
 
-Once CardBook is installed, you can also run CardBook as a standalone program:<br>
+Once installed, CardBook can also run as a standalone program:<br>
 Windows `thunderbird.exe -cardbook`<br>
 OSX `thunderbird -cardbook`<br>
 Linux `thunderbird -cardbook`
@@ -99,9 +121,10 @@ Linux `thunderbird -cardbook`
 ### Issues
 
 If you encounter any problems with CardBook please have a look at our [GitLab issue tracker](https://gitlab.com/CardBook/CardBook/issues) and [our forum](https://cardbook.6660.eu/).
-If your problem is not listed there, you can do us a great favor by creating a new issue. But even if there is already an issue discussing the topic, you could help us by providing additional information in a comment.
+If your problem is not listed there, you can do us a great favor by creating a new issue. 
+But even if there is already an issue discussing the topic, you could help us by providing additional information in a comment.
 
-When you are creating an issue, please give the following information:
+When you are creating an issue, please provide the following information:
 * a detailed description of the problem
 * the situation the problem occurs in and how other people will be able to recreate it, i.e. the steps to reproduce the problem
 * your Thunderbird version (you can find this in the main menu at `Help → About Thunderbird`)
