@@ -371,8 +371,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 		loadCategories: function (aCategoryList) {
 			var categoryPanel = document.getElementById("categoriesPanel");
-			categoryPanel.loadItems("category", "0", cardbookRepository.cardbookAccountsCategories[wdw_cardEdition.workingCard.dirPrefId], aCategoryList, "category");
-			cardbookUtils.updatePanelMenulist("category", categoryPanel);
+			categoryPanel.loadItems("category", "0", cardbookRepository.cardbookAccountsCategories[wdw_cardEdition.workingCard.dirPrefId], aCategoryList);
 		},
 
 		getCategories: function () {
@@ -855,38 +854,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			wdw_cardEdition.workingCard.fn = myNewFn;
 		},
 
-		setCardRegion: function (aCard) {
-			var i = 0;
-			var regionBundle = Services.strings.createBundle("chrome://global/locale/regionNames.properties");
-			while (wdw_cardEdition.cardRegion == "") {
-				if (wdw_cardEdition.workingCard.adr[i] && wdw_cardEdition.workingCard.adr[i][0]) {
-					var country = wdw_cardEdition.workingCard.adr[i][0][6].toUpperCase();
-					if (country != "") {
-						// maybe a country code
-						if (country.length == 2) {
-							try {
-								var regionName = regionBundle.GetStringFromName(country.toLowerCase());
-								wdw_cardEdition.cardRegion = country;
-								break;
-							} catch (e) {}
-						}
-						// let's try to find a known country
-						var enumerator = regionBundle.getSimpleEnumeration();
-						while (enumerator.hasMoreElements()) {
-							var string = enumerator.getNext().QueryInterface(Components.interfaces.nsIPropertyElement);
-							if (country == string.value.toUpperCase()) {
-								wdw_cardEdition.cardRegion = string.key.toUpperCase();
-								break;
-							}
-						}
-					}
-					i++;
-				} else {
-					wdw_cardEdition.cardRegion = cardbookPreferences.getStringPref("browser.search.region");
-				}
-			}
-		},
-
 		loadRichContext: function(aEvent)
 		{
 			if (aEvent.target.inputField) {
@@ -1064,7 +1031,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			wdw_cardEdition.displayCard(wdw_cardEdition.workingCard);
 			wdw_cardEdition.loadDateFormatLabels();
 			wdw_cardEdition.loadEditionMode();
-			wdw_cardEdition.setCardRegion()
+			wdw_cardEdition.cardRegion = cardbookUtils.getCardRegion(wdw_cardEdition.workingCard);
 			
 			// address panel behaviour
 			function firePopupShownAdr(event) {

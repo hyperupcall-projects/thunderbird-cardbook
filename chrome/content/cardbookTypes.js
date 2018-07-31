@@ -186,22 +186,15 @@ if ("undefined" == typeof(cardbookTypes)) {
 			return result;
 		},
 
-		getTypesOrCategories: function (aPanelType, aType, aDirPrefId, aSourceItems) {
+		getTypesFromDirPrefId: function (aType, aDirPrefId) {
 			var result = [];
-			if (aPanelType == "category") {
-				aSourceItems = cardbookUtils.cleanCategories(aSourceItems);
-				for (var i = 0; i < aSourceItems.length; i++) {
-					result.push([aSourceItems[i], aSourceItems[i]]);
-				}
-			} else if (aPanelType == "type") {
-				if (aDirPrefId != null && aDirPrefId !== undefined && aDirPrefId != "") {
-					var myABType = cardbookPreferences.getType(aDirPrefId);
-					var myABTypeFormat = cardbookRepository.getABTypeFormat(myABType);
-				} else {
-					var myABTypeFormat = "CARDDAV";
-				}
-				result = cardbookTypes.getTypes(myABTypeFormat, aType, false);
+			if (aDirPrefId != null && aDirPrefId !== undefined && aDirPrefId != "") {
+				var myABType = cardbookPreferences.getType(aDirPrefId);
+				var myABTypeFormat = cardbookRepository.getABTypeFormat(myABType);
+			} else {
+				var myABTypeFormat = "CARDDAV";
 			}
+			result = cardbookTypes.getTypes(myABTypeFormat, aType, false);
 			return cardbookUtils.sortArrayByString(result,-1,1);
 		},
 
@@ -750,17 +743,23 @@ if ("undefined" == typeof(cardbookTypes)) {
 					i++;
 				}
 			} else if (aType == "tel") {
-				function fireEditTel(event) {
+				function fireInputTel(event) {
 					var strBundle = document.getElementById("cardbook-strings");
-					var myTextBox = document.getElementById(aType + '_' + aIndex + '_validateButton');
-					myTextBox.setAttribute('label', '?');
-					myTextBox.setAttribute('tooltiptext', strBundle.getString("noValidatedEntryTooltip"));
+					var myValidationButton = document.getElementById(aType + '_' + aIndex + '_validateButton');
+					var tel = PhoneNumber.Parse(this.value, wdw_cardEdition.cardRegion);
+					if (tel && tel.internationalFormat && this.value == tel.internationalFormat) {
+						myValidationButton.setAttribute('label', '✔');
+						myValidationButton.setAttribute('tooltiptext', strBundle.getString("validatedEntryTooltip"));
+					} else {
+						myValidationButton.setAttribute('label', '!');
+						myValidationButton.setAttribute('tooltiptext', strBundle.getString("notValidatedEntryTooltip"));
+					}
 				};
-				document.getElementById(aType + '_' + aIndex + '_valueBox').addEventListener("input", fireEditTel, false);
+				document.getElementById(aType + '_' + aIndex + '_valueBox').addEventListener("input", fireInputTel, false);
 			}
 		
 			if (aType == "tel") {
-				function fireValidateButton(event) {
+				function fireValidateTelButton(event) {
 					if (document.getElementById(this.id).disabled) {
 						return;
 					}
@@ -779,13 +778,13 @@ if ("undefined" == typeof(cardbookTypes)) {
 				};
 				var myTelTextBoxValue = document.getElementById(aType + '_' + aIndex + '_valueBox').value;
 				if (myTelTextBoxValue == "") {
-					cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'noValidated', 'validate', fireValidateButton);
+					cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'noValidated', 'validate', fireValidateTelButton);
 				} else {
 					var tel = PhoneNumber.Parse(myTelTextBoxValue, wdw_cardEdition.cardRegion);
 					if (tel && tel.internationalFormat) {
-						cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'validated', 'validate', fireValidateButton);
+						cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'validated', 'validate', fireValidateTelButton);
 					} else {
-						cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'notValidated', 'validate', fireValidateButton);
+						cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'notValidated', 'validate', fireValidateTelButton);
 					}
 				}
 			}

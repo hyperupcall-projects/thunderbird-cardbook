@@ -137,9 +137,9 @@
 				label="&cardbookToolbarThMenuButtonLabel;"
 				tooltiptext="&cardbookToolbarThMenuButtonTooltip;"/>
 
-			<toolbaritem id="accountsOrCatsTreeToolbaritem" align="center" flex="1" class="cardbookAccountHeaderTreeClass">
+			<toolbaritem id="accountsOrCatsTreeToolbaritem" align="center" class="cardbookAccountHeaderTreeClass">
 				<menulist id="accountsOrCatsTreeMenulist" oncommand="wdw_cardbook.changeAddressbookTreeMenu();" sizetopopup="none" crop="center" flex="1">
-					<menupopup id="accountsOrCatsTreeMenupopup" flex="1"/>
+					<menupopup id="accountsOrCatsTreeMenupopup"/>
 				</menulist>
 			</toolbaritem>
  		</toolbarpalette>
@@ -150,7 +150,8 @@
 			fullscreentoolbar="true" mode="full"
 			customizable="true"
 			context="cardbook-toolbar-context"
-			defaultset="cardbookToolbarAppMenuButton,cardbookToolbarSyncButton,cardbookToolbarWriteButton,cardbookToolbarConfigurationButton,spring,cardbookToolbarSearchBox,cardbookToolbarAddContactButton,cardbookToolbarAddListButton,cardbookToolbarEditButton,cardbookToolbarRemoveButton,cardbookToolbarThMenuButton"/>
+			defaultset="cardbookToolbarAppMenuButton,cardbookToolbarSyncButton,cardbookToolbarWriteButton,cardbookToolbarConfigurationButton,spring,cardbookToolbarSearchBox,
+				cardbookToolbarAddContactButton,cardbookToolbarAddListButton,cardbookToolbarEditButton,cardbookToolbarRemoveButton,cardbookToolbarThMenuButton,accountsOrCatsTreeToolbaritem"/>
 		<toolbarset id="cardbookToolbars" context="cardbook-toolbar-context"/>
 	</toolbox>
 

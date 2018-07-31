@@ -68,7 +68,7 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 				}
 			}
 			for (var i = 0; i < cardbookRepository.allColumns.arrayColumns.length; i++) {
-				var myPrefTypes = cardbookTypes.getTypesOrCategories("type", cardbookRepository.allColumns.arrayColumns[i][0]);
+				var myPrefTypes = cardbookTypes.getTypesFromDirPrefId(cardbookRepository.allColumns.arrayColumns[i][0]);
 				for (var j = 0; j < myPrefTypes.length; j++) {
 					for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
 						if (cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + "." + myPrefTypes[j][1] == aField) {

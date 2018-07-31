@@ -549,25 +549,19 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var aMenulist = document.createElement('menulist');
 			aParent.appendChild(aMenulist);
 			aMenulist.setAttribute('id', aType + '_' + aIndex + '_MenulistType');
-			aMenulist.setAttribute('type', 'cardbookPanelMenulist');
+			aMenulist.setAttribute('type', 'cardbookTypesPanelMenulist');
 			aMenulist.setAttribute('sizetopopup', 'none');
 			var aPanel = document.createElement('panel');
 			aPanel.setAttribute('id', aType + '_' + aIndex + '_PanelType');
-			aPanel.setAttribute('type', 'cardbookItemPanel');
+			aPanel.setAttribute('type', 'cardbookItemTypePanel');
 			aMenulist.appendChild(aPanel);
 			// need to wait this end of load to populate
 			aPanel.addEventListener("load", function() {
-				this.loadItems(aType, aIndex, [], aCheckedArray, 'type');
-				cardbookUtils.updatePanelMenulist("type", this);
+				this.loadItems(aType, aIndex, [], aCheckedArray);
 			}, false);
 			aPanel.addEventListener("popupshowing", function() {
-				this.loadItems(aType, aIndex, [], aCheckedArray, 'type');
-				cardbookUtils.updatePanelMenulist("type", this);
+				this.loadItems(aType, aIndex, [], aCheckedArray);
 			}, false);
-			function firePopuphiding(event) {
-				cardbookUtils.updatePanelMenulist('type', this);
-			};
-			aPanel.addEventListener("popuphiding", firePopuphiding, false);
 			function fireKeyDown(aEvent) {
 				cardbookUtils.enterPanelMenulist('type', aEvent, this);
 			};

@@ -12,7 +12,7 @@
 
 	<!-- Unfortunately, the normal menulist binding doesn't allow a panel child
 	This binding replaces the usual menulist to allow a panel -->
-	<binding id="cardbookPanelMenulist" extends="chrome://global/content/bindings/menulist.xml#menulist">
+	<binding id="cardbookTypesPanelMenulist" extends="chrome://global/content/bindings/menulist.xml#menulist">
 		<content sizetopopup="pref">
 			<xul:hbox class="menulist-label-box" flex="1">
 				<xul:image class="menulist-icon" xbl:inherits="src=image,src"/>
@@ -23,7 +23,7 @@
 		</content>
 	</binding>
 	
-	<binding id="cardbookItemPanel" extends="chrome://global/content/bindings/popup.xml#panel">
+	<binding id="cardbookItemTypePanel" extends="chrome://global/content/bindings/popup.xml#panel">
 		<resources>
 			<stylesheet src="chrome://cardbook/skin/cardbookCategoryPanel.css"/>
 			<!-- for the small-button class -->
@@ -45,15 +45,14 @@
 		<implementation>
 			<field name="type"></field>
 			<field name="index"></field>
-			<field name="panelType"></field>
 			<field name="dirPrefId"></field>
 			<!-- sourceItems : [ value0, ...] -->
 			<field name="sourceItems">[]</field>
 			<!-- checkedItems : [ value0, ...] -->
 			<field name="checkedItems">[]</field>
-			<property name="itemsCode" readonly="true">
+			<property name="itemsValue" readonly="true">
 				<getter><![CDATA[
-					return this.getItems('code');
+					return this.getItems('value');
 				]]></getter>
 			</property>
 			<property name="itemsLabel" readonly="true">
@@ -76,6 +75,7 @@
 				<parameter name="aValue"/>
 				<body><![CDATA[
 					let itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
+
 					let myItemList = [];
 					for (var i=0; i<itemsListbox.itemCount; i++) {
 						var aItem = itemsListbox.getItemAtIndex(i);
@@ -91,38 +91,32 @@
 			<method name="getTypes">
 				<body><![CDATA[
 					let itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
-					let myItemList = [];
 					for (var i=0; i<itemsListbox.itemCount; i++) {
 						var aItem = itemsListbox.getItemAtIndex(i);
 						var aItemChecked = aItem.getAttribute('checked');
 						aItemChecked = typeof aItemChecked == "boolean" ? aItemChecked : (aItemChecked == 'true' ? true : false);
 						if (aItemChecked) {
 							var myValue = aItem.getAttribute('value').trim();
-							if (this.panelType == "category") {
-								myItemList.push(myValue);
-							} else if (this.panelType == "type") {
-								var ABType = cardbookPreferences.getType(this.dirPrefId);
-								var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
-								for (var i = 0; i < cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type].length; i++) {
-									if (myValue == cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type][i][0]) {
-										var prefPossibility = cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type][i][1].split(";")[0];
-										if (cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type][i][2] && cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type][i][2] == "PG") {
-											return [prefPossibility, "PG"];
-										} else {
-											return [prefPossibility, "NOPG"];
-										}
+							var ABType = cardbookPreferences.getType(this.dirPrefId);
+							var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
+							for (var i = 0; i < cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type].length; i++) {
+								if (myValue == cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type][i][0]) {
+									var prefPossibility = cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type][i][1].split(";")[0];
+									if (cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type][i][2] && cardbookRepository.cardbookCoreTypes[ABTypeFormat][this.type][i][2] == "PG") {
+										return [prefPossibility, "PG"];
+									} else {
+										return [prefPossibility, "NOPG"];
 									}
 								}
-								return [myValue, "PG"];
 							}
+							return [myValue, "PG"];
 						}
 					}
-					return myItemList;
+					return [];
 				]]></body>
 			</method>
 			<method name="addNewItem">
 				<body><![CDATA[
-					let itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
 					let addItemTextbox = document.getAnonymousElementByAttribute(this, "anonid", "addItemTextbox");
 					let newItem = addItemTextbox.value;
 					
@@ -131,34 +125,25 @@
 					}
 					
 					addItemTextbox.value = "";
-					if (this.panelType == "category") {
-						this.sourceItems.push(newItem);
-						this.checkedItems.push(newItem);
-					} else if (this.panelType == "type") {
-						this.checkedItems = [ newItem ];
-					}
-					this.loadItems(this.type, this.index, this.sourceItems, this.checkedItems, this.panelType);
+					this.checkedItems = [ newItem ];
+					this.loadItems(this.type, this.index, this.sourceItems, this.checkedItems);
 				]]></body>
 			</method>
 			<method name="validateCheckboxes">
 				<parameter name="aItemId"/>
 				<body><![CDATA[
-					if (this.panelType == "category") {
-						return;
-					} else if (this.panelType == "type") {
-						var itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
-						var myItemList = [];
-						for (var i=0; i<itemsListbox.itemCount; i++) {
-							var aItem = itemsListbox.getItemAtIndex(i);
-							if (aItem.getAttribute('id') == aItemId) {
-								continue;
-							}
-							aItem.removeAttribute('checked');
+					var itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
+					var myItemList = [];
+					for (var i=0; i<itemsListbox.itemCount; i++) {
+						var aItem = itemsListbox.getItemAtIndex(i);
+						if (aItem.getAttribute('id') == aItemId) {
+							continue;
 						}
+						aItem.removeAttribute('checked');
 					}
 				]]></body>
 			</method>
-			<method name="addLine">this.dirPrefId
+			<method name="addLine">
 				<parameter name="aLabel"/>
 				<parameter name="aCode"/>
 				<body><![CDATA[
@@ -171,7 +156,7 @@
 							if (this.checked) {
 								this_.validateCheckboxes(this.id);
 							}
-							cardbookUtils.updatePanelMenulist(this_.panelType, this_);
+							cardbookUtils.updatePanelMenulist("type", this_);
 						}, false);
 				]]></body>
 			</method>
@@ -181,33 +166,29 @@
 				<!-- aCheckedSourceList : [ value0, ...] -->
 				<parameter name="aCheckedSourceList"/>
 				<body><![CDATA[
-					let addItemTextbox = document.getAnonymousElementByAttribute(this, "anonid", "addItemTextbox");
+					var addItemTextbox = document.getAnonymousElementByAttribute(this, "anonid", "addItemTextbox");
 					var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-					addItemTextbox.setAttribute('placeholder', strBundle.GetStringFromName(this.panelType + "AddNew"));
-
-					let prefsButton = document.getAnonymousElementByAttribute(this, "anonid", "prefsButton");
-					let itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
-					// does not work so we should handle this manually with validateCheckboxes
-					if (this.panelType == "category") {
-						prefsButton.setAttribute('hidden', 'true');
-						itemsListbox.setAttribute('selType', 'multiple');
-					} else if (this.panelType == "type") {
-						prefsButton.removeAttribute('hidden');
-						itemsListbox.setAttribute('selType', 'single');
-						var ABType = cardbookPreferences.getType(this.dirPrefId);
-						var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
-						if (cardbookRepository.cardbookCoreTypes[ABTypeFormat].addnew == true) {
-							addItemTextbox.removeAttribute('hidden');
-						} else {
-							addItemTextbox.setAttribute('hidden', 'true');
-						}
+					addItemTextbox.setAttribute('placeholder', strBundle.GetStringFromName("typeAddNew"));
+					var ABType = cardbookPreferences.getType(this.dirPrefId);
+					var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
+					if (cardbookRepository.cardbookCoreTypes[ABTypeFormat].addnew == true) {
+						addItemTextbox.removeAttribute('hidden');
+					} else {
+						addItemTextbox.setAttribute('hidden', 'true');
 					}
+
+					var prefsButton = document.getAnonymousElementByAttribute(this, "anonid", "prefsButton");
+					prefsButton.removeAttribute('hidden');
+
+					var itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
+					// selType : does not work so we should handle this manually with validateCheckboxes
+					itemsListbox.setAttribute('selType', 'single');
 					
 					while (itemsListbox.firstChild) {
 						itemsListbox.removeChild(itemsListbox.firstChild);
 					}
 					for (var i = 0; i < aSourceList.length; i++) {
-						this.addLine(aSourceList[i][0], aSourceList[i][1], aSourceList[i][2]);
+						this.addLine(aSourceList[i][0], aSourceList[i][1]);
 					}
 					for (var i = 0; i < aCheckedSourceList.length; i++) {
 						if (document.getElementById(this.type + '_' + this.index + '_' + aCheckedSourceList[i])) {
@@ -215,6 +196,7 @@
 							aItem.setAttribute('checked', true);
 						}
 					}
+					cardbookUtils.updatePanelMenulist("type", this);
 				]]></body>
 			</method>
 			<method name="loadItems">
@@ -224,34 +206,22 @@
 				<parameter name="aSourceList"/>
 				<!-- aCheckedSourceList : [ value0, ...] -->
 				<parameter name="aCheckedSourceList"/>
-				<parameter name="aPanelType"/>
 				<body><![CDATA[
 					this.type = aType;
 					this.index = aIndex;
-					this.panelType = aPanelType;
 					this.dirPrefId = wdw_cardEdition.workingCard.dirPrefId;
 					this.sourceItems = JSON.parse(JSON.stringify(aSourceList));
 					this.checkedItems = JSON.parse(JSON.stringify(aCheckedSourceList));
 					
-					let addItemTextbox = document.getAnonymousElementByAttribute(this, "anonid", "addItemTextbox");
-					var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-					addItemTextbox.setAttribute('placeholder', strBundle.GetStringFromName(aPanelType + "AddNew"));
-
-					let itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
-					
-					var sourceList = cardbookTypes.getTypesOrCategories(this.panelType, this.type, this.dirPrefId, this.sourceItems);
-
-					if (this.panelType == "category") {
-						this.displayItems(sourceList, aCheckedSourceList);
-					} else if (this.panelType == "type") {
-						var checkedCode = cardbookTypes.whichCodeTypeShouldBeChecked(this.type, this.dirPrefId, this.checkedItems);
-						if (checkedCode.isAPg && !checkedCode.isAlreadyThere) {
-							sourceList.push([checkedCode.result, checkedCode.result]);
-							sourceList = cardbookUtils.sortArrayByString(sourceList,-1,1);
-						}
-						this.checkedItems = [ checkedCode.result ];
-						this.displayItems(sourceList, this.checkedItems);
+					var sourceList = cardbookTypes.getTypesFromDirPrefId(this.type, this.dirPrefId);
+			
+					var checkedCode = cardbookTypes.whichCodeTypeShouldBeChecked(this.type, this.dirPrefId, this.checkedItems);
+					if (checkedCode.isAPg && !checkedCode.isAlreadyThere) {
+						sourceList.push([checkedCode.result, checkedCode.result]);
+						sourceList = cardbookUtils.sortArrayByString(sourceList,-1,1);
 					}
+					this.checkedItems = [ checkedCode.result ];
+					this.displayItems(sourceList, this.checkedItems);
 				]]></body>
 			</method>
 		</implementation>

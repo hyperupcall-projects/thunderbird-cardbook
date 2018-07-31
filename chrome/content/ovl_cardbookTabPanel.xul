@@ -50,9 +50,9 @@
 					align="start"
 					mode="icons" defaultmode="icons" lockmode="true"
 					iconsize="small" defaulticonsize="small" lockiconsize="true"
-					context="toolbar-context-menu"
+					context="cardbook-toolbar-context"
 					defaultset="accountsOrCatsTreeToolbaritem"
-					collapsed="false"/>
+					collapsed="true"/>
 				<tree id="accountsOrCatsTree"
 					class="cardbookTreeClass cardbookAccountTreeClass"
 					seltype="single"

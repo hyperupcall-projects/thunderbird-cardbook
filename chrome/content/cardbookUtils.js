@@ -92,6 +92,36 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return cardbookUtils.cleanArray(myAdrResultArray).join("\n");
 		},
 
+		getCardRegion: function (aCard) {
+			var i = 0;
+			while (true) {
+				if (aCard.adr[i] && aCard.adr[i][0]) {
+					var country = aCard.adr[i][0][6].toUpperCase();
+					if (country != "") {
+						var regionBundle = Services.strings.createBundle("chrome://global/locale/regionNames.properties");
+						// maybe a country code
+						if (country.length == 2) {
+							try {
+								var regionName = regionBundle.GetStringFromName(country.toLowerCase());
+								return country;
+							} catch (e) {}
+						}
+						// let's try to find a known country
+						var enumerator = regionBundle.getSimpleEnumeration();
+						while (enumerator.hasMoreElements()) {
+							var string = enumerator.getNext().QueryInterface(Components.interfaces.nsIPropertyElement);
+							if (country == string.value.toUpperCase()) {
+								return string.key.toUpperCase();
+							}
+						}
+					}
+					i++;
+				} else {
+					return cardbookPreferences.getStringPref("browser.search.region");
+				}
+			}
+		},
+
 		// allow the keyboard navigation for the type and category panel
 		enterPanelMenulist: function (aType, aEvent, aMenulist) {
 			let myPanel = document.getElementById(aMenulist.id.replace("Menulist", "Panel"));
@@ -2370,7 +2400,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 					result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + ".notype",
 												strBundle.getString(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + strBundle.getString("importNoTypeLabel") + ")"]);
 				}
-				var myPrefTypes = cardbookTypes.getTypesOrCategories("type", cardbookRepository.allColumns.arrayColumns[i][0]);
+				var myPrefTypes = cardbookTypes.getTypesFromDirPrefId(cardbookRepository.allColumns.arrayColumns[i][0]);
 				for (var j = 0; j < myPrefTypes.length; j++) {
 					for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
 						result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + "." + myPrefTypes[j][1],
