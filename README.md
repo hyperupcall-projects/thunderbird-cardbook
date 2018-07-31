@@ -44,7 +44,51 @@ to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presenc
 * Anniversary manager
 * Export birthdays to [Lightning](https://addons.thunderbird.net/addon/lightning/) add-on
 * Task manager
-* Works with 
+* Supported operating systems 
+[Apple macOS](https://en.wikipedia.org/wiki/MacOS), 
+[BSD](https://en.wikipedia.org/wiki/Berkeley_Software_Distribution), 
+[Linux](https://en.wikipedia.org/wiki/Linux), 
+[Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows)
+* [Standalone](https://gitlab.com/CardBook/CardBook#standalone) or fully integrated within Thunderbird
+* [Compatible and complementary with add-ons](https://gitlab.com/CardBook/CardBook#compatible-and-complementary-add-ons) 
+in the [ATN](https://addons.thunderbird.net/) [ecosystem](https://en.wikipedia.org/wiki/Software_ecosystem)
+* [Additional and optional software configuration support](https://gitlab.com/CardBook/CardBook#supports)
+* Available in many [languages](https://gitlab.com/CardBook/CardBook#translators)
+* Fully integrated in the main Thunderbird window (yellow
+stars, possibility to edit|remove|add standard and CardBook contacts)
+* [Free/Libre Open Source Software (FLOSS)](https://www.gnu.org/philosophy/floss-and-foss.en.html)
+* [User Forum](https://cardbook.6660.eu/)
+* [@CardBook](https://twitter.com/CardBookAddon) twitter
+* *And many more…*
+
+
+### Installation
+
+1. [Download CardBook from the official Thunderbird add-on page](https://addons.thunderbird.net/addon/cardbook/)
+2. [Installing an Add-on in Thunderbird](https://support.mozilla.org/en-US/kb/installing-addon-thunderbird)
+
+
+### Standalone
+
+Once installed, CardBook can also run as a standalone program:<br>
+Windows `thunderbird.exe -cardbook`<br>
+OSX `thunderbird -cardbook`<br>
+Linux `thunderbird -cardbook`
+
+
+### Compatible and complementary add-ons
+
+[ExQuilla for Microsoft Exchange](https://addons.thunderbird.net/addon/exquilla-exchange-web-services/), 
+[Lightning](https://addons.thunderbird.net/addon/lightning/), 
+[Mail Merge](https://addons.thunderbird.net/addon/mail-merge/), 
+[Mail Redirect](https://addons.thunderbird.net/addon/mailredirect/), 
+[Security Settings from Address Book 2.0](https://addons.thunderbird.net/addon/security-settings-from-addr/), 
+[TbSync (Provider for Exchange ActiveSync)](https://addons.thunderbird.net/addon/tbsync/), 
+and more
+
+
+### Supports
+
 [1&1 MailXchange](https://www.1and1.com/webmail), 
 [atmail](https://www.atmail.com/), 
 [Baïkal Server](http://sabre.io/baikal/), 
@@ -84,40 +128,7 @@ macOS Contacts Server,
 [Zimbra](https://www.zimbra.com/), 
 [Zoho](https://www.zoho.com/), 
 and more
-* Available in many [languages](https://gitlab.com/CardBook/CardBook#translators)
-* Supported operating systems 
-[Apple macOS](https://en.wikipedia.org/wiki/MacOS), 
-[BSD](https://en.wikipedia.org/wiki/Berkeley_Software_Distribution), 
-[Linux](https://en.wikipedia.org/wiki/Linux), 
-[Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows)
-* Standalone or fully integrated within Thunderbird
-* [Compatible and complementary with add-ons](https://gitlab.com/CardBook/CardBook#compatible-and-complementary-add-ons) 
-in the [ATN](https://addons.thunderbird.net/) [ecosystem](https://en.wikipedia.org/wiki/Software_ecosystem)
-* Fully integrated in the main Thunderbird window (yellow
-stars, possibility to edit|remove|add standard and CardBook contacts)
-* [Free/Libre Open Source Software (FLOSS)](https://www.gnu.org/philosophy/floss-and-foss.en.html)
-* [User Forum](https://cardbook.6660.eu/)
-* [@CardBook](https://twitter.com/CardBookAddon) twitter
-* *And many more…*
 
-
-### Installation
-
-Download CardBook from the [official Thunderbird add-on page](https://addons.thunderbird.net/addon/cardbook/).
-
-Once installed, CardBook can also run as a standalone program:<br>
-Windows `thunderbird.exe -cardbook`<br>
-OSX `thunderbird -cardbook`<br>
-Linux `thunderbird -cardbook`
-
-### Compatible and complementary add-ons
-
-[Lightning](https://addons.thunderbird.net/addon/lightning/), 
-[Mail Merge](https://addons.thunderbird.net/addon/mail-merge/), 
-[Mail Redirect](https://addons.thunderbird.net/addon/mailredirect/), 
-[Security Settings from Address Book 2.0](https://addons.thunderbird.net/addon/security-settings-from-addr/), 
-[TbSync (Provider for Exchange ActiveSync)](https://addons.thunderbird.net/addon/tbsync/), 
-and more
 
 ### Issues
 
@@ -183,6 +194,7 @@ You are welcomed to contribute to this project by:
 * Lukáš Tyrychtr
 * Marco Zehe
 
+
 ### Translators
 * Lukáš Tyrychtr ([cs](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/cs)) [Stáhnout](https://addons.thunderbird.net/cs/addon/cardbook/)
 * Johnny Nielsen ([da](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/da)) [Hent nu](https://addons.thunderbird.net/da/addon/cardbook/)
@@ -226,6 +238,7 @@ You are welcomed to contribute to this project by:
 
 #### Trailblazer
 * [Thomas McWork](https://github.com/thomas-mc-work): midwife for the public git repository
+
 
 ### License
 
