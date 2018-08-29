@@ -110,7 +110,11 @@ if ("undefined" == typeof(cardbookDirTreeUtils)) {
 		newArray: [],
 		
 		filterTree: function() {
-			var accountsShown = document.getElementById('accountsOrCatsTreeMenulist').selectedItem.value;
+			if (document.getElementById('accountsOrCatsTreeMenulist')) {
+				var accountsShown = document.getElementById('accountsOrCatsTreeMenulist').selectedItem.value;
+			} else {
+				var accountsShown = "all";
+			}
 			var enabledColumn = document.getElementById('accountEnabled');
 			var typeColumn = document.getElementById('accountTypeCheckbox');
 			var accountColumn = document.getElementById('accountColor');

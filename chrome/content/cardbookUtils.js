@@ -52,7 +52,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		formatCategories: function (aCategoryList) {
-			return cardbookUtils.sortArrayByString(aCategoryList,-1,1).join("    ");
+			return cardbookUtils.sortArrayByString(aCategoryList,-1,1).join("\n");
 		},
 
 		formatTypesForDisplay: function (aTypeList) {
@@ -2816,9 +2816,46 @@ if ("undefined" == typeof(cardbookUtils)) {
 			var columnStatesString = cardbookPreferences.getDisplayedColumns(aDirPrefId);
 			var columnStatesArray = columnStatesString.split(',');
 
+			cardbookUtils.setAccountColumnsState();
 			cardbookUtils.setColumnsState(columnStatesArray);
 		},
-  
+
+		// this function is only there as a workaround for Thunderbird 60
+		// the dummy column for the scrollbar is no set in the correct ordinal
+		setAccountColumnsState: function () {
+			var colChildren = document.getElementById("accountsOrCatsTreecols").children;
+			var aColumnStatesArray = ["accountEnabled", "accountTypeCheckbox", "accountColor", "accountName", "accountStatusCheckbox", "dummyForScroll"];
+			var myHiddenOrdinal = aColumnStatesArray.length * 2 - 1;
+			for (let i = 0; i < colChildren.length; i++) {
+				var colChild = colChildren[i];
+				if (colChild == null) {
+					continue;
+				}
+				// We only care about treecols.  The splitters do not need to be marked
+				//  hidden or un-hidden.
+				if (colChild.tagName == "treecol") {
+					var myIndex = aColumnStatesArray.indexOf(colChild.id);
+					if (myIndex != -1) {
+						var myShownOrdinal = 1 + 2 * myIndex;
+						if (colChild.getAttribute("ordinal") != myShownOrdinal) {
+							colChild.setAttribute("ordinal", myShownOrdinal);
+						}
+						if (colChild.getAttribute("hidden") == "true") {
+							colChild.removeAttribute("hidden");
+						}
+					} else {
+						if (colChild.getAttribute("ordinal") != myHiddenOrdinal) {
+							colChild.setAttribute("ordinal", myHiddenOrdinal);
+						}
+						if (colChild.getAttribute("hidden") != "true") {
+							colChild.setAttribute("hidden", "true");
+						}
+						myHiddenOrdinal = myHiddenOrdinal + 2;
+					}
+				}
+			}
+		},
+
 		setColumnsState: function (aColumnStatesArray) {
 			cardbookRepository.cardbookReorderMode = "REORDER";
 			var colChildren = document.getElementById("cardsTreecols").children;

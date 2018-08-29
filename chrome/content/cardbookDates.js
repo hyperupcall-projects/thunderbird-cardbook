@@ -481,6 +481,7 @@ if ("undefined" == typeof(cardbookDates)) {
 					myTempCard = null;
 				}
 			}
+			cardbookRepository.reWriteFiles([aDirPrefId]);
 		}
 
 	};

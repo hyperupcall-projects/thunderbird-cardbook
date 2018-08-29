@@ -177,6 +177,8 @@ var cardbookRepository = {
 	cardbookSearchValue : "",
 	cardbookComplexSearchMode : "NOSEARCH",
 	cardbookComplexSearchPrefId : "",
+	// used to copy and paste 
+	currentCopiedEntry : [],
 
 	autoSync : {},
 	autoSyncInterval : {},

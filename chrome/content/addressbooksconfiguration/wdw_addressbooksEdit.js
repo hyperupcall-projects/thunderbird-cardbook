@@ -134,6 +134,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 					myTempCard = null;
 				}
 			}
+			cardbookRepository.reWriteFiles([window.arguments[0].dirPrefId]);
 		},
 
 		loadFnFormula: function () {

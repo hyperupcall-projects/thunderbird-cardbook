@@ -24,7 +24,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		currentLastVisibleRow : 0,
 		currentAccountId : "",
 		cutAndPaste : "",
-		currentCopiedEntry : [],
 		cardbookrefresh : false,
 		writeButtonFired : false,
 
@@ -205,6 +204,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
 			document.getElementById('categories' + panesView + 'TextBox').value = cardbookUtils.formatCategories(aCard.categories);
 			document.getElementById('categories' + panesView + 'TextBox').setAttribute('readonly', 'true');
+			document.getElementById('categories' + panesView + 'TextBox').setAttribute('rows', aCard.categories.length);
 			document.getElementById('note' + panesView + 'TextBox').value = aCard.note;
 			document.getElementById('note' + panesView + 'TextBox').setAttribute('readonly', 'true');
 			var re = /[\n\u0085\u2028\u2029]|\r\n?/;
@@ -2369,8 +2369,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			} else {
 				var myResult = myCard[wdw_cardbook.currentType][wdw_cardbook.currentIndex][0][0];
 			}
-			wdw_cardbook.currentCopiedEntry = [];
-			wdw_cardbook.currentCopiedEntry.push([wdw_cardbook.currentType, myCard[wdw_cardbook.currentType][wdw_cardbook.currentIndex]]);
+			cardbookRepository.currentCopiedEntry = [];
+			cardbookRepository.currentCopiedEntry.push([wdw_cardbook.currentType, myCard[wdw_cardbook.currentType][wdw_cardbook.currentIndex]]);
 			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 			var myMessage = strBundle.GetStringFromName("lineCopied");
 			cardbookClipboard.clipboardSetText('text/unicode', myResult, myMessage);
@@ -2378,9 +2378,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		pasteEntryFromTree: function () {
 			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
+			var listOfFileToRewrite = [];
 			var listOfSelectedCard = [];
 			listOfSelectedCard = cardbookUtils.getCardsFromCards();
-			if (wdw_cardbook.currentCopiedEntry.length == 0) {
+			if (cardbookRepository.currentCopiedEntry.length == 0) {
 				cardbookUtils.formatStringForOutput("clipboardEmpty");
 				return;
 			}
@@ -2388,11 +2389,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var myCard = listOfSelectedCard[i];
 				var myOutCard = new cardbookCardParser();
 				cardbookUtils.cloneCard(myCard, myOutCard);
-				myOutCard[wdw_cardbook.currentCopiedEntry[0][0]].push(wdw_cardbook.currentCopiedEntry[0][1]);
+				myOutCard[cardbookRepository.currentCopiedEntry[0][0]].push(cardbookRepository.currentCopiedEntry[0][1]);
 				cardbookTypes.rebuildAllPGs(myOutCard);
 				cardbookRepository.saveCard(myCard, myOutCard, "cardbook.cardAddedDirect");
+				listOfFileToRewrite.push(myOutCard.dirPrefId);
 				wdw_cardbooklog.updateStatusProgressInformation(strBundle.formatStringFromName("linePastedToCard", [myOutCard.fn], 1));
 			}
+			cardbookRepository.reWriteFiles(listOfFileToRewrite);
 		},
 
 		setCurrentTypeFromEvent: function (aEvent) {

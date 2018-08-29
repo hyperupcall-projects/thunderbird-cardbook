@@ -63,7 +63,7 @@
 					</row>
 					<row align="center">
 						<label value="&vCardLabel;" control="filenameLabel"/>
-						<textbox id="VCardTextbox" disabled="true" multiline="true" rows="15"/>
+						<textbox id="VCardTextbox" disabled="true" multiline="true" wrap="virtual" rows="15"/>
 					</row>
 				</rows>
 			</grid>

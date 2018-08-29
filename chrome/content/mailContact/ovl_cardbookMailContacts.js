@@ -225,7 +225,11 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 	// Override a function.
 	UpdateEmailNodeDetails = function() {
 
-		var rv = _original.apply(null, arguments);
+		// one case where the standard function did not work
+		var rv = "";
+		try {
+			rv = _original.apply(null, arguments);
+		} catch (e) {}
 
 		// Execute some action afterwards.
 		var loader = Services.scriptloader;

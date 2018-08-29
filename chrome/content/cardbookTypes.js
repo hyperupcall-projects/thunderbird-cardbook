@@ -714,13 +714,26 @@ if ("undefined" == typeof(cardbookTypes)) {
 						myTmpArray.push(aCardValue[i].replace(/\n/g, " "));
 					}
 				}
-				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', myTmpArray.join(" "), {flex: "1"}, aIndex);
+				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', myTmpArray.join(" "), {flex: "1", context: "adrCardContextMenu"}, aIndex);
 			} else {
 				cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', cardbookUtils.cleanArray(aCardValue).join(" "), {flex: "1"}, aIndex);
 			}
 
 			if (aType == "adr") {
-				function fireEditAdr(event) {
+				function fireEditAdrOnClick(aEvent) {
+					if (aEvent.button == 0) {
+						var myIdArray = this.id.split('_');
+						var myTempResult = cardbookTypes.getTypeForLine(aType, aIndex);
+						if (myTempResult.length == 0) {
+							var adrLine = [ ["", "", "", "", "", "", ""], [""], "", [""] ];
+						} else {
+							var adrLine = myTempResult;
+						}
+						wdw_cardEdition.openAdrPanel(adrLine, myIdArray);
+					}
+				};
+				document.getElementById(aType + '_' + aIndex + '_valueBox').addEventListener("click", fireEditAdrOnClick, false);
+				function fireEditAdrOnInput() {
 					var myIdArray = this.id.split('_');
 					var myTempResult = cardbookTypes.getTypeForLine(aType, aIndex);
 					if (myTempResult.length == 0) {
@@ -730,8 +743,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 					}
 					wdw_cardEdition.openAdrPanel(adrLine, myIdArray);
 				};
-				document.getElementById(aType + '_' + aIndex + '_valueBox').addEventListener("click", fireEditAdr, false);
-				document.getElementById(aType + '_' + aIndex + '_valueBox').addEventListener("input", fireEditAdr, false);
+				document.getElementById(aType + '_' + aIndex + '_valueBox').addEventListener("keydown", fireEditAdrOnInput, false);
 
 				let i = 0;
 				while ( i < 7 ) {

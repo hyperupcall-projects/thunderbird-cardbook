@@ -69,6 +69,11 @@
 		<menuitem id="deleteImageCard" label="&deleteImageCardLabel;" oncommand="wdw_imageEdition.deleteImageCard();"/>
 	</menupopup>
 
+	<menupopup id="adrCardContextMenu">
+		<menuitem id="copyAdr" label="&copyCardFromCardsLabel;" oncommand="wdw_cardEdition.copyAdr();"/>
+		<menuitem id="pasteAdr" label="&pasteCardFromCardsLabel;" oncommand="wdw_cardEdition.pasteAdr();"/>
+	</menupopup>
+
 	<menupopup id="availableCardsTreeContextMenu" onpopupshowing="wdw_cardEdition.availableCardsTreeContextShowing(event);">
 		<menuitem id="appendlistavailableCardsTreeMenu" label="&appendContactLabel;" oncommand="wdw_cardEdition.modifyLists(this);"/>
 	</menupopup>
@@ -212,7 +217,7 @@
 									<textbox id="genderTextBox"/>
 								</row>
 								<row align="center">
-									<textbox id="othersTextBox" hidden="true" multiline="true"/>
+									<textbox id="othersTextBox" hidden="true" multiline="true" wrap="virtual"/>
 								</row>
 								<row align="center">
 									<textbox id="photolocalURITextBox" hidden="true"/>
@@ -306,8 +311,10 @@
 											<textbox id="adrPostalCodeTextBox" type="autocomplete" autocompletesearch="form-history" autocompletesearchparam="adrPostalCodeTextBox" class="padded"/>
 										</row>
 										<row align="center">
-											<label value="&adrCountryLabel;" control="adrCountryTextBox" class="header"/>
-											<textbox id="adrCountryTextBox" type="autocomplete" autocompletesearch="form-history" autocompletesearchparam="adrCountryTextBox" class="padded"/>
+											<label value="&adrCountryLabel;" control="adrCountryMenulist" class="header"/>
+											<menulist id="adrCountryMenulist" editable="true" onpopupshowing="wdw_cardEdition.loadCountries();" onpopuphiding="wdw_cardEdition.validateCountries();">
+												<menupopup id="adrCountryMenupopup"/>
+											</menulist>
 										</row>
 									</rows>
 								</grid>

@@ -58,7 +58,7 @@
 					seltype="single"
 					flex="1" editable="true" context="accountsOrCatsTreeContextMenu" enableColumnDrag="false"
 					hidecolumnpicker="true" onkeyup="wdw_cardbook.selectAccountOrCatInNoSearch();" onclick="wdw_cardbook.selectAccountOrCatInNoSearch();">
-					<treecols>
+					<treecols id="accountsOrCatsTreecols">
 						<treecol id="accountEnabled" type="checkbox" editable="true" width="17" hideheader="true" persist="width ordinal hidden" tooltiptext="&enableAccountsTooltip;"/>
 						<treecol id="accountTypeCheckbox" type="checkbox" editable="false" width="20" hideheader="true" persist="width ordinal hidden"/>
 						<treecol id="accountColor" editable="false" width="17" hideheader="true" persist="width ordinal hidden" tooltiptext="&colorAccountsTooltip;"/>
@@ -196,11 +196,13 @@
 												</groupbox>
 											</hbox>
 											<hbox flex="1">
-												<groupbox id="categoriesclassicalGroupbox">
+												<groupbox id="categoriesclassicalGroupbox" flex="1">
 													<caption label="&categoriesGroupboxLabel;" class="header"/>
 													<hbox flex="1">
 														<image id="dummyCatclassicalPrefBox" class="cardbookNoPrefStarClass"/>
-														<textbox id="categoriesclassicalTextBox" flex="1"/>
+														<vbox flex="1">
+															<textbox id="categoriesclassicalTextBox" flex="1" multiline="true" wrap="virtual"/>
+														</vbox>
 													</hbox>
 												</groupbox>
 											</hbox>
@@ -210,7 +212,7 @@
 													<hbox flex="1">
 														<image id="dummyNoteclassicalPrefBox" class="cardbookNoPrefStarClass"/>
 														<vbox flex="1">
-															<textbox id="noteclassicalTextBox" multiline="true"/>
+															<textbox id="noteclassicalTextBox" flex="1" multiline="true" wrap="virtual"/>
 														</vbox>
 													</hbox>
 												</groupbox>
@@ -242,11 +244,13 @@
 									</hbox>
 									<hbox align="center" flex="1">
 										<vbox flex="1">
-											<groupbox id="categoriesmodernGroupbox">
+											<groupbox id="categoriesmodernGroupbox" flex="1">
 												<caption label="&categoriesGroupboxLabel;" class="header"/>
 												<hbox flex="1">
 													<image id="dummyCatmodernPrefBox" class="cardbookNoPrefStarClass"/>
-													<textbox id="categoriesmodernTextBox" flex="1"/>
+													<vbox flex="1">
+														<textbox id="categoriesmodernTextBox" flex="1" multiline="true" wrap="virtual"/>
+													</vbox>
 												</hbox>
 											</groupbox>
 										</vbox>
@@ -289,7 +293,7 @@
 											<hbox flex="1">
 												<image id="dummyNotemodernPrefBox" class="cardbookNoPrefStarClass"/>
 												<vbox flex="1">
-													<textbox id="notemodernTextBox" multiline="true"/>
+													<textbox id="notemodernTextBox" flex="1" multiline="true" wrap="virtual"/>
 												</vbox>
 											</hbox>
 										</groupbox>

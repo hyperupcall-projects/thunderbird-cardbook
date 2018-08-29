@@ -36,6 +36,18 @@ if ("undefined" == typeof(ovl_collected)) {
 						}
 					}
 				}
+			} else {
+				// if the contact is already registered, let's have a look if it's not possible to collect some informations
+				if (cardbookRepository.isEmailRegistered(aEmail)) {
+					var myCard = cardbookUtils.getCardFromEmail(aEmail);
+					if (myCard.fn.toLowerCase() == aEmail.toLowerCase() && aDisplayName.toLowerCase() != aEmail.toLowerCase()) {
+						var myNewCard = new cardbookCardParser();
+						cardbookUtils.cloneCard(myCard, myNewCard);
+						myNewCard.fn = aDisplayName;
+						cardbookRepository.saveCard(myCard, myNewCard, "cardbook.cardAddedDirect");
+						cardbookRepository.reWriteFiles([myCard.dirPrefId]);
+					}
+				}
 			}
 		},
 	

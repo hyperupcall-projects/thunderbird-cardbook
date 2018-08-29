@@ -134,25 +134,55 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			return aTextbox;
 		},
 
-		loadAccountsOrCatsTreeMenu: function (aPopupName, aMenuName, aDefaultId) {
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var myPopup = document.getElementById(aPopupName);
-			cardbookElementTools.deleteRows(aPopupName);
+		loadCountries: function (aPopup, aMenu, aDefaultValue) {
+			var regionBundle = Services.strings.createBundle("chrome://global/locale/regionNames.properties");
+			aMenu.setAttribute('sizetopopup', 'none');
+			cardbookElementTools.deleteRows(aPopup.id);
+			var myResult = [];
+			var enumerator = regionBundle.getSimpleEnumeration();
+			while (enumerator.hasMoreElements()) {
+				var string = enumerator.getNext().QueryInterface(Components.interfaces.nsIPropertyElement);
+				myResult.push(string.value);
+			}
+			myResult = cardbookUtils.sortArrayByString(myResult,0,1);
 			var defaultIndex = 0;
 			var j = 0;
-			var typeName = [ 'all', 'enabled', 'disabled', 'local', 'remote', 'search' ];
-			for (var i = 0; i < typeName.length; i++) {
-				var menuItem = document.getElementById(aMenuName).appendItem(strBundle.GetStringFromName(typeName[i] + "AccountsLabel"), typeName[i]);
-				menuItem.setAttribute("type", "radio");
-				menuItem.setAttribute("checked", "false");
-				myPopup.appendChild(menuItem);
-				if (typeName[i] == aDefaultId) {
+			var found = false;
+			for (var i = 0; i < myResult.length; i++) {
+				var menuItem = aMenu.appendItem(myResult[i], myResult[i]);
+				aPopup.appendChild(menuItem);
+				if (!found && aDefaultValue != "" && myResult[i].toUpperCase().startsWith(aDefaultValue.toUpperCase())) {
 					defaultIndex=j;
-					menuItem.setAttribute("checked", "true");
+					found=true;
 				}
 				j++;
 			}
-			document.getElementById(aMenuName).selectedIndex = defaultIndex;
+			if (found) {
+				aMenu.selectedIndex = defaultIndex;
+			}
+		},
+
+		loadAccountsOrCatsTreeMenu: function (aPopupName, aMenuName, aDefaultId) {
+			if (document.getElementById(aMenuName)) {
+				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
+				var myPopup = document.getElementById(aPopupName);
+				cardbookElementTools.deleteRows(aPopupName);
+				var defaultIndex = 0;
+				var j = 0;
+				var typeName = [ 'all', 'enabled', 'disabled', 'local', 'remote', 'search' ];
+				for (var i = 0; i < typeName.length; i++) {
+					var menuItem = document.getElementById(aMenuName).appendItem(strBundle.GetStringFromName(typeName[i] + "AccountsLabel"), typeName[i]);
+					menuItem.setAttribute("type", "radio");
+					menuItem.setAttribute("checked", "false");
+					myPopup.appendChild(menuItem);
+					if (typeName[i] == aDefaultId) {
+						defaultIndex=j;
+						menuItem.setAttribute("checked", "true");
+					}
+					j++;
+				}
+				document.getElementById(aMenuName).selectedIndex = defaultIndex;
+			}
 		},
 
 		loadInclExcl: function (aPopupName, aMenuName, aDefaultId) {
