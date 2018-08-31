@@ -1128,12 +1128,11 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 
 		loadTypes: function () {
 			var ABTypes = [ 'CARDDAV' , 'GOOGLE', 'APPLE', 'YAHOO' ];
-			var listOfFields = [ 'email' , 'adr', 'tel', 'impp', 'url' ];
 			for (var i in ABTypes) {
 				var myABType = ABTypes[i];
 				wdw_cardbookConfiguration.allTypes[myABType] = {};
-				for (var j in listOfFields) {
-					var myType = listOfFields[j];
+				for (var j in cardbookRepository.multilineFields) {
+					let myType = cardbookRepository.multilineFields[j];
 					wdw_cardbookConfiguration.allTypes[myABType][myType] = cardbookTypes.getTypes(myABType, myType, false);
 				}
 			}
@@ -1242,12 +1241,11 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		validateTypes: function () {
 			Services.prefs.deleteBranch(cardbookPreferences.prefCardBookCustomTypes);
 			var ABTypes = [ 'CARDDAV' , 'GOOGLE', 'APPLE', 'YAHOO' ];
-			var listOfFields = [ 'email' , 'adr', 'tel', 'impp', 'url' ];
 			var strBundle = document.getElementById("cardbook-strings");
 			for (var i in ABTypes) {
 				var myABType = ABTypes[i];
-				for (var j in listOfFields) {
-					var myType = listOfFields[j];
+				for (var j in cardbookRepository.multilineFields) {
+					let myType = cardbookRepository.multilineFields[j];
 					// searching for new or updated
 					for (let k = 0; k < wdw_cardbookConfiguration.allTypes[myABType][myType].length; k++) {
 						var isItANew = true;

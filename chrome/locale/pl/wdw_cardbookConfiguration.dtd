@@ -194,13 +194,13 @@
 <!ENTITY initialSyncDelayAccesskey "O">
 <!ENTITY solveConflictsLabel "Jeśli wizytówka została zmodyfikowana zarówno na serwerze jak i lokalnie:">
 <!ENTITY solveConflictsLocalLabel "Preferuj zmianę lokalną">
-<!ENTITY solveConflictsLocalAccesskey "l">
+<!ENTITY solveConflictsLocalAccesskey "P">
 <!ENTITY solveConflictsRemoteLabel "Preferuj zmianę zdalną">
 <!ENTITY solveConflictsRemoteAccesskey "z">
 <!ENTITY solveConflictsUserLabel "Zapytaj użytkownika">
 <!ENTITY solveConflictsUserAccesskey "u">
-<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
-<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY maxModifsPushedLabel "Liczba maksymalna modyfikacji dodanej do synchronizacji">
+<!ENTITY maxModifsPushedAccesskey "L">
 <!ENTITY requestsGroupboxLabel "Połączenia">
 <!ENTITY requestsTimeoutLabel "Czas oczekiwania (w sekundach)">
 <!ENTITY requestsTimeoutAccesskey "C">

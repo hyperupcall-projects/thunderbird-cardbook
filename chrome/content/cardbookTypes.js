@@ -11,30 +11,25 @@ if ("undefined" == typeof(cardbookTypes)) {
 		allIMPPs: [],
 		
 		rebuildAllPGs: function (aCard) {
-			var myPgNumber = 1;
-			var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-			for (var i in typesList) {
-				for (var j = 0; j < aCard[typesList[i]].length; j++) {
-					var myTempString = aCard[typesList[i]][j][2];
+			let myPgNumber = 1;
+			for (var i in cardbookRepository.multilineFields) {
+				let myType = cardbookRepository.multilineFields[i];
+				for (var j = 0; j < aCard[myType].length; j++) {
+					let myTempString = aCard[myType][j][2];
 					if (myTempString.startsWith("ITEM")) {
-						aCard[typesList[i]][j][2] = "ITEM" + myPgNumber;
+						aCard[myType][j][2] = "ITEM" + myPgNumber;
 						myPgNumber++;
 					}
 				}
 			}
-			var myNewOthers = [];
-			var othersConversions = {};
+			let myNewOthers = [];
 			for (var j = 0; j < aCard.others.length; j++) {
-				var myTempString = aCard.others[j];
-				var relative = myTempString.match(/^ITEM([0-9]*)\.(.*)/i);
+				let myTempString = aCard.others[j];
+				var relative = []
+				relative = myTempString.match(/^ITEM([0-9]*)\.(.*)/i);
 				if (relative && relative[1] && relative[2]) {
-					if (othersConversions["ITEM" + relative[1]]) {
-						myNewOthers.push("ITEM" + othersConversions["ITEM" + relative[1]] + "." + relative[2]);
-					} else {
-						myNewOthers.push("ITEM" + myPgNumber + "." + relative[2]);
-						othersConversions["ITEM" + relative[1]] = myPgNumber;
-						myPgNumber++;
-					}
+					myNewOthers.push("ITEM" + myPgNumber + "." + relative[2]);
+					myPgNumber++;
 				} else {
 					myNewOthers.push(aCard.others[j]);
 				}
@@ -283,15 +278,15 @@ if ("undefined" == typeof(cardbookTypes)) {
 
 		validateDynamicTypes: function () {
 			var limit = 100;
-			var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-			for (var i in typesList) {
-				if (document.getElementById(typesList[i] + 'Groupbox')) {
-					var aListRows = document.getElementById(typesList[i] + 'Groupbox');
+			for (var i in cardbookRepository.multilineFields) {
+				let myType = cardbookRepository.multilineFields[i];
+				if (document.getElementById(myType + 'Groupbox')) {
+					var aListRows = document.getElementById(myType + 'Groupbox');
 					var j = 0;
 					while (true) {
-						if (document.getElementById(typesList[i] + '_' + j + '_prefWeightBox')) {
-							var field = document.getElementById(typesList[i] + '_' + j + '_prefWeightBoxLabel').value.toLowerCase();
-							var data = document.getElementById(typesList[i] + '_' + j + '_prefWeightBox').value;
+						if (document.getElementById(myType + '_' + j + '_prefWeightBox')) {
+							var field = document.getElementById(myType + '_' + j + '_prefWeightBoxLabel').value.toLowerCase();
+							var data = document.getElementById(myType + '_' + j + '_prefWeightBox').value;
 							var dummy = data.replace(/[0-9]*/g, "");
 							if (data == "") {
 								j++;
@@ -377,7 +372,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			if (myPanel) {
 				if (myPanel.types.length != 0) {
 					if (myPanel.types[1] == "PG") {
-						myOutputPg = [ myPanel.types[0] ];
+						myOutputPg = [ "X-ABLABEL:" + myPanel.types[0] ];
 						myPgName = "ITEM1";
 					} else {
 						myLineTypeType.push("TYPE=" + myPanel.types[0]);
@@ -508,14 +503,14 @@ if ("undefined" == typeof(cardbookTypes)) {
 
 		display40: function (aVersion) {
 			var usePreferenceValue = cardbookPreferences.getBoolPref("extensions.cardbook.usePreferenceValue");
-			var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-			for (var i in typesList) {
-				if (document.getElementById(typesList[i] + 'Groupbox')) {
+			for (var i in cardbookRepository.multilineFields) {
+				let myType = cardbookRepository.multilineFields[i];
+				if (document.getElementById(myType + 'Groupbox')) {
 					var j = 0;
 					while (true) {
-						if (document.getElementById(typesList[i] + '_' + j + '_prefWeightBox')) {
-							var myPrefWeightBoxLabel = document.getElementById(typesList[i] + '_' + j + '_prefWeightBoxLabel');
-							var myPrefWeightBox = document.getElementById(typesList[i] + '_' + j + '_prefWeightBox');
+						if (document.getElementById(myType + '_' + j + '_prefWeightBox')) {
+							var myPrefWeightBoxLabel = document.getElementById(myType + '_' + j + '_prefWeightBoxLabel');
+							var myPrefWeightBox = document.getElementById(myType + '_' + j + '_prefWeightBox');
 							if (aVersion === "4.0" && usePreferenceValue) {
 								myPrefWeightBoxLabel.removeAttribute('hidden');
 								myPrefWeightBox.removeAttribute('hidden');
@@ -523,7 +518,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 								myPrefWeightBoxLabel.setAttribute('hidden', 'true');
 								myPrefWeightBox.setAttribute('hidden', 'true');
 							}
-							if (document.getElementById(typesList[i] + '_' + j + '_PrefImage').getAttribute('haspref')) {
+							if (document.getElementById(myType + '_' + j + '_PrefImage').getAttribute('haspref')) {
 								myPrefWeightBoxLabel.removeAttribute('readonly');
 							} else {
 								myPrefWeightBoxLabel.setAttribute('readonly', 'true');
@@ -675,10 +670,25 @@ if ("undefined" == typeof(cardbookTypes)) {
 			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_othersTypesBox', myOthersTypes, {hidden: "true"});
 
 			if (aType != "impp") {
+				var myCheckedArrayTypes = [];
 				if (aPgType.length != 0 && aPgName != "") {
-					cardbookElementTools.addMenuTypelist(aHBox, aType, aIndex, aPgType);
+					let found = false;
+					for (var j = 0; j < aPgType.length; j++) {
+						let tmpArray = aPgType[j].split(":");
+						if (tmpArray[0] == "X-ABLABEL") {
+							cardbookElementTools.addMenuTypelist(aHBox, aType, aIndex, [tmpArray[1]]);
+							myCheckedArrayTypes.push(tmpArray[1]);
+							found = true;
+							break;
+						}
+					}
+					if (!found) {
+						for (var j = 0; j < myInputTypes.length; j++) {
+							myCheckedArrayTypes.push(myInputTypes[j]);
+						}
+						cardbookElementTools.addMenuTypelist(aHBox, aType, aIndex, myCheckedArrayTypes);
+					}
 				} else {
-					var myCheckedArrayTypes = [];
 					for (var j = 0; j < myInputTypes.length; j++) {
 						myCheckedArrayTypes.push(myInputTypes[j]);
 					}
@@ -882,12 +892,19 @@ if ("undefined" == typeof(cardbookTypes)) {
 
 			var myDisplayedTypes = [];
 			if (aPgType.length != 0 && aPgName != "") {
-				myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(aType, aDirPrefId, aPgType));
-			} else {
-				var myCheckedArrayTypes = [];
-				for (var j = 0; j < myInputTypes.length; j++) {
-					myCheckedArrayTypes.push(myInputTypes[j]);
+				let found = false;
+				for (var j = 0; j < aPgType.length; j++) {
+					let tmpArray = aPgType[j].split(":");
+					if (tmpArray[0] == "X-ABLABEL") {
+						myDisplayedTypes.push(tmpArray[1]);
+						found = true;
+						break;
+					}
 				}
+				if (!found) {
+					myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(aType, aDirPrefId, myInputTypes));
+				}
+			} else {
 				myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(aType, aDirPrefId, myInputTypes));
 			}
 			

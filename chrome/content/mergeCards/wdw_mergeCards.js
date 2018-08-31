@@ -461,12 +461,19 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 								}
 								var myDisplayedTypes = [];
 								if (aPgType.length != 0 && aPgName != "") {
-									myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(listOfFields[i], listOfCards[k].dirPrefId, aPgType));
-								} else {
-									var myCheckedArrayTypes = [];
-									for (var l = 0; l < myInputTypes.length; l++) {
-										myCheckedArrayTypes.push(myInputTypes[l]);
+									let found = false;
+									for (var j = 0; j < aPgType.length; j++) {
+										let tmpArray = aPgType[j].split(":");
+										if (tmpArray[0] == "X-ABLABEL") {
+											myDisplayedTypes.push(tmpArray[1]);
+											found = true;
+											break;
+										}
 									}
+									if (!found) {
+										myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(listOfFields[i], listOfCards[k].dirPrefId, myInputTypes));
+									}
+								} else {
 									myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(listOfFields[i], listOfCards[k].dirPrefId, myInputTypes));
 								}
 								if (listOfFields[i] == "impp") {

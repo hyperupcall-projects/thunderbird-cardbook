@@ -389,7 +389,10 @@ if ("undefined" == typeof(cardbookUtils)) {
 						var lString = "";
 					}
 					aResultValue = this.appendToVcardData1(aResultValue, aArray[i][2] + "." + aField, false, lString + this.escapeArrays2(aArray[i][0]).join(";"));
-					aResultValue = this.appendToVcardData1(aResultValue, aArray[i][2] + ".X-ABLABEL", false, aArray[i][3][0]);
+					for (let j = 0; j < aArray[i][3].length; j++) {
+						let tmpArray = aArray[i][3][j].split(":");
+						aResultValue = this.appendToVcardData1(aResultValue, aArray[i][2] + "." + tmpArray[0], false, tmpArray[1]);
+					}
 				} else {
 					var lString = aArray[i][1].join(";");
 					if (lString != "") {
@@ -613,11 +616,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 			vCardData = this.appendToVcardData2(vCardData,"CLASS",false,vCard.class1);
 			vCardData = this.appendToVcardData2(vCardData,"REV",false,vCard.rev);
 
-			vCardData = this.appendArrayToVcardData(vCardData, "ADR", vCard.version, vCard.adr);
-			vCardData = this.appendArrayToVcardData(vCardData, "TEL", vCard.version, vCard.tel);
 			vCardData = this.appendArrayToVcardData(vCardData, "EMAIL", vCard.version, vCard.email);
-			vCardData = this.appendArrayToVcardData(vCardData, "URL", vCard.version, vCard.url);
+			vCardData = this.appendArrayToVcardData(vCardData, "TEL", vCard.version, vCard.tel);
+			vCardData = this.appendArrayToVcardData(vCardData, "ADR", vCard.version, vCard.adr);
 			vCardData = this.appendArrayToVcardData(vCardData, "IMPP", vCard.version, vCard.impp);
+			vCardData = this.appendArrayToVcardData(vCardData, "URL", vCard.version, vCard.url);
 
 			vCardData = this.appendToVcardData2(vCardData,"NOTE",false,this.escapeStrings(vCard.note));
 			vCardData = this.appendToVcardData2(vCardData,"GEO",false,vCard.geo);
@@ -721,10 +724,10 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		getDisplayedNameFromRest: function(aCard) {
-			var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-			for (var i in typesList) {
-				if (aCard[typesList[i]][0]) {
-					aCard.fn = aCard[typesList[i]][0][0][0];
+			for (var i in cardbookRepository.multilineFields) {
+				let myType = cardbookRepository.multilineFields[i];
+				if (aCard[myType][0]) {
+					aCard.fn = aCard[myType][0][0][0];
 					if (aCard.fn != "") {
 						return;
 					}
@@ -973,19 +976,19 @@ if ("undefined" == typeof(cardbookUtils)) {
 					wdw_cardEdition.displayLists(aCard);
 				}
 			} else {
-				var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-				for (var i in typesList) {
+				for (var i in cardbookRepository.multilineFields) {
+					let myType = cardbookRepository.multilineFields[i];
 					if (aReadOnly) {
-						if (aCard[typesList[i]].length > 0) {
-							cardbookTypes.constructStaticRows(aCard.dirPrefId, typesList[i], aCard[typesList[i]], aCard.version, aFollowLink);
+						if (aCard[myType].length > 0) {
+							cardbookTypes.constructStaticRows(aCard.dirPrefId, myType, aCard[myType], aCard.version, aFollowLink);
 						} else {
-							cardbookElementTools.deleteRowsAllTypes(typesList[i]);
+							cardbookElementTools.deleteRowsAllTypes(myType);
 						}
 					} else {
-						if (typesList[i] === "impp") {
-							cardbookTypes.loadIMPPs(aCard[typesList[i]]);
+						if (myType == "impp") {
+							cardbookTypes.loadIMPPs(aCard[myType]);
 						}
-						cardbookTypes.constructDynamicRows(typesList[i], aCard[typesList[i]], aCard.version);
+						cardbookTypes.constructDynamicRows(myType, aCard[myType], aCard.version);
 					}
 				}
 			}
@@ -1252,7 +1255,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 								}
 							} else {
 								if (aCard[myField][i][3].length != 0 && aCard[myField][i][2] != "") {
-									var myInputTypes = [ aCard[myField][i][3][0] ];
+									let found = false;
+									for (var j = 0; j < aCard[myField][i][3].length; j++) {
+										let tmpArray = aCard[myField][i][3][j].split(":");
+										if (tmpArray[0] == "X-ABLABEL") {
+											var myInputTypes = [ tmpArray[1] ];
+											found = true;
+											break;
+										}
+									}
+									if (!found) {
+										var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
+									}
 								} else {
 									var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
 								}

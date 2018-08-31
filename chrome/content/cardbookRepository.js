@@ -34,6 +34,8 @@ var cardbookRepository = {
 
 	dateFormats : ["YYYY-MM-DD", "YYYY.MM.DD", "YYYY/MM/DD", "YYYYMMDD", "DD-MM-YYYY", "DD.MM.YYYY", "DD/MM/YYYY", "DDMMYYYY", "MM-DD-YYYY", "MM.DD.YYYY", "MM/DD/YYYY", "MMDDYYYY"],
 
+	multilineFields : [ 'email', 'tel', 'adr', 'impp', 'url' ],
+	
 	defaultDisplayedColumns : "cardIcon,fn,email.0.all,tel.0.all,bday,rev",
 	defaultAutocompleteRestrictSearchFields : "firstname|lastname",
 	defaultFnFormula : "({{1}} |)({{2}} |)({{3}} |)({{4}} |)({{5}} |)({{6}} |)({{7}}|)",

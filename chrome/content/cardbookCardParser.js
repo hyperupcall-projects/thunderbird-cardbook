@@ -15,7 +15,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 
 		this._finish();
 	}
-	
+
 	cardbookCardParser.prototype = {
 		_init: function () {
 			this.dirPrefId = "";
@@ -26,7 +26,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 			this.deleted = false;
 			this.created = false;
 			this.isAList = false;
-	
+
 			this.lastname = "";
 			this.firstname = "";
 			this.othername = "";
@@ -64,16 +64,13 @@ if ("undefined" == typeof(cardbookCardParser)) {
 			this.impp = [];
 			this.others = [];
 			this.cbid = "";
-	
+
 			this.photo = {types: [], value: "", localURI: "", URI: "", extension: ""};
 			this.logo = {types: [], value: "", localURI: "", URI: "", extension: ""};
 			this.sound = {types: [], value: "", localURI: "", URI: "", extension: ""};
-	
+
 			this.kind = "";
 			this.member = [];
-	
-			this.pgname = "";
-			this.pg = {};
 		},
 
 		_finish: function () {
@@ -138,36 +135,6 @@ if ("undefined" == typeof(cardbookCardParser)) {
 			}
 		},
 	
-		addPgToField: function (aPgName, aPgValue) {
-			var aField = this.pg[aPgName][1];
-			if (this[aField] != null && this[aField] !== undefined && this[aField] != "") {
-				for (var i = 0; i < this[aField].length; i++) {
-					if (this[aField][i][2] == aPgName) {
-						this[aField][i][3] = [aPgValue];
-						return true;
-					}
-				}
-			}
-			return false;
-		},
-		
-		findPropertyGroup: function (aKey) {
-			if (aKey.indexOf(".") >= 0) {
-				var aArray = [];
-				aArray = aKey.split(".");
-				this.pgname = aArray[0];
-				if (aArray[1] !== "X-ABLABEL") {
-					if (!(this.pg[this.pgname] != null && this.pg[this.pgname] !== undefined && this.pg[this.pgname] != "")) {
-						this.pg[this.pgname] = [this.pgname, aArray[1].toLowerCase()];
-					}
-				}
-				return aArray[1];
-			} else {
-				this.pgname = "";
-				return aKey;
-			}
-		},
-	
 		_parseCard: function (vCardData, vSiteUrl, vEtag, vDirPrefId) {
 			this.dirPrefId = vDirPrefId;
 			
@@ -185,6 +152,11 @@ if ("undefined" == typeof(cardbookCardParser)) {
 							limit--;
 						}
 					}
+					
+					var myPGName = "";
+					var myPGField = "";
+					var myPGArray = [];
+					var myPGToBeParsed = {};
 					
 					for (var vCardDataArrayIndex = 0; vCardDataArrayIndex < vCardDataArray.length-1;) {
 						var localDelim1 = -1;
@@ -215,12 +187,33 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								vCardDataArrayHeaderOption = "";
 							}
 						}
-		
+
 						if ( vCardDataArrayIndex < vCardDataArray.length-1) {
 							vCardDataArrayIndex++;
 						}
-	
-						switch (this.findPropertyGroup(vCardDataArrayHeaderKey)) {
+
+						// property groups, example that should be parsed
+						// ITEM1.X-ABLABEL:eee
+						// ITEM1.ADR;TYPE=PREF:;;rue des angeliques;BORDEAUX;;33000;France
+						// item1.X-ABADR:fr
+						if (vCardDataArrayHeaderKey.indexOf(".") >= 0) {
+							myPGArray = vCardDataArrayHeaderKey.toUpperCase().split(".");
+							myPGName = myPGArray[0];
+							myPGField = myPGArray[1];
+							if (cardbookRepository.multilineFields.indexOf(myPGField.toLowerCase()) >= 0) {
+								vCardDataArrayHeaderKey = myPGField;
+							} else {
+								if (!(myPGToBeParsed[myPGName] != null && myPGToBeParsed[myPGName] !== undefined && myPGToBeParsed[myPGName] != "")) {
+									myPGToBeParsed[myPGName] = [];
+								}
+								myPGToBeParsed[myPGName].push(myPGField + ":" + vCardDataArrayTrailer);
+								continue;
+							}
+						} else {
+							myPGName = "";
+						}
+
+						switch (vCardDataArrayHeaderKey) {
 							case "BEGIN":
 								break;
 							case "END":
@@ -277,7 +270,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
 									vCardDataArrayTrailerArray = cardbookUtils.escapeString(vCardDataArrayTrailer).split(";");
 									vCardDataArrayTrailerArray = cardbookUtils.replaceArrayComma(vCardDataArrayTrailerArray);
-									this.adr.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), this.pgname, []]);
+									this.adr.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), myPGName, []]);
 								}
 								break;
 							case "TEL":
@@ -286,7 +279,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 									vCardDataArrayHeaderOptionArray = [];
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
 									vCardDataArrayTrailerArray = cardbookUtils.escapeString(vCardDataArrayTrailer).split(";");
-									this.tel.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), this.pgname, []]);
+									this.tel.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), myPGName, []]);
 								}
 								break;
 							case "EMAIL":
@@ -295,7 +288,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 									vCardDataArrayHeaderOptionArray = [];
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
 									vCardDataArrayTrailerArray = cardbookUtils.escapeString(vCardDataArrayTrailer).split(";");
-									this.email.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), this.pgname, []]);
+									this.email.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), myPGName, []]);
 								}
 								break;
 							case "TITLE":
@@ -339,7 +332,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 									vCardDataArrayHeaderOptionArray = [];
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
 									vCardDataArrayTrailerArray = cardbookUtils.escapeString(vCardDataArrayTrailer).split(";");
-									this.url.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), this.pgname, []]);
+									this.url.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), myPGName, []]);
 								}
 								break;
 							case "VERSION":
@@ -391,7 +384,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								if (vCardDataArrayTrailer != null && vCardDataArrayTrailer !== undefined && vCardDataArrayTrailer != "") {
 									vCardDataArrayTrailerArray = cardbookUtils.escapeString(vCardDataArrayTrailer).split(";");
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
-									this.impp.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), this.pgname, []]);
+									this.impp.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), myPGName, []]);
 								}
 								break;
 							case "X-THUNDERBIRD-ETAG":
@@ -413,15 +406,6 @@ if ("undefined" == typeof(cardbookCardParser)) {
 										break;
 								}
 								this.others.push(vCardDataArrayHeaderKey + ":" + vCardDataArrayTrailer);
-								break;
-							case "X-ABLABEL":
-								if (this.pg[this.pgname] != null && this.pg[this.pgname] !== undefined && this.pg[this.pgname] != "") {
-									if (!(this.addPgToField(this.pgname, vCardDataArrayTrailer))) {
-										this.others.push(vCardDataArrayHeaderKey + ":" + vCardDataArrayTrailer);
-									}
-								} else {
-									this.others.push(vCardDataArrayHeaderKey + ":" + vCardDataArrayTrailer);
-								}
 								break;
 							default:
 								if (vCardDataArrayHeaderKey != null && vCardDataArrayHeaderKey !== undefined && vCardDataArrayHeaderKey != "") {
@@ -445,7 +429,29 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								}
 						}
 					}
-		
+
+					// have to finish the PG parsing
+					for (var i in myPGToBeParsed) {
+						let myPGLocalName = i;
+						let found = false;
+						for (var j in cardbookRepository.multilineFields) {
+							if (found) {
+								break;
+							}
+							let myLocalField = cardbookRepository.multilineFields[j];
+							for (var k = 0; k < this[myLocalField].length; k++) {
+								if (this[myLocalField][k][2] == myPGLocalName) {
+									this[myLocalField][k][3] = JSON.parse(JSON.stringify(myPGToBeParsed[myPGLocalName]));
+									found = true;
+									break;
+								}
+							}
+						}
+						if (!found) {
+							this.others.push(myPGLocalName + "." + myPGToBeParsed[myPGLocalName]);
+						}
+					}
+								
 					cardbookUtils.setCalculatedFieldsWithoutRev(this);
 					
 					if (vSiteUrl != null && vSiteUrl !== undefined && vSiteUrl != "") {

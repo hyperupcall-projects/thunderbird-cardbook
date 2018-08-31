@@ -15,12 +15,19 @@ if ("undefined" == typeof(cardbookPrint)) {
 			myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aInputTypes);
 			var myDisplayedTypes = [];
 			if (aPgType.length != 0 && aPgName != "") {
-				myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(aType, aDirPrefId, aPgType));
-			} else {
-				var myCheckedArrayTypes = [];
-				for (var j = 0; j < myInputTypes.length; j++) {
-					myCheckedArrayTypes.push(myInputTypes[j]);
+				let found = false;
+				for (var j = 0; j < aPgType.length; j++) {
+					let tmpArray = aPgType[j].split(":");
+					if (tmpArray[0] == "X-ABLABEL") {
+						myDisplayedTypes.push(tmpArray[1]);
+						found = true;
+						break;
+					}
 				}
+				if (!found) {
+					myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(aType, aDirPrefId, myInputTypes));
+				}
+			} else {
 				myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(aType, aDirPrefId, myInputTypes));
 			}
 			if (aType == "impp") {

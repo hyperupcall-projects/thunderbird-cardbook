@@ -113,7 +113,7 @@ if ("undefined" == typeof(cardbookDirTreeUtils)) {
 			if (document.getElementById('accountsOrCatsTreeMenulist')) {
 				var accountsShown = document.getElementById('accountsOrCatsTreeMenulist').selectedItem.value;
 			} else {
-				var accountsShown = "all";
+				var accountsShown = cardbookPreferences.getStringPref("extensions.cardbook.accountsShown");
 			}
 			var enabledColumn = document.getElementById('accountEnabled');
 			var typeColumn = document.getElementById('accountTypeCheckbox');

@@ -56,6 +56,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		if (toolbox) {
 			toolbox.customizeDone = function(aEvent) {
 				MailToolboxCustomizeDone(aEvent, "CustomizeCardBookToolbar");
+				wdw_cardbook.setAccountsTreeMenulist();
 			};
 			toolbox.setAttribute('toolbarHighlight','true');
 		}
@@ -187,9 +188,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		clearCard: function () {
 			cardbookUtils.clearCard();
-			var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-			for (var i in typesList) {
-				cardbookElementTools.deleteRowsAllTypes(typesList[i]);
+			for (var i in cardbookRepository.multilineFields) {
+				let myType = cardbookRepository.multilineFields[i];
+				cardbookElementTools.deleteRowsAllTypes(myType);
 			}
 			document.getElementById('categoriesclassicalTextBox').value = "";
 			document.getElementById('categoriesmodernTextBox').value = "";
@@ -482,6 +483,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var askUser = false;
 				var dataLength = listOfSelectedCard.length;
 				for (var i = 0; i < dataLength; i++) {
+					listOfFileToRewrite.push(listOfSelectedCard[i].dirPrefId);
 					if (i == dataLength - 1) {
 						cardbookSynchronization.importCard(listOfSelectedCard[i], listOfSelectedCard[i].dirPrefId, askUser, "cardbook.cardAddedDirect");
 					} else {

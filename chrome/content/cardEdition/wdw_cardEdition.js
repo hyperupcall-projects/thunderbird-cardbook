@@ -837,9 +837,9 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 		clearCard: function () {
 			cardbookUtils.clearCard();
-			var typesList = [ 'email', 'tel', 'impp', 'url', 'adr' ];
-			for (var i in typesList) {
-				cardbookElementTools.deleteRows(typesList[i] + 'Groupbox');
+			for (var i in cardbookRepository.multilineFields) {
+				let myType = cardbookRepository.multilineFields[i];
+				cardbookElementTools.deleteRows(myType + 'Groupbox');
 			}
 			wdw_cardEdition.loadCategories([]);
 		},
@@ -1210,7 +1210,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				aCard[typesList[i]] = cardbookTypes.getAllTypes(typesList[i], true);
 			}
 			aCard.impp = cardbookTypes.getIMPPTypes();
-			cardbookTypes.rebuildAllPGs(aCard);
 			
 			var othersTemp1 = [];
 			for (var i in cardbookRepository.customFields) {
@@ -1230,6 +1229,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				othersTemp3 = othersTemp2.split(re);
 			}
 			aCard.others = othersTemp1.concat(othersTemp3);
+			cardbookTypes.rebuildAllPGs(aCard);
 
 			// trying desesperately to find a Fn
 			if (aCard.fn == "") {

@@ -194,7 +194,7 @@
 									<hbox flex="1" align="center">
 										<label id="bdayLabel" value="&bdayLabel;" control="bdayTextBox" class="header"/>
 										<spacer flex="1"/>
-										<button id="bdayCardbookCalendar" class="small-button" label="📅" tooltiptext="&cardbookCalendarButtonTooltip;" oncommand="wdw_cardEdition.openCalendarPanel('bday');"/>
+										<button id="bdayCardbookCalendar" class="small-button" label="&#x1f4c5;" tooltiptext="&cardbookCalendarButtonTooltip;" oncommand="wdw_cardEdition.openCalendarPanel('bday');"/>
 										<panel id="bdayLightningPanel">
 											<minimonth id="bdayMinimonth" flex="1" onchange="wdw_cardEdition.validateCalendarPanel(this.value, 'bday');"/>
 										</panel>
@@ -419,7 +419,7 @@
 			<tabpanel orient="vertical" style="overflow:auto">
 				<vbox id="noteGroupbox" flex="1">
 					<hbox>
-						<button id="noteCardbookCalendar" class="small-button" label="📅" tooltiptext="&cardbookCalendarButtonTooltip;" oncommand="wdw_cardEdition.openCalendarPanel('note');"/>
+						<button id="noteCardbookCalendar" class="small-button" label="&#x1f4c5;" tooltiptext="&cardbookCalendarButtonTooltip;" oncommand="wdw_cardEdition.openCalendarPanel('note');"/>
 						<panel id="noteLightningPanel">
 							<vbox>
 								<hbox align="center">
