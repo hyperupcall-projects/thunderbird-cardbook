@@ -29,6 +29,7 @@ locale   cardbook ko    chrome/locale/ko/
 locale   cardbook lt    chrome/locale/lt/
 locale   cardbook nl    chrome/locale/nl/
 locale   cardbook pl    chrome/locale/pl/
+locale   cardbook pt-BR chrome/locale/pt-BR/
 locale   cardbook pt-PT chrome/locale/pt-PT/
 locale   cardbook ro    chrome/locale/ro/
 locale   cardbook ru    chrome/locale/ru/
