@@ -123,8 +123,8 @@
 <!ENTITY typesCategoryAppleAccesskey "p">
 <!ENTITY typesCategoryYahooLabel "Yahoo!">
 <!ENTITY typesCategoryYahooAccesskey "Y">
-<!ENTITY typesCategoryOthersLabel "??Other??">
-<!ENTITY typesCategoryOthersAccesskey "O">
+<!ENTITY typesCategoryOthersLabel "Outro">
+<!ENTITY typesCategoryOthersAccesskey "t">
 <!ENTITY typesGroupboxLabel "Tipos">
 <!ENTITY typesCategoryAdrLabel "Endereços">
 <!ENTITY typesCategoryAdrAccesskey "o">
