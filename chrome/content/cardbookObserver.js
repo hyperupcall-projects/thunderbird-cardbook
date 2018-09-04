@@ -330,7 +330,7 @@ if ("undefined" == typeof(cardBookObserver)) {
 			observer.observe(document.getElementById("cardsTreecols"), {
 				attributes: true,
 				subtree: true,
-				attributeFilter: ["hidden", "ordinal"]
+				attributeFilter: ["hidden", "ordinal", "width"]
 			});
 		}
 	};

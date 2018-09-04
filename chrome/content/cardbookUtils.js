@@ -92,6 +92,26 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return cardbookUtils.cleanArray(myAdrResultArray).join("\n");
 		},
 
+		getLang: function() {
+			try {
+				// Thunderbird 52
+				let myLang = Services.prefs.getComplexValue("general.useragent.locale", Components.interfaces.nsIPrefLocalizedString).data;
+				if (myLang != "") {
+					return myLang;
+				}
+			}
+			catch(e) {}
+			try {
+				// Thunderbird 60
+				let myLangArray = Services.prefs.getComplexValue("intl.accept_languages", Components.interfaces.nsIPrefLocalizedString).data.split(',');
+				if (myLangArray[0] != "") {
+					return myLangArray[0];
+				}
+			}
+			catch(e) {}
+			return "en-US";
+		},
+
 		getCardRegion: function (aCard) {
 			var i = 0;
 			while (true) {
@@ -117,7 +137,17 @@ if ("undefined" == typeof(cardbookUtils)) {
 					}
 					i++;
 				} else {
-					return cardbookPreferences.getStringPref("browser.search.region");
+					var myDefaultRegion = cardbookPreferences.getStringPref("browser.search.region");
+					if (myDefaultRegion != "") {
+						return myDefaultRegion;
+					} else {
+						var myLangArray = cardbookUtils.getLang().toUpperCase().split('-');
+						if (myLangArray[1] && myLangArray[1] != "") {
+							return myLangArray[1];
+						} else {
+							return myLangArray[0];
+						}
+					}
 				}
 			}
 		},
@@ -2882,7 +2912,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 				// We only care about treecols.  The splitters do not need to be marked
 				//  hidden or un-hidden.
 				if (colChild.tagName == "treecol") {
-					var myIndex = aColumnStatesArray.indexOf(colChild.id);
+					var myIndex = -1;
+					var myWidth = -1;
+					for (let j = 0; j < aColumnStatesArray.length; j++) {
+						var myColumnArray = aColumnStatesArray[j].split(":");
+						if (colChild.id == myColumnArray[0]) {
+							myIndex = j;
+							if (myColumnArray[1] && myColumnArray[1] != "") {
+								myWidth = myColumnArray[1];
+							}
+							break;
+						}
+					}
 					if (myIndex != -1) {
 						var myShownOrdinal = 1 + 2 * myIndex;
 						if (colChild.getAttribute("ordinal") != myShownOrdinal) {
@@ -2890,6 +2931,9 @@ if ("undefined" == typeof(cardbookUtils)) {
 						}
 						if (colChild.getAttribute("hidden") == "true") {
 							colChild.removeAttribute("hidden");
+						}
+						if (myWidth != -1) {
+							colChild.setAttribute("width", myWidth);
 						}
 					} else {
 						if (colChild.getAttribute("ordinal") != myHiddenOrdinal) {
@@ -2914,7 +2958,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 					continue;
 				}
 				if (colChild.getAttribute("hidden") != "true") {
-					columnStates.push([colChild.id, colChild.getAttribute("ordinal")]);
+					columnStates.push([colChild.id + ":" + colChild.getAttribute("width"), colChild.getAttribute("ordinal")]);
 				}
 			}
 			columnStates = cardbookUtils.sortArrayByNumber(columnStates,1,1);

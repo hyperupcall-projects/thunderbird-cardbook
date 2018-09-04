@@ -94,7 +94,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "30.8");
+			prefs.setCharPref("addonVersion", "30.9");
 			
 			// not UI accessible prefs
 			prefs.setBoolPref("convertOldCustomTypes", false);
@@ -121,7 +121,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 				// setting addonVersion, userAgent and prodid
 				cardbookRepository.addonVersion = cardbookPreferences.getStringPref("extensions.cardbook.addonVersion");
 				cardbookRepository.userAgent = "Thunderbird CardBook/" + cardbookRepository.addonVersion;
-				cardbookRepository.prodid = "-//Thunderbird.net/NONSGML Thunderbird CardBook V"+ cardbookRepository.addonVersion + "//EN";
+				cardbookRepository.prodid = "-//Thunderbird.net/NONSGML Thunderbird CardBook V"+ cardbookRepository.addonVersion + "//" + cardbookUtils.getLang().toUpperCase();
 
 				// setting autocompleteRestrictSearch and autocompleteRestrictSearchFields
 				cardbookRepository.autocompleteRestrictSearch = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteRestrictSearch");
@@ -161,6 +161,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 	};
 
 	var loader = Services.scriptloader;
+	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
 	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
 
 	// need to launch it a bit later

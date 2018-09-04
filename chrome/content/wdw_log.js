@@ -35,7 +35,7 @@ if ("undefined" == typeof(wdw_cardbooklog)) {
 			} else {
 				cardbookRepository.statusInformation.push([wdw_cardbooklog.getTime() + " : " + aLogLine, "Normal"]);
 			}
-			// Services.console.logStringMessage(wdw_cardbooklog.getTime() + " : " + aLogLine);
+			// Services.console.logStringMessage(wdw_cardbooklog.getTime() + " : " + aLogLine.toSource());
 		},
 
 		updateStatusProgressInformationWithDebug1: function(aLogLine, aResponse) {
