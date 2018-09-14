@@ -10,6 +10,27 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 		
 		initialDateFormat: "",
 
+		convertVCards: function () {
+			let myCardList = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards));
+			let myTargetVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
+			for (let i = 0; i < myCardList.length; i++) {
+				let myCard = myCardList[i];
+				if (myCard.version == myTargetVersion) {
+					continue;
+				}
+
+				let myTempCard = new cardbookCardParser();
+				cardbookUtils.cloneCard(myCard, myTempCard);
+
+				cardbookUtils.convertVCard(myTempCard, myTargetVersion);
+
+				cardbookRepository.saveCard(myCard, myTempCard, "cardbook.cardAddedDirect");
+			}
+			cardbookRepository.writePossibleCustomFields();
+			cardbookRepository.reWriteFiles([window.arguments[0].dirPrefId]);
+			document.getElementById("convertVCardsLabel").setAttribute('hidden', 'true');
+		},
+		
 		getAllTypesByType: function (aType) {
 			try {
 				var count = {};
@@ -38,8 +59,8 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 						}
 					} else {
 						try {
-							var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-							var translated = strBundle.GetStringFromName("types." + aType.toLowerCase() + "." + finalResult[i].toLowerCase());
+							var strBundle = document.getElementById("cardbook-strings");
+							var translated = strBundle.getString("types." + aType.toLowerCase() + "." + finalResult[i].toLowerCase());
 							if (translated != null && translated !== undefined && translated != "") {
 								finalResult1.push([finalResult[i], translated]);
 							} else {
@@ -217,6 +238,20 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			}
 			
 			wdw_addressbooksEdit.loadFnFormula();
+			wdw_addressbooksEdit.searchForWrongCards();
+		},
+
+		searchForWrongCards: function () {
+			Services.tm.currentThread.dispatch({ run: function() {
+				let myVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
+				for (let i = 0; i < cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards.length; i++) {
+					let myCard = cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards[i];
+					if (myCard.version != myVersion) {
+						document.getElementById("convertVCardsLabel").removeAttribute('hidden');
+						break;
+					}
+				}
+			}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 		},
 
 		save: function () {

@@ -89,6 +89,8 @@
 								<row align="center">
 									<label value="&vCardVersionLabel;" control="vCardVersionTextBox" class="header"/>
 									<textbox id="vCardVersionTextBox" disabled="true"/>
+									<button id="convertVCardsLabel" label="&convertVCardsLabel;" accesskey="&convertVCardsAccesskey;"
+										tooltiptext="&convertVCardsTooltip;" hidden="true" oncommand="wdw_addressbooksEdit.convertVCards();"/>
 								</row>
 							</rows>
 						</grid>

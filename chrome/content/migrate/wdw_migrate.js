@@ -10,61 +10,28 @@ if ("undefined" == typeof(wdw_migrate)) {
 
 	var wdw_migrate = {
 		
-		customMap : { "X-CUSTOM1": {add: false, number:"1"}, "X-CUSTOM2": {add: false, number:"2"}, "X-CUSTOM3": {add: false, number:"3"}, "X-CUSTOM4": {add: false, number:"4"} },
 		allLists : {},
-
-		writeCustomToPreference: function () {
-			var myType = 'pers';
-			result = cardbookRepository.customFields[myType];
-			var myCount = result.length;
-			for (var myCode in wdw_migrate.customMap) {
-				if (wdw_migrate.customMap[myCode].add) {
-					var found = false
-					for (var j = 0; j < result.length; j++) {
-						if (result[j][0] == myCode) {
-							found = true;
-							break;
-						}
-					}
-					if (!found) {
-						cardbookPreferences.setCustomFields(myType, myCount, myCode + ":" + wdw_migrate.customMap[myCode].label);
-						myCount++;
-					}
-				}
-			}
-			cardbookRepository.loadCustoms();
-		},
 
 		translateStandardCards: function (aDirPrefIdTarget, aDirPrefIdTargetName, aABCard, aVersion, aDateFormat, aMode) {
 			try {
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 				var myCard = new cardbookCardParser();
 				myCard.dirPrefId = aDirPrefIdTarget;
 				myCard.version = aVersion;
 				var myMap = [ ["FirstName", "firstname"], ["LastName", "lastname"], ["DisplayName", "fn"], ["NickName", "nickname"], ["JobTitle", "title"], ["Notes", "note"] ];
-				for (var i = 0; i < myMap.length; i++) {
+				for (let i = 0; i < myMap.length; i++) {
 					var myMapData = aABCard.getProperty(myMap[i][0],"");
 					myCard[myMap[i][1]] = myMapData;
 				}
-				for (var myCode in wdw_migrate.customMap) {
-					var myMapData = aABCard.getProperty("Custom" + wdw_migrate.customMap[myCode].number,"");
+				let listOfChangedFields = [ ["Custom1", "X-CUSTOM1"], ["Custom2", "X-CUSTOM2"], ["Custom3", "X-CUSTOM3"], ["Custom4", "X-CUSTOM4"],
+											["PhoneticFirstName", "X-PHONETIC-FIRST-NAME"], ["PhoneticLastName", "X-PHONETIC-LAST-NAME"] ];
+				for (let i = 0; i < listOfChangedFields.length; i++) {
+					let myField = listOfChangedFields[i][0];
+					let myNewField = listOfChangedFields[i][1];
+					var myMapData = aABCard.getProperty(myField ,"");
 					if (myMapData != "") {
-						myCard.others.push(myCode + ":" + myMapData);
-						if (!wdw_migrate.customMap[myCode].add) {
-							wdw_migrate.customMap[myCode].add = true;
-							wdw_migrate.customMap[myCode].label = strBundle.GetStringFromName("customLabel") + wdw_migrate.customMap[myCode].number;
-						}
-					}
-				}
-				var myMapForCustom = [ ["PhoneticFirstName", "X-PHONETIC-FIRST-NAME"], ["PhoneticLastName", "X-PHONETIC-LAST-NAME"] ];
-				for (var i = 0; i < myMapForCustom.length; i++) {
-					var myMapData = aABCard.getProperty(myMapForCustom[i][0],"");
-					if (myMapData != "") {
-						myCard.others.push(myMapForCustom[i][1] + ":" + myMapData);
-						if (!wdw_migrate.customMap[myMapForCustom[i][1]]) {
-							wdw_migrate.customMap[myMapForCustom[i][1]] = {}
-							wdw_migrate.customMap[myMapForCustom[i][1]].add = true;
-							wdw_migrate.customMap[myMapForCustom[i][1]].label = strBundle.GetStringFromName(myMapForCustom[i][0] + "Label");
+						myCard.others.push(myNewField + ":" + myMapData);
+						if (!cardbookRepository.possibleCustomFields[myNewField].add && !cardbookRepository.possibleCustomFields[myNewField].added) {
+							cardbookRepository.possibleCustomFields[myNewField].add = true;
 						}
 					}
 				}
@@ -217,10 +184,10 @@ if ("undefined" == typeof(wdw_migrate)) {
 								try {
 									// within a standard list all members are simple cards… weird…
 									if ((myName == myEmail) && wdw_migrate.allLists[myName] && wdw_migrate.allLists[myName].solved) {
-										myTargetMembers.push(["urn:uuid:" + wdw_migrate.allLists[myName].uid, myName]);
+										myTargetMembers.push("urn:uuid:" + wdw_migrate.allLists[myName].uid);
 									} else if (cardbookRepository.cardbookCardEmails[aDirPrefIdTarget][myLowerEmail]) {
 										var myTargetCard = cardbookRepository.cardbookCardEmails[aDirPrefIdTarget][myLowerEmail][0];
-										myTargetMembers.push(["urn:uuid:" + myTargetCard.uid, myTargetCard.fn]);
+										myTargetMembers.push("urn:uuid:" + myTargetCard.uid);
 									}
 								}
 								catch (e) {}
@@ -313,7 +280,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				}
 			}
 			cardbookMailPopularity.writeMailPopularity();
-			wdw_migrate.writeCustomToPreference();
+			cardbookRepository.writePossibleCustomFields();
 			cardbookRepository.cardbookDirResponse[aDirPrefIdTarget]++;
 		}
 		

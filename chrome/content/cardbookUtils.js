@@ -865,16 +865,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 
 		parseLists: function(aCard, aMemberLines, aKindValue) {
 			if (aCard.version == "4.0") {
-				aCard.member = [];
-				for (var i = 0; i < aMemberLines.length; i++) {
-					if (i === 0) {
-						if (aKindValue != null && aKindValue !== undefined && aKindValue != "") {
-							aCard.kind = aKindValue;
-						} else {
-							aCard.kind = "group";
-						}
-					}
-					aCard.member.push(aMemberLines[i][0]);
+				aCard.member = JSON.parse(JSON.stringify(aMemberLines));
+				if (aKindValue != null && aKindValue !== undefined && aKindValue != "") {
+					aCard.kind = aKindValue;
+				} else {
+					aCard.kind = "group";
 				}
 			} else if (aCard.version == "3.0") {
 				var kindCustom = cardbookPreferences.getStringPref("extensions.cardbook.kindCustom");
@@ -899,7 +894,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 							aCard.others.push(kindCustom + ":group");
 						}
 					}
-					aCard.others.push(memberCustom + ":" + aMemberLines[i][0]);
+					aCard.others.push(memberCustom + ":" + aMemberLines[i]);
 				}
 			}
 		},
@@ -1197,6 +1192,65 @@ if ("undefined" == typeof(cardbookUtils)) {
 			cardbookUtils.updateRev(aCard);
 		},
 
+		convertVCard: function (aCard, aTargetVersion) {
+			let listOfChangedFields = [ [ 'birthplace', 'X-BIRTHPLACE' ], [ 'anniversary', 'X-ANNIVERSARY' ], [ 'deathdate', 'X-DEATHDATE' ], [ 'deathplace', 'X-DEATHPLACE' ],
+										[ 'gender', 'X-GENDER' ] ];
+
+			// basic fields
+			aCard.version = aTargetVersion;
+			for (let j = 0; j < listOfChangedFields.length; j++) {
+				let myField = listOfChangedFields[j][0];
+				let myNewField = listOfChangedFields[j][1];
+				if (aTargetVersion == "3.0") {
+					if (aCard[myField] != "") {
+						aCard.others.push(myNewField + ":" + aCard[myField]);
+						if (!cardbookRepository.possibleCustomFields[myNewField].add && !cardbookRepository.possibleCustomFields[myNewField].added) {
+							cardbookRepository.possibleCustomFields[myNewField].add = true;
+						}
+						aCard[myField] = "";
+					}
+				} else if (aTargetVersion == "4.0") {
+					for (let k = 0; k < aCard.others.length; k++) {
+						if (aCard.others[k].startsWith(myNewField + ":")) {
+							let myFieldRegExp = new RegExp("^" + myNewField + ":");
+							aCard[myField] = aCard.others[k].replace(myFieldRegExp, "");
+							aCard.others.splice(k,1);
+							break;
+						}
+					}
+				}
+			}
+
+			// lists
+			let kindCustom = cardbookPreferences.getStringPref("extensions.cardbook.kindCustom");
+			let memberCustom = cardbookPreferences.getStringPref("extensions.cardbook.memberCustom");
+			if (aCard.isAList) {
+				if (aTargetVersion == "3.0") {
+					cardbookUtils.parseLists(aCard, aCard.member, aCard.kind);
+					aCard.member = "";
+					aCard.kind = "";
+				} else if (aTargetVersion == "4.0") {
+					let myMembers = [];
+					let myGroup = "";
+					for (let j = 0; j < aCard.others.length; j++) {
+						if (aCard.others[j].startsWith(memberCustom + ":")) {
+							let myFieldRegExp = new RegExp("^" + memberCustom + ":");
+							myMembers.push(aCard.others[j].replace(myFieldRegExp, ""));
+							aCard.others.splice(j,1);
+							j--;
+						} else if (aCard.others[j].startsWith(kindCustom + ":")) {
+							let myFieldRegExp = new RegExp("^" + kindCustom + ":");
+							myGroup = aCard.others[j].replace(myFieldRegExp, "");
+							aCard.others.splice(j,1);
+							j--;
+						}
+					}
+					cardbookUtils.parseLists(aCard, myMembers, myGroup);
+				}
+			}
+			cardbookUtils.setCalculatedFields(aCard);
+		},
+		
 		cloneCard: function(sourceCard, targetCard) {
 			targetCard.dirPrefId = sourceCard.dirPrefId;
 			targetCard.cardurl = sourceCard.cardurl;

@@ -539,7 +539,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		generateFn: function (aAccountId) {
 			try {
-				var myCards = cardbookRepository.cardbookDisplayCards[aAccountId].cards;
+				var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aAccountId].cards));
 				for (var i = 0; i < myCards.length; i++) {
 					var myCard = myCards[i];
 					var myOutCard = new cardbookCardParser();
@@ -2153,7 +2153,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					} else {
 						var myDirPrefIdName = cardbookPreferences.getName(aDirPrefId);
 						
-						var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards;
+						var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards));
 						for (var i = 0; i < myCards.length; i++) {
 							var myCard = myCards[i];
 							// as it is possible to rename a category from a virtual folder
@@ -2200,7 +2200,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
 					var myDirPrefIdName = cardbookPreferences.getName(aDirPrefId);
 					
-					var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards;
+					var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards));
 					for (var i = 0; i < myCards.length; i++) {
 						var myCard = myCards[i];
 						// as it is possible to remove a category from a virtual folder
@@ -2239,7 +2239,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					return;
 				}
 
-				var myCards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards;
+				var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards));
 				var myDirPrefIds = {}
 				for (var i = 0; i < myCards.length; i++) {
 					var myCard = myCards[i];
@@ -2258,7 +2258,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						myDirPrefIds[myCard.dirPrefId].list = myNewList;
 						myDirPrefIds[myCard.dirPrefId].members = [];
 					}
-					myDirPrefIds[myCard.dirPrefId].members.push(["urn:uuid:" + myCard.uid]);
+					myDirPrefIds[myCard.dirPrefId].members.push("urn:uuid:" + myCard.uid);
 
 					var myOutCard = new cardbookCardParser();
 					cardbookUtils.cloneCard(myCard, myOutCard);
@@ -3029,8 +3029,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			
 			// for search mode the reselection is done inside their functions
 			if (cardbookRepository.cardbookSearchMode !== "SEARCH" && mySyncCondition) {
+				wdw_cardbook.clearCard();
 				wdw_cardbook.sortCardsTreeCol();
-	
+
 				// select cards back
 				if (listOfSelectedCard.length == 1) {
 					var myTree = document.getElementById('cardsTree');

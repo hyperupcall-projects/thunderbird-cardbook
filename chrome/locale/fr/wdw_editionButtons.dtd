@@ -22,3 +22,6 @@
 <!ENTITY loadTemplateAccesskey "m">
 <!ENTITY saveTemplateLabel "Sauver le modèle">
 <!ENTITY saveTemplateAccesskey "o">
+<!ENTITY convertVCardsLabel "Convertir les vCards">
+<!ENTITY convertVCardsTooltip "La version de la vCard de certains contacts est différente de celle du carnet d'adresses, ce bouton permet de convertir ces contacts">
+<!ENTITY convertVCardsAccesskey "C">

@@ -2486,6 +2486,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				var myNullCard = new cardbookCardParser();
 				cardbookUtils.cloneCard(aCard, aNewCard);
 				aNewCard.dirPrefId = myTargetPrefId;
+
+				// conversion ?
+				let myVersion = cardbookPreferences.getVCardVersion(myTargetPrefId);
+				if (aNewCard.version != myVersion) {
+					cardbookUtils.convertVCard(aNewCard, myVersion);
+					cardbookRepository.writePossibleCustomFields();
+				}
+				
 				var mySepPosition = aTarget.indexOf("::",0);
 				if (mySepPosition != -1) {
 					var myCategory = aTarget.substr(mySepPosition+2,aTarget.length);

@@ -38,7 +38,7 @@ if ("undefined" == typeof(ovl_collected)) {
 				}
 			} else {
 				// if the contact is already registered, let's have a look if it's not possible to collect some informations
-				if (cardbookRepository.isEmailRegistered(aEmail)) {
+				if (cardbookRepository.isEmailRegistered(aEmail) && aDisplayName) {
 					var myCard = cardbookUtils.getCardFromEmail(aEmail);
 					if (myCard.fn.toLowerCase() == aEmail.toLowerCase() && aDisplayName.toLowerCase() != aEmail.toLowerCase()) {
 						var myNewCard = new cardbookCardParser();

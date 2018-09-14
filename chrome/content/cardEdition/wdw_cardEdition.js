@@ -1248,9 +1248,9 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				var myMembers = [];
 				for (var i = 0; i < wdw_cardEdition.cardbookeditlists.addedCards.length; i++) {
 					if (wdw_cardEdition.cardbookeditlists.addedCards[i][5] == "EMAIL") {
-						myMembers.push(["mailto:" + wdw_cardEdition.cardbookeditlists.addedCards[i][1]]);
+						myMembers.push("mailto:" + wdw_cardEdition.cardbookeditlists.addedCards[i][1]);
 					} else {
-						myMembers.push(["urn:uuid:" + wdw_cardEdition.cardbookeditlists.addedCards[i][0]]);
+						myMembers.push("urn:uuid:" + wdw_cardEdition.cardbookeditlists.addedCards[i][0]);
 					}
 				}
 				cardbookUtils.parseLists(aCard, myMembers, document.getElementById('kindTextBox').value.trim());

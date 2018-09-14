@@ -46,6 +46,10 @@ var cardbookRepository = {
 	typesSeed : {"adr": ["HOME", "WORK"], "email": ["HOME", "WORK"], "impp": ["HOME", "WORK"], "tel": ["CELL", "FAX", "HOME","WORK"], "url": ["HOME", "WORK"],
 					"gender": ["F", "M", "N", "O", "U"]},
 
+	possibleCustomFields : { "X-CUSTOM1": {add: false}, "X-CUSTOM2": {add: false}, "X-CUSTOM3": {add: false}, "X-CUSTOM4": {add: false},
+							"X-PHONETIC-FIRST-NAME": {add: false}, "X-PHONETIC-LAST-NAME": {add: false}, "X-BIRTHPLACE": {add: false},
+							"X-ANNIVERSARY": {add: false}, "X-DEATHDATE": {add: false}, "X-DEATHPLACE": {add: false}, "X-GENDER": {add: false} },
+					
 	cardbookGenderLookup : { "F": "", "M": "", "N": "", "O": "", "U": "" },
 	cardbookCoreTypes : { "GOOGLE": { "adr" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
 										"email" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
@@ -281,8 +285,36 @@ var cardbookRepository = {
 		}
 		cardbookRepository.customFields = {};
 		cardbookRepository.customFields = cardbookPreferences.getAllCustomFields();
+		cardbookRepository.loadPossibleCustomFields();
 	},
-		
+
+    loadPossibleCustomFields: function () {
+		let strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
+		for (let myCode in cardbookRepository.possibleCustomFields) {
+			cardbookRepository.possibleCustomFields[myCode].label = strBundle.GetStringFromName(myCode.replace(/^X-/, "").replace(/-/g, "").toLowerCase() + "Label");
+			let found = false;
+			for (let j = 0; j < cardbookRepository.customFields.pers.length; j++) {
+				if (cardbookRepository.customFields.pers[j][0] == myCode) {
+					found = true;
+					break;
+				}
+			}
+			cardbookRepository.possibleCustomFields[myCode].added = found;
+		}
+	},
+
+	writePossibleCustomFields: function () {
+		let myCount = cardbookRepository.customFields.pers.length;
+		for (let myCode in cardbookRepository.possibleCustomFields) {
+			if (cardbookRepository.possibleCustomFields[myCode].add && !cardbookRepository.possibleCustomFields[myCode].added) {
+				cardbookPreferences.setCustomFields('pers', myCount, myCode + ":" + cardbookRepository.possibleCustomFields[myCode].label);
+				cardbookRepository.possibleCustomFields[myCode].added = true;
+				myCount++;
+			}
+		}
+		cardbookRepository.loadCustoms();
+	},
+
     setCollected: function () {
 		try {
 			// for file opened with version <= 18.7
@@ -1446,7 +1478,6 @@ var cardbookRepository = {
 				var myDirPrefIdName = cardbookPreferences.getName(aCard.dirPrefId);
 				var myDirPrefIdType = cardbookPreferences.getType(aCard.dirPrefId);
 				if (myDirPrefIdType === "FILE") {
-					listOfFileToRewrite.push(aCard.dirPrefId);
 					cardbookRepository.removeCardFromRepository(aCard, false);
 				} else if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookRepository.removeCardFromRepository(aCard, true);
@@ -1511,10 +1542,12 @@ var cardbookRepository = {
 	},
 
 	reWriteFiles: function (aListOfFiles) {
-		var listOfFilesToRewrite = cardbookRepository.arrayUnique(aListOfFiles);
+		let listOfFilesToRewrite = cardbookRepository.arrayUnique(aListOfFiles);
 		for (var i = 0; i < listOfFilesToRewrite.length; i++) {
 			if (cardbookPreferences.getType(listOfFilesToRewrite[i]) === "FILE" && !cardbookPreferences.getReadOnly(listOfFilesToRewrite[i])) {
-				cardbookSynchronization.writeCardsToFile(cardbookPreferences.getUrl(listOfFilesToRewrite[i]), cardbookRepository.cardbookDisplayCards[listOfFilesToRewrite[i]].cards, true);
+				let myArray = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[listOfFilesToRewrite[i]].cards));
+				myArray = cardbookUtils.sortCardsTreeArrayByString(myArray, "uid", 1);
+				cardbookSynchronization.writeCardsToFile(cardbookPreferences.getUrl(listOfFilesToRewrite[i]), myArray, true);
 			}
 		}
 	},
