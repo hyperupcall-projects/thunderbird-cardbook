@@ -260,11 +260,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 		
 		getName: function (aCard) {
-			var result = "";
 			if (aCard.isAList || cardbookRepository.showNameAs == "DSP") {
 				return aCard.fn;
 			}
 			if (aCard.lastname != "" && aCard.firstname != "") {
+				let result = "";
 				if (cardbookRepository.showNameAs == "LF") {
 					result = aCard.lastname + " " + aCard.firstname;
 				} else if (cardbookRepository.showNameAs == "FL") {

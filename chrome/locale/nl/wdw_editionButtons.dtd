@@ -22,6 +22,6 @@
 <!ENTITY loadTemplateAccesskey "e">
 <!ENTITY saveTemplateLabel "Bewaar sjabloon">
 <!ENTITY saveTemplateAccesskey "B">
-<!ENTITY convertVCardsLabel "??Convert vCards??">
-<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these contacts??">
+<!ENTITY convertVCardsLabel "Converteren van vCard-versie">
+<!ENTITY convertVCardsTooltip "De vCard-versie van sommige contactpersonen wijkt af van de versie van je adresboek. Met deze knop kun je die contacten converteren.">
 <!ENTITY convertVCardsAccesskey "C">

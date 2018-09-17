@@ -3022,7 +3022,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			// no need to refresh cards for others syncing dirprefid
 			if (aParams && aParams.search(/^syncaccountid:/) != -1) {
 				var mySyncAccountId = aParams.replace(/^syncaccountid:/, "");
-				var mySyncCondition = (mySyncAccountId == myAccountId || cardbookRepository.cardbookComplexSearchMode == "SEARCH");
+				var mySyncCondition = (myAccountId.startsWith(mySyncAccountId) || cardbookRepository.cardbookComplexSearchMode == "SEARCH");
 			} else {
 				var mySyncCondition = true;
 			}

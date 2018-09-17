@@ -61,7 +61,14 @@ if ("undefined" == typeof(ovl_synchro)) {
 			
 			prefs.setCharPref("localizeEngine", "OpenStreetMap");
 			prefs.setCharPref("localizeTarget", "out");
-			prefs.setCharPref("showNameAs", "LF");
+			var lastnamefirst = Services.prefs.getIntPref("mail.addr_book.lastnamefirst");
+			if (lastnamefirst == 0) {
+				prefs.setCharPref("showNameAs", "DSP");
+			} else if (lastnamefirst == 1) {
+				prefs.setCharPref("showNameAs", "LFCOMMA");
+			} else if (lastnamefirst == 2) {
+				prefs.setCharPref("showNameAs", "FL");
+			}
 			prefs.setBoolPref("fnFormulaMigrated", false);
 			
 			// localized
@@ -94,7 +101,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "31.0");
+			prefs.setCharPref("addonVersion", "31.1");
 			
 			// not UI accessible prefs
 			prefs.setBoolPref("convertOldCustomTypes", false);

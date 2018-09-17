@@ -22,6 +22,6 @@
 <!ENTITY loadTemplateAccesskey "a">
 <!ENTITY saveTemplateLabel "Uložit šablonu">
 <!ENTITY saveTemplateAccesskey "š">
-<!ENTITY convertVCardsLabel "??Convert vCards??">
-<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these contacts??">
-<!ENTITY convertVCardsAccesskey "C">
+<!ENTITY convertVCardsLabel "Převést vizitky">
+<!ENTITY convertVCardsTooltip "Verze VCard je u některých kontaktů odlišná od verze VCard používané tímto adresářem, toto tlačítko může převést verzi těchto kontaktů.">
+<!ENTITY convertVCardsAccesskey "P">
