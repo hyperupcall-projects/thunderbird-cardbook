@@ -597,6 +597,13 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
+		isStatusCorrect: function(aStatusText) {
+			if (aStatusText.startsWith("HTTP/1.1 200") || aStatusText.startsWith("HTTP/1.0 200")) {
+				return true;
+			}
+			return false;
+		},
+
 		cacheDeleteMediaCard: function(aCard) {
 			try {
 				var myPrefName = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
@@ -934,20 +941,20 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 									for (var prop1 in propstats) {
 										var propstat = propstats[prop1];
 										cardbookRepository.cardbookServerGetRequest[aConnection.connPrefId]++;
-										if (propstat["status"][0].indexOf("HTTP/1.1 200") == 0) {
+										if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
 											if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
-												let prop = propstat["prop"][0];
-												if (typeof(prop["getetag"]) == "undefined") {
+												let prop2 = propstat["prop"][0];
+												if (typeof(prop2["getetag"]) == "undefined") {
 													var etag = "";
 												} else {
-													var etag = prop["getetag"][0];
+													var etag = prop2["getetag"][0];
 												}
 												var myUrl = aConnection.connUrl + href;
 												try {
-													var myContent = decodeURIComponent(prop["address-data"][0]);
+													var myContent = decodeURIComponent(prop2["address-data"][0]);
 												}
 												catch (e) {
-													var myContent = prop["address-data"][0];
+													var myContent = prop2["address-data"][0];
 												}
 												try {
 													var aRootUrl = cardbookSynchronization.getRootUrl(aConnection.connUrl);
@@ -1346,7 +1353,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								// 2015.04.27 14:03:54 : propstats : [{status:["HTTP/1.1 200 OK"], prop:[{getetag:["\"2014-07-15T13:43:23.997-07:00\""]}]}]
 								for (var prop1 in propstats) {
 									var propstat = propstats[prop1];
-									if (propstat["status"][0].indexOf("HTTP/1.1 200") == 0) {
+									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
 										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
 											cardbookRepository.cardbookServerSyncTotal[aConnection.connPrefId]++;
 											cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aConnection.connPrefId]++;
@@ -1428,21 +1435,21 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								// 2015.04.27 14:03:55 : propstats : [{prop:[{getcontenttype:["text/x-vcard"], getetag:["\"6163e30117192647e1967de751fb5467\""]}], status:["HTTP/1.1 200 OK"]}]
 								for (var prop1 in propstats) {
 									var propstat = propstats[prop1];
-									if (propstat["status"][0].indexOf("HTTP/1.1 200") == 0) {
+									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
 										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
-											let prop = propstat["prop"][0];
+											let prop2 = propstat["prop"][0];
 											if (href != aConnection.connUrl) {
 												var contType = "";
-												if (prop["getcontenttype"]) {
-													contType = prop["getcontenttype"][0];
+												if (prop2["getcontenttype"]) {
+													contType = prop2["getcontenttype"][0];
 												}
-												if (typeof(prop["getetag"]) == "undefined") {
+												if (typeof(prop2["getetag"]) == "undefined") {
 													continue;
 												}
 												if (href.indexOf("/", href.length -1) !== -1) {
 													continue;
 												}
-												var etag = prop["getetag"][0];
+												var etag = prop2["getetag"][0];
 												var keyArray = href.split("/");
 												var key = decodeURIComponent(keyArray[keyArray.length - 1]);
 												var myUrl = baseUrl + key;
@@ -1487,7 +1494,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			let request = new cardbookWebDAV(aConnection, listener_propfind, "", true);
 			request.propfind(["DAV: getcontenttype", "DAV: getetag"]);
 		},
-
+		
 		// only called at setup
 		validateWithoutDiscovery: function(aConnection, aOperationType, aParams) {
 			var listener_checkpropfind4 = {
@@ -1526,16 +1533,16 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								let propstats = jsonResponse["propstat"];
 								for (var prop1 in propstats) {
 									var propstat = propstats[prop1];
-									if (propstat["status"][0].indexOf("HTTP/1.1 200") == 0) {
+									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
 										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
-											let prop = propstat["prop"][0];
-											if (prop["resourcetype"] != null && prop["resourcetype"] !== undefined && prop["resourcetype"] != "") {
-												let rsrcType = prop["resourcetype"][0];
+											let prop2 = propstat["prop"][0];
+											if (prop2["resourcetype"] != null && prop2["resourcetype"] !== undefined && prop2["resourcetype"] != "") {
+												let rsrcType = prop2["resourcetype"][0];
 												wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : rsrcType found : " + rsrcType.toSource());
 												if (rsrcType["vcard-collection"] || rsrcType["addressbook"]) {
 													var displayName = "";
-													if (prop["displayname"] != null && prop["displayname"] !== undefined && prop["displayname"] != "") {
-														displayName = prop["displayname"][0];
+													if (prop2["displayname"] != null && prop2["displayname"] !== undefined && prop2["displayname"] != "") {
+														displayName = prop2["displayname"][0];
 													}
 													wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : href found : " + href);
 													wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : displayName found : " + displayName);
@@ -1676,16 +1683,16 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								let propstats = jsonResponse["propstat"];
 								for (var prop1 in propstats) {
 									var propstat = propstats[prop1];
-									if (propstat["status"][0].indexOf("HTTP/1.1 200") == 0) {
+									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
 										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
-											let prop = propstat["prop"][0];
-											if (prop["resourcetype"] != null && prop["resourcetype"] !== undefined && prop["resourcetype"] != "") {
-												let rsrcType = prop["resourcetype"][0];
+											let prop2 = propstat["prop"][0];
+											if (prop2["resourcetype"] != null && prop2["resourcetype"] !== undefined && prop2["resourcetype"] != "") {
+												let rsrcType = prop2["resourcetype"][0];
 												wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : rsrcType found : " + rsrcType.toSource());
 												if (rsrcType["vcard-collection"] || rsrcType["addressbook"]) {
 													var displayName = "";
-													if (prop["displayname"] != null && prop["displayname"] !== undefined && prop["displayname"] != "") {
-														displayName = prop["displayname"][0];
+													if (prop2["displayname"] != null && prop2["displayname"] !== undefined && prop2["displayname"] != "") {
+														displayName = prop2["displayname"][0];
 													}
 													wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : href found : " + href);
 													wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : displayName found : " + displayName);
@@ -1772,10 +1779,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								let propstats = jsonResponse["propstat"];
 								for (var prop1 in propstats) {
 									var propstat = propstats[prop1];
-									if (propstat["status"][0].indexOf("HTTP/1.1 200") == 0) {
+									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
 										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
-											let prop = propstat["prop"][0];
-											let rsrcType = prop["addressbook-home-set"][0];
+											let prop2 = propstat["prop"][0];
+											let rsrcType = prop2["addressbook-home-set"][0];
 											let href = decodeURIComponent(rsrcType["href"][0]);
 											if (href[href.length - 1] != '/') {
 												href += '/';
@@ -1849,10 +1856,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								let propstats = jsonResponse["propstat"];
 								for (var prop1 in propstats) {
 									var propstat = propstats[prop1];
-									if (propstat["status"][0].indexOf("HTTP/1.1 200") == 0) {
+									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
 										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
-											let prop = propstat["prop"][0];
-											let rsrcType = prop["current-user-principal"][0];
+											let prop2 = propstat["prop"][0];
+											let rsrcType = prop2["current-user-principal"][0];
 											let href = decodeURIComponent(rsrcType["href"][0]);
 											if (href[href.length - 1] != '/') {
 												href += '/';

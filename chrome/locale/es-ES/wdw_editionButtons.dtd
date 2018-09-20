@@ -23,5 +23,5 @@
 <!ENTITY saveTemplateLabel "Guardar el modelo">
 <!ENTITY saveTemplateAccesskey "o">
 <!ENTITY convertVCardsLabel "??Convert vCards??">
-<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these contacts??">
+<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards??">
 <!ENTITY convertVCardsAccesskey "C">

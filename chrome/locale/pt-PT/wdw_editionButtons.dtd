@@ -23,5 +23,5 @@
 <!ENTITY saveTemplateLabel "Gravar modelo">
 <!ENTITY saveTemplateAccesskey "e">
 <!ENTITY convertVCardsLabel "Conversão de vCards">
-<!ENTITY convertVCardsTooltip "A versão do vCard de alguns contactos é diferente da versão do vCard da sua agenda, este botão pode fazer a conversão desses contactos">
-<!ENTITY convertVCardsAccesskey "C">
+<!ENTITY convertVCardsTooltip "A versão do vCard de alguns contactos é diferente da versão do vCard da sua agenda, este botão pode fazer a conversão desses contactos.">
+<!ENTITY convertVCardsAccesskey "v">
