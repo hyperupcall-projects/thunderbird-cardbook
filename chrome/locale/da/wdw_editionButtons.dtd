@@ -23,5 +23,5 @@
 <!ENTITY saveTemplateLabel "Gem skabelon">
 <!ENTITY saveTemplateAccesskey "m">
 <!ENTITY convertVCardsLabel "Konverter vCards">
-<!ENTITY convertVCardsTooltip "vCard-versionen af nogle kontakter er forskellig fra vCard-versionen af din adressebog, denne knap kan konvertere disse kontakter.">
+<!ENTITY convertVCardsTooltip "vCard-versionen af nogle kontakter er forskellig fra vCard-versionen af din adressebog, denne knap kan konvertere disse vCards">
 <!ENTITY convertVCardsAccesskey "K">
