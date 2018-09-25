@@ -22,6 +22,6 @@
 <!ENTITY loadTemplateAccesskey "V">
 <!ENTITY saveTemplateLabel "Sablon mentése">
 <!ENTITY saveTemplateAccesskey "e">
-<!ENTITY convertVCardsLabel "??Convert vCards??">
-<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards??">
+<!ENTITY convertVCardsLabel "vCard átalakítása">
+<!ENTITY convertVCardsTooltip "Egyes névjegyek vCard verziója eltér a névjegytár vCard verziójától, ez a gomb átalakíthatja ezeket a névjegyeket">
 <!ENTITY convertVCardsAccesskey "C">
