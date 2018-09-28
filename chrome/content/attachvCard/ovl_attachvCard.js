@@ -40,6 +40,8 @@ if ("undefined" == typeof(ovl_attachvCard)) {
 							if (myFile.exists() && myFile.isFile()) {
 								attachment.url = "file:///" + myFile.path;
 								gMsgCompose.compFields.addAttachment(attachment);
+								// test
+								// test gMsgCompose.compFields.attachVCard = true;
 							} else {
 								cardbookUtils.formatStringForOutput("errorAttachingFile", [myFile.path], "Error");
 							}

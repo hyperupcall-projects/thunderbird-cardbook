@@ -1449,10 +1449,15 @@ if ("undefined" == typeof(cardbookUtils)) {
 						var re = /[\n\u0085\u2028\u2029]|\r\n?/;
 						var aValueArray = aValue.split(re);
 						for (var i = 0; i < aValueArray.length; i++) {
-							if (myType == "notype") {
-								var myType2 = "";
-							} else {
-								var myType2 = "TYPE=" + myType;
+							var myType2 = "";
+							if (myType != "notype") {
+								for (var i = 0; i < cardbookRepository.cardbookCoreTypes["CARDDAV"][myField].length; i++) {
+									if (cardbookRepository.cardbookCoreTypes["CARDDAV"][myField][i][0] == myType) {
+										var myCode = cardbookRepository.cardbookCoreTypes["CARDDAV"][myField][i][1].split(";");
+										myType2 = "TYPE=" + myCode[0];
+										break;
+									}
+								}
 							}
 							var found = false;
 							for (var j = 0; j < aCard[myField].length; j++) {

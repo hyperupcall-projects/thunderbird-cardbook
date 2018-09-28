@@ -37,6 +37,7 @@ locale   cardbook sl    chrome/locale/sl/
 locale   cardbook sv-SE chrome/locale/sv-SE/
 locale   cardbook uk    chrome/locale/uk/
 locale   cardbook vi    chrome/locale/vi/
+locale   cardbook zh-CN chrome/locale/zh-CN/
 
 # skin
 skin   cardbook             classic/1.0   chrome/skin/

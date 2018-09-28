@@ -237,6 +237,7 @@ You are welcomed to contribute to this project by:
 * Loan ([vi](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/vi)) [Tải xuống ngay](https://addons.thunderbird.net/vi/addon/cardbook/)
 * Nguyễn ([vi](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/vi)) [Tải xuống ngay](https://addons.thunderbird.net/vi/addon/cardbook/)
 * Thanh ([vi](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/vi)) [Tải xuống ngay](https://addons.thunderbird.net/vi/addon/cardbook/)
+* David Peng ([zh-CN](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/zh-CN)) [立即下载](https://addons.thunderbird.net/zh-CN/addon/cardbook/)
 * [Transvision](https://transvision.mozfr.org/)
 * [KDE Localization](https://l10n.kde.org/dictionary/search-translations.php)
 
