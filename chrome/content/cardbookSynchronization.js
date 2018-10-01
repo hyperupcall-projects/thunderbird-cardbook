@@ -2497,7 +2497,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				// conversion ?
 				let myVersion = cardbookPreferences.getVCardVersion(myTargetPrefId);
 				if (aNewCard.version != myVersion) {
-					cardbookUtils.convertVCard(aNewCard, myVersion);
+					cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, myVersion);
 					cardbookRepository.writePossibleCustomFields();
 				}
 				

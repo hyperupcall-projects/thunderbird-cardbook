@@ -1192,7 +1192,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			cardbookUtils.updateRev(aCard);
 		},
 
-		convertVCard: function (aCard, aTargetVersion) {
+		convertVCard: function (aCard, aTargetName, aTargetVersion) {
 			let listOfChangedFields = [ [ 'birthplace', 'X-BIRTHPLACE' ], [ 'anniversary', 'X-ANNIVERSARY' ], [ 'deathdate', 'X-DEATHDATE' ], [ 'deathplace', 'X-DEATHPLACE' ],
 										[ 'gender', 'X-GENDER' ] ];
 
@@ -1219,6 +1219,13 @@ if ("undefined" == typeof(cardbookUtils)) {
 						}
 					}
 				}
+			}
+
+			// date fields
+			if (aTargetVersion == "3.0") {
+				cardbookDates.convertCardDate(aCard, aTargetName, "YYYYMMDD", "YYYY-MM-DD");
+			} else {
+				cardbookDates.convertCardDate(aCard, aTargetName, "YYYY-MM-DD", "YYYYMMDD");
 			}
 
 			// lists

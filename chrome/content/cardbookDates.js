@@ -401,38 +401,49 @@ if ("undefined" == typeof(cardbookDates)) {
 			}
 		},
 
-		convertAddressBookDate: function (aDirPrefId, aDirPrefName, aSourceDateFormat, aTargetDateFormat) {
+		convertCardDate: function (aCard, aDirPrefName, aSourceDateFormat, aTargetDateFormat) {
 			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 			var eventInNoteEventPrefix = strBundle.GetStringFromName("eventInNoteEventPrefix");
-			for (i in cardbookRepository.cardbookCards) {
-				var myCard = cardbookRepository.cardbookCards[i];
-				if (myCard.dirPrefId != aDirPrefId) {
-					continue;
-				}
-				var myTempCard = new cardbookCardParser();
-				cardbookUtils.cloneCard(myCard, myTempCard);
-				var cardChanged = false;
-				var myFieldList = ['bday' , 'anniversary', 'deathdate'];
-				for (var j = 0; j < myFieldList.length; j++) {
-					if (myCard[myFieldList[j]] && myCard[myFieldList[j]] != "") {
-						var myFieldValue = myCard[myFieldList[j]];
-						var isDate = cardbookDates.convertDateStringToDate(myFieldValue, aSourceDateFormat);
-						if (isDate != "WRONGDATE") {
-							var myFieldValueDate = cardbookDates.convertDateStringToDate(myFieldValue, aSourceDateFormat);
-							myTempCard[myFieldList[j]] = cardbookDates.convertDateToDateString(myFieldValueDate, aTargetDateFormat);
-							var cardChanged = true;
-						} else {
-							cardbookUtils.formatStringForOutput("birthdayEntry1Wrong", [aDirPrefName, myCard.fn, myFieldValue, aSourceDateFormat], "Warning");
-						}
+			var cardChanged = false;
+			var myFieldList = ['bday' , 'anniversary', 'deathdate'];
+			for (var j = 0; j < myFieldList.length; j++) {
+				if (aCard[myFieldList[j]] && aCard[myFieldList[j]] != "") {
+					var myFieldValue = aCard[myFieldList[j]];
+					var isDate = cardbookDates.convertDateStringToDate(myFieldValue, aSourceDateFormat);
+					if (isDate != "WRONGDATE") {
+						var myFieldValueDate = cardbookDates.convertDateStringToDate(myFieldValue, aSourceDateFormat);
+						aCard[myFieldList[j]] = cardbookDates.convertDateToDateString(myFieldValueDate, aTargetDateFormat);
+						var cardChanged = true;
+					} else {
+						cardbookUtils.formatStringForOutput("birthdayEntry1Wrong", [aDirPrefName, aCard.fn, myFieldValue, aSourceDateFormat], "Warning");
 					}
 				}
-				var notesChanged = false;
-				if (myCard.note != "") {
-					var lNotesLine = myCard.note.split("\n");
-					var newNotes = [];
-					for (var a = 0; a < lNotesLine.length; a++) {
-						// compatibility when not localized
-						var EmptyParamRegExp1 = new RegExp("^Birthday:([^:]*):([^:]*)([:]*)(.*)", "ig");
+			}
+			var notesChanged = false;
+			if (aCard.note != "") {
+				var lNotesLine = aCard.note.split("\n");
+				var newNotes = [];
+				for (var a = 0; a < lNotesLine.length; a++) {
+					// compatibility when not localized
+					var EmptyParamRegExp1 = new RegExp("^Birthday:([^:]*):([^:]*)([:]*)(.*)", "ig");
+					if (lNotesLine[a].replace(EmptyParamRegExp1, "$1")!=lNotesLine[a]) {
+						var lNotesName = lNotesLine[a].replace(EmptyParamRegExp1, "$1").replace(/^\s+|\s+$/g,"");
+						if (lNotesLine[a].replace(EmptyParamRegExp1, "$2")!=lNotesLine[a]) {
+							var lNotesDateFound = lNotesLine[a].replace(EmptyParamRegExp1, "$2").replace(/^\s+|\s+$/g,"");
+							var isDate = cardbookDates.convertDateStringToDate(lNotesDateFound, aSourceDateFormat);
+							if (isDate != "WRONGDATE") {
+								newNotes.push(eventInNoteEventPrefix + ":" + lNotesName + ":" + cardbookDates.convertDateToDateString(isDate, aTargetDateFormat));
+								var notesChanged = true;
+							} else {
+								cardbookUtils.formatStringForOutput("birthdayEntry2Wrong", [aDirPrefName, aCard.fn, lNotesDateFound, aSourceDateFormat], "Warning");
+								newNotes.push(lNotesLine[a]);
+							}
+						} else {
+							newNotes.push(lNotesLine[a]);
+						}
+					} else {
+						// now localized
+						var EmptyParamRegExp1 = new RegExp("^" + eventInNoteEventPrefix + ":([^:]*):([^:]*)([:]*)(.*)", "ig");
 						if (lNotesLine[a].replace(EmptyParamRegExp1, "$1")!=lNotesLine[a]) {
 							var lNotesName = lNotesLine[a].replace(EmptyParamRegExp1, "$1").replace(/^\s+|\s+$/g,"");
 							if (lNotesLine[a].replace(EmptyParamRegExp1, "$2")!=lNotesLine[a]) {
@@ -442,40 +453,37 @@ if ("undefined" == typeof(cardbookDates)) {
 									newNotes.push(eventInNoteEventPrefix + ":" + lNotesName + ":" + cardbookDates.convertDateToDateString(isDate, aTargetDateFormat));
 									var notesChanged = true;
 								} else {
-									cardbookUtils.formatStringForOutput("birthdayEntry2Wrong", [aDirPrefName, myCard.fn, lNotesDateFound, aSourceDateFormat], "Warning");
+									cardbookUtils.formatStringForOutput("birthdayEntry2Wrong", [aDirPrefName, aCard.fn, lNotesDateFound, aSourceDateFormat], "Warning");
 									newNotes.push(lNotesLine[a]);
 								}
 							} else {
 								newNotes.push(lNotesLine[a]);
 							}
 						} else {
-							// now localized
-							var EmptyParamRegExp1 = new RegExp("^" + eventInNoteEventPrefix + ":([^:]*):([^:]*)([:]*)(.*)", "ig");
-							if (lNotesLine[a].replace(EmptyParamRegExp1, "$1")!=lNotesLine[a]) {
-								var lNotesName = lNotesLine[a].replace(EmptyParamRegExp1, "$1").replace(/^\s+|\s+$/g,"");
-								if (lNotesLine[a].replace(EmptyParamRegExp1, "$2")!=lNotesLine[a]) {
-									var lNotesDateFound = lNotesLine[a].replace(EmptyParamRegExp1, "$2").replace(/^\s+|\s+$/g,"");
-									var isDate = cardbookDates.convertDateStringToDate(lNotesDateFound, aSourceDateFormat);
-									if (isDate != "WRONGDATE") {
-										newNotes.push(eventInNoteEventPrefix + ":" + lNotesName + ":" + cardbookDates.convertDateToDateString(isDate, aTargetDateFormat));
-										var notesChanged = true;
-									} else {
-										cardbookUtils.formatStringForOutput("birthdayEntry2Wrong", [aDirPrefName, myCard.fn, lNotesDateFound, aSourceDateFormat], "Warning");
-										newNotes.push(lNotesLine[a]);
-									}
-								} else {
-									newNotes.push(lNotesLine[a]);
-								}
-							} else {
-								newNotes.push(lNotesLine[a]);
-							}
-						}
-						if (notesChanged) {
-							myTempCard.note = newNotes.join("\n");
+							newNotes.push(lNotesLine[a]);
 						}
 					}
+					if (notesChanged) {
+						aCard.note = newNotes.join("\n");
+					}
 				}
-				if (cardChanged || notesChanged) {
+			}
+			if (cardChanged || notesChanged) {
+				return true;
+			} else {
+				return false;
+			}
+		},
+
+		convertAddressBookDate: function (aDirPrefId, aDirPrefName, aSourceDateFormat, aTargetDateFormat) {
+			for (i in cardbookRepository.cardbookCards) {
+				var myCard = cardbookRepository.cardbookCards[i];
+				if (myCard.dirPrefId != aDirPrefId) {
+					continue;
+				}
+				var myTempCard = new cardbookCardParser();
+				cardbookUtils.cloneCard(myCard, myTempCard);
+				if (cardbookDates.convertCardDate(myTempCard, aDirPrefName, aSourceDateFormat, aTargetDateFormat)) {
 					cardbookRepository.saveCard(myCard, myTempCard, "cardbook.cardAddedDirect");
 				} else {
 					myTempCard = null;

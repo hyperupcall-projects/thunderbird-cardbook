@@ -108,7 +108,7 @@
 							</columns>
 				
 							<rows>
-								<row align="center">
+								<row id="dateFormatRow" align="center">
 									<label value="&dateFormatLabel;" accesskey="&dateFormatAccesskey;" control="dateFormatMenuList" class="header"/>
 									<hbox align="center">
 										<menulist id="dateFormatMenuList">
