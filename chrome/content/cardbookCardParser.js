@@ -448,7 +448,9 @@ if ("undefined" == typeof(cardbookCardParser)) {
 							}
 						}
 						if (!found) {
-							this.others.push(myPGLocalName + "." + myPGToBeParsed[myPGLocalName]);
+							for (var j = 0; j < myPGToBeParsed[myPGLocalName].length; j++) {
+								this.others.push(myPGLocalName + "." + myPGToBeParsed[myPGLocalName][j]);
+							}
 						}
 					}
 								

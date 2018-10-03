@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "読み取り専用モード">
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "仮想カード「vCard」">
-<!ENTITY dateFormatLabel "予想される日付の形式">
-<!ENTITY dateFormatAccesskey "E">
 <!ENTITY urnuuidLabel "urn：uuidを使う">
 <!ENTITY urnuuidAccesskey "U">
 

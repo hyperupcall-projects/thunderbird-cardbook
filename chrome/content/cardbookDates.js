@@ -119,7 +119,7 @@ if ("undefined" == typeof(cardbookDates)) {
 				if (aCard.bday == "") {
 					return "";
 				} else {
-					var dateFormat = cardbookPreferences.getDateFormat(aCard.dirPrefId);
+					var dateFormat = cardbookRepository.getDateFormat(aCard.dirPrefId);
 					var lDateOfBirth = cardbookDates.convertDateStringToDate(aCard.bday, dateFormat);
 					if (lDateOfBirth == "WRONGDATE") {
 						return "?";
@@ -473,23 +473,6 @@ if ("undefined" == typeof(cardbookDates)) {
 			} else {
 				return false;
 			}
-		},
-
-		convertAddressBookDate: function (aDirPrefId, aDirPrefName, aSourceDateFormat, aTargetDateFormat) {
-			for (i in cardbookRepository.cardbookCards) {
-				var myCard = cardbookRepository.cardbookCards[i];
-				if (myCard.dirPrefId != aDirPrefId) {
-					continue;
-				}
-				var myTempCard = new cardbookCardParser();
-				cardbookUtils.cloneCard(myCard, myTempCard);
-				if (cardbookDates.convertCardDate(myTempCard, aDirPrefName, aSourceDateFormat, aTargetDateFormat)) {
-					cardbookRepository.saveCard(myCard, myTempCard, "cardbook.cardAddedDirect");
-				} else {
-					myTempCard = null;
-				}
-			}
-			cardbookRepository.reWriteFiles([aDirPrefId]);
 		}
 
 	};

@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Schreibgeschützter Modus">
 <!ENTITY readonlyAccesskey "S">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Erwartetes Datumsformat">
-<!ENTITY dateFormatAccesskey "E">
 <!ENTITY urnuuidLabel "Benutze urn:uuid">
 <!ENTITY urnuuidAccesskey "B">
 

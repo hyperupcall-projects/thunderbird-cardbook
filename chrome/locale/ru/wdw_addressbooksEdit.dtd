@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Режим «только чтение»">
 <!ENTITY readonlyAccesskey "P">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Ожидаемый формат даты">
-<!ENTITY dateFormatAccesskey "О">
 <!ENTITY urnuuidLabel "Использовать urn:uuid">
 <!ENTITY urnuuidAccesskey "U">
 

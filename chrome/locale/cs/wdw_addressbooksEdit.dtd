@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Režim jen pro čtení">
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Očekávaný formát data">
-<!ENTITY dateFormatAccesskey "O">
 <!ENTITY urnuuidLabel "Použít urn:uuid">
 <!ENTITY urnuuidAccesskey "P">
 

@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Modo solo lectura">
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Formato de fecha">
-<!ENTITY dateFormatAccesskey "F">
 <!ENTITY urnuuidLabel "Usar urn:uuid">
 <!ENTITY urnuuidAccesskey "U">
 

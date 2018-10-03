@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Mod numai citire">
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Formatul așteptat al datei">
-<!ENTITY dateFormatAccesskey "F">
 <!ENTITY urnuuidLabel "Utilizează urn:uuid">
 <!ENTITY urnuuidAccesskey "U">
 

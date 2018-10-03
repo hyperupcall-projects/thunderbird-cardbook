@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Mode baca-saja">
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vKartu">
-<!ENTITY dateFormatLabel "Format tanggal yang diharapkan">
-<!ENTITY dateFormatAccesskey "F">
 <!ENTITY urnuuidLabel "Gunakan urn:uuid">
 <!ENTITY urnuuidAccesskey "G">
 

@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Način samo za branje">
 <!ENTITY readonlyAccesskey "N">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Pričakuj obliko datuma">
-<!ENTITY dateFormatAccesskey "P">
 <!ENTITY urnuuidLabel "Uporabi urn:uuid">
 <!ENTITY urnuuidAccesskey "U">
 

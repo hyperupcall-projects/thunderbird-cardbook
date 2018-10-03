@@ -14,21 +14,22 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			let myCardList = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards));
 			let myTargetVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
 			let myTargetName = cardbookPreferences.getName(window.arguments[0].dirPrefId);
+			// the date format is no longer stored
+			let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId);
 			for (let i = 0; i < myCardList.length; i++) {
 				let myCard = myCardList[i];
-				if (myCard.version == myTargetVersion) {
-					continue;
+				if ((wdw_addressbooksEdit.initialDateFormat != myNewDateFormat) || (myCard.version != myTargetVersion)) {
+					let myTempCard = new cardbookCardParser();
+					cardbookUtils.cloneCard(myCard, myTempCard);
+	
+					cardbookUtils.convertVCard(myTempCard, myTargetName, myTargetVersion, wdw_addressbooksEdit.initialDateFormat, myNewDateFormat);
+	
+					cardbookRepository.saveCard(myCard, myTempCard, "cardbook.cardAddedDirect");
 				}
-
-				let myTempCard = new cardbookCardParser();
-				cardbookUtils.cloneCard(myCard, myTempCard);
-
-				cardbookUtils.convertVCard(myTempCard, myTargetName, myTargetVersion);
-
-				cardbookRepository.saveCard(myCard, myTempCard, "cardbook.cardAddedDirect");
 			}
 			cardbookRepository.writePossibleCustomFields();
 			cardbookRepository.reWriteFiles([window.arguments[0].dirPrefId]);
+			wdw_addressbooksEdit.deleteOldDateFormat();
 			document.getElementById("convertVCardsLabel").setAttribute('hidden', 'true');
 		},
 		
@@ -219,7 +220,6 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			document.getElementById("usernameTextBox").value = cardbookPreferences.getUser(window.arguments[0].dirPrefId);
 			document.getElementById("readonlyCheckBox").setAttribute('checked', cardbookPreferences.getReadOnly(window.arguments[0].dirPrefId));
 			document.getElementById("vCardVersionTextBox").value = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
-			cardbookElementTools.loadDateFormats("dateFormatMenuPopup", "dateFormatMenuList", wdw_addressbooksEdit.initialDateFormat);
 			document.getElementById("urnuuidCheckBox").setAttribute('checked', cardbookPreferences.getUrnuuid(window.arguments[0].dirPrefId));
 
 			if (document.getElementById("typeTextBox").value == "GOOGLE" || document.getElementById("typeTextBox").value == "APPLE"
@@ -237,39 +237,43 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			} else {
 				document.getElementById('convertOldCustomTypesButton').setAttribute('hidden', 'true');
 			}
-			if (cardbookPreferences.getBoolPref("extensions.cardbook.convertDates")) {
-				document.getElementById('dateFormatRow').removeAttribute('hidden');
-			} else {
-				document.getElementById('dateFormatRow').setAttribute('hidden', 'true');
-			}
 			
 			wdw_addressbooksEdit.loadFnFormula();
 			wdw_addressbooksEdit.searchForWrongCards();
 		},
 
+		deleteOldDateFormat: function () {
+			try {
+				Services.prefs.deleteBranch(cardbookPreferences.prefCardBookData + window.arguments[0].dirPrefId + "." + "dateFormat");
+			}
+			catch(e) {}
+		},
+
 		searchForWrongCards: function () {
 			Services.tm.currentThread.dispatch({ run: function() {
-				let myVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
-				for (let i = 0; i < cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards.length; i++) {
-					let myCard = cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards[i];
-					if (myCard.version != myVersion) {
-						document.getElementById("convertVCardsLabel").removeAttribute('hidden');
-						break;
+				// the date format is no longer stored
+				let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId);
+				if (wdw_addressbooksEdit.initialDateFormat != myNewDateFormat) {
+					document.getElementById("convertVCardsLabel").removeAttribute('hidden');
+				} else {
+					let myVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
+					for (let i = 0; i < cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards.length; i++) {
+						let myCard = cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards[i];
+						if (myCard.version != myVersion) {
+							document.getElementById("convertVCardsLabel").removeAttribute('hidden');
+							break;
+						}
 					}
+					wdw_addressbooksEdit.deleteOldDateFormat();
 				}
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 		},
 
 		save: function () {
-			if (document.getElementById('dateFormatMenuList').value != wdw_addressbooksEdit.initialDateFormat) {
-				cardbookDates.convertAddressBookDate(window.arguments[0].dirPrefId, document.getElementById('nameTextBox').value,
-														wdw_addressbooksEdit.initialDateFormat, document.getElementById('dateFormatMenuList').value);
-			}
 			cardbookPreferences.setName(window.arguments[0].dirPrefId, document.getElementById('nameTextBox').value);
 			cardbookPreferences.setColor(window.arguments[0].dirPrefId, document.getElementById('colorInput').value);
 			cardbookPreferences.setVCardVersion(window.arguments[0].dirPrefId, document.getElementById('vCardVersionTextBox').value);
 			cardbookPreferences.setReadOnly(window.arguments[0].dirPrefId, document.getElementById('readonlyCheckBox').checked);
-			cardbookPreferences.setDateFormat(window.arguments[0].dirPrefId, document.getElementById('dateFormatMenuList').value);
 			cardbookPreferences.setUrnuuid(window.arguments[0].dirPrefId, document.getElementById('urnuuidCheckBox').checked);
 			cardbookPreferences.setAutoSyncEnabled(window.arguments[0].dirPrefId, document.getElementById('autoSyncCheckBox').checked);
 			cardbookPreferences.setAutoSyncInterval(window.arguments[0].dirPrefId, document.getElementById('autoSyncIntervalTextBox').value);

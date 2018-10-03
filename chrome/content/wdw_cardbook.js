@@ -1728,12 +1728,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			cardbookSynchronization.finishMultipleOperations(aDirPrefId);
 		},
 
-		modifySearchAddressbook: function (aDirPrefId, aName, aColor, aVCard, aReadOnly, aDateFormat, aUrnuuid, aSearchDef) {
+		modifySearchAddressbook: function (aDirPrefId, aName, aColor, aVCard, aReadOnly, aUrnuuid, aSearchDef) {
 			cardbookPreferences.setName(aDirPrefId, aName);
 			cardbookPreferences.setColor(aDirPrefId, aColor);
 			cardbookPreferences.setVCardVersion(aDirPrefId, aVCard);
 			cardbookPreferences.setReadOnly(aDirPrefId, aReadOnly);
-			cardbookPreferences.setDateFormat(aDirPrefId, aDateFormat);
 			cardbookPreferences.setUrnuuid(aDirPrefId, aUrnuuid);
 			wdw_cardbook.loadCssRules();
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {

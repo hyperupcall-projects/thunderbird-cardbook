@@ -258,17 +258,10 @@
 				<row id="vcardVersionRow" align="center">
 					<label id="vCardVersionPageNameLabel" value="&namePage.vCardVersion.label;" control="vCardVersionPageName"/>
 					<hbox align="center" flex="1">
-						<menulist id="vCardVersionPageName" onpopuphiding="wdw_addressbooksAdd.vCardHidingMenu(this);">
+						<menulist id="vCardVersionPageName">
 							<menupopup id="vCardVersionPageNameMenupopup"/>
 						</menulist>
 					</hbox>
-				</row>
-				<separator class="groove-thin" hidden="true"/>
-				<row id="dateFormatRow" align="center" hidden="true">
-					<label id="dateFormatMenuListLabel" control="dateFormatMenuList" hidden="true"/>
-					<menulist id="dateFormatMenuList" hidden="true">
-						<menupopup id="dateFormatMenuPopup"/>
-					</menulist>
 				</row>
 				<separator class="groove-thin" hidden="true"/>
 				<row id="URLRow" align="center" hidden="true">

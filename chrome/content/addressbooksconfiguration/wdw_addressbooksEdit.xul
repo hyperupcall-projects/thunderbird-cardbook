@@ -108,15 +108,6 @@
 							</columns>
 				
 							<rows>
-								<row id="dateFormatRow" align="center">
-									<label value="&dateFormatLabel;" accesskey="&dateFormatAccesskey;" control="dateFormatMenuList" class="header"/>
-									<hbox align="center">
-										<menulist id="dateFormatMenuList">
-											<menupopup id="dateFormatMenuPopup"/>
-										</menulist>
-									</hbox>
-								</row>
-								<separator class="thin"/>
 								<row align="center">
 									<label value="&urnuuidLabel;" accesskey="&urnuuidAccesskey;" control="urnuuidCheckBox" class="header"/>
 									<checkbox id="urnuuidCheckBox" disabled="true"/>

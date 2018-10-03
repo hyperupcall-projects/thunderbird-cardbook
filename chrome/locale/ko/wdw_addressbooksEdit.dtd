@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "읽기 전용 모드">
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "가상 카드">
-<!ENTITY dateFormatLabel "예상된 날짜 형식">
-<!ENTITY dateFormatAccesskey "E">
 <!ENTITY urnuuidLabel "urn:uuid 사용">
 <!ENTITY urnuuidAccesskey "U">
 

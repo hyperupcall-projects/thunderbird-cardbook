@@ -676,7 +676,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		validateCalendarPanel: function (aValue, aType) {
-			var dateFormat = cardbookPreferences.getDateFormat(document.getElementById('dirPrefIdTextBox').value);
+			var dateFormat = cardbookRepository.getDateFormat(document.getElementById('dirPrefIdTextBox').value);
 			if (wdw_cardEdition.panel === 1) {
 				var myValue = cardbookDates.convertDateToDateString(aValue, dateFormat);
 				document.getElementById(aType + 'LightningPanel').hidePopup();
@@ -975,7 +975,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		loadDateFormatLabels: function () {
-			var dateFormat = cardbookPreferences.getDateFormat(wdw_cardEdition.workingCard.dirPrefId);
+			var dateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId);
 			var strBundle = document.getElementById("cardbook-strings");
 			myD = strBundle.getString("dateFormatsDLabel");
 			myM = strBundle.getString("dateFormatsMLabel");

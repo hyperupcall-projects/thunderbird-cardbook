@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Mód: csak olvasható">
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Várható dátum formátum">
-<!ENTITY dateFormatAccesskey "V">
 <!ENTITY urnuuidLabel "Használ urn:uuid">
 <!ENTITY urnuuidAccesskey "H">
 

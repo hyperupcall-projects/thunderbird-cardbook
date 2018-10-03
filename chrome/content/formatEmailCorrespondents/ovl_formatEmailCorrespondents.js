@@ -116,19 +116,8 @@ function cardbookCorrespondentHandler() {
 
 cardbookCorrespondentHandler.prototype = {
     isOutgoingMail: function(aMsgHdr) {
-		if (!aMsgHdr) {
-			return false;
-		}
-		let author = aMsgHdr.mime2DecodedAuthor;
-		if (author) {
-			let am = MailServices.accounts;
-			for (let identity in fixIterator(am.allIdentities, Components.interfaces.nsIMsgIdentity)) {
-				if (author.includes(identity.email)) {
-					return true;
-				}
-			}
-		}
-		return false;
+		return gFolderDisplay.displayedFolder.isSpecialFolder(Components.interfaces.nsMsgFolderFlags.SentMail, true) ||
+				gFolderDisplay.displayedFolder.isSpecialFolder(Components.interfaces.nsMsgFolderFlags.Drafts, true);
 	},
 	getCellText: function(row, col) {
 		//get the message's header so that we can extract the date field

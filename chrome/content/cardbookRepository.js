@@ -522,7 +522,7 @@ var cardbookRepository = {
 		}
 	},
 	
-	addAccountToRepository: function(aAccountId, aAccountName, aAccountType, aAccountUrl, aAccountUser, aColor, aEnabled, aExpanded, aVCard, aReadOnly, aDateFormat, aUrnuuid,
+	addAccountToRepository: function(aAccountId, aAccountName, aAccountType, aAccountUrl, aAccountUser, aColor, aEnabled, aExpanded, aVCard, aReadOnly, aUrnuuid,
 										aDBcached, aAutoSyncEnabled, aAutoSyncInterval, aPrefInsertion) {
 		var cacheDir = cardbookRepository.getLocalDirectory();
 		cacheDir.append(aAccountId);
@@ -542,7 +542,6 @@ var cardbookRepository = {
 			cardbookPreferences.setExpanded(aAccountId, aExpanded);
 			cardbookPreferences.setVCardVersion(aAccountId, aVCard);
 			cardbookPreferences.setReadOnly(aAccountId, aReadOnly);
-			cardbookPreferences.setDateFormat(aAccountId, aDateFormat);
 			cardbookPreferences.setUrnuuid(aAccountId, aUrnuuid);
 			cardbookPreferences.setDBCached(aAccountId, aDBcached);
 			cardbookPreferences.setAutoSyncEnabled(aAccountId, aAutoSyncEnabled);
@@ -1628,6 +1627,16 @@ var cardbookRepository = {
 			sss.unregisterSheet(uri, sss.AUTHOR_SHEET);
 		}
 		sss.loadAndRegisterSheet(uri, sss.AUTHOR_SHEET);
+	},
+
+	getDateFormat: function (aDirPrefId) {
+		if (cardbookPreferences.getType(aDirPrefId) == 'YAHOO') {
+			return "YYYYMMDD";
+		} else if (cardbookPreferences.getVCardVersion(aDirPrefId) == "3.0") {
+			return "YYYY-MM-DD";
+		} else {
+			return "YYYYMMDD";
+		}
 	},
 
 	getABIconType: function (aType) {

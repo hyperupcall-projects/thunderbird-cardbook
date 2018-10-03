@@ -338,7 +338,7 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				var myCard = cardbookRepository.cardbookCards[i];
 				var myDirPrefId = myCard.dirPrefId;
 				if (myContact.includes(myDirPrefId) || myContact === "allAddressBooks") {
-					var dateFormat = cardbookPreferences.getDateFormat(myDirPrefId);
+					var dateFormat = cardbookRepository.getDateFormat(myDirPrefId);
 					var myDirPrefName = cardbookUtils.getPrefNameFromPrefId(myDirPrefId);
 					var myFieldList = ['bday' , 'anniversary', 'deathdate'];
 					for (var k = 0; k < myFieldList.length; k++) {

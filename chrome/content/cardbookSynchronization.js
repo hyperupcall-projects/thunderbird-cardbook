@@ -2233,14 +2233,13 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				var myPrefExpanded = cardbookPreferences.getExpanded(aDirPrefId);
 				var myPrefVCard = cardbookPreferences.getVCardVersion(aDirPrefId);
 				var myPrefReadOnly = cardbookPreferences.getReadOnly(aDirPrefId);
-				var myPrefDateFormat = cardbookPreferences.getDateFormat(aDirPrefId);
 				var myPrefUrnuuid = cardbookPreferences.getUrnuuid(aDirPrefId);
 				var myPrefDBCached = cardbookPreferences.getDBCached(aDirPrefId);
 				var myPrefAutoSyncEnabled = cardbookPreferences.getAutoSyncEnabled(aDirPrefId);
 				var myPrefAutoSyncInterval = cardbookPreferences.getAutoSyncInterval(aDirPrefId);
 				if (aAddAccount) {
 					cardbookRepository.addAccountToRepository(aDirPrefId, myPrefName, myPrefType, myPrefUrl, myPrefUser, myPrefColor, myPrefEnabled, myPrefExpanded,
-																myPrefVCard, myPrefReadOnly, myPrefDateFormat, myPrefUrnuuid, myPrefDBCached, myPrefAutoSyncEnabled, myPrefAutoSyncInterval, false);
+																myPrefVCard, myPrefReadOnly, myPrefUrnuuid, myPrefDBCached, myPrefAutoSyncEnabled, myPrefAutoSyncInterval, false);
 					cardbookUtils.formatStringForOutput("addressbookOpened", [myPrefName]);
 				}
 			}
@@ -2496,8 +2495,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 
 				// conversion ?
 				let myVersion = cardbookPreferences.getVCardVersion(myTargetPrefId);
-				if (aNewCard.version != myVersion) {
-					cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, myVersion);
+				let myDateFormatSource = cardbookRepository.getDateFormat(aCard.dirPrefId);
+				let myDateFormatTarget = cardbookRepository.getDateFormat(myTargetPrefId);
+				if ((aNewCard.version != myVersion) || (myDateFormatSource != myDateFormatTarget)) {
+					cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, myVersion, myDateFormatSource, myDateFormatTarget);
 					cardbookRepository.writePossibleCustomFields();
 				}
 				

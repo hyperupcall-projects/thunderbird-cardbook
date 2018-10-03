@@ -101,11 +101,10 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "31.4");
+			prefs.setCharPref("addonVersion", "31.5");
 			
 			// not UI accessible prefs
 			prefs.setBoolPref("convertOldCustomTypes", false);
-			prefs.setBoolPref("convertDates", false);
 		},
 
 		lEventTimerSync : { notify: function(lTimerSync) {

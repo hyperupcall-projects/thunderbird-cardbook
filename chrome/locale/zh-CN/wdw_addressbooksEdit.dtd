@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "只读模式">
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "期望的日期格式">
-<!ENTITY dateFormatAccesskey "E">
 <!ENTITY urnuuidLabel "使用 urn:uuid">
 <!ENTITY urnuuidAccesskey "U">
 

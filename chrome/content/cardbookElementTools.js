@@ -444,42 +444,6 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			document.getElementById(aMenuName).selectedIndex = defaultIndex;
 		},
 
-		loadDateFormats: function (aPopupName, aMenuName, aDefaultValue) {
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var myPopup = document.getElementById(aPopupName);
-			cardbookElementTools.deleteRows(aPopupName);
-			var defaultIndex = 0;
-			var myD = "";			
-			var myM = "";			
-			var myY = "";			
-			try {
-				myD = strBundle.GetStringFromName("dateFormatsDLabel");
-				myM = strBundle.GetStringFromName("dateFormatsMLabel");
-				myY = strBundle.GetStringFromName("dateFormatsYLabel");
-			}
-			catch (e) {
-				myD = "";			
-				myM = "";			
-				myY = "";			
-			}
-			var j = 0;
-			for (var i = 0; i < cardbookRepository.dateFormats.length; i++) {
-				var menuItem = document.createElement("menuitem");
-				if (myD != "") {
-					menuItem.setAttribute("label", cardbookRepository.dateFormats[i].replace(/D/g, myD).replace(/M/g, myM).replace(/Y/g, myY));
-				} else {
-					menuItem.setAttribute("label", cardbookRepository.dateFormats[i]);
-				}
-				menuItem.setAttribute("value", cardbookRepository.dateFormats[i]);
-				myPopup.appendChild(menuItem);
-				if (cardbookRepository.dateFormats[i] == aDefaultValue) {
-					defaultIndex=j;
-				}
-				j++;
-			}
-			document.getElementById(aMenuName).selectedIndex = defaultIndex;
-		},
-
 		loadVCardVersions: function (aPopupName, aMenuName, aDefaultList) {
 			var myPopup = document.getElementById(aPopupName);
 			cardbookElementTools.deleteRows(aPopupName);

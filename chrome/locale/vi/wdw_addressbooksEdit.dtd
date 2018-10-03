@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Chế độ chỉ đọc">
 <!ENTITY readonlyAccesskey "C">
 <!ENTITY vCardVersionLabel "Thẻ Ảo">
-<!ENTITY dateFormatLabel "Định dạng ngày mong muốn">
-<!ENTITY dateFormatAccesskey "n">
 <!ENTITY urnuuidLabel "Sử dụng urn:uuid">
 <!ENTITY urnuuidAccesskey "u">
 

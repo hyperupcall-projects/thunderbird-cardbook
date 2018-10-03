@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Skrivebeskyttet tilstand">
 <!ENTITY readonlyAccesskey "S">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Forventet datoformat">
-<!ENTITY dateFormatAccesskey "d">
 <!ENTITY urnuuidLabel "Brug urn:uuid">
 <!ENTITY urnuuidAccesskey "B">
 

@@ -9,8 +9,6 @@
 <!ENTITY readonlyLabel "Tik skaitymo režimas">
 <!ENTITY readonlyAccesskey "T">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY dateFormatLabel "Numatomas datos formatas">
-<!ENTITY dateFormatAccesskey "N">
 <!ENTITY urnuuidLabel "Naudokite urn:uuid">
 <!ENTITY urnuuidAccesskey "u">
 

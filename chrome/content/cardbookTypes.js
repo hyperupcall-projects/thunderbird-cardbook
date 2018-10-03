@@ -23,13 +23,19 @@ if ("undefined" == typeof(cardbookTypes)) {
 				}
 			}
 			let myNewOthers = [];
+			let myPGMap = {};
 			for (var j = 0; j < aCard.others.length; j++) {
 				let myTempString = aCard.others[j];
 				var relative = []
 				relative = myTempString.match(/^ITEM([0-9]*)\.(.*)/i);
 				if (relative && relative[1] && relative[2]) {
-					myNewOthers.push("ITEM" + myPgNumber + "." + relative[2]);
-					myPgNumber++;
+					if (myPGMap[relative[1]]) {
+						myNewOthers.push("ITEM" + myPGMap[relative[1]] + "." + relative[2]);
+					} else {
+						myNewOthers.push("ITEM" + myPgNumber + "." + relative[2]);
+						myPGMap[relative[1]] = myPgNumber;
+						myPgNumber++;
+					}
 				} else {
 					myNewOthers.push(aCard.others[j]);
 				}
