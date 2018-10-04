@@ -116,8 +116,31 @@ function cardbookCorrespondentHandler() {
 
 cardbookCorrespondentHandler.prototype = {
     isOutgoingMail: function(aMsgHdr) {
-		return gFolderDisplay.displayedFolder.isSpecialFolder(Components.interfaces.nsMsgFolderFlags.SentMail, true) ||
-				gFolderDisplay.displayedFolder.isSpecialFolder(Components.interfaces.nsMsgFolderFlags.Drafts, true);
+		if (!aMsgHdr) {
+			return false;
+		}
+		let author = aMsgHdr.mime2DecodedAuthor;
+		if (author) {
+			var accounts = MailServices.accounts.accounts;
+			var accountsLength = (typeof accounts.Count === 'undefined') ? accounts.length : accounts.Count();
+			for (var i = 0; i < accountsLength; i++) {
+				var account = accounts.queryElementAt ? accounts.queryElementAt(i, Components.interfaces.nsIMsgAccount) : accounts.GetElementAt(i).QueryInterface(Components.interfaces.nsIMsgAccount);
+				if (!account.incomingServer) {
+					continue;
+				}
+				var identitiesLength = (typeof account.identities.Count === 'undefined') ? account.identities.length : account.identities.Count();
+				for (var k = 0; k < identitiesLength; k++) {
+					var identity = account.identities.queryElementAt ? account.identities.queryElementAt(k, Components.interfaces.nsIMsgIdentity) : account.identities.GetElementAt(k).QueryInterface(Components.interfaces.nsIMsgIdentity);
+					if (!identity.email) {
+						continue;
+					}
+					if (author.includes(identity.email)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
 	},
 	getCellText: function(row, col) {
 		//get the message's header so that we can extract the date field
