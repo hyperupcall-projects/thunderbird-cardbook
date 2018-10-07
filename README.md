@@ -150,6 +150,7 @@ When you are creating an issue, please provide the following information:
 
 
 ### [Manual](https://gitlab.com/CardBook/CardBook/wikis/home)
+
 CardBook provides an integrated contact management solution with a fully functional and logical [UX](https://en.wikipedia.org/wiki/User_experience) and [UI](https://en.wikipedia.org/wiki/User_interface).
 
 CardBook has been designed to be an efficient and effective tool that does not need a manual to become productive. However, the [CardBook Manual](https://gitlab.com/CardBook/CardBook/wikis/home) may enable the discovery of the features, benefits and workflows of this tool.
@@ -164,7 +165,7 @@ You are encouraged to contribute to the [CardBook Manual](https://gitlab.com/Car
 * Place phone calls directly from CardBook’s address book, eg. [TBDialOut](https://addons.thunderbird.net/addon/tbdialout/)
 * Displays the contact photo/image/picture of the sender/recipient while reading or composing a message, eg. [Display Contact Photo](https://addons.thunderbird.net/addon/display-contact-photo/)
 * Better integration with the standard Thunderbird address book
-* About the future of Thunderbird, whatever would be the path to the new Thunderbird, I’m [[Philippe Vigneau](https://mail.mozilla.org/pipermail/tb-planning/2017-April/005378.html)] ready and open to work to make CardBook the new Thunderbird addressbook
+* About the future of Thunderbird, whatever would be the path to the new Thunderbird, I’m [[Philippe Vigneau](https://mail.mozilla.org/pipermail/tb-planning/2017-April/005378.html)] ready and open to work to make [CardBook the new Thunderbird Address Book](https://gitlab.com/CardBook/CardBook#cardbook-the-new-thunderbird-address-book)
 
 
 ### Contribution
@@ -183,6 +184,7 @@ You are welcomed to contribute to this project by:
 
 
 ### Coders
+
 * Philippe Vigneau (author and maintainer)
 * [Alexander Bergmann](https://addons.thunderbird.net/user/tempuser/)
 * [John Bieling](https://github.com/jobisoft)
@@ -200,6 +202,7 @@ You are welcomed to contribute to this project by:
 
 
 ### Translators
+
 * Lukáš Tyrychtr ([cs](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/cs)) [Stáhnout](https://addons.thunderbird.net/cs/addon/cardbook/)
 * Johnny Nielsen ([da](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/da)) [Hent nu](https://addons.thunderbird.net/da/addon/cardbook/)
 * Alexander Bergmann ([de](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/de)) [Jetzt herunterladen](https://addons.thunderbird.net/de/addon/cardbook/)
@@ -243,7 +246,18 @@ You are welcomed to contribute to this project by:
 
 
 #### Trailblazer
+
 * [Thomas McWork](https://github.com/thomas-mc-work): midwife for the public git repository
+
+
+### CardBook the new Thunderbird Address Book
+
+Supporters who would like to see CardBook as the new Thunderbird Address Book: 
+[Herman van Rink](https://bugzilla.mozilla.org/show_bug.cgi?id=1372580#c3), 
+[Mannshoch](https://bugzilla.mozilla.org/show_bug.cgi?id=1372580#c0), 
+[Philippe Vigneau](https://mail.mozilla.org/pipermail/tb-planning/2017-April/005378.html), 
+[Tradewatcher](https://bugzilla.mozilla.org/show_bug.cgi?id=1372580#c4),
+and others
 
 
 ### License
