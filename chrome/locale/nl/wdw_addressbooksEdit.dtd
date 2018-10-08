@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "s">
 <!ENTITY resetFnFormulaLabel "Herstellen naar standaardwaarde">
 <!ENTITY resetFnFormulaAccesskey "H">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">

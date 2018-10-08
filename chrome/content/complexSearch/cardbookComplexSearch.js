@@ -8,7 +8,7 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 			var result;
 		
 			function buildRegExp(aCard, aCase, aField, aTerm, aValue, aDiacritic) {
-				myField = cardbookUtils.getCardValueByField(aCard, aField);
+				myField = cardbookUtils.getCardValueByField(aCard, aField, false);
 				if (aDiacritic && myField.length != 0) {
 					for (var i = 0; i < myField.length; i++) {
 						myField[i] = cardbookRepository.normalizeString(myField[i]);

@@ -236,7 +236,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 
 		chooseAutocompleteRestrictSearchFieldsButton: function () {
 			var myTemplate = wdw_csvTranslator.getTemplate(wdw_cardbookConfiguration.autocompleteRestrictSearchFields);
-			var myArgs = {template: myTemplate, mode: "choice", lineHeader: true, columnSeparator: "", action: ""};
+			var myArgs = {template: myTemplate, mode: "choice", includePref: false, lineHeader: true, columnSeparator: "", action: ""};
 			var myWindow = window.openDialog("chrome://cardbook/content/csvTranslator/wdw_csvTranslator.xul", "", cardbookRepository.modalWindowParams, myArgs);
 			if (myArgs.action == "SAVE") {
 				var result = [];

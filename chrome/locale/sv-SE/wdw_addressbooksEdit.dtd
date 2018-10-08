@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "G">
 <!ENTITY resetFnFormulaLabel "Återställ till standard">
 <!ENTITY resetFnFormulaAccesskey "i">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">

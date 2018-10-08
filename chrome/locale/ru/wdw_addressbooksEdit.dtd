@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "Ф">
 <!ENTITY resetFnFormulaLabel "Сбросить до значений по умолчанию">
 <!ENTITY resetFnFormulaAccesskey "у">
+<!ENTITY applyToABButtonLabel "Применить к">
+<!ENTITY applyToABButtonAccesskey "П">

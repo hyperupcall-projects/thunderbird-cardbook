@@ -365,7 +365,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 						wdw_mergeCards.createCustomLabel(aRow, prefixRow + 'Label', cardbookRepository.customFields[i][j][1]);
 						var selected = true;
 						for (var k = 0; k < listOfCards.length; k++) {
-							var customValue = cardbookUtils.getCardValueByField(listOfCards[k], cardbookRepository.customFields[i][j][0]);
+							var customValue = cardbookUtils.getCardValueByField(listOfCards[k], cardbookRepository.customFields[i][j][0], false);
 							if (customValue != "") {
 								wdw_mergeCards.createCheckBox1(aRow, prefixRow + 'Checkbox' + k, selected);
 								wdw_mergeCards.createTextBox(aRow, prefixRow + 'Textbox' + k, customValue, selected, false);

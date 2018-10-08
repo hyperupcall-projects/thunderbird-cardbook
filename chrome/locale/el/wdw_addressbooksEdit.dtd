@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "Φ">
 <!ENTITY resetFnFormulaLabel "Επαναφέρετε τις προεπιλογές">
 <!ENTITY resetFnFormulaAccesskey "ρ">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">

@@ -2222,7 +2222,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		loadAccount: function (aDirPrefId, aSync, aAddAccount, aMode) {
 			var myPrefName = cardbookPreferences.getName(aDirPrefId);
 			if (myPrefName == "") {
-				cardbookPreferences.delBranch(aDirPrefId);
 				return;
 			} else {
 				var myPrefType = cardbookPreferences.getType(aDirPrefId);
@@ -2414,7 +2413,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						var myHeader = fileContentArray[0];
 					}
 					
-					var myArgs = {template: [], headers: myHeader, lineHeader: true, columnSeparator: myDelimiter, mode: "import", action: ""};
+					var myArgs = {template: [], headers: myHeader, includePref: false, lineHeader: true, columnSeparator: myDelimiter, mode: "import", action: ""};
 					var myWindow = window.openDialog("chrome://cardbook/content/csvTranslator/wdw_csvTranslator.xul", "", cardbookRepository.modalWindowParams, myArgs);
 					if (myArgs.action == "SAVE") {
 						var result = cardbookUtils.CSVToArray(aContent, myArgs.columnSeparator);
@@ -2583,7 +2582,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		writeCardsToCSVFile: function (aFileName, aFileLeafName, aListofCard) {
 			try {
 				var output = "";
-				var myArgs = {template: [], mode: "export", lineHeader: true, columnSeparator: ";", action: ""};
+				var myArgs = {template: [], mode: "export", includePref: false, lineHeader: true, columnSeparator: ";", action: ""};
 				var myWindow = window.openDialog("chrome://cardbook/content/csvTranslator/wdw_csvTranslator.xul", "", cardbookRepository.modalWindowParams, myArgs);
 				if (myArgs.action == "SAVE") {
 					var k = 0;
@@ -2599,10 +2598,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					for (var i = 0; i < aListofCard.length; i++) {
 						for (var j = 0; j < myArgs.template.length; j++) {
 							if (myArgs.template[j][0] == "categories.0.array") {
-								var tmpValue = cardbookUtils.getCardValueByField(aListofCard[i], myArgs.template[j][0]);
+								var tmpValue = cardbookUtils.getCardValueByField(aListofCard[i], myArgs.template[j][0], false);
 								tmpValue = cardbookUtils.unescapeArrayComma(cardbookUtils.escapeArrayComma(tmpValue)).join(",");
 							} else {
-								var tmpValue = cardbookUtils.getCardValueByField(aListofCard[i], myArgs.template[j][0]).join("\r\n");
+								var tmpValue = cardbookUtils.getCardValueByField(aListofCard[i], myArgs.template[j][0], myArgs.includePref).join("\r\n");
 							}
 							var tmpResult = "\"" + tmpValue + "\"";
 							if (k === 0) {

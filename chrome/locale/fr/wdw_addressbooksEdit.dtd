@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "m">
 <!ENTITY resetFnFormulaLabel "Réinitialiser">
 <!ENTITY resetFnFormulaAccesskey "R">
+<!ENTITY applyToABButtonLabel "Appliquer à …">
+<!ENTITY applyToABButtonAccesskey "A">

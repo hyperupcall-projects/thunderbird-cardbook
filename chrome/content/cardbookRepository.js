@@ -35,6 +35,7 @@ var cardbookRepository = {
 	dateFormats : ["YYYY-MM-DD", "YYYY.MM.DD", "YYYY/MM/DD", "YYYYMMDD", "DD-MM-YYYY", "DD.MM.YYYY", "DD/MM/YYYY", "DDMMYYYY", "MM-DD-YYYY", "MM.DD.YYYY", "MM/DD/YYYY", "MMDDYYYY"],
 
 	multilineFields : [ 'email', 'tel', 'adr', 'impp', 'url' ],
+	prefCSVPrefix : "*:",
 	
 	defaultDisplayedColumns : "cardIcon,fn,email.0.all,tel.0.all,bday,rev",
 	defaultAutocompleteRestrictSearchFields : "firstname|lastname",
@@ -495,7 +496,7 @@ var cardbookRepository = {
 		var lResult = "";
 		var sep = "|";
 		for (let i = 0; i < cardbookRepository.autocompleteRestrictSearchFields.length; i++) {
-			lResult = lResult + cardbookUtils.getCardValueByField(aCard, cardbookRepository.autocompleteRestrictSearchFields[i]).join() + sep;
+			lResult = lResult + cardbookUtils.getCardValueByField(aCard, cardbookRepository.autocompleteRestrictSearchFields[i], false).join() + sep;
 		}
 		lResult = lResult.slice(0, -1);
 		return cardbookRepository.makeSearchString(lResult);

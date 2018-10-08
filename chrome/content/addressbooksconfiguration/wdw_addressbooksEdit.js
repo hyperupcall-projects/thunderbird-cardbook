@@ -196,6 +196,25 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			document.getElementById('fnFormulaDescriptionLabel3').value = myLabel.trim();
 		},
 
+		populateApplyToAB: function () {
+			let applyToABMenupopup = document.getElementById('applyToABMenupopup');
+			let applyToABButton = document.getElementById('applyToABButton');
+			cardbookElementTools.loadAddressBooks(applyToABMenupopup, applyToABButton, "", true, true, true, false, true);
+		},
+
+		applyApplyToAB: function (aEvent) {
+			if (aEvent.target && aEvent.target.value) {
+				let myDirPrefId = aEvent.target.value;
+				for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
+					if (cardbookRepository.cardbookAccounts[i][1]) {
+						if ((cardbookRepository.cardbookAccounts[i][4] == myDirPrefId) || ("allAddressBooks" == myDirPrefId)) {
+							cardbookPreferences.setFnFormula(cardbookRepository.cardbookAccounts[i][4], document.getElementById('fnFormulaTextBox').value);
+						}
+					}
+				}
+			}
+		},
+
 		resetFnFormula: function () {
 			document.getElementById('fnFormulaTextBox').value = cardbookRepository.defaultFnFormula;
 		},
@@ -240,6 +259,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			
 			wdw_addressbooksEdit.loadFnFormula();
 			wdw_addressbooksEdit.searchForWrongCards();
+			wdw_addressbooksEdit.populateApplyToAB();
 		},
 
 		deleteOldDateFormat: function () {

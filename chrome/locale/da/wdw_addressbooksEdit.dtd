@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "n">
 <!ENTITY resetFnFormulaLabel "Gendan standardvalg">
 <!ENTITY resetFnFormulaAccesskey "d">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">

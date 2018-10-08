@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "В">
 <!ENTITY resetFnFormulaLabel "Відновити типові">
 <!ENTITY resetFnFormulaAccesskey "т">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">

@@ -302,10 +302,10 @@ if ("undefined" == typeof(cardbookUtils)) {
 			function compare2(a, b) { return collator.compareString(0, a, b)*aInvert; };
 			function compare3(a, b) { return collator.compareString(0, cardbookUtils.getName(a), cardbookUtils.getName(b))*aInvert; };
 			function compare4(a, b) { return ((a.isAList === b.isAList)? 0 : a.isAList? -1 : 1)*aInvert; };
-			function compare5(a, b) { return collator.compareString(0, cardbookUtils.getCardValueByField(a, aIndex), cardbookUtils.getCardValueByField(b, aIndex))*aInvert; };
+			function compare5(a, b) { return collator.compareString(0, cardbookUtils.getCardValueByField(a, aIndex, false), cardbookUtils.getCardValueByField(b, aIndex, false))*aInvert; };
 			function compare6(a, b) { return collator.compareString(0, cardbookRepository.cardbookGenderLookup[a.gender], cardbookRepository.cardbookGenderLookup[b.gender])*aInvert; };
 			function compare7(a, b) { return (cardbookDates.getDateForCompare(a, aIndex)*aInvert > cardbookDates.getDateForCompare(b, aIndex)*aInvert); };
-			function compare8(a, b) { return (cardbookUtils.getCardValueByField(a, aIndex) - cardbookUtils.getCardValueByField(b, aIndex))*aInvert; };
+			function compare8(a, b) { return (cardbookUtils.getCardValueByField(a, aIndex, false) - cardbookUtils.getCardValueByField(b, aIndex, false))*aInvert; };
 			if (aIndex != -1) {
 				if (aIndex == "name") {
 					return aArray.sort(compare3);
@@ -424,7 +424,16 @@ if ("undefined" == typeof(cardbookUtils)) {
 						aResultValue = this.appendToVcardData1(aResultValue, aArray[i][2] + "." + tmpArray[0], false, tmpArray[1]);
 					}
 				} else {
-					var lString = aArray[i][1].join(";");
+					var lString = "";
+					if (cardbookUtils.getPrefBooleanFromTypes(aArray[i][1])) {
+						if (aVersion == "4.0") {
+							lString = "PREF;";
+						} else {
+							lString = "TYPE=PREF;";
+						}
+					}
+					var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aArray[i][1]);
+					lString = lString + myInputTypes.join(";");
 					if (lString != "") {
 						lString = lString + ":";
 					}
@@ -1315,7 +1324,8 @@ if ("undefined" == typeof(cardbookUtils)) {
 			cardbookUtils.setCalculatedFields(targetCard);
 		},
 
-		getCardValueByField: function(aCard, aField) {
+		// not possible to include prefs for ADR field
+		getCardValueByField: function(aCard, aField, aIncludePref) {
 			var result = [];
 			if (aField.indexOf(".") > 0) {
 				var myFieldArray = aField.split(".");
@@ -1361,7 +1371,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 									var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
 								}
 								if (cardbookTypes.isMyCodePresent(myField, myType, ABTypeFormat, myInputTypes)) {
-									result.push(aCard[myField][i][0][myPosition]);
+									if (aIncludePref && myField!= "adr" && cardbookUtils.getPrefBooleanFromTypes(aCard[myField][i][1])) {
+										result.push(cardbookRepository.prefCSVPrefix + aCard[myField][i][0][myPosition]);
+									} else {
+										result.push(aCard[myField][i][0][myPosition]);
+									}
 								}
 							}
 						}
@@ -1460,6 +1474,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 						var re = /[\n\u0085\u2028\u2029]|\r\n?/;
 						var aValueArray = aValue.split(re);
 						for (var i = 0; i < aValueArray.length; i++) {
+							var myPref = false;
+							if (aValueArray[i].slice(0, 2) == cardbookRepository.prefCSVPrefix) {
+								aValueArray[i] = aValueArray[i].slice(3);
+								myPref = true;
+							}
 							var myType2 = "";
 							if (myType != "notype") {
 								for (var j = 0; j < cardbookRepository.cardbookCoreTypes["CARDDAV"][myField].length; j++) {
@@ -1470,7 +1489,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 									}
 								}
 							}
-							aCard[myField].push([ [aValueArray[i]], ["TYPE=" + myType2], "", [] ]);
+							if (myPref) {
+								aCard[myField].push([ [aValueArray[i]], ["TYPE=PREF", "TYPE=" + myType2], "", [] ]);
+							} else {
+								aCard[myField].push([ [aValueArray[i]], ["TYPE=" + myType2], "", [] ]);
+							}
 						}
 					}
 				}

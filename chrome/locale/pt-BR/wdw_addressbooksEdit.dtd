@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "y">
 <!ENTITY resetFnFormulaLabel "Restaurar original">
 <!ENTITY resetFnFormulaAccesskey "R">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">

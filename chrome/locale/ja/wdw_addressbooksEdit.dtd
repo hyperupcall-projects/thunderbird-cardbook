@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "Y">
 <!ENTITY resetFnFormulaLabel "デフォルトに戻す">
 <!ENTITY resetFnFormulaAccesskey "R">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">

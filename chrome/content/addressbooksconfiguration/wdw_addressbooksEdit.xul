@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookMain.css" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
 <?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % addressbooksEditDTD SYSTEM "chrome://cardbook/locale/wdw_addressbooksEdit.dtd"> %addressbooksEditDTD;
@@ -169,6 +170,14 @@
 									<textbox id="fnFormulaTextBox"/>
 									<button id="resetFnFormulaButton" label="&resetFnFormulaLabel;" accesskey="&resetFnFormulaAccesskey;"
 										oncommand="wdw_addressbooksEdit.resetFnFormula();"/>
+								</row>
+								<row align="center">
+									<label value=""/>
+									<label value=""/>
+									<button id="applyToABButton" type="menu" label="&applyToABButtonLabel;" accesskey="&applyToABButtonAccesskey;" 
+												sizetopopup="none" crop="center" flex="1" oncommand="wdw_addressbooksEdit.applyApplyToAB(event);">
+										<menupopup id="applyToABMenupopup"/>
+									</button>
 								</row>
 								<row align="center">
 									<label value=""/>

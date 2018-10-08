@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "y">
 <!ENTITY resetFnFormulaLabel "초기 설정">
 <!ENTITY resetFnFormulaAccesskey "R">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">

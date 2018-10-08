@@ -43,6 +43,10 @@
 								<textbox id="fieldDelimiterTextBox" size="5" oninput="wdw_csvTranslator.loadFoundColumns();"/>
 							</row>
 							<row align="center">
+								<label id="includePrefLabel" control="includePrefCheckBox" class="header"/>
+								<checkbox id="includePrefCheckBox" checked="false" persist="checked"/>
+							</row>
+							<row align="center">
 								<label id="lineHeaderLabel" control="lineHeaderCheckBox" class="header"/>
 								<checkbox id="lineHeaderCheckBox" checked="true"/>
 							</row>

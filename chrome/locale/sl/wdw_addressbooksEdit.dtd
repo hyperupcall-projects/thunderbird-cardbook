@@ -24,3 +24,5 @@
 <!ENTITY fnFormulaAccesskey "U">
 <!ENTITY resetFnFormulaLabel "Obnovi na privzeto">
 <!ENTITY resetFnFormulaAccesskey "n">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonAccesskey "A">
