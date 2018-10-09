@@ -24,5 +24,5 @@
 <!ENTITY fnFormulaAccesskey "z">
 <!ENTITY resetFnFormulaLabel "Obnovit na výchozí hodnotu">
 <!ENTITY resetFnFormulaAccesskey "h">
-<!ENTITY applyToABButtonLabel "??Apply to…??">
-<!ENTITY applyToABButtonAccesskey "A">
+<!ENTITY applyToABButtonLabel "Použít pro…">
+<!ENTITY applyToABButtonAccesskey "P">
