@@ -438,8 +438,8 @@ if ("undefined" == typeof(cardbookUtils)) {
 					}
 					if (lString != "") {
 						lString = lString.slice(0, -1);
+						lString = lString + ":";
 					}
-					lString = lString + ":";
 					aResultValue = this.appendToVcardData1(aResultValue, aField, false, lString + this.escapeArrays2(aArray[i][0]).join(";"));
 				}
 			}
