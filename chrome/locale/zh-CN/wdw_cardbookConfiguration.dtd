@@ -190,7 +190,7 @@
 <!ENTITY syncWarn "同步将你的修改传到服务器和将服务器的修改传给你">
 <!ENTITY initialSyncLabel "在 Thunderbird 启动时运行同步">
 <!ENTITY initialSyncAccesskey "R">
-<!ENTITY initialSyncDelayLabel "出事同步延迟（秒）">
+<!ENTITY initialSyncDelayLabel "初次同步延迟（秒）">
 <!ENTITY initialSyncDelayAccesskey "y">
 <!ENTITY solveConflictsLabel "如果联系人在服务器和本地都更新">
 <!ENTITY solveConflictsLocalLabel "优先本地修改">
@@ -202,7 +202,7 @@
 <!ENTITY maxModifsPushedLabel "每次同步推送的最大修改数">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "请求">
-<!ENTITY requestsTimeoutLabel "超市（秒）">
+<!ENTITY requestsTimeoutLabel "超时（秒）">
 <!ENTITY requestsTimeoutAccesskey "T">
 <!ENTITY multigetLabel "对于 GET 请求，联系人分组以">
 <!ENTITY multigetAccesskey "G">
