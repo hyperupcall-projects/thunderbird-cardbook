@@ -433,10 +433,13 @@ if ("undefined" == typeof(cardbookUtils)) {
 						}
 					}
 					var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aArray[i][1]);
-					lString = lString + myInputTypes.join(";");
-					if (lString != "") {
-						lString = lString + ":";
+					for (let j = 0; j < myInputTypes.length; j++) {
+						lString = lString + "TYPE=" + myInputTypes[j] + ";";
 					}
+					if (lString != "") {
+						lString = lString.slice(0, -1);
+					}
+					lString = lString + ":";
 					aResultValue = this.appendToVcardData1(aResultValue, aField, false, lString + this.escapeArrays2(aArray[i][0]).join(";"));
 				}
 			}

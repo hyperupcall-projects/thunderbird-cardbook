@@ -101,7 +101,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "31.7");
+			prefs.setCharPref("addonVersion", "31.8");
 			
 			// not UI accessible prefs
 			prefs.setBoolPref("convertOldCustomTypes", false);
