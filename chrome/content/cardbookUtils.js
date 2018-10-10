@@ -1479,7 +1479,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 						for (var i = 0; i < aValueArray.length; i++) {
 							var myPref = false;
 							if (aValueArray[i].slice(0, 2) == cardbookRepository.prefCSVPrefix) {
-								aValueArray[i] = aValueArray[i].slice(3);
+								aValueArray[i] = aValueArray[i].slice(2);
 								myPref = true;
 							}
 							var myType2 = "";
