@@ -6,6 +6,7 @@
 <!ENTITY nameAccesskey "N">
 <!ENTITY typeLabel "Art">
 <!ENTITY urlLabel "URL">
+<!ENTITY usernameLabel "Benutzername">
 <!ENTITY readonlyLabel "Schreibgeschützter Modus">
 <!ENTITY readonlyAccesskey "S">
 <!ENTITY vCardVersionLabel "vCard">

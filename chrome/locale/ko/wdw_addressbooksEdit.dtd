@@ -6,6 +6,7 @@
 <!ENTITY nameAccesskey "N">
 <!ENTITY typeLabel "종류">
 <!ENTITY urlLabel "URL 주소">
+<!ENTITY usernameLabel "사용자 이름">
 <!ENTITY readonlyLabel "읽기 전용 모드">
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "가상 카드">

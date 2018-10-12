@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "针对 CardDAV 类型，输入你的远程通讯录的 URL你可尝试使用不完整的 URL (例如 : http(s)://carddav.example.org)针对 Google 通讯录，不要指定此字段">
 <!ENTITY remotePage.url.label "网址">
 <!ENTITY remotePage.credentials.description "输入认证信息以访问你的通讯录针对 Google 通讯录，用户名应是 Google 邮件地址">
+<!ENTITY remotePage.user.label "用户名">
+<!ENTITY remotePage.password.label "密码">
+<!ENTITY remotePage.passwordShow.label "显示">
 <!ENTITY remotePage.validatebutton.label "验证">
 
 <!ENTITY locationSearchPage.wizard.description "保存的搜索结果的定义">

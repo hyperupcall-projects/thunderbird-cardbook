@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "카드 암호 및 버전 관리 (CardDAV) 유형의 경우 원격 주소록의 URL을 입력하십시오. 부분 URL (예: http(s)://carddav.example.or.kr)을 사용해보십시오. 구글 주소록의 경우 이 입력란을 지정하지 마십시오.">
 <!ENTITY remotePage.url.label "URL 주소">
 <!ENTITY remotePage.credentials.description "주소록에 액세스하기위한 자격 증명을 입력하십시오. 구글 주소록의 경우, 사용자 이름은 귀하의 이메일이어야합니다.">
+<!ENTITY remotePage.user.label "사용자 이름">
+<!ENTITY remotePage.password.label "암호">
+<!ENTITY remotePage.passwordShow.label "표시">
 <!ENTITY remotePage.validatebutton.label "유효성을 검사하다">
 
 <!ENTITY locationSearchPage.wizard.description "저장된 검색의 정의.">

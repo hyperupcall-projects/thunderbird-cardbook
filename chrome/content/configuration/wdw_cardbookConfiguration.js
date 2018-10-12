@@ -1426,6 +1426,40 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			}
 		},
 		
+		showPassword: function () {
+			var passwordType = document.getElementById('URLPhonePasswordTextBox').type;
+			if (passwordType != "password") {
+				document.getElementById('URLPhonePasswordTextBox').type = "password";
+			} else {
+				document.getElementById('URLPhonePasswordTextBox').type = "";
+			}
+		},
+
+		displayURLPhones: function () {
+			if (document.getElementById('imppsCategoryRadiogroup').selectedItem.value == "impp") {
+				document.getElementById('URLPhoneGroupbox').hidden = true;
+			} else {
+				document.getElementById('URLPhoneGroupbox').hidden = false;
+				if (wdw_cardbookConfiguration.allIMPPs['tel'].length == 1 && wdw_cardbookConfiguration.allIMPPs['tel'][0][2] == "url") {
+					document.getElementById('URLPhoneURLLabel').disabled = false;
+					document.getElementById('URLPhoneURLTextBox').disabled = false;
+					document.getElementById('URLPhoneUserLabel').disabled = false;
+					document.getElementById('URLPhoneUserTextBox').disabled = false;
+					document.getElementById('URLPhonePasswordLabel').disabled = false;
+					document.getElementById('URLPhonePasswordTextBox').disabled = false;
+					document.getElementById('URLPhoneBackgroundCheckBox').disabled = false;
+				} else {
+					document.getElementById('URLPhoneURLLabel').disabled = true;
+					document.getElementById('URLPhoneURLTextBox').disabled = true;
+					document.getElementById('URLPhoneUserLabel').disabled = true;
+					document.getElementById('URLPhoneUserTextBox').disabled = true;
+					document.getElementById('URLPhonePasswordLabel').disabled = true;
+					document.getElementById('URLPhonePasswordTextBox').disabled = true;
+					document.getElementById('URLPhoneBackgroundCheckBox').disabled = true;
+				}
+			}
+		},
+		
 		selectIMPPsCategory: function () {
 			wdw_cardbookConfiguration.selectIMPPs();
 			wdw_cardbookConfiguration.sortTrees(null, 'IMPPsTree');
@@ -1446,6 +1480,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				btnEdit.disabled = true;
 			}
 			document.getElementById("deleteIMPPLabel").disabled = btnEdit.disabled;
+			wdw_cardbookConfiguration.displayURLPhones();
 		},
 
 		loadIMPPs: function () {

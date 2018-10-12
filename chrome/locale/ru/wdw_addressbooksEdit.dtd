@@ -6,6 +6,7 @@
 <!ENTITY nameAccesskey "И">
 <!ENTITY typeLabel "Тип">
 <!ENTITY urlLabel "URL">
+<!ENTITY usernameLabel "Имя пользователя">
 <!ENTITY readonlyLabel "Режим «только чтение»">
 <!ENTITY readonlyAccesskey "P">
 <!ENTITY vCardVersionLabel "vCard">

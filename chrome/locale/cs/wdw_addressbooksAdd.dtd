@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Pro adresář CardDAV zadejte URL vašeho vzdáleného adresáře. Můžete zkusit částečnou URL (příklad : http(s)://carddav.example.org). Pro Google adresář toto pole nevyplňujte">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Zadejte přihlašovací údaje pro přístup k vašemu vzdálenému adresáři. Pro Google adresář by mělo být uživatelské jméno váš Google e-mail.">
+<!ENTITY remotePage.user.label "Uživatelské jméno">
+<!ENTITY remotePage.password.label "Heslo">
+<!ENTITY remotePage.passwordShow.label "Zobrazit">
 <!ENTITY remotePage.validatebutton.label "Ověřit">
 
 <!ENTITY locationSearchPage.wizard.description "Definice pokročilého vyhledávání.">

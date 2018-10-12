@@ -160,6 +160,18 @@
 <!ENTITY renameIMPPAccesskey "z">
 <!ENTITY deleteIMPPLabel "Törlés">
 <!ENTITY deleteIMPPAccesskey "T">
+<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
+<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneURLLabel "Webcím">
+<!ENTITY URLPhoneURLAccesskey "W">
+<!ENTITY URLPhoneUserLabel "Felhasználónév">
+<!ENTITY URLPhoneUserAccesskey "F">
+<!ENTITY URLPhonePasswordLabel "Jelszó">
+<!ENTITY URLPhonePasswordAccesskey "e">
+<!ENTITY URLPhonePasswordShowLabel "Jelszó megjelenítése">
+<!ENTITY URLPhonePasswordShowAccesskey "m">
+<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Sorrend">
 <!ENTITY customFieldCodeLabel "Mező neve">

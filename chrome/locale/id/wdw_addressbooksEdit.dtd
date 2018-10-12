@@ -6,6 +6,7 @@
 <!ENTITY nameAccesskey "N">
 <!ENTITY typeLabel "Jenis">
 <!ENTITY urlLabel "Alamat URL">
+<!ENTITY usernameLabel "Nama Pengguna">
 <!ENTITY readonlyLabel "Mode baca-saja">
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vKartu">

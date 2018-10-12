@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Įveskite CardDAV“ tipo nuotolinės adresų knygos URL adresą. Galite pabandyti naudoti dalinį URL (pavyzdžiui: http(s)://carddav.example.org). Google“ adresų knygelėje nenurodykite šio lauko.">
 <!ENTITY remotePage.url.label "Tinklalapis">
 <!ENTITY remotePage.credentials.description "Įveskite prieigos prie savo adresų knygos įgaliojimus. Google“ adresų knygoje naudotojo vardas turėtų būti jūsų Google“ el. pašto adresas.">
+<!ENTITY remotePage.user.label "Abonento vardas">
+<!ENTITY remotePage.password.label "Slaptažodis">
+<!ENTITY remotePage.passwordShow.label "Rodyti">
 <!ENTITY remotePage.validatebutton.label "Patvirtinti">
 
 <!ENTITY locationSearchPage.wizard.description "Išsaugotas paieškos apibrėžimas">

@@ -13,6 +13,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		Components.utils.import("resource://gre/modules/AddonManager.jsm");
 		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
+	try {
+		Components.utils.importGlobalProperties(["XMLHttpRequest"]);
+	}
+	catch(e) {}
 
 	var wdw_cardbook = {
 		
@@ -1014,8 +1018,23 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var telProtocolLine = cardbookPreferences.getStringPref("extensions.cardbook.tels.0");
 				var telProtocolLineArray = telProtocolLine.split(':');
 				var telProtocol = telProtocolLineArray[2];
-				var myResult = telProtocol + ":" + wdw_cardbook.currentValue;
-				cardbookUtils.openExternalURL(cardbookUtils.formatTelForOpenning(myResult));
+				var myValue = cardbookUtils.formatTelForOpenning(wdw_cardbook.currentValue);
+				if (telProtocol != "url") {
+					var myResult = telProtocol + ":" + myValue;
+					cardbookUtils.openExternalURL(myResult);
+				} else {
+					var myUrl = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneURL").replace("$1", myValue);
+					var myBackground = cardbookPreferences.getBoolPref("extensions.cardbook.URLPhoneBackground");
+					if (myBackground) {
+						var myUser = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneUser");
+						var myPassword = cardbookPreferences.getStringPref("extensions.cardbook.URLPhonePassword");
+						var req = new XMLHttpRequest();
+						req.open('GET', myUrl, true, myUser, myPassword);
+						req.send(null);
+					} else {
+						cardbookUtils.openExternalURL(myUrl);
+					}
+				}
 			}
 		},
 

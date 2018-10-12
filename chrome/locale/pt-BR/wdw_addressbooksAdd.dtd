@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Para CardDAV, insira o URL da agenda remota. Use um URL do tipo (ex: http(s)://carddav.example.org). Para agenda do Google, não coloque nada neste campo.">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Coloque as credenciais de acesso à agenda. Para a agenda da Google, o ‘nome de usário’ deve ser o seu email Google.">
+<!ENTITY remotePage.user.label "Nome de usuário">
+<!ENTITY remotePage.password.label "Senha">
+<!ENTITY remotePage.passwordShow.label "Mostrar">
 <!ENTITY remotePage.validatebutton.label "Validar">
 
 <!ENTITY locationSearchPage.wizard.description "Definição da busca avançada.">

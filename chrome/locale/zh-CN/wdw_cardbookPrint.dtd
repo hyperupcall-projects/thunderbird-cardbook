@@ -24,7 +24,7 @@
 <!ENTITY emailAccesskey "E">
 <!ENTITY imppLabel "互联网通讯">
 <!ENTITY imppAccesskey "I">
-<!ENTITY urlLabel "URLs">
+<!ENTITY urlLabel "网址">
 <!ENTITY urlAccesskey "U">
 <!ENTITY noteLabel "备注">
 <!ENTITY noteAccesskey "N">

@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "For en CardDAV-type, indtast din fjerne adressebogs URL. Du kan prøve at bruge en delvis URL (eksempel : http(s)://carddav.example.org). Specificer ikke dette felt for en Google-adressebog.">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Indtast akkreditiverne for adgang til din adressebog. For en Google-adressebog, bør brugernavnet være din Google e-mail.">
+<!ENTITY remotePage.user.label "Brugernavn">
+<!ENTITY remotePage.password.label "Adgangskode">
+<!ENTITY remotePage.passwordShow.label "Vis">
 <!ENTITY remotePage.validatebutton.label "Valider">
 
 <!ENTITY locationSearchPage.wizard.description "Definition af den gemte søgning.">

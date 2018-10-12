@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Če želite uporabljati vrsto CardDAV, vnesite URL oddaljenega imenika. Lahko uporabite delni URL (npr.: http(s)://carddav.example.org). Če želite uporabljati Googlov imenik, pustite to polje prazno.">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Vnesite poverila za odstop do imenika. Če želite uporabljati Googlov imenik, kot uporabniško ime navedite svoj Googlov e-poštni naslov.">
+<!ENTITY remotePage.user.label "Uporabniško ime">
+<!ENTITY remotePage.password.label "Geslo">
+<!ENTITY remotePage.passwordShow.label "Prikaži">
 <!ENTITY remotePage.validatebutton.label "Potrdi">
 
 <!ENTITY locationSearchPage.wizard.description "Določilo naprednega iskanja.">

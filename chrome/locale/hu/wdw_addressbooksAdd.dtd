@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "CardDAV-re, írjál be a távoli névjegytár mappa webcímet. Megpróbálja használni részleges webcímet (például http(s)://carddav.például.hu). Google névjegytár: hagyja üresen a mezőt.">
 <!ENTITY remotePage.url.label "Webcím">
 <!ENTITY remotePage.credentials.description "Írja be a hitelesítő adatok hozzáférését a névjegytár. Google névjegytár: Google e-mailcím a felhasználónév.">
+<!ENTITY remotePage.user.label "Felhasználónév">
+<!ENTITY remotePage.password.label "Jelszó">
+<!ENTITY remotePage.passwordShow.label "Jelszó megjelenítése">
 <!ENTITY remotePage.validatebutton.label "Érvényesít">
 
 <!ENTITY locationSearchPage.wizard.description "Mentett keresés meghatározása.">

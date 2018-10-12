@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "För CardDAV, ange URL'en till din online adressbok. Du kan prova att ange en del av URL'n (t.ex : http(s)://carddav.example.org). Lämna tomt om du ansluter till en Google adressbok.">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Ange dina inloggningsuppgifter för adressboken. För en Google adressbok, ange din Google mejladress.">
+<!ENTITY remotePage.user.label "Användarnamn">
+<!ENTITY remotePage.password.label "Lösenord">
+<!ENTITY remotePage.passwordShow.label "Visa">
 <!ENTITY remotePage.validatebutton.label "Validera/Testa">
 
 <!ENTITY locationSearchPage.wizard.description "Definition av den sparade sökningen.">

@@ -160,6 +160,18 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "削除">
 <!ENTITY deleteIMPPAccesskey "D">
+<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
+<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneURLLabel "ユニフォームリソースロケータ「URL」">
+<!ENTITY URLPhoneURLAccesskey "U">
+<!ENTITY URLPhoneUserLabel "ユーザー名">
+<!ENTITY URLPhoneUserAccesskey "t">
+<!ENTITY URLPhonePasswordLabel "パスワード">
+<!ENTITY URLPhonePasswordAccesskey "P">
+<!ENTITY URLPhonePasswordShowLabel "ショー">
+<!ENTITY URLPhonePasswordShowAccesskey "S">
+<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "ランク">
 <!ENTITY customFieldCodeLabel "フィールド名">

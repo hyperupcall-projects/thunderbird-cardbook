@@ -160,6 +160,18 @@
 <!ENTITY renameIMPPAccesskey "B">
 <!ENTITY deleteIMPPLabel "Löschen">
 <!ENTITY deleteIMPPAccesskey "L">
+<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
+<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneURLLabel "URL">
+<!ENTITY URLPhoneURLAccesskey "U">
+<!ENTITY URLPhoneUserLabel "Benutzername">
+<!ENTITY URLPhoneUserAccesskey "z">
+<!ENTITY URLPhonePasswordLabel "Passwort">
+<!ENTITY URLPhonePasswordAccesskey "P">
+<!ENTITY URLPhonePasswordShowLabel "Passwort anzeigen">
+<!ENTITY URLPhonePasswordShowAccesskey "a">
+<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Rang">
 <!ENTITY customFieldCodeLabel "Feldname">

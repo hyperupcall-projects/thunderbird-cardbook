@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Для типу КартаDAV «CardDAV» введіть URL-адресу вашої віддаленої адресної книги. Ви можете спробувати використовувати часткову URL-адресу (Приклад: http(s)://carddav.example.org.uk). Для адресної книги Гугл не вказуйте це поле.">
 <!ENTITY remotePage.url.label "Уніфікований покажчик інформаційного ресурсу «URL»">
 <!ENTITY remotePage.credentials.description "Введіть облікові дані для доступу до своєї адресної книги. Для адресної книги Гугл ім'я користувача повинно бути вашим адресою Гугл.">
+<!ENTITY remotePage.user.label "Ім'я користувача">
+<!ENTITY remotePage.password.label "Пароль">
+<!ENTITY remotePage.passwordShow.label "Показати">
 <!ENTITY remotePage.validatebutton.label "Підтвердження">
 
 <!ENTITY locationSearchPage.wizard.description "Віртуальну теку  визначень">

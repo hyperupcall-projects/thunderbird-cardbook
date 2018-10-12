@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Для типа CardDAV введите URL удалённой адресной книги. Можно попробовать использовать часть URL (например : http(s)://carddav.example.org). Для адресной книги Google, оставьте поле пустым.">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Введите реквизиты доступа для подключения к адресной книге. Для адресной книги Google именем пользователя является адрес email на серверах Google.">
+<!ENTITY remotePage.user.label "Имя пользователя">
+<!ENTITY remotePage.password.label "Пароль">
+<!ENTITY remotePage.passwordShow.label "Показать">
 <!ENTITY remotePage.validatebutton.label "Проверить">
 
 <!ENTITY locationSearchPage.wizard.description "Параметры расширенного поиска">

@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Per rubriche CardDAV, inserisci l'URL della tua rubrica remota. Puoi provare a utilizzare un URL parziale (esempio: http(s)://carddav.example.org). Per rubriche Google, NON riempire questo campo.">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Inserire le credenziali di accesso alla tua rubrica. Per rubriche Google, il nome utente corrisponde alla tua email su Google.">
+<!ENTITY remotePage.user.label "Nome utente">
+<!ENTITY remotePage.password.label "Password">
+<!ENTITY remotePage.passwordShow.label "Mostra">
 <!ENTITY remotePage.validatebutton.label "Conferma">
 
 <!ENTITY locationSearchPage.wizard.description "Definizione della ricerca avanzata.">

@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "カード分散オーサリングとバージョン管理「CardDAV」タイプの場合は、リモートアドレス帳のユニフォームリソースロケータ「URL」を入力します〈例：http〈s〉：//carddav.example.or.jp〉。グーグルアドレス帳の場合は、このフィールドを指定しないでください。">
 <!ENTITY remotePage.url.label "ユニフォームリソースロケータ「URL」">
 <!ENTITY remotePage.credentials.description "アドレス帳にアクセスするための認証情報を入力します。グーグルアドレス帳の場合、ユーザー名はグーグルのメールアドレスにする必要があります。">
+<!ENTITY remotePage.user.label "ユーザー名">
+<!ENTITY remotePage.password.label "パスワード">
+<!ENTITY remotePage.passwordShow.label "ショー">
 <!ENTITY remotePage.validatebutton.label "検証">
 
 <!ENTITY locationSearchPage.wizard.description "保存された検索の定義。">

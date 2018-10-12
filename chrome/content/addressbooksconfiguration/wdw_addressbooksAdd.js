@@ -559,7 +559,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 					if (wdw_addressbooksAdd.gAccountsFound[0][3].length > 0) {
 						cardbookElementTools.loadVCardVersions("vCardVersionPageNameMenupopup", "vCardVersionPageName", wdw_addressbooksAdd.gAccountsFound[0][3]);
 					} else {
-						cardbookElementTools.loadVCardVersions("vCardVersionPageNameMenupopup", "vCardVersionPageName");
+						cardbookElementTools.loadVCardVersions("vCardVersionPageNameMenupopup", "vCardVersionPageName", ["3.0"]);
 					}
 				}
 				var aTextbox = document.getElementById('serverColorInput');
@@ -661,8 +661,13 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				if (window.arguments[0].action == "discovery") {
 					document.getElementById('remotePageUsername').value = wdw_addressbooksAdd.gAccountsFound[i][1];
 				}
-				wdw_addressbooksAdd.createBoxes(wdw_addressbooksAdd.gAccountsFound[i][2], wdw_addressbooksAdd.gAccountsFound[i][0], wdw_addressbooksAdd.gAccountsFound[i][2],
-												wdw_addressbooksAdd.gAccountsFound[i][3], wdw_addressbooksAdd.checkUrlLinesRequired);
+				if (wdw_addressbooksAdd.gAccountsFound[i][3].length > 0) {
+					wdw_addressbooksAdd.createBoxes(wdw_addressbooksAdd.gAccountsFound[i][2], wdw_addressbooksAdd.gAccountsFound[i][0], wdw_addressbooksAdd.gAccountsFound[i][2],
+													wdw_addressbooksAdd.gAccountsFound[i][3], wdw_addressbooksAdd.checkUrlLinesRequired);
+				} else {
+					wdw_addressbooksAdd.createBoxes(wdw_addressbooksAdd.gAccountsFound[i][2], wdw_addressbooksAdd.gAccountsFound[i][0], wdw_addressbooksAdd.gAccountsFound[i][2],
+													["3.0"], wdw_addressbooksAdd.checkUrlLinesRequired);
+				}
 			}
 			for (var i = 0; i < wdw_addressbooksAdd.gStandardAddressbooks.length; i++) {
 				wdw_addressbooksAdd.createBoxes(wdw_addressbooksAdd.gStandardAddressbooks[i][0], "dummy", wdw_addressbooksAdd.gStandardAddressbooks[i][1],

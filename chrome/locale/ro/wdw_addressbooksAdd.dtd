@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Pentru agenda de tip CardDAV, introdu adresa URL a agendei la distanță. Poți încerca să utilizezi o adresă URL parțială (de exemplu : http(s)://carddav.exemplu.org). Pentru o agendă Google, nu introduce acest câmp.">
 <!ENTITY remotePage.url.label "Adresa URL">
 <!ENTITY remotePage.credentials.description "Introdu acreditările pentru accesarea agendei tale. Pentru o agendă Google, numele de utilizator ar trebui să fie adresa de email Google.">
+<!ENTITY remotePage.user.label "Utilizator">
+<!ENTITY remotePage.password.label "Parolă">
+<!ENTITY remotePage.passwordShow.label "Arată">
 <!ENTITY remotePage.validatebutton.label "Validează">
 
 <!ENTITY locationSearchPage.wizard.description "Definirea căutării salvate">

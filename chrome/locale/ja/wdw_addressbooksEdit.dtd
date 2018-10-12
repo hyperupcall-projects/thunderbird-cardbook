@@ -6,6 +6,7 @@
 <!ENTITY nameAccesskey "N">
 <!ENTITY typeLabel "タイプ">
 <!ENTITY urlLabel "ユニフォームリソースロケータ「URL」">
+<!ENTITY usernameLabel "ユーザー名">
 <!ENTITY readonlyLabel "読み取り専用モード">
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "仮想カード「vCard」">

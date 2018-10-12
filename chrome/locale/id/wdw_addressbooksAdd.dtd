@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Untuk tipe CardDAV, masukkan URL buku alamat jauh Anda. Anda dapat mencoba menggunakan sebagian Alamat URL (sebagai contoh: http(s)://carddav.contoh.or.id). Untuk buku alamat Google, jangan tentukan bidang ini.">
 <!ENTITY remotePage.url.label "Alamat URL">
 <!ENTITY remotePage.credentials.description "Masukkan kredensial untuk mengakses buku alamat Anda. Untuk buku alamat Google, nama pengguna seharusnya email Google Anda.">
+<!ENTITY remotePage.user.label "Nama Pengguna">
+<!ENTITY remotePage.password.label "Sandi">
+<!ENTITY remotePage.passwordShow.label "Menunjukkan">
 <!ENTITY remotePage.validatebutton.label "Mengesahkan">
 
 <!ENTITY locationSearchPage.wizard.description "Definisi pencarian tersimpan.">

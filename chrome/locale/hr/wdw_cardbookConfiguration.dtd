@@ -160,6 +160,18 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "Izbriši">
 <!ENTITY deleteIMPPAccesskey "D">
+<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
+<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneURLLabel "URL">
+<!ENTITY URLPhoneURLAccesskey "U">
+<!ENTITY URLPhoneUserLabel "Korisnik">
+<!ENTITY URLPhoneUserAccesskey "K">
+<!ENTITY URLPhonePasswordLabel "Lozinka">
+<!ENTITY URLPhonePasswordAccesskey "L">
+<!ENTITY URLPhonePasswordShowLabel "Pokaži">
+<!ENTITY URLPhonePasswordShowAccesskey "P">
+<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Rangiranje">
 <!ENTITY customFieldCodeLabel "Ime polja">

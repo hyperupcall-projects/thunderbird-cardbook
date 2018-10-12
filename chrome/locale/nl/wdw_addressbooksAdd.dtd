@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "Bij een CardDAV-type: vul de URL van het internet-adresboek in.">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Toegangscodes voor het internet-adresboek. (Let op: voor Google-adresboek de Google-email invullen.)">
+<!ENTITY remotePage.user.label "Gebruikersnaam">
+<!ENTITY remotePage.password.label "Wachtwoord">
+<!ENTITY remotePage.passwordShow.label "Toon">
 <!ENTITY remotePage.validatebutton.label "Controleren">
 
 <!ENTITY locationSearchPage.wizard.description "Definitie van geavanceerd zoeken">

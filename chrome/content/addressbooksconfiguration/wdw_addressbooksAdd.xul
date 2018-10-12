@@ -5,7 +5,6 @@
 <?xml-stylesheet href="chrome://messenger/skin/searchDialog.css" type="text/css"?>
 <!DOCTYPE window [
 	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
-	<!ENTITY % passwordDTD SYSTEM "chrome://cardbook/locale/wdw_password.dtd"> %passwordDTD;
 	<!ENTITY % addressbooksAddDTD SYSTEM "chrome://cardbook/locale/wdw_addressbooksAdd.dtd"> %addressbooksAddDTD;
 	<!ENTITY % SearchDialogDTD SYSTEM "chrome://messenger/locale/SearchDialog.dtd"> %SearchDialogDTD;
 	<!ENTITY % searchTermOverlayDTD SYSTEM "chrome://messenger/locale/searchTermOverlay.dtd"> %searchTermOverlayDTD;
@@ -167,18 +166,18 @@
 					<separator class="groove-thin"/>
 					<description>&remotePage.credentials.description;</description>
 					<row align="center">
-						<label id="usernameLabel" value="&usernameLabel;" control="remotePageUsername"/>
+						<label id="usernameLabel" value="&remotePage.user.label;" control="remotePageUsername"/>
 						<textbox id="remotePageUsername"
 							required="true"
 							oninput="wdw_addressbooksAdd.remotePageTextboxInput();"/>
 					</row>
 					<row align="center">
-						<label id="remotePagePasswordLabel" value="&passwordLabel;" control="remotePagePassword"/>
+						<label id="remotePagePasswordLabel" value="&remotePage.password.label;" control="remotePagePassword"/>
 						<textbox id="remotePagePassword"
 							type="password"
 							required="true"
 							oninput="wdw_addressbooksAdd.remotePageTextboxInput();"/>
-						<checkbox id="passwordCheckBox" label="&passwordShowLabel;" oncommand="wdw_addressbooksAdd.showPassword();" disabled="false"/>
+						<checkbox id="passwordCheckBox" label="&remotePage.passwordShow.label;" oncommand="wdw_addressbooksAdd.showPassword();" disabled="false"/>
 					</row>
 				</rows>
 			</grid>

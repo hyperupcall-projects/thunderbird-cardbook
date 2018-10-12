@@ -6,6 +6,7 @@
 <!ENTITY nameAccesskey "N">
 <!ENTITY typeLabel "类型">
 <!ENTITY urlLabel "网址">
+<!ENTITY usernameLabel "用户名">
 <!ENTITY readonlyLabel "只读模式">
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "vCard">

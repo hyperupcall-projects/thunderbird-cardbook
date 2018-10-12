@@ -13,7 +13,6 @@
 	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
 	<!ENTITY % namesDTD SYSTEM "chrome://cardbook/locale/wdw_nameEdition.dtd"> %namesDTD;
 	<!ENTITY % orgDTD SYSTEM "chrome://cardbook/locale/wdw_orgEdition.dtd"> %orgDTD;
-	<!ENTITY % passwordDTD SYSTEM "chrome://cardbook/locale/wdw_password.dtd"> %passwordDTD;
 ]>
 
 <prefwindow xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
@@ -43,28 +42,17 @@
 
 	<prefpane id="generalTab" label="&generalTabLabel;" index="general">
 		<preferences id="cardbookGeneralPreferences">
-			<preference id="extensions.cardbook.exclusive"
-				name="extensions.cardbook.exclusive" type="bool"/>
-			<preference id="extensions.cardbook.autocompletion"
-				name="extensions.cardbook.autocompletion" type="bool"/>
-			<preference id="extensions.cardbook.autocompleteSortByPopularity"
-				name="extensions.cardbook.autocompleteSortByPopularity" type="bool"/>
-			<preference id="extensions.cardbook.proposeConcatEmails"
-				name="extensions.cardbook.proposeConcatEmails" type="bool"/>
-			<preference id="extensions.cardbook.autocompleteShowAddressbook"
-				name="extensions.cardbook.autocompleteShowAddressbook" type="bool"/>
-			<preference id="extensions.cardbook.autocompleteWithColor"
-				name="extensions.cardbook.autocompleteWithColor" type="bool"/>
-			<preference id="extensions.cardbook.autocompleteRestrictSearch"
-				name="extensions.cardbook.autocompleteRestrictSearch" type="bool"/>
-			<preference id="extensions.cardbook.autocompleteRestrictSearchFields"
-				name="extensions.cardbook.autocompleteRestrictSearchFields" type="string"/>
-			<preference id="extensions.cardbook.useColor"
-				name="extensions.cardbook.useColor" type="string"/>
-			<preference id="extensions.cardbook.debugMode"
-				name="extensions.cardbook.debugMode" type="bool"/>
-			<preference id="extensions.cardbook.statusInformationLineNumber"
-				name="extensions.cardbook.statusInformationLineNumber" type="string"/>
+			<preference id="extensions.cardbook.exclusive" name="extensions.cardbook.exclusive" type="bool"/>
+			<preference id="extensions.cardbook.autocompletion" name="extensions.cardbook.autocompletion" type="bool"/>
+			<preference id="extensions.cardbook.autocompleteSortByPopularity" name="extensions.cardbook.autocompleteSortByPopularity" type="bool"/>
+			<preference id="extensions.cardbook.proposeConcatEmails" name="extensions.cardbook.proposeConcatEmails" type="bool"/>
+			<preference id="extensions.cardbook.autocompleteShowAddressbook" name="extensions.cardbook.autocompleteShowAddressbook" type="bool"/>
+			<preference id="extensions.cardbook.autocompleteWithColor" name="extensions.cardbook.autocompleteWithColor" type="bool"/>
+			<preference id="extensions.cardbook.autocompleteRestrictSearch" name="extensions.cardbook.autocompleteRestrictSearch" type="bool"/>
+			<preference id="extensions.cardbook.autocompleteRestrictSearchFields" name="extensions.cardbook.autocompleteRestrictSearchFields" type="string"/>
+			<preference id="extensions.cardbook.useColor" name="extensions.cardbook.useColor" type="string"/>
+			<preference id="extensions.cardbook.debugMode" name="extensions.cardbook.debugMode" type="bool"/>
+			<preference id="extensions.cardbook.statusInformationLineNumber" name="extensions.cardbook.statusInformationLineNumber" type="string"/>
 		</preferences>
 
 		<groupbox>
@@ -190,26 +178,16 @@
 
 	<prefpane id="CardBookTab" label="&CardBookTabLabel;" index="CardBook">
 		<preferences id="cardbookCardBookPreferences">
-			<preference id="extensions.cardbook.mailPopularityTabView"
-				name="extensions.cardbook.mailPopularityTabView" type="bool"/>
-			<preference id="extensions.cardbook.technicalTabView"
-				name="extensions.cardbook.technicalTabView" type="bool"/>
-			<preference id="extensions.cardbook.vcardTabView"
-				name="extensions.cardbook.vcardTabView" type="bool"/>
-			<preference id="extensions.cardbook.advancedTabView"
-				name="extensions.cardbook.advancedTabView" type="bool"/>
-			<preference id="extensions.cardbook.localizeEngine"
-				name="extensions.cardbook.localizeEngine" type="string"/>
-			<preference id="extensions.cardbook.showNameAs"
-				name="extensions.cardbook.showNameAs" type="string"/>
-			<preference id="extensions.cardbook.adrFormula"
-				name="extensions.cardbook.adrFormula" type="string"/>
-			<preference id="extensions.cardbook.localizeTarget"
-				name="extensions.cardbook.localizeTarget" type="string"/>
-			<preference id="extensions.cardbook.preferEmailEdition"
-				name="extensions.cardbook.preferEmailEdition" type="bool"/>
-			<preference id="extensions.cardbook.dateDisplayedFormat"
-				name="extensions.cardbook.dateDisplayedFormat" type="string"/>
+			<preference id="extensions.cardbook.mailPopularityTabView" name="extensions.cardbook.mailPopularityTabView" type="bool"/>
+			<preference id="extensions.cardbook.technicalTabView" name="extensions.cardbook.technicalTabView" type="bool"/>
+			<preference id="extensions.cardbook.vcardTabView" name="extensions.cardbook.vcardTabView" type="bool"/>
+			<preference id="extensions.cardbook.advancedTabView" name="extensions.cardbook.advancedTabView" type="bool"/>
+			<preference id="extensions.cardbook.localizeEngine" name="extensions.cardbook.localizeEngine" type="string"/>
+			<preference id="extensions.cardbook.showNameAs" name="extensions.cardbook.showNameAs" type="string"/>
+			<preference id="extensions.cardbook.adrFormula" name="extensions.cardbook.adrFormula" type="string"/>
+			<preference id="extensions.cardbook.localizeTarget" name="extensions.cardbook.localizeTarget" type="string"/>
+			<preference id="extensions.cardbook.preferEmailEdition" name="extensions.cardbook.preferEmailEdition" type="bool"/>
+			<preference id="extensions.cardbook.dateDisplayedFormat" name="extensions.cardbook.dateDisplayedFormat" type="string"/>
 			<!-- who use this ? -->
 			<!-- <preference id="extensions.cardbook.usePreferenceValue" -->
 				<!-- name="extensions.cardbook.usePreferenceValue" type="bool"/> -->
@@ -394,8 +372,11 @@
 
 	<prefpane id="IMPPTab" label="&IMPPsTabLabel;" index="IMPP">
 		<preferences id="cardbookIMPPPreferences">
-			<preference id="extensions.cardbook.preferIMPPPref"
-				name="extensions.cardbook.preferIMPPPref" type="bool"/>
+			<preference id="extensions.cardbook.preferIMPPPref" name="extensions.cardbook.preferIMPPPref" type="bool"/>
+			<preference id="extensions.cardbook.URLPhoneURL" name="extensions.cardbook.URLPhoneURL" type="string"/>
+			<preference id="extensions.cardbook.URLPhoneUser" name="extensions.cardbook.URLPhoneUser" type="string"/>
+			<preference id="extensions.cardbook.URLPhonePassword" name="extensions.cardbook.URLPhonePassword" type="string"/>
+			<preference id="extensions.cardbook.URLPhoneBackground" name="extensions.cardbook.URLPhoneBackground" type="bool"/>
 		</preferences>
 
 		<groupbox>
@@ -445,6 +426,50 @@
 					</vbox>
 				</hbox>
 			</hbox>
+		</groupbox>
+
+		<groupbox id="URLPhoneGroupbox">
+			<caption label="&URLPhoneGroupboxLabel;"/>
+			<separator class="thin"/>
+			<description flex="1">&URLPhoneGroupboxWarn;</description>
+			<separator class="thin"/>
+			<grid align="center" flex="1">
+				<columns>
+					<column/>
+					<column flex="1"/>
+				</columns>
+
+				<rows>
+					<row align="center">
+						<label value="&URLPhoneURLLabel;"
+							accesskey="&URLPhoneURLAccesskey;"
+							control="URLPhoneURLTextBox"
+							id="URLPhoneURLLabel"/>
+						<textbox id="URLPhoneURLTextBox" preference="extensions.cardbook.URLPhoneURL"/>
+					</row>
+					<row align="center">
+						<label value="&URLPhoneUserLabel;"
+							accesskey="&URLPhoneUserAccesskey;"
+							control="URLPhoneUserTextBox"
+							id="URLPhoneUserLabel"/>
+						<textbox id="URLPhoneUserTextBox" preference="extensions.cardbook.URLPhoneUser"/>
+					</row>
+					<row align="center">
+						<label value="&URLPhonePasswordLabel;"
+							accesskey="&URLPhonePasswordAccesskey;"
+							control="URLPhonePasswordTextBox"
+							id="URLPhonePasswordLabel"/>
+						<textbox id="URLPhonePasswordTextBox" type="password" preference="extensions.cardbook.URLPhonePassword"/>
+						<checkbox id="passwordCheckBox" label="&URLPhonePasswordShowLabel;" accesskey="&URLPhonePasswordShowAccesskey;"
+							oncommand="wdw_cardbookConfiguration.showPassword();"/>
+					</row>
+					<row align="center">
+						<checkbox id="URLPhoneBackgroundCheckBox" label="&URLPhoneBackgroundLabel;"
+							accesskey="&URLPhoneBackgroundAccesskey;"
+							preference="extensions.cardbook.URLPhoneBackground"/>
+					</row>
+				</rows>
+			</grid>
 		</groupbox>
 	</prefpane>
 
@@ -509,10 +534,8 @@
 
 	<prefpane id="listsTab" label="&listsTabLabel;" index="lists">
 		<preferences id="cardbookListsPreferences">
-			<preference id="extensions.cardbook.kindCustom"
-				name="extensions.cardbook.kindCustom" type="string"/>
-			<preference id="extensions.cardbook.memberCustom"
-				name="extensions.cardbook.memberCustom" type="string"/>
+			<preference id="extensions.cardbook.kindCustom" name="extensions.cardbook.kindCustom" type="string"/>
+			<preference id="extensions.cardbook.memberCustom" name="extensions.cardbook.memberCustom" type="string"/>
 		</preferences>
 
 		<groupbox>
@@ -524,7 +547,7 @@
 				<vbox flex="1">
 					<grid align="center" flex="1">
 						<columns>
-							<column flex="1"/>
+							<column/>
 							<column flex="1"/>
 						</columns>
 
@@ -559,22 +582,14 @@
 
 	<prefpane id="syncTab" label="&syncTabLabel;" index="sync">
 		<preferences id="cardbookSyncPreferences">
-			<preference id="extensions.cardbook.initialSync"
-				name="extensions.cardbook.initialSync" type="bool"/>
-			<preference id="extensions.cardbook.initialSyncDelay"
-				name="extensions.cardbook.initialSyncDelay" type="string"/>
-			<preference id="extensions.cardbook.solveConflicts"
-				name="extensions.cardbook.solveConflicts" type="string"/>
-			<preference id="extensions.cardbook.requestsTimeout"
-				name="extensions.cardbook.requestsTimeout" type="string"/>
-			<preference id="extensions.cardbook.multiget"
-				name="extensions.cardbook.multiget" type="string"/>
-			<preference id="extensions.cardbook.maxModifsPushed"
-				name="extensions.cardbook.maxModifsPushed" type="string"/>
-			<preference id="extensions.cardbook.discoveryAccountsNameList"
-				name="extensions.cardbook.discoveryAccountsNameList" type="string"/>
-			<preference id="extensions.cardbook.decodeReport"
-				name="extensions.cardbook.decodeReport" type="bool"/>
+			<preference id="extensions.cardbook.initialSync" name="extensions.cardbook.initialSync" type="bool"/>
+			<preference id="extensions.cardbook.initialSyncDelay" name="extensions.cardbook.initialSyncDelay" type="string"/>
+			<preference id="extensions.cardbook.solveConflicts" name="extensions.cardbook.solveConflicts" type="string"/>
+			<preference id="extensions.cardbook.requestsTimeout" name="extensions.cardbook.requestsTimeout" type="string"/>
+			<preference id="extensions.cardbook.multiget" name="extensions.cardbook.multiget" type="string"/>
+			<preference id="extensions.cardbook.maxModifsPushed" name="extensions.cardbook.maxModifsPushed" type="string"/>
+			<preference id="extensions.cardbook.discoveryAccountsNameList" name="extensions.cardbook.discoveryAccountsNameList" type="string"/>
+			<preference id="extensions.cardbook.decodeReport" name="extensions.cardbook.decodeReport" type="bool"/>
 		</preferences>
 
 		<groupbox>
@@ -666,12 +681,9 @@
 
 	<prefpane id="emailTab" label="&emailTabLabel;" index="email">
 		<preferences id="cardbookEmailPreferences">
-			<preference id="extensions.cardbook.preferEmailPref"
-				name="extensions.cardbook.preferEmailPref" type="bool"/>
-			<preference id="extensions.cardbook.warnEmptyEmails"
-				name="extensions.cardbook.warnEmptyEmails" type="bool"/>
-			<preference id="extensions.cardbook.useOnlyEmail"
-				name="extensions.cardbook.useOnlyEmail" type="bool"/>
+			<preference id="extensions.cardbook.preferEmailPref" name="extensions.cardbook.preferEmailPref" type="bool"/>
+			<preference id="extensions.cardbook.warnEmptyEmails" name="extensions.cardbook.warnEmptyEmails" type="bool"/>
+			<preference id="extensions.cardbook.useOnlyEmail" name="extensions.cardbook.useOnlyEmail" type="bool"/>
 		</preferences>
 
 		<groupbox>
@@ -776,12 +788,9 @@
 
 	<prefpane id="birthdaylistTab" label="&birthdaylistTabLabel;" index="birthdaylist">
 		<preferences id="cardbookBirthdaylistPreferences">
-			<preference id="extensions.cardbook.addressBooksNameList"
-				name="extensions.cardbook.addressBooksNameList" type="string"/>
-			<preference id="extensions.cardbook.calendarsNameList"
-				name="extensions.cardbook.calendarsNameList" type="string"/>
-			<preference id="extensions.cardbook.searchInNote"
-				name="extensions.cardbook.searchInNote" type="bool"/>
+			<preference id="extensions.cardbook.addressBooksNameList" name="extensions.cardbook.addressBooksNameList" type="string"/>
+			<preference id="extensions.cardbook.calendarsNameList" name="extensions.cardbook.calendarsNameList" type="string"/>
+			<preference id="extensions.cardbook.searchInNote" name="extensions.cardbook.searchInNote" type="bool"/>
 		</preferences>
 
 		<hbox>
@@ -817,30 +826,18 @@
 
 	<prefpane id="synclistTab" label="&synclistTabLabel;" index="synclist">
 		<preferences id="cardbookSynclistPreferences">
-			<preference id="extensions.cardbook.numberOfDaysForSearching"
-				name="extensions.cardbook.numberOfDaysForSearching" type="string"/>
-			<preference id="extensions.cardbook.showPopupOnStartup"
-				name="extensions.cardbook.showPopupOnStartup" type="bool"/>
-			<preference id="extensions.cardbook.showPeriodicPopup"
-				name="extensions.cardbook.showPeriodicPopup" type="bool"/>
-			<preference id="extensions.cardbook.periodicPopupIime"
-				name="extensions.cardbook.periodicPopupIime" type="string"/>
-			<preference id="extensions.cardbook.showPopupEvenIfNoBirthday"
-				name="extensions.cardbook.showPopupEvenIfNoBirthday" type="bool"/>
-			<preference id="extensions.cardbook.numberOfDaysForWriting"
-				name="extensions.cardbook.numberOfDaysForWriting" type="string"/>
-			<preference id="extensions.cardbook.syncWithLightningOnStartup"
-				name="extensions.cardbook.syncWithLightningOnStartup" type="bool"/>
-			<preference id="extensions.cardbook.eventEntryTitle"
-				name="extensions.cardbook.eventEntryTitle" type="string"/>
-			<preference id="extensions.cardbook.eventEntryWholeDay"
-				name="extensions.cardbook.eventEntryWholeDay" type="bool"/>
-			<preference id="extensions.cardbook.eventEntryTime"
-				name="extensions.cardbook.eventEntryTime" type="string"/>
-			<preference id="extensions.cardbook.calendarEntryAlarm"
-				name="extensions.cardbook.calendarEntryAlarm" type="string"/>
-			<preference id="extensions.cardbook.calendarEntryCategories"
-				name="extensions.cardbook.calendarEntryCategories" type="string"/>
+			<preference id="extensions.cardbook.numberOfDaysForSearching" name="extensions.cardbook.numberOfDaysForSearching" type="string"/>
+			<preference id="extensions.cardbook.showPopupOnStartup" name="extensions.cardbook.showPopupOnStartup" type="bool"/>
+			<preference id="extensions.cardbook.showPeriodicPopup" name="extensions.cardbook.showPeriodicPopup" type="bool"/>
+			<preference id="extensions.cardbook.periodicPopupIime" name="extensions.cardbook.periodicPopupIime" type="string"/>
+			<preference id="extensions.cardbook.showPopupEvenIfNoBirthday" name="extensions.cardbook.showPopupEvenIfNoBirthday" type="bool"/>
+			<preference id="extensions.cardbook.numberOfDaysForWriting" name="extensions.cardbook.numberOfDaysForWriting" type="string"/>
+			<preference id="extensions.cardbook.syncWithLightningOnStartup" name="extensions.cardbook.syncWithLightningOnStartup" type="bool"/>
+			<preference id="extensions.cardbook.eventEntryTitle" name="extensions.cardbook.eventEntryTitle" type="string"/>
+			<preference id="extensions.cardbook.eventEntryWholeDay" name="extensions.cardbook.eventEntryWholeDay" type="bool"/>
+			<preference id="extensions.cardbook.eventEntryTime" name="extensions.cardbook.eventEntryTime" type="string"/>
+			<preference id="extensions.cardbook.calendarEntryAlarm" name="extensions.cardbook.calendarEntryAlarm" type="string"/>
+			<preference id="extensions.cardbook.calendarEntryCategories" name="extensions.cardbook.calendarEntryCategories" type="string"/>
 		</preferences>
 
 		<groupbox>

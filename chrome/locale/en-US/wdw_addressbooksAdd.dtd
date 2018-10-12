@@ -34,6 +34,9 @@
 <!ENTITY remotePage.url.description "For a CardDAV type, enter the URL of your remote address book. You may try to use a partial URL (example : http(s)://carddav.example.org). For a Google address book, don't specify this field.">
 <!ENTITY remotePage.url.label "URL">
 <!ENTITY remotePage.credentials.description "Enter the credentials for accessing your address book. For a Google address book, the username should be your Google email.">
+<!ENTITY remotePage.user.label "Username">
+<!ENTITY remotePage.password.label "Password">
+<!ENTITY remotePage.passwordShow.label "Show">
 <!ENTITY remotePage.validatebutton.label "Validate">
 
 <!ENTITY locationSearchPage.wizard.description "Definition of the saved search.">
