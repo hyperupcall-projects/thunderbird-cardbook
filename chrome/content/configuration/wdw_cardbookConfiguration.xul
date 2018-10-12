@@ -375,7 +375,6 @@
 			<preference id="extensions.cardbook.preferIMPPPref" name="extensions.cardbook.preferIMPPPref" type="bool"/>
 			<preference id="extensions.cardbook.URLPhoneURL" name="extensions.cardbook.URLPhoneURL" type="string"/>
 			<preference id="extensions.cardbook.URLPhoneUser" name="extensions.cardbook.URLPhoneUser" type="string"/>
-			<preference id="extensions.cardbook.URLPhonePassword" name="extensions.cardbook.URLPhonePassword" type="string"/>
 			<preference id="extensions.cardbook.URLPhoneBackground" name="extensions.cardbook.URLPhoneBackground" type="bool"/>
 		</preferences>
 
@@ -459,7 +458,7 @@
 							accesskey="&URLPhonePasswordAccesskey;"
 							control="URLPhonePasswordTextBox"
 							id="URLPhonePasswordLabel"/>
-						<textbox id="URLPhonePasswordTextBox" type="password" preference="extensions.cardbook.URLPhonePassword"/>
+						<textbox id="URLPhonePasswordTextBox" type="password"/>
 						<checkbox id="passwordCheckBox" label="&URLPhonePasswordShowLabel;" accesskey="&URLPhonePasswordShowAccesskey;"
 							oncommand="wdw_cardbookConfiguration.showPassword();"/>
 					</row>

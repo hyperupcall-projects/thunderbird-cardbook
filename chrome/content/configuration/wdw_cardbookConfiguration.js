@@ -1426,6 +1426,12 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			}
 		},
 		
+		loadURLPhonesPassword: function () {
+			var myUser = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneUser");
+			var myUrl = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneURL");
+			document.getElementById('URLPhonePasswordTextBox').value = cardbookPasswordManager.getPassword(myUser, myUrl);
+		},
+
 		showPassword: function () {
 			var passwordType = document.getElementById('URLPhonePasswordTextBox').type;
 			if (passwordType != "password") {
@@ -1458,8 +1464,17 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 					document.getElementById('URLPhoneBackgroundCheckBox').disabled = true;
 				}
 			}
+			wdw_cardbookConfiguration.loadURLPhonesPassword();
 		},
 		
+		saveURLPhonesPassword: function () {
+			var myURL = document.getElementById('URLPhoneURLTextBox').value;
+			var myUser = document.getElementById('URLPhoneUserTextBox').value;
+			var myPassword = document.getElementById('URLPhonePasswordTextBox').value;
+			cardbookPasswordManager.removeAccount(myUser, myURL);
+			cardbookPasswordManager.addAccount(myUser, myURL, myPassword);
+		},
+
 		selectIMPPsCategory: function () {
 			wdw_cardbookConfiguration.selectIMPPs();
 			wdw_cardbookConfiguration.sortTrees(null, 'IMPPsTree');
@@ -1922,6 +1937,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			wdw_cardbookConfiguration.validateEmailsCollection();
 			wdw_cardbookConfiguration.validatePrefEmailPref();
 			wdw_cardbookConfiguration.validatePrefIMPPPref();
+			wdw_cardbookConfiguration.saveURLPhonesPassword();
 			wdw_cardbookConfiguration.validateEventEntryTitle();
 			wdw_cardbookConfiguration.validateAdrFormula();
 			wdw_cardbookConfiguration.validateAutocompleteRestrictSearchFields();

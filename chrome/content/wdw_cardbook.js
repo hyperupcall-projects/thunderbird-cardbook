@@ -1027,7 +1027,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myBackground = cardbookPreferences.getBoolPref("extensions.cardbook.URLPhoneBackground");
 					if (myBackground) {
 						var myUser = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneUser");
-						var myPassword = cardbookPreferences.getStringPref("extensions.cardbook.URLPhonePassword");
+						var myPassword = cardbookPasswordManager.getPassword(myUser, myUrl);
 						var req = new XMLHttpRequest();
 						req.open('GET', myUrl, true, myUser, myPassword);
 						req.send(null);
