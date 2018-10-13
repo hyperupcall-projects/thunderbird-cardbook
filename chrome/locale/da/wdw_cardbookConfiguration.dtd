@@ -160,8 +160,8 @@
 <!ENTITY renameIMPPAccesskey "R">
 <!ENTITY deleteIMPPLabel "Slet">
 <!ENTITY deleteIMPPAccesskey "S">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL-åbning til softwaretelefoner">
+<!ENTITY URLPhoneGroupboxWarn "Denne sektion er relevant hvis du har valgt url-protokollen til telefon. URL'en bør indeholde $1, der refererer til telefonnummeret.">
 <!ENTITY URLPhoneURLLabel "URL">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "Brugernavn">
@@ -170,7 +170,7 @@
 <!ENTITY URLPhonePasswordAccesskey "A">
 <!ENTITY URLPhonePasswordShowLabel "Vis">
 <!ENTITY URLPhonePasswordShowAccesskey "V">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Kør i baggrunden">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Rang">
