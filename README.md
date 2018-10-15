@@ -220,6 +220,7 @@ You are welcomed to contribute to this project by:
 * Óvári ([hu](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/hu)) [Letöltés most](https://addons.thunderbird.net/hu/addon/cardbook/)
 * Zuraida ([id](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/id)) [Unduh Sekarang](https://addons.thunderbird.net/id/addon/cardbook/)
 * Stefano Bloisi ([it](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/it)) [Scarica ora](https://addons.thunderbird.net/it/addon/cardbook/)
+* Matteo Bonora ([it](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/it)) [Scarica ora](https://addons.thunderbird.net/it/addon/cardbook/)
 * Agnese Morettini ([it](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/it)) [Scarica ora](https://addons.thunderbird.net/it/addon/cardbook/)
 * いつき ([ja](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/ja)) [今すぐダウンロード](https://addons.thunderbird.net/ja/addon/cardbook/)
 * 千秋 ([ja](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/ja)) [今すぐダウンロード](https://addons.thunderbird.net/ja/addon/cardbook/)
