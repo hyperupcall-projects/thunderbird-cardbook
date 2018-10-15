@@ -57,6 +57,7 @@ in the [ATN](https://addons.thunderbird.net/) [ecosystem](https://en.wikipedia.o
 * Fully integrated in the main Thunderbird window (yellow
 stars, possibility to edit|remove|add standard and CardBook contacts)
 * [Free/Libre Open Source Software (FLOSS)](https://www.gnu.org/philosophy/floss-and-foss.en.html)
+* [Comparison of CalDAV and CardDAV client implementations](https://en.wikipedia.org/w/index.php?title=Comparison_of_CalDAV_and_CardDAV_implementations#Client_implementations)
 * [User Forum](https://cardbook.6660.eu/)
 * [@CardBook](https://twitter.com/CardBookAddon) twitter
 * *And many more…*
