@@ -160,8 +160,8 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "删除">
 <!ENTITY deleteIMPPAccesskey "D">
-<!ENTITY URLPhoneGroupboxLabel "??打开软电话的 URL??">
-<!ENTITY URLPhoneGroupboxWarn "??若选择电话的 URL 协议，将应用此选择。URL 应包含指向电话号码的 $1。??">
+<!ENTITY URLPhoneGroupboxLabel "打开软电话的 URL">
+<!ENTITY URLPhoneGroupboxWarn "若选择电话的 URL 协议，将应用此选择。URL 应包含指向电话号码的 $1。">
 <!ENTITY URLPhoneURLLabel "网址">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "用户名">
@@ -170,7 +170,7 @@
 <!ENTITY URLPhonePasswordAccesskey "P">
 <!ENTITY URLPhonePasswordShowLabel "显示">
 <!ENTITY URLPhonePasswordShowAccesskey "S">
-<!ENTITY URLPhoneBackgroundLabel "??在后台运行??">
+<!ENTITY URLPhoneBackgroundLabel "在后台运行">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "设置级别">

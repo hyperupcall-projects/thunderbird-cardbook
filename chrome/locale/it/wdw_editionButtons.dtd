@@ -23,5 +23,5 @@
 <!ENTITY saveTemplateLabel "Salva modello">
 <!ENTITY saveTemplateAccesskey "o">
 <!ENTITY convertVCardsLabel "Converti vCard">
-<!ENTITY convertVCardsTooltip "La versione della vCard di alcuni contatti è diversa dalla versione vCard della tua rubrica, questo pulsante può convertire queste vCard">
+<!ENTITY convertVCardsTooltip "La versione della vCard di alcuni contatti è diversa dalla versione vCard della tua rubrica, questo pulsante può convertire queste vCard.">
 <!ENTITY convertVCardsAccesskey "C">

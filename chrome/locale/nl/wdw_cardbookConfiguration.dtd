@@ -160,8 +160,8 @@
 <!ENTITY renameIMPPAccesskey "B">
 <!ENTITY deleteIMPPLabel "Verwijderen">
 <!ENTITY deleteIMPPAccesskey "V">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL voor telefoneren">
+<!ENTITY URLPhoneGroupboxWarn "Dit gedeelte is van toepassing op het internet-telefoneren. De URL moet $1 bevatten, om te refereren aan het telefoonnummer.">
 <!ENTITY URLPhoneURLLabel "URL">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "Gebruikersnaam">
@@ -170,7 +170,7 @@
 <!ENTITY URLPhonePasswordAccesskey "W">
 <!ENTITY URLPhonePasswordShowLabel "Toon">
 <!ENTITY URLPhonePasswordShowAccesskey "o">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Uitvoeren op de achtergrond">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Volgorde">
