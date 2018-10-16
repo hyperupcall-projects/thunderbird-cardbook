@@ -135,6 +135,15 @@ macOS Contacts Server,
 and more
 
 
+### Implemented standards
+
+* [RFC 2425 A MIME Content-Type for Directory Information](https://tools.ietf.org/html/rfc2425)
+* [RFC 2822 Internet Message Format](https://www.ietf.org/rfc/rfc2822.txt)
+* [RFC 4122 A Universally Unique IDentifier (UUID) URN Namespace](https://tools.ietf.org/html/rfc4122)
+* [RFC 6350 vCard Format Specification](https://tools.ietf.org/html/rfc6350)
+* [RFC 6352 CardDAV: vCard Extensions to Web Distributed Authoring and Versioning (WebDAV)](https://tools.ietf.org/html/rfc6352)
+
+
 ### Issues
 
 If you encounter any problems with CardBook please have a look at our [GitLab issue tracker](https://gitlab.com/CardBook/CardBook/issues) and [our forum](https://cardbook.6660.eu/).
