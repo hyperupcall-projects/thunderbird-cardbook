@@ -57,6 +57,7 @@ in the [ATN](https://addons.thunderbird.net/) [ecosystem](https://en.wikipedia.o
 * Fully integrated in the main Thunderbird window (yellow
 stars, possibility to edit|remove|add standard and CardBook contacts)
 * [Free/Libre Open Source Software (FLOSS)](https://www.gnu.org/philosophy/floss-and-foss.en.html)
+* [Comparison of CalDAV and CardDAV client implementations](https://en.wikipedia.org/w/index.php?title=Comparison_of_CalDAV_and_CardDAV_implementations#Client_implementations)
 * [User Forum](https://cardbook.6660.eu/)
 * [@CardBook](https://twitter.com/CardBookAddon) twitter
 * *And many more…*
@@ -132,6 +133,15 @@ macOS Contacts Server,
 [Zimbra](https://www.zimbra.com/), 
 [Zoho](https://www.zoho.com/), 
 and more
+
+
+### Implemented standards
+
+* [RFC 2425 A MIME Content-Type for Directory Information](https://tools.ietf.org/html/rfc2425)
+* [RFC 2822 Internet Message Format](https://www.ietf.org/rfc/rfc2822.txt)
+* [RFC 4122 A Universally Unique IDentifier (UUID) URN Namespace](https://tools.ietf.org/html/rfc4122)
+* [RFC 6350 vCard Format Specification](https://tools.ietf.org/html/rfc6350)
+* [RFC 6352 CardDAV: vCard Extensions to Web Distributed Authoring and Versioning (WebDAV)](https://tools.ietf.org/html/rfc6352)
 
 
 ### Issues
