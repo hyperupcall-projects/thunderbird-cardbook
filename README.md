@@ -16,6 +16,7 @@
 * Show address on map
 * Phone number validation
 * Unlimited phone, addresses, etc per contact
+* Call phone numbers using softphone, like [TBDialOut](https://addons.thunderbird.net/addon/tbdialout/)
 * Connect directly to chat programs 
 (Google, 
 [Jabber](https://www.jabber.org/), 
@@ -174,7 +175,6 @@ You are encouraged to contribute to the [CardBook Manual](https://gitlab.com/Car
 
 ### Roadmap
 
-* Place phone calls directly from CardBook’s address book, eg. [TBDialOut](https://addons.thunderbird.net/addon/tbdialout/)
 * Displays the contact photo/image/picture of the sender/recipient while reading or composing a message, eg. [Display Contact Photo](https://addons.thunderbird.net/addon/display-contact-photo/)
 * Better integration with the standard Thunderbird address book
 * About the future of Thunderbird, whatever would be the path to the new Thunderbird, I’m [[Philippe Vigneau](https://mail.mozilla.org/pipermail/tb-planning/2017-April/005378.html)] ready and open to work to make [CardBook the new Thunderbird Address Book](https://gitlab.com/CardBook/CardBook#cardbook-the-new-thunderbird-address-book)
