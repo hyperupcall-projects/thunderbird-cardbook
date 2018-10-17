@@ -1472,7 +1472,9 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			var myUser = document.getElementById('URLPhoneUserTextBox').value;
 			var myPassword = document.getElementById('URLPhonePasswordTextBox').value;
 			cardbookPasswordManager.removeAccount(myUser, myURL);
-			cardbookPasswordManager.addAccount(myUser, myURL, myPassword);
+			if (myPassword != null && myPassword !== undefined && myPassword != "") {
+				cardbookPasswordManager.addAccount(myUser, myURL, myPassword);
+			}
 		},
 
 		selectIMPPsCategory: function () {

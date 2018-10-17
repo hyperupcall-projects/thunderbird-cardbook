@@ -1668,7 +1668,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		setNoSearchMode: function () {
 			// in search mode the next field after the search textbox is cardsTree
-			document.getElementById('cardbookSearchInput').removeAttribute('tabindex');
+			if (document.getElementById('cardbookSearchInput')) {
+				document.getElementById('cardbookSearchInput').removeAttribute('tabindex');
+			}
 			document.getElementById('cardsTree').removeAttribute('tabindex');
 			cardbookRepository.cardbookSearchMode = "NOSEARCH";
 			cardbookRepository.cardbookSearchValue = "";
