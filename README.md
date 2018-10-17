@@ -142,6 +142,8 @@ and more
 * [RFC 4122 A Universally Unique IDentifier (UUID) URN Namespace](https://tools.ietf.org/html/rfc4122)
 * [RFC 6350 vCard Format Specification](https://tools.ietf.org/html/rfc6350)
 * [RFC 6352 CardDAV: vCard Extensions to Web Distributed Authoring and Versioning (WebDAV)](https://tools.ietf.org/html/rfc6352)
+* [RFC 6578 Collection Synchronization for Web Distributed Authoring and Versioning (WebDAV)](https://tools.ietf.org/html/rfc6578)
+* [RFC 6764 Locating Services for Calendaring Extensions to WebDAV (CalDAV) and vCard Extensions to WebDAV (CardDAV)](https://tools.ietf.org/html/rfc6764)
 
 
 ### Issues
