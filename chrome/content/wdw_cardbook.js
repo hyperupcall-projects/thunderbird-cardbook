@@ -1518,6 +1518,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var row = { }, col = { }, child = { };
 				myTree.treeBoxObject.getCellAt(aEvent.clientX, aEvent.clientY, row, col, child);
 				var myTarget = myTree.view.getCellText(row.value, {id: "accountId"});
+				// outside the address books
+				if (myTarget == "false") {
+					return;
+				}
 			}
 			var mySepPosition = myTarget.indexOf("::",0);
 			var myCategory = "";
