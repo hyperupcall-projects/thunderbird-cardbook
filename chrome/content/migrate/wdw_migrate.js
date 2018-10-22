@@ -246,7 +246,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 			}
 		},
 
-		importCards: function (aDirPrefIdSource, aDirPrefIdTarget, aDirPrefIdTargetName, aVersion, aDateFormat, aMode) {
+		importCards: function (aDirPrefIdSource, aDirPrefIdTarget, aDirPrefIdTargetName, aVersion, aMode) {
 			var contactManager = MailServices.ab;
 			var contacts = contactManager.directories;
 			while ( contacts.hasMoreElements() ) {
@@ -258,8 +258,9 @@ if ("undefined" == typeof(wdw_migrate)) {
 						myABCard = myABCard.QueryInterface(Components.interfaces.nsIAbCard);
 						if (!myABCard.isMailList) {
 							cardbookRepository.cardbookServerSyncTotal[aDirPrefIdTarget]++;
+							let myDateFormat = cardbookRepository.getDateFormat(aDirPrefIdTarget);
 							Services.tm.currentThread.dispatch({ run: function() {
-								wdw_migrate.translateStandardCards(aDirPrefIdTarget, aDirPrefIdTargetName, myABCard, aVersion, aDateFormat, aMode);
+								wdw_migrate.translateStandardCards(aDirPrefIdTarget, aDirPrefIdTargetName, myABCard, aVersion, myDateFormat, aMode);
 							}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 						}
 					}

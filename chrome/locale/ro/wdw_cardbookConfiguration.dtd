@@ -160,8 +160,8 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "Şterge">
 <!ENTITY deleteIMPPAccesskey "g">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL pentru telefoane soft">
+<!ENTITY URLPhoneGroupboxWarn "Această secțiune se aplică dacă pentru telefon ai selectat protocolul URL. URL-ul ar trebui să conțină $1, care este referință la numărul de telefo.">
 <!ENTITY URLPhoneURLLabel "Adresă URL">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "Utilizator">
@@ -170,7 +170,7 @@
 <!ENTITY URLPhonePasswordAccesskey "P">
 <!ENTITY URLPhonePasswordShowLabel "Arată">
 <!ENTITY URLPhonePasswordShowAccesskey "r">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Rulează în background">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Rang">

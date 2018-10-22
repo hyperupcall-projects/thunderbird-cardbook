@@ -615,9 +615,10 @@ if ("undefined" == typeof(cardbookTypes)) {
 				var myField = 'customField' + i + aType;
 				var myValue = '';
 				for (var j = 0; j < othersTemp.length; j++) {
-					var othersTempArray = othersTemp[j].split(":");
-					if (myCode == othersTempArray[0]) {
-						var myValue = othersTempArray[1];
+					var localDelim1 = othersTemp[j].indexOf(":",0);
+					var myTestCode = othersTemp[j].substr(0,localDelim1);
+					if (myCode == myTestCode) {
+						myValue = othersTemp[j].substr(localDelim1+1,othersTemp[j].length);
 						break;
 					}
 				}
