@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Create a new saved search folder">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Display the &brandShortName; Menu">
+<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
+<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
 
 <!ENTITY generalTabLabel "General">
 <!ENTITY mailPopularityTabLabel "Mail Popularity">

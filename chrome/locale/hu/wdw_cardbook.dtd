@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Több feltételek keresése">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "A &brandShortName; menü megjelenítése">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Általános">
 <!ENTITY mailPopularityTabLabel "Üzenet népszerűség">

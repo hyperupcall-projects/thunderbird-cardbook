@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "新建新保存的搜索文件夹">
 <!ENTITY cardbookToolbarThMenuButtonLabel "应用菜单">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "显示缩写菜单">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "常规">
 <!ENTITY mailPopularityTabLabel "邮件优先级">

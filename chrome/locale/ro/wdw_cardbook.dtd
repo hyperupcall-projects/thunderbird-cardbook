@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Creează un dosar nou de căutare salvată">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Afişează meniu &brandShortName;">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "General">
 <!ENTITY mailPopularityTabLabel "Popularitate email">

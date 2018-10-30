@@ -1,4 +1,5 @@
-@media (-moz-os-version: windows-win8) and (-moz-windows-default-theme),
+@media (-moz-os-version: windows-win7) and (-moz-windows-default-theme),
+	   (-moz-os-version: windows-win8) and (-moz-windows-default-theme),
 	   (-moz-os-version: windows-win10) and (-moz-windows-default-theme) {
 	#cardbookToolbarAddServerButton {
 		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#address-flat");

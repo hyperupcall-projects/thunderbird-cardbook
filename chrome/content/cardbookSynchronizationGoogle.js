@@ -70,6 +70,7 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 						cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "getNewRefreshTokenForGoogle", aConnection.connUrl, status], "Error");
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
+					cardbookRepository.lTimerSyncAll[aConnection.connPrefId].cancel();
 					cardbookRepository.cardbookRefreshTokenResponse[aConnection.connPrefId]++;
 				}
 			};
@@ -90,7 +91,8 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 				var browser = wizard.document.getElementById("browser");
 				var url = cardbookSynchronizationGoogle.getGoogleOAuthURL(aConnection.connUser);
 				browser.loadURI(url);
-				lTimerCheckTitle = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
+				cardbookRepository.lTimerSyncAll[aConnection.connPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
+				var lTimerCheckTitle = cardbookRepository.lTimerSyncAll[aConnection.connPrefId];
 				lTimerCheckTitle.initWithCallback({ notify: function(lTimerCheckTitle) {
 							var title = browser.contentTitle;
 							if (title && title.indexOf(cardbookRepository.cardbookOAuthData.GOOGLE.REDIRECT_TITLE) === 0) {

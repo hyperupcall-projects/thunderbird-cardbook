@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Добавьте новую адресную книгу">
 
 <!ENTITY welcomePage.wizard.description "Добро пожаловать">
-<!ENTITY welcomePage.description "Похоже что CardBook запущен впервые. Будет произведена попытка импортировать контакты из стандартной адресной книги Thunderbird в CardBook.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Расположение новой адресной книги.">
 <!ENTITY initialPage.description "Ваша адресная книга локальная или удалённая? :">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Удалённая">
 <!ENTITY initialPage.standard.label "Импортировать стандартные адресные книги из Thunderbird">
 <!ENTITY initialPage.search.label "Искать в существующих адресных книгах">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Тип и расположение новой адресной книги.">
 <!ENTITY localPage.type.description "Какой тип новой локальной адресной книги? :">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Имена">
 <!ENTITY namesPage.name.description "Было обнаружено множество адресных книг. Выберете нужные для открытия и их имена :">
 
-<!ENTITY finishPage.wizard.description "Адресная книга настроена">
-<!ENTITY finishPage.description "Новая адресная книга была успешно настроена.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Адресные книги настроены">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Новая адресная книга была успешно настроена.">
 <!ENTITY finishsPage.description "Новые адресные книги были успешно настроены.">

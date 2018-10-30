@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Δημιουργήστε ένα νέο αποθηκευμένο φάκελο αναζήτησης">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Μενού εφαρμογών">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Προβολή του μενού του &brandShortName;">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Γενικα">
 <!ENTITY mailPopularityTabLabel "Δημοτικότητα αλληλογραφίας">

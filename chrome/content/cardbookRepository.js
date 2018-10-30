@@ -225,6 +225,8 @@ var cardbookRepository = {
 	statusInformation : [],
 
 	cardbookOAuthData : {"GOOGLE": {
+							EMAIL_TYPE:                 "@gmail.com",
+							VCARD_VERSIONS:             [ "3.0" ],
 							CLIENT_ID:                  "779554755808-957jloa2c3c8n0rrm1a5304fkik7onf0.apps.googleusercontent.com",
 							CLIENT_SECRET:              "h3NUkhofCKAW2E1X_NKSn4C_",
 							REDIRECT_URI:               "urn:ietf:wg:oauth:2.0:oob",
@@ -240,6 +242,8 @@ var cardbookRepository = {
 							REFRESH_REQUEST_GRANT_TYPE: "refresh_token",
 							ROOT_API:                   "https://www.googleapis.com"},
 						"YAHOO": {
+							EMAIL_TYPE:                 "@yahoo.com",
+							VCARD_VERSIONS:             [ "3.0" ],
 							CLIENT_ID:                  "dj0yJmk9eWRXYWc2QmNYWndYJmQ9WVdrOVZuVkdlazl3TXpZbWNHbzlNQS0tJnM9Y29uc3VtZXJzZWNyZXQmeD0xOQ--",
 							CLIENT_SECRET:              "a2d17e955c6c96e4d3ec08cff76f4c39fe084f78",
 							REDIRECT_URI:               "oob",
@@ -257,6 +261,7 @@ var cardbookRepository = {
 						},
 
 	APPLE_API : "https://contacts.icloud.com",
+	APPLE_VCARD_VERSIONS : [ "3.0" ],
 	
 	cardbookBirthdayPopup : 0,
 	
@@ -826,7 +831,7 @@ var cardbookRepository = {
 				}
 			} else if (myDirPrefIdType === "FILE" || myDirPrefIdType === "SEARCH") {
 				return;
-			} else if (myDirPrefIdType === "GOOGLE" || myDirPrefIdType === "APPLE" || myDirPrefIdType === "YAHOO" || myDirPrefIdType === "CARDDAV" || myDirPrefIdType === "LOCALDB") {
+			} else if (cardbookUtils.isMyAccountRemote(myDirPrefIdType) || myDirPrefIdType === "LOCALDB") {
 				aCard.cacheuri = aFileName;
 				if (cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId]) {
 					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aFileName] = aCard;
@@ -838,29 +843,6 @@ var cardbookRepository = {
 					cardbookIndexedDB.addItemIfMissing(myDirPrefIdName, aCard);
 				} else {
 					cardbookIndexedDB.addItem(myDirPrefIdName, aCard);
-				}
-			} else if (myDirPrefIdType === "CACHE") {
-				var myFile = cardbookRepository.getLocalDirectory();
-				myFile.append(aCard.dirPrefId);
-				myFile.append(aFileName);
-				if (aMode === "INITIAL") {
-					if (!myFile.exists()) {
-						cardbookSynchronization.writeCardsToFile(myFile.path, [aCard], false);
-						wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to cache");
-					}
-				} else {
-					if (myFile.exists() && myFile.isFile()) {
-						myFile.remove(true);
-					}
-					cardbookSynchronization.writeCardsToFile(myFile.path, [aCard], false);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to cache");
-				}
-				aCard.cacheuri = aFileName;
-				if (cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId]) {
-					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aFileName] = aCard;
-				} else {
-					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId] = {};
-					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aFileName] = aCard;
 				}
 			}
 		}
@@ -886,21 +868,10 @@ var cardbookRepository = {
 				}
 			} else if (myDirPrefIdType === "FILE" || myDirPrefIdType === "SEARCH") {
 				return;
-			} else if (myDirPrefIdType === "GOOGLE" || myDirPrefIdType === "APPLE" || myDirPrefIdType === "YAHOO" || myDirPrefIdType === "CARDDAV" || myDirPrefIdType === "LOCALDB") {
+			} else if (cardbookUtils.isMyAccountRemote(myDirPrefIdType) || myDirPrefIdType === "LOCALDB") {
 				cardbookIndexedDB.removeItem(myDirPrefIdName, aCard);
 				if (cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri]) {
 					delete cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri];
-				}
-			} else if (myDirPrefIdType === "CACHE") {
-				var myFile = cardbookRepository.getLocalDirectory();
-				myFile.append(aCard.dirPrefId);
-				myFile.append(aCard.cacheuri);
-				if (myFile.exists() && myFile.isFile()) {
-					myFile.remove(true);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " deleted from cache");
-					if (cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri]) {
-						delete cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri];
-					}
 				}
 			}
 		}
@@ -1375,7 +1346,7 @@ var cardbookRepository = {
 			// Existing card
 			if (cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid] && aOldCard.dirPrefId == aNewCard.dirPrefId) {
 				var myCard = cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid];
-				if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
+				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					// if aOldCard and aNewCard have the same cached medias
 					cardbookUtils.changeMediaFromFileToContent(aNewCard);
 					cardbookRepository.removeCardFromRepository(myCard, true);
@@ -1407,7 +1378,7 @@ var cardbookRepository = {
 				var myDirPrefIdType = cardbookPreferences.getType(myCard.dirPrefId);
 				if (myDirPrefIdType === "FILE") {
 					cardbookRepository.removeCardFromRepository(myCard, false);
-				} else if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
+				} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookRepository.removeCardFromRepository(myCard, true);
 				} else {
 					if (cardbookUtils.searchTagCreated(myCard)) {
@@ -1425,7 +1396,7 @@ var cardbookRepository = {
 				var myDirPrefIdName = cardbookPreferences.getName(aNewCard.dirPrefId);
 				var myDirPrefIdType = cardbookPreferences.getType(aNewCard.dirPrefId);
 				aNewCard.cardurl = "";
-				if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
+				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.addCardToRepository(aNewCard, "WINDOW", cardbookUtils.getFileCacheNameFromCard(aNewCard, myDirPrefIdType));
@@ -1443,7 +1414,7 @@ var cardbookRepository = {
 				cardbookUtils.notifyObservers(aSource, "cardid:" + aNewCard.dirPrefId + "::" + aNewCard.uid);
 			// New card
 			} else {
-				if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
+				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.addCardToRepository(aNewCard, "WINDOW", cardbookUtils.getFileCacheNameFromCard(aNewCard, myDirPrefIdType));
@@ -1479,7 +1450,7 @@ var cardbookRepository = {
 				var myDirPrefIdType = cardbookPreferences.getType(aCard.dirPrefId);
 				if (myDirPrefIdType === "FILE") {
 					cardbookRepository.removeCardFromRepository(aCard, false);
-				} else if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
+				} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookRepository.removeCardFromRepository(aCard, true);
 				} else {
 					if (cardbookUtils.searchTagCreated(aCard)) {
@@ -1512,7 +1483,7 @@ var cardbookRepository = {
 							if (myDirPrefIdType === "FILE") {
 								listOfFileToRewrite.push(aListOfCards[i].dirPrefId);
 								cardbookRepository.removeCardFromRepository(aListOfCards[i], false);
-							} else if (myDirPrefIdType === "CACHE" || myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
+							} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 								cardbookRepository.removeCardFromRepository(aListOfCards[i], true);
 							} else {
 								if (cardbookUtils.searchTagCreated(aListOfCards[i])) {
@@ -1642,7 +1613,6 @@ var cardbookRepository = {
 
 	getABIconType: function (aType) {
 		switch(aType) {
-			case "CACHE":
 			case "DIRECTORY":
 			case "FILE":
 			case "LOCALDB":
@@ -1658,12 +1628,11 @@ var cardbookRepository = {
 				return "search";
 				break;
 		};
-		return aType;
+		return aType.toLowerCase();
 	},
 
 	getABTypeFormat: function (aType) {
 		switch(aType) {
-			case "CACHE":
 			case "DIRECTORY":
 			case "FILE":
 			case "LOCALDB":

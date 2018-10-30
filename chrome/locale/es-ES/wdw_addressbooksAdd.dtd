@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Añadir un nuevo directorio">
 
 <!ENTITY welcomePage.wizard.description "Bienvenida">
-<!ENTITY welcomePage.description "Parece que es la primera vez que usa CardBook, vamos a tratar de importar los contactos existentes a CardBook.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Ubicación del nuevo directorio.">
 <!ENTITY initialPage.description "Ubicación de su directorio:">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Remoto">
 <!ENTITY initialPage.standard.label "Importar los directorios estándar">
 <!ENTITY initialPage.search.label "Búsqueda en los directorios estándar existentes">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Tipo y ubicación del nuevo directorio local.">
 <!ENTITY localPage.type.description "Tipo de su directorio local:">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Nombres">
 <!ENTITY namesPage.name.description "Varios directorios encontrados. Elija cuáles abrir, así como sus nombres:">
 
-<!ENTITY finishPage.wizard.description "Directorio configurado">
-<!ENTITY finishPage.description "Su nuevo directorio ha sido configurado exitosamente.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Directorios configurados">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Su nuevo directorio ha sido configurado exitosamente.">
 <!ENTITY finishsPage.description "Sus nuevos directorio han sido configurados exitosamente.">

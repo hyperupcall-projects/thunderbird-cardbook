@@ -98,7 +98,7 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 							}
 							// add accounts
 							if (cardbookRepository.cardbookServerValidation[dirPrefId].length > 0) {
-								myAccountsToAdd.push(cardbookUtils.fromValidationToArray(dirPrefId));
+								myAccountsToAdd.push(cardbookUtils.fromValidationToArray(dirPrefId, "CARDDAV"));
 							}
 						}
 					}

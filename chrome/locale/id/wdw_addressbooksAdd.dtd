@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Tambahkan buku alamat baru">
 
 <!ENTITY welcomePage.wizard.description "SELAMAT DATANG!">
-<!ENTITY welcomePage.description "Tampaknya ini adalah pertama kalinya Anda menggunakan Kontak, jadi kami akan mencoba mengimpor kontak dari buku alamat standar Thunderbird ke dalam Kontak.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Lokasi untuk buku alamat baru.">
 <!ENTITY initialPage.description "Alamat buku lokasi:">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Jauh">
 <!ENTITY initialPage.standard.label "Impor buku alamat standar Thunderbird">
 <!ENTITY initialPage.search.label "Cari ke dalam buku alamat yang ada">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Jenis dan lokasi dari buku alamat lokal yang baru.">
 <!ENTITY localPage.type.description "Jenis buku alamat lokal:">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Nama">
 <!ENTITY namesPage.name.description "Beberapa buku alamat telah ditemukan. Pilih buku alamat mana yang ingin Anda buka dan namanya:">
 
-<!ENTITY finishPage.wizard.description "Buku alamat dikonfigurasi">
-<!ENTITY finishPage.description "Buku alamat baru Anda telah berhasil dikonfigurasi.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Buku alamat dikonfigurasi">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Buku alamat baru Anda telah berhasil dikonfigurasi.">
 <!ENTITY finishsPage.description "Buku alamat baru Anda telah berhasil dikonfigurasi.">

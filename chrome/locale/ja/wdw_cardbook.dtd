@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "新しい保存された検索フォルダを作成する">
 <!ENTITY cardbookToolbarThMenuButtonLabel "アプリメニュー">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "&brandShortName;のメニューを表示します">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "一般">
 <!ENTITY mailPopularityTabLabel "メールの人気">

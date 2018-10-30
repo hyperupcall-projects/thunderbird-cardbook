@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Ajouter un nouveau carnet d'adresses">
 
 <!ENTITY welcomePage.wizard.description "Bienvenue">
-<!ENTITY welcomePage.description "Il semblerait que cela soit la première fois que vous utilisez CardBook, nous allons donc essayer d'importer les contacts existants dans CardBook.">
+<!ENTITY welcomePage.description "Il semblerait que cela soit la première fois que vous utilisez CardBook, nous allons donc essayer de rechercher des contacts. Nous allons d'abord tenter d'importer les contacts existants dans CardBook, puis nous rechercherons de possibles carnets d'adresses distants.">
 
 <!ENTITY initialPage.wizard.description "Emplacement du nouveau carnet d'adresses.">
 <!ENTITY initialPage.description "Emplacement de votre carnet d'adresses :">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Distant">
 <!ENTITY initialPage.standard.label "Importer les carnets d'adresses standards">
 <!ENTITY initialPage.search.label "Recherche dans les carnets d'adresses existants">
+<!ENTITY initialPage.find.label "Recherche de carnets d'adresses distants">
 
 <!ENTITY localPage.wizard.description "Type et emplacement du nouveau carnet d'adresses local.">
 <!ENTITY localPage.type.description "Type de votre carnet d'adresses local :">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Noms">
 <!ENTITY namesPage.name.description "Plusieurs carnets d'adresses ont été découverts. Choisissez quels carnets d'adresses vous désirez ouvrir ainsi que leurs noms :">
 
-<!ENTITY finishPage.wizard.description "Carnet d'adresses configuré">
-<!ENTITY finishPage.description "Votre nouveau carnet d'adresses a été configuré avec succès.">
+<!ENTITY findPage.wizard.description "Recherche de carnet d'adresses distants">
+<!ENTITY findPage.name1.description "Aucun carnet d'adresses distant ne peut être ajouté.">
+<!ENTITY findPage.name2.description "Un carnet d'adresses distant peut être ajouté. Choisissez si vous souhaitez l'ajouter :">
+<!ENTITY findPage.name3.description "Plusieurs carnets d'adresses distants peuvent être ajoutés. Choisissez ceux que vous souhaitez ajouter :">
 
-<!ENTITY finishsPage.wizard.description "Carnets d'adresses configurés">
+<!ENTITY finishPage.wizard.description "Configuration des nouveaux carnets d'adresses">
+<!ENTITY finishPage.description "Votre nouveau carnet d'adresses a été configuré avec succès.">
 <!ENTITY finishsPage.description "Vos nouveaux carnets d'adresses ont été configurés avec succès.">

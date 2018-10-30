@@ -463,7 +463,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		getUrl: function (aDirPrefId) {
 			let url = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "url");
 			let type = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "type");
-			if (type !== "FILE" && type !== "CACHE" && type !== "DIRECTORY" && type !== "SEARCH" && type !== "LOCALDB") {
+			if (cardbookUtils.isMyAccountRemote(type)) {
 				if (url) {
 					if (url[url.length - 1] != '/') {
 						url += '/';

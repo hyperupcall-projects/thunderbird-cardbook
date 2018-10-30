@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Sukurkite naują išsaugotą paieškos aplanką">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Programos Meniu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Atverti programos &brandShortName; meniu">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Bendrasis">
 <!ENTITY mailPopularityTabLabel "Pašto populiarumas">

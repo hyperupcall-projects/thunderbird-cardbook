@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "添加通讯录">
 
 <!ENTITY welcomePage.wizard.description "欢迎">
-<!ENTITY welcomePage.description "貌似这是你第一次使用 CardBook，我们将尝试从 Thunderbird 的标准通讯录导入联系人到 CardBook">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "新通讯录的路径">
 <!ENTITY initialPage.description "通讯录路径:">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "远程">
 <!ENTITY initialPage.standard.label "导入 Thunderbird 的标准通讯录">
 <!ENTITY initialPage.search.label "在已有的通讯录中搜索">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "类型和新本地通讯录的路径">
 <!ENTITY localPage.type.description "本地通讯录的类型">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "姓名">
 <!ENTITY namesPage.name.description "已发现多个通讯录选择要打开的通讯录的名称">
 
-<!ENTITY finishPage.wizard.description "已配置的通讯录">
-<!ENTITY finishPage.description "已成功配置你的新通讯录">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "已配置的通讯录">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "已成功配置你的新通讯录">
 <!ENTITY finishsPage.description "已成功配置你的新通讯录">

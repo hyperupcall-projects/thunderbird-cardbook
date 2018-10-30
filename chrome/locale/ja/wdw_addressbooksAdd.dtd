@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "新しいアドレス帳を追加する">
 
 <!ENTITY welcomePage.wizard.description "ようこそ">
-<!ENTITY welcomePage.description "連絡先「CardBook」を初めて使用するようですので、Thunderbirdの標準アドレス帳から連絡先を連絡先「CardBook」にインポートしようとします。">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "新しいアドレス帳の場所。">
 <!ENTITY initialPage.description "アドレス帳の場所：">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "リモート">
 <!ENTITY initialPage.standard.label "Thunderbirdの標準アドレス帳をインポートする">
 <!ENTITY initialPage.search.label "既存のアドレス帳を検索する">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "新しいローカルアドレス帳のタイプと場所。">
 <!ENTITY localPage.type.description "ローカルアドレス帳のタイプ：">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "名">
 <!ENTITY namesPage.name.description "複数のアドレス帳が発見されました。開くアドレス帳とその名前を選択します：">
 
-<!ENTITY finishPage.wizard.description "アドレス帳を構成">
-<!ENTITY finishPage.description "新しいアドレス帳が正常に設定されました。">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "アドレス帳を構成">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "新しいアドレス帳が正常に設定されました。">
 <!ENTITY finishsPage.description "新しいアドレス帳が正常に設定されました。">

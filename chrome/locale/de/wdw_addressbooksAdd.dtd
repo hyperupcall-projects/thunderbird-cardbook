@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Neues Adressbuch hinzufügen">
 
 <!ENTITY welcomePage.wizard.description "Willkommen">
-<!ENTITY welcomePage.description "Anscheinend verwenden Sie CardBook zum ersten Mal. Deshalb werden die Kontakte aus den Standard Adressbüchern von Thunderbird in die Adressbücher von CardBook importiert.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Ort des neuen Adressbuchs">
 <!ENTITY initialPage.description "Ist das Adressbuch lokal oder im Netzwerk gespeichert?">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Im Netzwerk">
 <!ENTITY initialPage.standard.label "Standard Adressbücher von Thunderbird importieren">
 <!ENTITY initialPage.search.label "Suche in einem existierenden Adressbuch">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Art und Ort des neuen lokalen Adressbuchs.">
 <!ENTITY localPage.type.description "Welcher Art ist das lokale Adressbuch?">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Namen">
 <!ENTITY namesPage.name.description "Es wurden mehrere Adressbücher gefunden. Wählen Sie, welche Adressbücher geöffnet werden sollen und vergeben Sie Namen für diese.">
 
-<!ENTITY finishPage.wizard.description "Adressbuch konfiguriert">
-<!ENTITY finishPage.description "Ihr neues Adressbuch wurde erfolgreich konfiguriert.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Addressbücher konfiguriert">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Ihr neues Adressbuch wurde erfolgreich konfiguriert.">
 <!ENTITY finishsPage.description "Die neuen Adressbücher wurden erfolgreich konfiguriert.">

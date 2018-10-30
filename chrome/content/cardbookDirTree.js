@@ -140,14 +140,14 @@ if ("undefined" == typeof(cardbookDirTreeUtils)) {
 					break;
 				case "local":
 					function localAccount(element) {
-						return (element[6] === "LOCALDB" || element[6] === "FILE" || element[6] === "DIRECTORY" || element[6] === "CACHE");
+						return (element[6] === "LOCALDB" || element[6] === "FILE" || element[6] === "DIRECTORY");
 					}
 					cardbookDirTreeUtils.newArray = cardbookDirTreeUtils.newArray.filter(localAccount);
 					typeColumn.setAttribute('hidden', 'true');
 					break;
 				case "remote":
 					function remoteAccount(element) {
-						return (element[6] === "GOOGLE" || element[6] === "CARDDAV" || element[6] === "APPLE" || element[6] === "YAHOO");
+						return cardbookUtils.isMyAccountRemote(element[6]);
 					}
 					cardbookDirTreeUtils.newArray = cardbookDirTreeUtils.newArray.filter(remoteAccount);
 					typeColumn.setAttribute('hidden', 'true');

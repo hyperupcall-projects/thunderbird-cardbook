@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Procurar várias condições">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Menu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Mostra o menu do &brandShortName;">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Geral">
 <!ENTITY mailPopularityTabLabel "Email popular">

@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Új névjegytár mappa">
 
 <!ENTITY welcomePage.wizard.description "Üdvözöljük!">
-<!ENTITY welcomePage.description "Úgy tűnik, hogy ez az első alkalom hogy használod a névjegyzék programmot, így megpróbáljuk bemásolni az adataid a címjegyzékről.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Névjegytár mappa típus.">
 <!ENTITY initialPage.description "Névjegytár mappa típus:">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Távoli">
 <!ENTITY initialPage.standard.label "Bemásolni az adataid a Thunderbird címjegyzékről">
 <!ENTITY initialPage.search.label "Mentett kérése">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Helyi névjegytár mappaformátum és tárolási hely.">
 <!ENTITY localPage.type.description "Válassza ki a helyi névjegytár mappaformátum:">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Nevek">
 <!ENTITY namesPage.name.description "Felfedeztuk több névjegytár mappák. Válassza ki a nevek, a névjegytár amit szeretné megnyitni:">
 
-<!ENTITY finishPage.wizard.description "Névjegytár mappa beállítva">
-<!ENTITY finishPage.description "Az új névjegytár mappa sikeresen beállítva.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Névjegytár mappák beállítva">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Az új névjegytár mappa sikeresen beállítva.">
 <!ENTITY finishsPage.description "Az új névjegytár mappák sikeresen beállítva.">

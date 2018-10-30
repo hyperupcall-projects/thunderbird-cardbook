@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "새 저장된 검색 폴더 만들기">
 <!ENTITY cardbookToolbarThMenuButtonLabel "응용 메뉴">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "&brandShortName; 메뉴 표시">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "일반">
 <!ENTITY mailPopularityTabLabel "메일 인기">

@@ -28,11 +28,9 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 				if (cardbookPreferences.getBoolPref("extensions.cardbook.viewABContact")) {
 					document.getElementById("resultsSplitterModern").setAttribute("state", "open");
 					document.getElementById("resultsSplitterClassical").setAttribute("state", "open");
-					document.getElementById("resultsSplitterClassical").setAttribute("class", "cardbookVerticalSplitterClass");
 				} else {
 					document.getElementById("resultsSplitterModern").setAttribute("state", "collapsed");
 					document.getElementById("resultsSplitterClassical").setAttribute("state", "collapsed");
-					document.getElementById("resultsSplitterClassical").setAttribute("class", "cardbookVerticalSplitterClass");
 				}
 			}
 		},
@@ -122,7 +120,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 			
 			ovl_cardbookLayout.setCheckboxes();
 			// Execute some action afterwards.
-			if (document.getElementById("cardboookModeBroadcaster").getAttribute("mode") == "cardbook") {
+			if (cardbookUtils.getBroadcasterOnCardBook()) {
 				ovl_cardbookLayout.setBoxes(arguments[0]);
 			} else {
 				// Execute original function.

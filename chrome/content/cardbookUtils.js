@@ -1779,7 +1779,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 
 		isThereNetworkAccountToSync: function() {
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-				if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][6] != "FILE" && cardbookRepository.cardbookAccounts[i][6] != "CACHE"
+				if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][6] != "FILE"
 					&& cardbookRepository.cardbookAccounts[i][6] != "DIRECTORY" && cardbookRepository.cardbookAccounts[i][6] != "SEARCH" && cardbookRepository.cardbookAccounts[i][6] != "LOCALDB"
 					&& cardbookRepository.cardbookAccounts[i][5]) {
 					return true;
@@ -1897,7 +1897,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 		addEtag: function(aCard, aEtag) {
 			if (aEtag != null && aEtag !== undefined && aEtag != "") {
 				var myPrefType = cardbookPreferences.getType(aCard.dirPrefId);
-				if (myPrefType != "FILE" || myPrefType != "CACHE" || myPrefType != "DIRECTORY" || myPrefType != "LOCALDB") {
+				if (myPrefType != "FILE" || myPrefType != "DIRECTORY" || myPrefType != "LOCALDB") {
 					cardbookUtils.nullifyEtag(aCard);
 					aCard.others.push("X-THUNDERBIRD-ETAG:" + aEtag);
 					aCard.etag = aEtag;
@@ -2804,6 +2804,23 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return false;
 		},
 		
+		isMyAccountRemote: function (aType) {
+			switch(aType) {
+				case "STANDARD":
+				case "DIRECTORY":
+				case "FILE":
+				case "LOCALDB":
+				case "SEARCH":
+					return false;
+					break;
+			};
+			return true;
+		},
+		
+		isMyAccountLocal: function (aType) {
+			return !cardbookUtils.isMyAccountRemote(aType);
+		},
+		
 		openEditionWindow: function(aCard, aMode, aSource) {
 			try {
 				var windowsList = Services.wm.getEnumerator("CardBook:contactEditionWindow");
@@ -2890,7 +2907,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 		},
 
-		fromValidationToArray: function (aDirPrefId) {
+		fromValidationToArray: function (aDirPrefId, aType) {
 			var aTargetArray = [];
 			for (var url in cardbookRepository.cardbookServerValidation[aDirPrefId]) {
 				if (url == "length" || url == "user") {
@@ -2899,9 +2916,14 @@ if ("undefined" == typeof(cardbookUtils)) {
 				if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].forget) {
 					continue;
 				}
-
-				aTargetArray.push([url, cardbookRepository.cardbookServerValidation[aDirPrefId].user, cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName,
-									cardbookRepository.cardbookServerValidation[aDirPrefId][url].version]);	
+				if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName && cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName != null && 
+					cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName !== undefined && cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName != "") {
+					aTargetArray.push([aType, url, cardbookRepository.cardbookServerValidation[aDirPrefId].user, cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName,
+									cardbookRepository.cardbookServerValidation[aDirPrefId][url].version]);
+				} else {
+					aTargetArray.push([aType, url, cardbookRepository.cardbookServerValidation[aDirPrefId].user, cardbookRepository.cardbookServerValidation[aDirPrefId].user,
+									cardbookRepository.cardbookServerValidation[aDirPrefId][url].version]);
+				}
 			}
 			return aTargetArray;
 		},

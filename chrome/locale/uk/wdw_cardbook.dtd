@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Нова віртуальна тека">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Меню програми">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Відобразити меню &brandShortName;">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Загальні">
 <!ENTITY mailPopularityTabLabel "Популярність пошти">

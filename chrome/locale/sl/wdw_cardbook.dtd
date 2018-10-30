@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Išči po več merilih">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Programski meni">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Prikaži meni &brandShortName;">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Splošno">
 <!ENTITY mailPopularityTabLabel "Priljubljenost pošte">

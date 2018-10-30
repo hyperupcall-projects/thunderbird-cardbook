@@ -2481,7 +2481,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				wdw_cardbook.enableOrDisableElement(['cardbookAccountMenuEditServer', 'cardbookAccountMenuCloseServer', 'cardbookAccountMenuEnableOrDisableAddressbook', 'cardbookAccountMenuReadOnlyOrReadWriteAddressbook'], false);
 				if (cardbookPreferences.getEnabled(myPrefId)) {
 					var myType = cardbookPreferences.getType(myPrefId);
-					if (myType === "FILE" || myType === "CACHE" || myType === "DIRECTORY" || myType === "LOCALDB") {
+					if (cardbookUtils.isMyAccountLocal(myType)) {
 						wdw_cardbook.enableOrDisableElement(['cardbookAccountMenuSync'], true);
 					} else {
 						wdw_cardbook.enableOrDisableElement(['cardbookAccountMenuSync'], false);
@@ -2628,7 +2628,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					}
 					wdw_cardbook.setElementLabelWithBundle('enableOrDisableFromAccountsOrCats', "disableFromAccountsOrCats");
 					var myType = cardbookPreferences.getType(myPrefId);
-					if (myType === "FILE" || myType === "CACHE" || myType === "DIRECTORY" || myType === "LOCALDB") {
+					if (cardbookUtils.isMyAccountLocal(myType)) {
 						wdw_cardbook.enableOrDisableElement(['syncAccountFromAccountsOrCats'], true);
 					} else {
 						if (cardbookUtils.isMyAccountSyncing(myPrefId)) {

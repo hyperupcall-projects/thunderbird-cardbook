@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Vyhledávajte pomocí více podmínek">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Nabídka aplikace">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Zobrazí nabídku aplikace &brandShortName;">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Obecné">
 <!ENTITY mailPopularityTabLabel "Oblíbenost e-mailů">

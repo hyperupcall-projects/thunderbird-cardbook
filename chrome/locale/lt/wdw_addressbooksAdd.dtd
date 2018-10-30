@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Pridėti naują adresų knygą">
 
 <!ENTITY welcomePage.wizard.description "Sveiki!">
-<!ENTITY welcomePage.description "Atrodo, kad pirmą kartą naudojate Kontaktai“, todėl bandysime importuoti kontaktus iš Thunderbird“ standartinių adresų knygų į Kontaktus“.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Nauja adresų knygos vieta.">
 <!ENTITY initialPage.description "Ar jūsų adresų knyga yra vietinė arba nuotolinė? :">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Nuotolinė">
 <!ENTITY initialPage.standard.label "Importuoti Thunderbird“ standartines adresų knygas">
 <!ENTITY initialPage.search.label "Ieškoti naudojant esamas adresų knygas">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Naujos vietinės adresų knygos rūšis ir vieta.">
 <!ENTITY localPage.type.description "Koks yra jūsų vietinės adresų knygos tipas? :">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Vardai">
 <!ENTITY namesPage.name.description "Pasirodė kelios adresų knygos. Pasirinkite adresų knygas, kurias norite atidaryti, ir jų pavadinimus :">
 
-<!ENTITY finishPage.wizard.description "Adresų knyga sukonfigūruota">
-<!ENTITY finishPage.description "Jūsų nauja adresų knyga buvo sėkmingai sukonfigūruota.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Adresų knygos sukonfigūruotos">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Jūsų nauja adresų knyga buvo sėkmingai sukonfigūruota.">
 <!ENTITY finishsPage.description "Jūsų naujos adresų knygos buvo sėkmingai sukonfigūruotos.">

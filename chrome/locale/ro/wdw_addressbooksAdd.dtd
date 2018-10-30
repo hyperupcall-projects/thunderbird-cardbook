@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Adăugă o agendă nouă">
 
 <!ENTITY welcomePage.wizard.description "Bine ai venit!">
-<!ENTITY welcomePage.description "Se pare că este prima dată când utilizezi CardBook, așa că vom încerca să importăm contactele din agenda standard Thunderbird în CardBook.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Locația pentru agenda nouă.">
 <!ENTITY initialPage.description "Locație agendă nouă">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "La distanță">
 <!ENTITY initialPage.standard.label "Importă agendele standard din Thunderbird">
 <!ENTITY initialPage.search.label "Căută în agendele existente">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Tipul și locația agendei locale nouă.">
 <!ENTITY localPage.type.description "Tipul agendei locale:">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Nume">
 <!ENTITY namesPage.name.description "Au fost descoperite mai multe agende. Alege agendele pe care dorești să le deschizi și numele lor :">
 
-<!ENTITY finishPage.wizard.description "Agendă configurată">
-<!ENTITY finishPage.description "Noua ta agendă a fost configurată cu succes.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Agende configurate">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Noua ta agendă a fost configurată cu succes.">
 <!ENTITY finishsPage.description "Noile tale agende au fost configurate cu succes.">

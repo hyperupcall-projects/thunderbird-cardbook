@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Поиск с использованием нескольких условий">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Меню приложения">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Показать меню &brandShortName;">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Основные">
 <!ENTITY mailPopularityTabLabel "Почта">

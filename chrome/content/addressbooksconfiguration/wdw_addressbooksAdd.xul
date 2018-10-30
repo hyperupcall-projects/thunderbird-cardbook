@@ -56,21 +56,23 @@
 			label="&wizard.label;"
 			description="&initialPage.wizard.description;"
 			onpageshow="wdw_addressbooksAdd.checkRequired();"
-			onpageadvanced="wdw_addressbooksAdd.initialAdvance();">
+			onpageadvanced="wdw_addressbooksAdd.initialPageAdvance();">
 		<description>&initialPage.description;</description>
 		<radiogroup id="addressbookType" class="indent">
 			<radio value="local" label="&initialPage.computer.label;" selected="true"/>
 			<radio value="remote" label="&initialPage.network.label;"/>
 			<radio value="standard" label="&initialPage.standard.label;"/>
 			<radio value="search" label="&initialPage.search.label;"/>
+			<radio value="find" label="&initialPage.find.label;"/>
 		</radiogroup>
    </wizardpage>
 
    <wizardpage pageid="localPage"
-			next="namePage"
+			next="namesPage"
 			label="&wizard.label;"
 			description="&localPage.wizard.description;"
-			onpageadvanced="wdw_addressbooksAdd.localPageTypeAdvance();">
+			onpageshow="wdw_addressbooksAdd.checkRequired();"
+			onpageadvanced="wdw_addressbooksAdd.localPageAdvance();">
 
 		<groupbox flex="1">
 			<caption label="&localPage.type.label;"/>
@@ -82,7 +84,7 @@
 				<rows>
 					<description>&localPage.type.description;</description>
 					<row align="center">
-						<radiogroup id="localPageType" onselect="wdw_addressbooksAdd.localPageTypeSelect();" class="indent">
+						<radiogroup id="localPageType" onselect="wdw_addressbooksAdd.localPageSelect();" class="indent">
 							<radio value="createDB" label="&localPage.createDB.label;" selected="true"/>
 							<radio value="createDirectory" label="&localPage.createDirectory.label;"/>
 							<radio value="createFile" label="&localPage.createFile.label;"/>
@@ -120,11 +122,11 @@
    </wizardpage>
 
    <wizardpage pageid="remotePage"
-			next="namePage"
+			next="namesPage"
 			label="&wizard.label;"
 			description="&remotePage.wizard.description;"
 			onpageshow="wdw_addressbooksAdd.checklocationNetwork();"
-			onpageadvanced="wdw_addressbooksAdd.remotePageTypeAdvance();">
+			onpageadvanced="wdw_addressbooksAdd.remotePageAdvance();">
 
 		<groupbox flex="1">
 			<caption label="&remotePage.type.label;"/>
@@ -136,7 +138,7 @@
 				<rows>
 					<description>&remotePage.description;</description>
 					<row align="center">
-						<radiogroup id="remotePageType" onselect="wdw_addressbooksAdd.remotePageTypeSelect();" class="indent">
+						<radiogroup id="remotePageType" onselect="wdw_addressbooksAdd.remotePageSelect();" class="indent">
 							<radio value="CARDDAV" label="&remotePage.carddav.label;" selected="true"/>
 							<radio value="GOOGLE" label="&remotePage.google.label;"/>
 							<radio value="APPLE" label="&remotePage.apple.label;"/>
@@ -191,7 +193,7 @@
 	</wizardpage>
 
    <wizardpage pageid="searchPage"
-			next="namePage"
+			next="searchNamePage"
 			label="&wizard.label;"
 			description="&locationSearchPage.wizard.description;"
 			onpageshow="wdw_addressbooksAdd.checkSearch();"
@@ -226,12 +228,12 @@
 		</groupbox>
 	</wizardpage>
 
-	<wizardpage pageid="namePage"
+	<wizardpage pageid="searchNamePage"
 			next="finishPage"
 			label="&wizard.label;"
 			description="&namePage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.loadName();"
-			onpageadvanced="wdw_addressbooksAdd.prepareAddressbook();">
+			onpageshow="wdw_addressbooksAdd.loadSearchName();"
+			onpageadvanced="wdw_addressbooksAdd.prepareSearchAddressbook();">
 		<grid flex="1">
 			<columns>
 				<column/>
@@ -239,43 +241,44 @@
 			</columns>
 			<rows>
 				<row id="nameRow" align="center">
-					<label id="namePageNameLabel" value="&namePage.name.label;" control="namePageName"/>
-					<textbox id="namePageName"
+					<label id="searchNamePageLabel" value="&namePage.name.label;" control="searchNamePageName"/>
+					<textbox id="searchNamePageName"
 						required="true"
 						oninput="wdw_addressbooksAdd.checkRequired();"/>
 				</row>
-				<separator class="groove-thin"/>
-				<row id="colorRow" align="center">
-					<label id="serverColorLabel" value="&namePage.color.label;" control="cardbook-color"/>
-					<hbox align="center">
-						<html:input id="serverColorInput"
-							class="small-margin"
-							type="color"/>
-					</hbox>
-				</row>
-				<separator class="groove-thin"/>
-				<row id="vcardVersionRow" align="center">
-					<label id="vCardVersionPageNameLabel" value="&namePage.vCardVersion.label;" control="vCardVersionPageName"/>
-					<hbox align="center" flex="1">
-						<menulist id="vCardVersionPageName">
-							<menupopup id="vCardVersionPageNameMenupopup"/>
-						</menulist>
-					</hbox>
-				</row>
-				<separator class="groove-thin" hidden="true"/>
-				<row id="URLRow" align="center" hidden="true">
-					<label id="URLPageNameLabel" control="URLPageName" hidden="true"/>
-					<textbox id="URLPageName" hidden="true"/>
-				</row>
-				<separator class="groove-thin"/>
-				<row id="readonlyRow" align="center">
-					<label id="readonlyPageNameLabel" value="&namePage.readonly.label;" control="readonlyPageName"/>
-					<checkbox id="readonlyPageName"/>
-				</row>
-				<separator class="groove-thin"/>
-				<row id="urnuuidRow" align="center">
-					<label id="urnuuidPageNameLabel" value="&namePage.urnuuid.label;" control="urnuuidPageName"/>
-					<checkbox id="urnuuidPageName"/>
+			</rows>
+		</grid>
+	</wizardpage>
+
+	<wizardpage pageid="findPage"
+			next="namesPage"
+			label="&wizard.label;"
+			description="&findPage.wizard.description;"
+			onpageshow="wdw_addressbooksAdd.loadFinds();"
+			onpageadvanced="wdw_addressbooksAdd.findAdvance();">
+		<vbox>
+			<description id="findPageName1Description">&findPage.name1.description;</description>
+			<description id="findPageName2Description" hidden="true">&findPage.name2.description;</description>
+			<description id="findPageName3Description" hidden="true">&findPage.name3.description;</description>
+		</vbox>
+		<separator class="groove-thin"/>
+		<grid>
+			<columns flex="1">
+				<column align="center"/>
+				<column align="center" flex="1"/>
+				<column align="center" flex="1"/>
+				<column align="center" hidden="true"/>
+				<column align="center" hidden="true"/>
+				<column align="center" hidden="true"/>
+			</columns>
+			<rows id="findRows">
+				<row id="findHeadersRow">
+					<label id="findPageValidateLabel" value="&remotePage.validatebutton.label;"/>
+					<label id="findPageUserLabel" flex="1" value="&remotePage.user.label;"/>
+					<label id="findPagePasswordLabel" value="&remotePage.password.label;" type="password"/>
+					<label id="findPageVCardVersionsLabel" hidden="true"/>
+					<label id="findPageURLLabel" hidden="true"/>
+					<label id="findPageABNameLabel" hidden="true"/>
 				</row>
 			</rows>
 		</grid>
@@ -298,17 +301,15 @@
 				<column align="center"/>
 				<column align="center"/>
 				<column align="center" hidden="true"/>
-				<column align="center" hidden="true"/>
 				<column align="center"/>
 				<column align="center"/>
 			</columns>
 			<rows id="namesRows">
-				<row id="headersRow">
+				<row id="namesHeadersRow">
 					<label id="namesPageSelectedLabel" value="&namePage.selected.label;"/>
 					<label id="namesPageNameLabel" flex="1" value="&namePage.name.label;"/>
 					<label id="namesPageColorLabel" value="&namePage.color.label;"/>
 					<label id="namesPageVCardVersionLabel" value="&namePage.vCardVersion.label;"/>
-					<label id="namesPageDateFormatLabel" hidden="true"/>
 					<label id="namesPageURLLabel" hidden="true"/>
 					<label id="namesPageReadonlyLabel" value="&namePage.readonly.label;"/>
 					<label id="namesPageUrnuuidLabel" value="&namePage.urnuuid.label;"/>
@@ -317,17 +318,21 @@
 		</grid>
 	</wizardpage>
 
+	<wizardpage pageid="finishFirstPage"
+			next="findPage"
+			label="&wizard.label;"
+			description="&finishPage.wizard.description;"
+			onpageshow="wdw_addressbooksAdd.finishFirstPageShow();">
+		<description id="finishFirstPage1Description">&finishPage.description;</description>
+		<description id="finishFirstPage2Description" hidden="true">&finishsPage.description;</description>
+	</wizardpage>
+
 	<wizardpage pageid="finishPage"
 			label="&wizard.label;"
 			description="&finishPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.setCanRewindFalse();">
-		<description>&finishPage.description;</description>
+			onpageshow="wdw_addressbooksAdd.finishPageShow();">
+		<description id="finishPage1Description">&finishPage.description;</description>
+		<description id="finishPage2Description" hidden="true">&finishsPage.description;</description>
 	</wizardpage>
 	
-	<wizardpage pageid="finishsPage"
-			label="&wizard.label;"
-			description="&finishsPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.setCanRewindFalse();">
-		<description>&finishsPage.description;</description>
-	</wizardpage>
 </wizard>

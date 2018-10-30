@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Buat folder pencarian tersimpan baru">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Menu Aplikasi">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Tampilkan Menu &brandShortName;">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Utama">
 <!ENTITY mailPopularityTabLabel "Popularitas Akun">

@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Unesite novi adresar">
 
 <!ENTITY welcomePage.wizard.description "Dobro došli">
-<!ENTITY welcomePage.description "Izgleda da po prvi put koristite CardBook, stoga ćemo pokušati prenijeti kontakte iz standardnog adresara Thunderbirda u CardBook.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Lokacija za novi adresar">
 <!ENTITY initialPage.description "Je li Vaš adresar mjesni ili daleko? :">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Udaljen">
 <!ENTITY initialPage.standard.label "Prenesi Thunderbirdov standardni adresar.">
 <!ENTITY initialPage.search.label "Traži među postojećim adresarima">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Vrsta i mjesto novog lokalnog adresara.">
 <!ENTITY localPage.type.description "Koje vrsta je Vaš novi lokalni adresar? :">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Nazivi">
 <!ENTITY namesPage.name.description "Otkrili smo nekoliko adresara. Odaberite koji adresar želite otvoriti i njegovo ime.:">
 
-<!ENTITY finishPage.wizard.description "Adresar je oblikovan">
-<!ENTITY finishPage.description "Vaš novi adresar je uspješno oblikovan.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Adresari oblikovani">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Vaš novi adresar je uspješno oblikovan.">
 <!ENTITY finishsPage.description "Vaši novi adresari su uspješno oblikovani.">

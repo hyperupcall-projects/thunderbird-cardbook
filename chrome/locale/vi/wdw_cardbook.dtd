@@ -55,6 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Tạo Thư mục Tìm kiếm đã lưu Mới">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Trình đơn Ứng dụng">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Hiển thị &brandShortName; Trình đơn">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Tổng quát">
 <!ENTITY mailPopularityTabLabel "Thư phổ biến">

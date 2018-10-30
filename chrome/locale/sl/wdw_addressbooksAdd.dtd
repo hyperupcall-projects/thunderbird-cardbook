@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Dodaj nov imenik">
 
 <!ENTITY welcomePage.wizard.description "Dobrodošli">
-<!ENTITY welcomePage.description "Videti je, da prvič uporabljate CardBook. Stike bomo poskusili uvoziti iz Thunderbirdovih običajnih imenikov v CardBook.">
+<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Mesto novega imenika.">
 <!ENTITY initialPage.description "Ali je vaš imenik shranjen krajevno ali oddaljeno?">
@@ -10,6 +10,7 @@
 <!ENTITY initialPage.network.label "Oddaljeno">
 <!ENTITY initialPage.standard.label "Uvozi Thunderbirdove običajne imenike">
 <!ENTITY initialPage.search.label "Išči v obstoječih imenikih">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Vrsta in mesto novega krajevnega imenika.">
 <!ENTITY localPage.type.description "Katere vrste je vaš krajevni imenik?">
@@ -56,8 +57,11 @@
 <!ENTITY namesPage.name.label "Imena">
 <!ENTITY namesPage.name.description "Odkritih je bilo več imenikov. Izberite, katere imenike želite odpreti, in njihova imena:">
 
-<!ENTITY finishPage.wizard.description "Imenik nastavljen">
-<!ENTITY finishPage.description "Vaš nov imenik je bil uspešno nastavljen.">
+<!ENTITY findPage.wizard.description "??Remote Address book search??">
+<!ENTITY findPage.name1.description "??No address book may be added.??">
+<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
+<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
 
-<!ENTITY finishsPage.wizard.description "Imeniki nastavljeni">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.description "Vaš nov imenik je bil uspešno nastavljen.">
 <!ENTITY finishsPage.description "Novi imeniki so bili uspešno nastavljeni.">

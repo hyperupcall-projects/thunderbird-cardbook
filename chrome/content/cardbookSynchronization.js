@@ -281,7 +281,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 		
 		finishSync: function(aPrefId, aPrefName, aPrefType) {
-			if (aPrefType === "GOOGLE" || aPrefType === "CARDDAV" || aPrefType === "APPLE" || aPrefType === "YAHOO") {
+			if (cardbookUtils.isMyAccountRemote(aPrefType)) {
 				if (cardbookRepository.cardbookServerSyncRequest[aPrefId] == 0) {
 					cardbookUtils.formatStringForOutput("synchroNotTried", [aPrefName]);
 					wdw_cardbooklog.finishSyncActivity(aPrefId, aPrefName);
@@ -319,7 +319,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				cardbookUtils.formatStringForOutput("synchroFileCardsKO", [aPrefName, cardbookRepository.cardbookServerSyncError[aPrefId]]);
 				cardbookUtils.formatStringForOutput("imageGetResponse", [aPrefName, cardbookRepository.cardbookImageGetResponse[aPrefId]]);
 				cardbookUtils.formatStringForOutput("imageGetError", [aPrefName, cardbookRepository.cardbookImageGetError[aPrefId]]);
-			} else if (aPrefType === "CACHE" || aPrefType === "DIRECTORY" || aPrefType === "LOCALDB") {
+			} else if (aPrefType === "DIRECTORY" || aPrefType === "LOCALDB") {
 				cardbookUtils.formatStringForOutput("synchroDirFinishedResult", [aPrefName]);
 				cardbookUtils.formatStringForOutput("synchroDirCardsOK", [aPrefName, cardbookRepository.cardbookServerSyncDone[aPrefId]]);
 				cardbookUtils.formatStringForOutput("synchroDirCardsKO", [aPrefName, cardbookRepository.cardbookServerSyncError[aPrefId]]);
@@ -1913,8 +1913,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 
 		setPeriodicSync: function () {
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-				if (cardbookRepository.cardbookAccounts[i][5] && (cardbookRepository.cardbookAccounts[i][6] == "GOOGLE" || cardbookRepository.cardbookAccounts[i][6] == "CARDDAV"
-					|| cardbookRepository.cardbookAccounts[i][6] == "APPLE" || cardbookRepository.cardbookAccounts[i][6] == "YAHOO")) {
+				if (cardbookRepository.cardbookAccounts[i][5] && cardbookUtils.isMyAccountRemote(cardbookRepository.cardbookAccounts[i][6])) {
 					var dirPrefId = cardbookRepository.cardbookAccounts[i][4];
 					var dirPrefName = cardbookRepository.cardbookAccounts[i][0];
 					var autoSync = cardbookPreferences.getAutoSyncEnabled(dirPrefId);
@@ -1981,7 +1980,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					var myMode = "WINDOW";
 				}
 				if (myPrefEnabled) {
-					if (myPrefIdType == "GOOGLE" || myPrefIdType == "CARDDAV" || myPrefIdType == "APPLE" || myPrefIdType == "YAHOO") {
+					if (cardbookUtils.isMyAccountRemote(myPrefIdType)) {
 						wdw_cardbooklog.initSyncActivity(aPrefId, myPrefIdName);
 						cardbookSynchronization.initMultipleOperations(aPrefId);
 						cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
@@ -2035,7 +2034,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							var request = cardbookSynchronization.getRequest(aPrefId, aPrefName) + cardbookSynchronization.getTotal(aPrefId, aPrefName);
 							var response = cardbookSynchronization.getResponse(aPrefId, aPrefName) + cardbookSynchronization.getDone(aPrefId, aPrefName);
 							var myPrefIdType = cardbookPreferences.getType(aPrefId);
-							if (myPrefIdType == "GOOGLE" || myPrefIdType == "CARDDAV" || myPrefIdType == "APPLE" || myPrefIdType == "YAHOO") {
+							if (cardbookUtils.isMyAccountRemote(myPrefIdType)) {
 								wdw_cardbooklog.fetchSyncActivity(aPrefId, cardbookRepository.cardbookServerSyncDone[aPrefId], cardbookRepository.cardbookServerSyncTotal[aPrefId]);
 							}
 							if (request == response) {
@@ -2247,7 +2246,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				if (myPrefType !== "SEARCH") {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 				}
-				if (myPrefType == "GOOGLE" || myPrefType == "CARDDAV" || myPrefType == "APPLE" || myPrefType == "YAHOO") {
+				if (cardbookUtils.isMyAccountRemote(myPrefType)) {
 					cardbookSynchronization.loadCache(aDirPrefId, myPrefName, myPrefType, myPrefUser, myPrefUrl, aSync, aMode, myPrefDBCached);
 				} else if (myPrefType === "LOCALDB") {
 					cardbookRepository.cardbookDBRequest[aDirPrefId]++;
@@ -2263,12 +2262,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookRepository.cardbookDirRequest[aDirPrefId]++;
 					var myDir = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myDir.initWithPath(myPrefUrl);
-					cardbookSynchronization.loadDir(myDir, aDirPrefId, aMode, "NOIMPORTDIR", "");
-					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
-				} else if (myPrefType === "CACHE") {
-					cardbookRepository.cardbookDirRequest[aDirPrefId]++;
-					var myDir = cardbookRepository.getLocalDirectory();
-					myDir.append("Collected");
 					cardbookSynchronization.loadDir(myDir, aDirPrefId, aMode, "NOIMPORTDIR", "");
 					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
 				}
@@ -2330,7 +2323,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 												cardbookUtils.changeMediaFromFileToContent(myCard);
 												cardbookRepository.removeCardFromRepository(myOldCard, true);
 											}
-											if (aParams.aPrefIdType === "CACHE" || aParams.aPrefIdType === "DIRECTORY") {
+											if (aParams.aPrefIdType === "DIRECTORY") {
 												cardbookRepository.addCardToRepository(myCard, aParams.aMode, aParams.aFile.leafName);
 											} else if (aParams.aPrefIdType === "FILE") {
 												myCard.cardurl = "";

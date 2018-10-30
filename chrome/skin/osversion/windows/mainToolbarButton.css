@@ -24,7 +24,8 @@ toolbar[brighttext] #cardbookTabButton {
 	border-top-style: none;
 	border-bottom: 1px solid ThreeDShadow;
 }
-@media (-moz-os-version: windows-win8) and (-moz-windows-default-theme),
+@media (-moz-os-version: windows-win7) and (-moz-windows-default-theme),
+       (-moz-os-version: windows-win8) and (-moz-windows-default-theme),
        (-moz-os-version: windows-win10) and (-moz-windows-default-theme) {
 	#cardbook-folderPane-toolbar {
 		border-bottom-color: #c2c2c2;

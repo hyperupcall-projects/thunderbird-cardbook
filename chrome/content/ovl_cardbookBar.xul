@@ -137,7 +137,9 @@
 				label="&cardbookToolbarThMenuButtonLabel;"
 				tooltiptext="&cardbookToolbarThMenuButtonTooltip;"/>
 
-			<toolbaritem id="accountsOrCatsTreeToolbaritem" align="center" class="cardbookAccountHeaderTreeClass">
+			<toolbaritem id="accountsOrCatsTreeToolbaritem" align="center" class="cardbookAccountHeaderTreeClass"
+				label="&cardbookToolbarABMenuLabel;"
+				tooltiptext="&cardbookToolbarABMenuTooltip;">
 				<menulist id="accountsOrCatsTreeMenulist" oncommand="wdw_cardbook.changeAddressbookTreeMenu();" sizetopopup="none" crop="center" flex="1">
 					<menupopup id="accountsOrCatsTreeMenupopup"/>
 				</menulist>
