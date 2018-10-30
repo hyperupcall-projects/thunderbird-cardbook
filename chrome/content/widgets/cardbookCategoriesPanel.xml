@@ -89,7 +89,7 @@
 					
 					this.checkedItems = JSON.parse(JSON.stringify(this.itemsValue));
 					this.checkedItems.push(newItem);
-					this.checkedItems = cardbookUtils.sortArrayByString(this.checkedItems,-1,1);
+					this.checkedItems = cardbookUtils.sortArrayByString(this.checkedItems,1);
 					
 					this.loadItems(this.type, this.index, this.sourceItems, this.checkedItems);
 				]]></body>
@@ -156,7 +156,7 @@
 					this.checkedItems = JSON.parse(JSON.stringify(aCheckedSourceList));
 					
 					this.sourceItems = cardbookUtils.cleanCategories(this.sourceItems);
-					this.sourceItems = cardbookUtils.sortArrayByString(this.sourceItems,-1,1);
+					this.sourceItems = cardbookUtils.sortArrayByString(this.sourceItems,1);
 					var sourceList = [];
 					for (var i = 0; i < this.sourceItems.length; i++) {
 						sourceList.push([this.sourceItems[i], this.sourceItems[i]]);

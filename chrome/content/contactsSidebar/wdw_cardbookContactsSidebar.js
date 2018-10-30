@@ -87,7 +87,7 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 			var myData = wdw_cardbookContactsSidebar.searchResults;
 
 			if (myData && myData.length) {
-				myData = cardbookUtils.sortArrayByString(myData,columnArray,order);
+				myData = cardbookUtils.sortMultipleArrayByString(myData,columnArray,order);
 			}
 
 			//setting these will make the sort option persist

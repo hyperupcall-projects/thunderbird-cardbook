@@ -555,7 +555,7 @@ var cardbookRepository = {
 		}
 		
 		cardbookRepository.cardbookAccounts.push([aAccountName, true, aExpanded, true, aAccountId, aEnabled, aAccountType, aReadOnly]);
-		cardbookRepository.cardbookAccounts = cardbookUtils.sortArrayByString(cardbookRepository.cardbookAccounts,0,1);
+		cardbookRepository.cardbookAccounts = cardbookUtils.sortMultipleArrayByString(cardbookRepository.cardbookAccounts,0,1);
 		cardbookRepository.cardbookDisplayCards[aAccountId] = {modified: 0, cards: []};
 		cardbookRepository.cardbookAccountsCategories[aAccountId] = [];
 	},
@@ -887,7 +887,7 @@ var cardbookRepository = {
 			var uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
 			cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookRepository.arrayUnique(cardbookRepository.cardbookAccountsCategories[aDirPrefId].concat([uncategorizedCards]));
 		}
-		cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookUtils.sortArrayByString(cardbookRepository.cardbookAccountsCategories[aDirPrefId],-1,1);
+		cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookUtils.sortArrayByString(cardbookRepository.cardbookAccountsCategories[aDirPrefId],1);
 		cardbookRepository.setEmptyContainer(aDirPrefId);
 	},
 		

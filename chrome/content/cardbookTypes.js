@@ -196,7 +196,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				var myABTypeFormat = "CARDDAV";
 			}
 			result = cardbookTypes.getTypes(myABTypeFormat, aType, false);
-			return cardbookUtils.sortArrayByString(result,-1,1);
+			return cardbookUtils.sortMultipleArrayByString(result,0,1);
 		},
 
 		getIMPPLineForCode: function (aCode) {
@@ -279,7 +279,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				}
 			}
 			cardbookTypes.allIMPPs = JSON.parse(JSON.stringify(myPrefResults));
-			cardbookTypes.allIMPPs = cardbookUtils.sortArrayByString(cardbookTypes.allIMPPs,1,1);
+			cardbookTypes.allIMPPs = cardbookUtils.sortMultipleArrayByString(cardbookTypes.allIMPPs,1,1);
 		},
 
 		validateDynamicTypes: function () {

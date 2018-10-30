@@ -144,7 +144,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var string = enumerator.getNext().QueryInterface(Components.interfaces.nsIPropertyElement);
 				myResult.push(string.value);
 			}
-			myResult = cardbookUtils.sortArrayByString(myResult,0,1);
+			myResult = cardbookUtils.sortArrayByString(myResult,1);
 			var defaultIndex = 0;
 			var j = 0;
 			var found = false;
@@ -260,7 +260,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 				}
 			}
-			sortedEmailAccounts = cardbookUtils.sortArrayByString(sortedEmailAccounts,0,1);
+			sortedEmailAccounts = cardbookUtils.sortMultipleArrayByString(sortedEmailAccounts,0,1);
 			for (var i = 0; i < sortedEmailAccounts.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedEmailAccounts[i][0]);
@@ -325,7 +325,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 				}
 			}
-			sortedAddressBooks = cardbookUtils.sortArrayByString(sortedAddressBooks,0,1);
+			sortedAddressBooks = cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
 			for (var i = 0; i < sortedAddressBooks.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedAddressBooks[i][0]);
@@ -404,7 +404,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 				}
 			}
-			sortedCategories = cardbookUtils.sortArrayByString(sortedCategories,0,1);
+			sortedCategories = cardbookUtils.sortMultipleArrayByString(sortedCategories,0,1);
 			for (var i = 0; i < sortedCategories.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedCategories[i][0]);
@@ -428,7 +428,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				sortedContacts.push([cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].fn, cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].uid,
 										cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].isAList]);
 			}
-			sortedContacts = cardbookUtils.sortArrayByString(sortedContacts,0,1);
+			sortedContacts = cardbookUtils.sortMultipleArrayByString(sortedContacts,0,1);
 			for (var i = 0; i < sortedContacts.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedContacts[i][0]);

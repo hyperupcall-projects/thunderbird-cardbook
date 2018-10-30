@@ -154,7 +154,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					break;
 			}
 			if (wdw_cardEdition.cardbookeditlists[aTreeName]) {
-				wdw_cardEdition.cardbookeditlists[aTreeName] = cardbookUtils.sortArrayByString(wdw_cardEdition.cardbookeditlists[aTreeName], columnArray, order);
+				wdw_cardEdition.cardbookeditlists[aTreeName] = cardbookUtils.sortMultipleArrayByString(wdw_cardEdition.cardbookeditlists[aTreeName], columnArray, order);
 			} else {
 				return;
 			}
@@ -599,7 +599,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 						mySortedContacts.push([myCard.fn, myCard.uid]);
 					}
 				}
-				mySortedContacts = cardbookUtils.sortArrayByString(mySortedContacts,0,1);
+				mySortedContacts = cardbookUtils.sortMultipleArrayByString(mySortedContacts,0,1);
 				for (var i = 0; i < mySortedContacts.length; i++) {
 					var menuItem = document.createElement("menuitem");
 					menuItem.setAttribute("label", mySortedContacts[i][0]);

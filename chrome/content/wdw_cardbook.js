@@ -1745,7 +1745,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						break;
 					}
 				}
-				cardbookRepository.cardbookAccounts = cardbookUtils.sortArrayByString(cardbookRepository.cardbookAccounts,0,1);
+				cardbookRepository.cardbookAccounts = cardbookUtils.sortMultipleArrayByString(cardbookRepository.cardbookAccounts,0,1);
 				cardbookUtils.formatStringForOutput("addressbookModified", [aName]);
 				wdw_cardbooklog.addActivity("addressbookModified", [aName], "editItem");
 				cardbookUtils.notifyObservers("cardbook.ABModifiedDirect", "accountid:" + aDirPrefId);

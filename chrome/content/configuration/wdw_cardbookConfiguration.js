@@ -136,9 +136,9 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			
 			if (myData && myData.length) {
 				if (columnName != 'customFieldsRank') {
-					myData = cardbookUtils.sortArrayByString(myData,columnArray,order);
+					myData = cardbookUtils.sortMultipleArrayByString(myData,columnArray,order);
 				} else {
-					myData = cardbookUtils.sortArrayByNumber(myData,columnArray,order);
+					myData = cardbookUtils.sortMultipleArrayByString(myData,columnArray,order);
 				}
 			}
 
@@ -526,7 +526,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 					sortedAddressBooks.push([cardbookRepository.cardbookAccounts[i][0], cardbookRepository.cardbookAccounts[i][4]]);
 				}
 			}
-			sortedAddressBooks = cardbookUtils.sortArrayByString(sortedAddressBooks,0,1);
+			sortedAddressBooks = cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
 
 			var totalChecked = 0;
 			for (var i = 0; i < sortedAddressBooks.length; i++) {
@@ -602,7 +602,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 					var cal = calendars[prop];
 					sortedCalendars.push([cal.name, cal.id]);
 				}
-				sortedCalendars = cardbookUtils.sortArrayByString(sortedCalendars,0,1);
+				sortedCalendars = cardbookUtils.sortMultipleArrayByString(sortedCalendars,0,1);
 		
 				var totalChecked = 0;
 				for (var i = 0; i < sortedCalendars.length; i++) {
@@ -912,7 +912,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			var myWindow = window.openDialog("chrome://cardbook/content/configuration/wdw_cardbookConfigurationAddVcards.xul", "", cardbookRepository.modalWindowParams, myArgs);
 			if (myArgs.typeAction == "SAVE") {
 				wdw_cardbookConfiguration.allVCards.push([true, wdw_cardbookConfiguration.allVCards.length.toString(), myArgs.emailAccountName, myArgs.emailAccountId, myArgs.fn, myArgs.addressBookId, myArgs.contactId, myArgs.fileName]);
-				wdw_cardbookConfiguration.allVCards = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allVCards,1,1);
 				wdw_cardbookConfiguration.sortTrees(null, "accountsVCardsTree");
 			}
 		},
@@ -942,7 +941,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 						}
 					}
 					wdw_cardbookConfiguration.allVCards = JSON.parse(JSON.stringify(result));
-					wdw_cardbookConfiguration.allVCards = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allVCards,1,1);
 					wdw_cardbookConfiguration.sortTrees(null, "accountsVCardsTree");
 				}
 			}
@@ -1050,7 +1048,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			if (myArgs.typeAction == "SAVE") {
 				wdw_cardbookConfiguration.allRestrictions.push([true, wdw_cardbookConfiguration.allRestrictions.length.toString(), myArgs.emailAccountName, myArgs.emailAccountId,
 																myArgs.addressBookName, myArgs.addressBookId, myArgs.categoryName, myArgs.categoryId, myArgs.includeName, myArgs.includeCode]);
-				wdw_cardbookConfiguration.allRestrictions = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allRestrictions,1,1);
 				wdw_cardbookConfiguration.sortTrees(null, "accountsRestrictionsTree");
 			}
 		},
@@ -1084,7 +1081,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 						}
 					}
 					wdw_cardbookConfiguration.allRestrictions = JSON.parse(JSON.stringify(result));
-					wdw_cardbookConfiguration.allRestrictions = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allRestrictions,1,1);
 					wdw_cardbookConfiguration.sortTrees(null, "accountsRestrictionsTree");
 				}
 			}
@@ -1172,7 +1168,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			var myWindow = window.openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xul", "", cardbookRepository.modalWindowParams, myArgs);
 			if (myArgs.typeAction == "SAVE" && myArgs.type != "") {
 				wdw_cardbookConfiguration.allTypes[myABTypeField][myTypeField].push([myArgs.type, myArgs.type]);
-				wdw_cardbookConfiguration.allTypes[myABTypeField][myTypeField] = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allTypes[myABTypeField][myTypeField],1,1);
 				wdw_cardbookConfiguration.sortTrees(null, "typesTree");
 			}
 		},
@@ -1206,7 +1201,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 						}
 					}
 					wdw_cardbookConfiguration.allTypes[myABTypeField][myTypeField] = JSON.parse(JSON.stringify(result));
-					wdw_cardbookConfiguration.allTypes[myABTypeField][myTypeField] = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allTypes[myABTypeField][myTypeField],1,1);
 					wdw_cardbookConfiguration.sortTrees(null, "typesTree");
 				}
 			}
@@ -1361,7 +1355,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			if (myArgs.typeAction == "SAVE") {
 				wdw_cardbookConfiguration.allEmailsCollections.push([true, wdw_cardbookConfiguration.allEmailsCollections.length.toString(), myArgs.emailAccountName, myArgs.emailAccountId,
 																myArgs.addressBookName, myArgs.addressBookId, myArgs.categoryName, myArgs.categoryId, myArgs.includeName, myArgs.includeCode]);
-				wdw_cardbookConfiguration.allEmailsCollections = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allEmailsCollections,1,1);
 				wdw_cardbookConfiguration.sortTrees(null, "emailsCollectionTree");
 			}
 		},
@@ -1395,7 +1388,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 						}
 					}
 					wdw_cardbookConfiguration.allEmailsCollections = JSON.parse(JSON.stringify(result));
-					wdw_cardbookConfiguration.allEmailsCollections = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allEmailsCollections,1,1);
 					wdw_cardbookConfiguration.sortTrees(null, "emailsCollectionTree");
 				}
 			}
@@ -1537,7 +1529,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			var myWindow = window.openDialog("chrome://cardbook/content/configuration/wdw_cardbookConfigurationAddIMPP.xul", "", cardbookRepository.modalWindowParams, myArgs);
 			if (myArgs.typeAction == "SAVE") {
 				wdw_cardbookConfiguration.allIMPPs[type].push([myArgs.code, myArgs.label, myArgs.protocol, wdw_cardbookConfiguration.allIMPPs[type].length]);
-				wdw_cardbookConfiguration.allIMPPs[type] = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allIMPPs[type],1,1);
 				wdw_cardbookConfiguration.sortTrees(null, "IMPPsTree");
 			}
 		},
@@ -1564,7 +1555,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 						}
 					}
 					wdw_cardbookConfiguration.allIMPPs[type] = JSON.parse(JSON.stringify(result));
-					wdw_cardbookConfiguration.allIMPPs[type] = cardbookUtils.sortArrayByString(wdw_cardbookConfiguration.allIMPPs[type],1,1);
 					wdw_cardbookConfiguration.sortTrees(null, "IMPPsTree");
 				}
 			}

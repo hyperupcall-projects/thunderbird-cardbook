@@ -218,7 +218,7 @@
 					var checkedCode = cardbookTypes.whichCodeTypeShouldBeChecked(this.type, this.dirPrefId, this.checkedItems);
 					if (checkedCode.isAPg && !checkedCode.isAlreadyThere) {
 						sourceList.push([checkedCode.result, checkedCode.result]);
-						sourceList = cardbookUtils.sortArrayByString(sourceList,-1,1);
+						sourceList = cardbookUtils.sortMultipleArrayByString(sourceList,0,1);
 					}
 					this.checkedItems = [ checkedCode.result ];
 					this.displayItems(sourceList, this.checkedItems);

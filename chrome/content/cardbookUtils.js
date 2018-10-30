@@ -52,12 +52,12 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		formatCategories: function (aCategoryList) {
-			return cardbookUtils.sortArrayByString(aCategoryList,-1,1).join("\n");
+			return cardbookUtils.sortArrayByString(aCategoryList,1).join("\n");
 		},
 
 		formatTypesForDisplay: function (aTypeList) {
 			aTypeList = cardbookUtils.cleanArray(aTypeList);
-			return cardbookUtils.sortArrayByString(aTypeList,-1,1).join("    ");
+			return cardbookUtils.sortArrayByString(aTypeList,1).join("    ");
 		},
 
 		// aTypesList should be escaped
@@ -327,19 +327,24 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 		},
 
-		sortArrayByString: function (aArray, aIndex, aInvert) {
+		sortMultipleArrayByString: function (aArray, aIndex, aInvert) {
 			if (Services.locale.getApplicationLocale) {
 				var collator = Components.classes["@mozilla.org/intl/collation-factory;1"].getService(Components.interfaces.nsICollationFactory).CreateCollation(Services.locale.getApplicationLocale());
 			} else {
 				var collator = Components.classes["@mozilla.org/intl/collation-factory;1"].getService(Components.interfaces.nsICollationFactory).CreateCollation();
 			}
-			function compare1(a, b) { return collator.compareString(0, a[aIndex], b[aIndex])*aInvert; };
-			function compare2(a, b) { return collator.compareString(0, a, b)*aInvert; };
-			if (aIndex != -1) {
-				return aArray.sort(compare1);
+			function compare(a, b) { return collator.compareString(0, a[aIndex], b[aIndex])*aInvert; };
+			return aArray.sort(compare);
+		},
+
+		sortArrayByString: function (aArray, aInvert) {
+			if (Services.locale.getApplicationLocale) {
+				var collator = Components.classes["@mozilla.org/intl/collation-factory;1"].getService(Components.interfaces.nsICollationFactory).CreateCollation(Services.locale.getApplicationLocale());
 			} else {
-				return aArray.sort(compare2);
+				var collator = Components.classes["@mozilla.org/intl/collation-factory;1"].getService(Components.interfaces.nsICollationFactory).CreateCollation();
 			}
+			function compare(a, b) { return collator.compareString(0, a, b)*aInvert; };
+			return aArray.sort(compare);
 		},
 
 		sortArrayByNumber: function (aArray, aIndex, aInvert) {

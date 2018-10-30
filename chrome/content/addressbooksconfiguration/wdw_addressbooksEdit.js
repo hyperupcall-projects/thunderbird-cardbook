@@ -74,7 +74,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 						}
 					}
 				}
-				finalResult1 = cardbookUtils.sortArrayByString(finalResult1,1,1);
+				finalResult1 = cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
 				return finalResult1;
 			}
 			catch(e) {

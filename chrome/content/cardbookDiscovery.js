@@ -37,7 +37,7 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 					}
 				}
 			}
-			sortedDiscoveryAccounts = cardbookUtils.sortArrayByString(sortedDiscoveryAccounts,0,1);
+			sortedDiscoveryAccounts = cardbookUtils.sortMultipleArrayByString(sortedDiscoveryAccounts,0,1);
 			return sortedDiscoveryAccounts;
 		},
 

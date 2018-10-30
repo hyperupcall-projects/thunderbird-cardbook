@@ -835,7 +835,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 					}
 				}
 			}
-			sortedEmailAccounts = cardbookUtils.sortArrayByString(sortedEmailAccounts,0,1);
+			sortedEmailAccounts = cardbookUtils.sortArrayByString(sortedEmailAccounts,1);
 			sortedEmailAccounts = cardbookRepository.arrayUnique(sortedEmailAccounts);
 			
 			for (var i = 0; i < sortedEmailAccounts.length; i++) {

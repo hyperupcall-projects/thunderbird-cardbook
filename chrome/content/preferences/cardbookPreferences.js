@@ -162,7 +162,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 					var tmpArray = finalResult[i].split(":");
 					finalResult1.push([tmpArray[0], tmpArray[1], tmpArray[2], i]);
 				}
-				finalResult1 = cardbookUtils.sortArrayByString(finalResult1,1,1);
+				finalResult1 = cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
 				return finalResult1;
 			}
 			catch(e) {
@@ -338,7 +338,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 					var tmpArray = finalResult[i].split(":");
 					finalResult1.push([tmpArray[0], tmpArray[1], tmpArray[2], i]);
 				}
-				finalResult1 = cardbookUtils.sortArrayByString(finalResult1,1,1);
+				finalResult1 = cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
 				return finalResult1;
 			}
 			catch(e) {
