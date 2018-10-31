@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Tilføj en ny adressebog">
 
 <!ENTITY welcomePage.wizard.description "Velkommen">
-<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
+<!ENTITY welcomePage.description "Det ser ud til at det er første gang du bruger CardBook, så vi vil prøve at indsamle kontakter. Først vil vi prøve at importere kontakter til CardBook fra Thunderbirds standardadressebøger, dernæst vil vi prøve at se efter mulige fjerne adressebøger.">
 
 <!ENTITY initialPage.wizard.description "Den nye adressebogs sted.">
 <!ENTITY initialPage.description "Adressebogens lokation:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Fjern">
 <!ENTITY initialPage.standard.label "Importer Thunderbirds standard adressebøger">
 <!ENTITY initialPage.search.label "Søg i eksisterende adressebøger">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.find.label "Søg efter fjerne adressebøger">
 
 <!ENTITY localPage.wizard.description "Type og sted for den nye lokale adressebog.">
 <!ENTITY localPage.type.description "Lokal adressebogs type:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Navne">
 <!ENTITY namesPage.name.description "Flere adressebøger er fundet. Vælg hvilke adressebøger du vil åbne, og deres navne :">
 
-<!ENTITY findPage.wizard.description "??Remote Address book search??">
-<!ENTITY findPage.name1.description "??No address book may be added.??">
-<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
-<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
+<!ENTITY findPage.wizard.description "Søgning efter fjerne adressebøger">
+<!ENTITY findPage.name1.description "Ingen adressebøger kan tilføjes.">
+<!ENTITY findPage.name2.description "En adressebog kan tilføjes. Vælg om du vil tilføje den :">
+<!ENTITY findPage.name3.description "Flere adressebøger kan tilføjes. Vælg hvilke adressebøger du vil tilføje :">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.wizard.description "Adressebogsindstillinger">
 <!ENTITY finishPage.description "Din nye adressebog er indstillet med success.">
 <!ENTITY finishsPage.description "Dine nye adressebøger er indstillet med success.">
