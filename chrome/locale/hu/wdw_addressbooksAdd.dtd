@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Új névjegytár mappa">
 
 <!ENTITY welcomePage.wizard.description "Üdvözöljük!">
-<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Névjegytár mappa típus.">
 <!ENTITY initialPage.description "Névjegytár mappa típus:">
@@ -57,10 +57,10 @@
 <!ENTITY namesPage.name.label "Nevek">
 <!ENTITY namesPage.name.description "Felfedeztuk több névjegytár mappák. Válassza ki a nevek, a névjegytár amit szeretné megnyitni:">
 
-<!ENTITY findPage.wizard.description "??Remote Address book search??">
-<!ENTITY findPage.name1.description "??No address book may be added.??">
-<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
-<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
+<!ENTITY findPage.wizard.description "??Remote address book search??">
+<!ENTITY findPage.name1.description "??No remote address books found.??">
+<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
+<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
 
 <!ENTITY finishPage.wizard.description "??Address books configuration??">
 <!ENTITY finishPage.description "Az új névjegytár mappa sikeresen beállítva.">

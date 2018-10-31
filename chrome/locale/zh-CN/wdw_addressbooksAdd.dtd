@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "添加通讯录">
 
 <!ENTITY welcomePage.wizard.description "欢迎">
-<!ENTITY welcomePage.description "??这貌似是你第一次使用 CardBook, 所以我们将试着收集联系人。首先我们将试着导入 Thunderbird 的标准通讯录到 CardBook，在寻找可能的远程通讯录。??">
+<!ENTITY welcomePage.description "这貌似是你第一次使用 CardBook, 所以我们将试着收集联系人。首先我们将试着导入 Thunderbird 的标准通讯录到 CardBook，在寻找可能的远程通讯录。">
 
 <!ENTITY initialPage.wizard.description "新通讯录的路径">
 <!ENTITY initialPage.description "通讯录路径:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "远程">
 <!ENTITY initialPage.standard.label "导入 Thunderbird 的标准通讯录">
 <!ENTITY initialPage.search.label "在已有的通讯录中搜索">
-<!ENTITY initialPage.find.label "??查找远程通讯录??">
+<!ENTITY initialPage.find.label "查找远程通讯录">
 
 <!ENTITY localPage.wizard.description "类型和新本地通讯录的路径">
 <!ENTITY localPage.type.description "本地通讯录的类型">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "姓名">
 <!ENTITY namesPage.name.description "已发现多个通讯录选择要打开的通讯录的名称">
 
-<!ENTITY findPage.wizard.description "??查找远程通讯录??">
-<!ENTITY findPage.name1.description "??不会添加通讯录??">
-<!ENTITY findPage.name2.description "??将添加一个通讯录。选择你要添加的通讯录：??">
-<!ENTITY findPage.name3.description "??将添加多个通讯录。选择你要添加的通讯录：??">
+<!ENTITY findPage.wizard.description "查找远程通讯录">
+<!ENTITY findPage.name1.description "不会添加通讯录">
+<!ENTITY findPage.name2.description "将添加一个通讯录。选择你要添加的通讯录：">
+<!ENTITY findPage.name3.description "将添加多个通讯录。选择你要添加的通讯录：">
 
-<!ENTITY finishPage.wizard.description "??通讯录配置??">
+<!ENTITY finishPage.wizard.description "通讯录配置">
 <!ENTITY finishPage.description "已成功配置你的新通讯录">
 <!ENTITY finishsPage.description "已成功配置你的新通讯录">

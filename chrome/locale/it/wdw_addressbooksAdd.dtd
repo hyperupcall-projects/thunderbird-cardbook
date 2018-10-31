@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Aggiungi una nuova rubrica">
 
 <!ENTITY welcomePage.wizard.description "Benvenuto">
-<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Percorso per la nuova rubrica.">
 <!ENTITY initialPage.description "La tua rubrica è locale (situata nel tuo computer) o remota?">
@@ -57,10 +57,10 @@
 <!ENTITY namesPage.name.label "Nomi">
 <!ENTITY namesPage.name.description "Sono state trovate rubriche multiple. Scegli quali rubriche vuoi aprire e il loro nome:">
 
-<!ENTITY findPage.wizard.description "??Remote Address book search??">
-<!ENTITY findPage.name1.description "??No address book may be added.??">
-<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
-<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
+<!ENTITY findPage.wizard.description "??Remote address book search??">
+<!ENTITY findPage.name1.description "??No remote address books found.??">
+<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
+<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
 
 <!ENTITY finishPage.wizard.description "??Address books configuration??">
 <!ENTITY finishPage.description "La tua nuova rubrica è stata configurata correttamente.">

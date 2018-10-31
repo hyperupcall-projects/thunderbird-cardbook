@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Adicionar nova agenda">
 
 <!ENTITY welcomePage.wizard.description "Benvindo">
-<!ENTITY welcomePage.description "??It seems that it is the first time you use CardBook, so we will try to collect contacts. First we will try to import contacts from Thunderbird's standard address books into CardBook, then we'll look for possible remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Localização da nova agenda.">
 <!ENTITY initialPage.description "Localização da agenda:">
@@ -57,10 +57,10 @@
 <!ENTITY namesPage.name.label "Nomes">
 <!ENTITY namesPage.name.description "Foram descobertas várias agendas. Escolha qual quer abrir e o seu nome: ">
 
-<!ENTITY findPage.wizard.description "??Remote Address book search??">
-<!ENTITY findPage.name1.description "??No address book may be added.??">
-<!ENTITY findPage.name2.description "??One address book may be added. Choose if you want to add it :??">
-<!ENTITY findPage.name3.description "??Multiple address books may be added. Choose which address books you want to add :??">
+<!ENTITY findPage.wizard.description "??Remote address book search??">
+<!ENTITY findPage.name1.description "??No remote address books found.??">
+<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
+<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
 
 <!ENTITY finishPage.wizard.description "??Address books configuration??">
 <!ENTITY finishPage.description "A sua nova agenda foi configurada com sucesso.">
