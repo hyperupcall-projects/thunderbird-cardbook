@@ -55,8 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Opret en ny folder til gemte søgninger">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Menu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Vis &brandShortName;-menuen">
-<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
-<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
+<!ENTITY cardbookToolbarABMenuLabel "Adressebogsvisning">
+<!ENTITY cardbookToolbarABMenuTooltip "Filtrer hvordan adressebøger bliver vist">
 
 <!ENTITY generalTabLabel "Generelt">
 <!ENTITY mailPopularityTabLabel "Mailpopularitet">
