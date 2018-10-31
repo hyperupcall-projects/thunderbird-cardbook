@@ -55,8 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Via meerdere voorwaarden zoeken">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Het &brandShortName;-menu weergeven">
-<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
-<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
+<!ENTITY cardbookToolbarABMenuLabel "Adresboek bekijken">
+<!ENTITY cardbookToolbarABMenuTooltip "Filter voor het tonen van adresboeken">
 
 <!ENTITY generalTabLabel "Algemeen">
 <!ENTITY mailPopularityTabLabel "Populariteit">

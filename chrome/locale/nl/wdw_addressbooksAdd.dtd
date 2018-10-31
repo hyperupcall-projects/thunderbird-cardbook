@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Adresboek toevoegen">
 
 <!ENTITY welcomePage.wizard.description "Welkom">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "Het lijkt er op dat dit de eerste keer is dat CardBook gebruikt wordt. Het programma gaat proberen om bekende contactpersonen om te zetten naar CardBook. Eerst wordt er gekeken naar contactpersonen in Thunderbird's standaard adresboeken en daarna naar eventuele adresboeken op servers.">
 
 <!ENTITY initialPage.wizard.description "Opslag van het nieuwe adresboek">
 <!ENTITY initialPage.description "Staat het nieuwe adresboek lokaal of op internet:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Op internet">
 <!ENTITY initialPage.standard.label "Importeren standaard-adresboek van Thunderbird">
 <!ENTITY initialPage.search.label "Zoeken in bestaande adresboeken">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.find.label "Zoeken naar adresboeken op servers">
 
 <!ENTITY localPage.wizard.description "Plaats en type van het lokale adresboek.">
 <!ENTITY localPage.type.description "Type van het lokale adresboek:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Namen">
 <!ENTITY namesPage.name.description "Er zijn meerdere adresboeken gevonden. Kies welke geopend moeten worden en kies de namen:">
 
-<!ENTITY findPage.wizard.description "??Remote address book search??">
-<!ENTITY findPage.name1.description "??No remote address books found.??">
-<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
-<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
+<!ENTITY findPage.wizard.description "Zoeken naar adresboeken op servers">
+<!ENTITY findPage.name1.description "Er kan geen adresboek toegevoegd worden.">
+<!ENTITY findPage.name2.description "Er is één adresboek gevonden. Moet dat omgezet worden:">
+<!ENTITY findPage.name3.description "Er zijn meerdere adresboeken gevonden. Welke moeten omgezet worden:">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.wizard.description "Adresboek-configuratie">
 <!ENTITY finishPage.description "Het nieuwe adresboek is succesvol geconfigureerd.">
 <!ENTITY finishsPage.description "De nieuwe adresboeken zijn succesvol geconfigureerd.">

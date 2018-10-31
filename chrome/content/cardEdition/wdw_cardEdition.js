@@ -618,8 +618,23 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				wdw_cardEdition.workingCard = new cardbookCardParser();
 				wdw_cardEdition.cloneCard(window.arguments[0].cardIn, wdw_cardEdition.workingCard);
 			}
-			wdw_cardEdition.workingCard.dirPrefId = document.getElementById('addressbookMenulist').selectedItem.value;
 			wdw_cardEdition.loadDefaultVersion();
+
+			// keep the current changes
+			var myOutCard = new cardbookCardParser();
+			wdw_cardEdition.calculateResult(myOutCard);
+			// convertion if AB changed
+			var myTargetName = cardbookPreferences.getName(myOutCard.dirPrefId);
+			var myTargetVersion = cardbookPreferences.getVCardVersion(myOutCard.dirPrefId);
+			var mySourceDateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId);
+			var myTargetDateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId);
+			cardbookUtils.convertVCard(myOutCard, myTargetName, myTargetVersion, mySourceDateFormat, myTargetDateFormat);
+			cardbookRepository.writePossibleCustomFields();
+			
+			wdw_cardEdition.cloneCard(myOutCard, wdw_cardEdition.workingCard);
+			delete myOutCard;
+			wdw_cardEdition.workingCard.dirPrefId = document.getElementById('addressbookMenulist').selectedItem.value;
+
 			wdw_cardEdition.showCorrectTabs();
 			wdw_cardEdition.loadDateFormatLabels();
 			wdw_cardEdition.displayCard(wdw_cardEdition.workingCard);
@@ -821,6 +836,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			wdw_cardEdition.loadCategories(aCard.categories);
 			
 			document.getElementById('photoExtensionTextBox').value = aCard.photo.extension;
+			cardbookElementTools.loadGender("genderMenupopup", "genderMenulist", wdw_cardEdition.workingCard.gender);
 			if (!aReadOnly) {
 				cardbookTypes.display40(aCard.version);
 			} else {
@@ -841,6 +857,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				let myType = cardbookRepository.multilineFields[i];
 				cardbookElementTools.deleteRows(myType + 'Groupbox');
 			}
+			document.getElementById('genderMenulist').selectedIndex = 0;
 			wdw_cardEdition.loadCategories([]);
 		},
 
@@ -1074,8 +1091,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			// the dirPrefId may be different from the one loaded in case of a complex search
 			wdw_cardEdition.workingCard.dirPrefId = document.getElementById('addressbookMenulist').selectedItem.value;
 			
-			cardbookElementTools.loadGender("genderMenupopup", "genderMenulist", wdw_cardEdition.workingCard.gender);
-
 			wdw_cardEdition.chooseCalendarPanel();
 			wdw_cardEdition.loadDefaultVersion();
 			wdw_cardEdition.showCorrectTabs();
