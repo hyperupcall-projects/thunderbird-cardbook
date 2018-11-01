@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Añadir un nuevo directorio">
 
 <!ENTITY welcomePage.wizard.description "Bienvenida">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
+<!ENTITY welcomePage.description "Parece que es la primera vez que se inicia CardBook. Tratará de recuperar contactos desde los directorios estándar y remotos de Thunderbird">
 
 <!ENTITY initialPage.wizard.description "Ubicación del nuevo directorio.">
 <!ENTITY initialPage.description "Ubicación de su directorio:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Remoto">
 <!ENTITY initialPage.standard.label "Importar los directorios estándar">
 <!ENTITY initialPage.search.label "Búsqueda en los directorios estándar existentes">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.find.label "Búsqueda en los directorios remotos">
 
 <!ENTITY localPage.wizard.description "Tipo y ubicación del nuevo directorio local.">
 <!ENTITY localPage.type.description "Tipo de su directorio local:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Nombres">
 <!ENTITY namesPage.name.description "Varios directorios encontrados. Elija cuáles abrir, así como sus nombres:">
 
-<!ENTITY findPage.wizard.description "??Remote address book search??">
-<!ENTITY findPage.name1.description "??No remote address books found.??">
-<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
-<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
+<!ENTITY findPage.wizard.description "Búsqueda de directorios remotos">
+<!ENTITY findPage.name1.description "No se encontró ningun directorio remoto.">
+<!ENTITY findPage.name2.description "Se encontró un directorio remoto. Directorio remoto válido para añadir:">
+<!ENTITY findPage.name3.description "Se encontraron varios directorios remotos. Directorios remotos válidos para añadir:">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.wizard.description "Configuración de directorios">
 <!ENTITY finishPage.description "Su nuevo directorio ha sido configurado exitosamente.">
 <!ENTITY finishsPage.description "Sus nuevos directorio han sido configurados exitosamente.">
