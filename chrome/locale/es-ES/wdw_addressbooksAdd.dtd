@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Añadir un nuevo directorio">
 
 <!ENTITY welcomePage.wizard.description "Bienvenida">
-<!ENTITY welcomePage.description "Parece que es la primera vez que se inicia CardBook. Tratará de recuperar contactos desde los directorios estándar y remotos de Thunderbird">
+<!ENTITY welcomePage.description "Parece que es la primera vez que se inicia CardBook. Tratará de recuperar contactos desde los directorios estándar y remotos de Thunderbird.">
 
 <!ENTITY initialPage.wizard.description "Ubicación del nuevo directorio.">
 <!ENTITY initialPage.description "Ubicación de su directorio:">

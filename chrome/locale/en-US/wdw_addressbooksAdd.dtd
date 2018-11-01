@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Add a new address book">
 
 <!ENTITY welcomePage.wizard.description "Welcome">
-<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books">
+<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.">
 
 <!ENTITY initialPage.wizard.description "Location for the new address book.">
 <!ENTITY initialPage.description "Address book location:">

@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Adicionar nova agenda">
 
 <!ENTITY welcomePage.wizard.description "Benvindo">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Localização da nova agenda.">
 <!ENTITY initialPage.description "Localização da agenda:">

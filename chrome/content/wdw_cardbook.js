@@ -3032,7 +3032,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			if (aParams && aParams.search(/^cardid:/) != -1) {
 				var myId = aParams.replace(/^cardid:/, "");
 				if (cardbookRepository.cardbookCards[myId]) {
-					listOfSelectedCard.push(cardbookRepository.cardbookCards[myId]);
+					// card may be moved
+					var myDirPrefId = cardbookUtils.getAccountId(wdw_cardbook.currentAccountId);
+					if (myId.startsWith(myDirPrefId)) {
+						listOfSelectedCard.push(cardbookRepository.cardbookCards[myId]);
+					}
 				}
 			} else {
 				listOfSelectedCard = cardbookUtils.getSelectedCards();
