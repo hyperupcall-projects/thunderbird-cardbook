@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Aggiungi una nuova rubrica">
 
 <!ENTITY welcomePage.wizard.description "Benvenuto">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "Percorso per la nuova rubrica.">
 <!ENTITY initialPage.description "La tua rubrica è locale (situata nel tuo computer) o remota?">

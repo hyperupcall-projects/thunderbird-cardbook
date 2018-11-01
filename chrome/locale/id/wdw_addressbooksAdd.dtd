@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Tambahkan buku alamat baru">
 
 <!ENTITY welcomePage.wizard.description "SELAMAT DATANG!">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "Lokasi untuk buku alamat baru.">
 <!ENTITY initialPage.description "Alamat buku lokasi:">

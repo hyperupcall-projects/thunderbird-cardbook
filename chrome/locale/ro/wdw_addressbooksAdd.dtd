@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Adăugă o agendă nouă">
 
 <!ENTITY welcomePage.wizard.description "Bine ai venit!">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "Locația pentru agenda nouă.">
 <!ENTITY initialPage.description "Locație agendă nouă">

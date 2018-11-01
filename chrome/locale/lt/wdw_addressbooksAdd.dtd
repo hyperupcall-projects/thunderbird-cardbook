@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Pridėti naują adresų knygą">
 
 <!ENTITY welcomePage.wizard.description "Sveiki!">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "Nauja adresų knygos vieta.">
 <!ENTITY initialPage.description "Ar jūsų adresų knyga yra vietinė arba nuotolinė? :">

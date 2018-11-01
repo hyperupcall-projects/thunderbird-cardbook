@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Unesite novi adresar">
 
 <!ENTITY welcomePage.wizard.description "Dobro došli">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "Lokacija za novi adresar">
 <!ENTITY initialPage.description "Je li Vaš adresar mjesni ili daleko? :">

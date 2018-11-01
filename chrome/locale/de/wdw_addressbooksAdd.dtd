@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Neues Adressbuch hinzufügen">
 
 <!ENTITY welcomePage.wizard.description "Willkommen">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "Anscheinend verwenden Sie CardBook zum ersten Mal, also werden wir versuchen Kontakte zu sammeln. Zuerst versuchen wir die Standard-Adressbücher von Thunderbird zu importieren, anschließend suchen wir nach möglichen Netzwerk-Adressbüchern.">
 
 <!ENTITY initialPage.wizard.description "Ort des neuen Adressbuchs">
 <!ENTITY initialPage.description "Ist das Adressbuch lokal oder im Netzwerk gespeichert?">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Im Netzwerk">
 <!ENTITY initialPage.standard.label "Standard Adressbücher von Thunderbird importieren">
 <!ENTITY initialPage.search.label "Suche in einem existierenden Adressbuch">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.find.label "Suche nach Netzwerk-Adressbüchern">
 
 <!ENTITY localPage.wizard.description "Art und Ort des neuen lokalen Adressbuchs.">
 <!ENTITY localPage.type.description "Welcher Art ist das lokale Adressbuch?">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Namen">
 <!ENTITY namesPage.name.description "Es wurden mehrere Adressbücher gefunden. Wählen Sie, welche Adressbücher geöffnet werden sollen und vergeben Sie Namen für diese.">
 
-<!ENTITY findPage.wizard.description "??Remote address book search??">
-<!ENTITY findPage.name1.description "??No remote address books found.??">
-<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
-<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
+<!ENTITY findPage.wizard.description "Suche nach Netzwerk-Adressbüchern">
+<!ENTITY findPage.name1.description "Kein Adressbuch kann hinzufügt werden.">
+<!ENTITY findPage.name2.description "Ein Adressbuch kann hinzugefügt werden. Wählen Sie aus, ob Sie das Adressbuch hinzufügen möchten:">
+<!ENTITY findPage.name3.description "Mehrere Adressbücher können hinzugefügt werden. Wählen Sie die Adressbücher aus, die Sie hinzufügen möchten:">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.wizard.description "Einstellungen der Adressbücher">
 <!ENTITY finishPage.description "Ihr neues Adressbuch wurde erfolgreich konfiguriert.">
 <!ENTITY finishsPage.description "Die neuen Adressbücher wurden erfolgreich konfiguriert.">

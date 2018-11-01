@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "新しいアドレス帳を追加する">
 
 <!ENTITY welcomePage.wizard.description "ようこそ">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "新しいアドレス帳の場所。">
 <!ENTITY initialPage.description "アドレス帳の場所：">

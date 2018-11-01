@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Új névjegytár mappa">
 
 <!ENTITY welcomePage.wizard.description "Üdvözöljük!">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "Úgy tűnik, ez az első alkalom, amikor a Névjegyzék programot futtatták. A Névjegyzék megpróbálja összegyűjteni a Thunderbird szabványos címjegyzékeit és távoli névjegytárakat.">
 
 <!ENTITY initialPage.wizard.description "Névjegytár mappa típus.">
 <!ENTITY initialPage.description "Névjegytár mappa típus:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Távoli">
 <!ENTITY initialPage.standard.label "Bemásolni az adataid a Thunderbird címjegyzékről">
 <!ENTITY initialPage.search.label "Mentett kérése">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.find.label "Távoli névjegytár keresése">
 
 <!ENTITY localPage.wizard.description "Helyi névjegytár mappaformátum és tárolási hely.">
 <!ENTITY localPage.type.description "Válassza ki a helyi névjegytár mappaformátum:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Nevek">
 <!ENTITY namesPage.name.description "Felfedeztuk több névjegytár mappák. Válassza ki a nevek, a névjegytár amit szeretné megnyitni:">
 
-<!ENTITY findPage.wizard.description "??Remote address book search??">
-<!ENTITY findPage.name1.description "??No remote address books found.??">
-<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
-<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
+<!ENTITY findPage.wizard.description "Távoli névjegytár keresése">
+<!ENTITY findPage.name1.description "Távoli névjegytár nem található.">
+<!ENTITY findPage.name2.description "Egy távoli névjegytár található. Érvényesítse a hozzáadandó távoli névjegytárat:">
+<!ENTITY findPage.name3.description "Több távoli névjegytár található. Érvényesítse a hozzáadandó távoli névjegytárakat:">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.wizard.description "Névjegytár beállítások">
 <!ENTITY finishPage.description "Az új névjegytár mappa sikeresen beállítva.">
 <!ENTITY finishsPage.description "Az új névjegytár mappák sikeresen beállítva.">

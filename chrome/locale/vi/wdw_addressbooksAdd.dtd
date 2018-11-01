@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Thêm sổ địa chỉ mới">
 
 <!ENTITY welcomePage.wizard.description "Chào mừng!">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "Vị trí của sổ địa chỉ mới.">
 <!ENTITY initialPage.description "Vị trí của sổ địa chỉ:">

@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Dodaj nov imenik">
 
 <!ENTITY welcomePage.wizard.description "Dobrodošli">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "Mesto novega imenika.">
 <!ENTITY initialPage.description "Ali je vaš imenik shranjen krajevno ali oddaljeno?">

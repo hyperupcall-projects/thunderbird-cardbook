@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "새 주소록 추가">
 
 <!ENTITY welcomePage.wizard.description "환영">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "새 주소록의 위치.">
 <!ENTITY initialPage.description "주소록 위치:">

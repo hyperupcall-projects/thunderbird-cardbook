@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Додайте нову адресну книгу">
 
 <!ENTITY welcomePage.wizard.description "Вітаємо">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect your contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books??">
 
 <!ENTITY initialPage.wizard.description "Розташування нової адресної книги.">
 <!ENTITY initialPage.description "Розташування адресної книги:">
