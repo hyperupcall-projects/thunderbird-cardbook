@@ -152,8 +152,10 @@
 					this.type = aType;
 					this.index = aIndex;
 					this.dirPrefId = wdw_cardEdition.workingCard.dirPrefId;
-					this.sourceItems = JSON.parse(JSON.stringify(aSourceList));
 					this.checkedItems = JSON.parse(JSON.stringify(aCheckedSourceList));
+					// when changing the AB of a contact, new categories may appear
+					this.sourceItems = aSourceList.concat(aCheckedSourceList);
+					this.sourceItems = cardbookUtils.sortArrayByString(cardbookRepository.arrayUnique(this.sourceItems),1);
 					
 					this.sourceItems = cardbookUtils.cleanCategories(this.sourceItems);
 					this.sourceItems = cardbookUtils.sortArrayByString(this.sourceItems,1);

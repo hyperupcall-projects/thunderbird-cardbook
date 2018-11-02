@@ -894,6 +894,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		},
 
 		finishFirstPageShow: function () {
+			wdw_addressbooksAdd.prepareSearchAllContactsAddressbook();
 			wdw_addressbooksAdd.createAddressbook();
 			wdw_addressbooksAdd.gFirstFirstStepDone = true;
 			wdw_addressbooksAdd.setCanRewindFalse();
@@ -915,6 +916,15 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('finishPage1Description').removeAttribute('hidden');
 				document.getElementById('finishPage2Description').setAttribute('hidden', 'true');
 			}
+		},
+
+		prepareSearchAllContactsAddressbook: function () {
+			var dirPrefId = cardbookUtils.getUUID();
+			var strBundle = document.getElementById("cardbook-strings");
+			var myName = strBundle.getString("allContacts");
+			wdw_addressbooksAdd.gFinishParams.push({type: "SEARCH", searchDef:"searchAB:allAddressBooks:searchAll:true:case:dig:field:version:term:IsntEmpty:value:",
+														name: myName, username: "", color: "", vcard: "", enabled: true,
+														dirPrefId: dirPrefId, DBcached: false, firstAction: false});
 		},
 
 		prepareSearchAddressbook: function () {
@@ -985,7 +995,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 		createAddressbook: function () {
 			for (var i = 0; i < wdw_addressbooksAdd.gFinishParams.length; i++) {
-				if (cardbookPreferences.getType(wdw_addressbooksAdd.gFinishParams[i].dirPrefId) === "SEARCH" && wdw_addressbooksAdd.gFinishParams[i].type == "SEARCH") {
+				if (window.arguments[0].action == "search") {
 					wdw_cardbook.modifySearchAddressbook(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, wdw_addressbooksAdd.gFinishParams[i].color, wdw_addressbooksAdd.gFinishParams[i].vcard, wdw_addressbooksAdd.gFinishParams[i].readonly,
 													wdw_addressbooksAdd.gFinishParams[i].urnuuid, wdw_addressbooksAdd.gFinishParams[i].searchDef);
 				} else if (wdw_addressbooksAdd.gFinishParams[i].type === "SEARCH") {

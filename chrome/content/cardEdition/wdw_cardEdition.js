@@ -1205,7 +1205,9 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			aCard.prefixname = document.getElementById('prefixnameTextBox').value.trim();
 			aCard.nickname = document.getElementById('nicknameTextBox').value.trim();
 			aCard.bday = document.getElementById('bdayTextBox').value.trim();
-			aCard.gender = document.getElementById('genderMenulist').selectedItem.value.trim();
+			if (document.getElementById('genderMenulist').selectedItem.value) {
+				aCard.gender = document.getElementById('genderMenulist').selectedItem.value.trim();
+			}
 			aCard.birthplace = document.getElementById('birthplaceTextBox').value.trim();
 			aCard.anniversary = document.getElementById('anniversaryTextBox').value.trim();
 			aCard.deathdate = document.getElementById('deathdateTextBox').value.trim();
