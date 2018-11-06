@@ -160,8 +160,8 @@
 <!ENTITY renameIMPPAccesskey "Р">
 <!ENTITY deleteIMPPLabel "Удалить">
 <!ENTITY deleteIMPPAccesskey "У">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL для программных телефонов">
+<!ENTITY URLPhoneGroupboxWarn "Параметры этого раздела применяются в случае, если в качестве протокола телефона выбран URL. URL должен содержать переменную «$1», которая будет заменена на номер телефона.">
 <!ENTITY URLPhoneURLLabel "URL">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "Имя пользователя">
@@ -170,7 +170,7 @@
 <!ENTITY URLPhonePasswordAccesskey "П">
 <!ENTITY URLPhonePasswordShowLabel "Показать">
 <!ENTITY URLPhonePasswordShowAccesskey "o">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Выполнять в воновом режиме">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Ранг">
