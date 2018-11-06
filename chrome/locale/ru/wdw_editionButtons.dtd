@@ -1,13 +1,13 @@
 <!ENTITY viewResultEditionLabel "Посмотреть результат">
-<!ENTITY viewResultEditionAccesskey "П">
+<!ENTITY viewResultEditionAccesskey "р">
 <!ENTITY createEditionLabel "Создать">
 <!ENTITY createEditionAccesskey "С">
 <!ENTITY createAndReplaceEditionLabel "Создать и заменить">
-<!ENTITY createAndReplaceEditionAccesskey "З">
+<!ENTITY createAndReplaceEditionAccesskey "з">
 <!ENTITY saveEditionLabel "Сохранить">
-<!ENTITY saveEditionAccesskey "С">
+<!ENTITY saveEditionAccesskey "х">
 <!ENTITY validateEditionLabel "Проверить">
-<!ENTITY validateEditionAccesskey "П">
+<!ENTITY validateEditionAccesskey "в">
 <!ENTITY cancelEditionLabel "Отменить">
 <!ENTITY cancelEditionAccesskey "О">
 <!ENTITY closeEditionLabel "Закрыть">
@@ -19,9 +19,9 @@
 <!ENTITY buttonGuessFromListLabel "Предположить">
 <!ENTITY buttonGuessFromListAccesskey "П">
 <!ENTITY loadTemplateLabel "Выбрать шаблон">
-<!ENTITY loadTemplateAccesskey "B">
+<!ENTITY loadTemplateAccesskey "ш">
 <!ENTITY saveTemplateLabel "Сохранить шаблон">
-<!ENTITY saveTemplateAccesskey "С">
-<!ENTITY convertVCardsLabel "??Convert vCards??">
-<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards??">
-<!ENTITY convertVCardsAccesskey "C">
+<!ENTITY saveTemplateAccesskey "х">
+<!ENTITY convertVCardsLabel "Преобразовать формат vCard">
+<!ENTITY convertVCardsTooltip "Некоторые контакты сохранены в версии vCard, отличной от заданной для адресной книги. Эта кнопка служит для их преобразования в формат адресной книги.">
+<!ENTITY convertVCardsAccesskey "ф">
