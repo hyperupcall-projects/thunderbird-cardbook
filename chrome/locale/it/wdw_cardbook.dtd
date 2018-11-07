@@ -23,7 +23,7 @@
 
 <!ENTITY cardbookToolbarLabel "Barra degli strumenti di CardBook">
 <!ENTITY cardbookToolbarAccesskey "a">
-<!ENTITY cardbookABPaneToolbarLabel "Barra degli strumenti del pannello delle rubrica">
+<!ENTITY cardbookABPaneToolbarLabel "Barra degli strumenti del pannello delle rubriche">
 <!ENTITY cardbookABPaneToolbarAccesskey "d">
 <!ENTITY CustomizeCardBookToolbarLabel "Personalizza">
 <!ENTITY CustomizeCardBookToolbarAccesskey "C">
@@ -55,8 +55,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Ricerca con filtri multipli">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Menu dell'applicazione">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Mostra il Menu &brandShortName;">
-<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
-<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
+<!ENTITY cardbookToolbarABMenuLabel "Visualizzazione rubriche">
+<!ENTITY cardbookToolbarABMenuTooltip "Filtra come le rubriche sono visualizzate">
 
 <!ENTITY generalTabLabel "Generale">
 <!ENTITY mailPopularityTabLabel "Popolarità Mail">
