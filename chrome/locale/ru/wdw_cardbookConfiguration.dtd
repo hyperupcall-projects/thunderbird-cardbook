@@ -171,7 +171,7 @@
 <!ENTITY URLPhonePasswordShowLabel "Показать">
 <!ENTITY URLPhonePasswordShowAccesskey "o">
 <!ENTITY URLPhoneBackgroundLabel "Выполнять в воновом режиме">
-<!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY URLPhoneBackgroundAccesskey "В">
 
 <!ENTITY customFieldRankLabel "Ранг">
 <!ENTITY customFieldCodeLabel "Открывать внешние ссылки:">

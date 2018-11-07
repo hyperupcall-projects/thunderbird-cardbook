@@ -160,7 +160,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 																"",
 																"",
 																"",
-																cardbookRepository.supportedVersion]);
+																cardbookRepository.supportedVersion,
+																"",
+																"",
+																false]);
 					break;
 				case "createDirectory":
 					wdw_addressbooksAdd.gAccountsFound.push(["DIRECTORY",
@@ -168,7 +171,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 																"",
 																wdw_addressbooksAdd.gFile.leafName,
 																cardbookRepository.supportedVersion,
-																"CREATEDIRECTORY"]);
+																"CREATEDIRECTORY",
+																"",
+																false]);
 					break;
 				case "createFile":
 					wdw_addressbooksAdd.gAccountsFound.push(["FILE",
@@ -176,7 +181,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 																"",
 																wdw_addressbooksAdd.gFile.leafName,
 																cardbookRepository.supportedVersion,
-																"CREATEFILE"]);
+																"CREATEFILE",
+																"",
+																false]);
 					break;
 				case "openDirectory":
 					wdw_addressbooksAdd.gAccountsFound.push(["DIRECTORY",
@@ -184,7 +191,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 																"",
 																wdw_addressbooksAdd.gFile.leafName,
 																cardbookRepository.supportedVersion,
-																"OPENDIRECTORY"]);
+																"OPENDIRECTORY",
+																"",
+																false]);
 					break;
 				case "openFile":
 					wdw_addressbooksAdd.gAccountsFound.push(["FILE",
@@ -192,7 +201,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 																"",
 																wdw_addressbooksAdd.gFile.leafName,
 																cardbookRepository.supportedVersion,
-																"OPENFILE"]);
+																"OPENFILE",
+																"",
+																false]);
 					break;
 			}
 		},
@@ -307,7 +318,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 															cardbookRepository.cardbookOAuthData[myType].ROOT_API,
 															document.getElementById('remotePageUsername').value,
 															document.getElementById('remotePageUsername').value,
-															cardbookRepository.cardbookOAuthData[myType].VCARD_VERSIONS]);
+															cardbookRepository.cardbookOAuthData[myType].VCARD_VERSIONS,
+															"",
+															"",
+															false]);
 			}
 		},
 
@@ -884,7 +898,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 																	document.getElementById('findPageURLTextbox' + i).value,
 																	document.getElementById('findUsernameTextbox' + i).value,
 																	document.getElementById('findPageABNameTextbox' + i).value,
-																	document.getElementById('findPageVCardVersionsTextbox' + i).value.split(",")]);
+																	document.getElementById('findPageVCardVersionsTextbox' + i).value.split(","),
+																	"",
+																	"",
+																	false]);
 					}
 					i++
 				} else {
