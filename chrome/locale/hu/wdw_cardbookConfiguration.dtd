@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Dátumszöveg formátuma:">
 <!ENTITY dateDisplayedFormatAccesskey "z">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Preferenciális mező">
 <!ENTITY usePreferenceValueLabel "Használjon preferenciális értéket (csak vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Az évfordulókat csak a névjegyzék kiegészítő program névjegytárában keresi. Az évfordulók dátumformátumait a névjegytár beállításai tartalmazzák.">
 <!ENTITY addressBooksGroupboxLabel "Minden mappa">
 <!ENTITY calendarsGroupboxLabel "Naptár">
-<!ENTITY searchGroupboxLabel "Keresés">
-<!ENTITY searchInNoteLabel "Keresés az eseményekévfordulóhoz a jegyzetek mezőiben">
-<!ENTITY searchInNoteTooltip1 "Sor hozzáadása a jegyzetek mezőibe (kettőspont az elválasztóvonal az esemény a leírás és a dátum között és a dátumformátum a névjegytárban megadott formában legyen):">
-<!ENTITY searchInNoteTooltip2 "Esemény:Leírás:2006-12-24">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "Emlékeztetők">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Emlékeztesd keresztül felugró ablakban">

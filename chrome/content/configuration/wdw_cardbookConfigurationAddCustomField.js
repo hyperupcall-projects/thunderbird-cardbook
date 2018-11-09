@@ -12,16 +12,16 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddCustomField)) {
 				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorUNIQUE");
 				return false;
 			} else if (myValue.toUpperCase() !== myValue) {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorUPPERCASE", myValue);
+				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorUPPERCASE", [myValue]);
 				return false;
 			} else if (!(myValue.toUpperCase().startsWith("X-"))) {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorX", myValue);
+				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorX", [myValue]);
 				return false;
 			} else if (myValue.toUpperCase() === "X-THUNDERBIRD-ETAG") {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorETAG", myValue);
+				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorETAG", [myValue]);
 				return false;
 			} else if (myValue.includes(":") || myValue.includes(",") || myValue.includes(";") || myValue.includes(".")) {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorCHAR", myValue);
+				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorCHAR", [myValue]);
 				return false;
 			} else {
 				cardbookNotifications.setNotification("errorNotifications", "OK");

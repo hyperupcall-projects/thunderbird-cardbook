@@ -188,6 +188,7 @@
 			<preference id="extensions.cardbook.localizeTarget" name="extensions.cardbook.localizeTarget" type="string"/>
 			<preference id="extensions.cardbook.preferEmailEdition" name="extensions.cardbook.preferEmailEdition" type="bool"/>
 			<preference id="extensions.cardbook.dateDisplayedFormat" name="extensions.cardbook.dateDisplayedFormat" type="string"/>
+			<preference id="extensions.cardbook.defaultRegion" name="extensions.cardbook.defaultRegion" type="string"/>
 			<!-- who use this ? -->
 			<!-- <preference id="extensions.cardbook.usePreferenceValue" -->
 				<!-- name="extensions.cardbook.usePreferenceValue" type="bool"/> -->
@@ -291,13 +292,21 @@
 			</hbox>
 			<separator class="thin"/>
 			<hbox flex="1" align="center">
-				<label value="&dateDisplayedFormatLabel;" accesskey="&dateDisplayedFormatAccesskey;" control="dateDisplayedFormatMenulist"/>
-				<menulist id="dateDisplayedFormatMenulist" crop="none" preference="extensions.cardbook.dateDisplayedFormat">
-					<menupopup id="dateDisplayedFormatMenupopup">
-						<menuitem id="dateDisplayedFormatLong" value="0"/>
-						<menuitem id="dateDisplayedFormatShort" value="1"/>
-					</menupopup>
-				</menulist>
+				<hbox flex="1" align="center">
+					<label value="&dateDisplayedFormatLabel;" accesskey="&dateDisplayedFormatAccesskey;" control="dateDisplayedFormatMenulist"/>
+					<menulist id="dateDisplayedFormatMenulist" crop="none" preference="extensions.cardbook.dateDisplayedFormat">
+						<menupopup id="dateDisplayedFormatMenupopup">
+							<menuitem id="dateDisplayedFormatLong" value="0"/>
+							<menuitem id="dateDisplayedFormatShort" value="1"/>
+						</menupopup>
+					</menulist>
+				</hbox>
+				<hbox flex="1" align="center">
+					<label value="&defaultRegionLabel;" accesskey="&defaultRegionAccesskey;" tooltiptext="&defaultRegionTooltip;" control="defaultRegionMenulist"/>
+					<menulist id="defaultRegionMenulist" crop="none" preference="extensions.cardbook.defaultRegion">
+						<menupopup id="defaultRegionMenupopup"/>
+					</menulist>
+				</hbox>
 			</hbox>
 		</groupbox>
 
@@ -789,7 +798,6 @@
 		<preferences id="cardbookBirthdaylistPreferences">
 			<preference id="extensions.cardbook.addressBooksNameList" name="extensions.cardbook.addressBooksNameList" type="string"/>
 			<preference id="extensions.cardbook.calendarsNameList" name="extensions.cardbook.calendarsNameList" type="string"/>
-			<preference id="extensions.cardbook.searchInNote" name="extensions.cardbook.searchInNote" type="bool"/>
 		</preferences>
 
 		<hbox>
@@ -808,18 +816,6 @@
 				<checkbox id="calendarsCheckbox" oncommand="wdw_cardbookConfiguration.changeCalendarsPref();" label="&calendarsGroupboxLabel;"/>
 			</caption>
 			<listbox rows="4" id="calendarsListbox"/>
-		</groupbox>
-		<separator class="thin"/>
-		<groupbox>
-			<caption label="&searchGroupboxLabel;"/>
-			<hbox align="center">
-				<checkbox id="searchInNoteCheckBox" label="&searchInNoteLabel;"
-					accesskey="&searchInNoteAccesskey;"
-					preference="extensions.cardbook.searchInNote"/>
-			</hbox>
-			<separator class="thin"/>
-			<description flex="1">&searchInNoteTooltip1;</description>
-			<description flex="1">&searchInNoteTooltip2;</description>
 		</groupbox>
 	</prefpane>
 

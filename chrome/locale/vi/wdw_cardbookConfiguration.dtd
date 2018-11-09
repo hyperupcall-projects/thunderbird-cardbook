@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "p">
 <!ENTITY dateDisplayedFormatLabel "Định dạng Văn bản Ngày:">
 <!ENTITY dateDisplayedFormatAccesskey "V">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Sở thích trường">
 <!ENTITY usePreferenceValueLabel "Sử dụng một giá trị ưu đãi (chỉ dành cho Thẻ Ảo 4,0)">
 <!ENTITY usePreferenceValueAccesskey "S">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Các ngày kỷ niệm chỉ được tìm kiếm trong sổ địa chỉ của Danh bạ. Định dạng ngày kỷ niệm được thiết lập trong thuộc tính của sổ địa chỉ.">
 <!ENTITY addressBooksGroupboxLabel "Sổ Địa Chỉ">
 <!ENTITY calendarsGroupboxLabel "Lịch">
-<!ENTITY searchGroupboxLabel "Tìm kiếm">
-<!ENTITY searchInNoteLabel "Trường ghi chú Ghi chú về sự kiện">
-<!ENTITY searchInNoteTooltip1 "Thêm các dòng như vậy vào trường Lưu ý (tách nên được : và định dạng ngày phải là một trong những định nghĩa cho sổ địa chỉ):">
-<!ENTITY searchInNoteTooltip2 "Sự kiện:Sự miêu tả:2006-12-24">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "Nhắc nhở">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Nhắc nhở qua cửa sổ bật lên">

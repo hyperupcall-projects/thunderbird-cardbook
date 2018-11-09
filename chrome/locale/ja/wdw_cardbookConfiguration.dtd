@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "K">
 <!ENTITY dateDisplayedFormatLabel "日付テキスト形式：">
 <!ENTITY dateDisplayedFormatAccesskey "X">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "フィールド設定">
 <!ENTITY usePreferenceValueLabel "優先度値を使用する〈仮想カード「vCard」4.0のみ〉">
 <!ENTITY usePreferenceValueAccesskey "P">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "記念日は、連絡先 のアドレス帳内でのみ検索されます。記念日の日付形式は、アドレス帳のプロパティに設定されます。">
 <!ENTITY addressBooksGroupboxLabel "アドレス帳">
 <!ENTITY calendarsGroupboxLabel "カレンダー">
-<!ENTITY searchGroupboxLabel "検索">
-<!ENTITY searchInNoteLabel "イベント記念日の検索ノートフィールド">
-<!ENTITY searchInNoteTooltip1 "メモフィールドにそのような行を追加する〈セパレータは：で、日付書式はアドレス帳に定義されているものでなければなりません〉：">
-<!ENTITY searchInNoteTooltip2 "イベント：説明：2006年12月24日">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "リマインダー">
 <!ENTITY remindViaPopupWindowGroupboxLabel "ポップアップウィンドウを介して通知">

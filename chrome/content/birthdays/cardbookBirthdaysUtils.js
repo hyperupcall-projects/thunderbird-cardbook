@@ -327,7 +327,6 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 	
 		loadBirthdays: function (lnumberOfDays) {
 			var myContact = cardbookPreferences.getStringPref("extensions.cardbook.addressBooksNameList");
-			var searchInNote = cardbookPreferences.getBoolPref("extensions.cardbook.searchInNote");
 			var useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
 			var strBundle = document.getElementById("cardbook-strings");
 			var eventInNoteEventPrefix = strBundle.getString("eventInNoteEventPrefix");
@@ -353,43 +352,18 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 									cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myFieldValue, myCard.fn, lnumberOfDays, myFieldValue, listOfEmail, myDirPrefId);
 								}
 							} else {
-								cardbookUtils.formatStringForOutput("birthdayEntry1Wrong", [myDirPrefName, myCard.fn, myFieldValue, dateFormat], "Warning");
+								cardbookUtils.formatStringForOutput("dateEntry1Wrong", [myDirPrefName, myCard.fn, myFieldValue, dateFormat], "Warning");
 							}
 						}
 					}
-					if (searchInNote == true) {
-						var lNotesLine = myCard.note.split("\n");
-						for (var a = 0; a < lNotesLine.length; a++) {
-							// compatibility when not localized
-							var EmptyParamRegExp1 = new RegExp("^Birthday:([^:]*):([^:]*)([:]*)(.*)", "ig");
-							if (lNotesLine[a].replace(EmptyParamRegExp1, "$1")!=lNotesLine[a]) {
-								var lNotesName = lNotesLine[a].replace(EmptyParamRegExp1, "$1").replace(/^\s+|\s+$/g,"");
-								if (lNotesLine[a].replace(EmptyParamRegExp1, "$2")!=lNotesLine[a]) {
-									var lNotesDateFound = lNotesLine[a].replace(EmptyParamRegExp1, "$2").replace(/^\s+|\s+$/g,"");
-									var isDate = cardbookDates.convertDateStringToDate(lNotesDateFound, dateFormat);
-									if (isDate != "WRONGDATE") {
-										listOfEmail = cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
-										cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, lNotesDateFound, lNotesName, lnumberOfDays, lNotesDateFound, listOfEmail, myDirPrefId);
-									} else {
-										cardbookUtils.formatStringForOutput("birthdayEntry2Wrong", [myDirPrefName, myCard.fn, lNotesDateFound, dateFormat], "Warning");
-									}
-								}
-							}
-							// now localized
-							var EmptyParamRegExp1 = new RegExp("^" + eventInNoteEventPrefix + ":([^:]*):([^:]*)([:]*)(.*)", "ig");
-							if (lNotesLine[a].replace(EmptyParamRegExp1, "$1")!=lNotesLine[a]) {
-								var lNotesName = lNotesLine[a].replace(EmptyParamRegExp1, "$1").replace(/^\s+|\s+$/g,"");
-								if (lNotesLine[a].replace(EmptyParamRegExp1, "$2")!=lNotesLine[a]) {
-									var lNotesDateFound = lNotesLine[a].replace(EmptyParamRegExp1, "$2").replace(/^\s+|\s+$/g,"");
-									var isDate = cardbookDates.convertDateStringToDate(lNotesDateFound, dateFormat);
-									if (isDate != "WRONGDATE") {
-										listOfEmail = cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
-										cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, lNotesDateFound, lNotesName, lnumberOfDays, lNotesDateFound, listOfEmail, myDirPrefId);
-									} else {
-										cardbookUtils.formatStringForOutput("birthdayEntry2Wrong", [myDirPrefName, myCard.fn, lNotesDateFound, dateFormat], "Warning");
-									}
-								}
-							}
+					var myEvents = cardbookUtils.getCardEvents(myCard.note.split("\n"), myCard.others);
+					for (var i = 0; i < myEvents.result.length; i++) {
+						var isDate = cardbookDates.convertDateStringToDate(myEvents.result[i][0], dateFormat);
+						if (isDate != "WRONGDATE") {
+							listOfEmail = cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
+							cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myEvents.result[i][0], myEvents.result[i][1], lnumberOfDays, myEvents.result[i][0], listOfEmail, myDirPrefId);
+						} else {
+							cardbookUtils.formatStringForOutput("dateEntry1Wrong", [myDirPrefName, myCard.fn, myEvents.result[i][0], dateFormat], "Warning");
 						}
 					}
 				}

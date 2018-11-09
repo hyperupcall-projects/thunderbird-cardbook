@@ -9,7 +9,7 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 			}
 			myValidationList = myValidationList.filter(filterOriginal);
 			if (myValidationList.length != window.arguments[0].validationList.length) {
-				cardbookNotifications.setNotification("errorNotifications", "valueAlreadyExists", myValue);
+				cardbookNotifications.setNotification("errorNotifications", "valueAlreadyExists", [myValue]);
 				return false;
 			} else {
 				cardbookNotifications.setNotification("errorNotifications", "OK");

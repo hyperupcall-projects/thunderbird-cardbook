@@ -78,7 +78,6 @@ if ("undefined" == typeof(ovl_synchro)) {
 			
 			prefs.setCharPref("addressBooksNameList", "allAddressBooks");
 			prefs.setCharPref("calendarsNameList", "");
-			prefs.setBoolPref("searchInNote", true);
 			prefs.setCharPref("numberOfDaysForSearching", "30");
 			prefs.setBoolPref("showPopupOnStartup", false);
 			prefs.setBoolPref("showPeriodicPopup", false);
@@ -101,8 +100,9 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "32.8");
-			
+			prefs.setCharPref("addonVersion", "32.9");
+			prefs.setCharPref("defaultRegion", "NOTSET");
+
 			// not UI accessible prefs
 			prefs.setBoolPref("convertOldCustomTypes", false);
 		},
@@ -128,7 +128,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 				// setting addonVersion, userAgent and prodid
 				cardbookRepository.addonVersion = cardbookPreferences.getStringPref("extensions.cardbook.addonVersion");
 				cardbookRepository.userAgent = "Thunderbird CardBook/" + cardbookRepository.addonVersion;
-				cardbookRepository.prodid = "-//Thunderbird.net/NONSGML Thunderbird CardBook V"+ cardbookRepository.addonVersion + "//" + cardbookUtils.getLang().toUpperCase();
+				cardbookRepository.prodid = "-//Thunderbird.net/NONSGML Thunderbird CardBook V"+ cardbookRepository.addonVersion + "//" + cardbookRepository.getLang().toUpperCase();
 
 				// setting autocompleteRestrictSearch and autocompleteRestrictSearchFields
 				cardbookRepository.autocompleteRestrictSearch = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteRestrictSearch");
@@ -136,6 +136,9 @@ if ("undefined" == typeof(ovl_synchro)) {
 
 				// setting cardbookGenderLookup for having lookups
 				cardbookRepository.setGenderLookup();
+
+				// setting the default region
+				cardbookRepository.setDefaultRegion();
 
 				// migration functions (should be removed)
 				// removed : cardbookRepository.setSolveConflicts();

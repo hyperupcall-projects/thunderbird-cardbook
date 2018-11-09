@@ -41,6 +41,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				}
 			}
 			aCard.others = JSON.parse(JSON.stringify(myNewOthers));
+			return myPgNumber;
 		},
 
 		whichCodeTypeShouldBeChecked: function (aType, aDirPrefId, aSourceArray) {
@@ -282,70 +283,6 @@ if ("undefined" == typeof(cardbookTypes)) {
 			cardbookTypes.allIMPPs = cardbookUtils.sortMultipleArrayByString(cardbookTypes.allIMPPs,1,1);
 		},
 
-		validateDynamicTypes: function () {
-			var limit = 100;
-			for (var i in cardbookRepository.multilineFields) {
-				let myType = cardbookRepository.multilineFields[i];
-				if (document.getElementById(myType + 'Groupbox')) {
-					var aListRows = document.getElementById(myType + 'Groupbox');
-					var j = 0;
-					while (true) {
-						if (document.getElementById(myType + '_' + j + '_prefWeightBox')) {
-							var field = document.getElementById(myType + '_' + j + '_prefWeightBoxLabel').value.toLowerCase();
-							var data = document.getElementById(myType + '_' + j + '_prefWeightBox').value;
-							var dummy = data.replace(/[0-9]*/g, "");
-							if (data == "") {
-								j++;
-								continue;
-							} else if (dummy == "") {
-								if (data >=1 && data <= limit) {
-									j++;
-									continue;
-								}
-							}
-							var strBundle = document.getElementById("cardbook-strings");
-							var errorTitle = strBundle.getString("errorTitle");
-							var validateIntegerMsg = strBundle.getFormattedString("validateIntegerMsg", [field, limit, data]);
-							Services.prompt.alert(null, errorTitle, validateIntegerMsg);
-							return false;
-						} else {
-							break;
-						}
-					}
-				}
-			}
-			return true;
-		},
-
-		validateMailPopularity: function () {
-			var limit = 100000;
-			var i = 0;
-			while (true) {
-				if (document.getElementById('mailPopularity_' + i + '_row')) {
-					var field = document.getElementById('mailPopularityTab').label.toLowerCase();
-					var data = document.getElementById('popularity_' + i + '_Textbox').value;
-					var dummy = data.replace(/[0-9]*/g, "");
-					if (data == "") {
-						i++;
-						continue;
-					} else if (dummy == "") {
-						if (data >=1 && data <= limit) {
-							i++;
-							continue;
-						}
-					}
-					var strBundle = document.getElementById("cardbook-strings");
-					var errorTitle = strBundle.getString("errorTitle");
-					var validateIntegerMsg = strBundle.getFormattedString("validateIntegerMsg", [field, limit, data]);
-					Services.prompt.alert(null, errorTitle, validateIntegerMsg);
-					return false;
-				} else {
-					break;
-				}
-			}
-			return true;
-		},
-
 		getTypeForLine: function (aType, aIndex) {
 			var myLineResult = [];
 			var myLineTypeResult = [];
@@ -460,6 +397,25 @@ if ("undefined" == typeof(cardbookTypes)) {
 			return myResult;
 		},
 
+		getAllEvents: function (aRemoveNull) {
+			var myType = "event";
+			var i = 0;
+			var myResult = [];
+			while (true) {
+				if (document.getElementById(myType + '_' + i + '_hbox')) {
+					var dateResult = document.getElementById(myType + '_' + i + '_valueDateBox').value;
+					var nameResult = document.getElementById(myType + '_' + i + '_valueBox').value;
+					if ((nameResult != "" && dateResult != "") || !aRemoveNull) {
+						myResult.push([dateResult, nameResult]);
+					}
+					i++;
+				} else {
+					break;
+				}
+			}
+			return myResult;
+		},
+
 		disableButtons: function (aType, aIndex) {
 			if (aIndex == 0) {
 				if (document.getElementById(aType + '_' + aIndex + '_valueBox').value == "") {
@@ -501,9 +457,26 @@ if ("undefined" == typeof(cardbookTypes)) {
 			}
 		},
 
+		constructDynamicEventsRows: function (aType, aEventType, aVersion) {
+			var start = cardbookTypes.findNextLine(aType);
+			for (var i = 0; i < aEventType.length; i++) {
+				cardbookTypes.loadDynamicEventsTypes(aType, i+start, aEventType[i], aVersion);
+			}
+			if (aEventType.length == 0) {
+				cardbookTypes.loadDynamicEventsTypes(aType, start, ["", ""], aVersion);
+			}
+		},
+
+
 		constructStaticRows: function (aDirPrefId, aType, aArray, aVersion, aFollowLink) {
 			for (var i = 0; i < aArray.length; i++) {
 				cardbookTypes.loadStaticTypes(aDirPrefId, aType, i, aArray[i][1], aArray[i][2], aArray[i][3], aArray[i][0], aVersion, aFollowLink);
+			}
+		},
+
+		constructStaticEventsRows: function (aDirPrefId, aEventType, aVersion) {
+			for (var i = 0; i < aEventType.length; i++) {
+				cardbookTypes.loadStaticEventsTypes(aDirPrefId, "event", i, aEventType[i], aVersion);
 			}
 		},
 
@@ -881,15 +854,102 @@ if ("undefined" == typeof(cardbookTypes)) {
 			cardbookTypes.disableButtons(aType, aIndex);
 		},
 
+		loadDynamicEventsTypes: function (aType, aIndex, aEventType, aVersion) {
+			var aOrigBox = document.getElementById(aType + 'Groupbox');
+			
+			if (aIndex == 0) {
+				cardbookElementTools.addCaption(aType, aOrigBox);
+			}
+			
+			var aHBox = cardbookElementTools.addHBox(aType, aIndex, aOrigBox);
+
+			var aCalendarButton = document.createElement('button');
+			aHBox.appendChild(aCalendarButton);
+			aCalendarButton.setAttribute('id', aType + '_' + aIndex + 'CardbookCalendar');
+			aCalendarButton.setAttribute('class', 'small-button cardbookCalendarButtonClass');
+			function fireOpenCalendarButton(event) {
+				wdw_cardEdition.openCalendarPanel(this);
+			};
+			aCalendarButton.addEventListener("click", fireOpenCalendarButton, false);
+			aCalendarButton.addEventListener("command", fireOpenCalendarButton, false);
+
+			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_valueDateBox', aEventType[0], {}, aIndex);
+			cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', aEventType[1], {flex: "1"}, aIndex);
+
+			function fireUpButton(event) {
+				if (document.getElementById(this.id).disabled) {
+					return;
+				}
+				var myAllValuesArray = cardbookTypes.getAllEvents(false);
+				if (myAllValuesArray.length <= 1) {
+					return;
+				}
+				var temp = myAllValuesArray[aIndex*1-1];
+				myAllValuesArray[aIndex*1-1] = myAllValuesArray[aIndex];
+				myAllValuesArray[aIndex] = temp;
+				cardbookElementTools.deleteRowsType(aType);
+				cardbookTypes.constructDynamicEventsRows(aType, myAllValuesArray, aVersion);
+			};
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'up', 'up', fireUpButton);
+			
+			function fireDownButton(event) {
+				if (document.getElementById(this.id).disabled) {
+					return;
+				}
+				var myAllValuesArray = cardbookTypes.getAllEvents(false);
+				if (myAllValuesArray.length <= 1) {
+					return;
+				}
+				var temp = myAllValuesArray[aIndex*1+1];
+				myAllValuesArray[aIndex*1+1] = myAllValuesArray[aIndex];
+				myAllValuesArray[aIndex] = temp;
+				cardbookElementTools.deleteRowsType(aType);
+				cardbookTypes.constructDynamicEventsRows(aType, myAllValuesArray, aVersion);
+			};
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'down', 'down', fireDownButton);
+
+			function fireRemoveButton(event) {
+				if (document.getElementById(this.id).disabled) {
+					return;
+				}
+				var myAllValuesArray = cardbookTypes.getAllEvents(false);
+				cardbookElementTools.deleteRowsType(aType);
+				if (myAllValuesArray.length == 0) {
+					cardbookTypes.constructDynamicEventsRows(aType, myAllValuesArray, aVersion);
+				} else {
+					var removed = myAllValuesArray.splice(aIndex, 1);
+					cardbookTypes.constructDynamicEventsRows(aType, myAllValuesArray, aVersion);
+				}
+			};
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'remove', 'remove', fireRemoveButton);
+			
+			function fireAddButton(event) {
+				if (document.getElementById(this.id).disabled) {
+					return;
+				}
+				var myValue = document.getElementById(aType + '_' + aIndex + '_valueBox').value;
+				if (myValue == "") {                                                                                       
+					return;
+				}
+				var myNextIndex = 1+ 1*aIndex;
+				cardbookTypes.loadDynamicEventsTypes(aType, myNextIndex, ["", ""], aVersion);
+			};
+			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'add', 'add', fireAddButton);
+
+			cardbookTypes.disableButtons(aType, aIndex);
+		},
+
 		loadStaticTypes: function (aDirPrefId, aType, aIndex, aInputTypes, aPgName, aPgType, aCardValue, aVersion, aFollowLink) {
 			if (aCardValue.join(" ") == "") {
 				return;
 			}
-			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
-			var aOrigBox = document.getElementById(aType + panesView + 'Groupbox');
 
 			if (aIndex == 0) {
+				var aOrigBox = cardbookElementTools.addGroupbox(aType);
 				cardbookElementTools.addCaption(aType, aOrigBox);
+			} else {
+				var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
+				var aOrigBox = document.getElementById(aType + panesView + 'Groupbox');
 			}
 			
 			var aRow = cardbookElementTools.addGridRow(aOrigBox, aType + '_' + aIndex + '_gridRow', {align: 'start'});
@@ -1014,6 +1074,38 @@ if ("undefined" == typeof(cardbookTypes)) {
 				};
 				myValueTextbox.addEventListener("click", fireClick, false);
 			}
+		},
+
+		loadStaticEventsTypes: function (aDirPrefId, aType, aIndex, aEventType, aVersion) {
+			if (aIndex == 0) {
+				var aOrigBox = cardbookElementTools.addGroupbox(aType);
+				cardbookElementTools.addCaption(aType, aOrigBox);
+			} else {
+				var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
+				var aOrigBox = document.getElementById(aType + panesView + 'Groupbox');
+			}
+			
+			var aRow = cardbookElementTools.addGridRow(aOrigBox, aType + '_' + aIndex + '_gridRow', {align: 'start'});
+
+			var aPrefImage = document.createElement('image');
+			aRow.appendChild(aPrefImage);
+			aPrefImage.setAttribute('id', aType + '_' + aIndex + '_PrefImage');
+			aPrefImage.setAttribute('class', 'cardbookNoPrefStarClass');
+			aPrefImage.removeAttribute('haspref');
+
+			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_prefWeightBox', '', {readonly: 'true'});
+			if (aVersion === "4.0") {
+				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').setAttribute('hidden', 'false');
+				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').setAttribute('width', '3');
+			} else {
+				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').setAttribute('hidden', 'true');
+			}
+			
+			var dateFormat = cardbookPreferences.getDateFormat(aDirPrefId);
+			var myDate = cardbookDates.getFormattedDateForDateString(aEventType[0], dateFormat, cardbookRepository.dateDisplayedFormat);
+			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_typeBox', myDate, {readonly: 'true'});
+	
+			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_valueBox', aEventType[1], {readonly: 'true', flex: '1'});
 		},
 
 		loadMailPopularity: function (aCard, aReadOnly) {

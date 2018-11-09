@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "щ">
 <!ENTITY dateDisplayedFormatLabel "Формат даты:">
 <!ENTITY dateDisplayedFormatAccesskey "д">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Поле ПРИОРитет">
 <!ENTITY usePreferenceValueLabel "Использовать предпочитаемое значение (только для vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "п">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Поиск дней рождения производиться только по адресным книгам CardBook. Формат даты для записей дней рождения задаётся в свойствах адресной книги.">
 <!ENTITY addressBooksGroupboxLabel "Контакты">
 <!ENTITY calendarsGroupboxLabel "Календари">
-<!ENTITY searchGroupboxLabel "Поиск">
-<!ENTITY searchInNoteLabel "Искать дни рождения в поле «Заметка»">
-<!ENTITY searchInNoteTooltip1 "Добавьте такие строки в поле «Заметка» (разделителем должно быть «:» ,а формат даты — как в настройках адресной книги):">
-<!ENTITY searchInNoteTooltip2 "Событие:Описание:2006-12-24">
-<!ENTITY searchInNoteAccesskey "З">
 
 <!ENTITY remindersTabLabel "Напоминания">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Открывать всплывающее окно для напоминаний">

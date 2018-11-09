@@ -10,9 +10,9 @@ if ("undefined" == typeof(cardbookElementTools)) {
 
 	var cardbookElementTools = {
 		
-		deleteRowsAllTypes: function (aType) {
-			cardbookElementTools.deleteRows(aType + 'classicalGroupbox');
-			cardbookElementTools.deleteRows(aType + 'modernGroupbox');
+		deleteRowsAllTypes: function () {
+			cardbookElementTools.deleteRows('modernRows');
+			cardbookElementTools.deleteRows('classicalRows');
 		},
 
 		deleteRowsType: function (aType) {
@@ -29,6 +29,17 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			} catch (e) {}
 		},
 
+		addGroupbox: function (aType) {
+			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
+			var aParent = document.getElementById(panesView + 'Rows');
+
+			var aGroupbox = document.createElement('groupbox');
+			aParent.appendChild(aGroupbox);
+			aGroupbox.setAttribute('id', aType + panesView + 'Groupbox');
+			aGroupbox.setAttribute('flex', '1');
+			return aGroupbox;
+		},
+		
 		addCaption: function (aType, aParent) {
 			var strBundle = document.getElementById("cardbook-strings");
 			var aCaption = document.createElement('caption');
@@ -134,7 +145,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			return aTextbox;
 		},
 
-		loadCountries: function (aPopup, aMenu, aDefaultValue) {
+		loadCountries: function (aPopup, aMenu, aDefaultValue, aAddEmptyCountries, aUseCodeValues) {
 			var regionBundle = Services.strings.createBundle("chrome://global/locale/regionNames.properties");
 			aMenu.setAttribute('sizetopopup', 'none');
 			cardbookElementTools.deleteRows(aPopup.id);
@@ -142,16 +153,24 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var enumerator = regionBundle.getSimpleEnumeration();
 			while (enumerator.hasMoreElements()) {
 				var string = enumerator.getNext().QueryInterface(Components.interfaces.nsIPropertyElement);
-				myResult.push(string.value);
+				if (aUseCodeValues) {
+					myResult.push([string.key.toUpperCase(), string.value]);
+				} else {
+					myResult.push([string.value, string.value]);
+				}
 			}
-			myResult = cardbookUtils.sortArrayByString(myResult,1);
+			myResult = cardbookUtils.sortMultipleArrayByString(myResult,1,1);
 			var defaultIndex = 0;
 			var j = 0;
+			if (aAddEmptyCountries) {
+				var menuItem = aMenu.appendItem("", "");
+				j++;
+			}
 			var found = false;
 			for (var i = 0; i < myResult.length; i++) {
-				var menuItem = aMenu.appendItem(myResult[i], myResult[i]);
+				var menuItem = aMenu.appendItem(myResult[i][1], myResult[i][0]);
 				aPopup.appendChild(menuItem);
-				if (!found && aDefaultValue != "" && myResult[i].toUpperCase().startsWith(aDefaultValue.toUpperCase())) {
+				if (!found && aDefaultValue != "" && myResult[i][0].toUpperCase() == aDefaultValue.toUpperCase()) {
 					defaultIndex=j;
 					found=true;
 				}

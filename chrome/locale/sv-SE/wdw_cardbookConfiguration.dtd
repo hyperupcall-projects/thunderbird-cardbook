@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Datum Textformat:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Fält PREF">
 <!ENTITY usePreferenceValueLabel "Använd ett preferensvärde (endast för vCard 4,0)">
 <!ENTITY usePreferenceValueAccesskey "v">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Årsdagen söks endast i Kontakter adressböcker. Årsdagformat upprättas i adressbokens egenskaper.">
 <!ENTITY addressBooksGroupboxLabel "Adressböcker">
 <!ENTITY calendarsGroupboxLabel "Kalendrar">
-<!ENTITY searchGroupboxLabel "Sök">
-<!ENTITY searchInNoteLabel "Sök anteckningsfält för händelsedagar">
-<!ENTITY searchInNoteTooltip1 "Lägg till sådana rader i anteckningsfältet (separator ska vara : och datumformatet ska vara det som definieras för adressboken) :">
-<!ENTITY searchInNoteTooltip2 "Händelse:Beskrivning:2006-12-24">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "Påminnelser">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Påminn via popup-fönster">

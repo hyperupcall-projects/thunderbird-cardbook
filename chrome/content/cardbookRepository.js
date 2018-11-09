@@ -429,6 +429,51 @@ var cardbookRepository = {
 		}
 	},
 
+	getLang: function() {
+		try {
+			// Thunderbird 52
+			let myLang = Services.prefs.getComplexValue("general.useragent.locale", Components.interfaces.nsIPrefLocalizedString).data;
+			if (myLang != "") {
+				return myLang;
+			}
+		}
+		catch(e) {}
+		try {
+			// Thunderbird 60
+			let myLangArray = Services.prefs.getComplexValue("intl.accept_languages", Components.interfaces.nsIPrefLocalizedString).data.split(',');
+			if (myLangArray[0] != "") {
+				return myLangArray[0];
+			}
+		}
+		catch(e) {}
+		return "en-US";
+	},
+
+	getDefaultRegion: function() {
+		try {
+			var myDefaultRegion = cardbookPreferences.getStringPref("browser.search.region");
+			if (myDefaultRegion != "") {
+				return myDefaultRegion;
+			} else {
+				var myLangArray = cardbookRepository.getLang().toUpperCase().split('-');
+				if (myLangArray[1] && myLangArray[1] != "") {
+					return myLangArray[1];
+				} else {
+					return myLangArray[0];
+				}
+			}
+		}
+		catch(e) {}
+		return "US";
+	},
+
+	setDefaultRegion: function() {
+		var defaultRegion = cardbookPreferences.getStringPref("extensions.cardbook.defaultRegion");
+		if (defaultRegion == "NOTSET") {
+			cardbookPreferences.setStringPref("extensions.cardbook.defaultRegion", cardbookRepository.getDefaultRegion());
+		}
+	},
+
 	getLocalDirectory: function() {
 		let directoryService = Services.dirsvc;
 		// this is a reference to the profile dir (ProfD) now.
@@ -1604,7 +1649,13 @@ var cardbookRepository = {
 	getDateFormat: function (aDirPrefId) {
 		if (cardbookPreferences.getType(aDirPrefId) == 'YAHOO') {
 			return "YYYYMMDD";
-		} else if (cardbookPreferences.getVCardVersion(aDirPrefId) == "3.0") {
+		} else {
+			return cardbookRepository.getDateFormatFromVersion(cardbookPreferences.getVCardVersion(aDirPrefId));
+		}
+	},
+
+	getDateFormatFromVersion: function (aVersion) {
+		if (aVersion == "3.0") {
 			return "YYYY-MM-DD";
 		} else {
 			return "YYYYMMDD";

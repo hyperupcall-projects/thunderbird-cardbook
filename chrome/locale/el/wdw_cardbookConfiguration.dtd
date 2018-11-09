@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "Κ">
 <!ENTITY dateDisplayedFormatLabel "Μορφή κειμένου ημερομηνίας:">
 <!ENTITY dateDisplayedFormatAccesskey "Μ">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Πεδίο προτιμήσεων">
 <!ENTITY usePreferenceValueLabel "Χρησιμοποιήστε μια τιμή προτίμησης (μόνο για εικονική κάρτα (vCard) 4,0)">
 <!ENTITY usePreferenceValueAccesskey "Χ">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Οι επετείες αναζητούνται μόνο στα βιβλία διευθύνσεων επαφών. Οι μορφές ημερομηνίας επετείου ρυθμίζονται στις ιδιότητες του βιβλίου διευθύνσεων.">
 <!ENTITY addressBooksGroupboxLabel "Βιβλία διευθύνσεων">
 <!ENTITY calendarsGroupboxLabel "Ημερολόγια">
-<!ENTITY searchGroupboxLabel "Αναζήτηση">
-<!ENTITY searchInNoteLabel "Αναζήτηση σημειώσεων για επετείους">
-<!ENTITY searchInNoteTooltip1 "Προσθέστε τέτοιες γραμμές στο πεδίο Σημειώσεις (ο διαχωριστής πρέπει να είναι : και η μορφή ημερομηνίας πρέπει να είναι αυτή που έχει καθοριστεί για το βιβλίο διευθύνσεων):">
-<!ENTITY searchInNoteTooltip2 "Εκδήλωση:Περιγραφή:2006-12-24">
-<!ENTITY searchInNoteAccesskey "Ε">
 
 <!ENTITY remindersTabLabel "Υπενθυμίσεις">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Υπενθυμίστε μέσω του αναδυόμενου παραθύρου">

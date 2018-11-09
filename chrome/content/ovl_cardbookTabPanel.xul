@@ -232,13 +232,7 @@
 													<column flex="1"/>
 													<column flex="1"/>
 												</columns>
-												<rows>
-													<groupbox id="emailclassicalGroupbox" flex="1"/>
-													<groupbox id="telclassicalGroupbox" flex="1"/>
-													<groupbox id="adrclassicalGroupbox" flex="1"/>
-													<groupbox id="imppclassicalGroupbox" flex="1"/>
-													<groupbox id="urlclassicalGroupbox" flex="1"/>
-												</rows>
+												<rows id="classicalRows"/>
 											</grid>
 										</vbox>
 									</hbox>
@@ -264,13 +258,7 @@
 													<column flex="1"/>
 													<column flex="1"/>
 												</columns>
-												<rows>
-													<groupbox id="emailmodernGroupbox" flex="1"/>
-													<groupbox id="telmodernGroupbox" flex="1"/>
-													<groupbox id="adrmodernGroupbox" flex="1"/>
-													<groupbox id="imppmodernGroupbox" flex="1"/>
-													<groupbox id="urlmodernGroupbox" flex="1"/>
-												</rows>
+												<rows id="modernRows"/>
 											</grid>
 										</vbox>
 									</hbox>

@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "l">
 <!ENTITY dateDisplayedFormatLabel "Datoformat:">
 <!ENTITY dateDisplayedFormatAccesskey "o">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "PREF-felt">
 <!ENTITY usePreferenceValueLabel "Brug en foretrukken værdi (kun for vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "f">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Mærkedage bliver kun søgt i CardBook-adressebøger. Datoformater for mærkedage, indstilles i adressebogens egenskaber. ">
 <!ENTITY addressBooksGroupboxLabel "Adressebøger">
 <!ENTITY calendarsGroupboxLabel "Kalendre">
-<!ENTITY searchGroupboxLabel "Søg">
-<!ENTITY searchInNoteLabel "Søg i mærkedage i notefelt">
-<!ENTITY searchInNoteTooltip1 "Tilføj sådanne linjer i notefeltet (adskiller bør være : og datoformatet bør være det der er defineret for adressebogen) :">
-<!ENTITY searchInNoteTooltip2 "Begivenhed:Beskrivelse:2006-12-24">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "Påmindelser">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Påmind via pop-op-vindue">

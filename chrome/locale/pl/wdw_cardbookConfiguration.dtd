@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Format daty:">
 <!ENTITY dateDisplayedFormatAccesskey "y">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Oznaczenie Podstawowy">
 <!ENTITY usePreferenceValueLabel "Używaj wartości ustawienia (tylko vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "Y">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Format dat urodzin jest ustawiany we właściwościach książki adresowej">
 <!ENTITY addressBooksGroupboxLabel "Książki adresowe">
 <!ENTITY calendarsGroupboxLabel "Kalendarze">
-<!ENTITY searchGroupboxLabel "Wyszukiwanie">
-<!ENTITY searchInNoteLabel "Wyszukuj daty urodzin w polu Notatki">
-<!ENTITY searchInNoteTooltip1 "Dodaj takie linie w polu Notatki (oddzielone : i w formacie daty takim, jaki jest ustawiony dla danej książki adresowej):">
-<!ENTITY searchInNoteTooltip2 "Wydarzenie:Opis:2006-12-24">
-<!ENTITY searchInNoteAccesskey "D">
 
 <!ENTITY remindersTabLabel "Przypomnienia">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Przypomnij w wyskakującym okienku">

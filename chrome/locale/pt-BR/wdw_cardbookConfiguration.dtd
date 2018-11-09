@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Formato de texto da data:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Campo PREFerido">
 <!ENTITY usePreferenceValueLabel "Usar valor predefinido (só para vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Os aniversários são procurados dentro das agendas no CardBook. O formato das datas de aniversários é configurado nas propriedades da agenda.">
 <!ENTITY addressBooksGroupboxLabel "Agendas">
 <!ENTITY calendarsGroupboxLabel "Calendários">
-<!ENTITY searchGroupboxLabel "Busca">
-<!ENTITY searchInNoteLabel "Buscar aniversários no campo Notas">
-<!ENTITY searchInNoteTooltip1 "Adicionar tantas linhas no campo das Notas (o separador deve ser : e o formato da data deve ser definido na agenda) :">
-<!ENTITY searchInNoteTooltip2 "Evento:Descrição:2006-12-24">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "Lembretes ">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Lembrete em janela de popup">

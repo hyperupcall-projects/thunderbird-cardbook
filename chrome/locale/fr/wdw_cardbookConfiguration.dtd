@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "A">
 <!ENTITY dateDisplayedFormatLabel "Format de la date :">
 <!ENTITY dateDisplayedFormatAccesskey "d">
+<!ENTITY defaultRegionLabel "Région par défaut :">
+<!ENTITY defaultRegionAccesskey "R">
+<!ENTITY defaultRegionTooltip "Cette région sera prise par défaut pour les adresses et servira aussi à formatter les numéros de téléphone.">
 <!ENTITY preferenceGroupboxLabel "Champ PREF">
 <!ENTITY usePreferenceValueLabel "Utiliser une valeur pour les préférences (seulement pour vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "v">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Les anniversaires sont uniquement recherchés dans les carnets d'adresses de CardBook. Le format de la date est définie dans les propriétés du carnet d'adresses.">
 <!ENTITY addressBooksGroupboxLabel "Carnets d'adresses">
 <!ENTITY calendarsGroupboxLabel "Calendriers">
-<!ENTITY searchGroupboxLabel "Recherche">
-<!ENTITY searchInNoteLabel "Recherche d'anniversaire dans le champ Note">
-<!ENTITY searchInNoteTooltip1 "Ajoutez ce genre de ligne dans le champ Note (le separateur doit être : et le format de date doit être celui défini pour le carnet d'adresses) :">
-<!ENTITY searchInNoteTooltip2 "Évènement:Description:2006-12-24">
-<!ENTITY searchInNoteAccesskey "R">
 
 <!ENTITY remindersTabLabel "Rappels">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Rappel par Popup">

@@ -232,14 +232,14 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			if (aFile != null && aFile !== undefined && aFile != "") {
 				if (type == 'openFile' || type == 'createFile') {
 					if (cardbookUtils.isFileAlreadyOpen(aFile.path)) {
-						cardbookNotifications.setNotification("localPageURINotifications", "fileAlreadyOpen", aFile.path);
+						cardbookNotifications.setNotification("localPageURINotifications", "fileAlreadyOpen", [aFile.path]);
 					} else {
 						myTextbox.value = aFile.path;
 						wdw_addressbooksAdd.gFile = aFile;
 					}
 				} else {
 					if (cardbookUtils.isDirectoryAlreadyOpen(aFile.path)) {
-						cardbookNotifications.setNotification("localPageURINotifications", "directoryAlreadyOpen", aFile.path);
+						cardbookNotifications.setNotification("localPageURINotifications", "directoryAlreadyOpen", [aFile.path]);
 					} else {
 						myTextbox.value = aFile.path;
 						wdw_addressbooksAdd.gFile = aFile;
@@ -408,14 +408,14 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			
 			var dirPrefId = cardbookUtils.getUUID();
 			if (type == 'GOOGLE') {
-				cardbookNotifications.setNotification("resultNotifications", "Validating1Label", url, "PRIORITY_INFO_MEDIUM");
+				cardbookNotifications.setNotification("resultNotifications", "Validating1Label", [url], "PRIORITY_INFO_MEDIUM");
 				cardbookSynchronization.initMultipleOperations(dirPrefId);
 				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
 				var connection = {connUser: username, connPrefId: dirPrefId, connDescription: wdw_addressbooksAdd.gValidateDescription};
 				cardbookSynchronizationGoogle.requestNewRefreshTokenForGoogle(connection, null, type, null);
 				wdw_addressbooksAdd.waitForRefreshTokenFinished(dirPrefId, url);
 			} else if (type == 'YAHOO') {
-				cardbookNotifications.setNotification("resultNotifications", "Validating1Label", url, "PRIORITY_INFO_MEDIUM");
+				cardbookNotifications.setNotification("resultNotifications", "Validating1Label", [url], "PRIORITY_INFO_MEDIUM");
 				cardbookSynchronization.initMultipleOperations(dirPrefId);
 				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
 				var connection = {connUser: username, connPrefId: dirPrefId, connDescription: wdw_addressbooksAdd.gValidateDescription};
@@ -435,7 +435,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			cardbookPasswordManager.addAccount(aUsername, wdw_addressbooksAdd.gCardDAVURLs[0][0], aPassword);
 			
 			if (wdw_addressbooksAdd.gCardDAVURLs.length > 0) {
-				cardbookNotifications.setNotification("resultNotifications", "Validating1Label", wdw_addressbooksAdd.gCardDAVURLs[0][0], "PRIORITY_INFO_MEDIUM");
+				cardbookNotifications.setNotification("resultNotifications", "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
 				cardbookSynchronization.initMultipleOperations(aDirPrefId);
 				cardbookRepository.cardbookServerValidation[aDirPrefId] = {length: 0, user: aUsername};
 				cardbookRepository.cardbookServerSyncRequest[aDirPrefId]++;
@@ -520,7 +520,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 								lTimerDiscovery.cancel();
 							}
 						} else if (cardbookRepository.cardbookServerDiscoveryRequest[aDirPrefId] !== cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] || cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] === 0) {
-							cardbookNotifications.setNotification("resultNotifications", "Validating1Label", wdw_addressbooksAdd.gCardDAVURLs[0][0], "PRIORITY_INFO_MEDIUM");
+							cardbookNotifications.setNotification("resultNotifications", "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
 						} else {
 							wdw_addressbooksAdd.gCardDAVURLs.shift();
 							if (cardbookRepository.cardbookServerValidation[aDirPrefId] && cardbookRepository.cardbookServerValidation[aDirPrefId].length == 0) {
@@ -590,7 +590,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 							cardbookSynchronization.finishMultipleOperations(aPrefId);
 							lTimerRefreshToken.cancel();
 						} else if (cardbookRepository.cardbookRefreshTokenResponse[aPrefId] !== 1) {
-							cardbookNotifications.setNotification("resultNotifications", "Validating1Label", aUrl, "PRIORITY_INFO_MEDIUM");
+							cardbookNotifications.setNotification("resultNotifications", "Validating1Label", [aUrl], "PRIORITY_INFO_MEDIUM");
 						} else {
 							cardbookNotifications.setNotification("resultNotifications", "OK");
 							wdw_addressbooksAdd.gValidateURL = true;

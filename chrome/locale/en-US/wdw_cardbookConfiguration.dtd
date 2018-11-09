@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Date Text Format:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
+<!ENTITY defaultRegionLabel "Default Region:">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "This region will be the default for addresses as it will be used for formatting the phone numbers.">
 <!ENTITY preferenceGroupboxLabel "Field PREF">
 <!ENTITY usePreferenceValueLabel "Use a preference value (only for vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Anniversaries are only searched within CardBook address books. Anniversary date formats are set up in the address book properties.">
 <!ENTITY addressBooksGroupboxLabel "Address Books">
 <!ENTITY calendarsGroupboxLabel "Calendars">
-<!ENTITY searchGroupboxLabel "Search">
-<!ENTITY searchInNoteLabel "Search Notes field for event anniversaries">
-<!ENTITY searchInNoteTooltip1 "Add such lines in the Notes field (separator should be : and the date format should be the one defined for the address book):">
-<!ENTITY searchInNoteTooltip2 "Event:Description:2006-12-24">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "Reminders">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Remind via Popup Window">

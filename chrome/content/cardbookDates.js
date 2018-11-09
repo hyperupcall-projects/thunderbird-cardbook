@@ -170,7 +170,11 @@ if ("undefined" == typeof(cardbookDates)) {
 				if (aDateString.startsWith("--") && aDateFormat == "YYYYMMDD") {
 					aDateString = aDateString.replace(/^--/, "");
 				}
-				aDateString = aDateString.replace(/^([\d\-\.\/]*)([^\d\-\.\/])(.*)/, "$1");
+				var EmptyParamRegExp1 = new RegExp("[^(0-9\-\.\/)]", "ig");
+				var aCleanDateString = aDateString.replace(EmptyParamRegExp1, "");
+				if (aDateString != aCleanDateString) {
+					return "WRONGDATE";
+				}
 				var lSeparator = cardbookDates.getSeparator(aDateFormat);
 				var lReturn;
 				var lFirstField;
@@ -187,7 +191,9 @@ if ("undefined" == typeof(cardbookDates)) {
 						case "YYYY-MM-DD":
 						case "YYYY.MM.DD":
 						case "YYYY/MM/DD":
-							if (aDateString.split(lSeparator).length == 3) {
+							if (aDateString.length > 10) {
+								lReturn = "WRONGDATE";
+							} else if (aDateString.split(lSeparator).length == 3) {
 								var EmptyParamRegExp2 = new RegExp("^([^\-]*)\\" + lSeparator + "([^\-]*)\\" + lSeparator + "([^\-]*)", "ig");
 								if (aDateString.replace(EmptyParamRegExp2, "$1")!=aDateString) {
 									lFirstField = aDateString.replace(EmptyParamRegExp2, "$1");
@@ -212,7 +218,9 @@ if ("undefined" == typeof(cardbookDates)) {
 						case "DD-MM-YYYY":
 						case "DD.MM.YYYY":
 						case "DD/MM/YYYY":
-							if (aDateString.split(lSeparator).length == 3) {
+							if (aDateString.length > 10) {
+								lReturn = "WRONGDATE";
+							} else if (aDateString.split(lSeparator).length == 3) {
 								var EmptyParamRegExp2 = new RegExp("^([^\.]*)\\" + lSeparator + "([^\.]*)\\" + lSeparator + "([^\.]*)", "ig");
 								if (aDateString.replace(EmptyParamRegExp2, "$1")!=aDateString) {
 									lFirstField = aDateString.replace(EmptyParamRegExp2, "$1");
@@ -237,7 +245,9 @@ if ("undefined" == typeof(cardbookDates)) {
 						case "MM-DD-YYYY":
 						case "MM.DD.YYYY":
 						case "MM/DD/YYYY":
-							if (aDateString.split(lSeparator).length == 3) {
+							if (aDateString.length > 10) {
+								lReturn = "WRONGDATE";
+							} else if (aDateString.split(lSeparator).length == 3) {
 								var EmptyParamRegExp2 = new RegExp("^([^\/]*)\\" + lSeparator + "([^\/]*)\\" + lSeparator + "([^\/]*)", "ig");
 								if (aDateString.replace(EmptyParamRegExp2, "$1")!=aDateString) {
 									lFirstField = aDateString.replace(EmptyParamRegExp2, "$1");
@@ -263,7 +273,9 @@ if ("undefined" == typeof(cardbookDates)) {
 							if (aDateString.startsWith("--")) {
 								aDateString = aDateString.replace(/^--/, "");
 							}
-							if (aDateString.length == 8) {
+							if (aDateString.length > 8) {
+								lReturn = "WRONGDATE";
+							} else if (aDateString.length == 8) {
 								lFirstField = aDateString.substr(0, 4);
 								lSecondField = aDateString.substr(4, 2);
 								lThirdField = aDateString.substr(6, 2);
@@ -278,7 +290,9 @@ if ("undefined" == typeof(cardbookDates)) {
 							}
 							break;
 						case "DDMMYYYY":
-							if (aDateString.length == 8) {
+							if (aDateString.length > 8) {
+								lReturn = "WRONGDATE";
+							} else if (aDateString.length == 8) {
 								lFirstField = aDateString.substr(0, 2);
 								lSecondField = aDateString.substr(2, 2);
 								lThirdField = aDateString.substr(4, 4);
@@ -293,7 +307,9 @@ if ("undefined" == typeof(cardbookDates)) {
 							}
 							break;
 						case "MMDDYYYY":
-							if (aDateString.length == 8) {
+							if (aDateString.length > 8) {
+								lReturn = "WRONGDATE";
+							} else if (aDateString.length == 8) {
 								lFirstField = aDateString.substr(0, 2);
 								lSecondField = aDateString.substr(2, 2);
 								lThirdField = aDateString.substr(4, 4);
@@ -415,7 +431,7 @@ if ("undefined" == typeof(cardbookDates)) {
 						aCard[myFieldList[j]] = cardbookDates.convertDateToDateString(myFieldValueDate, aTargetDateFormat);
 						var cardChanged = true;
 					} else {
-						cardbookUtils.formatStringForOutput("birthdayEntry1Wrong", [aDirPrefName, aCard.fn, myFieldValue, aSourceDateFormat], "Warning");
+						cardbookUtils.formatStringForOutput("dateEntry1Wrong", [aDirPrefName, aCard.fn, myFieldValue, aSourceDateFormat], "Warning");
 					}
 				}
 			}
@@ -435,7 +451,7 @@ if ("undefined" == typeof(cardbookDates)) {
 								newNotes.push(eventInNoteEventPrefix + ":" + lNotesName + ":" + cardbookDates.convertDateToDateString(isDate, aTargetDateFormat));
 								var notesChanged = true;
 							} else {
-								cardbookUtils.formatStringForOutput("birthdayEntry2Wrong", [aDirPrefName, aCard.fn, lNotesDateFound, aSourceDateFormat], "Warning");
+								cardbookUtils.formatStringForOutput("dateEntry1Wrong", [aDirPrefName, aCard.fn, lNotesDateFound, aSourceDateFormat], "Warning");
 								newNotes.push(lNotesLine[a]);
 							}
 						} else {
@@ -453,7 +469,7 @@ if ("undefined" == typeof(cardbookDates)) {
 									newNotes.push(eventInNoteEventPrefix + ":" + lNotesName + ":" + cardbookDates.convertDateToDateString(isDate, aTargetDateFormat));
 									var notesChanged = true;
 								} else {
-									cardbookUtils.formatStringForOutput("birthdayEntry2Wrong", [aDirPrefName, aCard.fn, lNotesDateFound, aSourceDateFormat], "Warning");
+									cardbookUtils.formatStringForOutput("dateEntry1Wrong", [aDirPrefName, aCard.fn, lNotesDateFound, aSourceDateFormat], "Warning");
 									newNotes.push(lNotesLine[a]);
 								}
 							} else {
@@ -468,7 +484,32 @@ if ("undefined" == typeof(cardbookDates)) {
 					}
 				}
 			}
-			if (cardChanged || notesChanged) {
+			var othersChanged = false;
+			var newOthers = [];
+			for (var i = 0; i < aCard.others.length; i++) {
+				var localDelim1 = aCard.others[i].indexOf(":",0);
+				if (localDelim1 >= 0) {
+					var vCardDataArrayHeader = aCard.others[i].substr(0, localDelim1).trim();
+					var vCardDataArrayTrailer = aCard.others[i].substr(localDelim1+1, aCard.others[i].length).trim();
+					if (vCardDataArrayHeader.endsWith(".X-ABDATE")) {
+						var isDate = cardbookDates.convertDateStringToDate(vCardDataArrayTrailer, aSourceDateFormat);
+						if (isDate != "WRONGDATE") {
+							newOthers.push(vCardDataArrayHeader + ":" + cardbookDates.convertDateToDateString(isDate, aTargetDateFormat));
+							var othersChanged = true;
+						} else {
+							cardbookUtils.formatStringForOutput("dateEntry1Wrong", [aDirPrefName, aCard.fn, vCardDataArrayTrailer, aSourceDateFormat], "Warning");
+							newOthers.push(aCard.others[i]);
+						}
+					} else {
+						newOthers.push(aCard.others[i]);
+					}
+				}
+			}
+			if (othersChanged) {
+				aCard.others = JSON.parse(JSON.stringify(newOthers));
+			}
+
+			if (cardChanged || notesChanged || othersChanged) {
 				return true;
 			} else {
 				return false;

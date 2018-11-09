@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Formato testo data:">
 <!ENTITY dateDisplayedFormatAccesskey "F">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Campo PREF">
 <!ENTITY usePreferenceValueLabel "Usa un valore preferito (solo per vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "È possibile effettuare una ricerca per compleanno solo nelle rubriche di CardBook. I formati delle date di compleanno sono organizzati nelle proprietà delle rubriche.">
 <!ENTITY addressBooksGroupboxLabel "Rubriche">
 <!ENTITY calendarsGroupboxLabel "Calendari">
-<!ENTITY searchGroupboxLabel "Cerca">
-<!ENTITY searchInNoteLabel "Cerca i compleanni nel campo Note">
-<!ENTITY searchInNoteTooltip1 "Aggiungi questa riga nel campo Note (separatori dovrebbero essere: e il formato della data dovrebbe essere lo stesso identificato nella rubrica) :">
-<!ENTITY searchInNoteTooltip2 "Evento:Descrizione:2006-12-24">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "Promemoria">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Visualizza un promemoria attraverso una finestra di pop-up">

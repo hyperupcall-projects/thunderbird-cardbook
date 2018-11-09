@@ -1797,16 +1797,16 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorUNIQUE");
 					returnFlag = false;
 				} else if (myValue.toUpperCase() !== myValue) {
-					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorUPPERCASE", myValue);
+					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorUPPERCASE", [myValue]);
 					returnFlag = false;
 				} else if (!(myValue.toUpperCase().startsWith("X-"))) {
-					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorX", myValue);
+					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorX", [myValue]);
 					returnFlag = false;
 				} else if (myValue.toUpperCase() === "X-THUNDERBIRD-ETAG") {
-					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorETAG", myValue);
+					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorETAG", [myValue]);
 					returnFlag = false;
 				} else if (myValue.includes(":") || myValue.includes(",") || myValue.includes(";") || myValue.includes(".")) {
-					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorCHAR", myValue);
+					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorCHAR", [myValue]);
 					returnFlag = false;
 				}
 			}
@@ -1884,6 +1884,13 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			}
 		},
 
+		loadCountries: function () {
+			var countryList = document.getElementById('defaultRegionMenulist');
+			var countryPopup = document.getElementById('defaultRegionMenupopup');
+			var country = cardbookPreferences.getStringPref("extensions.cardbook.defaultRegion");
+			cardbookElementTools.loadCountries(countryPopup, countryList, country, true, true);
+		},
+
 		load: function () {
 			wdw_cardbookConfiguration.loadTitle();
 			wdw_cardbookConfiguration.addAcceptButton();
@@ -1897,6 +1904,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			wdw_cardbookConfiguration.displayOrg();
 			// who use this ?
 			// wdw_cardbookConfiguration.loadPreferenceValue();
+			wdw_cardbookConfiguration.loadCountries();
 			wdw_cardbookConfiguration.loadDateDisplayedFormat();
 			wdw_cardbookConfiguration.loadDiscoveryAccounts("discoveryAccountsNameList");
 			wdw_cardbookConfiguration.loadInitialSyncDelay();

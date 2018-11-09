@@ -14,16 +14,15 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			let myCardList = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards));
 			let myTargetVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
 			let myTargetName = cardbookPreferences.getName(window.arguments[0].dirPrefId);
+			let myTargetABType = cardbookPreferences.getType(window.arguments[0].dirPrefId);
 			// the date format is no longer stored
 			let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId);
 			for (let i = 0; i < myCardList.length; i++) {
 				let myCard = myCardList[i];
-				if ((wdw_addressbooksEdit.initialDateFormat != myNewDateFormat) || (myCard.version != myTargetVersion)) {
-					let myTempCard = new cardbookCardParser();
-					cardbookUtils.cloneCard(myCard, myTempCard);
-	
-					cardbookUtils.convertVCard(myTempCard, myTargetName, myTargetVersion, wdw_addressbooksEdit.initialDateFormat, myNewDateFormat);
-	
+
+				let myTempCard = new cardbookCardParser();
+				cardbookUtils.cloneCard(myCard, myTempCard);
+				if (cardbookUtils.convertVCard(myTempCard, myTargetName, myTargetVersion, wdw_addressbooksEdit.initialDateFormat, myNewDateFormat, myTargetABType, myTargetABType)) {
 					cardbookRepository.saveCard(myCard, myTempCard, "cardbook.cardAddedDirect");
 				}
 			}

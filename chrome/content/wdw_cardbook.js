@@ -192,10 +192,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		clearCard: function () {
 			cardbookUtils.clearCard();
-			for (var i in cardbookRepository.multilineFields) {
-				let myType = cardbookRepository.multilineFields[i];
-				cardbookElementTools.deleteRowsAllTypes(myType);
-			}
+			cardbookElementTools.deleteRowsAllTypes();
 			document.getElementById('categoriesclassicalTextBox').value = "";
 			document.getElementById('categoriesmodernTextBox').value = "";
 			cardbookUtils.adjustFields();
@@ -210,11 +207,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			document.getElementById('categories' + panesView + 'TextBox').value = cardbookUtils.formatCategories(aCard.categories);
 			document.getElementById('categories' + panesView + 'TextBox').setAttribute('readonly', 'true');
 			document.getElementById('categories' + panesView + 'TextBox').setAttribute('rows', aCard.categories.length);
-			document.getElementById('note' + panesView + 'TextBox').value = aCard.note;
-			document.getElementById('note' + panesView + 'TextBox').setAttribute('readonly', 'true');
-			var re = /[\n\u0085\u2028\u2029]|\r\n?/;
-			var noteArray = aCard.note.split(re);
-			document.getElementById('note' + panesView + 'TextBox').setAttribute('rows', noteArray.length);
 			cardbookUtils.adjustFields();
 		},
 		
@@ -487,11 +479,18 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var askUser = false;
 				var dataLength = listOfSelectedCard.length;
 				for (var i = 0; i < dataLength; i++) {
-					listOfFileToRewrite.push(listOfSelectedCard[i].dirPrefId);
+					var myCard = myCard;
+					listOfFileToRewrite.push(myCard.dirPrefId);
+					var myTargetType = cardbookPreferences.getType(myCard.dirPrefId);
+					var myTargetVCardVersion = cardbookPreferences.getVCardVersion(myCard.dirPrefId);
+					var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
+					var myTargetDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId);
 					if (i == dataLength - 1) {
-						cardbookSynchronization.importCard(listOfSelectedCard[i], listOfSelectedCard[i].dirPrefId, askUser, "cardbook.cardAddedDirect");
+						cardbookSynchronization.importCard(myCard, myCard.dirPrefId, askUser, myTargetVCardVersion, mySourceDateFormat, myTargetDateFormat,
+															"", myTargetType, "cardbook.cardAddedDirect");
 					} else {
-						cardbookSynchronization.importCard(listOfSelectedCard[i], listOfSelectedCard[i].dirPrefId, askUser);
+						cardbookSynchronization.importCard(myCard, myCard.dirPrefId, askUser, myTargetVCardVersion, mySourceDateFormat, myTargetDateFormat,
+															"", myTargetType);
 					}
 				}
 				cardbookRepository.reWriteFiles(listOfFileToRewrite);
@@ -866,6 +865,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
                     	var myDirPrefIdType = cardbookPreferences.getType(myDirPrefId);
                     	var myDirPrefIdEnabled = cardbookPreferences.getEnabled(myDirPrefId);
                     	var myDirPrefIdReadOnly = cardbookPreferences.getReadOnly(myDirPrefId);
+	var myDirPrefIdVCardVersion = cardbookPreferences.getVCardVersion(myDirPrefId);
+	var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId);
                     	var myCreatedEvent = "";
                     	var myDeletedEvent = "";
 
@@ -898,6 +899,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
                     							} else {
                     								var askUser = true;
                     							}
+							var mySourceType = cardbookPreferences.getType(myCard.dirPrefId);
+							var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId);
                     							// performance reason
                     							// update the UI only at the end
                     							if (i == dataLength - 1) {
@@ -905,7 +908,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
                     								myDeletedEvent = "cardbook.cardRemovedIndirect";
                     							}
                     							Services.tm.currentThread.dispatch({ run: function() {
-                    								cardbookSynchronization.importCard(myCard, myTarget, askUser, myCreatedEvent);
+                    								cardbookSynchronization.importCard(myCard, myTarget, askUser, myDirPrefIdVCardVersion, mySourceDateFormat, myDirPrefIdDateFormat,
+																	mySourceType, myDirPrefIdType, myCreatedEvent);
                     								if (myDirPrefId != myCard.dirPrefId) {
                     									if (wdw_cardbook.cutAndPaste != "") {
                     										cardbookRepository.deleteCards([myCard], myDeletedEvent);
@@ -1530,6 +1534,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 
 			var myDirPrefId = cardbookUtils.getAccountId(myTarget);
+			var myDirPrefIdType = cardbookPreferences.getType(myDirPrefId);
+			var myDirPrefIdVCardVersion = cardbookPreferences.getVCardVersion(myDirPrefId);
+			var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId);
 			var myCreatedEvent = "";
 			var myDeletedEvent = "";
 			cardbookRepository.importConflictChoicePersist = false;
@@ -1553,6 +1560,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						} else {
 							var askUser = true;
 						}
+						var mySourceType = cardbookPreferences.getType(myCard.dirPrefId);
+						var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId);
 						// performance reason
 						// update the UI only at the end
 						if (i == aEvent.dataTransfer.mozItemCount - 1) {
@@ -1560,7 +1569,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							myDeletedEvent = "cardbook.cardRemovedIndirect";
 						}
 						Services.tm.currentThread.dispatch({ run: function() {
-							cardbookSynchronization.importCard(myCard, myTarget, askUser, myCreatedEvent);
+							cardbookSynchronization.importCard(myCard, myTarget, askUser, myDirPrefIdVCardVersion, mySourceDateFormat, myDirPrefIdDateFormat,
+																mySourceType, myDirPrefIdType, myCreatedEvent);
 							if (myDirPrefId != myCard.dirPrefId) {
 								if (!aEvent.ctrlKey) {
 									cardbookRepository.deleteCards([myCard], myDeletedEvent);

@@ -1,0 +1,4 @@
+.cardbookCalendarButtonClass {
+	list-style-image: url("chrome://cardbook/skin/lightning-icon.svg");
+	-moz-image-region: auto;
+}

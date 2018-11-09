@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Datumtekstnotatie:">
 <!ENTITY dateDisplayedFormatAccesskey "k">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Rubriek „Voorkeur”">
 <!ENTITY usePreferenceValueLabel "Gebruik voorkeurswaarde (uitsluitend voor vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "k">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Let op: geboortedata worden uitsluitend in CardBook adresboeken gezocht. Datumformaten zijn instelbaar per adresboek.">
 <!ENTITY addressBooksGroupboxLabel "Adresboeken">
 <!ENTITY calendarsGroupboxLabel "Agenda's">
-<!ENTITY searchGroupboxLabel "Zoeken">
-<!ENTITY searchInNoteLabel "Zoek bijzondere gebeurtenissen in de rubriek Notities">
-<!ENTITY searchInNoteTooltip1 "Regels toevoegen in het Notitie-veld (Scheidingsteken : en datumformaat zoals ingesteld in adresboek) :">
-<!ENTITY searchInNoteTooltip2 "Gebeurtenis:Beschrijving:2006-12-24">
-<!ENTITY searchInNoteAccesskey "Z">
 
 <!ENTITY remindersTabLabel "Verjaardagsherinneringen">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Verjaardagsherinneringen via popup-scherm">

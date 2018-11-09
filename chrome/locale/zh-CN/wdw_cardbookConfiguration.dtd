@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "日期文本格式:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "字段 PREF">
 <!ENTITY usePreferenceValueLabel "使用偏好值 (仅适用于 vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "周年纪念日仅在 CardBook 通讯录中搜索周年纪念日期格式在通讯录属性中设置">
 <!ENTITY addressBooksGroupboxLabel "通讯录">
 <!ENTITY calendarsGroupboxLabel "日历">
-<!ENTITY searchGroupboxLabel "搜索">
-<!ENTITY searchInNoteLabel "为事件周年纪念日搜索备注字段">
-<!ENTITY searchInNoteTooltip1 "在备注字段中添加这些行（分隔符应为 : 且日期格式应为通讯录定义的日期格式）:">
-<!ENTITY searchInNoteTooltip2 "事件:描述:2006-12-24">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "提醒">
 <!ENTITY remindViaPopupWindowGroupboxLabel "使用弹窗提醒">

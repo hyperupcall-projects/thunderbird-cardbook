@@ -1,21 +1,21 @@
 if ("undefined" == typeof(cardbookNotifications)) {
 	var cardbookNotifications = {
 		
-		setNotification: function(aNotificationBoxId, aReasonCode, aValue, aPriority) {
+		setNotification: function(aNotificationBoxId, aReasonCode, aValueArray, aPriority) {
 			var notificationBox = document.getElementById(aNotificationBoxId);
 			if (aReasonCode == "OK") {
 				notificationBox.removeAllNotifications();
 			} else {
 				var aNotificationCode = aReasonCode;
-				if (aValue) {
-					aNotificationCode = aNotificationCode + aValue;
+				if (aValueArray && aValueArray.length > 0) {
+					aNotificationCode = aNotificationCode + aValueArray.join(" ");
 				}
 				var existingBox = notificationBox.getNotificationWithValue(aNotificationCode);
 				if (!existingBox) {
 					notificationBox.removeAllNotifications();
 					var strBundle = document.getElementById("cardbook-strings");
-					if (aValue && aValue != "") {
-						var myReason = strBundle.getFormattedString(aReasonCode, [aValue]);
+					if (aValueArray && aValueArray.length > 0) {
+						var myReason = strBundle.getFormattedString(aReasonCode, aValueArray);
 					} else {
 						var myReason = strBundle.getString(aReasonCode);
 					}

@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "날짜 텍스트 형식:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "필드 환경 설정">
 <!ENTITY usePreferenceValueLabel "기본 설정 값 사용 (가상 카드 전용 4점0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "기념일은 연락처 주소록에서만 검색됩니다. 기념일 날짜 형식은 주소록 속성에 설정됩니다.">
 <!ENTITY addressBooksGroupboxLabel "주소록">
 <!ENTITY calendarsGroupboxLabel "달력">
-<!ENTITY searchGroupboxLabel "검색">
-<!ENTITY searchInNoteLabel "이벤트 기념일을위한 노트 필드 검색 ">
-<!ENTITY searchInNoteTooltip1 "이 줄을 메모 필드에 추가하십시오 (구분 기호는 : 여야하며 날짜 형식은 주소록에 정의 된 형식이어야합니다):">
-<!ENTITY searchInNoteTooltip2 "행사:기술:년년년년.월월.일일">
-<!ENTITY searchInNoteAccesskey "S">
 
 <!ENTITY remindersTabLabel "알림">
 <!ENTITY remindViaPopupWindowGroupboxLabel "팝업 창을 통해 알림">

@@ -2281,6 +2281,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			params["aPrefIdType"] = cardbookPreferences.getType(myDirPrefId);
 			params["aPrefIdName"] = cardbookPreferences.getName(myDirPrefId);
 			params["aPrefIdUrl"] = cardbookPreferences.getUrl(myDirPrefId);
+			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(myDirPrefId);
+			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId);
 			params["aSource"] = aSource;
 			cardbookSynchronization.getFileDataAsync(aFile.path, cardbookSynchronization.loadFileAsync, params);
 		},
@@ -2330,12 +2332,15 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 												cardbookRepository.addCardToRepository(myCard, aParams.aMode);
 											}
 										} else {
+											var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
 											// performance reason
 											// update the UI only at the end
 											if (i == fileContentArrayLength - 1) {
-												cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aSource);
+												cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+																					"", aParams.aPrefIdType, aParams.aSource);
 											} else {
-												cardbookSynchronization.importCard(myCard, aParams.aTarget, true);
+												cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+																					"", aParams.aPrefIdType);
 											}
 										}
 										cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;
@@ -2390,6 +2395,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			params["aPrefIdType"] = cardbookPreferences.getType(myDirPrefId);
 			params["aPrefIdName"] = cardbookPreferences.getName(myDirPrefId);
 			params["aPrefIdUrl"] = cardbookPreferences.getUrl(myDirPrefId);
+			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(myDirPrefId);
+			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId);
 			params["aSource"] = aSource;
 			cardbookSynchronization.getFileDataAsync(aFile.path, cardbookSynchronization.loadCSVFileAsync, params);
 		},
@@ -2448,12 +2455,15 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								}
 								continue;
 							}
+							var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
 							// performance reason
 							// update the UI only at the end
 							if (i == fileContentArrayLength - 1) {
-								cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aSource);
+								cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+																		"", aParams.aPrefIdType, aParams.aSource);
 							} else {
-								cardbookSynchronization.importCard(myCard, aParams.aTarget, true);
+								cardbookSynchronization.importCard(myCard, aParams.aTarget, trueaParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+																		"", aParams.aPrefIdType);
 							}
 							myCard = null;
 							cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;
@@ -2473,12 +2483,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
-		importCard: function (aCard, aTarget, aAskUser, aSource) {
+		importCard: function (aCard, aTarget, aAskUser, aTargetVersion, aDateFormatSource, aDateFormatTarget, aABTypeSource, aABTypeTarget, aSource) {
 			try {
 				var myTargetPrefId = cardbookUtils.getAccountId(aTarget);
-				var myTargetPrefIdType = cardbookPreferences.getType(myTargetPrefId);
 				var myTargetPrefIdName = cardbookPreferences.getName(myTargetPrefId);
-				var myTargetPrefIdUrl = cardbookPreferences.getUrl(myTargetPrefId);
 
 				var aNewCard = new cardbookCardParser();
 				var myNullCard = new cardbookCardParser();
@@ -2486,14 +2494,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				aNewCard.dirPrefId = myTargetPrefId;
 
 				// conversion ?
-				let myVersion = cardbookPreferences.getVCardVersion(myTargetPrefId);
-				let myDateFormatSource = cardbookRepository.getDateFormat(aCard.dirPrefId);
-				let myDateFormatTarget = cardbookRepository.getDateFormat(myTargetPrefId);
-				if ((aNewCard.version != myVersion) || (myDateFormatSource != myDateFormatTarget)) {
-					cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, myVersion, myDateFormatSource, myDateFormatTarget);
+				if (cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, aTargetVersion, aDateFormatSource, aDateFormatTarget, aABTypeSource, aABTypeTarget)) {
 					cardbookRepository.writePossibleCustomFields();
 				}
-				
+
 				var mySepPosition = aTarget.indexOf("::",0);
 				if (mySepPosition != -1) {
 					var myCategory = aTarget.substr(mySepPosition+2,aTarget.length);

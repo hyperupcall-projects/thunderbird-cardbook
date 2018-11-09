@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "S">
 <!ENTITY dateDisplayedFormatLabel "Datos formatas:">
 <!ENTITY dateDisplayedFormatAccesskey "D">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Laukas „PREF“">
 <!ENTITY usePreferenceValueLabel "Naudoti parinkties reikšmę (tik „vCard 4.0“)">
 <!ENTITY usePreferenceValueAccesskey "r">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Jubiliejai ieškom tik „Kontaktų“ adresų knygose. Jubiliejaus datos formos yra nustatytos adresų knygos parinktyse.">
 <!ENTITY addressBooksGroupboxLabel "Adresų knygos">
 <!ENTITY calendarsGroupboxLabel "Kalendoriai">
-<!ENTITY searchGroupboxLabel "Ieškoti">
-<!ENTITY searchInNoteLabel "Padaryti paiešką Užrašų lauke dėl įvykių sukakčių">
-<!ENTITY searchInNoteTooltip1 "Pridėti šias eilutes Pastabų lauke (skirtukas turėtų būti : ir datos formatas turėtų būti tas, kuris nurodytas adresų knygelėje) :">
-<!ENTITY searchInNoteTooltip2 "Įvykis:Apibūdinimas:2006-12-24">
-<!ENTITY searchInNoteAccesskey "A">
 
 <!ENTITY remindersTabLabel "Priminimai">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Priminti per iššokantį langelį">

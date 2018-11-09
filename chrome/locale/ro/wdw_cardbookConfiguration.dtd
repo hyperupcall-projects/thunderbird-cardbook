@@ -110,6 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Formatul datei:">
 <!ENTITY dateDisplayedFormatAccesskey "F">
+<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Preferința câmpului">
 <!ENTITY usePreferenceValueLabel "Utilizați o valoare de preferință (numai pentru vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -250,11 +253,6 @@
 <!ENTITY birthdayListWarn "Aniversările sunt căutate doar în agendele CardBook. Formatele pentru datele aniversare sunt configurate în proprietățile agendei.">
 <!ENTITY addressBooksGroupboxLabel "Agende">
 <!ENTITY calendarsGroupboxLabel "Calendare">
-<!ENTITY searchGroupboxLabel "Căutare">
-<!ENTITY searchInNoteLabel "Căută aniversările evenimentului în câmpul de Notițe">
-<!ENTITY searchInNoteTooltip1 "Adăugă astfel de linii în câmpul Notițe (separatorul ar trebui să fie : și formatul datei ar trebui să fie cel definit pentru agengă) :">
-<!ENTITY searchInNoteTooltip2 "Eveniment:Descriere:2006-12-24">
-<!ENTITY searchInNoteAccesskey "C">
 
 <!ENTITY remindersTabLabel "Mementouri">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Reamintire prin fereastră pop-up">
