@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "l">
 <!ENTITY dateDisplayedFormatLabel "Datoformat:">
 <!ENTITY dateDisplayedFormatAccesskey "o">
-<!ENTITY defaultRegionLabel "??Default Region:??">
-<!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
+<!ENTITY defaultRegionLabel "Standardregion:">
+<!ENTITY defaultRegionAccesskey "R">
+<!ENTITY defaultRegionTooltip "Denne region vil være standard for adresser da den vil blive brugt til at formatere telefonnumrene.">
 <!ENTITY preferenceGroupboxLabel "PREF-felt">
 <!ENTITY usePreferenceValueLabel "Brug en foretrukken værdi (kun for vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "f">
