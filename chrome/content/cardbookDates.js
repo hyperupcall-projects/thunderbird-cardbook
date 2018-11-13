@@ -40,6 +40,24 @@ if ("undefined" == typeof(cardbookDates)) {
 			}
 		},
 
+		getDateTimeForCompare: function (aCard, aField) {
+			try {
+				if (aCard[aField] == "") {
+					return new Date(Date.UTC('666', '6', '6'));
+				} else {
+					var myDate = new Date(Date.parse(aCard[aField]));
+					if (isNaN(myDate)) {
+						return new Date(Date.UTC('666', '6', '6'));
+					} else {
+						return myDate;
+					}
+				}
+			}
+			catch (e) {
+				return new Date(Date.UTC('666', '6', '6'));
+			}
+		},
+
 		getFormattedDateForCard: function (aCard, aField) {
 			try {
 				if (aCard[aField] == "") {
@@ -47,6 +65,26 @@ if ("undefined" == typeof(cardbookDates)) {
 				} else {
 					var dateFormat = cardbookPreferences.getDateFormat(aCard.dirPrefId);
 					return cardbookDates.getFormattedDateForDateString(aCard[aField], dateFormat, cardbookRepository.dateDisplayedFormat);
+				}
+			}
+			catch (e) {
+				return aCard[aField];
+			}
+		},
+
+		getFormattedDateTimeForCard: function (aCard, aField) {
+			try {
+				var myField = aCard[aField];
+				if (myField == "") {
+					return "";
+				} else {
+					// the mozilla parser does not parse 20180904T161908Z
+					if (aCard.version == "4.0" && myField.length == 16) {
+						var myField = myField.slice(0,4) + "-" + myField.slice(4,6) + "-" + myField.slice(6,11) + ":" + myField.slice(11,13) + ":" + myField.slice(13,16);
+						return cardbookDates.getFormattedDateTimeForDateTimeString(myField, cardbookRepository.dateDisplayedFormat);
+					} else {
+						return cardbookDates.getFormattedDateTimeForDateTimeString(myField, cardbookRepository.dateDisplayedFormat);
+					}
 				}
 			}
 			catch (e) {
@@ -111,6 +149,43 @@ if ("undefined" == typeof(cardbookDates)) {
 			}
 			catch (e) {
 				return aDateString;
+			}
+		},
+
+		getFormattedDateTimeForDateTimeString: function (aDateTimeString, aTargetDateFormat) {
+			try {
+				var myDate = new Date(Date.parse(aDateTimeString));
+				if (isNaN(myDate)) {
+					return aDateTimeString;
+				} else {
+					if (Services.vc.compare(Services.appinfo.version, "57") >= 0) {
+						if (Services.vc.compare(Services.appinfo.version, "59") >= 0) {
+							if (aTargetDateFormat == "0") {
+								var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
+							} else {
+								var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
+							}
+							return formatter.format(myDate);
+						} else {
+							if (aTargetDateFormat == "0") {
+								var formatter = Services.intl.createDateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
+							} else {
+								var formatter = Services.intl.createDateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
+							}
+							return formatter.format(myDate);
+						}
+					} else {
+						var myDateService = Components.classes["@mozilla.org/intl/scriptabledateformat;1"].getService(Components.interfaces.nsIScriptableDateFormat);
+						if (aTargetDateFormat == "0") {
+							return myDateService.FormatDate("", Components.interfaces.nsIScriptableDateFormat.dateFormatLong, myDate.getUTCFullYear(), myDate.getUTCMonth() + 1, myDate.getUTCDate());
+						} else {
+							return myDateService.FormatDate("", Components.interfaces.nsIScriptableDateFormat.dateFormatShort, myDate.getUTCFullYear(), myDate.getUTCMonth() + 1, myDate.getUTCDate());
+						}
+					}
+				}
+			}
+			catch (e) {
+				return aDateTimeString;
 			}
 		},
 

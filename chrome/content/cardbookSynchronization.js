@@ -1907,11 +1907,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			return params.exceptionAdded;
 		},
 
-		setPeriodicSyncControl: function () {
-			var nIntervId = setInterval(cardbookSynchronization.setPeriodicSync, 1000);
-		},
-
-		setPeriodicSync: function () {
+		setPeriodicSyncs: function () {
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
 				if (cardbookRepository.cardbookAccounts[i][5] && cardbookUtils.isMyAccountRemote(cardbookRepository.cardbookAccounts[i][6])) {
 					var dirPrefId = cardbookRepository.cardbookAccounts[i][4];
@@ -1943,11 +1939,13 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 		
 		addPeriodicSync: function(aDirPrefId, aDirPrefName, aAutoSyncInterval) {
-			var autoSyncIntervalMs = aAutoSyncInterval * 60 * 1000;
-			cardbookRepository.autoSyncId[aDirPrefId] = setInterval(cardbookSynchronization.runPeriodicSync, autoSyncIntervalMs, aDirPrefId, aDirPrefName);
-			cardbookRepository.autoSync[aDirPrefId] = true;
-			cardbookRepository.autoSyncInterval[aDirPrefId] = aAutoSyncInterval;
-			cardbookUtils.formatStringForOutput("periodicSyncSetting", [aDirPrefName, autoSyncIntervalMs, cardbookRepository.autoSyncId[aDirPrefId]]);
+			if (!(cardbookRepository.autoSyncId[aDirPrefId] != null && cardbookRepository.autoSyncId[aDirPrefId] !== undefined && cardbookRepository.autoSyncId[aDirPrefId] != "")) {
+				var autoSyncIntervalMs = aAutoSyncInterval * 60 * 1000;
+				cardbookRepository.autoSyncId[aDirPrefId] = setInterval(cardbookSynchronization.runPeriodicSync, autoSyncIntervalMs, aDirPrefId, aDirPrefName);
+				cardbookRepository.autoSync[aDirPrefId] = true;
+				cardbookRepository.autoSyncInterval[aDirPrefId] = aAutoSyncInterval;
+				cardbookUtils.formatStringForOutput("periodicSyncSetting", [aDirPrefName, autoSyncIntervalMs, cardbookRepository.autoSyncId[aDirPrefId]]);
+			}
 		},
 		
 		runPeriodicSync: function (aDirPrefId, aDirPrefName) {
@@ -2215,7 +2213,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			for (let i = 0; i < result.length; i++) {
 				cardbookSynchronization.loadAccount(result[i], initialSync, true, myMode);
 			}
-			cardbookSynchronization.setPeriodicSyncControl();
+			cardbookSynchronization.setPeriodicSyncs();
 		},
 
 		loadAccount: function (aDirPrefId, aSync, aAddAccount, aMode) {

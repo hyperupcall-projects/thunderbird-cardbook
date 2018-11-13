@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Datumtekstnotatie:">
 <!ENTITY dateDisplayedFormatAccesskey "k">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Default regio">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
+<!ENTITY defaultRegionTooltip "Default regio voor adres- en telefoonnummer-formaten">
 <!ENTITY preferenceGroupboxLabel "Rubriek „Voorkeur”">
 <!ENTITY usePreferenceValueLabel "Gebruik voorkeurswaarde (uitsluitend voor vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "k">

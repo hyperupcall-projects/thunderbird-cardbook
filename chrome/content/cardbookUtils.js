@@ -275,7 +275,8 @@ if ("undefined" == typeof(cardbookUtils)) {
 			function compare5(a, b) { return collator.compareString(0, cardbookUtils.getCardValueByField(a, aIndex, false), cardbookUtils.getCardValueByField(b, aIndex, false))*aInvert; };
 			function compare6(a, b) { return collator.compareString(0, cardbookRepository.cardbookGenderLookup[a.gender], cardbookRepository.cardbookGenderLookup[b.gender])*aInvert; };
 			function compare7(a, b) { return (cardbookDates.getDateForCompare(a, aIndex)*aInvert > cardbookDates.getDateForCompare(b, aIndex)*aInvert); };
-			function compare8(a, b) { return (cardbookUtils.getCardValueByField(a, aIndex, false) - cardbookUtils.getCardValueByField(b, aIndex, false))*aInvert; };
+			function compare8(a, b) { return (cardbookDates.getDateTimeForCompare(a, aIndex)*aInvert > cardbookDates.getDateTimeForCompare(b, aIndex)*aInvert); };
+			function compare9(a, b) { return (cardbookUtils.getCardValueByField(a, aIndex, false) - cardbookUtils.getCardValueByField(b, aIndex, false))*aInvert; };
 			if (aIndex != -1) {
 				if (aIndex == "name") {
 					return aArray.sort(compare3);
@@ -285,10 +286,12 @@ if ("undefined" == typeof(cardbookUtils)) {
 					return aArray.sort(compare6);
 				} else if (aIndex == "bday" || aIndex == "anniversary" || aIndex == "deathdate") {
 					return aArray.sort(compare7);
+				} else if (aIndex == "rev") {
+					return aArray.sort(compare8);
 				} else if (aIndex.startsWith("X-") || aIndex == "ABName") {
 					return aArray.sort(compare5);
 				} else if (aIndex == "age") {
-					return aArray.sort(compare8);
+					return aArray.sort(compare9);
 				} else {
 					return aArray.sort(compare5);
 				}
@@ -926,7 +929,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 		displayCard: function (aCard, aReadOnly, aFollowLink) {
 			var fieldArray = [ "fn", "lastname", "firstname", "othername", "prefixname", "suffixname", "nickname",
 								"birthplace", "deathplace", "mailer", "geo", "sortstring",
-								"class1", "tz", "agent", "key", "prodid", "uid", "version", "dirPrefId", "cardurl", "rev", "etag" ];
+								"class1", "tz", "agent", "key", "prodid", "uid", "version", "dirPrefId", "cardurl", "etag" ];
 			for (var i = 0; i < fieldArray.length; i++) {
 				if (document.getElementById(fieldArray[i] + 'TextBox') && aCard[fieldArray[i]]) {
 					document.getElementById(fieldArray[i] + 'TextBox').value = aCard[fieldArray[i]];
@@ -942,6 +945,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 				if (document.getElementById(fieldArray[i] + 'TextBox') && aCard[fieldArray[i]]) {
 					if (aReadOnly) {
 						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getFormattedDateForCard(aCard, fieldArray[i]);
+						document.getElementById(fieldArray[i] + 'TextBox').setAttribute('readonly', 'true');
+					} else {
+						document.getElementById(fieldArray[i] + 'TextBox').value = aCard[fieldArray[i]];
+						document.getElementById(fieldArray[i] + 'TextBox').removeAttribute('readonly');
+					}
+				}
+			}
+			var fieldArray = [ "rev" ];
+			for (var i = 0; i < fieldArray.length; i++) {
+				if (document.getElementById(fieldArray[i] + 'TextBox') && aCard[fieldArray[i]]) {
+					if (aReadOnly) {
+						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getFormattedDateTimeForCard(aCard, fieldArray[i]);
 						document.getElementById(fieldArray[i] + 'TextBox').setAttribute('readonly', 'true');
 					} else {
 						document.getElementById(fieldArray[i] + 'TextBox').value = aCard[fieldArray[i]];
@@ -1200,30 +1215,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 		setCalculatedFields: function(aCard) {
 			cardbookUtils.setCalculatedFieldsWithoutRev(aCard);
 			cardbookUtils.updateRev(aCard);
-		},
-
-		addEventstoCard: function(aCard, aEventsArray, aABType, aPGNextNumber) {
-			var myEventsArray = [];
-			if (aABType == "GOOGLE" || aABType == "APPLE") {
-				for (var i = 0; i < aEventsArray.length; i++) {
-					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE:" + aEventsArray[i][0]);
-					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABLABEL:" + aEventsArray[i][1]);
-					aPGNextNumber++;
-				}
-				aCard.others = myEventsArray.concat(aCard.others);
-			} else {
-				var myNoteArray = aCard.note.split("\n");
-				while (myNoteArray[0] == "") {
-					myNoteArray.shift();
-				}
-				var strBundle = document.getElementById("cardbook-strings");
-				var eventInNoteEventPrefix = strBundle.getString("eventInNoteEventPrefix");
-				for (var i = 0; i < aEventsArray.length; i++) {
-					myEventsArray.push(eventInNoteEventPrefix + ":" + aEventsArray[i][1] + ":" + aEventsArray[i][0]);
-				}
-				myEventsArray.push("");
-				aCard.note = myEventsArray.concat(myNoteArray).join("\n");
-			}
 		},
 
 		convertVCard: function (aCard, aTargetName, aTargetVersion, aDateFormatSource, aDateFormatTarget, aABTypeSource, aABTypeTarget) {
@@ -1576,71 +1567,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return false;
 		},
 
-		getCardEvents: function(aCardNoteArray, aCardOthers) {
-			var myResult = [];
-			var myRemainingNote = [];
-			var myRemainingOthers = [];
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var eventInNoteEventPrefix = strBundle.GetStringFromName("eventInNoteEventPrefix");
-			var typesList = [ "Birthday" , eventInNoteEventPrefix ];
-			for (var i = 0; i < aCardNoteArray.length; i++) {
-				var found = false;
-				for (var j in typesList) {
-					var myType = typesList[j];
-					// compatibility when not localized
-					var EmptyParamRegExp1 = new RegExp("^" + myType + ":([^:]*):([^:]*)([:]*)(.*)", "ig");
-					if (aCardNoteArray[i].replace(EmptyParamRegExp1, "$1") != aCardNoteArray[i]) {
-						var lNotesName = aCardNoteArray[i].replace(EmptyParamRegExp1, "$1").replace(/^\s+|\s+$/g,"");
-						if (aCardNoteArray[i].replace(EmptyParamRegExp1, "$2") != aCardNoteArray[i]) {
-							var lNotesDateFound = aCardNoteArray[i].replace(EmptyParamRegExp1, "$2").replace(/^\s+|\s+$/g,"");
-							myResult.push([lNotesDateFound, lNotesName]);
-							found = true;
-							break;
-						}
-					}
-				}
-				if (!found) {
-					myRemainingNote.push(aCardNoteArray[i]);
-				}
-			}
-			while (myRemainingNote[0] == "") {
-				myRemainingNote.shift();
-			}
-			var myPGToBeParsed = {};
-			for (var i = 0; i < aCardOthers.length; i++) {
-				var localDelim1 = aCardOthers[i].indexOf(":",0);
-				if (localDelim1 >= 0) {
-					var vCardDataArrayHeader = aCardOthers[i].substr(0, localDelim1).trim();
-					var vCardDataArrayTrailer = aCardOthers[i].substr(localDelim1+1, aCardOthers[i].length).trim();
-					if (vCardDataArrayHeader.endsWith(".X-ABDATE")) {
-						var myPGName = vCardDataArrayHeader.replace(".X-ABDATE", "").toUpperCase();
-						if (!(myPGToBeParsed[myPGName] != null && myPGToBeParsed[myPGName] !== undefined && myPGToBeParsed[myPGName] != "")) {
-							myPGToBeParsed[myPGName] = ["", ""];
-						}
-						myPGToBeParsed[myPGName][0] = vCardDataArrayTrailer;
-					} else if (vCardDataArrayHeader.endsWith(".X-ABLABEL")) {
-						var myPGName = vCardDataArrayHeader.replace(".X-ABLABEL", "").toUpperCase();
-						if (!(myPGToBeParsed[myPGName] != null && myPGToBeParsed[myPGName] !== undefined && myPGToBeParsed[myPGName] != "")) {
-							myPGToBeParsed[myPGName] = ["", ""];
-						}
-						myPGToBeParsed[myPGName][1] = vCardDataArrayTrailer;
-					} else {
-						myRemainingOthers.push(aCardOthers[i]);
-					}
-				}
-			}
-			for (var i in myPGToBeParsed) {
-				if (myPGToBeParsed[i][0] != "" && myPGToBeParsed[i][1] != "") {
-					myResult.push([myPGToBeParsed[i][0], myPGToBeParsed[i][1]]);
-				} else if (myPGToBeParsed[i][0] != "") {
-					myRemainingOthers.push(i + ".X-ABLABEL:" + myPGToBeParsed[i][1]);
-				} else if (myPGToBeParsed[i][1] != "") {
-					myRemainingOthers.push(i + ".X-ABDATE:" + myPGToBeParsed[i][0]);
-				}
-			}
-			return {result: myResult, remainingNote: myRemainingNote, remainingOthers: myRemainingOthers};
-		},
-
 		getPrefValueFromTypes: function(aArray, aVersion) {
 			if (aVersion == "3.0") {
 				return "";
@@ -1706,6 +1632,128 @@ if ("undefined" == typeof(cardbookUtils)) {
 				}
 			}
 			return result.join(",");
+		},
+
+		addEventstoCard: function(aCard, aEventsArray, aABType, aPGNextNumber) {
+			var myEventsArray = [];
+			if (aABType == "GOOGLE" || aABType == "APPLE") {
+				for (var i = 0; i < aEventsArray.length; i++) {
+					if (aEventsArray[i][2]) {
+						myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE;TYPE=PREF:" + aEventsArray[i][0]);
+					} else {
+						myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE:" + aEventsArray[i][0]);
+					}
+					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABLABEL:" + aEventsArray[i][1]);
+					aPGNextNumber++;
+				}
+				aCard.others = myEventsArray.concat(aCard.others);
+			} else {
+				var myNoteArray = aCard.note.split("\n");
+				while (myNoteArray[0] == "") {
+					myNoteArray.shift();
+				}
+				var strBundle = document.getElementById("cardbook-strings");
+				var eventInNoteEventPrefix = strBundle.getString("eventInNoteEventPrefix");
+				for (var i = 0; i < aEventsArray.length; i++) {
+					if (aEventsArray[i][2]) {
+						myEventsArray.push(eventInNoteEventPrefix + ":" + aEventsArray[i][1] + ":" + aEventsArray[i][0] + ":PREF");
+					} else {
+						myEventsArray.push(eventInNoteEventPrefix + ":" + aEventsArray[i][1] + ":" + aEventsArray[i][0]);
+					}
+				}
+				myEventsArray.push("");
+				aCard.note = myEventsArray.concat(myNoteArray).join("\n");
+			}
+		},
+
+		getCardEvents: function(aCardNoteArray, aCardOthers) {
+			var myResult = [];
+			var myRemainingNote = [];
+			var myRemainingOthers = [];
+			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
+			var eventInNoteEventPrefix = strBundle.GetStringFromName("eventInNoteEventPrefix");
+			var typesList = [ "Birthday" , eventInNoteEventPrefix ];
+			for (var i = 0; i < aCardNoteArray.length; i++) {
+				var found = false;
+				for (var j in typesList) {
+					var myType = typesList[j];
+					// compatibility when not localized
+					var EmptyParamRegExp1 = new RegExp("^" + myType + ":([^:]*):(.*)", "ig");
+					if (aCardNoteArray[i].replace(EmptyParamRegExp1, "$1") != aCardNoteArray[i]) {
+						var lNotesName = aCardNoteArray[i].replace(EmptyParamRegExp1, "$1").replace(/^\s+|\s+$/g,"");
+						if (aCardNoteArray[i].replace(EmptyParamRegExp1, "$2") != aCardNoteArray[i]) {
+							var lNotesDateFound = aCardNoteArray[i].replace(EmptyParamRegExp1, "$2").replace(/^\s+|\s+$/g,"");
+							if (lNotesDateFound.endsWith(":PREF")) {
+								myResult.push([lNotesDateFound.replace(":PREF", ""), lNotesName, true]);
+							} else {
+								myResult.push([lNotesDateFound, lNotesName, false]);
+							}
+							found = true;
+							break;
+						}
+					}
+				}
+				if (!found) {
+					myRemainingNote.push(aCardNoteArray[i]);
+				}
+			}
+			while (myRemainingNote[0] == "") {
+				myRemainingNote.shift();
+			}
+			var myPGToBeParsed = {};
+			for (var i = 0; i < aCardOthers.length; i++) {
+				var localDelim1 = aCardOthers[i].indexOf(":",0);
+				if (localDelim1 >= 0) {
+					var vCardDataArrayHeader = aCardOthers[i].substr(0, localDelim1).trim();
+					var vCardDataArrayTrailer = aCardOthers[i].substr(localDelim1+1, aCardOthers[i].length).trim();
+					var localDelim2 = vCardDataArrayHeader.indexOf(";",0);
+					if (localDelim2 >= 0) {
+						var vCardDataArrayHeaderKey = vCardDataArrayHeader.substr(0,localDelim2).toUpperCase();
+						var vCardDataArrayHeaderOption = vCardDataArrayHeader.substr(localDelim2+1,vCardDataArrayHeader.length);
+					} else {
+						var vCardDataArrayHeaderKey = vCardDataArrayHeader.toUpperCase();
+						var vCardDataArrayHeaderOption = "";
+					}
+					if (vCardDataArrayHeaderKey.endsWith(".X-ABDATE")) {
+						var myPGName = vCardDataArrayHeaderKey.replace(".X-ABDATE", "").toUpperCase();
+						if (!(myPGToBeParsed[myPGName] != null && myPGToBeParsed[myPGName] !== undefined && myPGToBeParsed[myPGName] != "")) {
+							myPGToBeParsed[myPGName] = ["", "", false];
+						}
+						myPGToBeParsed[myPGName][0] = vCardDataArrayTrailer;
+						if (cardbookUtils.getPrefBooleanFromTypes([vCardDataArrayHeaderOption])) {
+							myPGToBeParsed[myPGName][2] = true;
+						}
+					} else if (vCardDataArrayHeader.endsWith(".X-ABLABEL")) {
+						var myPGName = vCardDataArrayHeader.replace(".X-ABLABEL", "").toUpperCase();
+						if (!(myPGToBeParsed[myPGName] != null && myPGToBeParsed[myPGName] !== undefined && myPGToBeParsed[myPGName] != "")) {
+							myPGToBeParsed[myPGName] = ["", "", false];
+						}
+						myPGToBeParsed[myPGName][1] = vCardDataArrayTrailer;
+					} else {
+						myRemainingOthers.push(aCardOthers[i]);
+					}
+				} else {
+					myRemainingOthers.push(aCardOthers[i]);
+				}
+			}
+			for (var i in myPGToBeParsed) {
+				if (myPGToBeParsed[i][0] != "" && myPGToBeParsed[i][1] != "") {
+					myResult.push([myPGToBeParsed[i][0], myPGToBeParsed[i][1], myPGToBeParsed[i][2]]);
+				} else if (myPGToBeParsed[i][0] != "") {
+					if (myPGToBeParsed[i][2]) {
+						myRemainingOthers.push(i + ".X-ABLABEL;TYPE=PREF:" + myPGToBeParsed[i][1]);
+					} else {
+						myRemainingOthers.push(i + ".X-ABLABEL:" + myPGToBeParsed[i][1]);
+					}
+				} else if (myPGToBeParsed[i][1] != "") {
+					if (myPGToBeParsed[i][2]) {
+						myRemainingOthers.push(i + ".X-ABDATE;TYPE=PREF:" + myPGToBeParsed[i][0]);
+					} else {
+						myRemainingOthers.push(i + ".X-ABDATE:" + myPGToBeParsed[i][0]);
+					}
+				}
+			}
+			return {result: myResult, remainingNote: myRemainingNote, remainingOthers: myRemainingOthers};
 		},
 
 		getDataForUpdatingFile: function(aList, aMediaConversion) {

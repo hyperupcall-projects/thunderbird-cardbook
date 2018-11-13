@@ -403,10 +403,11 @@ if ("undefined" == typeof(cardbookTypes)) {
 			var myResult = [];
 			while (true) {
 				if (document.getElementById(myType + '_' + i + '_hbox')) {
+					var myPrefButton = document.getElementById(myType + '_' + i + '_PrefImage');
 					var dateResult = document.getElementById(myType + '_' + i + '_valueDateBox').value;
 					var nameResult = document.getElementById(myType + '_' + i + '_valueBox').value;
 					if ((nameResult != "" && dateResult != "") || !aRemoveNull) {
-						myResult.push([dateResult, nameResult]);
+						myResult.push([dateResult, nameResult, myPrefButton.getAttribute('haspref')]);
 					}
 					i++;
 				} else {
@@ -863,6 +864,8 @@ if ("undefined" == typeof(cardbookTypes)) {
 			
 			var aHBox = cardbookElementTools.addHBox(aType, aIndex, aOrigBox);
 
+			var aPrefButton = cardbookElementTools.addPrefStar(aHBox, aType, aIndex, aEventType[2])
+
 			var aCalendarButton = document.createElement('button');
 			aHBox.appendChild(aCalendarButton);
 			aCalendarButton.setAttribute('id', aType + '_' + aIndex + 'CardbookCalendar');
@@ -1090,8 +1093,13 @@ if ("undefined" == typeof(cardbookTypes)) {
 			var aPrefImage = document.createElement('image');
 			aRow.appendChild(aPrefImage);
 			aPrefImage.setAttribute('id', aType + '_' + aIndex + '_PrefImage');
-			aPrefImage.setAttribute('class', 'cardbookNoPrefStarClass');
-			aPrefImage.removeAttribute('haspref');
+			if (aEventType[2]) {
+				aPrefImage.setAttribute('class', 'cardbookPrefStarClass');
+				aPrefImage.setAttribute('haspref', 'true');
+			} else {
+				aPrefImage.setAttribute('class', 'cardbookNoPrefStarClass');
+				aPrefImage.removeAttribute('haspref');
+			}
 
 			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_prefWeightBox', '', {readonly: 'true'});
 			if (aVersion === "4.0") {

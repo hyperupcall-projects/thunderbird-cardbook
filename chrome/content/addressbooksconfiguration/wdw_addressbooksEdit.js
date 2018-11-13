@@ -288,26 +288,24 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 		},
 
 		save: function () {
-			cardbookPreferences.setName(window.arguments[0].dirPrefId, document.getElementById('nameTextBox').value);
-			cardbookPreferences.setColor(window.arguments[0].dirPrefId, document.getElementById('colorInput').value);
-			cardbookPreferences.setVCardVersion(window.arguments[0].dirPrefId, document.getElementById('vCardVersionTextBox').value);
-			cardbookPreferences.setReadOnly(window.arguments[0].dirPrefId, document.getElementById('readonlyCheckBox').checked);
-			cardbookPreferences.setUrnuuid(window.arguments[0].dirPrefId, document.getElementById('urnuuidCheckBox').checked);
-			cardbookPreferences.setAutoSyncEnabled(window.arguments[0].dirPrefId, document.getElementById('autoSyncCheckBox').checked);
-			cardbookPreferences.setAutoSyncInterval(window.arguments[0].dirPrefId, document.getElementById('autoSyncIntervalTextBox').value);
-			cardbookPreferences.setFnFormula(window.arguments[0].dirPrefId, document.getElementById('fnFormulaTextBox').value);
+			var myDirPrefId = window.arguments[0].dirPrefId;
+			cardbookPreferences.setName(myDirPrefId, document.getElementById('nameTextBox').value);
+			cardbookPreferences.setColor(myDirPrefId, document.getElementById('colorInput').value);
+			cardbookPreferences.setVCardVersion(myDirPrefId, document.getElementById('vCardVersionTextBox').value);
+			cardbookPreferences.setReadOnly(myDirPrefId, document.getElementById('readonlyCheckBox').checked);
+			cardbookPreferences.setUrnuuid(myDirPrefId, document.getElementById('urnuuidCheckBox').checked);
+			cardbookPreferences.setAutoSyncEnabled(myDirPrefId, document.getElementById('autoSyncCheckBox').checked);
+			cardbookPreferences.setAutoSyncInterval(myDirPrefId, document.getElementById('autoSyncIntervalTextBox').value);
+			cardbookPreferences.setFnFormula(myDirPrefId, document.getElementById('fnFormulaTextBox').value);
 			
 			if (document.getElementById('autoSyncCheckBox').checked) {
-				if (!(cardbookRepository.autoSyncId[window.arguments[0].dirPrefId] != null && cardbookRepository.autoSyncId[window.arguments[0].dirPrefId] !== undefined && cardbookRepository.autoSyncId[window.arguments[0].dirPrefId] != "")) {
-					cardbookSynchronization.addPeriodicSync(window.arguments[0].dirPrefId, document.getElementById('nameTextBox').value, document.getElementById('autoSyncIntervalTextBox').value);
-				}
+				cardbookSynchronization.removePeriodicSync(myDirPrefId, document.getElementById('nameTextBox').value);
+				cardbookSynchronization.addPeriodicSync(myDirPrefId, document.getElementById('nameTextBox').value, document.getElementById('autoSyncIntervalTextBox').value);
 			} else {
-				if (cardbookRepository.autoSyncId[window.arguments[0].dirPrefId] != null && cardbookRepository.autoSyncId[window.arguments[0].dirPrefId] !== undefined && cardbookRepository.autoSyncId[window.arguments[0].dirPrefId] != "") {
-					cardbookSynchronization.removePeriodicSync(window.arguments[0].dirPrefId, document.getElementById('nameTextBox').value);
-				}
+				cardbookSynchronization.removePeriodicSync(myDirPrefId, document.getElementById('nameTextBox').value);
 			}
 			
-			window.arguments[0].serverCallback("SAVE", window.arguments[0].dirPrefId, document.getElementById('nameTextBox').value,
+			window.arguments[0].serverCallback("SAVE", myDirPrefId, document.getElementById('nameTextBox').value,
 												document.getElementById('readonlyCheckBox').checked);
 			close();
 		},

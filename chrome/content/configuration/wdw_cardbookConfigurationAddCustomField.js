@@ -1,4 +1,11 @@
 if ("undefined" == typeof(wdw_cardbookConfigurationAddCustomField)) {
+	try {
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+	catch(e) {
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+
 	var wdw_cardbookConfigurationAddCustomField = {
 		
 		validateCustomValues: function () {
@@ -17,8 +24,8 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddCustomField)) {
 			} else if (!(myValue.toUpperCase().startsWith("X-"))) {
 				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorX", [myValue]);
 				return false;
-			} else if (myValue.toUpperCase() === "X-THUNDERBIRD-ETAG") {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorETAG", [myValue]);
+			} else if (cardbookRepository.notAllowedCustoms.indexOf(myValue.toUpperCase()) != -1) {
+				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorFIELD", [myValue]);
 				return false;
 			} else if (myValue.includes(":") || myValue.includes(",") || myValue.includes(";") || myValue.includes(".")) {
 				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorCHAR", [myValue]);

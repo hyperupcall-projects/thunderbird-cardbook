@@ -182,6 +182,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					else if (column.id == "bday") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
 					else if (column.id == "anniversary") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
 					else if (column.id == "deathdate") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
+					else if (column.id == "rev") return cardbookDates.getFormattedDateTimeForCard(aCardList[row], column.id);
 					else return cardbookUtils.getCardValueByField(aCardList[row], column.id, false);
 				}
 			}
@@ -335,26 +336,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					wdw_cardbook.currentFirstVisibleRow = myTree.boxObject.getFirstVisibleRow();
 					wdw_cardbook.currentLastVisibleRow = myTree.boxObject.getLastVisibleRow();
 					
-					// collect open container
-					var listOfOpenedContainer = [];			
-					for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-						if (cardbookRepository.cardbookAccounts[i][2] && !cardbookRepository.cardbookAccounts[i][3]) {
-							listOfOpenedContainer.push(cardbookRepository.cardbookAccounts[i][4]);
-						}
-					}
-						
 					cardbookDirTree.visibleData = cardbookDirTreeUtils.filterTree();
-					cardbookDirTree.childData = cardbookRepository.cardbookAccountsCategories;
+					cardbookDirTree.childData = JSON.parse(JSON.stringify(cardbookRepository.cardbookAccountsCategories));
+					cardbookDirTreeUtils.expandVisible();
 					myTree.view = cardbookDirTree;
-						
-					// open opened container
-					for (var i = 0; i < listOfOpenedContainer.length; i++) {
-						var treeIndex = cardbookUtils.getPositionOfAccountId(listOfOpenedContainer[i]);
-						if (treeIndex != -1)  {
-							myTree.view.toggleOpenState(treeIndex);
-							myTree.view.toggleOpenState(treeIndex);
-						}
-					}
 				}
 			}
 			catch (e) {
@@ -1958,7 +1943,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		expandOrContractAddressbook: function (aDirPrefId, aValue) {
-			var myDirPrefIdType = cardbookPreferences.getType(aDirPrefId);
 			cardbookPreferences.setExpanded(aDirPrefId, aValue);
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
 				if (cardbookRepository.cardbookAccounts[i][4] == aDirPrefId) {
@@ -2899,10 +2883,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				} else {
 					if (cardbookRepository.statusInformation.length == 0) {
 						wdw_cardbook.setElementLabel('totalMessageCount', '');
-					} else if (cardbookRepository.statusInformation[cardbookRepository.statusInformation.length - 1][0] == cardbookRepository.statusInformation[cardbookRepository.statusInformation.length - 1][0].substr(0,150)) {
+					} else if (cardbookRepository.statusInformation[cardbookRepository.statusInformation.length - 1][0] == cardbookRepository.statusInformation[cardbookRepository.statusInformation.length - 1][0].substr(0,50)) {
 						wdw_cardbook.setElementLabel('totalMessageCount', cardbookRepository.statusInformation[cardbookRepository.statusInformation.length - 1][0]);
 					} else {
-						wdw_cardbook.setElementLabel('totalMessageCount', cardbookRepository.statusInformation[cardbookRepository.statusInformation.length - 1][0].substr(0,147) + "…");
+						wdw_cardbook.setElementLabel('totalMessageCount', cardbookRepository.statusInformation[cardbookRepository.statusInformation.length - 1][0].substr(0,47) + "…");
 	
 					}
 				}

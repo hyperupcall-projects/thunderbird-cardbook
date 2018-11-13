@@ -1802,8 +1802,8 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				} else if (!(myValue.toUpperCase().startsWith("X-"))) {
 					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorX", [myValue]);
 					returnFlag = false;
-				} else if (myValue.toUpperCase() === "X-THUNDERBIRD-ETAG") {
-					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorETAG", [myValue]);
+				} else if (cardbookRepository.notAllowedCustoms.indexOf(myValue.toUpperCase()) != -1) {
+					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorFIELD", [myValue]);
 					returnFlag = false;
 				} else if (myValue.includes(":") || myValue.includes(",") || myValue.includes(";") || myValue.includes(".")) {
 					cardbookNotifications.setNotification("errorListNotifications", "customFieldsErrorCHAR", [myValue]);

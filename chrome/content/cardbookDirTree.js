@@ -1,8 +1,8 @@
 if ("undefined" == typeof(cardbookDirTree)) {
 	var cardbookDirTree = {
 		
-		childData : cardbookRepository.cardbookAccountsCategories,
-		visibleData : cardbookRepository.cardbookAccounts,
+		visibleData : [],
+		childData : {},
 		
 		treeBox: null,
 		selection: null,
@@ -162,6 +162,23 @@ if ("undefined" == typeof(cardbookDirTreeUtils)) {
 					break;
 			};
 			return cardbookDirTreeUtils.newArray;
+		},
+
+		expandVisible: function() {
+			for (var idx = 0; idx < cardbookDirTree.visibleData.length; idx++) {
+				var item = cardbookDirTree.visibleData[idx];
+				if (!item[1]) continue;
+				if (item[2]) {
+					item[2] = true;
+					var label = cardbookDirTree.visibleData[idx][4];
+					var enabled = cardbookDirTree.visibleData[idx][5];
+					var readonly = cardbookDirTree.visibleData[idx][7];
+					var toinsert = cardbookDirTree.childData[label];
+					for (var i = 0; i < toinsert.length; i++) {
+						cardbookDirTree.visibleData.splice(idx + i + 1, 0, [toinsert[i], false, false, false, label+"::"+toinsert[i], enabled, "CAT", readonly]);
+					}
+				}
+			}
 		}
 	};
 };
