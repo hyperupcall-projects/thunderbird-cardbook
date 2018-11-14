@@ -257,6 +257,7 @@ You are welcomed to contribute to this project by:
 * David Peng ([zh-CN](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/zh-CN)) [立即下载](https://addons.thunderbird.net/zh-CN/addon/cardbook/)
 * [Transvision](https://transvision.mozfr.org/)
 * [KDE Localization](https://l10n.kde.org/dictionary/search-translations.php)
+* [Microsoft International Terminology](https://www.microsoft.com/language)
 
 
 #### Trailblazer
