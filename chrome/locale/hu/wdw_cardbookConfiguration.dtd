@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Dátumszöveg formátuma:">
 <!ENTITY dateDisplayedFormatAccesskey "z">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Alapértelmezett terület:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
+<!ENTITY defaultRegionTooltip "Címek és telefonszámok alapértelmezett területe.">
 <!ENTITY preferenceGroupboxLabel "Preferenciális mező">
 <!ENTITY usePreferenceValueLabel "Használjon preferenciális értéket (csak vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
