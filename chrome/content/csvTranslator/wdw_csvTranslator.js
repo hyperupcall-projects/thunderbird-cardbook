@@ -235,9 +235,8 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 
 		validateImportColumns: function () {
 			if (wdw_csvTranslator.cardbookeditlists.foundColumns.length != wdw_csvTranslator.cardbookeditlists.addedColumns.length) {
-				var strBundle = document.getElementById("cardbook-strings");
-				var confirmTitle = strBundle.getString("confirmTitle");
-				var confirmMsg = strBundle.getString("missingColumnsConfirmMessage");
+				var confirmTitle = cardbookRepository.strBundle.GetStringFromName("confirmTitle");
+				var confirmMsg = cardbookRepository.strBundle.GetStringFromName("missingColumnsConfirmMessage");
 				if (!Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
 					return false;
 				}
@@ -389,17 +388,16 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 		load: function () {
 			wdw_csvTranslator.setSyncControl();
 
-			var strBundle = document.getElementById("cardbook-strings");
-			document.title = strBundle.getString(window.arguments[0].mode + "MappingTitle");
-			document.getElementById('availableColumnsGroupboxLabel').label = strBundle.getString(window.arguments[0].mode + "availableColumnsGroupboxLabel");
-			document.getElementById('addedColumnsGroupboxLabel').label = strBundle.getString(window.arguments[0].mode + "addedColumnsGroupboxLabel");
+			document.title = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "MappingTitle");
+			document.getElementById('availableColumnsGroupboxLabel').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "availableColumnsGroupboxLabel");
+			document.getElementById('addedColumnsGroupboxLabel').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "addedColumnsGroupboxLabel");
 			
 			wdw_csvTranslator.cardbookeditlists.availableColumns = [];
 			wdw_csvTranslator.cardbookeditlists.addedColumns = [];
 			
-			document.getElementById('fieldDelimiterLabel').value = strBundle.getString("fieldDelimiterLabel");
-			document.getElementById('includePrefLabel').value = strBundle.getString("includePrefLabel");
-			document.getElementById('lineHeaderLabel').value = strBundle.getString("lineHeaderLabel");
+			document.getElementById('fieldDelimiterLabel').value = cardbookRepository.strBundle.GetStringFromName("fieldDelimiterLabel");
+			document.getElementById('includePrefLabel').value = cardbookRepository.strBundle.GetStringFromName("includePrefLabel");
+			document.getElementById('lineHeaderLabel').value = cardbookRepository.strBundle.GetStringFromName("lineHeaderLabel");
 
 			if (window.arguments[0].mode == "choice") {
 				document.getElementById('foundColumnsVBox').hidden = true;
@@ -419,12 +417,12 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 				document.getElementById('fieldDelimiterTextBox').value = window.arguments[0].columnSeparator;
 				document.getElementById('guesslistavailableColumnsTreeButton').hidden = true;
 			} else if (window.arguments[0].mode == "import") {
-				document.getElementById('foundColumnsGroupboxLabel').label = strBundle.getString(window.arguments[0].mode + "foundColumnsGroupboxLabel");
+				document.getElementById('foundColumnsGroupboxLabel').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "foundColumnsGroupboxLabel");
 				document.getElementById('includePrefLabel').hidden = true;
 				document.getElementById('includePrefCheckBox').hidden = true;
 				document.getElementById('lineHeaderCheckBox').setAttribute('checked', true);
 				document.getElementById('fieldDelimiterTextBox').value = window.arguments[0].columnSeparator;
-				wdw_csvTranslator.blankColumn = strBundle.getString(window.arguments[0].mode + "blankColumn");
+				wdw_csvTranslator.blankColumn = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "blankColumn");
 				wdw_csvTranslator.cardbookeditlists.availableColumns.push(["blank", wdw_csvTranslator.blankColumn]);
 			}
 			

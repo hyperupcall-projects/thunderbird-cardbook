@@ -1,4 +1,11 @@
 if ("undefined" == typeof(cardbookNotifications)) {
+	try {
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+	catch(e) {
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+
 	var cardbookNotifications = {
 		
 		setNotification: function(aNotificationBoxId, aReasonCode, aValueArray, aPriority) {
@@ -13,11 +20,10 @@ if ("undefined" == typeof(cardbookNotifications)) {
 				var existingBox = notificationBox.getNotificationWithValue(aNotificationCode);
 				if (!existingBox) {
 					notificationBox.removeAllNotifications();
-					var strBundle = document.getElementById("cardbook-strings");
 					if (aValueArray && aValueArray.length > 0) {
-						var myReason = strBundle.getFormattedString(aReasonCode, aValueArray);
+						var myReason = cardbookRepository.strBundle.formatStringFromName(aReasonCode, aValueArray, aValueArray.length);
 					} else {
-						var myReason = strBundle.getString(aReasonCode);
+						var myReason = cardbookRepository.strBundle.GetStringFromName(aReasonCode);
 					}
 					if (aPriority) {
 						var myPriority = notificationBox[aPriority];

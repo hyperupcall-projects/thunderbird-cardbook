@@ -121,8 +121,7 @@
 				<parameter name="aCheckedSourceList"/>
 				<body><![CDATA[
 					let addItemTextbox = document.getAnonymousElementByAttribute(this, "anonid", "addItemTextbox");
-					var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-					addItemTextbox.setAttribute('placeholder', strBundle.GetStringFromName("categoryAddNew"));
+					addItemTextbox.setAttribute('placeholder', cardbookRepository.strBundle.GetStringFromName("categoryAddNew"));
 
 					let itemsListbox = document.getAnonymousElementByAttribute(this, "anonid", "itemsListbox");
 					itemsListbox.setAttribute('selType', 'multiple');

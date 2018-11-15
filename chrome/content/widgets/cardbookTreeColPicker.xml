@@ -139,10 +139,10 @@
 				let destABName = event.originalTarget.label;
 
 				// Confirm the action with the user.
-				let bundle = document.getElementById("bundle_messenger");
+				let strBundle = document.getElementById("bundle_messenger");
 				let stringBase = "threadPane.columnPicker.confirmFolder.noChildren.";
-				let confirmed = Services.prompt.confirm(null, bundle.getString(stringBase + "title"),
-															bundle.getFormattedString(stringBase + "message", [destABName]));
+				let confirmed = Services.prompt.confirm(null, strBundle.getString(stringBase + "title"),
+															strBundle.getFormattedString(stringBase + "message", [destABName]));
 				if (!confirmed) {
 					return;
 				}

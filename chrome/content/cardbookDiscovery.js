@@ -152,9 +152,8 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 				var myDirPrefUrl = cardbookPreferences.getUrl(aDirPrefId);
 				var myDirPrefIdType = cardbookPreferences.getType(aDirPrefId);
 				
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-				var confirmTitle = strBundle.GetStringFromName("confirmTitle");
-				var confirmMsg = strBundle.formatStringFromName("accountDeletionDiscoveryConfirmMessage", [myDirPrefIdName], 1);
+				var confirmTitle = cardbookRepository.strBundle.GetStringFromName("confirmTitle");
+				var confirmMsg = cardbookRepository.strBundle.formatStringFromName("accountDeletionDiscoveryConfirmMessage", [myDirPrefIdName], 1);
 				var returnFlag = false;
 				returnFlag = Services.prompt.confirm(null, confirmTitle, confirmMsg);
 				if (returnFlag) {

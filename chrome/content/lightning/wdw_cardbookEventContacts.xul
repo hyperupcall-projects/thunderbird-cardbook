@@ -3,7 +3,6 @@
 <!-- for mouseover -->
 <?xml-stylesheet href="chrome://calendar/skin/calendar-views.css" type="text/css"?>
 
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % calendarDTD SYSTEM "chrome://calendar/locale/calendar.dtd"> %calendarDTD;
 	<!ENTITY % eventContactsDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookEventContacts.dtd"> %eventContactsDTD;
@@ -17,8 +16,6 @@
 	onload="wdw_cardbookEventContacts.load();" resizable="true"
 	style="min-width:400px;min-height:300px">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/lightning/wdw_cardbookEventContacts.js"/>
 	<!-- for getEventStatusString -->

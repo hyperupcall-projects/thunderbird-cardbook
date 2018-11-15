@@ -28,10 +28,9 @@ if ("undefined" == typeof(cardbookTabType)) {
 		onTabPersist: function() {},
 		onTabRestored: function() {},
 		onTabSwitched: function(aNewTab, aOldTab) {
-			var strBundle = document.getElementById("cardbook-strings");
 			if (aNewTab.mode.name == "cardbook") {
 				document.getElementById("cardboookModeBroadcasterTab").setAttribute("mode", "cardbook");
-				document.getElementById("totalMessageCount").setAttribute("tooltiptext", strBundle.getString("statusProgressInformationTooltip"));
+				document.getElementById("totalMessageCount").setAttribute("tooltiptext", cardbookRepository.strBundle.GetStringFromName("statusProgressInformationTooltip"));
 			} else {
 				document.getElementById("cardboookModeBroadcasterTab").setAttribute("mode", "mail");
 				document.getElementById("totalMessageCount").removeAttribute("tooltiptext");
@@ -67,14 +66,12 @@ if ("undefined" == typeof(cardbookTabType)) {
 				},
 				
 				restoreTab: function(aTabmail, aState) {
-					var strBundle = document.getElementById("cardbook-strings");
-					aState.title = strBundle.getString("cardbookTitle");
+					aState.title = cardbookRepository.strBundle.GetStringFromName("cardbookTitle");
 					aTabmail.openTab('cardbook', aState);
 				},
 				
 				onTitleChanged: function(aTab) {
-					var strBundle = document.getElementById("cardbook-strings");
-					aTab.title = strBundle.getString("cardbookTitle");
+					aTab.title = cardbookRepository.strBundle.GetStringFromName("cardbookTitle");
 				},
 				
 				supportsCommand: function supportsCommand(aCommand, aTab) {
@@ -200,8 +197,7 @@ if ("undefined" == typeof(ovl_cardbook)) {
 					mail3PaneWindow.focus();
 				}
 			}
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			tabmail.openTab('cardbook', {title: strBundle.GetStringFromName("cardbookTitle")});
+			tabmail.openTab('cardbook', {title: cardbookRepository.strBundle.GetStringFromName("cardbookTitle")});
 		}
 	};
 };

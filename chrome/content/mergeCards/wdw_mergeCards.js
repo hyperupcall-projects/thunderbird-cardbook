@@ -191,8 +191,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			var aLabel = document.createElement('label');
 			aRow.appendChild(aLabel);
 			aLabel.setAttribute('id', aName);
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			aLabel.setAttribute('value', strBundle.GetStringFromName(aValue));
+			aLabel.setAttribute('value', cardbookRepository.strBundle.GetStringFromName(aValue));
 		},
 
 		createCustomLabel: function (aRow, aName, aValue) {

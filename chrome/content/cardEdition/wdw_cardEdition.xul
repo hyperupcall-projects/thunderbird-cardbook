@@ -18,7 +18,6 @@
 <!-- for the calendar button -->
 <?xml-stylesheet href="chrome://cardbook-toolbar/skin/cardbookCalendarButton.css" type="text/css"?>
 
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % cardEditionDTD SYSTEM "chrome://cardbook/locale/wdw_cardEdition.dtd"> %cardEditionDTD;
 	<!ENTITY % nameDTD SYSTEM "chrome://cardbook/locale/wdw_nameEdition.dtd"> %nameDTD;
@@ -40,8 +39,6 @@
 	windowtype="CardBook:contactEditionWindow"
 	style="min-width:500px;min-height:600px;">
 	
-	<stringbundleset id="stringbundleset"/>
-    
 	<script src="chrome://cardbook/content/cardbookObserver.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookClipboard.js"/>

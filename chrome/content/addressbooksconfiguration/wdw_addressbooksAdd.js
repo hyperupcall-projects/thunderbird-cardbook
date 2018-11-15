@@ -558,19 +558,18 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug1(wdw_addressbooksAdd.gValidateDescription + " : debug mode : cardbookRepository.cardbookServerDiscoveryResponse : ", cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId]);
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug1(wdw_addressbooksAdd.gValidateDescription + " : debug mode : cardbookRepository.cardbookServerDiscoveryError : ", cardbookRepository.cardbookServerDiscoveryError[aDirPrefId]);
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug1(wdw_addressbooksAdd.gValidateDescription + " : debug mode : cardbookRepository.cardbookServerValidation : ", cardbookRepository.cardbookServerValidation[aDirPrefId]);
-						var strBundle = document.getElementById("cardbook-strings");
 						var myButton = document.getElementById('findPageValidateButton' + aRowId);
 						if (cardbookRepository.cardbookServerDiscoveryError[aDirPrefId] >= 1) {
 							myButton.setAttribute('validated', 'false');
-							myButton.setAttribute('label', strBundle.getString("ValidationFailedLabel"));
+							myButton.setAttribute('label', cardbookRepository.strBundle.GetStringFromName("ValidationFailedLabel"));
 							wdw_addressbooksAdd.checkFindLinesRequired();
 							cardbookSynchronization.finishMultipleOperations(aDirPrefId);
 							lTimerDiscovery.cancel();
 						} else if (cardbookRepository.cardbookServerDiscoveryRequest[aDirPrefId] !== cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] || cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] === 0) {
-							myButton.setAttribute('label', strBundle.getString("Validating2Label"));
+							myButton.setAttribute('label', cardbookRepository.strBundle.GetStringFromName("Validating2Label"));
 						} else {
 							myButton.setAttribute('validated', 'true');
-							myButton.setAttribute('label', strBundle.getString("ValidationOKLabel"));
+							myButton.setAttribute('label', cardbookRepository.strBundle.GetStringFromName("ValidationOKLabel"));
 							wdw_addressbooksAdd.checkFindLinesRequired();
 							cardbookSynchronization.finishMultipleOperations(aDirPrefId);
 							lTimerRefreshToken.cancel();
@@ -606,19 +605,18 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			wdw_addressbooksAdd.lTimerRefreshTokenAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lTimerRefreshToken = wdw_addressbooksAdd.lTimerRefreshTokenAll[aPrefId];
 			lTimerRefreshToken.initWithCallback({ notify: function(lTimerRefreshToken) {
-						var strBundle = document.getElementById("cardbook-strings");
 						var myButton = document.getElementById('findPageValidateButton' + aRowId);
 						if (cardbookRepository.cardbookRefreshTokenError[aPrefId] >= 1) {
 							myButton.setAttribute('validated', 'false');
-							myButton.setAttribute('label', strBundle.getString("ValidationFailedLabel"));
+							myButton.setAttribute('label', cardbookRepository.strBundle.GetStringFromName("ValidationFailedLabel"));
 							wdw_addressbooksAdd.checkFindLinesRequired();
 							cardbookSynchronization.finishMultipleOperations(aPrefId);
 							lTimerRefreshToken.cancel();
 						} else if (cardbookRepository.cardbookRefreshTokenResponse[aPrefId] !== 1) {
-							myButton.setAttribute('label', strBundle.getString("Validating2Label"));
+							myButton.setAttribute('label', cardbookRepository.strBundle.GetStringFromName("Validating2Label"));
 						} else {
 							myButton.setAttribute('validated', 'true');
-							myButton.setAttribute('label', strBundle.getString("ValidationOKLabel"));
+							myButton.setAttribute('label', cardbookRepository.strBundle.GetStringFromName("ValidationOKLabel"));
 							wdw_addressbooksAdd.checkFindLinesRequired();
 							cardbookSynchronization.finishMultipleOperations(aPrefId);
 							lTimerRefreshToken.cancel();
@@ -775,8 +773,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			aButton.setAttribute('flex', '1');
 			aButton.setAttribute('validationType', aType);
 			aButton.setAttribute('validated', 'false');
-			var strBundle = document.getElementById("cardbook-strings");
-			aButton.setAttribute('label', strBundle.getString("noValidatedEntryTooltip"));
+			aButton.setAttribute('label', cardbookRepository.strBundle.GetStringFromName("noValidatedEntryTooltip"));
 			aButton.addEventListener("command", function() {
 					var myId = this.id.replace("findPageValidateButton","");
 					wdw_addressbooksAdd.validateFindLine(myId);
@@ -937,8 +934,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 		prepareSearchAllContactsAddressbook: function () {
 			var dirPrefId = cardbookUtils.getUUID();
-			var strBundle = document.getElementById("cardbook-strings");
-			var myName = strBundle.getString("allContacts");
+			var myName = cardbookRepository.strBundle.GetStringFromName("allContacts");
 			wdw_addressbooksAdd.gFinishParams.push({type: "SEARCH", searchDef:"searchAB:allAddressBooks:searchAll:true:case:dig:field:version:term:IsntEmpty:value:",
 														name: myName, username: "", color: "", vcard: "", enabled: true,
 														dirPrefId: dirPrefId, DBcached: false, firstAction: false});
@@ -978,6 +974,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						var aAddressbookSourceDirPrefId = aCheckbox.getAttribute('sourceDirPrefId');
 						var aAddressbookSourceCollected = (aCheckbox.getAttribute('sourceCollected') == 'true');
 						if (cardbookUtils.isMyAccountRemote(myType)) {
+							// the discover should be redone at every sync
+							if (myType == 'APPLE') {
+								aAddressbookURL = cardbookRepository.APPLE_API;
+							}
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, url: aAddressbookURL, name: aAddressbookName, username: aAddressbookUsername, color: aAddressbookColor,
 																	vcard: aAddressbookVCard, readonly: aAddressbookReadOnly, dirPrefId: aAddressbookId,
 																	urnuuid: aAddressbookUrnuuid, DBcached: true, firstAction: false});
@@ -1089,9 +1089,8 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 							var aListOfFileName = [];
 							aListOfFileName = cardbookSynchronization.getFilesFromDir(myDir.path);
 							if (aListOfFileName.length > 0) {
-								var strBundle = document.getElementById("cardbook-strings");
-								var confirmTitle = strBundle.getString("confirmTitle");
-								var confirmMsg = strBundle.getFormattedString("directoryDeletionConfirmMessage", [myDir.leafName]);
+								var confirmTitle = cardbookRepository.strBundle.GetStringFromName("confirmTitle");
+								var confirmMsg = cardbookRepository.strBundle.formatStringFromName("directoryDeletionConfirmMessage", [myDir.leafName], 1);
 								if (Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
 									myDir.remove(true);
 									try {

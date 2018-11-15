@@ -78,11 +78,10 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		},
 
 		insertIMPPsSeed: function () {
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			this.setIMPPs(0,"skype:" + strBundle.GetStringFromName("impp.skype") + ":skype");
-			this.setIMPPs(1,"jabber:" + strBundle.GetStringFromName("impp.jabber") + ":xmpp");
-			this.setIMPPs(2,"googletalk:" + strBundle.GetStringFromName("impp.googletalk") + ":gtalk");
-			this.setIMPPs(3,"qq:" + strBundle.GetStringFromName("impp.qq") + ":qq");
+			this.setIMPPs(0,"skype:" + cardbookRepository.strBundle.GetStringFromName("impp.skype") + ":skype");
+			this.setIMPPs(1,"jabber:" + cardbookRepository.strBundle.GetStringFromName("impp.jabber") + ":xmpp");
+			this.setIMPPs(2,"googletalk:" + cardbookRepository.strBundle.GetStringFromName("impp.googletalk") + ":gtalk");
+			this.setIMPPs(3,"qq:" + cardbookRepository.strBundle.GetStringFromName("impp.qq") + ":qq");
 		},
 
 		getAllCustomFieldsByType: function (aType) {
@@ -439,8 +438,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 			if (prefValueLabel != null && prefValueLabel !== undefined && prefValueLabel != "") {
 				return prefValueLabel;
 			} else {
-				let strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-				return strBundle.GetStringFromName("prefValueLabel");
+				return cardbookRepository.strBundle.GetStringFromName("prefValueLabel");
 			}
 		},
 

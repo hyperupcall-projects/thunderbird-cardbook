@@ -79,7 +79,6 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 		displayAllBirthdays: function () {
 			wdw_birthdayList.setupWindow();
 			
-			var strBundle = document.getElementById("cardbook-strings");
 			var maxDaysUntilNextBirthday = cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForSearching");
 			cardbookBirthdaysUtils.loadBirthdays(maxDaysUntilNextBirthday);
 			cardbookBirthdaysUtils.lBirthdayList = cardbookUtils.sortArrayByNumber(cardbookBirthdaysUtils.lBirthdayList,0,1);
@@ -89,7 +88,7 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 			if (cardbookBirthdaysUtils.lBirthdayList.length == 0) {
 				var today = new Date();
 				today = new Date(today.getTime() + maxDaysUntilNextBirthday *24*60*60*1000);
-				var noBirthdaysFoundMessage = strBundle.getFormattedString("noBirthdaysFoundMessage", [cardbookDates.convertDateToDateString(today, 'YYYYMMDD')]);
+				var noBirthdaysFoundMessage = cardbookRepository.strBundle.formatStringFromName("noBirthdaysFoundMessage", [cardbookDates.convertDateToDateString(today, 'YYYYMMDD')], 1);
 				var treeView = {
 					rowCount : 1,
 					getCellText : function(row,column){
@@ -119,7 +118,7 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 				}
 			}
 			document.getElementById('birthdayListTree').view = treeView;
-			document.title=strBundle.getFormattedString("birthdaysListWindowLabel", [cardbookBirthdaysUtils.lBirthdayList.length.toString()]);
+			document.title=cardbookRepository.strBundle.formatStringFromName("birthdaysListWindowLabel", [cardbookBirthdaysUtils.lBirthdayList.length.toString()], 1);
 			wdw_birthdayList.buttonShowing();
 		},
 	
@@ -143,7 +142,6 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 		},
 
 		sendEmail: function () {
-			var strBundle = document.getElementById("cardbook-strings");
 			var myTree = document.getElementById('birthdayListTree');
 			var numRanges = myTree.view.selection.getRangeCount();
 			var start = new Object();
@@ -155,8 +153,8 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 					var myEmail = myTree.view.getCellText(k, myTree.columns.getNamedColumn('email'));
 					var myName = myTree.view.getCellText(k, myTree.columns.getNamedColumn('name'));
 					if (myEmail == "") {
-						var errorTitle = strBundle.getString("warningTitle");
-						var errorMsg = strBundle.getFormattedString("noEmailFoundMessage", new Array(myName));
+						var errorTitle = cardbookRepository.strBundle.GetStringFromName("warningTitle");
+						var errorMsg = cardbookRepository.strBundle.formatStringFromName("noEmailFoundMessage", [myName], 1);
 						Services.prompt.alert(null, errorTitle, errorMsg);
 					} else {
 						var msgComposeType = Components.interfaces.nsIMsgCompType;

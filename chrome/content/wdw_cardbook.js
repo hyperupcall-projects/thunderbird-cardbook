@@ -464,7 +464,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var askUser = false;
 				var dataLength = listOfSelectedCard.length;
 				for (var i = 0; i < dataLength; i++) {
-					var myCard = myCard;
+					var myCard = listOfSelectedCard[i];
 					listOfFileToRewrite.push(myCard.dirPrefId);
 					var myTargetType = cardbookPreferences.getType(myCard.dirPrefId);
 					var myTargetVCardVersion = cardbookPreferences.getVCardVersion(myCard.dirPrefId);
@@ -552,8 +552,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		deleteCardsAndValidate: function (aSource, aCardList, aMessage) {
 			try {
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-				var confirmTitle = strBundle.GetStringFromName("confirmTitle");
+				var confirmTitle = cardbookRepository.strBundle.GetStringFromName("confirmTitle");
 				if (aCardList && aCardList.constructor === Array) {
 					var listOfSelectedCard = aCardList;
 				} else {
@@ -563,7 +562,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (aMessage != null && aMessage !== undefined && aMessage != "") {
 					var confirmMsg = aMessage;
 				} else {
-					var confirmMsg = PluralForm.get(cardsCount, strBundle.GetStringFromName("selectedCardsDeletionConfirmMessagePF"));
+					var confirmMsg = PluralForm.get(cardsCount, cardbookRepository.strBundle.GetStringFromName("selectedCardsDeletionConfirmMessagePF"));
 					confirmMsg = confirmMsg.replace("%1", cardsCount);
 				}
 				if (Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
@@ -811,11 +810,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 				var myText = listOfSelectedUid.join("@@@@@");
 				if (myText != null && myText !== undefined && myText != "") {
-					var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 					if (listOfSelectedUid.length > 1) {
-						var myMessage = strBundle.GetStringFromName("contactsCopied");
+						var myMessage = cardbookRepository.strBundle.GetStringFromName("contactsCopied");
 					} else {
-						var myMessage = strBundle.GetStringFromName("contactCopied");
+						var myMessage = cardbookRepository.strBundle.GetStringFromName("contactCopied");
 					}
 					cardbookClipboard.clipboardSetText('text/x-moz-cardbook-id', myText, myMessage);
 					if (aMode == "CUT") {
@@ -1156,22 +1154,21 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		warnEmptyEmailContacts: function(aListOfEmptyFn, aListOfNotEmptyEmails) {
 			var result = true;
 			if (cardbookPreferences.getBoolPref("extensions.cardbook.warnEmptyEmails")) {
-				var strBundle = document.getElementById("cardbook-strings");
-				var warningTitle = strBundle.getString("warningTitle");
+				var warningTitle = cardbookRepository.strBundle.GetStringFromName("warningTitle");
 				if (aListOfEmptyFn.length > 1) {
-					var warningMsg = strBundle.getFormattedString("emptyEmailsCardsConfirmMessage", [aListOfEmptyFn.join(', ')]);
+					var warningMsg = cardbookRepository.strBundle.formatStringFromName("emptyEmailsCardsConfirmMessage", [aListOfEmptyFn.join(', ')], 1);
 				} else {
-					var warningMsg = strBundle.getFormattedString("emptyEmailsCardConfirmMessage", [aListOfEmptyFn.join(', ')]);
+					var warningMsg = cardbookRepository.strBundle.formatStringFromName("emptyEmailsCardConfirmMessage", [aListOfEmptyFn.join(', ')], 1);
 				}
 				var rememberFlag = {value: false};
-				var rememberMsg = strBundle.getString("doNotShowAnymore");
+				var rememberMsg = cardbookRepository.strBundle.GetStringFromName("doNotShowAnymore");
 				var result = false;
 				if (aListOfNotEmptyEmails.length == 0) {
 					var flags = Services.prompt.BUTTON_POS_0 * Services.prompt.BUTTON_TITLE_CANCEL;
 					var returnButton = Services.prompt.confirmEx(window, warningTitle, warningMsg, flags, "", "", "", rememberMsg, rememberFlag);
 				} else {
 					var flags = Services.prompt.BUTTON_POS_0 * Services.prompt.BUTTON_TITLE_IS_STRING + Services.prompt.BUTTON_POS_1 * Services.prompt.BUTTON_TITLE_CANCEL;
-					var sendButtonLabel = strBundle.getString("sendButtonLabel");
+					var sendButtonLabel = cardbookRepository.strBundle.GetStringFromName("sendButtonLabel");
 					var returnButton = Services.prompt.confirmEx(window, warningTitle, warningMsg, flags, sendButtonLabel, "", "", rememberMsg, rememberFlag);
 					if (returnButton == 0) {
 						var result = true;
@@ -1675,8 +1672,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			cardbookRepository.cardbookSearchValue = "";
 			if (document.getElementById('cardbookSearchInput')) {
 				document.getElementById('cardbookSearchInput').value = "";
-				var strBundle = document.getElementById("cardbook-strings");
-				document.getElementById('cardbookSearchInput').placeholder = strBundle.getString("cardbookSearchInputDefault");
+				document.getElementById('cardbookSearchInput').placeholder = cardbookRepository.strBundle.GetStringFromName("cardbookSearchInputDefault");
 			}
 		},
 
@@ -1798,21 +1794,20 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						cardbookSynchronization.initMultipleOperations(myParentAccountId);
 						var myPrefUrl = cardbookPreferences.getUrl(myParentAccountId);
 						
-						var strBundle = document.getElementById("cardbook-strings");
-						var confirmTitle = strBundle.getString("confirmTitle");
-						var confirmMsg = strBundle.getFormattedString("accountDeletionConfirmMessage", [myParentAccountName]);
+						var confirmTitle = cardbookRepository.strBundle.GetStringFromName("confirmTitle");
+						var confirmMsg = cardbookRepository.strBundle.formatStringFromName("accountDeletionConfirmMessage", [myParentAccountName], 1);
 						var returnFlag = false;
 						var deleteContentFlag = {value: false};
 						
 						if (myParentAccountType === "FILE") {
 							var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 							myFile.initWithPath(myPrefUrl);
-							var deleteContentMsg = strBundle.getFormattedString("accountDeletiondeleteContentFileMessage", [myFile.leafName]);
+							var deleteContentMsg = cardbookRepository.strBundle.formatStringFromName("accountDeletiondeleteContentFileMessage", [myFile.leafName], 1);
 							returnFlag = Services.prompt.confirmCheck(window, confirmTitle, confirmMsg, deleteContentMsg, deleteContentFlag);
 						} else if (myParentAccountType === "DIRECTORY") {
 							var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 							myFile.initWithPath(myPrefUrl);
-							var deleteContentMsg = strBundle.getFormattedString("accountDeletiondeleteContentDirMessage", [myFile.leafName]);
+							var deleteContentMsg = cardbookRepository.strBundle.formatStringFromName("accountDeletiondeleteContentDirMessage", [myFile.leafName], 1);
 							returnFlag = Services.prompt.confirmCheck(window, confirmTitle, confirmMsg, deleteContentMsg, deleteContentFlag);
 						} else {
 							returnFlag = Services.prompt.confirm(window, confirmTitle, confirmMsg);
@@ -2209,10 +2204,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (cardbookPreferences.getReadOnly(aDirPrefId)) {
 					return;
 				}
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-				var confirmTitle = strBundle.GetStringFromName("confirmTitle");
+				var confirmTitle = cardbookRepository.strBundle.GetStringFromName("confirmTitle");
 				var cardsCount = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards.length;
-				var confirmMsg = PluralForm.get(cardsCount, strBundle.GetStringFromName("catDeletionsConfirmMessagePF"));
+				var confirmMsg = PluralForm.get(cardsCount, cardbookRepository.strBundle.GetStringFromName("catDeletionsConfirmMessagePF"));
 				confirmMsg = confirmMsg.replace("%1", cardsCount).replace("%2", aCategoryName);
 
 				if (Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
@@ -2391,13 +2385,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 			cardbookRepository.currentCopiedEntry = [];
 			cardbookRepository.currentCopiedEntry.push([wdw_cardbook.currentType, myCard[wdw_cardbook.currentType][wdw_cardbook.currentIndex]]);
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var myMessage = strBundle.GetStringFromName("lineCopied");
+			var myMessage = cardbookRepository.strBundle.GetStringFromName("lineCopied");
 			cardbookClipboard.clipboardSetText('text/unicode', myResult, myMessage);
 		},
 
 		pasteEntryFromTree: function () {
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 			var listOfFileToRewrite = [];
 			var listOfSelectedCard = [];
 			listOfSelectedCard = cardbookUtils.getCardsFromCards();
@@ -2413,7 +2405,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				cardbookTypes.rebuildAllPGs(myOutCard);
 				cardbookRepository.saveCard(myCard, myOutCard, "cardbook.cardAddedDirect");
 				listOfFileToRewrite.push(myOutCard.dirPrefId);
-				wdw_cardbooklog.updateStatusProgressInformation(strBundle.formatStringFromName("linePastedToCard", [myOutCard.fn], 1));
+				wdw_cardbooklog.updateStatusProgressInformation(cardbookRepository.strBundle.formatStringFromName("linePastedToCard", [myOutCard.fn], 1));
 			}
 			cardbookRepository.reWriteFiles(listOfFileToRewrite);
 		},
@@ -2451,8 +2443,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		setElementLabelWithBundle: function (aElementId, aValue) {
-			var strBundle = document.getElementById("cardbook-strings");
-			wdw_cardbook.setElementLabel(aElementId, strBundle.getString(aValue));
+			wdw_cardbook.setElementLabel(aElementId, cardbookRepository.strBundle.GetStringFromName(aValue));
 		},
 
 		setElementLabel: function (aElementId, aValue) {
@@ -2897,14 +2888,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		updateStatusInformation: function() {
 			if (cardbookUtils.getBroadcasterOnCardBook()) {
 				var myTree = document.getElementById('accountsOrCatsTree');
-				var strBundle = document.getElementById("cardbook-strings");
 				if (cardbookRepository.cardbookSearchMode === "SEARCH") {
 					var myAccountId = cardbookRepository.cardbookSearchValue;
 					if (cardbookRepository.cardbookDisplayCards[myAccountId]) {
 						if (cardbookRepository.cardbookDisplayCards[myAccountId].modified > 0) {
-							var myMessage = strBundle.getFormattedString("numberContactsFoundModified", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length, cardbookRepository.cardbookDisplayCards[myAccountId].modified]);
+							var myMessage = cardbookRepository.strBundle.formatStringFromName("numberContactsFoundModified", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length, cardbookRepository.cardbookDisplayCards[myAccountId].modified], 2);
 						} else {
-							var myMessage = strBundle.getFormattedString("numberContactsFound", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length]);
+							var myMessage = cardbookRepository.strBundle.formatStringFromName("numberContactsFound", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length], 1);
 						}
 					} else {
 						var myMessage = "";
@@ -2913,9 +2903,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					try {
 						var myAccountId = myTree.view.getCellText(myTree.currentIndex, {id: "accountId"});
 						if (cardbookRepository.cardbookDisplayCards[myAccountId].modified > 0) {
-							var myMessage = strBundle.getFormattedString("numberContactsModified", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length, cardbookRepository.cardbookDisplayCards[myAccountId].modified]);
+							var myMessage = cardbookRepository.strBundle.formatStringFromName("numberContactsModified", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length, cardbookRepository.cardbookDisplayCards[myAccountId].modified], 2);
 						} else {
-							var myMessage = strBundle.getFormattedString("numberContacts", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length]);
+							var myMessage = cardbookRepository.strBundle.formatStringFromName("numberContacts", [cardbookRepository.cardbookDisplayCards[myAccountId].cards.length], 1);
 						}
 					}
 					catch(e) {

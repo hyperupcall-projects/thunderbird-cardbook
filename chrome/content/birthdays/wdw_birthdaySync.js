@@ -26,14 +26,13 @@ if ("undefined" == typeof(wdw_birthdaySync)) {
 		},
 
 		do_refresh: function () {
-			var strBundle = document.getElementById("cardbook-strings");
 			var maxDaysUntilNextBirthday = cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForWriting");
 
 			// if there are no birthdays in the configured timespan
 			if (cardbookBirthdaysUtils.lBirthdayList.length == 0) {
 				var today = new Date();
 				today = new Date(today.getTime() + maxDaysUntilNextBirthday * 24*60*60*1000);
-				var noBirthdaysFoundMessage = strBundle.getFormattedString("noBirthdaysFoundMessage", [cardbookDates.convertDateToDateString(today, 'YYYYMMDD')]);
+				var noBirthdaysFoundMessage = cardbookRepository.strBundle.formatStringFromName("noBirthdaysFoundMessage", [cardbookDates.convertDateToDateString(today, 'YYYYMMDD')], 1);
 				var treeView = {
 					rowCount : 1,
 					getCellText : function(row,column){
@@ -41,7 +40,7 @@ if ("undefined" == typeof(wdw_birthdaySync)) {
 					}
 				}
 				document.getElementById('syncListTree').view = treeView;
-				document.title=strBundle.getFormattedString("syncListWindowLabelEnded", [0,0]);
+				document.title=cardbookRepository.strBundle.formatStringFromName("syncListWindowLabelEnded", [0,0], 2);
 			} else {
 				var totalRecordsToInsert = cardbookBirthdaysUtils.lBirthdayList.length * cardbookBirthdaysUtils.lCalendarList.length;
 				var totalRecordsInserted = cardbookBirthdaysUtils.lBirthdaySyncResult.length - cardbookBirthdaysUtils.lCalendarList.length;
@@ -76,9 +75,9 @@ if ("undefined" == typeof(wdw_birthdaySync)) {
 				document.getElementById('syncListTree').view = treeView;
 				if (totalRecordsToInsert != totalRecordsInserted) {
 					var lTotalDisplayed = (totalRecordsInserted<0?'0':totalRecordsInserted.toString());
-					document.title=strBundle.getFormattedString("syncListWindowLabelRunning", [lTotalDisplayed,totalRecordsToInsert.toString()]);
+					document.title=cardbookRepository.strBundle.formatStringFromName("syncListWindowLabelRunning", [lTotalDisplayed, totalRecordsToInsert.toString()], 2);
 				} else {
-					document.title=strBundle.getFormattedString("syncListWindowLabelEnded", [totalRecordsInserted.toString(),totalRecordsToInsert.toString()]);
+					document.title=cardbookRepository.strBundle.formatStringFromName("syncListWindowLabelEnded", [totalRecordsInserted.toString(), totalRecordsToInsert.toString()], 2);
 				}
 			}
 		}

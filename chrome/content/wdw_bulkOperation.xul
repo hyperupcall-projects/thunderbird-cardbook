@@ -13,8 +13,6 @@
 	persist="screenX screenY width height"
 	style="min-width:100px;min-height:100px;">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="cardbookElementTools.js"/>
 	<script src="wdw_bulkOperation.js"/>

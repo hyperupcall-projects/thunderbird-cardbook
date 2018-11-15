@@ -22,11 +22,6 @@
 	style="min-height:600px;min-width:1200px;"
 	persist="screenX screenY width height sizemode">
 
-	<stringbundleset id="stringbundleset">
-		<stringbundle id="cardbook-strings" src="chrome://cardbook/locale/cardbook.properties"/>
-		<stringbundle id="bundle_search" src="chrome://messenger/locale/search.properties"/>
-	</stringbundleset>
-	
 	<script src="chrome://cardbook/content/wdw_log.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookNotifications.js"/>

@@ -208,8 +208,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		},
 
 		loadTitle: function () {
-			var strBundle = document.getElementById("cardbook-strings");
-			document.title = strBundle.getString("cardbookPrefTitle") + " (" + cardbookRepository.addonVersion + ")";
+			document.title = cardbookRepository.strBundle.GetStringFromName("cardbookPrefTitle") + " (" + cardbookRepository.addonVersion + ")";
 		},
 
 		autocompleteRestrictSearch: function () {
@@ -298,17 +297,16 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		loadAdrFormula: function () {
 			var adrFormula = cardbookPreferences.getStringPref("extensions.cardbook.adrFormula");
 			document.getElementById('adrFormulaTextBox').value = adrFormula.replace(/\n/g, "\\n").trim();
-			var strBundle = document.getElementById("cardbook-strings");
 			var myLabel = "";
-			myLabel = myLabel + "{{1}} : " + strBundle.getString("postOfficeLabel") + "    ";
-			myLabel = myLabel + "{{2}} : " + strBundle.getString("extendedAddrLabel") + "    ";
-			myLabel = myLabel + "{{3}} : " + strBundle.getString("streetLabel") + "    ";
-			myLabel = myLabel + "{{4}} : " + strBundle.getString("localityLabel");
+			myLabel = myLabel + "{{1}} : " + cardbookRepository.strBundle.GetStringFromName("postOfficeLabel") + "    ";
+			myLabel = myLabel + "{{2}} : " + cardbookRepository.strBundle.GetStringFromName("extendedAddrLabel") + "    ";
+			myLabel = myLabel + "{{3}} : " + cardbookRepository.strBundle.GetStringFromName("streetLabel") + "    ";
+			myLabel = myLabel + "{{4}} : " + cardbookRepository.strBundle.GetStringFromName("localityLabel");
 			document.getElementById('adrFormulaDescriptionLabel1').value = myLabel.trim();
 			myLabel = "";
-			myLabel = myLabel + "{{5}} : " + strBundle.getString("regionLabel") + "    ";
-			myLabel = myLabel + "{{6}} : " + strBundle.getString("postalCodeLabel") + "    ";
-			myLabel = myLabel + "{{7}} : " + strBundle.getString("countryLabel") + "    ";
+			myLabel = myLabel + "{{5}} : " + cardbookRepository.strBundle.GetStringFromName("regionLabel") + "    ";
+			myLabel = myLabel + "{{6}} : " + cardbookRepository.strBundle.GetStringFromName("postalCodeLabel") + "    ";
+			myLabel = myLabel + "{{7}} : " + cardbookRepository.strBundle.GetStringFromName("countryLabel") + "    ";
 			document.getElementById('adrFormulaDescriptionLabel2').value = myLabel.trim();
 		},
 
@@ -327,8 +325,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		loadEventEntryTitle: function () {
 			var eventEntryTitle = cardbookPreferences.getStringPref("extensions.cardbook.eventEntryTitle");
 			if (eventEntryTitle == "") {
-				var strBundle = document.getElementById("cardbook-strings");
-				document.getElementById('calendarEntryTitleTextBox').value=strBundle.getString("eventEntryTitleMessage");
+				document.getElementById('calendarEntryTitleTextBox').value=cardbookRepository.strBundle.GetStringFromName("eventEntryTitleMessage");
 			}
 		},
 
@@ -630,14 +627,12 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		},
 	
 		resetCalendarEntryTitle: function () {
-			var strBundle = document.getElementById("cardbook-strings");
-			document.getElementById('calendarEntryTitleTextBox').value = strBundle.getString("eventEntryTitleMessage");
+			document.getElementById('calendarEntryTitleTextBox').value = cardbookRepository.strBundle.GetStringFromName("eventEntryTitleMessage");
 		},
 
 		validateEventEntryTitle: function () {
 			if (document.getElementById('calendarEntryTitleTextBox').value == "") {
-				var strBundle = document.getElementById("cardbook-strings");
-				cardbookPreferences.setStringPref("extensions.cardbook.eventEntryTitle", strBundle.getString("eventEntryTitleMessage"));
+				cardbookPreferences.setStringPref("extensions.cardbook.eventEntryTitle", cardbookRepository.strBundle.GetStringFromName("eventEntryTitleMessage"));
 			} else {
 				// need to force it in case of reset
 				cardbookPreferences.setStringPref("extensions.cardbook.eventEntryTitle", document.getElementById('calendarEntryTitleTextBox').value);
@@ -809,8 +804,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 
 		getEmailAccountName: function(aEmailAccountId) {
 			if (aEmailAccountId == "allMailAccounts") {
-				var strBundle = document.getElementById("cardbook-strings");
-				return strBundle.getString(aEmailAccountId);
+				return cardbookRepository.strBundle.GetStringFromName(aEmailAccountId);
 			}
 			var accounts = MailServices.accounts.accounts;
 			var accountsLength = (typeof accounts.Count === 'undefined') ? accounts.length : accounts.Count();
@@ -983,7 +977,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		},
 
 		loadRestrictions: function () {
-			var strBundle = document.getElementById("cardbook-strings");
 			var result = [];
 			result = cardbookPreferences.getAllRestrictions();
 			var count = 0;
@@ -1002,7 +995,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 							var categoryName = "";
 						}
 						wdw_cardbookConfiguration.allRestrictions.push([(resultArray[0] == "true"), index.toString(), emailAccountName, resultArray[2],
-																		ABName, resultArray[3], categoryName, categoryId, strBundle.getString(resultArray[1] + "Label"), resultArray[1]]);
+																		ABName, resultArray[3], categoryName, categoryId, cardbookRepository.strBundle.GetStringFromName(resultArray[1] + "Label"), resultArray[1]]);
 					}
 				}
 			}
@@ -1235,7 +1228,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		validateTypes: function () {
 			Services.prefs.deleteBranch(cardbookPreferences.prefCardBookCustomTypes);
 			var ABTypes = [ 'CARDDAV' , 'GOOGLE', 'APPLE', 'YAHOO' ];
-			var strBundle = document.getElementById("cardbook-strings");
 			for (var i in ABTypes) {
 				var myABType = ABTypes[i];
 				for (var j in cardbookRepository.multilineFields) {
@@ -1248,7 +1240,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 						for (let l = 0; l < cardbookRepository.cardbookCoreTypes[myABType][myType].length; l++) {
 							var myCoreCodeType = cardbookRepository.cardbookCoreTypes[myABType][myType][l][0];
 							if (myCode == myCoreCodeType) {
-								if (myLabel != strBundle.getString(myCoreCodeType)) {
+								if (myLabel != cardbookRepository.strBundle.GetStringFromName(myCoreCodeType)) {
 									cardbookPreferences.setStringPref(cardbookPreferences.prefCardBookCustomTypes + myABType + "." + myType + "." + myCode + ".value", myLabel);
 								}
 								isItANew = false;
@@ -1290,7 +1282,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		},
 
 		loadEmailsCollection: function () {
-			var strBundle = document.getElementById("cardbook-strings");
 			var result = [];
 			result = cardbookPreferences.getAllEmailsCollections();
 			var count = 0;
@@ -1309,7 +1300,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 							var categoryName = "";
 						}
 						wdw_cardbookConfiguration.allEmailsCollections.push([(resultArray[0] == "true"), index.toString(), emailAccountName, resultArray[2],
-																		ABName, resultArray[3], categoryName, categoryId, strBundle.getString(resultArray[1] + "Label"), resultArray[1]]);
+																		ABName, resultArray[3], categoryName, categoryId, cardbookRepository.strBundle.GetStringFromName(resultArray[1] + "Label"), resultArray[1]]);
 					}
 				}
 			}
@@ -1835,9 +1826,8 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		// },
 
 		loadDateDisplayedFormat: function () {
-			var strBundle = document.getElementById("cardbook-strings");
-			var labelLong = strBundle.getString("dateDisplayedFormatLong");
-			var labelShort = strBundle.getString("dateDisplayedFormatShort");
+			var labelLong = cardbookRepository.strBundle.GetStringFromName("dateDisplayedFormatLong");
+			var labelShort = cardbookRepository.strBundle.GetStringFromName("dateDisplayedFormatShort");
 			var myDate = new Date();
 			var myDateString = cardbookDates.convertDateToDateString(myDate, "YYYYMMDD");
 			var myDateFormattedLong = cardbookDates.getFormattedDateForDateString(myDateString, "YYYYMMDD", "0");

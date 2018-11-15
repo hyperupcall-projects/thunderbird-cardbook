@@ -11,8 +11,7 @@ if ("undefined" == typeof(wdw_newToken)) {
 	var wdw_newToken = {
 
 		load: function () {
-			var strBundle = document.getElementById("cardbook-strings");
-			var myWindowTitle = strBundle.getString(window.arguments[0].operationType + "NewTokenTitle");
+			var myWindowTitle = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].operationType + "NewTokenTitle");
 			document.getElementById('wdw_newToken').setAttribute("title", myWindowTitle);
 		},
 

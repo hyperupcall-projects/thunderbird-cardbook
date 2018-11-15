@@ -39,11 +39,10 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 		},
 
 		setWindowTitle: function () {
-			var strBundle = document.getElementById("cardbook-strings");
 			if (window.arguments[0].title != "") {
-				document.title = strBundle.getFormattedString("wdw_cardbookPrintTitleLong", [window.arguments[0].title]);
+				document.title = cardbookRepository.strBundle.formatStringFromName("wdw_cardbookPrintTitleLong", [window.arguments[0].title], 1);
 			} else {
-				document.title = strBundle.getString("wdw_cardbookPrintTitle");
+				document.title = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookPrintTitle");
 			}
 			document.getElementById("titleTextBox").value = window.arguments[0].title;
 		},

@@ -9,12 +9,9 @@
 <?xml-stylesheet href="chrome://cardbook-os/skin/cardbookCardsIcon.css" type="text/css"?>
 
 <?xul-overlay href="chrome://cardbook/content/ovl_cardbookTabPanel.xul"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 
 <overlay id="ovl_cardbookTab" xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
 	xmlns:html="http://www.w3.org/1999/xhtml">
-
-	<stringbundleset id="stringbundleset"/>
 
 	<script src="ovl_cardbook.js"/>
 	<script src="wdw_cardbook.js"/>

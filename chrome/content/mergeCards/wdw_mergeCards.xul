@@ -5,7 +5,6 @@
 <?xml-stylesheet href="chrome://messenger/skin/messenger.css" type="text/css"?>
 <!-- for the preference star -->
 <?xml-stylesheet href="chrome://cardbook-pref/skin/cardbookPrefStar.css" type="text/css"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % mergeCardsDTD SYSTEM "chrome://cardbook/locale/wdw_mergeCards.dtd"> %mergeCardsDTD;
 	<!ENTITY % nameDTD SYSTEM "chrome://cardbook/locale/wdw_nameEdition.dtd"> %nameDTD;
@@ -21,8 +20,6 @@
 	persist="screenX screenY width height sizemode" class="cardbookMergeSelectedClass"
 	style="min-width:400px;min-height:100px;">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/mergeCards/wdw_mergeCards.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>

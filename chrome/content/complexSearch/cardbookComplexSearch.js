@@ -166,7 +166,6 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 		},
 
 		loadDynamicTypes: function (aType, aIndex, aArray) {
-			var strBundle = document.getElementById("cardbook-strings");
 			var aOrigBox = document.getElementById(aType + 'Groupbox');
 			
 			if (aIndex == 0) {

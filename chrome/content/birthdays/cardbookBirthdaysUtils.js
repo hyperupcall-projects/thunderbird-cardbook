@@ -53,22 +53,21 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 		},
 
 		syncCalendar: function (aCalendar) {
-			var strBundle = document.getElementById("cardbook-strings");
 			var errorTitle;
 			var errorMsg;
 
 			// if calendar is not found, then abort
 			if (aCalendar == 0) {
-				errorTitle = strBundle.getString("calendarNotFoundTitle");
-				errorMsg = strBundle.getFormattedString("calendarNotFoundMessage",[aCalendar.name]);
+				errorTitle = cardbookRepository.strBundle.GetStringFromName("calendarNotFoundTitle");
+				errorMsg = cardbookRepository.strBundle.formatStringFromName("calendarNotFoundMessage", [aCalendar.name], 1);
 				Services.prompt.alert(null, errorTitle, errorMsg);
 				return;
 			}
 
 			// check if calendar is writable - if not, abort
 			if (!(cardbookBirthdaysUtils.isCalendarWritable(aCalendar))) {
-				errorTitle = strBundle.getString("calendarNotWritableTitle");
-				errorMsg = strBundle.getFormattedString("calendarNotWritableMessage",[aCalendar.name]);
+				errorTitle = cardbookRepository.strBundle.GetStringFromName("calendarNotWritableTitle");
+				errorMsg = cardbookRepository.strBundle.formatStringFromName("calendarNotWritableMessage", [aCalendar.name], 1);
 				Services.prompt.alert(null, errorTitle, errorMsg);
 				return;
 			}
@@ -78,7 +77,6 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 		},
 
 		syncBirthdays: function (aCalendar1) {
-			var strBundle = document.getElementById("cardbook-strings");
 			var date_of_today = new Date();
 			for (var i = 0; i < cardbookBirthdaysUtils.lBirthdayList.length; i++) {
 				var ldaysUntilNextBirthday = cardbookBirthdaysUtils.lBirthdayList[i][0];
@@ -181,8 +179,6 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 		},
 
 		addNewCalendarEntry: function (aCalendar2, aBirthdayId, aBirthdayName, aBirthdayAge, aDate, aNextDate, aBirthdayTitle) {
-			var strBundle = document.getElementById("cardbook-strings");
-
 			// Strategy is to create iCalString and create Event from that string
 			var iCalString = "BEGIN:VCALENDAR\n";
 			iCalString += "BEGIN:VEVENT\n";
@@ -328,9 +324,8 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 		loadBirthdays: function (lnumberOfDays) {
 			var myContact = cardbookPreferences.getStringPref("extensions.cardbook.addressBooksNameList");
 			var useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
-			var strBundle = document.getElementById("cardbook-strings");
-			var eventInNoteEventPrefix = strBundle.getString("eventInNoteEventPrefix");
-			var deathSuffix = strBundle.getString("deathSuffix");
+			var eventInNoteEventPrefix = cardbookRepository.strBundle.GetStringFromName("eventInNoteEventPrefix");
+			var deathSuffix = cardbookRepository.strBundle.GetStringFromName("deathSuffix");
 			cardbookBirthdaysUtils.lBirthdayList = [];
 			
 			for (i in cardbookRepository.cardbookCards) {

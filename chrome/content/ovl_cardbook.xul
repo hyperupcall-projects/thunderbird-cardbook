@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://cardbook-toolbar/skin/mainToolbarButton.css" type="text/css"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % ovl_cardbookDTD SYSTEM "chrome://cardbook/locale/ovl_cardbook.dtd"> %ovl_cardbookDTD;
 ]>
@@ -9,8 +8,6 @@
 <overlay id="ovl_cardbook"
 	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<script src="wdw_log.js"/>
 	<script src="cardbookObserver.js"/>
 	<script src="cardbookUtils.js"/>

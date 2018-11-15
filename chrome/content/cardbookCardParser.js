@@ -1,9 +1,11 @@
 if ("undefined" == typeof(cardbookCardParser)) {
 	try {
 		ChromeUtils.import("resource://gre/modules/Services.jsm");
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 	catch(e) {
 		Components.utils.import("resource://gre/modules/Services.jsm");
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 
 	function cardbookCardParser(vCardData, vSiteUrl, vEtag, vDirPrefId) {
@@ -413,8 +415,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								}
 								// for users that shares Thunderbird contacts between profiles, it's good to automatically record Thunderbird custom fields
 								if (vCardDataArrayHeader == "X-CUSTOM1" || vCardDataArrayHeader == "X-CUSTOM2" || vCardDataArrayHeader == "X-CUSTOM3" || vCardDataArrayHeader == "X-CUSTOM4") {
-									var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-									var customLabel = strBundle.GetStringFromName("customLabel");
+									var customLabel = cardbookRepository.strBundle.GetStringFromName("customLabel");
 									var found = false
 									for (var i = 0; i < cardbookRepository.customFields['pers'].length; i++) {
 										if (cardbookRepository.customFields['pers'][i][0] == vCardDataArrayHeader) {

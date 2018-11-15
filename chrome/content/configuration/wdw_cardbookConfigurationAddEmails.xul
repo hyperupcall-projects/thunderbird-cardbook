@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://messenger/skin/addressbook/abContactsPanel.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 
 <!DOCTYPE window [
 	<!ENTITY % cardbookConfigurationAddRestrictionDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfigurationAddEmails.dtd"> %cardbookConfigurationAddRestrictionDTD;
@@ -16,8 +15,6 @@
 	persist="screenX screenY width height"
 	style="min-width:400px;min-height:200px;">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<script src="chrome://cardbook/content/wdw_log.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>

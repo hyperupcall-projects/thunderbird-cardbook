@@ -1,4 +1,10 @@
 if ("undefined" == typeof(wdw_cardbookConfigurationAddEmails)) {
+	try {
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+	catch(e) {
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
 	var wdw_cardbookConfigurationAddEmails = {
 		
 		loadInclExcl: function () {
@@ -30,8 +36,7 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddEmails)) {
 		},
 		
 		load: function () {
-			var strBundle = document.getElementById("cardbook-strings");
-			document.title = strBundle.getString("wdw_cardbookConfigurationAddEmails" + window.arguments[0].context + "Title");
+			document.title = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookConfigurationAddEmails" + window.arguments[0].context + "Title");
 			wdw_cardbookConfigurationAddEmails.loadInclExcl();
 			wdw_cardbookConfigurationAddEmails.loadMailAccounts();
 			wdw_cardbookConfigurationAddEmails.loadAB();

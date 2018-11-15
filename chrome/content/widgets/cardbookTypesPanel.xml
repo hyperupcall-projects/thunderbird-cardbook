@@ -167,8 +167,7 @@
 				<parameter name="aCheckedSourceList"/>
 				<body><![CDATA[
 					var addItemTextbox = document.getAnonymousElementByAttribute(this, "anonid", "addItemTextbox");
-					var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-					addItemTextbox.setAttribute('placeholder', strBundle.GetStringFromName("typeAddNew"));
+					addItemTextbox.setAttribute('placeholder', cardbookRepository.strBundle.GetStringFromName("typeAddNew"));
 					var ABType = cardbookPreferences.getType(this.dirPrefId);
 					var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
 					if (cardbookRepository.cardbookCoreTypes[ABTypeFormat].addnew == true) {

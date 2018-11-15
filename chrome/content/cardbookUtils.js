@@ -2,10 +2,12 @@ if ("undefined" == typeof(cardbookUtils)) {
 	try {
 		ChromeUtils.import("resource:///modules/mailServices.js");
 		ChromeUtils.import("resource://gre/modules/Services.jsm");
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 	catch(e) {
 		Components.utils.import("resource:///modules/mailServices.js");
 		Components.utils.import("resource://gre/modules/Services.jsm");
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 
 	var cardbookUtils = {
@@ -196,24 +198,23 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		updatePanelMenulist: function (aType, aPanel) {
-			var strBundle = document.getElementById("cardbook-strings");
 			let myMenulist = document.getElementById(aPanel.id.replace("Panel", "Menulist"));
 			
 			let label = "";
 			let itemsList = aPanel.itemsLabel;
 			if (itemsList.length > 1) {
 				if (aType === "category") {
-					label = strBundle.getString("multipleCategories");
+					label = cardbookRepository.strBundle.GetStringFromName("multipleCategories");
 				} else if (aType === "type") {
-					label = strBundle.getString("multipleTypes");
+					label = cardbookRepository.strBundle.GetStringFromName("multipleTypes");
 				}
 			} else if (itemsList.length == 1) {
 				label = itemsList[0];
 			} else {
 				if (aType === "category") {
-					label = strBundle.getString("none");
+					label = cardbookRepository.strBundle.GetStringFromName("none");
 				} else if (aType === "type") {
-					// label = strBundle.getString("noType");
+					// label = cardbookRepository.strBundle.GetStringFromName("noType");
 					// better empty
 					label = "";
 				}
@@ -1029,11 +1030,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 			if (aReadOnly) {
 				var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
-				document.getElementById('note' + panesView + 'TextBox').value = myEvents.remainingNote.join("\n");
-				document.getElementById('note' + panesView + 'TextBox').setAttribute('readonly', 'true');
-				var re = /[\n\u0085\u2028\u2029]|\r\n?/;
-				var noteArray = myEvents.remainingNote.join("\n").split(re);
-				document.getElementById('note' + panesView + 'TextBox').setAttribute('rows', noteArray.length);
+				if (document.getElementById('note' + panesView + 'TextBox')) {
+					var myNoteBox = document.getElementById('note' + panesView + 'TextBox');
+				} else if (document.getElementById('noteTextBox')) {
+					var myNoteBox = document.getElementById('noteTextBox');
+				}
+				if (myNoteBox) {
+					myNoteBox.value = myEvents.remainingNote.join("\n");
+					myNoteBox.setAttribute('readonly', 'true');
+					var re = /[\n\u0085\u2028\u2029]|\r\n?/;
+					var noteArray = myEvents.remainingNote.join("\n").split(re);
+					myNoteBox.setAttribute('rows', noteArray.length);
+				}
 			} else {
 				document.getElementById('noteTextBox').value = myEvents.remainingNote.join("\n");
 				if (aReadOnly) {
@@ -1652,8 +1660,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 				while (myNoteArray[0] == "") {
 					myNoteArray.shift();
 				}
-				var strBundle = document.getElementById("cardbook-strings");
-				var eventInNoteEventPrefix = strBundle.getString("eventInNoteEventPrefix");
+				var eventInNoteEventPrefix = cardbookRepository.strBundle.GetStringFromName("eventInNoteEventPrefix");
 				for (var i = 0; i < aEventsArray.length; i++) {
 					if (aEventsArray[i][2]) {
 						myEventsArray.push(eventInNoteEventPrefix + ":" + aEventsArray[i][1] + ":" + aEventsArray[i][0] + ":PREF");
@@ -1670,8 +1677,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			var myResult = [];
 			var myRemainingNote = [];
 			var myRemainingOthers = [];
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var eventInNoteEventPrefix = strBundle.GetStringFromName("eventInNoteEventPrefix");
+			var eventInNoteEventPrefix = cardbookRepository.strBundle.GetStringFromName("eventInNoteEventPrefix");
 			var typesList = [ "Birthday" , eventInNoteEventPrefix ];
 			for (var i = 0; i < aCardNoteArray.length; i++) {
 				var found = false;
@@ -2159,8 +2165,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 
 		callFilePicker: function (aTitle, aMode, aType, aDefaultFileName, aCallback, aCallbackParam) {
 			try {
-				var strBundle = document.getElementById("cardbook-strings");
-				var myWindowTitle = strBundle.getString(aTitle);
+				var myWindowTitle = cardbookRepository.strBundle.GetStringFromName(aTitle);
 				var nsIFilePicker = Components.interfaces.nsIFilePicker;
 				var fp = Components.classes["@mozilla.org/filepicker;1"].createInstance(nsIFilePicker);
 				if (aMode === "SAVE") {
@@ -2197,8 +2202,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 
 		callDirPicker: function (aTitle, aCallback, aCallbackParam) {
 			try {
-				var strBundle = document.getElementById("cardbook-strings");
-				var myWindowTitle = strBundle.getString(aTitle);
+				var myWindowTitle = cardbookRepository.strBundle.GetStringFromName(aTitle);
 				var nsIFilePicker = Components.interfaces.nsIFilePicker;
 				var fp = Components.classes["@mozilla.org/filepicker;1"].createInstance(nsIFilePicker);
 				fp.init(window, myWindowTitle, nsIFilePicker.modeGetFolder);
@@ -2646,20 +2650,19 @@ if ("undefined" == typeof(cardbookUtils)) {
 		
 		// aMode : export|import|search|cardstree
 		getAllAvailableColumns: function (aMode) {
-			var strBundle = document.getElementById("cardbook-strings");
 			var result = [];
 			for (var i in cardbookRepository.allColumns) {
 				for (var j = 0; j < cardbookRepository.allColumns[i].length; j++) {
 					if (i != "arrayColumns" && i != "categories" && i != "calculated" && i != "technicalForTree") {
-						result.push([cardbookRepository.allColumns[i][j], strBundle.getString(cardbookRepository.allColumns[i][j] + "Label")]);
+						result.push([cardbookRepository.allColumns[i][j], cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns[i][j] + "Label")]);
 					} else if (i == "calculated" && aMode == "search") {
-						result.push([cardbookRepository.allColumns[i][j], strBundle.getString(cardbookRepository.allColumns[i][j] + "Label")]);
+						result.push([cardbookRepository.allColumns[i][j], cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns[i][j] + "Label")]);
 					} else if (i == "calculated" && aMode == "cardstree") {
-						result.push([cardbookRepository.allColumns[i][j], strBundle.getString(cardbookRepository.allColumns[i][j] + "Label")]);
+						result.push([cardbookRepository.allColumns[i][j], cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns[i][j] + "Label")]);
 					} else if (i == "technicalForTree" && aMode == "cardstree") {
-						result.push([cardbookRepository.allColumns[i][j], strBundle.getString(cardbookRepository.allColumns[i][j] + "Label")]);
+						result.push([cardbookRepository.allColumns[i][j], cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns[i][j] + "Label")]);
 					} else if (i == "categories") {
-						result.push([cardbookRepository.allColumns[i][j] + ".0.array", strBundle.getString(cardbookRepository.allColumns[i][j] + "Label")]);
+						result.push([cardbookRepository.allColumns[i][j] + ".0.array", cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns[i][j] + "Label")]);
 					}
 				}
 			}
@@ -2672,18 +2675,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 				if (aMode != "export" && aMode != "import") {
 					for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
 						result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + ".all",
-													strBundle.getString(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label")]);
+													cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label")]);
 					}
 				}
 				for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
 					result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + ".notype",
-												strBundle.getString(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + strBundle.getString("importNoTypeLabel") + ")"]);
+												cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + cardbookRepository.strBundle.GetStringFromName("importNoTypeLabel") + ")"]);
 				}
 				var myPrefTypes = cardbookTypes.getTypesFromDirPrefId(cardbookRepository.allColumns.arrayColumns[i][0]);
 				for (var j = 0; j < myPrefTypes.length; j++) {
 					for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
 						result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + "." + myPrefTypes[j][1],
-													strBundle.getString(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + myPrefTypes[j][0] + ")"]);
+													cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label") + " (" + myPrefTypes[j][0] + ")"]);
 					}
 				}
 			}
@@ -3251,18 +3254,17 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		formatStringForOutput: function(aStringCode, aValuesArray, aErrorCode) {
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 			if (aValuesArray) {
 				if (aErrorCode) {
-					wdw_cardbooklog.updateStatusProgressInformation(strBundle.formatStringFromName(aStringCode, aValuesArray, aValuesArray.length), aErrorCode);
+					wdw_cardbooklog.updateStatusProgressInformation(cardbookRepository.strBundle.formatStringFromName(aStringCode, aValuesArray, aValuesArray.length), aErrorCode);
 				} else {
-					wdw_cardbooklog.updateStatusProgressInformation(strBundle.formatStringFromName(aStringCode, aValuesArray, aValuesArray.length));
+					wdw_cardbooklog.updateStatusProgressInformation(cardbookRepository.strBundle.formatStringFromName(aStringCode, aValuesArray, aValuesArray.length));
 				}
 			} else {
 				if (aErrorCode) {
-					wdw_cardbooklog.updateStatusProgressInformation(strBundle.GetStringFromName(aStringCode), aErrorCode);
+					wdw_cardbooklog.updateStatusProgressInformation(cardbookRepository.strBundle.GetStringFromName(aStringCode), aErrorCode);
 				} else {
-					wdw_cardbooklog.updateStatusProgressInformation(strBundle.GetStringFromName(aStringCode));
+					wdw_cardbooklog.updateStatusProgressInformation(cardbookRepository.strBundle.GetStringFromName(aStringCode));
 				}
 			}
 		}

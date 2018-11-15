@@ -140,8 +140,7 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 		
 		search: function () {
 			if (document.getElementById('peopleSearchInput').value == "") {
-				var strBundle = document.getElementById("cardbook-strings");
-				document.getElementById('peopleSearchInput').placeholder = strBundle.getString("cardbookSearchInputDefault");
+				document.getElementById('peopleSearchInput').placeholder = cardbookRepository.strBundle.GetStringFromName("cardbookSearchInputDefault");
 			}
 			wdw_cardbookContactsSidebar.searchResults = [];
 			var searchAB = document.getElementById('CardBookABMenulist').value;
@@ -723,8 +722,7 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 													wdw_cardbookContactsSidebar.ABInclRestrictions, wdw_cardbookContactsSidebar.ABExclRestrictions);
 			wdw_cardbookContactsSidebar.onABChange();
 			
-			var strBundle = document.getElementById("cardbook-strings");
-			document.getElementById('peopleSearchInput').placeholder = strBundle.getString("cardbookSearchInputDefault");
+			document.getElementById('peopleSearchInput').placeholder = cardbookRepository.strBundle.GetStringFromName("cardbookSearchInputDefault");
 		},
 		
 		onABChange: function (aParams) {

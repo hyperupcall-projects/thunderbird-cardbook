@@ -29,19 +29,18 @@ if ("undefined" == typeof(wdw_cardbookAskUser)) {
 	var wdw_cardbookAskUser = {
 		load: function () {
 			myAskUserObserver.register();
-			var strBundle = document.getElementById("cardbook-strings");
-			document.title = strBundle.getString("askUserTitle");
+			document.title = cardbookRepository.strBundle.GetStringFromName("askUserTitle");
 			document.getElementById('messageLabel').value = window.arguments[0].message;
-			document.getElementById('askUserButton1').label = strBundle.getString(window.arguments[0].button1 + "AskUserLabel");
-			document.getElementById('askUserButton2').label = strBundle.getString(window.arguments[0].button2 + "AskUserLabel");
+			document.getElementById('askUserButton1').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].button1 + "AskUserLabel");
+			document.getElementById('askUserButton2').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].button2 + "AskUserLabel");
 			if (window.arguments[0].button3 != null && window.arguments[0].button3 !== undefined && window.arguments[0].button3 != "") {
-				document.getElementById('askUserButton3').label = strBundle.getString(window.arguments[0].button3 + "AskUserLabel");
+				document.getElementById('askUserButton3').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].button3 + "AskUserLabel");
 				document.getElementById('askUserButton3').hidden = false;
 			} else {
 				document.getElementById('askUserButton3').hidden = true;
 			}
 			if (window.arguments[0].button4 != null && window.arguments[0].button4 !== undefined && window.arguments[0].button4 != "") {
-				document.getElementById('askUserButton4').label = strBundle.getString(window.arguments[0].button4 + "AskUserLabel");
+				document.getElementById('askUserButton4').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].button4 + "AskUserLabel");
 				document.getElementById('askUserButton4').hidden = false;
 			} else {
 				document.getElementById('askUserButton4').hidden = true;

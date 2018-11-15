@@ -4,7 +4,6 @@
 <?xml-stylesheet href="chrome://messenger/skin/preferences/preferences.css"?>
 <?xml-stylesheet href="chrome://cardbook-config/skin/cardbookConfiguration.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookCheckboxes.css" type="text/css"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!-- for the toolbarbutton-icon-fill-attention var -->
 <?xml-stylesheet href="chrome://messenger/skin/messenger.css" type="text/css"?>
 <!-- for the preference star -->
@@ -22,8 +21,6 @@
 	ondialogdisclosure="wdw_cardbookConfiguration.cancel();"
 	windowtype="CardBook:configurationWindow"
 	id="wdw_cardbookConfigurationWindow" flex="1">
-
-	<stringbundleset id="stringbundleset"/>
 
 	<script src="chrome://cardbook/content/configuration/wdw_cardbookConfiguration.js"/>
 	<script src="chrome://cardbook/content/cardbookDiscovery.js"/>

@@ -849,8 +849,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookRepository.cardbookServerGetForMergeResponse[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerGetForMergeError[aConnection.connPrefId]++;
 							if (e.message == "") {
-								var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-								cardbookUtils.formatStringForOutput("parsingCardError", [aConnection.connDescription, strBundle.GetStringFromName(e.code), response], "Error");
+								cardbookUtils.formatStringForOutput("parsingCardError", [aConnection.connDescription, cardbookRepository.strBundle.GetStringFromName(e.code), response], "Error");
 							} else {
 								cardbookUtils.formatStringForOutput("parsingCardError", [aConnection.connDescription, e.message, response], "Error");
 							}
@@ -894,8 +893,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookRepository.cardbookServerGetResponse[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerGetError[aConnection.connPrefId]++;
 							if (e.message == "") {
-								var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-								cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, strBundle.GetStringFromName(e.code), response], "Error");
+								cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, cardbookRepository.strBundle.GetStringFromName(e.code), response], "Error");
 							} else {
 								cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, e.message, response], "Error");
 							}
@@ -965,8 +963,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 													cardbookRepository.cardbookServerGetResponse[aConnection.connPrefId]++;
 													cardbookRepository.cardbookServerGetError[aConnection.connPrefId]++;
 													if (e.message == "") {
-														var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-														cardbookUtils.formatStringForOutput("parsingCardError", [aConnection.connDescription, strBundle.GetStringFromName(e.code), myContent], "Error");
+														cardbookUtils.formatStringForOutput("parsingCardError", [aConnection.connDescription, cardbookRepository.strBundle.GetStringFromName(e.code), myContent], "Error");
 													} else {
 														cardbookUtils.formatStringForOutput("parsingCardError", [aConnection.connDescription, e.message, myContent], "Error");
 													}
@@ -1169,8 +1166,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					} else if (solveConflicts === "Remote") {
 						var conflictResult = "delete";
 					} else {
-						var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-						var message = strBundle.formatStringFromName("cardUpdatedOnDiskDeletedOnServer", [aParams.aConnection.connDescription, aCard.fn], 2);
+						var message = cardbookRepository.strBundle.formatStringFromName("cardUpdatedOnDiskDeletedOnServer", [aParams.aConnection.connDescription, aCard.fn], 2);
 						var askUserResult = cardbookSynchronization.askUser(message, "keep", "delete");
 						var conflictResult = askUserResult.result;
 					}
@@ -1246,8 +1242,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					} else if (solveConflicts === "Remote") {
 						var conflictResult = "keep";
 					} else {
-						var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-						var message = strBundle.formatStringFromName("cardDeletedOnDiskUpdatedOnServer", [aConnection.connDescription, myCacheCard.fn], 2);
+						var message = cardbookRepository.strBundle.formatStringFromName("cardDeletedOnDiskUpdatedOnServer", [aConnection.connDescription, myCacheCard.fn], 2);
 						var askUserResult = cardbookSynchronization.askUser(message, "keep", "delete");
 						var conflictResult = askUserResult.result;
 					}
@@ -1276,8 +1271,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					} else if (solveConflicts === "Remote") {
 						var conflictResult = "remote";
 					} else {
-						var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-						var message = strBundle.formatStringFromName("cardUpdatedOnBoth", [aConnection.connDescription, myCacheCard.fn], 2);
+						var message = cardbookRepository.strBundle.formatStringFromName("cardUpdatedOnBoth", [aConnection.connDescription, myCacheCard.fn], 2);
 						var askUserResult = cardbookSynchronization.askUser(message, "local", "remote", "merge");
 						var conflictResult = askUserResult.result;
 					}
@@ -2347,8 +2341,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							}
 							catch (e) {
 								if (e.message == "") {
-									var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-									cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, strBundle.GetStringFromName(e.code), cardContent], "Error");
+									cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, cardbookRepository.strBundle.GetStringFromName(e.code), cardContent], "Error");
 								} else {
 									cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, e.message, cardContent], "Error");
 								}
@@ -2446,8 +2439,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								cardbookRepository.cardbookServerSyncError[aParams.aPrefId]++;
 								cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;
 								if (e.message == "") {
-									var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-									cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, strBundle.GetStringFromName(e.code), fileContentArray[i]], "Error");
+									cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, cardbookRepository.strBundle.GetStringFromName(e.code), fileContentArray[i]], "Error");
 								} else {
 									cardbookUtils.formatStringForOutput("parsingCardError", [aParams.aPrefIdName, e.message, fileContentArray[i]], "Error");
 								}
@@ -2460,7 +2452,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
 																		"", aParams.aPrefIdType, aParams.aSource);
 							} else {
-								cardbookSynchronization.importCard(myCard, aParams.aTarget, trueaParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+								cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
 																		"", aParams.aPrefIdType);
 							}
 							myCard = null;
@@ -2506,10 +2498,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					}
 				}
 
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 				if (aAskUser && !cardbookRepository.importConflictChoicePersist && cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
-					var message = strBundle.formatStringFromName("cardAlreadyExists", [myTargetPrefIdName, aNewCard.fn], 2);
-					var confirmMessage = strBundle.GetStringFromName("askUserPersistMessage");
+					var message = cardbookRepository.strBundle.formatStringFromName("cardAlreadyExists", [myTargetPrefIdName, aNewCard.fn], 2);
+					var confirmMessage = cardbookRepository.strBundle.GetStringFromName("askUserPersistMessage");
 					var askUserResult = cardbookSynchronization.askUser(message, "keep", "overwrite", "duplicate", "merge", confirmMessage, false);
 					cardbookRepository.importConflictChoice = askUserResult.result;
 					cardbookRepository.importConflictChoicePersist = askUserResult.resultConfirm;
@@ -2523,7 +2514,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						break;
 					case "duplicate":
 						aNewCard.cardurl = "";
-						aNewCard.fn = aNewCard.fn + " " + strBundle.GetStringFromName("fnDuplicatedMessage");
+						aNewCard.fn = aNewCard.fn + " " + cardbookRepository.strBundle.GetStringFromName("fnDuplicatedMessage");
 						cardbookUtils.setCardUUID(aNewCard);
 						cardbookRepository.saveCard(myNullCard, aNewCard, aSource);
 						break;

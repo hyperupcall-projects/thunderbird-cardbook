@@ -60,8 +60,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 						}
 					} else {
 						try {
-							var strBundle = document.getElementById("cardbook-strings");
-							var translated = strBundle.getString("types." + aType.toLowerCase() + "." + finalResult[i].toLowerCase());
+							var translated = cardbookRepository.strBundle.GetStringFromName("types." + aType.toLowerCase() + "." + finalResult[i].toLowerCase());
 							if (translated != null && translated !== undefined && translated != "") {
 								finalResult1.push([finalResult[i], translated]);
 							} else {
@@ -161,7 +160,6 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 
 		loadFnFormula: function () {
 			document.getElementById("fnFormulaTextBox").value = cardbookPreferences.getFnFormula(window.arguments[0].dirPrefId);
-			var strBundle = document.getElementById("cardbook-strings");
 			var orgStructure = cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
 			if (orgStructure != "") {
 				var allOrg = cardbookUtils.unescapeArray(cardbookUtils.escapeString(orgStructure).split(";"));
@@ -169,17 +167,17 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 				var allOrg = [];
 			}
 			var myLabel = "";
-			myLabel = myLabel + "{{1}} : " + strBundle.getString("prefixnameLabel") + "    ";
-			myLabel = myLabel + "{{2}} : " + strBundle.getString("firstnameLabel") + "    ";
-			myLabel = myLabel + "{{3}} : " + strBundle.getString("othernameLabel") + "    ";
-			myLabel = myLabel + "{{4}} : " + strBundle.getString("lastnameLabel");
+			myLabel = myLabel + "{{1}} : " + cardbookRepository.strBundle.GetStringFromName("prefixnameLabel") + "    ";
+			myLabel = myLabel + "{{2}} : " + cardbookRepository.strBundle.GetStringFromName("firstnameLabel") + "    ";
+			myLabel = myLabel + "{{3}} : " + cardbookRepository.strBundle.GetStringFromName("othernameLabel") + "    ";
+			myLabel = myLabel + "{{4}} : " + cardbookRepository.strBundle.GetStringFromName("lastnameLabel");
 			document.getElementById('fnFormulaDescriptionLabel1').value = myLabel.trim();
 			myLabel = "";
-			myLabel = myLabel + "{{5}} : " + strBundle.getString("suffixnameLabel") + "    ";
-			myLabel = myLabel + "{{6}} : " + strBundle.getString("nicknameLabel") + "    ";
+			myLabel = myLabel + "{{5}} : " + cardbookRepository.strBundle.GetStringFromName("suffixnameLabel") + "    ";
+			myLabel = myLabel + "{{6}} : " + cardbookRepository.strBundle.GetStringFromName("nicknameLabel") + "    ";
 			var count = 7;
 			if (allOrg.length === 0) {
-				myLabel = myLabel + "{{" + count + "}} : " + strBundle.getString("orgLabel");
+				myLabel = myLabel + "{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("orgLabel");
 				count++;
 			} else {
 				for (var i = 0; i < allOrg.length; i++) {
@@ -189,9 +187,9 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			}
 			document.getElementById('fnFormulaDescriptionLabel2').value = myLabel.trim();
 			myLabel = "";
-			myLabel = myLabel + "{{" + count + "}} : " + strBundle.getString("titleLabel") + "    ";
+			myLabel = myLabel + "{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("titleLabel") + "    ";
 			count++;
-			myLabel = myLabel + "{{" + count + "}} : " + strBundle.getString("roleLabel") + "    ";
+			myLabel = myLabel + "{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("roleLabel") + "    ";
 			document.getElementById('fnFormulaDescriptionLabel3').value = myLabel.trim();
 		},
 

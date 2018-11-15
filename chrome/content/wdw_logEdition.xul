@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/logEdition.css" type="text/css"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % logDTD SYSTEM "chrome://cardbook/locale/wdw_logEdition.dtd"> %logDTD;
 ]>
@@ -14,8 +13,6 @@
 	windowtype="CardBook:logEditionWindow"
 	style="min-width:400px;min-height:100px;">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<script src="cardbookClipboard.js"/>
 	<script src="cardbookUtils.js"/>
 	<script src="wdw_log.js"/>

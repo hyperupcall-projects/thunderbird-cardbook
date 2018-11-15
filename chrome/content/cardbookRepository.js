@@ -11,6 +11,8 @@ var cardbookRepository = {
 	cardbookDatabaseVersion : "6",
 	cardbookDatabaseName : "CardBook",
 	
+	strBundle : Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties"),
+	
 	LIGHTNING_ID : "{e2fda1a4-762b-4020-b5ad-a41df1933103}",
 	
 	windowParams : "chrome,titlebar,resizable,all,dialog=no",
@@ -296,9 +298,8 @@ var cardbookRepository = {
 	},
 
     loadPossibleCustomFields: function () {
-		let strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 		for (let myCode in cardbookRepository.possibleCustomFields) {
-			cardbookRepository.possibleCustomFields[myCode].label = strBundle.GetStringFromName(myCode.replace(/^X-/, "").replace(/-/g, "").toLowerCase() + "Label");
+			cardbookRepository.possibleCustomFields[myCode].label = cardbookRepository.strBundle.GetStringFromName(myCode.replace(/^X-/, "").replace(/-/g, "").toLowerCase() + "Label");
 			let found = false;
 			for (let j = 0; j < cardbookRepository.customFields.pers.length; j++) {
 				if (cardbookRepository.customFields.pers[j][0] == myCode) {
@@ -424,9 +425,8 @@ var cardbookRepository = {
 	},
 
 	setGenderLookup: function() {
-		var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 		for (var type in cardbookRepository.cardbookGenderLookup) {
-			cardbookRepository.cardbookGenderLookup[type] = strBundle.GetStringFromName("types.gender." + type.toLowerCase());
+			cardbookRepository.cardbookGenderLookup[type] = cardbookRepository.strBundle.GetStringFromName("types.gender." + type.toLowerCase());
 		}
 	},
 

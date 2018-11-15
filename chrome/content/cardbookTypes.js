@@ -1,10 +1,13 @@
 if ("undefined" == typeof(cardbookTypes)) {
 	try {
 		ChromeUtils.import("resource://gre/modules/Services.jsm");
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 	catch(e) {
 		Components.utils.import("resource://gre/modules/Services.jsm");
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
+
 
 	var cardbookTypes = {
 		
@@ -139,8 +142,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			if (prefResult != "") {
 				return prefResult;
 			} else {
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-				return strBundle.GetStringFromName(aTypeCode);
+				return cardbookRepository.strBundle.GetStringFromName(aTypeCode);
 			}
 			return aTypeCode;
 		},
@@ -513,7 +515,6 @@ if ("undefined" == typeof(cardbookTypes)) {
 		},
 
 		constructOrg: function (aReadOnly, aOrgValue, aTitleValue, aRoleValue) {
-			var strBundle = document.getElementById("cardbook-strings");
 			var aOrigBox = document.getElementById('orgRows');
 			var orgStructure = cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
 			var currentRow;
@@ -543,12 +544,12 @@ if ("undefined" == typeof(cardbookTypes)) {
 				if (aReadOnly) {
 					if (myOrgValue != "") {
 						currentRow = cardbookElementTools.addGridRow(aOrigBox, 'orgRow_0', {align: 'center'});
-						cardbookElementTools.addLabel(currentRow, 'orgLabel', strBundle.getString("orgLabel"), 'orgTextBox_0', {class: 'header'});
+						cardbookElementTools.addLabel(currentRow, 'orgLabel', cardbookRepository.strBundle.GetStringFromName("orgLabel"), 'orgTextBox_0', {class: 'header'});
 						cardbookElementTools.addTextbox(currentRow, 'orgTextBox_0', myOrgValue, {flex: '1', readonly: 'true'});
 					}
 				} else {
 					currentRow = cardbookElementTools.addGridRow(aOrigBox, 'orgRow_0', {align: 'center'});
-					cardbookElementTools.addLabel(currentRow, 'orgLabel', strBundle.getString("orgLabel"), 'orgTextBox_0', {class: 'header'});
+					cardbookElementTools.addLabel(currentRow, 'orgLabel', cardbookRepository.strBundle.GetStringFromName("orgLabel"), 'orgTextBox_0', {class: 'header'});
 					var myTextBox = cardbookElementTools.addTextbox(currentRow, 'orgTextBox_0', myOrgValue, {flex: '1', type: 'autocomplete', autocompletesearch: 'form-history', autocompletesearchparam: 'orgTextBox_0', class:'padded'});
 					myTextBox.addEventListener("input", wdw_cardEdition.setDisplayName, false);
 				}
@@ -556,28 +557,27 @@ if ("undefined" == typeof(cardbookTypes)) {
 			if (aReadOnly) {
 				if (aTitleValue != "") {
 					currentRow = cardbookElementTools.addGridRow(aOrigBox, 'titleRow', {align: 'center'});
-					cardbookElementTools.addLabel(currentRow, 'titleLabel', strBundle.getString("titleLabel"), 'titleTextBox', {class: 'header'});
+					cardbookElementTools.addLabel(currentRow, 'titleLabel', cardbookRepository.strBundle.GetStringFromName("titleLabel"), 'titleTextBox', {class: 'header'});
 					cardbookElementTools.addTextbox(currentRow, 'titleTextBox', aTitleValue, {flex: '1', readonly: 'true'});
 				}
 				if (aRoleValue != "") {
 					currentRow = cardbookElementTools.addGridRow(aOrigBox, 'roleRow', {align: 'center'});
-					cardbookElementTools.addLabel(currentRow, 'roleLabel', strBundle.getString("roleLabel"), 'roleTextBox', {class: 'header'});
+					cardbookElementTools.addLabel(currentRow, 'roleLabel', cardbookRepository.strBundle.GetStringFromName("roleLabel"), 'roleTextBox', {class: 'header'});
 					cardbookElementTools.addTextbox(currentRow, 'roleTextBox', aRoleValue, {flex: '1', readonly: 'true'});
 				}
 			} else {
 				currentRow = cardbookElementTools.addGridRow(aOrigBox, 'titleRow', {align: 'center'});
-				cardbookElementTools.addLabel(currentRow, 'titleLabel', strBundle.getString("titleLabel"), 'titleTextBox', {class: 'header'});
+				cardbookElementTools.addLabel(currentRow, 'titleLabel', cardbookRepository.strBundle.GetStringFromName("titleLabel"), 'titleTextBox', {class: 'header'});
 				var myTextBox = cardbookElementTools.addTextbox(currentRow, 'titleTextBox', aTitleValue, {flex: '1', type: 'autocomplete', autocompletesearch: 'form-history', autocompletesearchparam: 'titleTextBox', class:'padded'});
 				myTextBox.addEventListener("input", wdw_cardEdition.setDisplayName, false);
 				currentRow = cardbookElementTools.addGridRow(aOrigBox, 'roleRow', {align: 'center'});
-				cardbookElementTools.addLabel(currentRow, 'roleLabel', strBundle.getString("roleLabel"), 'roleTextBox', {class: 'header'});
+				cardbookElementTools.addLabel(currentRow, 'roleLabel', cardbookRepository.strBundle.GetStringFromName("roleLabel"), 'roleTextBox', {class: 'header'});
 				var myTextBox = cardbookElementTools.addTextbox(currentRow, 'roleTextBox', aRoleValue, {flex: '1', type: 'autocomplete', autocompletesearch: 'form-history', autocompletesearchparam: 'roleTextBox', class:'padded'});
 				myTextBox.addEventListener("input", wdw_cardEdition.setDisplayName, false);
 			}
 		},
 
 		constructCustom: function (aReadOnly, aType, aOtherValue) {
-			var strBundle = document.getElementById("cardbook-strings");
 			var aOrigBox = document.getElementById(aType + 'Rows');
 
 			var othersTemp = JSON.parse(JSON.stringify(aOtherValue));
@@ -614,7 +614,6 @@ if ("undefined" == typeof(cardbookTypes)) {
 		},
 
 		loadDynamicTypes: function (aType, aIndex, aInputTypes, aPgName, aPgType, aCardValue, aVersion) {
-			var strBundle = document.getElementById("cardbook-strings");
 			var aOrigBox = document.getElementById(aType + 'Groupbox');
 			
 			if (aIndex == 0) {
@@ -629,7 +628,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			
 			var aPrefButton = cardbookElementTools.addPrefStar(aHBox, aType, aIndex, cardbookUtils.getPrefBooleanFromTypes(aInputTypes))
 			
-			cardbookElementTools.addLabel(aHBox, aType + '_' + aIndex + '_prefWeightBoxLabel', cardbookPreferences.getPrefValueLabel(), aType + '_' + aIndex + '_prefWeightBox', {tooltip: strBundle.getString("prefWeightTooltip")});
+			cardbookElementTools.addLabel(aHBox, aType + '_' + aIndex + '_prefWeightBoxLabel', cardbookPreferences.getPrefValueLabel(), aType + '_' + aIndex + '_prefWeightBox', {tooltip: cardbookRepository.strBundle.GetStringFromName("prefWeightTooltip")});
 			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_prefWeightBox', cardbookUtils.getPrefValueFromTypes(aInputTypes, document.getElementById('versionTextBox').value), {size: "5"});
 			if (aPrefButton.getAttribute('haspref')) {
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBoxLabel').disabled = false;
@@ -747,15 +746,14 @@ if ("undefined" == typeof(cardbookTypes)) {
 				}
 			} else if (aType == "tel") {
 				function fireInputTel(event) {
-					var strBundle = document.getElementById("cardbook-strings");
 					var myValidationButton = document.getElementById(aType + '_' + aIndex + '_validateButton');
 					var tel = PhoneNumber.Parse(this.value, wdw_cardEdition.cardRegion);
 					if (tel && tel.internationalFormat && this.value == tel.internationalFormat) {
 						myValidationButton.setAttribute('label', '✔');
-						myValidationButton.setAttribute('tooltiptext', strBundle.getString("validatedEntryTooltip"));
+						myValidationButton.setAttribute('tooltiptext', cardbookRepository.strBundle.GetStringFromName("validatedEntryTooltip"));
 					} else {
 						myValidationButton.setAttribute('label', '!');
-						myValidationButton.setAttribute('tooltiptext', strBundle.getString("notValidatedEntryTooltip"));
+						myValidationButton.setAttribute('tooltiptext', cardbookRepository.strBundle.GetStringFromName("notValidatedEntryTooltip"));
 					}
 				};
 				document.getElementById(aType + '_' + aIndex + '_valueBox').addEventListener("input", fireInputTel, false);
@@ -766,17 +764,16 @@ if ("undefined" == typeof(cardbookTypes)) {
 					if (document.getElementById(this.id).disabled) {
 						return;
 					}
-					var strBundle = document.getElementById("cardbook-strings");
 					var myIdArray = this.id.split('_');
 					var myTelTextBox = document.getElementById(aType + '_' + aIndex + '_valueBox');
 					var tel = PhoneNumber.Parse(myTelTextBox.value, wdw_cardEdition.cardRegion);
 					if (tel && tel.internationalFormat) {
 						myTelTextBox.value = tel.internationalFormat;
 						this.setAttribute('label', '✔');
-						this.setAttribute('tooltiptext', strBundle.getString("validatedEntryTooltip"));
+						this.setAttribute('tooltiptext', cardbookRepository.strBundle.GetStringFromName("validatedEntryTooltip"));
 					} else {
 						this.setAttribute('label', '!');
-						this.setAttribute('tooltiptext', strBundle.getString("notValidatedEntryTooltip"));
+						this.setAttribute('tooltiptext', cardbookRepository.strBundle.GetStringFromName("notValidatedEntryTooltip"));
 					}
 				};
 				var myTelTextBoxValue = document.getElementById(aType + '_' + aIndex + '_valueBox').value;

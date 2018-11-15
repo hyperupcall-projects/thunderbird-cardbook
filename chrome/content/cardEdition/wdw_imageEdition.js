@@ -60,19 +60,17 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 
 		displayImageCard: function (aCard, aDisplayDefault) {
 			if (aCard.photo.localURI != null && aCard.photo.localURI !== undefined && aCard.photo.localURI != "") {
-				document.getElementById('imageBox').removeAttribute('hidden');
-				wdw_imageEdition.resizeImageCard(aCard.photo.localURI);
+				wdw_imageEdition.resizeImageCard(aCard.photo.localURI, aDisplayDefault);
 			} else {
 				if (aDisplayDefault) {
-					document.getElementById('imageBox').removeAttribute('hidden');
-					wdw_imageEdition.resizeImageCard("chrome://cardbook/skin/missing_photo_200_214.png");
+					wdw_imageEdition.resizeImageCard("chrome://cardbook/skin/missing_photo_200_214.png", aDisplayDefault);
 				} else {
 					document.getElementById('imageBox').setAttribute('hidden', 'true');
 				}
 			}
 		},
 
-		resizeImageCard: function (aFileURI) {
+		resizeImageCard: function (aFileURI, aDisplayDefault) {
 			var myImage = document.getElementById('defaultCardImage');
 			var myDummyImage = document.getElementById('imageForSizing');
 			
@@ -92,6 +90,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				myImage.width = widthFound;
 				myImage.height = heightFound;
 				myImage.src = aFileURI;
+				document.getElementById('imageBox').removeAttribute('hidden');
 			}
 			myDummyImage.onerror = function() {
 				if (document.getElementById('photolocalURITextBox')) {
@@ -103,8 +102,9 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				if (document.getElementById('photoExtensionTextBox')) {
 					document.getElementById('photoExtensionTextBox').value = "";
 				}
-				cardbookUtils.adjustFields();
-				wdw_imageEdition.resizeImageCard("chrome://cardbook/skin/missing_photo_200_214.png");
+				if (aDisplayDefault) {
+					wdw_imageEdition.resizeImageCard("chrome://cardbook/skin/missing_photo_200_214.png", aDisplayDefault);
+				}
 			}
 		},
 

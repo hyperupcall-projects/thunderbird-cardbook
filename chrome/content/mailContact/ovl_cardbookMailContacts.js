@@ -195,12 +195,11 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 
 		if (isEmailRegistered) {
 			var myCard = cardbookUtils.getCardFromEmail(myEmail);
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 			document.getElementById("editInCardBookMenu").setAttribute("cardbookId", myCard.dirPrefId+"::"+myCard.uid);
 			if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
-				document.getElementById('editInCardBookMenu').label=strBundle.GetStringFromName("viewInCardBookMenuLabel");
+				document.getElementById('editInCardBookMenu').label=cardbookRepository.strBundle.GetStringFromName("viewInCardBookMenuLabel");
 			} else {
-				document.getElementById('editInCardBookMenu').label=strBundle.GetStringFromName("editInCardBookMenuLabel");
+				document.getElementById('editInCardBookMenu').label=cardbookRepository.strBundle.GetStringFromName("editInCardBookMenuLabel");
 			}
 			
 			cardbookUtils.addCardToIMPPMenuSubMenu(myCard, 'IMPPCardsMenuPopup');

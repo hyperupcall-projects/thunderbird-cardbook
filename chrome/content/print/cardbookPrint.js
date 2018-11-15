@@ -74,7 +74,6 @@ if ("undefined" == typeof(cardbookPrint)) {
 		},
 
 		buildHTML: function (aListOfCards, aTitle, aColumnChoice) {
-			var strBundle = document.getElementById("cardbook-strings");
 			cardbookPrint.result = '';
 			for (var i = 0; i < aListOfCards.length; i++) {
 				cardbookPrint.openTag("div", 'class="vCard"', "");
@@ -88,7 +87,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 							if (aColumnChoice.headers) {
 								cardbookPrint.openTag("tr", '', "");
 								if (aColumnChoice.fieldNames) {
-									cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', strBundle.getString(j + 'GroupboxLabel'));
+									cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(j + 'GroupboxLabel'));
 								} else {
 									cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', "");
 								}
@@ -107,7 +106,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 							} else {
 								cardbookPrint.openTag("tr", '', "");
 								if (aColumnChoice.fieldNames) {
-									cardbookPrint.openTag("td", 'class="titlevalue"', strBundle.getString(j + 'GroupboxLabel'));
+									cardbookPrint.openTag("td", 'class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(j + 'GroupboxLabel'));
 								} else {
 									cardbookPrint.openTag("td", 'class="titlevalue"', "");
 								}
@@ -127,7 +126,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 							if (aColumnChoice.headers) {
 								cardbookPrint.openTag("tr", '', "");
 								if (aColumnChoice.fieldNames) {
-									cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', strBundle.getString(j + 'GroupboxLabel'));
+									cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(j + 'GroupboxLabel'));
 								} else {
 									cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', "");
 								}
@@ -146,7 +145,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 							} else {
 								cardbookPrint.openTag("tr", '', "");
 								if (aColumnChoice.fieldNames) {
-									cardbookPrint.openTag("td", 'class="titlevalue"', strBundle.getString(j + 'GroupboxLabel'));
+									cardbookPrint.openTag("td", 'class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(j + 'GroupboxLabel'));
 								} else {
 									cardbookPrint.openTag("td", 'class="titlevalue"', "");
 								}
@@ -170,7 +169,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 										if (!found) {
 											cardbookPrint.openTag("tr", '', "");
 											if (aColumnChoice.fieldNames) {
-												cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', strBundle.getString(j + 'GroupboxLabel'));
+												cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(j + 'GroupboxLabel'));
 											} else {
 												cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', "");
 											}
@@ -182,7 +181,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 										cardbookPrint.openTag("td", 'class="dummyvalue"', "");
 										cardbookPrint.closeTag("td", false);
 										if (aColumnChoice.fieldNames) {
-											cardbookPrint.openTag("td", 'class="titlevalue"', strBundle.getString(myField + "Label"));
+											cardbookPrint.openTag("td", 'class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(myField + "Label"));
 										} else {
 											cardbookPrint.openTag("td", 'class="titlevalue"', "");
 										}
@@ -192,7 +191,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 									} else {
 										cardbookPrint.openTag("tr", '', "");
 										if (aColumnChoice.fieldNames) {
-											cardbookPrint.openTag("td", 'class="titlevalue"', strBundle.getString(myField + "Label"));
+											cardbookPrint.openTag("td", 'class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(myField + "Label"));
 										} else {
 											cardbookPrint.openTag("td", 'class="titlevalue"', "");
 										}
@@ -219,7 +218,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 											if (!found) {
 												cardbookPrint.openTag("tr", '', "");
 												if (aColumnChoice.fieldNames) {
-													cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', strBundle.getString(myField + 'GroupboxLabel'));
+													cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(myField + 'GroupboxLabel'));
 												} else {
 													cardbookPrint.openTag("td", 'colspan="8" class="titlevalue"', "");
 												}
@@ -231,7 +230,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 											cardbookPrint.closeTag("td", false);
 										} else {
 											if (aColumnChoice.fieldNames) {
-												cardbookPrint.openTag("td", 'class="titlevalue"', strBundle.getString(myField + 'Label'));
+												cardbookPrint.openTag("td", 'class="titlevalue"', cardbookRepository.strBundle.GetStringFromName(myField + 'Label'));
 											} else {
 												cardbookPrint.openTag("td", 'class="titlevalue"', "");
 											}

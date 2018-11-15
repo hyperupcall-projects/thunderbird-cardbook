@@ -58,8 +58,7 @@ if ("undefined" == typeof(wdw_cardbooklog)) {
 			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
 			var process = Components.classes["@mozilla.org/activity-process;1"].createInstance(Components.interfaces.nsIActivityProcess);
 			
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var processName = strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
+			var processName = cardbookRepository.strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
 
 			process.init(processName, "CardBook");
 			process.iconClass = "syncMail";
@@ -77,8 +76,7 @@ if ("undefined" == typeof(wdw_cardbooklog)) {
 		
 		fetchSyncActivity: function(aDirPrefId, aCountDone, aCountTotal) {
 			if (wdw_cardbooklog.syncActivity[aDirPrefId] && wdw_cardbooklog.syncActivity[aDirPrefId].syncProcess) {
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-				var processMessage = strBundle.formatStringFromName("synchroProcessed", [aCountDone, aCountTotal], 2);
+				var processMessage = cardbookRepository.strBundle.formatStringFromName("synchroProcessed", [aCountDone, aCountTotal], 2);
 				wdw_cardbooklog.syncActivity[aDirPrefId].syncProcess.setProgress(processMessage, aCountDone, aCountTotal);
 			}
 		},
@@ -99,8 +97,7 @@ if ("undefined" == typeof(wdw_cardbooklog)) {
 					gActivityManager.removeActivity(wdw_cardbooklog.syncActivity[aDirPrefId].syncEvent.id);
 				}
 			}
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var eventName = strBundle.formatStringFromName("synchroFinished", [aDirPrefName], 1);
+			var eventName = cardbookRepository.strBundle.formatStringFromName("synchroFinished", [aDirPrefName], 1);
 			var event = Components.classes["@mozilla.org/activity-event;1"].createInstance(Components.interfaces.nsIActivityEvent);
 			event.init(eventName, null, "", null, Date.now());
 			event.iconClass = "syncMail";
@@ -110,8 +107,7 @@ if ("undefined" == typeof(wdw_cardbooklog)) {
 			
 		addActivity: function(aMessageCode, aArray, aIcon) {
 			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var eventName = strBundle.formatStringFromName(aMessageCode, aArray, aArray.length);
+			var eventName = cardbookRepository.strBundle.formatStringFromName(aMessageCode, aArray, aArray.length);
 			var event = Components.classes["@mozilla.org/activity-event;1"].createInstance(Components.interfaces.nsIActivityEvent);
 			event.init(eventName, null, "", null, Date.now());
 			event.iconClass = aIcon;// deleteMail addItem

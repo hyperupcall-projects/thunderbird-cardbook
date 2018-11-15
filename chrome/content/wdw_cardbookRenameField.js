@@ -1,4 +1,11 @@
 if ("undefined" == typeof(wdw_cardbookRenameField)) {
+	try {
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+	catch(e) {
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+
 	var wdw_cardbookRenameField = {
 		
 		validate: function () {
@@ -18,9 +25,8 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 		},
 
 		load: function () {
-			var strBundle = document.getElementById("cardbook-strings");
-			document.title = strBundle.getString("wdw_cardbookRenameField" + window.arguments[0].context + "Title");
-			document.getElementById('typeLabel').value = strBundle.getString(window.arguments[0].context + "Label");
+			document.title = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Title");
+			document.getElementById('typeLabel').value = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].context + "Label");
 			document.getElementById('typeTextBox').value = window.arguments[0].type;
 			document.getElementById('typeTextBox').focus();
 		},

@@ -10,7 +10,6 @@
 <?xul-overlay href="chrome://communicator/content/utilityOverlay.xul"?>
 
 <?xul-overlay href="chrome://cardbook/content/ovl_cardbookTabPanel.xul"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 
 <!DOCTYPE window [
 	<!ENTITY % cardbookDTD SYSTEM "chrome://cardbook/locale/wdw_cardbook.dtd"> %cardbookDTD;
@@ -30,8 +29,6 @@
         onload="wdw_cardbook.loadFirstWindow();"
         persist="screenX screenY width height sizemode"
         height="550" width="710">
-
-	<stringbundleset id="stringbundleset"/>
 
 	<script src="chrome://cardbook/content/layout/ovl_cardbookLayout.js"/>
 	<script src="chrome://cardbook/content/wdw_cardbook.js"/>

@@ -493,8 +493,7 @@ if ("undefined" == typeof(cardbookDates)) {
 		},
 
 		convertCardDate: function (aCard, aDirPrefName, aSourceDateFormat, aTargetDateFormat) {
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var eventInNoteEventPrefix = strBundle.GetStringFromName("eventInNoteEventPrefix");
+			var eventInNoteEventPrefix = cardbookRepository.strBundle.GetStringFromName("eventInNoteEventPrefix");
 			var cardChanged = false;
 			var myFieldList = ['bday' , 'anniversary', 'deathdate'];
 			for (var j = 0; j < myFieldList.length; j++) {

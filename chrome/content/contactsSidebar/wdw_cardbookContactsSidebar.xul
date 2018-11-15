@@ -5,8 +5,6 @@
 <!-- for the icons of the CardBook menus -->
 <?xml-stylesheet href="chrome://cardbook-os/skin/cardbookMenuIcons.css" type="text/css"?>
 
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
-
 <!DOCTYPE page [
 	<!ENTITY % abContactsPanelDTD SYSTEM "chrome://messenger/locale/addressbook/abContactsPanel.dtd"> %abContactsPanelDTD;
 	<!ENTITY % cardbookContactsSidebarDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookContactsSidebar.dtd"> %cardbookContactsSidebarDTD;

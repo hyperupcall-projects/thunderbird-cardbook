@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "Μ">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??This region will be the default for addresses as it will be used for formatting the phone numbers.??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
 <!ENTITY preferenceGroupboxLabel "Πεδίο προτιμήσεων">
 <!ENTITY usePreferenceValueLabel "Χρησιμοποιήστε μια τιμή προτίμησης (μόνο για εικονική κάρτα (vCard) 4,0)">
 <!ENTITY usePreferenceValueAccesskey "Χ">

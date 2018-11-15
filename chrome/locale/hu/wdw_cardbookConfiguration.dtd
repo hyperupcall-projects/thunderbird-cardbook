@@ -111,7 +111,7 @@
 <!ENTITY dateDisplayedFormatLabel "Dátumszöveg formátuma:">
 <!ENTITY dateDisplayedFormatAccesskey "z">
 <!ENTITY defaultRegionLabel "Alapértelmezett terület:">
-<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionAccesskey "l">
 <!ENTITY defaultRegionTooltip "Címek és telefonszámok alapértelmezett területe.">
 <!ENTITY preferenceGroupboxLabel "Preferenciális mező">
 <!ENTITY usePreferenceValueLabel "Használjon preferenciális értéket (csak vCard 4.0)">

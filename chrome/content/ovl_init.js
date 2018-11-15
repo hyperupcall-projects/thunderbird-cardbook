@@ -1,9 +1,11 @@
 if ("undefined" == typeof(ovl_synchro)) {
 	try {
 		ChromeUtils.import("resource://gre/modules/Services.jsm");
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 	catch(e) {
 		Components.utils.import("resource://gre/modules/Services.jsm");
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 
 	var ovl_synchro = {
@@ -11,7 +13,6 @@ if ("undefined" == typeof(ovl_synchro)) {
 		lTimerSync: null,
 		
 		initPrefs: function () {
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 			var prefs = Services.prefs.getDefaultBranch("extensions.cardbook.");
 			
 			prefs.setBoolPref("autocompletion", true);
@@ -72,7 +73,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setBoolPref("fnFormulaMigrated", false);
 			
 			// localized
-			cardbookRepository.defaultAdrFormula = strBundle.GetStringFromName("addressFormatFormula");
+			cardbookRepository.defaultAdrFormula = cardbookRepository.strBundle.GetStringFromName("addressFormatFormula");
 			prefs.setCharPref("adrFormula", cardbookRepository.defaultAdrFormula);
 			prefs.setCharPref("dateDisplayedFormat", "0");
 			
@@ -86,7 +87,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setBoolPref("syncWithLightningOnStartup", false);
 			prefs.setCharPref("numberOfDaysForWriting", "30");
 			// localized
-			prefs.setCharPref("eventEntryTitle", strBundle.GetStringFromName("eventEntryTitleMessage"));
+			prefs.setCharPref("eventEntryTitle", cardbookRepository.strBundle.GetStringFromName("eventEntryTitleMessage"));
 			prefs.setBoolPref("eventEntryTitleMigrated", false);
 			prefs.setCharPref("eventEntryTime", "00:00");
 			prefs.setBoolPref("eventEntryWholeDay", false);
@@ -100,7 +101,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "32.9");
+			prefs.setCharPref("addonVersion", "33.0");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			// not UI accessible prefs
@@ -117,8 +118,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 					}
 				}
 				catch (e) {
-					let strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-					cardbookRepository.cardbookUncategorizedCards = strBundle.GetStringFromName("uncategorizedCards");
+					cardbookRepository.cardbookUncategorizedCards = cardbookRepository.strBundle.GetStringFromName("uncategorizedCards");
 					cardbookPreferences.setStringPref("extensions.cardbook.uncategorizedCards", cardbookRepository.cardbookUncategorizedCards);
 				}
 				// setting preferEmailPref and preferIMPPPref for getting usefull emails and impps

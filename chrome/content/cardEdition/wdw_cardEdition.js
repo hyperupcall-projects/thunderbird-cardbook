@@ -351,12 +351,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				}
 				// then add
 				if (cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+myUid]) {
-					var strBundle = document.getElementById("cardbook-strings");
 					var myCard = cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+myUid];
 					for (var i = 0; i < myCard.email.length; i++) {
 						var menuItem = document.createElement("menuitem");
 						menuItem.setAttribute("id", 'appendEmail' + i);
-						menuItem.setAttribute("label", strBundle.getFormattedString("appendEmailLabel", [myCard.email[i][0][0]]));
+						menuItem.setAttribute("label", cardbookRepository.strBundle.formatStringFromName("appendEmailLabel", [myCard.email[i][0][0]], 1));
 						menuItem.setAttribute("value", myCard.email[i][0][0]);
 						menuItem.addEventListener("command", function(aEvent) {
 								wdw_cardEdition.addEmailToAdded(this.value.toLowerCase());
@@ -439,12 +438,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		loadEditionMode: function () {
-			var strBundle = document.getElementById("cardbook-strings");
-			document.title=strBundle.getString("wdw_cardEdition" + window.arguments[0].editionMode + "Title");
+			document.title=cardbookRepository.strBundle.GetStringFromName("wdw_cardEdition" + window.arguments[0].editionMode + "Title");
 			if (window.arguments[0].editionMode == "ViewResult") {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('addressbookMenulist').disabled = false;
-				document.getElementById('addressbookMenulistLabel').label = strBundle.getString("addToAddressbook");
+				document.getElementById('addressbookMenulistLabel').label = cardbookRepository.strBundle.GetStringFromName("addToAddressbook");
 				document.getElementById('addressbookMenulistReadOnlyGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('existingDataGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('contactMenulist').setAttribute('hidden', 'true');
@@ -480,7 +478,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			} else if (window.arguments[0].editionMode == "ViewContact" || window.arguments[0].editionMode == "ViewList") {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('addressbookMenulistReadOnlyGroupbox').removeAttribute('hidden');
-				document.getElementById('addressbookLabel').label = strBundle.getString("ABLabel");
+				document.getElementById('addressbookLabel').label = cardbookRepository.strBundle.GetStringFromName("ABLabel");
 				document.getElementById('existingDataGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('contactMenulist').setAttribute('hidden', 'true');
 				document.getElementById('categoriesReadOnlyGroupbox').removeAttribute('hidden');
@@ -508,7 +506,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			} else if (window.arguments[0].editionMode == "EditContact" || window.arguments[0].editionMode == "EditList") {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('addressbookMenulist').disabled = false;
-				document.getElementById('addressbookMenulistLabel').label = strBundle.getString("ABLabel");
+				document.getElementById('addressbookMenulistLabel').label = cardbookRepository.strBundle.GetStringFromName("ABLabel");
 				document.getElementById('addressbookMenulistReadOnlyGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('existingDataGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('contactMenulist').setAttribute('hidden', 'true');
@@ -523,7 +521,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			} else if (window.arguments[0].editionMode == "CreateContact" || window.arguments[0].editionMode == "CreateList") {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('addressbookMenulist').disabled = false;
-				document.getElementById('addressbookMenulistLabel').label = strBundle.getString("addToAddressbook");
+				document.getElementById('addressbookMenulistLabel').label = cardbookRepository.strBundle.GetStringFromName("addToAddressbook");
 				document.getElementById('addressbookMenulistReadOnlyGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('existingDataGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('contactMenulist').setAttribute('hidden', 'true');
@@ -539,7 +537,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				wdw_cardEdition.emailToAdd = wdw_cardEdition.workingCard.email[0];
 				document.getElementById('addressbookMenulistReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('addressbookMenulist').disabled = false;
-				document.getElementById('addressbookMenulistLabel').label = strBundle.getString("addToAddressbook");
+				document.getElementById('addressbookMenulistLabel').label = cardbookRepository.strBundle.GetStringFromName("addToAddressbook");
 				document.getElementById('addressbookMenulistReadOnlyGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('existingDataGroupbox').removeAttribute('hidden');
 				document.getElementById('contactMenulist').removeAttribute('hidden');
@@ -739,8 +737,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			myResult = document.getElementById('fnTextBox').value + "\n" + myResult;
 			cardbookRepository.currentCopiedEntry = [];
 			cardbookRepository.currentCopiedEntry.push(["adr", myAdr]);
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var myMessage = strBundle.GetStringFromName("lineCopied");
+			var myMessage = cardbookRepository.strBundle.GetStringFromName("lineCopied");
 			cardbookClipboard.clipboardSetText('text/unicode', myResult, myMessage);
 		},
 
@@ -986,7 +983,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		loadRichContext: function(aEvent)
 		{
 			if (aEvent.target.inputField) {
-				var strBundle = document.getElementById("cardbook-strings");
 				var myMenu = document.getAnonymousElementByAttribute(aEvent.target.inputField.parentNode, "anonid", "input-box-contextmenu");
 				if (document.getElementById('cardbookSeparator::' + aEvent.target.id)) {
 					myMenu.removeChild(document.getElementById('cardbookSeparator::' + aEvent.target.id));
@@ -1022,7 +1018,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 							myTextbox.oninput();
 						}
 					}, false);
-				myMenuItem.setAttribute("label", strBundle.getString("toUpperCase"));
+				myMenuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("toUpperCase"));
 				myMenu.appendChild(myMenuItem);
 				if (aEvent.target.getAttribute("readonly") == "true") {
 					myMenuItem.disabled = true;
@@ -1052,7 +1048,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 							myTextbox.oninput();
 						}
 					}, false);
-				myMenuItem.setAttribute("label", strBundle.getString("toLowerCase"));
+				myMenuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("toLowerCase"));
 				myMenu.appendChild(myMenuItem);
 				if (aEvent.target.getAttribute("readonly") == "true") {
 					myMenuItem.disabled = true;
@@ -1066,14 +1062,13 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 		loadDateFormatLabels: function () {
 			var dateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId);
-			var strBundle = document.getElementById("cardbook-strings");
-			myD = strBundle.getString("dateFormatsDLabel");
-			myM = strBundle.getString("dateFormatsMLabel");
-			myY = strBundle.getString("dateFormatsYLabel");
+			myD = cardbookRepository.strBundle.GetStringFromName("dateFormatsDLabel");
+			myM = cardbookRepository.strBundle.GetStringFromName("dateFormatsMLabel");
+			myY = cardbookRepository.strBundle.GetStringFromName("dateFormatsYLabel");
 			var fieldArray = [ "bday", "anniversary", "deathdate" ];
 			for (var i = 0; i < fieldArray.length; i++) {
 				if (document.getElementById(fieldArray[i] + 'Label')) {
-					document.getElementById(fieldArray[i] + 'Label').value = strBundle.getString(fieldArray[i] + "Label") + " (" + dateFormat.replace(/D/g, myD).replace(/M/g, myM).replace(/Y/g, myY) + ")";
+					document.getElementById(fieldArray[i] + 'Label').value = cardbookRepository.strBundle.GetStringFromName(fieldArray[i] + "Label") + " (" + dateFormat.replace(/D/g, myD).replace(/M/g, myM).replace(/Y/g, myY) + ")";
 				}
 			}
 		},

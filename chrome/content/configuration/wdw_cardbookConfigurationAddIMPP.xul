@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % addIMPPDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfigurationAddIMPP.dtd"> %addIMPPDTD;
 	<!ENTITY % buttonsDTD SYSTEM "chrome://cardbook/locale/wdw_editionButtons.dtd"> %buttonsDTD;
@@ -13,8 +12,6 @@
 	persist="screenX screenY width height"
 	style="min-width:200px;min-height:50px;">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<script src="chrome://cardbook/content/cardEdition/wdw_cardEdition.js"/>
 	<script src="chrome://cardbook/content/configuration/wdw_cardbookConfigurationAddIMPP.js"/>
 

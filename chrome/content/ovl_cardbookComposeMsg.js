@@ -38,15 +38,14 @@ if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
 				document.getElementById('tasksMenuAddressBook').removeAttribute('hidden');
 			}
 
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
 			var myMenuItem = document.createElement("menuitem");
 			myMenuItem.setAttribute("id", "newCardBookCardFromMsgMenu");
 			myMenuItem.addEventListener("command", function(aEvent) {
 					ovl_cardbookComposeMsg.newInCardBook();
 					aEvent.stopPropagation();
 				}, false);
-			myMenuItem.setAttribute("label", strBundle.GetStringFromName("newCardBookCardMenuLabel"));
-			myMenuItem.setAttribute("accesskey", strBundle.GetStringFromName("newCardBookCardMenuAccesskey"));
+			myMenuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("newCardBookCardMenuLabel"));
+			myMenuItem.setAttribute("accesskey", cardbookRepository.strBundle.GetStringFromName("newCardBookCardMenuAccesskey"));
 			myPopup.appendChild(myMenuItem);
 		},
 

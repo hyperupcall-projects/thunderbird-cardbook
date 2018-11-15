@@ -287,11 +287,10 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 			catch(e) {
 				Components.utils.import("resource://calendar/modules/calUtils.jsm");
 			}
-			var strBundle = document.getElementById("cardbook-strings");
 			wdw_cardbookEventContacts.emailArray = window.arguments[0].listOfEmail;
 			wdw_cardbookEventContacts.attendeeId = window.arguments[0].attendeeId;
 			wdw_cardbookEventContacts.attendeeName = window.arguments[0].attendeeName;
-			document.title=strBundle.getFormattedString("eventContactsWindowLabel", [window.arguments[0].displayName]);
+			document.title = cardbookRepository.strBundle.formatStringFromName("eventContactsWindowLabel", [window.arguments[0].displayName], 1);
 
 			wdw_cardbookEventContacts.loadEvents();
 		},

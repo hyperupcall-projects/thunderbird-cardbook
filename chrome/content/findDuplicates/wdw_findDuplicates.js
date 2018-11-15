@@ -289,9 +289,8 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		displayResults: function () {
 			cardbookElementTools.deleteRows('fieldsVbox');
 			var aListRows = document.getElementById('fieldsVbox');
-			var strBundle = document.getElementById("cardbook-strings");
-			var buttonMergeLabel = strBundle.getString("mergeCardsLabel");
-			var buttonForgetLabel = strBundle.getString("forgetCardsLabel");
+			var buttonMergeLabel = cardbookRepository.strBundle.GetStringFromName("mergeCardsLabel");
+			var buttonForgetLabel = cardbookRepository.strBundle.GetStringFromName("forgetCardsLabel");
 
 			var myShownCount = 0;
 			for (var i = 0; i < wdw_findDuplicates.gResults.length; i++) {
@@ -325,22 +324,21 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		showLabels: function (aCount) {
-			var strBundle = document.getElementById("cardbook-strings");
 			if (aCount == 0) {
-				document.getElementById('noContactsFoundDesc').value = strBundle.getString("noContactsDuplicated");
+				document.getElementById('noContactsFoundDesc').value = cardbookRepository.strBundle.GetStringFromName("noContactsDuplicated");
 				document.getElementById('noContactsFoundDesc').hidden = false;
 				document.getElementById('numberContactsFoundDesc').hidden = true;
 			} else {
 				document.getElementById('noContactsFoundDesc').hidden = true;
-				document.getElementById('numberContactsFoundDesc').value = strBundle.getFormattedString("numberLines", [aCount]);
+				document.getElementById('numberContactsFoundDesc').value = cardbookRepository.strBundle.formatStringFromName("numberLines", [aCount], 1);
 				document.getElementById('numberContactsFoundDesc').hidden = false;
 			}
 			if (wdw_findDuplicates.gHideForgotten) {
-				document.getElementById('hideOrShowForgottenLabel').setAttribute('label', strBundle.getString("showForgottenLabel"));
-				document.getElementById('hideOrShowForgottenLabel').setAttribute('accesskey', strBundle.getString("showForgottenAccesskey"));
+				document.getElementById('hideOrShowForgottenLabel').setAttribute('label', cardbookRepository.strBundle.GetStringFromName("showForgottenLabel"));
+				document.getElementById('hideOrShowForgottenLabel').setAttribute('accesskey', cardbookRepository.strBundle.GetStringFromName("showForgottenAccesskey"));
 			} else {
-				document.getElementById('hideOrShowForgottenLabel').setAttribute('label', strBundle.getString("hideForgottenLabel"));
-				document.getElementById('hideOrShowForgottenLabel').setAttribute('accesskey', strBundle.getString("hideForgottenAccesskey"));
+				document.getElementById('hideOrShowForgottenLabel').setAttribute('label', cardbookRepository.strBundle.GetStringFromName("hideForgottenLabel"));
+				document.getElementById('hideOrShowForgottenLabel').setAttribute('accesskey', cardbookRepository.strBundle.GetStringFromName("hideForgottenAccesskey"));
 			}				
 		},
 

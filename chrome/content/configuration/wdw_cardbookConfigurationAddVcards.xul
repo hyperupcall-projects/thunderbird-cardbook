@@ -4,8 +4,6 @@
 <!-- for MailList icon -->
 <?xml-stylesheet href="chrome://cardbook-os/skin/cardbookCardsIcon.css" type="text/css"?>
 
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
-
 <!DOCTYPE window [
 	<!ENTITY % cardbookConfigurationAddVcardDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfigurationAddVcards.dtd"> %cardbookConfigurationAddVcardDTD;
 	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
@@ -20,8 +18,6 @@
 	persist="screenX screenY width height"
 	style="min-width:400px;min-height:200px;">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<script src="chrome://cardbook/content/wdw_log.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>

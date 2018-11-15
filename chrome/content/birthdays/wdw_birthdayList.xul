@@ -3,7 +3,6 @@
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookBirthday.css" type="text/css"?>
 <!-- for the small-button class -->
 <?xml-stylesheet href="chrome://messenger/skin/searchDialog.css" type="text/css"?>
-<?xul-overlay href="chrome://cardbook/content/ovl_cardbookStringBundle.xul"?>
 <!DOCTYPE window [
 	<!ENTITY % birthdayListDTD SYSTEM "chrome://cardbook/locale/wdw_birthdayList.dtd"> %birthdayListDTD;
 	<!ENTITY % cardbookDTD SYSTEM "chrome://cardbook/locale/wdw_cardbook.dtd"> %cardbookDTD;
@@ -17,8 +16,6 @@
 	onload="wdw_birthdayList.displayAllBirthdays();" resizable="true"
 	style="min-width:400px;min-height:300px">
 	
-	<stringbundleset id="stringbundleset"/>
-
 	<!-- for MailServices -->
 	<script type="application/javascript" src="chrome://messenger/content/addressbook/abCommon.js"/>
 

@@ -1,9 +1,11 @@
 if ("undefined" == typeof(cardbookPasswordManager)) {
 	try {
 		ChromeUtils.import("resource://gre/modules/Services.jsm");
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 	catch(e) {
 		Components.utils.import("resource://gre/modules/Services.jsm");
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 
 	var cardbookPasswordManager = {
@@ -28,8 +30,7 @@ if ("undefined" == typeof(cardbookPasswordManager)) {
 			var myUrl = cardbookPreferences.getUrl(aPrefId);
 			var result = cardbookPasswordManager.getPassword(aUsername, myUrl);
 			if (result == "") {
-				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-				var myTitle = strBundle.GetStringFromName("wdw_passwordMissingTitle");
+				var myTitle = cardbookRepository.strBundle.GetStringFromName("wdw_passwordMissingTitle");
 				var commonStrBundle = Services.strings.createBundle("chrome://global/locale/commonDialogs.properties");
 				var myText = commonStrBundle.formatStringFromName("EnterPasswordFor", [aUsername, myUrl], 2);
 				var myPassword = {value: ""};
@@ -46,8 +47,7 @@ if ("undefined" == typeof(cardbookPasswordManager)) {
 		
 		getChangedPassword: function (aUsername, aPrefId) {
 			var myUrl = cardbookPreferences.getUrl(aPrefId);
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-			var myTitle = strBundle.GetStringFromName("wdw_passwordWrongTitle");
+			var myTitle = cardbookRepository.strBundle.GetStringFromName("wdw_passwordWrongTitle");
 			var commonStrBundle = Services.strings.createBundle("chrome://global/locale/commonDialogs.properties");
 			var myText = commonStrBundle.formatStringFromName("EnterPasswordFor", [aUsername, myUrl], 2);
 			var myPassword = {value: ""};

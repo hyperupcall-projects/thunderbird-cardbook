@@ -104,11 +104,9 @@ if ("undefined" == typeof(ovl_filters)) {
 		},
 
 		onLoad: function () {
-			var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
-
 			var searchFrom = {
 				id: "cardbook#searchFrom",
-				name: strBundle.GetStringFromName("cardbook.searchFrom.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchFrom.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -132,7 +130,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var searchTo = {
 				id: "cardbook#searchTo",
-				name: strBundle.GetStringFromName("cardbook.searchTo.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchTo.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -156,7 +154,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var searchCc = {
 				id: "cardbook#searchCc",
-				name: strBundle.GetStringFromName("cardbook.searchCc.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchCc.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -180,7 +178,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var searchBcc = {
 				id: "cardbook#searchBcc",
-				name: strBundle.GetStringFromName("cardbook.searchBcc.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchBcc.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -204,7 +202,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var searchAll = {
 				id: "cardbook#searchAll",
-				name: strBundle.GetStringFromName("cardbook.searchAll.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchAll.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -240,7 +238,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addFrom = {
 				id: "cardbook#addFrom",
-				name: strBundle.GetStringFromName("cardbook.addFrom.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addFrom.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -253,7 +251,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addTo = {
 				id: "cardbook#addTo",
-				name: strBundle.GetStringFromName("cardbook.addTo.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addTo.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -266,7 +264,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addCc = {
 				id: "cardbook#addCc",
-				name: strBundle.GetStringFromName("cardbook.addCc.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addCc.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -279,7 +277,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addBcc = {
 				id: "cardbook#addBcc",
-				name: strBundle.GetStringFromName("cardbook.addBcc.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addBcc.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -292,7 +290,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addAll = {
 				id: "cardbook#addAll",
-				name: strBundle.GetStringFromName("cardbook.addAll.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addAll.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -308,7 +306,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeFrom = {
 				id: "cardbook#removeFrom",
-				name: strBundle.GetStringFromName("cardbook.removeFrom.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeFrom.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -321,7 +319,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeTo = {
 				id: "cardbook#removeTo",
-				name: strBundle.GetStringFromName("cardbook.removeTo.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeTo.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -334,7 +332,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeCc = {
 				id: "cardbook#removeCc",
-				name: strBundle.GetStringFromName("cardbook.removeCc.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeCc.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -347,7 +345,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeBcc = {
 				id: "cardbook#removeBcc",
-				name: strBundle.GetStringFromName("cardbook.removeBcc.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeBcc.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -360,7 +358,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeAll = {
 				id: "cardbook#removeAll",
-				name: strBundle.GetStringFromName("cardbook.removeAll.name"),
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeAll.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
