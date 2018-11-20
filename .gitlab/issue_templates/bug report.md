@@ -2,8 +2,9 @@ Please read our wiki at www.cardbook.icu/FAQ
 and make sure your bug isn't a duplicate of existing www.cardbook.icu/bugs
 
 <!-- If your bug is new, please describe it here (in English).
-Fill out ALL relevant sections below and delete inapplicable ones.
-It may be helpful to provide screenshots and log files (see below). -->
+Fill in ALL relevant sections below and delete inapplicable ones.
+Screenshots and log files may be helpful (see below). -->
+
 
 ~5981406
 
