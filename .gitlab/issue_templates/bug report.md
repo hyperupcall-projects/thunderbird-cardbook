@@ -14,13 +14,13 @@ Screenshots and log files may be helpful (see below). -->
 ## screenshot
 
 
-## steps to reproduce
-1.
-2.
-3.
+## steps to reproduce the bug
+1. 
+2. 
+3. 
 
 ## current behavior
-(what actually happens)
+(what actually happens following the steps above)
 
 
 ## expected behavior
