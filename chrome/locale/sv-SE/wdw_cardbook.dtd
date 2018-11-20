@@ -39,7 +39,7 @@
 <!ENTITY cardbookToolbarConfigurationButtonTooltip "CardBook Inställningar">
 <!ENTITY cardbookToolbarAddContactButtonLabel "Lägg till kontakt">
 <!ENTITY cardbookToolbarAddContactButtonTooltip "Tillåt att kontakten skapas">
-<!ENTITY cardbookToolbarAddListButtonLabel "Ny Lista">
+<!ENTITY cardbookToolbarAddListButtonLabel "Ny lista">
 <!ENTITY cardbookToolbarAddListButtonTooltip "Ny Mejlinglista">
 <!ENTITY cardbookToolbarEditButtonLabel "Redigera">
 <!ENTITY cardbookToolbarEditButtonTooltip "Tillåt att kontakten ändras">

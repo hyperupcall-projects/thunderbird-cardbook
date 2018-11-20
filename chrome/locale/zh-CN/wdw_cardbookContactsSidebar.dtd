@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "l">
 <!ENTITY replytoButton.label "添加到回复:">
 <!ENTITY replytoButton.accesskey "l">
+
+<!ENTITY newContactAbContext.label "新建联系人">
+<!ENTITY newContactAbContext.accesskey "C">
+<!ENTITY newListAbContext.label "新建列表">
+<!ENTITY newListAbContext.accesskey "L">

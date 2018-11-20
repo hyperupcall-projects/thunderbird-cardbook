@@ -101,7 +101,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "33.0");
+			prefs.setCharPref("addonVersion", "33.1");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			// not UI accessible prefs
@@ -133,6 +133,10 @@ if ("undefined" == typeof(ovl_synchro)) {
 				// setting autocompleteRestrictSearch and autocompleteRestrictSearchFields
 				cardbookRepository.autocompleteRestrictSearch = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteRestrictSearch");
 				cardbookRepository.autocompleteRestrictSearchFields = cardbookPreferences.getStringPref("extensions.cardbook.autocompleteRestrictSearchFields").split('|');
+
+				// setting some display preferences
+				cardbookRepository.showNameAs = cardbookPreferences.getStringPref("extensions.cardbook.showNameAs");
+				cardbookRepository.dateDisplayedFormat = cardbookPreferences.getStringPref("extensions.cardbook.dateDisplayedFormat");
 
 				// setting cardbookGenderLookup for having lookups
 				cardbookRepository.setGenderLookup();

@@ -50,7 +50,7 @@ if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
 		},
 
 		loadMsg: function () {
-			myCardBookComposeMsgObserver.register();
+			cardBookComposeMsgObserver.register();
 			ovl_cardbookComposeMsg.setAB();
 			cardbookAutocomplete.setMsgCompletion();
 			cardbookAutocomplete.loadCssRules();

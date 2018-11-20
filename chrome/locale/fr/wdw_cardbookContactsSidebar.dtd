@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "R">
 <!ENTITY replytoButton.label "Ajout Répondre à :">
 <!ENTITY replytoButton.accesskey "R">
+
+<!ENTITY newContactAbContext.label "Nouveau contact">
+<!ENTITY newContactAbContext.accesskey "c">
+<!ENTITY newListAbContext.label "Nouvelle liste">
+<!ENTITY newListAbContext.accesskey "l">

@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "L">
 <!ENTITY replytoButton.label "に返信に追加：">
 <!ENTITY replytoButton.accesskey "L">
+
+<!ENTITY newContactAbContext.label "新しい連絡先">
+<!ENTITY newContactAbContext.accesskey "C">
+<!ENTITY newListAbContext.label "新しいアドレスリスト">
+<!ENTITY newListAbContext.accesskey "L">

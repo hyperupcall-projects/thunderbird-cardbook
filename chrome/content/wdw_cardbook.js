@@ -104,8 +104,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		loadFirstWindow: function () {
-			cardBookPrefObserver.register();
 			cardBookWindowObserver.register();
+			cardBookWindowPrefObserver.register();
 			cardBookWindowMutationObserver.register();
 			// for versions <= 20.4
 			wdw_cardbook.migrateIcons();
@@ -186,8 +186,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					else return cardbookUtils.getCardValueByField(aCardList[row], column.id, false);
 				}
 			}
-			cardbookRepository.showNameAs = cardbookPreferences.getStringPref("extensions.cardbook.showNameAs");
-			cardbookRepository.dateDisplayedFormat = cardbookPreferences.getStringPref("extensions.cardbook.dateDisplayedFormat");
 			document.getElementById('cardsTree').view = accountsOrCatsTreeView;
 		},
 

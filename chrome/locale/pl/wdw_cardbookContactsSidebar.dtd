@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "D">
 <!ENTITY replytoButton.label "Dodaj do Zwrotny adres e-mail:">
 <!ENTITY replytoButton.accesskey "D">
+
+<!ENTITY newContactAbContext.label "Nowy kontakt">
+<!ENTITY newContactAbContext.accesskey "k">
+<!ENTITY newListAbContext.label "Nowa lista">
+<!ENTITY newListAbContext.accesskey "l">

@@ -2208,6 +2208,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				cardbookSynchronization.loadAccount(result[i], initialSync, true, myMode);
 			}
 			cardbookSynchronization.setPeriodicSyncs();
+			cardbookUtils.notifyObservers("cardbook.accountsLoaded");
 		},
 
 		loadAccount: function (aDirPrefId, aSync, aAddAccount, aMode) {

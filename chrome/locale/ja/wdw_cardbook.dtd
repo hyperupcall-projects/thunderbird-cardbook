@@ -39,7 +39,7 @@
 <!ENTITY cardbookToolbarConfigurationButtonTooltip "連絡先の設定">
 <!ENTITY cardbookToolbarAddContactButtonLabel "新しい連絡先">
 <!ENTITY cardbookToolbarAddContactButtonTooltip "新しいアドレス帳の連絡先を作成する">
-<!ENTITY cardbookToolbarAddListButtonLabel "新しいリスト">
+<!ENTITY cardbookToolbarAddListButtonLabel "新しいアドレスリスト">
 <!ENTITY cardbookToolbarAddListButtonTooltip "新しいリスト">
 <!ENTITY cardbookToolbarEditButtonLabel "編集">
 <!ENTITY cardbookToolbarEditButtonTooltip "選択した連絡先を編集する">

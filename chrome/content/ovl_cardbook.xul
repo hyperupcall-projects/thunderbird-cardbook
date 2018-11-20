@@ -9,7 +9,8 @@
 	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
 	
 	<script src="wdw_log.js"/>
-	<script src="cardbookObserver.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookObserver.js"/>
 	<script src="cardbookUtils.js"/>
 	<script src="cardbookSynchronization.js"/>
 	<script src="cardbookIndexedDB.js"/>

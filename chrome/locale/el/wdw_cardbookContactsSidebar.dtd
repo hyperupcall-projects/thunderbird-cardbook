@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "Α">
 <!ENTITY replytoButton.label "Προσθήκη στο Απάντηση σε:">
 <!ENTITY replytoButton.accesskey "Α">
+
+<!ENTITY newContactAbContext.label "Νέα επαφή">
+<!ENTITY newContactAbContext.accesskey "ε">
+<!ENTITY newListAbContext.label "Νέα λίστα">
+<!ENTITY newListAbContext.accesskey "λ">

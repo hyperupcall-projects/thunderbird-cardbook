@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "l">
 <!ENTITY replytoButton.label "Dodaj u Odgovor na:">
 <!ENTITY replytoButton.accesskey "l">
+
+<!ENTITY newContactAbContext.label "Novi kontakt">
+<!ENTITY newContactAbContext.accesskey "k">
+<!ENTITY newListAbContext.label "Novi popis">
+<!ENTITY newListAbContext.accesskey "p">

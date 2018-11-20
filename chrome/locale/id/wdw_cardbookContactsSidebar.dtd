@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "B">
 <!ENTITY replytoButton.label "Tambahkan ke Balas Kepada:">
 <!ENTITY replytoButton.accesskey "B">
+
+<!ENTITY newContactAbContext.label "Data Kenalan Baru">
+<!ENTITY newContactAbContext.accesskey "K">
+<!ENTITY newListAbContext.label "Daftar Baru">
+<!ENTITY newListAbContext.accesskey "D">

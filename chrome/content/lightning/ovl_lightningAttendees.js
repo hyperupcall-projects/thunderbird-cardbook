@@ -1,7 +1,7 @@
 if ("undefined" == typeof(ovl_lightningAttendees)) {
 	var ovl_lightningAttendees = {
 		onLoad: function() {
-			myCardBookLightningObserver.register();
+			cardBookLightningObserver.register();
 			cardbookAutocomplete.setLightningCompletion();
 			cardbookAutocomplete.loadCssRules();
 			window.removeEventListener('load', arguments.callee, true);

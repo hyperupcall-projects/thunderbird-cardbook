@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "t">
 <!ENTITY replytoButton.label "Pridėti prie „Atgalinio adreso“">
 <!ENTITY replytoButton.accesskey "l">
+
+<!ENTITY newContactAbContext.label "Naujas kontaktas">
+<!ENTITY newContactAbContext.accesskey "k">
+<!ENTITY newListAbContext.label "Naujas sąrašas">
+<!ENTITY newListAbContext.accesskey "s">

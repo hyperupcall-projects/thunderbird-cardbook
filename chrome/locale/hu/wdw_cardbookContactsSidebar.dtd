@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "V">
 <!ENTITY replytoButton.label "Válaszcím:">
 <!ENTITY replytoButton.accesskey "V">
+
+<!ENTITY newContactAbContext.label "Új névjegy">
+<!ENTITY newContactAbContext.accesskey "n">
+<!ENTITY newListAbContext.label "Új lista">
+<!ENTITY newListAbContext.accesskey "l">

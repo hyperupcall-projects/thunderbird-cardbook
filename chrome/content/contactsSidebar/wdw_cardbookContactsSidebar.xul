@@ -30,7 +30,8 @@
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
-	<script src="chrome://cardbook/content/cardbookObserver.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookSideBarObserver.js"/>
 	<script src="chrome://cardbook/content/wdw_cardbook.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
@@ -42,6 +43,15 @@
 		<key id="key_properties" modifiers="alt" keycode="VK_RETURN" oncommand="wdw_cardbookContactsSidebar.editCard();"/>
 		<key id="selectAllKey" modifiers="control" key="a" oncommand="wdw_cardbookContactsSidebar.selectAllKey();"/>
 	</keyset>
+
+	<menupopup id="sidebarAbContextMenu">
+		<menuitem label="&newContactAbContext.label;"
+			accesskey="&newContactAbContext.accesskey;"
+			oncommand="wdw_cardbookContactsSidebar.newCard();"/>
+		<menuitem label="&newListAbContext.label;"
+			accesskey="&newListAbContext.accesskey;"
+			oncommand="wdw_cardbookContactsSidebar.newList();"/>
+	</menupopup>
 
 	<menupopup id="cardProperties" onpopupshowing="return wdw_cardbookContactsSidebar.cardPropertiesMenuContextShowing();">
 		<menuitem id="toEmail" label="&addtoToFieldMenu.label;" accesskey="&addtoToFieldMenu.accesskey;" oncommand="wdw_cardbookContactsSidebar.addEmails('addr_to');"/>
@@ -57,8 +67,13 @@
 	<vbox id="results_box" flex="1">
 		<separator class="thin"/>
 
-		<label id="addressbookPickerLabel" value="&addressbookPicker.label;" accesskey="&addressbookPicker.accesskey;" control="CardBookABMenulist"/>
-		<hbox class="toolbar" align="center">
+		<hbox id="AbPickerHeader" class="toolbar">
+			<label id="addressbookPickerLabel" value="&addressbookPicker.label;" accesskey="&addressbookPicker.accesskey;" control="CardBookABMenulist"/>
+			<spacer flex="1"/>
+			<toolbarbutton id="abContextMenuButton"
+				onclick="document.getElementById('sidebarAbContextMenu').openPopup(event.target, 'after_end');"/>
+		</hbox>
+		<hbox id="panel-bar" class="toolbar" align="center">
 			<menulist id="CardBookABMenulist" oncommand="wdw_cardbookContactsSidebar.onABChange();" flex="1" persist="value">
 				<menupopup id="CardBookABMenupopup"/>
 			</menulist>

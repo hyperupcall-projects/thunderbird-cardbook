@@ -564,7 +564,6 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 
 		editCard: function () {
 			var listOfUid = wdw_cardbookContactsSidebar.getSelectedCards();
-			var AB =  MailServices.ab.getDirectoryFromId(listOfUid[0][2]);
 			if (listOfUid[0][0] === "CARDCARDBOOK" || listOfUid[0][0] === "LISTCARDBOOK") {
 				var myCard = listOfUid[0][1];
 				var myOutCard = new cardbookCardParser();
@@ -580,6 +579,7 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 					cardbookUtils.openEditionWindow(myOutCard, "Edit" + myType, "cardbook.cardModifiedIndirect");
 				}
 			} else if (listOfUid[0][0] === "CARDCORE") {
+				var AB =  MailServices.ab.getDirectoryFromId(listOfUid[0][2]);
 				var myCard = listOfUid[0][1];
 				goEditCardDialog(AB.URI, myCard);
 			} else if (listOfUid[0][0] === "LISTCORE") {
@@ -594,6 +594,19 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 				wdw_cardbook.renameCategory(myCatArray[0], myCatArray[1], "cardbook.catModifiedIndirect", false);
 			}
 			wdw_cardbookContactsSidebar.search();
+		},
+
+		newCard: function () {
+			var myNewCard = new cardbookCardParser();
+			myNewCard.dirPrefId = document.getElementById('CardBookABMenulist').selectedItem.value
+			cardbookUtils.openEditionWindow(myNewCard, "CreateContact", "cardbook.cardAddedDirect");
+		},
+
+		newList: function () {
+			var myNewCard = new cardbookCardParser();
+			myNewCard.isAList = true;
+			myNewCard.dirPrefId = document.getElementById('CardBookABMenulist').selectedItem.value
+			cardbookUtils.openEditionWindow(myNewCard, "CreateList", "cardbook.cardAddedDirect");
 		},
 
 		selectAllKey: function () {
@@ -659,20 +672,30 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 		},
 		
 		loadPanel: function () {
-			myCardBookSideBarObserver.register();
-			myCardBookSideBarPrefObserver.register();
+			if (Services.vc.compare(Services.appinfo.version, "60") >= 0) {
+				document.getElementById("abContextMenuButton").hidden=false;
+			} else {
+				document.getElementById("abContextMenuButton").hidden=true;
+			}
+			cardBookSideBarObserver.register();
+			cardBookSideBarPrefObserver.register();
 			document.title = parent.document.getElementById("sidebar-title").value;
 			wdw_cardbookContactsSidebar.waitForMsgIdentityFinished();
 		},
 		
 		unloadPanel: function () {
-			myCardBookSideBarObserver.unregister();
-			myCardBookSideBarPrefObserver.unregister();
+			cardBookSideBarObserver.unregister();
+			cardBookSideBarPrefObserver.unregister();
 		},
 		
 		loadRestrictions: function () {
-			var outerID = content.QueryInterface(Components.interfaces.nsIInterfaceRequestor).getInterface(Components.interfaces.nsIDOMWindowUtils).outerWindowID;
-			var msgIdentity = cardbookRepository.composeMsgIdentity[outerID];
+			// Mail Redirect has no content
+			if (content) {
+				var outerID = content.QueryInterface(Components.interfaces.nsIInterfaceRequestor).getInterface(Components.interfaces.nsIDOMWindowUtils).outerWindowID;
+				var msgIdentity = cardbookRepository.composeMsgIdentity[outerID];
+			} else {
+				var msgIdentity = "";
+			}
 			var result = [];
 			result = cardbookPreferences.getAllRestrictions();
 			wdw_cardbookContactsSidebar.ABInclRestrictions = {};
@@ -788,12 +811,18 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 		waitForMsgIdentityFinished: function () {
 			var lTimerMsgIdentity = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			lTimerMsgIdentity.initWithCallback({ notify: function(lTimerMsgIdentity) {
-						var outerID = content.QueryInterface(Components.interfaces.nsIInterfaceRequestor).getInterface(Components.interfaces.nsIDOMWindowUtils).outerWindowID;
-						if (cardbookRepository.composeMsgIdentity[outerID]) {
+						// Mail Redirect has no content
+						if (content) {
+							var outerID = content.QueryInterface(Components.interfaces.nsIInterfaceRequestor).getInterface(Components.interfaces.nsIDOMWindowUtils).outerWindowID;
+							if (cardbookRepository.composeMsgIdentity[outerID]) {
 								wdw_cardbookContactsSidebar.loadAB();
 								lTimerMsgIdentity.cancel();
 							}
+						} else {
+							wdw_cardbookContactsSidebar.loadAB();
+							lTimerMsgIdentity.cancel();
 						}
+					}
 					}, 500, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
 		},
 		

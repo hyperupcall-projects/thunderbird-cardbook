@@ -11,3 +11,8 @@
 <!ENTITY addtoReplytoFieldMenu.accesskey "l">
 <!ENTITY replytoButton.label "Thêm vào Trả lời Tới:">
 <!ENTITY replytoButton.accesskey "l">
+
+<!ENTITY newContactAbContext.label "Danh bạ Mới">
+<!ENTITY newContactAbContext.accesskey "b">
+<!ENTITY newListAbContext.label "Danh sách Mới">
+<!ENTITY newListAbContext.accesskey "s">

@@ -1881,6 +1881,11 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			cardbookElementTools.loadCountries(countryPopup, countryList, country, true, true);
 		},
 
+		validateDisplaySettings: function () {
+			cardbookRepository.showNameAs = document.getElementById('showNameAsRadiogroup').selectedItem.value
+			cardbookRepository.dateDisplayedFormat = document.getElementById('dateDisplayedFormatMenulist').selectedItem.value;
+		},
+
 		load: function () {
 			wdw_cardbookConfiguration.loadTitle();
 			wdw_cardbookConfiguration.addAcceptButton();
@@ -1931,6 +1936,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			wdw_cardbookConfiguration.validateEventEntryTitle();
 			wdw_cardbookConfiguration.validateAdrFormula();
 			wdw_cardbookConfiguration.validateAutocompleteRestrictSearchFields();
+			wdw_cardbookConfiguration.validateDisplaySettings();
 			if (!(wdw_cardbookConfiguration.validateCustomValues())) {
 				// don't work
 				// return false;

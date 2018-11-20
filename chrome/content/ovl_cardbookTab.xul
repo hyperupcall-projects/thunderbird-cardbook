@@ -19,7 +19,8 @@
 	<script src="cardbookSynchronization.js"/>
 	<script src="cardbookClipboard.js"/>
 	<script src="cardbookUtils.js"/>
-	<script src="cardbookObserver.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookWindowObserver.js"/>
 	<script src="wdw_log.js"/>
 	<script src="cardbookCardParser.js"/>
 	<script src="cardbookDirTree.js"/>

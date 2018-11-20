@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "o">
 <!ENTITY defaultRegionLabel "Standardregion:">
 <!ENTITY defaultRegionAccesskey "R">
-<!ENTITY defaultRegionTooltip "Standardregion for adresser og formatering af telefonnumre. ">
+<!ENTITY defaultRegionTooltip "Standardregion for adresser og formatering af telefonnumre.">
 <!ENTITY preferenceGroupboxLabel "PREF-felt">
 <!ENTITY usePreferenceValueLabel "Brug en foretrukken værdi (kun for vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "f">

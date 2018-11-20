@@ -39,7 +39,8 @@
 	windowtype="CardBook:contactEditionWindow"
 	style="min-width:500px;min-height:600px;">
 	
-	<script src="chrome://cardbook/content/cardbookObserver.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookEditionPrefObserver.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookClipboard.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
