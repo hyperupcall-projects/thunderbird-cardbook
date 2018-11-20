@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "日期文本格式:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "??默认区域:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
+<!ENTITY defaultRegionTooltip "??地址和电话号码格式的默认区域 ??">
 <!ENTITY preferenceGroupboxLabel "字段 PREF">
 <!ENTITY usePreferenceValueLabel "使用偏好值 (仅适用于 vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
