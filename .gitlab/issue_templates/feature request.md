@@ -22,6 +22,9 @@ A picture is worth a thousand words. You can use https://sketch.io/sketchpad
 2. 
 3. 
 
+## purpose, use cases, goals
+
+
 ## links
 * 
 * 
