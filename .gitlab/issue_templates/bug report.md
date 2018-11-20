@@ -1,0 +1,51 @@
+Please read our wiki at www.cardbook.icu/FAQ
+and make sure your bug isn't a duplicate of existing www.cardbook.icu/bugs
+
+<!-- If your bug is new, please describe it here (in English).
+Fill out ALL relevant sections below and delete inapplicable ones.
+It may be helpful to provide screenshots and log files (see below). -->
+
+~5981406
+
+## summary
+
+
+## screenshot
+
+
+## steps to reproduce
+1.
+2.
+3.
+
+## current behavior
+(what actually happens)
+
+
+## expected behavior
+(what you should see instead)
+
+
+## my version numbers
+* CardBook: 
+* Thunderbird: 
+* OS: 
+
+## CardBook log
+````````````````````````````````````````````````
+CardBook tab > status bar > click on log entry
+increase log size: www.cardbook.icu/FAQ#4
+* copy/paste the log here *
+````````````````````````````````````````````````
+
+
+## Thunderbird console log
+```````````````````````````
+press CTRL+SHIFT+J
+* copy/paste the log here *
+```````````````````````````
+
+
+
+
+/label ~5981406
