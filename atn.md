@@ -340,11 +340,11 @@ cs: <br>
 da: <br>
 de: <br>
 el: <br>
-en-US: **Export and Import Files (CSV, VCF)**<br>
+en-US: **Import and Export Files (CSV, VCF)**<br>
 es-ES: <br>
 fr: Import et export des fichiers (CSV, VCF)<br>
 hr: <br>
-hu: Fájlok exportálása és importálása (CSV, VCF)<br>
+hu: Fájlok importálása és exportálása (CSV, VCF)<br>
 id: <br>
 it: <br>
 ja: <br>
