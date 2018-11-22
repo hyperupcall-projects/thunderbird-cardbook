@@ -64,7 +64,7 @@ de: Klassische Ansicht<br>
 el: Κλασσική προβολή<br>
 en-US: **Classic View**<br>
 es-ES: Vista clásica<br>
-fr: Classique<br>
+fr: Vue classique<br>
 hr: Klasični pogled<br>
 hu: Klasszikus nézet<br>
 id: Tampilan Klasik<br>
@@ -91,7 +91,7 @@ de: Vertikale Ansicht<br>
 el: Κάθετη προβολή<br>
 en-US: **Vertical View**<br>
 es-ES: Vista vertical<br>
-fr: Verticale<br>
+fr: Vue verticale<br>
 hr: Okomiti pogled<br>
 hu: Függőleges nézet<br>
 id: Tampilan Tegak<br>
@@ -121,7 +121,7 @@ de: Adress-Autovervollständigung und Kontakte-Sidebar<br>
 el: Αυτόματη συμπλήρωση διεύθυνσης και Πλευρική στήλη επαφών<br>
 en-US: **Address Autocompletion and Contacts Sidebar**<br>
 es-ES: Autocompletado de direcciones y Panel lateral de contactos<br>
-fr: Auto-complétion d’adresses et Barre des contacts<br>
+fr: Suggestion des emails et barre de contacts latérale<br>
 hr: Automatsko dovršavanje adrese i Bočna traka kontakata<br>
 hu: Automatikus címkiegészítés és Kapcsolatok oldalsáv<br>
 id: Otomatis Melengkapi Alamat dan Bilah Samping Daftar Kenalan<br>
@@ -149,7 +149,7 @@ de: <br>
 el: <br>
 en-US: **Address Autocompletion in Lightning**<br>
 es-ES: <br>
-fr: <br>
+fr: Suggestion des contacts pour Lightning<br>
 hr: <br>
 hu: Automatikus címkiegészítés Lightningban<br>
 id: <br>
@@ -176,7 +176,7 @@ de: <br>
 el: <br>
 en-US: **Search for Duplicate Contacts**<br>
 es-ES: <br>
-fr: <br>
+fr: Recherche des contacts dupliqués<br>
 hr: <br>
 hu: Ismételt névjegyék keresése<br>
 id: <br>
@@ -203,7 +203,7 @@ de: <br>
 el: <br>
 en-US: **Merge Contacts**<br>
 es-ES: <br>
-fr: <br>
+fr: Fusion de contacts<br>
 hr: <br>
 hu: Névjegyek egyesítése<br>
 id: <br>
@@ -231,7 +231,7 @@ de: <br>
 el: <br>
 en-US: **Manage Contacts from the Message Header**<br>
 es-ES: <br>
-fr: <br>
+fr: Gestion des contacts depuis l'écran principal<br>
 hr: <br>
 hu: Névjegyek kezelése az üzenetfejlécéből<br>
 id: <br>
@@ -288,7 +288,7 @@ de: <br>
 el: <br>
 en-US: **Anniversary Reminder**<br>
 es-ES: <br>
-fr: <br>
+fr: Liste des anniversaires<br>
 hr: <br>
 hu: Évforduló emlékeztető<br>
 id: <br>
@@ -315,7 +315,7 @@ de: <br>
 el: <br>
 en-US: **Create Anniversary Events in Lightning**<br>
 es-ES: <br>
-fr: <br>
+fr: Export des anniversaires dans Lightning<br>
 hr: <br>
 hu: Évfordulói események létrehozása Lightningban<br>
 id: <br>
@@ -342,7 +342,7 @@ de: <br>
 el: <br>
 en-US: **Export and Import Files (CSV, VCF)**<br>
 es-ES: <br>
-fr: <br>
+fr: Import et export des fichiers (CSV, VCF)<br>
 hr: <br>
 hu: Fájlok exportálása és importálása (CSV, VCF)<br>
 id: <br>
@@ -369,7 +369,7 @@ de: <br>
 el: <br>
 en-US: **Standalone CardBook (thunderbird.exe -cardbook)**<br>
 es-ES: <br>
-fr: <br>
+fr: Utilisation de CardBook comme un programme indépendant (thunderbird.exe -cardbook)<br>
 hr: <br>
 hu: Önálló CardBook (thunderbird.exe -cardbook)<br>
 id: <br>
