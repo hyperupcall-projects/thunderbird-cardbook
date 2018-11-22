@@ -280,17 +280,17 @@ vi: Bộ lọc<br>
 zh-CN: 过滤器<br>
 
 #### i) https://addons.thunderbird.net/user-media/previews/full/205/205512.png?modified=1542792537
-https://transvision.mozfr.org/?recherche=Birthday&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
+https://transvision.mozfr.org/?recherche=Anniversary&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 https://transvision.mozfr.org/?recherche=Default+Reminder&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 cs: <br>
 da: <br>
 de: <br>
 el: <br>
-en-US: **Birthday Reminder**<br>
+en-US: **Anniversary Reminder**<br>
 es-ES: <br>
 fr: <br>
 hr: <br>
-hu: Születésnap emlékeztető<br>
+hu: Évforduló emlékeztető<br>
 id: <br>
 it: <br>
 ja: <br>
@@ -313,11 +313,11 @@ cs: <br>
 da: <br>
 de: <br>
 el: <br>
-en-US: **Create Birthday Events in Lightning**<br>
+en-US: **Create Anniversary Events in Lightning**<br>
 es-ES: <br>
 fr: <br>
 hr: <br>
-hu: Születésnapi események létrehozása Lightningban<br>
+hu: Évfordulói események létrehozása Lightningban<br>
 id: <br>
 it: <br>
 ja: <br>
