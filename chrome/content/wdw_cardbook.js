@@ -51,6 +51,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			if (toolbar) {
 				toolbar.setAttribute("currentset", "cardbookToolbarAppMenuButton,cardbookToolbarSyncButton,cardbookToolbarWriteButton,cardbookToolbarConfigurationButton,spring,cardbookToolbarSearchBox,cardbookToolbarAddContactButton,cardbookToolbarAddListButton,cardbookToolbarEditButton,cardbookToolbarRemoveButton,cardbookToolbarThMenuButton");
 			}
+			var toolbar = document.getElementById("cardbook-folderPane-toolbar");
+			if (toolbar) {
+				toolbar.setAttribute("currentset", "accountsOrCatsTreeToolbaritem");
+			}
 			cardbookPreferences.setBoolPref("extensions.cardbook.iconsMigrated", true);
 		}
 	},

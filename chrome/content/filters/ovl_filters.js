@@ -27,28 +27,34 @@ if ("undefined" == typeof(ovl_filters)) {
 		},
 
 		_addEmails: function(aMsgHdrs, aActionValue, aField) {
-			if (!cardbookPreferences.getEnabled(aActionValue)) {
-				cardbookUtils.formatStringForOutput("errorFiltersAddEmailsABDisabled", [aField, aActionValue], "Error");
-				return;
+			// a category might be included
+			var mySepPosition = aActionValue.indexOf("::",0);
+			if (mySepPosition != -1) {
+				var myCategory = aActionValue.substr(mySepPosition+2,aActionValue.length);
+				aActionValue = aActionValue.substr(0,mySepPosition);
+			} else {
+				var myCategory = "";
 			}
-
 			let count = aMsgHdrs.length;
 			for (var i = 0; i < count; i++) {
 				let hdr = aMsgHdrs.queryElementAt(i, Components.interfaces.nsIMsgDBHdr);
 				var addresses = {}, names = {}, fullAddresses = {};
 				MailServices.headerParser.parseHeadersWithArray(hdr[aField], addresses, names, fullAddresses);
 				for (var j = 0; j < addresses.value.length; j++) {
-					cardbookRepository.addCardFromDisplayAndEmail(aActionValue, names.value[j], addresses.value[j], "");
+					cardbookRepository.addCardFromDisplayAndEmail(aActionValue, names.value[j], addresses.value[j], myCategory);
 				}
 			}
 		},
 
 		_removeEmails: function(aMsgHdrs, aActionValue, aField) {
-			if (!cardbookPreferences.getEnabled(aActionValue)) {
-				cardbookUtils.formatStringForOutput("errorFiltersRemoveEmailsABDisabled", [aField, aActionValue], "Error");
-				return;
+			// a category might be included
+			var mySepPosition = aActionValue.indexOf("::",0);
+			if (mySepPosition != -1) {
+				var myCategory = aActionValue.substr(mySepPosition+2,aActionValue.length);
+				aActionValue = aActionValue.substr(0,mySepPosition);
+			} else {
+				var myCategory = "";
 			}
-			
 			let count = aMsgHdrs.length;
 			for (var i = 0; i < count; i++) {
 				let hdr = aMsgHdrs.queryElementAt(i, Components.interfaces.nsIMsgDBHdr);
@@ -58,8 +64,14 @@ if ("undefined" == typeof(ovl_filters)) {
 					var myEmail = addresses.value[j].toLowerCase();
 					if (cardbookRepository.cardbookCardEmails[aActionValue]) {
 						if (cardbookRepository.cardbookCardEmails[aActionValue][myEmail]) {
-							var myCard = cardbookRepository.cardbookCardEmails[aActionValue][myEmail][0];
-							cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
+							for (let k = 0; k < cardbookRepository.cardbookCardEmails[aActionValue][myEmail].length; k++) {
+								var myCard = cardbookRepository.cardbookCardEmails[aActionValue][myEmail][k];
+								if (myCategory != "" && myCard.categories.includes(myCategory)) {
+									cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
+								} else if (myCategory == "") {
+									cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
+								}
+							}
 						}
 					}
 				}
@@ -67,13 +79,10 @@ if ("undefined" == typeof(ovl_filters)) {
 		},
 
 		_matchEmails: function(aMsgHdrEmails, aSearchValue, aSearchOp) {
-			if (!cardbookPreferences.getEnabled(aSearchValue)) {
-				cardbookUtils.formatStringForOutput("errorFiltersMatchEmailsABDisabled", [aSearchValue], "Error");
-				return false;
-			}
 			var addresses = {}, names = {}, fullAddresses = {};
 			MailServices.headerParser.parseHeadersWithArray(aMsgHdrEmails, addresses, names, fullAddresses);
 			var matches = false;
+			
 			for (var i = 0; i < addresses.value.length; i++) {
 				switch (aSearchOp) {
 					case Components.interfaces.nsMsgSearchOp.IsInAB:

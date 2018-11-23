@@ -1293,9 +1293,26 @@ var cardbookRepository = {
 	isEmailInPrefIdRegistered: function(aDirPrefId, aEmail) {
 		if (aEmail != null && aEmail !== undefined && aEmail != "") {
 			var myTestString = aEmail.toLowerCase();
-			if (cardbookRepository.cardbookCardEmails[aDirPrefId]) {
-				if (cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString]) {
-					return true;
+			// search for a category
+			var mySepPosition = aDirPrefId.indexOf("::",0);
+			if (mySepPosition != -1) {
+				var myCategory = aDirPrefId.substr(mySepPosition+2,aDirPrefId.length);
+				aDirPrefId = aDirPrefId.substr(0,mySepPosition);
+				if (cardbookRepository.cardbookCardEmails[aDirPrefId]) {
+					if (cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString]) {
+						for (let i = 0; i < cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString].length; i++) {
+							var myCard = cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString][i];
+							if (myCard.categories.includes(myCategory)) {
+								return true;
+							}
+						}
+					}
+				}
+			} else {
+				if (cardbookRepository.cardbookCardEmails[aDirPrefId]) {
+					if (cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString]) {
+						return true;
+					}
 				}
 			}
 		}

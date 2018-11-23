@@ -155,14 +155,14 @@
 
 		<groupbox>
 			<caption label="&logGroupboxLabel;"/>
-			<hbox align="center">
+			<hbox flex="1" align="center">
 				<checkbox id="debugModeCheckBox" label="&debugModeLabel;"
 					accesskey="&debugModeAccesskey;"
 					tooltiptext = "&debugModeTooltip;"
 					preference="extensions.cardbook.debugMode"/>
 			</hbox>
 			<separator class="thin"/>
-			<hbox align="center">
+			<hbox flex="1" align="center">
 				<label value="&statusInformationLineNumberLabel;"
 					accesskey="&statusInformationLineNumberAccesskey;"
 					control="statusInformationLineNumberTextBox"
@@ -279,7 +279,7 @@
 				</radiogroup>
 			</hbox>
 		</groupbox>
-
+		
 		<groupbox>
 			<caption label="&miscEditingGroupboxLabel;"/>
 			<hbox flex="1" align="center">

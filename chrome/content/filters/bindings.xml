@@ -10,7 +10,7 @@
 			<stylesheet src="chrome://cardbook/content/filters/filters.css"/>
 		</resources>
 		<content>
-			<xul:menulist flex="1" class="search-value-menulist" xbl:inherits="disabled"
+			<xul:menulist flex="1" class="search-value-menulist" xbl:inherits="disabled" sizetopopup="none"
 					oncommand="this.parentNode.setAttribute('value', this.value);this.parentNode.value=this.getAttribute('label');">
 				<xul:menupopup class="search-value-popup"/>
 			</xul:menulist>
@@ -41,8 +41,14 @@
 					result = cardbookPreferences.getAllPrefIds();
 					for (let i = 0; i < result.length; i++) {
 						var myPrefId = result[i];
+						var myPrefName = cardbookPreferences.getName(myPrefId);
 						if (cardbookPreferences.getEnabled(myPrefId) && (cardbookPreferences.getType(myPrefId) !== "SEARCH")) {
-							this.addDirectories(menupopup, myPrefId, cardbookPreferences.getName(myPrefId));
+							this.addDirectories(menupopup, myPrefId, myPrefName);
+
+							for (let j = 0; j < cardbookRepository.cardbookAccountsCategories[myPrefId].length; j++) {
+								var myCategory = cardbookRepository.cardbookAccountsCategories[myPrefId][j];
+								this.addDirectories(menupopup, myPrefId + "::" + myCategory, myPrefName + " / " + myCategory);
+							}
 						}
 					}
 
@@ -95,8 +101,14 @@
 					result = cardbookPreferences.getAllPrefIds();
 					for (let i = 0; i < result.length; i++) {
 						var myPrefId = result[i];
+						var myPrefName = cardbookPreferences.getName(myPrefId);
 						if (cardbookPreferences.getEnabled(myPrefId) && (cardbookPreferences.getType(myPrefId) !== "SEARCH") && !cardbookPreferences.getReadOnly(myPrefId)) {
-							this.addDirectories(menupopup, myPrefId, cardbookPreferences.getName(myPrefId));
+							this.addDirectories(menupopup, myPrefId, myPrefName);
+
+							for (let j = 0; j < cardbookRepository.cardbookAccountsCategories[myPrefId].length; j++) {
+								var myCategory = cardbookRepository.cardbookAccountsCategories[myPrefId][j];
+								this.addDirectories(menupopup, myPrefId + "::" + myCategory, myPrefName + " / " + myCategory);
+							}
 						}
 					}
 
