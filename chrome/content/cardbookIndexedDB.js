@@ -64,11 +64,12 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		
 		// add or override the contact to the cache
 		addItem: async function (aDirPrefIdName, aCard) {
+			var encryptedCard = await cardbookEncryptor.encryptCard(aCard);
 			var db = cardbookRepository.cardbookDatabase.db;
 			var transaction = db.transaction(["cards"], "readwrite");
 			var store = transaction.objectStore("cards");
 			//var cursorRequest = store.put(aCard);
-			var cursorRequest = store.put(await cardbookEncryptor.encryptCard(aCard));
+			var cursorRequest = store.put(encryptedCard);
 			cursorRequest.onsuccess = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to DB");
 			};
