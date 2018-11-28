@@ -5,12 +5,6 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 	catch(e) {
 		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookEncryptor.js");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookEncryptor.js");
-	}
 
 	var cardbookIndexedDB = {
 
