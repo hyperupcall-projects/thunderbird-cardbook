@@ -5,6 +5,12 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 	catch(e) {
 		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
+	try {
+		ChromeUtils.import("chrome://cardbook/content/cardbookEncryptor.js");
+	}
+	catch(e) {
+		Components.utils.import("chrome://cardbook/content/cardbookEncryptor.js");
+	}
 
 	var cardbookIndexedDB = {
 
@@ -67,7 +73,8 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			var db = cardbookRepository.cardbookDatabase.db;
 			var transaction = db.transaction(["cards"], "readwrite");
 			var store = transaction.objectStore("cards");
-			var cursorRequest = store.put(aCard);
+			//var cursorRequest = store.put(aCard);
+			var cursorRequest = store.put(cardbookEncryptor.encryptCard(aCard));
 			cursorRequest.onsuccess = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to DB");
 			};
@@ -114,15 +121,16 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = function(e) {
 				var result = e.target.result;
 				if (result) {
-					if (!result.value.deleted) {
-						cardbookRepository.addCardToRepository(result.value, myMode, result.value.cacheuri);
-						cardbookUtils.formatStringForOutput("cardLoadedFromCacheDB", [aDirPrefName, result.value.fn]);
+					var card = cardbookEncryptor.decryptCard(result.value);
+					if (!card.deleted) {
+						cardbookRepository.addCardToRepository(card, myMode, card.cacheuri);
+						cardbookUtils.formatStringForOutput("cardLoadedFromCacheDB", [aDirPrefName, card.fn]);
 					} else {
 						if (cardbookRepository.cardbookFileCacheCards[aDirPrefId]) {
-							cardbookRepository.cardbookFileCacheCards[aDirPrefId][result.value.cacheuri] = result.value;
+							cardbookRepository.cardbookFileCacheCards[aDirPrefId][card.cacheuri] = card;
 						} else {
 							cardbookRepository.cardbookFileCacheCards[aDirPrefId] = {};
-							cardbookRepository.cardbookFileCacheCards[aDirPrefId][result.value.cacheuri] = result.value;
+							cardbookRepository.cardbookFileCacheCards[aDirPrefId][card.cacheuri] = card;
 						}
 					}
 					cardbookRepository.cardbookServerSyncDone[aDirPrefId]++;
@@ -149,8 +157,9 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = function(e) {
 				var result = e.target.result;
 				if (result) {
-					if (result.value.cacheuri == aCacheuri && result.value.dirPrefId == params.aDirPrefId) {
-						cb(result.value, params);
+					var card = cardbookEncryptor.decryptCard(result.value);
+					if (card.cacheuri == aCacheuri && card.dirPrefId == params.aDirPrefId) {
+						cb(card, params);
 					}
 					result.continue();
 				}
