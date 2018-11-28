@@ -1,6 +1,43 @@
 if ("undefined" == typeof(cardbookEncryptor)) {
 	var cardbookEncryptor = {
 
+		encryptCard: async function (aCard) {
+			if (!this.enabled)
+				return aCard;
+			return {
+				cbid:      aCard.cbid,
+				cacheuri:  aCard.cacheuri,
+				deleted:   aCard.deleted,
+				encrypted: await this.encryptString(JSON.stringify(aCard))
+			};
+		},
+
+		decryptCard: async function (aCard) {
+			if (!aCard.encrypted || !this.enabled)
+				return aCard;
+			var decryptedCard = JSON.parse(await this.decryptString(aCard.encrypted));
+			decryptedCard.deleted = aCard.deleted;
+			return decryptedCard;
+		},
+
+
+		encryptString: async function(aInput) {
+			var data = (new TextEncoder()).encode(aInput);
+			var encryptedData = await this.encrypt(data);
+			return Array.from(new Uint8Array(encryptedData), function (aChar) {
+				return String.fromCharCode(aChar);
+			}).join('');
+		},
+
+		decryptString: async function(aEncrypted) {
+			var data = Uint8Array.from(aEncrypted.split(''), function (aChar) {
+				return aChar.charCodeAt(0);
+			});
+			var decryptedData = await this.decrypt(data);
+			return (new TextDecoder()).decode(new Uint8Array(decryptedData));
+		},
+
+
 		get enabled() {
 			return cardbookPreferences.getBoolPref('extensions.cardbook.localDataEncryption.enabled', true);
 		},
@@ -15,25 +52,6 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				Components.utils.import("resource://gre/modules/Services.jsm");
 			}
 			return Services.wm.getMostRecentWindow(null).crypto;
-		},
-
-		encryptCard: async function (aCard) {
-			if (!this.enabled)
-				return aCard;
-			return {
-				cbid:      aCard.cbid,
-				cacheuri:  aCard.cacheuri,
-				deleted:   aCard.deleted,
-				encrypted: await this.encrypt(JSON.stringify(aCard))
-			};
-		},
-
-		decryptCard: async function (aCard) {
-			if (!aCard.encrypted || !this.enabled)
-				return aCard;
-			var decryptedCard = JSON.parse(await this.decrypt(aCard.encrypted));
-			decryptedCard.deleted = aCard.deleted;
-			return decryptedCard;
 		},
 
 		init: async function () {
@@ -70,35 +88,27 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		encrypt: async function (aInput) {
-			var data = (new TextEncoder()).encode(aInput);
-			var encryptedData = await this.crypto.subtle.encrypt(
+			return this.crypto.subtle.encrypt(
 				{
 					name:    'AES-CTR',
 					counter: new Uint8Array(16),
 					length:  128
 				},
 				this.key,
-				data
+				aInput
 			);
-			return btoa(Array.from(new Uint8Array(encryptedData), function (aChar) {
-				return String.fromCharCode(aChar);
-			}).join(''));
 		},
 
 		decrypt: async function (aEncrypted) {
-			var data = Uint8Array.from(atob(aEncrypted).split(''), function (aChar) {
-				return aChar.charCodeAt(0);
-			});
-			var decryptedData = await this.crypto.subtle.decrypt(
+			return this.crypto.subtle.decrypt(
 				{
 					name:    'AES-CTR',
 					counter: new Uint8Array(16),
 					length:  128
 				},
 				this.key,
-				data
+				aEncrypted
 			);
-			return (new TextDecoder()).decode(new Uint8Array(decryptedData));
 		}
 
 	};
