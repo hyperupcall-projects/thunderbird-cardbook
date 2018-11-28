@@ -69,17 +69,6 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			);
 		},
 
-		stringToBytesArray: function (aString) {
-			return new Uint8Array(Array.prototype.map.call(aString, function (aCharacter) {
-				return aCharacter.charCodeAt(0);
-			}));
-		},
-		bytesArrayToString: function (aBytes) {
-			return Array.prototype.map.call(aBytes, function (aByte) {
-				return String.fromCharCode(aByte);
-			}).join('');
-		},
-
 		encrypt: async function (aInput) {
 			var data = (new TextEncoder()).encode(aInput);
 			var encryptedData = await this.crypto.subtle.encrypt(
@@ -91,11 +80,15 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				this.key,
 				data
 			);
-			return this.bytesArrayToString(new Uint8Array(encryptedData));
+			return btoa(Array.from(new Uint8Array(encryptedData), function (aChar) {
+				return String.fromCharCode(aChar);
+			}).join(''));
 		},
 
 		decrypt: async function (aEncrypted) {
-			var data = this.stringToBytesArray(aEncrypted);
+			var data = Uint8Array.from(atob(aEncrypted).split(''), function (aChar) {
+				return aChar.charCodeAt(0);
+			});
 			var decryptedData = await this.crypto.subtle.decrypt(
 				{
 					name:    'AES-CTR',
