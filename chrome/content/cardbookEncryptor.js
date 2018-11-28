@@ -81,7 +81,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		encrypt: async function (aInput) {
-			var data = this.stringToBytesArray(unescape(encodeURIComponent(aInput)));
+			var data = (new TextEncoder()).encode(aInput);
 			var encryptedData = await this.crypto.subtle.encrypt(
 				{
 					name:    'AES-CTR',
@@ -105,7 +105,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				this.key,
 				data
 			);
-			return decodeURIComponent(escape(this.bytesArrayToString(new Uint8Array(decryptedData))));
+			return (new TextDecoder()).decode(new Uint8Array(decryptedData));
 		}
 
 	};
