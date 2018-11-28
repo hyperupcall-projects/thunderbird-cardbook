@@ -63,12 +63,12 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		},
 		
 		// add or override the contact to the cache
-		addItem: function (aDirPrefIdName, aCard) {
+		addItem: async function (aDirPrefIdName, aCard) {
 			var db = cardbookRepository.cardbookDatabase.db;
 			var transaction = db.transaction(["cards"], "readwrite");
 			var store = transaction.objectStore("cards");
 			//var cursorRequest = store.put(aCard);
-			var cursorRequest = store.put(cardbookEncryptor.encryptCard(aCard));
+			var cursorRequest = store.put(await cardbookEncryptor.encryptCard(aCard));
 			cursorRequest.onsuccess = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to DB");
 			};
@@ -112,10 +112,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				cardbookRepository.cardbookDatabase.onerror();
 			};
 
-			cursorRequest.onsuccess = function(e) {
+			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var card = cardbookEncryptor.decryptCard(result.value);
+					var card = await cardbookEncryptor.decryptCard(result.value);
 					if (!card.deleted) {
 						cardbookRepository.addCardToRepository(card, myMode, card.cacheuri);
 						cardbookUtils.formatStringForOutput("cardLoadedFromCacheDB", [aDirPrefName, card.fn]);
@@ -148,10 +148,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			var keyRange = IDBKeyRange.bound(aCacheuri, aCacheuri + '\uffff');
 			var cursorRequest = store.index('cacheuriIndex').openCursor(keyRange);
 		
-			cursorRequest.onsuccess = function(e) {
+			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var card = cardbookEncryptor.decryptCard(result.value);
+					var card = await cardbookEncryptor.decryptCard(result.value);
 					if (card.cacheuri == aCacheuri && card.dirPrefId == params.aDirPrefId) {
 						cb(card, params);
 					}
