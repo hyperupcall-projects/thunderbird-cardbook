@@ -21,23 +21,23 @@
 <!ENTITY deleteInCardBookMenuLabel "Xóa Danh bạ">
 <!ENTITY deleteInCardBookMenuAccesskey "X">
 <!ENTITY IMPPMenuLabel "Kết nối với">
-<!ENTITY IMPPMenuAccesskey "">
+<!ENTITY IMPPMenuAccesskey "o">
 <!ENTITY findAllEmailsFromContactMessengerLabel "Tìm email liên quan đến địa chỉ liên hệ này">
-<!ENTITY findAllEmailsFromContactMessengerAccesskey "">
+<!ENTITY findAllEmailsFromContactMessengerAccesskey "c">
 <!ENTITY findEmailsFromEmailMessengerLabel "Tìm email liên quan đến địa chỉ email này">
-<!ENTITY findEmailsFromEmailMessengerAccesskey "">
+<!ENTITY findEmailsFromEmailMessengerAccesskey "e">
 <!ENTITY findAllEventsFromContactMessengerLabel "Tìm sự kiện lịch liên quan đến địa chỉ liên hệ này">
-<!ENTITY findAllEventsFromContactMessengerAccesskey "">
+<!ENTITY findAllEventsFromContactMessengerAccesskey "c">
 <!ENTITY findEventsFromEmailMessengerLabel "Tìm sự kiện lịch có liên quan đến địa chỉ email này">
-<!ENTITY findEventsFromEmailMessengerAccesskey "">
+<!ENTITY findEventsFromEmailMessengerAccesskey "e">
 
 <!ENTITY mailContext-addToCardBookMenuLabel "Thêm địa chỉ liên hệ Danh bạ…">
-<!ENTITY mailContext-addToCardBookMenuAccesskey "">
+<!ENTITY mailContext-addToCardBookMenuAccesskey "d">
 
 <!ENTITY addAllAttachementsToCardBookMenuLabel "Để Danh bạ Tất cả…">
 <!ENTITY addAttachementToCardBookMenuLabel "Để Danh bạ…">
 
 <!ENTITY cardbookABPaneItemLabel "Khung Sổ Địa Chỉ">
-<!ENTITY cardbookABPaneItemAccesskey "">
+<!ENTITY cardbookABPaneItemAccesskey "A">
 <!ENTITY cardbookContactPaneItemLabel "Khung Liên lạc">
-<!ENTITY cardbookContactPaneItemAccesskey "">
+<!ENTITY cardbookContactPaneItemAccesskey "O">
