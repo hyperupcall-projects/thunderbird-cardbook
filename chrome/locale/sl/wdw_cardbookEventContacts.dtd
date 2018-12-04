@@ -1,4 +1,4 @@
-<!ENTITY editEventLabel "Edit Event">
-<!ENTITY editEventAccesskey "E">
-<!ENTITY createEventLabel "New Event">
+<!ENTITY editEventLabel "Uredi dogodek">
+<!ENTITY editEventAccesskey "U">
+<!ENTITY createEventLabel "Nov dogodek">
 <!ENTITY createEventAccesskey "N">
