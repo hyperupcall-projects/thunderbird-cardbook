@@ -1,43 +1,43 @@
-<!ENTITY cardbookMenuItemLabel "CardBook">
-<!ENTITY cardbookMenuItemAccesskey "b">
-<!ENTITY cardbookMenuItemKey "b">
-<!ENTITY cardbookMenuItemTooltip "Switch to the CardBook tab">
+<!ENTITY cardbookMenuItemLabel "Kontaktai">
+<!ENTITY cardbookMenuItemAccesskey "K">
+<!ENTITY cardbookMenuItemKey "K">
+<!ENTITY cardbookMenuItemTooltip "Pereiti prie Kontaktų kortelės">
 
-<!ENTITY cardbookToolbarButtonLabel "CardBook">
-<!ENTITY cardbookToolbarButtonTooltip "Switch to the CardBook tab">
+<!ENTITY cardbookToolbarButtonLabel "Kontaktai">
+<!ENTITY cardbookToolbarButtonTooltip "Pereiti prieKontaktų kortelės">
 
-<!ENTITY cardbookTabButtonLabel "CardBook">
-<!ENTITY cardbookTabButtonTooltip "Switch to the CardBook tab">
+<!ENTITY cardbookTabButtonLabel "Kontaktų">
+<!ENTITY cardbookTabButtonTooltip "Pereiti prie Kontaktų kortelės">
 
-<!ENTITY newCardBookCardMenuLabel "CardBook Contact…">
-<!ENTITY newCardBookCardMenuAccesskey "C">
+<!ENTITY newCardBookCardMenuLabel "Kontaktų kontaktas">
+<!ENTITY newCardBookCardMenuAccesskey "K">
 <!ENTITY newCardBookCardMenuKey "N">
-<!ENTITY newCardBookSearchMenuLabel "Search CardBook…">
-<!ENTITY newCardBookSearchMenuAccesskey "C">
-<!ENTITY addToCardBookMenuLabel "Add CardBook Contact">
+<!ENTITY newCardBookSearchMenuLabel "Ieškoti Kontaktuose">
+<!ENTITY newCardBookSearchMenuAccesskey "I">
+<!ENTITY addToCardBookMenuLabel "Įdėti Kontaktų kontaktą">
 <!ENTITY addToCardBookMenuAccesskey "d">
-<!ENTITY editInCardBookMenuLabel "Edit CardBook Contact">
-<!ENTITY editInCardBookMenuAccesskey "E">
-<!ENTITY deleteInCardBookMenuLabel "Delete CardBook Contact">
-<!ENTITY deleteInCardBookMenuAccesskey "D">
-<!ENTITY IMPPMenuLabel "Connect To">
+<!ENTITY editInCardBookMenuLabel "Keisti Kontaktų kontaktą">
+<!ENTITY editInCardBookMenuAccesskey "K">
+<!ENTITY deleteInCardBookMenuLabel "Pašalinti Kontaktų kontaktą">
+<!ENTITY deleteInCardBookMenuAccesskey "š">
+<!ENTITY IMPPMenuLabel "Sujungti su ">
 <!ENTITY IMPPMenuAccesskey "o">
-<!ENTITY findAllEmailsFromContactMessengerLabel "Find emails related to this contact">
+<!ENTITY findAllEmailsFromContactMessengerLabel "Rasti el. pašto žinutes, susijusias su šiuo kontaktu">
 <!ENTITY findAllEmailsFromContactMessengerAccesskey "c">
-<!ENTITY findEmailsFromEmailMessengerLabel "Find emails related to this email address">
+<!ENTITY findEmailsFromEmailMessengerLabel "Rasti el. pašto žinutes, susijusias su šiuo elektroninio pašto adresu">
 <!ENTITY findEmailsFromEmailMessengerAccesskey "e">
-<!ENTITY findAllEventsFromContactMessengerLabel "Find calendar events related to this contact">
+<!ENTITY findAllEventsFromContactMessengerLabel "Rasti kalendoriaus įvykius, susijusiu su šiuo kontaktus">
 <!ENTITY findAllEventsFromContactMessengerAccesskey "c">
-<!ENTITY findEventsFromEmailMessengerLabel "Find calendar events related to this email address">
+<!ENTITY findEventsFromEmailMessengerLabel "Rasti kalendoriaus įvykius, susijusius su šiuo elektroninio pašto adresu">
 <!ENTITY findEventsFromEmailMessengerAccesskey "e">
 
-<!ENTITY mailContext-addToCardBookMenuLabel "Add CardBook Contact…">
-<!ENTITY mailContext-addToCardBookMenuAccesskey "d">
+<!ENTITY mailContext-addToCardBookMenuLabel "Įterpti Kontaktų kontaktą">
+<!ENTITY mailContext-addToCardBookMenuAccesskey "t">
 
-<!ENTITY addAllAttachementsToCardBookMenuLabel "To CardBook All…">
-<!ENTITY addAttachementToCardBookMenuLabel "To CardBook…">
+<!ENTITY addAllAttachementsToCardBookMenuLabel "Siųsti visus į Kontaktus…">
+<!ENTITY addAttachementToCardBookMenuLabel "Siųsti į Kontaktus…">
 
-<!ENTITY cardbookABPaneItemLabel "Address Book Pane">
+<!ENTITY cardbookABPaneItemLabel "Adresų knygos langas">
 <!ENTITY cardbookABPaneItemAccesskey "A">
-<!ENTITY cardbookContactPaneItemLabel "Contact Pane">
-<!ENTITY cardbookContactPaneItemAccesskey "O">
+<!ENTITY cardbookContactPaneItemLabel "Kontaktų polangis">
+<!ENTITY cardbookContactPaneItemAccesskey "K">
