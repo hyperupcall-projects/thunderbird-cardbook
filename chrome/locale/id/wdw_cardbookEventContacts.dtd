@@ -1,4 +1,4 @@
-<!ENTITY editEventLabel "Edit Event">
-<!ENTITY editEventAccesskey "E">
-<!ENTITY createEventLabel "New Event">
-<!ENTITY createEventAccesskey "N">
+<!ENTITY editEventLabel "Acara Ubah">
+<!ENTITY editEventAccesskey "U">
+<!ENTITY createEventLabel "Acara Baru">
+<!ENTITY createEventAccesskey "B">
