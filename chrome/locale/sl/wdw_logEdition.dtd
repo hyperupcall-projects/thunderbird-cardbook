@@ -1,11 +1,11 @@
-<!ENTITY wdw_logEditionTitle "Pregledovalnik dnevnika">
+<!ENTITY wdw_logEditionTitle "Log Viewer">
 
-<!ENTITY logEditionValueLabel "Dodaj časovni žig k dogodku">
-<!ENTITY refreshLogEditionLabel "Osveži">
-<!ENTITY refreshLogEditionAccesskey "O">
-<!ENTITY flushLogEditionLabel "Počisti seznam">
-<!ENTITY flushLogEditionAccesskey "P">
-<!ENTITY clipboardLogEditionLabel "Kopiraj na odložišče">
-<!ENTITY clipboardLogEditionAccesskey "K">
-<!ENTITY cancelLogEditionLabel "V redu">
-<!ENTITY cancelLogEditionAccesskey "V">
+<!ENTITY logEditionValueLabel "Timestamp Event">
+<!ENTITY refreshLogEditionLabel "Refresh">
+<!ENTITY refreshLogEditionAccesskey "R">
+<!ENTITY flushLogEditionLabel "Clear List">
+<!ENTITY flushLogEditionAccesskey "C">
+<!ENTITY clipboardLogEditionLabel "Copy to Clipboard">
+<!ENTITY clipboardLogEditionAccesskey "p">
+<!ENTITY cancelLogEditionLabel "OK">
+<!ENTITY cancelLogEditionAccesskey "O">
