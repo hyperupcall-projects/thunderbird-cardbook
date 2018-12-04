@@ -1,9 +1,9 @@
-<!ENTITY wdw_adrEditionTitle "Address editor">
+<!ENTITY wdw_adrEditionTitle "Editor Alamat">
 
-<!ENTITY adrPostOfficeLabel "Post Office Box">
-<!ENTITY adrExtendedAddrLabel "Apartment or Suite">
-<!ENTITY adrStreetLabel "Street">
-<!ENTITY adrLocalityLabel "Locality (Town or City)">
-<!ENTITY adrRegionLabel "Region (State or Province)">
-<!ENTITY adrPostalCodeLabel "Postal code">
-<!ENTITY adrCountryLabel "Country">
+<!ENTITY adrPostOfficeLabel "Kotak surat">
+<!ENTITY adrExtendedAddrLabel "Apartemen atau Suite">
+<!ENTITY adrStreetLabel "Alamat Jalan">
+<!ENTITY adrLocalityLabel "Kota">
+<!ENTITY adrRegionLabel "Propinsi/Negara Begian">
+<!ENTITY adrPostalCodeLabel "Kode Pos/ZIP">
+<!ENTITY adrCountryLabel "Negara">
