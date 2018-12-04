@@ -1,9 +1,9 @@
-<!ENTITY wdw_adrEditionTitle "Address editor">
+<!ENTITY wdw_adrEditionTitle "Uređivač adresa">
 
-<!ENTITY adrPostOfficeLabel "Post Office Box">
-<!ENTITY adrExtendedAddrLabel "Apartment or Suite">
-<!ENTITY adrStreetLabel "Street">
-<!ENTITY adrLocalityLabel "Locality (Town or City)">
-<!ENTITY adrRegionLabel "Region (State or Province)">
-<!ENTITY adrPostalCodeLabel "Postal code">
-<!ENTITY adrCountryLabel "Country">
+<!ENTITY adrPostOfficeLabel "Poštanski sandučić">
+<!ENTITY adrExtendedAddrLabel "Apartman">
+<!ENTITY adrStreetLabel "Ulica">
+<!ENTITY adrLocalityLabel "Mjesto (mjesto ili grad)">
+<!ENTITY adrRegionLabel "Regija (država ili teritorija)">
+<!ENTITY adrPostalCodeLabel "Poštanski broj">
+<!ENTITY adrCountryLabel "Zemlja">
