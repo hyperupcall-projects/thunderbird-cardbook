@@ -1,30 +1,30 @@
-<!ENTITY settingsTitlelabel "Spaudinio nuostatos">
-<!ENTITY titleLabel "Antraštė:">
-<!ENTITY titleAccesskey "A">
-<!ENTITY displayHeadersLabel "Rodyti pastraipos antraštes">
+<!ENTITY settingsTitlelabel "Print Settings">
+<!ENTITY titleLabel "Title:">
+<!ENTITY titleAccesskey "T">
+<!ENTITY displayHeadersLabel "Display Paragraph Headers">
 <!ENTITY displayHeadersAccesskey "H">
-<!ENTITY displayFieldNamesLabel "Laukų pavadinimai">
+<!ENTITY displayFieldNamesLabel "Field names">
 <!ENTITY displayFieldNamesAccesskey "F">
-<!ENTITY displayTypesLabel "Tipai ir pageidavimai">
+<!ENTITY displayTypesLabel "Types and Preferences">
 <!ENTITY displayTypesAccesskey "y">
-<!ENTITY fieldsToPrintGroupboxLabel "Ką spausdinti">
-<!ENTITY displayLabel "Rodomas pavadinimas">
+<!ENTITY fieldsToPrintGroupboxLabel "Fields to Print">
+<!ENTITY displayLabel "Display Name">
 <!ENTITY displayAccesskey "D">
-<!ENTITY personalLabel "Asmeninė informacija">
+<!ENTITY personalLabel "Personal Information">
 <!ENTITY personalAccesskey "P">
-<!ENTITY orgLabel "Profesinė informacija">
+<!ENTITY orgLabel "Professional Information">
 <!ENTITY orgAccesskey "o">
-<!ENTITY categoriesLabel "Kategorijos">
-<!ENTITY categoriesAccesskey "K">
-<!ENTITY adrLabel "Adresai">
+<!ENTITY categoriesLabel "Categories">
+<!ENTITY categoriesAccesskey "C">
+<!ENTITY adrLabel "Addresses">
 <!ENTITY adrAccesskey "A">
-<!ENTITY telLabel "Telefono numeriai">
+<!ENTITY telLabel "Telephone Numbers">
 <!ENTITY telAccesskey "T">
-<!ENTITY emailLabel "Elektroninio pašto adresai">
+<!ENTITY emailLabel "Email Addresses">
 <!ENTITY emailAccesskey "E">
-<!ENTITY imppLabel "Internetiniai pokalbiai">
+<!ENTITY imppLabel "Internet Communications">
 <!ENTITY imppAccesskey "I">
-<!ENTITY urlLabel "Tinklalapiai">
-<!ENTITY urlAccesskey "T">
-<!ENTITY noteLabel "Pastabos">
-<!ENTITY noteAccesskey "P">
+<!ENTITY urlLabel "URLs">
+<!ENTITY urlAccesskey "U">
+<!ENTITY noteLabel "Notes">
+<!ENTITY noteAccesskey "N">
