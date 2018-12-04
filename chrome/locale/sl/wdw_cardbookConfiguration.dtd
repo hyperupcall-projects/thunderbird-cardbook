@@ -1,288 +1,288 @@
-<!ENTITY generalTabLabel "General">
-<!ENTITY CardBookTabLabel "Tab">
-<!ENTITY typesTabLabel "Types">
-<!ENTITY IMPPsTabLabel "Communicate">
-<!ENTITY customFieldsTabLabel "Custom Fields">
-<!ENTITY listsTabLabel "Lists">
-<!ENTITY syncTabLabel "Sync">
-<!ENTITY emailTabLabel "Email">
-<!ENTITY birthdaylistTabLabel "Anniversary">
-<!ENTITY synclistTabLabel "Anniversary Reminders">
+<!ENTITY generalTabLabel "Splošno">
+<!ENTITY CardBookTabLabel "Zavihek CardBook">
+<!ENTITY typesTabLabel "Vrste">
+<!ENTITY IMPPsTabLabel "Int. komunikacija">
+<!ENTITY customFieldsTabLabel "Polja po meri">
+<!ENTITY listsTabLabel "Seznami">
+<!ENTITY syncTabLabel "Sinh.">
+<!ENTITY emailTabLabel "E-pošta">
+<!ENTITY birthdaylistTabLabel "Obletnice">
+<!ENTITY synclistTabLabel "Opomniki o obletnicah">
 
-<!ENTITY integrationGroupboxLabel "Integration in Thunderbird">
-<!ENTITY autocompletionLabel "Autocompletion of email addresses">
-<!ENTITY autocompletionAccesskey "o">
-<!ENTITY autocompletionTooltip "Extends the standard autocompletion of contacts in address books of Thunderbird with an autocompletion of contacts in address books of CardBook.">
-<!ENTITY autocompleteSortByPopularityLabel "Sort email addresses by popularity">
-<!ENTITY autocompleteSortByPopularityAccesskey "p">
-<!ENTITY autocompleteProposeConcatEmailsLabel "Propose concatenated emails per contact">
+<!ENTITY integrationGroupboxLabel "Vgradnja v Thunderbird">
+<!ENTITY autocompletionLabel "Samodokončevanje e-poštnih naslovov">
+<!ENTITY autocompletionAccesskey "S">
+<!ENTITY autocompletionTooltip "Razširi običajno samodokončevanje stikov iz Thunderbirdovih imenikov s samodokončevanjem stikov iz CardBookovih imenikov.">
+<!ENTITY autocompleteSortByPopularityLabel "Razvrsti e-poštne naslove po priljubljenosti">
+<!ENTITY autocompleteSortByPopularityAccesskey "R">
+<!ENTITY autocompleteProposeConcatEmailsLabel "??Propose concatenated emails per contact??">
 <!ENTITY autocompleteProposeConcatEmailsAccesskey "c">
-<!ENTITY autocompleteShowAddressbookLabel "Show address book name">
-<!ENTITY autocompleteShowAddressbookAccesskey "S">
-<!ENTITY autocompleteWithColorLabel "Use address book color">
-<!ENTITY autocompleteWithColorAccesskey "c">
-<!ENTITY autocompleteRestrictSearchLabel "Restrict search fields">
-<!ENTITY autocompleteRestrictSearchAccesskey "R">
-<!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "Edit">
-<!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "E">
-<!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "Restore to Default">
-<!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "D">
-<!ENTITY useColorLabel "Use address book color for:">
-<!ENTITY useColorBackgroundLabel "Background color">
-<!ENTITY useColorBackgroundAccesskey "B">
-<!ENTITY useColorTextLabel "Text color">
-<!ENTITY useColorTextAccesskey "T">
-<!ENTITY exclusiveLabel "Unique source for contacts">
-<!ENTITY exclusiveAccesskey "U">
-<!ENTITY exclusiveTooltip "If disabled, this option allows to retrieve contacts in Thunderbird standard address books for the yellow stars, for the email display name and the for the email autocompletion.">
-<!ENTITY accountsRestrictionsLabel "Mail Account Restrictions">
-<!ENTITY accountsRestrictionsEnabledLabel "Enabled">
-<!ENTITY accountsRestrictionsMailNameLabel "Mail Account">
-<!ENTITY accountsRestrictionsABNameLabel "Address Book">
-<!ENTITY accountsRestrictionsCatNameLabel "Category">
-<!ENTITY accountsRestrictionsIncludeNameLabel "Type">
-<!ENTITY addRestrictionLabel "Add">
-<!ENTITY addRestrictionAccesskey "A">
-<!ENTITY renameRestrictionLabel "Edit">
-<!ENTITY renameRestrictionAccesskey "E">
-<!ENTITY deleteRestrictionLabel "Delete">
-<!ENTITY deleteRestrictionAccesskey "D">
-<!ENTITY emailsCollectionLabel "Collect Outgoing Email">
-<!ENTITY emailsCollectionTooltip "Extends the standard outgoing email address collection of Thunderbird. If enabled, email addresses not present in any CardBook address books will be added to the selected address book(s).">
-<!ENTITY emailsCollectionEnabledLabel "Enabled">
-<!ENTITY emailsCollectionMailNameLabel "Mail Account">
-<!ENTITY emailsCollectionABNameLabel "Address Book">
-<!ENTITY emailsCollectionCatNameLabel "Category">
-<!ENTITY addEmailsCollectionLabel "Add">
-<!ENTITY addEmailsCollectionAccesskey "A">
-<!ENTITY renameEmailsCollectionLabel "Edit">
-<!ENTITY renameEmailsCollectionAccesskey "E">
-<!ENTITY deleteEmailsCollectionLabel "Delete">
-<!ENTITY deleteEmailsCollectionAccesskey "D">
-<!ENTITY logGroupboxLabel "Log">
-<!ENTITY debugModeLabel "Debug mode">
-<!ENTITY debugModeAccesskey "m">
-<!ENTITY debugModeTooltip "Enable debug mode for extended logging.">
-<!ENTITY statusInformationLineNumberLabel "Number of lines kept in the log file">
-<!ENTITY statusInformationLineNumberAccesskey "k">
+<!ENTITY autocompleteShowAddressbookLabel "Prikaži ime imenika">
+<!ENTITY autocompleteShowAddressbookAccesskey "P">
+<!ENTITY autocompleteWithColorLabel "Uporabi barvo imenika">
+<!ENTITY autocompleteWithColorAccesskey "U">
+<!ENTITY autocompleteRestrictSearchLabel "??Restrict searched fields??">
+<!ENTITY autocompleteRestrictSearchAccesskey "P">
+<!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "Uredi">
+<!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "U">
+<!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "Obnovi na privzeto">
+<!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "O">
+<!ENTITY useColorLabel "Uporabi barvo imenika za:">
+<!ENTITY useColorBackgroundLabel "Barva ozadja">
+<!ENTITY useColorBackgroundAccesskey "o">
+<!ENTITY useColorTextLabel "Barva besedila">
+<!ENTITY useColorTextAccesskey "b">
+<!ENTITY exclusiveLabel "Edinstven vir za stike">
+<!ENTITY exclusiveAccesskey "E">
+<!ENTITY exclusiveTooltip "Če je omogočena, ta možnost omogoča pridobivanje stikov iz Thunderbirdovih imenikov za rumene zvezdice, prikazano ime in samodokončevanje e-pošte.">
+<!ENTITY accountsRestrictionsLabel "Omejitve poštnega računa">
+<!ENTITY accountsRestrictionsEnabledLabel "Omogočeno">
+<!ENTITY accountsRestrictionsMailNameLabel "Poštni račun">
+<!ENTITY accountsRestrictionsABNameLabel "Imenik">
+<!ENTITY accountsRestrictionsCatNameLabel "Kategorija">
+<!ENTITY accountsRestrictionsIncludeNameLabel "Vrsta">
+<!ENTITY addRestrictionLabel "Dodaj">
+<!ENTITY addRestrictionAccesskey "D">
+<!ENTITY renameRestrictionLabel "Uredi">
+<!ENTITY renameRestrictionAccesskey "U">
+<!ENTITY deleteRestrictionLabel "Izbriši">
+<!ENTITY deleteRestrictionAccesskey "b">
+<!ENTITY emailsCollectionLabel "Zberi odhodno pošto">
+<!ENTITY emailsCollectionTooltip "Razširi običajno Thunderbirdovo zbiranje odhodnih e-poštih naslovovThunderbird. Če je omogočeno, bodo e-poštni naslovi, ki niso prisotni v nobenem CardBookovem imeniku, dodani v izbrani/-e imenik/-e.">
+<!ENTITY emailsCollectionEnabledLabel "Omogočeno">
+<!ENTITY emailsCollectionMailNameLabel "Poštni račun">
+<!ENTITY emailsCollectionABNameLabel "Imenik">
+<!ENTITY emailsCollectionCatNameLabel "Kategorija">
+<!ENTITY addEmailsCollectionLabel "Dodaj">
+<!ENTITY addEmailsCollectionAccesskey "o">
+<!ENTITY renameEmailsCollectionLabel "Uredi">
+<!ENTITY renameEmailsCollectionAccesskey "r">
+<!ENTITY deleteEmailsCollectionLabel "Izbriši">
+<!ENTITY deleteEmailsCollectionAccesskey "z">
+<!ENTITY logGroupboxLabel "Dnevnik">
+<!ENTITY debugModeLabel "Način razhoščevanja">
+<!ENTITY debugModeAccesskey "N">
+<!ENTITY debugModeTooltip "Omogoči način razhroščevanja za razširjeno beleženje.">
+<!ENTITY statusInformationLineNumberLabel "Največje število vrstic datoteke dnevnika">
+<!ENTITY statusInformationLineNumberAccesskey "a">
 
-<!ENTITY tabsEditingGroupboxLabel "Display Tabs">
-<!ENTITY noteTabLabel "Notes">
-<!ENTITY noteTabAccesskey "N">
-<!ENTITY listTabLabel "List">
-<!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "Mail Popularity">
-<!ENTITY mailPopularityTabAccesskey "M">
-<!ENTITY technicalTabLabel "Technical">
+<!ENTITY tabsEditingGroupboxLabel "Prikaži zavihke">
+<!ENTITY noteTabLabel "Opombe">
+<!ENTITY noteTabAccesskey "O">
+<!ENTITY listTabLabel "Seznami">
+<!ENTITY listTabAccesskey "S">
+<!ENTITY mailPopularityTabLabel "Priljubljenost pošte">
+<!ENTITY mailPopularityTabAccesskey "P">
+<!ENTITY technicalTabLabel "Tehnično">
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
-<!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "Advanced">
-<!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "Show on Map with:">
+<!ENTITY vCardTabAccesskey "C">
+<!ENTITY advancedTabLabel "Napredno">
+<!ENTITY advancedTabAccesskey "N">
+<!ENTITY localizeEditingGroupboxLabel "Za iskanje uporabi:">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
-<!ENTITY localizeEngineGoogleMapsLabel "Google Maps">
+<!ENTITY localizeEngineGoogleMapsLabel "Google Zemljevide">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
-<!ENTITY localizeEngineBingMapsLabel "Bing Maps">
+<!ENTITY localizeEngineBingMapsLabel "Bing Zemljevide">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Open external links:">
-<!ENTITY localizeTargetInLabel "Inside Thunderbird">
-<!ENTITY localizeTargetInAccesskey "I">
-<!ENTITY localizeTargetOutLabel "Outside Thunderbird">
-<!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Show Name As">
-<!ENTITY showNameAsLFLabel "Family Name Given Name">
-<!ENTITY showNameAsLFAccesskey "F">
-<!ENTITY showNameAsLFCommaLabel "Family Name, Given Name">
-<!ENTITY showNameAsLFCommaAccesskey "i">
-<!ENTITY showNameAsFLLabel "Given Name Family Name">
-<!ENTITY showNameAsFLAccesskey "e">
-<!ENTITY showNameAsDSPLabel "Display Name">
-<!ENTITY showNameAsDSPAccesskey "D">
-<!ENTITY adrLabelExplanation "It is possible to customize the way CardBook formats its addresses. This formula consists in blocks enclosed by “()”. In these blocks, there are two parts delimited by “|”. The first part applies when the term involved, for example {{1}}, is not null, the second part applies when the term involved is null.">
-<!ENTITY adrFormulaLabel "Address Format Formula">
-<!ENTITY adrFormulaAccesskey "R">
-<!ENTITY resetAdrFormulaLabel "Restore to Default">
-<!ENTITY resetAdrFormulaAccesskey "R">
-<!ENTITY miscEditingGroupboxLabel "Miscellaneous">
-<!ENTITY preferEmailEditionLabel "Double-click on a contact edits it instead of emails it">
-<!ENTITY preferEmailEditionAccesskey "k">
-<!ENTITY dateDisplayedFormatLabel "Date Text Format:">
-<!ENTITY dateDisplayedFormatAccesskey "x">
-<!ENTITY defaultRegionLabel "Default Region:">
+<!ENTITY localizeTargetLabel "Zunanje povezave odpri:">
+<!ENTITY localizeTargetInLabel "V Thunderbirdu">
+<!ENTITY localizeTargetInAccesskey "V">
+<!ENTITY localizeTargetOutLabel "Zunaj Thunderbirda">
+<!ENTITY localizeTargetOutAccesskey "Z">
+<!ENTITY showNameAsLabel "Prikaži ime kot">
+<!ENTITY showNameAsLFLabel "Priimek Ime">
+<!ENTITY showNameAsLFAccesskey "P">
+<!ENTITY showNameAsLFCommaLabel "Priimek, Ime">
+<!ENTITY showNameAsLFCommaAccesskey "m">
+<!ENTITY showNameAsFLLabel "Ime Priimek">
+<!ENTITY showNameAsFLAccesskey "I">
+<!ENTITY showNameAsDSPLabel "Prikazano ime">
+<!ENTITY showNameAsDSPAccesskey "k">
+<!ENTITY adrLabelExplanation "??It is possible to customize the way CardBook formats its addresses??. Ta formula vsebuje bloke, ki so obdani z „()”. V teh blokih sta dva dela, ki sta ločena z „|”. Prvi del se uporabi, kadar vrednost vpletenega izraza, npr. {{1}}, ni prazna, drugi del pa, kadar je vrednost vpletenega izraza prazna.">
+<!ENTITY adrFormulaLabel "??Address Format Formula??">
+<!ENTITY adrFormulaAccesskey "??R??">
+<!ENTITY resetAdrFormulaLabel "Obnovi na privzeto">
+<!ENTITY resetAdrFormulaAccesskey "n">
+<!ENTITY miscEditingGroupboxLabel "Razno">
+<!ENTITY preferEmailEditionLabel "Dvoklik na stik ga uredi namesto pošlje">
+<!ENTITY preferEmailEditionAccesskey "D">
+<!ENTITY dateDisplayedFormatLabel "Oblika zapisa datuma:">
+<!ENTITY dateDisplayedFormatAccesskey "z">
+<!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "Default region for addresses and formatting phone numbers. ">
-<!ENTITY preferenceGroupboxLabel "Field PREF">
-<!ENTITY usePreferenceValueLabel "Use a preference value (only for vCard 4.0)">
-<!ENTITY usePreferenceValueAccesskey "p">
-<!ENTITY preferenceValueLabel "Label of the PREF value field">
-<!ENTITY preferenceValueAccesskey "V">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
+<!ENTITY preferenceGroupboxLabel "Polje PREF">
+<!ENTITY usePreferenceValueLabel "??Use a preference value?? (samo za vCard 4.0)">
+<!ENTITY usePreferenceValueAccesskey "??p??">
+<!ENTITY preferenceValueLabel "Oznaka polja vrednosti PREF">
+<!ENTITY preferenceValueAccesskey "z">
 
-<!ENTITY ABtypesGroupboxLabel "Address book">
+<!ENTITY ABtypesGroupboxLabel "Imenik">
 <!ENTITY typesCategoryGoogleLabel "Google">
 <!ENTITY typesCategoryGoogleAccesskey "G">
 <!ENTITY typesCategoryAppleLabel "Apple">
-<!ENTITY typesCategoryAppleAccesskey "p">
+<!ENTITY typesCategoryAppleAccesskey "A">
 <!ENTITY typesCategoryYahooLabel "Yahoo!">
 <!ENTITY typesCategoryYahooAccesskey "Y">
-<!ENTITY typesCategoryOthersLabel "Other">
-<!ENTITY typesCategoryOthersAccesskey "O">
-<!ENTITY typesGroupboxLabel "Types">
-<!ENTITY typesCategoryAdrLabel "Address">
-<!ENTITY typesCategoryAdrAccesskey "S">
-<!ENTITY typesCategoryEmailLabel "Email">
-<!ENTITY typesCategoryEmailAccesskey "m">
+<!ENTITY typesCategoryOthersLabel "Drugo">
+<!ENTITY typesCategoryOthersAccesskey "D">
+<!ENTITY typesGroupboxLabel "Vrste">
+<!ENTITY typesCategoryAdrLabel "Naslov">
+<!ENTITY typesCategoryAdrAccesskey "N">
+<!ENTITY typesCategoryEmailLabel "E-pošta">
+<!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
-<!ENTITY typesCategoryImppAccesskey "I">
-<!ENTITY typesCategoryTelLabel "Phone">
-<!ENTITY typesCategoryTelAccesskey "H">
+<!ENTITY typesCategoryImppAccesskey "M">
+<!ENTITY typesCategoryTelLabel "Tel. številka">
+<!ENTITY typesCategoryTelAccesskey "T">
 <!ENTITY typesCategoryUrlLabel "URL">
 <!ENTITY typesCategoryUrlAccesskey "U">
-<!ENTITY typesLabelLabel "Label">
-<!ENTITY addTypeLabel "Add">
-<!ENTITY addTypeAccesskey "A">
-<!ENTITY renameTypeLabel "Edit">
-<!ENTITY renameTypeAccesskey "E">
-<!ENTITY deleteTypeLabel "Delete">
-<!ENTITY deleteTypeAccesskey "D">
-<!ENTITY resetTypeLabel "Restore to Default">
-<!ENTITY resetTypeAccesskey "R">
+<!ENTITY typesLabelLabel "Oznaka">
+<!ENTITY addTypeLabel "Dodaj">
+<!ENTITY addTypeAccesskey "D">
+<!ENTITY renameTypeLabel "Uredi">
+<!ENTITY renameTypeAccesskey "U">
+<!ENTITY deleteTypeLabel "Izbriši">
+<!ENTITY deleteTypeAccesskey "b">
+<!ENTITY resetTypeLabel "Obnovi na privzeto">
+<!ENTITY resetTypeAccesskey "O">
 
-<!ENTITY IMPPGroupboxWarn "This setup allows Internet communications using the intended protocol.">
-<!ENTITY IMPPGroupboxLabel "Internet Communications">
-<!ENTITY preferIMPPPrefLabel "Prefer Internet Communications marked with ">
-<!ENTITY preferIMPPPrefAccesskey "P">
-<!ENTITY preferIMPPPrefWarn "If no address is marked, a connection is proposed for all of the contact's addresses.">
-<!ENTITY IMPPCodeLabel "Code">
-<!ENTITY IMPPLabelLabel "Label">
-<!ENTITY IMPPProtocolLabel "Protocol">
-<!ENTITY addIMPPLabel "Add">
-<!ENTITY addIMPPAccesskey "A">
-<!ENTITY renameIMPPLabel "Edit">
-<!ENTITY renameIMPPAccesskey "E">
-<!ENTITY deleteIMPPLabel "Delete">
-<!ENTITY deleteIMPPAccesskey "D">
-<!ENTITY URLPhoneGroupboxLabel "URL opening for soft phones">
-<!ENTITY URLPhoneGroupboxWarn "This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.">
+<!ENTITY IMPPGroupboxWarn "Te nastavitve omogočajo internetno komunikacijo z uporabo namenskega protokola.">
+<!ENTITY IMPPGroupboxLabel "Int. komunikacija">
+<!ENTITY preferIMPPPrefLabel "Daj prednost internetni komunikaciji, ki je označena s/z ">
+<!ENTITY preferIMPPPrefAccesskey "p">
+<!ENTITY preferIMPPPrefWarn "Če ni označen noben naslov, bo za vse naslove stika predlagana povezava.">
+<!ENTITY IMPPCodeLabel "Koda">
+<!ENTITY IMPPLabelLabel "Oznaka">
+<!ENTITY IMPPProtocolLabel "Protokol">
+<!ENTITY addIMPPLabel "Dodaj">
+<!ENTITY addIMPPAccesskey "D">
+<!ENTITY renameIMPPLabel "Uredi">
+<!ENTITY renameIMPPAccesskey "U">
+<!ENTITY deleteIMPPLabel "Izbriši">
+<!ENTITY deleteIMPPAccesskey "b">
+<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
+<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
 <!ENTITY URLPhoneURLLabel "URL">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "Username">
-<!ENTITY URLPhoneUserAccesskey "s">
-<!ENTITY URLPhonePasswordLabel "Password">
-<!ENTITY URLPhonePasswordAccesskey "P">
-<!ENTITY URLPhonePasswordShowLabel "Show">
-<!ENTITY URLPhonePasswordShowAccesskey "w">
-<!ENTITY URLPhoneBackgroundLabel "Run in background">
-<!ENTITY URLPhoneBackgroundAccesskey "R">
+<!ENTITY URLPhoneUserLabel "Uporabniško ime">
+<!ENTITY URLPhoneUserAccesskey "i">
+<!ENTITY URLPhonePasswordLabel "Geslo">
+<!ENTITY URLPhonePasswordAccesskey "G">
+<!ENTITY URLPhonePasswordShowLabel "Prikaži">
+<!ENTITY URLPhonePasswordShowAccesskey "P">
+<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundAccesskey "S">
 
-<!ENTITY customFieldRankLabel "Rank">
-<!ENTITY customFieldCodeLabel "Field Name">
-<!ENTITY customFieldLabelLabel "Field Label">
-<!ENTITY customFieldsPersTitleLabel "Personal Information">
-<!ENTITY customFieldsPersTitleAccesskey "P">
-<!ENTITY customFieldsOrgTitleLabel "Professional Information">
-<!ENTITY customFieldsOrgTitleAccesskey "r">
-<!ENTITY addCustomFieldsLabel "Add">
-<!ENTITY addCustomFieldsAccesskey "A">
-<!ENTITY renameCustomFieldsLabel "Edit">
-<!ENTITY renameCustomFieldsAccesskey "E">
-<!ENTITY deleteCustomFieldsLabel "Delete">
-<!ENTITY deleteCustomFieldsAccesskey "D">
+<!ENTITY customFieldRankLabel "Uvrstitev">
+<!ENTITY customFieldCodeLabel "Ime polja">
+<!ENTITY customFieldLabelLabel "Oznaka polja">
+<!ENTITY customFieldsPersTitleLabel "Osebni podatki">
+<!ENTITY customFieldsPersTitleAccesskey "O">
+<!ENTITY customFieldsOrgTitleLabel "Poslovni podatki">
+<!ENTITY customFieldsOrgTitleAccesskey "P">
+<!ENTITY addCustomFieldsLabel "Dodaj">
+<!ENTITY addCustomFieldsAccesskey "D">
+<!ENTITY renameCustomFieldsLabel "Uredi">
+<!ENTITY renameCustomFieldsAccesskey "U">
+<!ENTITY deleteCustomFieldsLabel "Izbriši">
+<!ENTITY deleteCustomFieldsAccesskey "b">
 
-<!ENTITY orgWarn "The field ORG may contain a structured text value consisting of components separated by the SEMICOLON character (for example : yourcompany;yourservice;yourdepartment). The fields below describe the component labels of this structure.">
+<!ENTITY orgWarn "Polje ORG lahko vsebuje besedilno vrednost z zgradbo, ki je sestavljena iz delov, ločenih s PODPIČJEM (npr.: podjetje;storitev;oddelek). Spodnja polja opisujejo oznake delov te zgradbe.">
 
-<!ENTITY listPanelLabel "If your server does not support categories (like Google, Apple, Zimbra, etc…), lists are a good way to send emails to groups. vCard 3.0 do not natively support lists, but this may be achieved with custom fields, so if you want to use lists in vCard 3.0, you have to define these fields.">
-<!ENTITY listGroupboxLabel "Custom fields for lists">
-<!ENTITY kindCustomLabel "Kind">
-<!ENTITY kindCustomAccesskey "K">
-<!ENTITY memberCustomLabel "Member">
-<!ENTITY memberCustomAccesskey "M">
-<!ENTITY resetListLabel "Restore to Default">
-<!ENTITY resetListAccesskey "R">
+<!ENTITY listPanelLabel "Če vaš strežnik ne podpira kategorij (kot npr. Google, Apple, Zimbra itd. …), lahko za pošiljanje e-pošte skupinam uporabite sezname. vCard 3.0 izvirno ne podpra seznamov, vendar lahko to dosežete s polji po meri. Če želite s standardom vCard 3.0 uporabiti sezname, morate ta polja določiti.">
+<!ENTITY listGroupboxLabel "Polja po meri za sezname">
+<!ENTITY kindCustomLabel "Vrsta">
+<!ENTITY kindCustomAccesskey "V">
+<!ENTITY memberCustomLabel "Član">
+<!ENTITY memberCustomAccesskey "Č">
+<!ENTITY resetListLabel "Obnovi na privzeto">
+<!ENTITY resetListAccesskey "O">
 
-<!ENTITY syncGroupboxLabel "Synchronization">
-<!ENTITY syncWarn "Synchronizing propagates your modifications to a remote server and the server's modifications to you.">
-<!ENTITY initialSyncLabel "Run synchronization at Thunderbird startup">
-<!ENTITY initialSyncAccesskey "R">
-<!ENTITY initialSyncDelayLabel "Initial synchronization delay (seconds)">
-<!ENTITY initialSyncDelayAccesskey "y">
-<!ENTITY solveConflictsLabel "If a contact was updated both on server and locally:">
-<!ENTITY solveConflictsLocalLabel "Prefer the local modification">
-<!ENTITY solveConflictsLocalAccesskey "L">
-<!ENTITY solveConflictsRemoteLabel "Prefer the server modification">
-<!ENTITY solveConflictsRemoteAccesskey "S">
-<!ENTITY solveConflictsUserLabel "Ask user">
-<!ENTITY solveConflictsUserAccesskey "A">
-<!ENTITY maxModifsPushedLabel "Maximum number of modifications pushed per synchronization">
-<!ENTITY maxModifsPushedAccesskey "M">
-<!ENTITY requestsGroupboxLabel "Requests">
-<!ENTITY requestsTimeoutLabel "Timeout (seconds)">
-<!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "For GET requests, group contacts by">
+<!ENTITY syncGroupboxLabel "Sinh.">
+<!ENTITY syncWarn "Sinhronizacija prenese vaše spremembe na oddaljeni strežnik in spremembe na strežniku k vam.">
+<!ENTITY initialSyncLabel "Zaženi začetno sinhronizacijo ob zagonu Thunderbirda">
+<!ENTITY initialSyncAccesskey "Z">
+<!ENTITY initialSyncDelayLabel "??Delay for running first requests (seconds)??">
+<!ENTITY initialSyncDelayAccesskey "??D??">
+<!ENTITY solveConflictsLabel "Če je bil stik sprememnjen tako na strežniku kot krajevno:">
+<!ENTITY solveConflictsLocalLabel "daj prednost krajevni spremembi">
+<!ENTITY solveConflictsLocalAccesskey "k">
+<!ENTITY solveConflictsRemoteLabel "daj prednost spremembi na strežniku">
+<!ENTITY solveConflictsRemoteAccesskey "e">
+<!ENTITY solveConflictsUserLabel "vprašaj uporabnika">
+<!ENTITY solveConflictsUserAccesskey "V">
+<!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
+<!ENTITY maxModifsPushedAccesskey "??M??">
+<!ENTITY requestsGroupboxLabel "Zahteve">
+<!ENTITY requestsTimeoutLabel "Časovna omejitev (sekunde)">
+<!ENTITY requestsTimeoutAccesskey "Č">
+<!ENTITY multigetLabel "Za zahteve GET združi stike po">
 <!ENTITY multigetAccesskey "G">
-<!ENTITY discoveryGroupboxLabel "Address books discovery">
-<!ENTITY discoveryWarn "At every synchronization, a check on the URLs below will be run to search for any new or deleted address books.">
-<!ENTITY discoveryAccountsGroupboxLabel "Accounts">
-<!ENTITY advancedSyncGroupboxLabel "Advanced Properties">
-<!ENTITY decodeReportLabel "Decode URLs for REPORT requests">
-<!ENTITY decodeReportAccesskey "D">
+<!ENTITY discoveryGroupboxLabel "??Address books discovery??">
+<!ENTITY discoveryWarn "??At every synchronization, a check on the URLs below will be run to search for any new or deleted address books.??">
+<!ENTITY discoveryAccountsGroupboxLabel "Računi">
+<!ENTITY advancedSyncGroupboxLabel "Napredne lastnosti">
+<!ENTITY decodeReportLabel "Odkodiraj URL-je za zahteve REPORT">
+<!ENTITY decodeReportAccesskey "d">
 
-<!ENTITY miscEmailGroupboxLabel "Sending Emails">
-<!ENTITY preferEmailPrefLabel "Prefer email addresses marked with ">
-<!ENTITY preferEmailPrefAccesskey "P">
-<!ENTITY preferEmailPrefWarn "If no address is marked, the message is sent to all of the contact's addresses.">
-<!ENTITY warnEmptyEmailsLabel "Warn me when I attempt to email contacts without an email address">
-<!ENTITY warnEmptyEmailsAccesskey "W">
-<!ENTITY useOnlyEmailLabel "Only use email addresses, without their Display Names">
-<!ENTITY useOnlyEmailAccesskey "O">
-<!ENTITY attachVCardWarn "To automatically add a vCard to your emails, select a vCard for each email account. If activated, CardBook will attach this vCard to every outgoing email from this account.">
-<!ENTITY attachVCardGroupboxLabel "Join a vCard">
-<!ENTITY accountsVCardsEnabledLabel "Enabled">
-<!ENTITY accountsVCardsMailLabel "Mail Account">
-<!ENTITY accountsVCardsABNameLabel "Address Book">
-<!ENTITY accountsVCardsFileNameLabel "Attached file">
-<!ENTITY accountsVCardsFnLabel "Contact">
-<!ENTITY addVCardLabel "Add">
-<!ENTITY addVCardAccesskey "A">
-<!ENTITY renameVCardLabel "Edit">
-<!ENTITY renameVCardAccesskey "E">
-<!ENTITY deleteVCardLabel "Delete">
-<!ENTITY deleteVCardAccesskey "D">
+<!ENTITY miscEmailGroupboxLabel "Pošiljanje e-pošte">
+<!ENTITY preferEmailPrefLabel "Daj prednost -poštnim naslovom, ki so označeni z oznako PREF">
+<!ENTITY preferEmailPrefAccesskey "D">
+<!ENTITY preferEmailPrefWarn "Če noben naslov ni označen z oznako „PREF”, bo sporočilo poslano na vse e-poštne naslove stika.">
+<!ENTITY warnEmptyEmailsLabel "Opozori me, kadar poskušam poslati pošto stikom brez e-poštnega naslova">
+<!ENTITY warnEmptyEmailsAccesskey "O">
+<!ENTITY useOnlyEmailLabel "Uporabi samo e-poštne naslove">
+<!ENTITY useOnlyEmailAccesskey "U">
+<!ENTITY attachVCardWarn "Za samodejno dodajanje kartice vCard k vaši e-pošti izberite kartico vCard za vsak e-poštni račun. Če je omogočeno, jo bo CardBook pripel k vsaki odhodni e-pošti za ta račun.">
+<!ENTITY attachVCardGroupboxLabel "Dodaj kartico vCard">
+<!ENTITY accountsVCardsEnabledLabel "Omogočeno">
+<!ENTITY accountsVCardsMailLabel "Poštni račun">
+<!ENTITY accountsVCardsABNameLabel "Imenik">
+<!ENTITY accountsVCardsFileNameLabel "Pripeta datoteka">
+<!ENTITY accountsVCardsFnLabel "Stik">
+<!ENTITY addVCardLabel "Dodaj">
+<!ENTITY addVCardAccesskey "D">
+<!ENTITY renameVCardLabel "Uredi">
+<!ENTITY renameVCardAccesskey "U">
+<!ENTITY deleteVCardLabel "Izbriši">
+<!ENTITY deleteVCardAccesskey "b">
 
-<!ENTITY birthdayListWarn "Anniversaries are only searched within CardBook address books. Anniversary date formats are set up in the address book properties.">
-<!ENTITY addressBooksGroupboxLabel "Address Books">
-<!ENTITY calendarsGroupboxLabel "Calendars">
+<!ENTITY birthdayListWarn "Obletnice se išče samo v imenikih CardBook. Oblike datuma obletnic so nastavljene v lastnostih imenika.">
+<!ENTITY addressBooksGroupboxLabel "Imeniki">
+<!ENTITY calendarsGroupboxLabel "Koledarji">
 
-<!ENTITY remindersTabLabel "Reminders">
-<!ENTITY remindViaPopupWindowGroupboxLabel "Remind via Popup Window">
-<!ENTITY numberOfDaysForSearchingLabel "Number of days to check anniversaries for">
-<!ENTITY numberOfDaysForSearchingAccesskey "N">
-<!ENTITY showPopupOnStartupLabel "Show popup window on startup">
-<!ENTITY showPopupOnStartupAccesskey "S">
-<!ENTITY showPeriodicPopupLabel "Show daily popup">
-<!ENTITY showPeriodicPopupAccesskey "d">
-<!ENTITY periodicPopupTimeLabel "Display time (hh:mm)">
-<!ENTITY periodicPopupTimeAccesskey "i">
-<!ENTITY showPopupEvenIfNoBirthdayLabel "Show popup window when anniversaries list is empty">
-<!ENTITY showPopupEvenIfNoBirthdayAccesskey "h">
-<!ENTITY remindViaLightningGroupboxLabel "Remind via Thunderbird Lightning Calendar Extension">
-<!ENTITY numberOfDaysForWritingLabel "Number of days to write anniversaries">
-<!ENTITY numberOfDaysForWritingAccesskey "w">
-<!ENTITY syncWithLightningOnStartupLabel "Synchronize with Lightning on startup">
-<!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "Title for calendar event">
-<!ENTITY calendarEntryTitleTooltip "Template title for the calendar event. It should contain two placeholders %S, respectively replaced by name and age. If the field is empty, a standard message is used.">
-<!ENTITY calendarEntryTitleAccesskey "T">
-<!ENTITY resetCalendarEntryTitleButtonLabel "Restore to Default">
-<!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
-<!ENTITY calendarEntryTimeLabel "Time for calendar event (hh:mm)">
-<!ENTITY calendarEntryTimeAccesskey "m">
-<!ENTITY calendarEntryWholeDayLabel "Calendar event for the whole day">
-<!ENTITY calendarEntryWholeDayAccesskey "y">
-<!ENTITY calendarEntryAlarmLabel "Alarm(s) to n hours for calendar events (Example: 4,+1)">
-<!ENTITY calendarEntryAlarmTooltip "Enter how many hours before the anniversary Lightning's alarm should remind you. If the field is empty, there would be no alarm. If you want multiple alarms, enter the alarms in a comma-separated list.">
-<!ENTITY calendarEntryAlarmAccesskey "n">
-<!ENTITY calendarEntryCategoriesLabel "Category(ies) for calendar event">
-<!ENTITY calendarEntryCategoriesTooltip "One or more categories, comma-separated. If the field is empty, there would be no category.">
-<!ENTITY calendarEntryCategoriesAccesskey "g">
+<!ENTITY remindersTabLabel "Opomniki">
+<!ENTITY remindViaPopupWindowGroupboxLabel "Opomni s pojavnim oknom">
+<!ENTITY numberOfDaysForSearchingLabel "Št. dni za preverjanje obletnic">
+<!ENTITY numberOfDaysForSearchingAccesskey "r">
+<!ENTITY showPopupOnStartupLabel "Prikaži pojavno okno ob zagonu">
+<!ENTITY showPopupOnStartupAccesskey "z">
+<!ENTITY showPeriodicPopupLabel "Prikaži pojavno okno vsak dan">
+<!ENTITY showPeriodicPopupAccesskey "s">
+<!ENTITY periodicPopupTimeLabel "Čas prikaza (hh:mm)">
+<!ENTITY periodicPopupTimeAccesskey "k">
+<!ENTITY showPopupEvenIfNoBirthdayLabel "Prikaži pojavno okno, kadar je seznam obletnic prazen">
+<!ENTITY showPopupEvenIfNoBirthdayAccesskey "P">
+<!ENTITY remindViaLightningGroupboxLabel "Opomni preko Thunderbirdove koledarske razširitve Lightning">
+<!ENTITY numberOfDaysForWritingLabel "Št. dni za pisanje obletnic">
+<!ENTITY numberOfDaysForWritingAccesskey "a">
+<!ENTITY syncWithLightningOnStartupLabel "Sinhroniziraj z Lightningom ob zagonu">
+<!ENTITY syncWithLightningOnStartupAccesskey "n">
+<!ENTITY calendarEntryTitleLabel "Naziv dogodka">
+<!ENTITY calendarEntryTitleTooltip "Naziv predloge dogodka. Vsebovati mora dve označbi mesta %S, ki se ustrezno nadomestita z imenom in starostjo. Če je polje prazno se uporabi običajno sporočilo.">
+<!ENTITY calendarEntryTitleAccesskey "a">
+<!ENTITY resetCalendarEntryTitleButtonLabel "Obnovi na privzeto">
+<!ENTITY resetCalendarEntryTitleButtonAccesskey "O">
+<!ENTITY calendarEntryTimeLabel "Čas dogodka (hh:mm)">
+<!ENTITY calendarEntryTimeAccesskey "d">
+<!ENTITY calendarEntryWholeDayLabel "Celodnevni dogodek">
+<!ENTITY calendarEntryWholeDayAccesskey "C">
+<!ENTITY calendarEntryAlarmLabel "??Alarm(s) to n hours for calendar events (Example: 4,+1)??">
+<!ENTITY calendarEntryAlarmTooltip "Vnesite št. dni pred obletnico, ko naj vas opozori Lightningovo opozorilo. Če je polje prazno, opozorila ne bo.?? If you want multiple alarms, enter the alarms in a comma-separated list.??">
+<!ENTITY calendarEntryAlarmAccesskey "O">
+<!ENTITY calendarEntryCategoriesLabel "Kategorija/-e dogodka">
+<!ENTITY calendarEntryCategoriesTooltip "Ena ali več kategorij, ločene z vejico.">
+<!ENTITY calendarEntryCategoriesAccesskey "K">
