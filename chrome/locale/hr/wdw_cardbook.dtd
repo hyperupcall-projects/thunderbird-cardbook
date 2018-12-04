@@ -1,143 +1,143 @@
-<!ENTITY wdw_cardbookWindowLabel "Kontakti">
+<!ENTITY wdw_cardbookWindowLabel "CardBook">
 
-<!ENTITY enableAccountsTooltip "Omogući ili spriječi potragu i sinhronizaciju adresara.">
-<!ENTITY colorAccountsTooltip "oboji rezultat potrage za adresarom (upotrijebi kad se potragom nađe nekoliko adresara).">
-<!ENTITY readonlyAccountsTooltip "Stavi adresar u moguće je samo-za-čitanje ili čitanje i pisanje.">
+<!ENTITY enableAccountsTooltip "Enable or disable search and synchronization of address books.">
+<!ENTITY colorAccountsTooltip "Color address books search results (use when searches span multiple address books).">
+<!ENTITY readonlyAccountsTooltip "Set address books in read-only or read-write mode.">
 
-<!ENTITY cardbookAccountMenuLabel "Adresar">
+<!ENTITY cardbookAccountMenuLabel "Address Book">
 
-<!ENTITY cardbookAccountMenuAddServerLabel "Novi Adresar">
-<!ENTITY cardbookAccountMenuEditServerLabel "Uredi adresar">
-<!ENTITY cardbookAccountMenuCloseServerLabel "Poništi adresar">
-<!ENTITY cardbookAccountMenuSyncLabel "Sinhroniziraj adresar">
-<!ENTITY cardbookAccountMenuSyncsLabel "Sinhroniziraj sve adresare">
+<!ENTITY cardbookAccountMenuAddServerLabel "New Address Book">
+<!ENTITY cardbookAccountMenuEditServerLabel "Edit address book">
+<!ENTITY cardbookAccountMenuCloseServerLabel "Delete address book">
+<!ENTITY cardbookAccountMenuSyncLabel "Synchronize address book">
+<!ENTITY cardbookAccountMenuSyncsLabel "Synchronize all address books">
 
-<!ENTITY cardbookContactsMenuLabel "Kontakti">
+<!ENTITY cardbookContactsMenuLabel "Contacts">
 
-<!ENTITY cardbookToolsMenuLabel "Sredstva">
-<!ENTITY cardbookToolsMenuBirthdayListLabel "Pogledaj listu godišnjica">
-<!ENTITY cardbookToolsMenuSyncLightningLabel "Dodaj godišnjice u kalendar">
-<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Nađi duplikate kontakata u svim adresarima">
-<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Nađi duplikate kontakata u postojećem adresaru">
-<!ENTITY cardbookToolsMenuPrefsLabel "Postavke kontakti">
+<!ENTITY cardbookToolsMenuLabel "Tools">
+<!ENTITY cardbookToolsMenuBirthdayListLabel "View anniversary list">
+<!ENTITY cardbookToolsMenuSyncLightningLabel "Add anniversaries to calendar">
+<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Find duplicate contacts in all address books">
+<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Find duplicate contacts in current address book">
+<!ENTITY cardbookToolsMenuPrefsLabel "CardBook Preferences">
 
-<!ENTITY cardbookToolbarLabel "Alatna traka kontakti">
+<!ENTITY cardbookToolbarLabel "CardBook Toolbar">
 <!ENTITY cardbookToolbarAccesskey "a">
-<!ENTITY cardbookABPaneToolbarLabel "Kontakti adresar okno alatne trake">
+<!ENTITY cardbookABPaneToolbarLabel "CardBook Address Book Pane Toolbar">
 <!ENTITY cardbookABPaneToolbarAccesskey "d">
-<!ENTITY CustomizeCardBookToolbarLabel "Prilagodi…">
+<!ENTITY CustomizeCardBookToolbarLabel "Customize…">
 <!ENTITY CustomizeCardBookToolbarAccesskey "C">
-<!ENTITY cardbookToolbarAddServerButtonLabel "Novi adresar">
-<!ENTITY cardbookToolbarAddServerButtonTooltip "Dodaj ili obriši udaljeni ili mjesni adresar">
-<!ENTITY cardbookToolbarSyncButtonLabel "Sihroniziraj">
-<!ENTITY cardbookToolbarSyncButtonTooltip "Sihroniziraj sve udaljene adresare">
-<!ENTITY cardbookToolbarWriteButtonLabel "Piši">
-<!ENTITY cardbookToolbarWriteButtonTooltip "Kreiraj novu poruku">
-<!ENTITY cardbookToolbarChatButtonLabel "Poveži s">
-<!ENTITY cardbookToolbarChatButtonTooltip "Pošalji smjesta poruku ili chat-razgovor">
-<!ENTITY cardbookToolbarConfigurationButtonLabel "Postavke">
-<!ENTITY cardbookToolbarConfigurationButtonTooltip "Alatna traka kontakti">
-<!ENTITY cardbookToolbarAddContactButtonLabel "Novi kontakt">
-<!ENTITY cardbookToolbarAddContactButtonTooltip "Kreiraj novi adresar kontakata">
-<!ENTITY cardbookToolbarAddListButtonLabel "Novi popis">
-<!ENTITY cardbookToolbarAddListButtonTooltip "Novi popis za poštu">
-<!ENTITY cardbookToolbarEditButtonLabel "Uredi">
-<!ENTITY cardbookToolbarEditButtonTooltip "Uredi odabrane kontakte">
-<!ENTITY cardbookToolbarRemoveButtonLabel "Obriši">
-<!ENTITY cardbookToolbarRemoveButtonTooltip "Obriši odabrane kontakte">
-<!ENTITY cardbookToolbarPrintButtonLabel "Pregled ispisa">
-<!ENTITY cardbookToolbarPrintButtonTooltip "Pregled ispisa odabranog teksta">
-<!ENTITY cardbookToolbarAppMenuButtonLabel "Kontakti meni">
-<!ENTITY cardbookToolbarAppMenuButtonTooltip "Kontakti meni">
-<!ENTITY cardbookToolbarSearchBoxLabel "Potraga kontakata">
-<!ENTITY cardbookToolbarSearchBoxTooltip "Potraga kontakata">
-<!ENTITY cardbookToolbarComplexSearchLabel "Spremljene pretrage">
-<!ENTITY cardbookToolbarComplexSearchTooltip "Kreiraj novu dosje sačuvane potrage">
+<!ENTITY cardbookToolbarAddServerButtonLabel "New Address Book">
+<!ENTITY cardbookToolbarAddServerButtonTooltip "Add a remote or local address book">
+<!ENTITY cardbookToolbarSyncButtonLabel "Synchronize">
+<!ENTITY cardbookToolbarSyncButtonTooltip "Synchronize all remote address books">
+<!ENTITY cardbookToolbarWriteButtonLabel "Write">
+<!ENTITY cardbookToolbarWriteButtonTooltip "Create a new message">
+<!ENTITY cardbookToolbarChatButtonLabel "Connect To">
+<!ENTITY cardbookToolbarChatButtonTooltip "Send an instant message or chat">
+<!ENTITY cardbookToolbarConfigurationButtonLabel "Preferences">
+<!ENTITY cardbookToolbarConfigurationButtonTooltip "CardBook Preferences">
+<!ENTITY cardbookToolbarAddContactButtonLabel "New Contact">
+<!ENTITY cardbookToolbarAddContactButtonTooltip "Create a new address book contact">
+<!ENTITY cardbookToolbarAddListButtonLabel "New List">
+<!ENTITY cardbookToolbarAddListButtonTooltip "New Mailing List">
+<!ENTITY cardbookToolbarEditButtonLabel "Edit">
+<!ENTITY cardbookToolbarEditButtonTooltip "Edit the selected contact">
+<!ENTITY cardbookToolbarRemoveButtonLabel "Delete">
+<!ENTITY cardbookToolbarRemoveButtonTooltip "Delete selected contact">
+<!ENTITY cardbookToolbarPrintButtonLabel "Print Preview">
+<!ENTITY cardbookToolbarPrintButtonTooltip "Print preview of the selection">
+<!ENTITY cardbookToolbarAppMenuButtonLabel "CardBook menu">
+<!ENTITY cardbookToolbarAppMenuButtonTooltip "CardBook menu">
+<!ENTITY cardbookToolbarSearchBoxLabel "Contacts search">
+<!ENTITY cardbookToolbarSearchBoxTooltip "Contacts search">
+<!ENTITY cardbookToolbarComplexSearchLabel "Saved Search">
+<!ENTITY cardbookToolbarComplexSearchTooltip "Create a new saved search folder">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
-<!ENTITY cardbookToolbarThMenuButtonTooltip "Pokaži &brandShortName; meni">
-<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
-<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
+<!ENTITY cardbookToolbarThMenuButtonTooltip "Display the &brandShortName; Menu">
+<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
+<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
 
-<!ENTITY generalTabLabel "Općenito">
-<!ENTITY mailPopularityTabLabel "Pošta prema popularnosti">
-<!ENTITY technicalTabLabel "Tehnički">
-<!ENTITY vCardTabLabel "vCard-kartica">
+<!ENTITY generalTabLabel "General">
+<!ENTITY mailPopularityTabLabel "Mail Popularity">
+<!ENTITY technicalTabLabel "Technical">
+<!ENTITY vCardTabLabel "vCard">
 
-<!ENTITY categoriesGroupboxLabel "Kategorije">
-<!ENTITY noteTabLabel "Bilješke">
-<!ENTITY advancedTabLabel "Napredan">
+<!ENTITY categoriesGroupboxLabel "Categories">
+<!ENTITY noteTabLabel "Notes">
+<!ENTITY advancedTabLabel "Advanced">
 
-<!ENTITY miscGroupboxLabel "Sve i svašta">
-<!ENTITY othersGroupboxLabel "Drugi">
-<!ENTITY techGroupboxLabel "Tehnički">
-<!ENTITY labelGroupboxLabel "Oznake">
-<!ENTITY class1Label "Klasa">
+<!ENTITY miscGroupboxLabel "Miscellaneous">
+<!ENTITY othersGroupboxLabel "Other">
+<!ENTITY techGroupboxLabel "Technical">
+<!ENTITY labelGroupboxLabel "Labels">
+<!ENTITY class1Label "Class">
 <!ENTITY geoLabel "Geo">
-<!ENTITY mailerLabel "Pošiljatelj">
+<!ENTITY mailerLabel "Mailer">
 <!ENTITY agentLabel "Agent">
-<!ENTITY keyLabel "Ključ">
-<!ENTITY photolocalURILabel "Lokalna fotografija">
-<!ENTITY logolocalURILabel "Lokalni logo">
+<!ENTITY keyLabel "Key">
+<!ENTITY photolocalURILabel "Local photo">
+<!ENTITY logolocalURILabel "Local logo">
 <!ENTITY soundlocalURILabel "Local sound">
-<!ENTITY photoURILabel "Fotografija">
+<!ENTITY photoURILabel "Photo">
 <!ENTITY logoURILabel "Logo">
-<!ENTITY soundURILabel "Zvuk">
+<!ENTITY soundURILabel "Sound">
 <!ENTITY prodidLabel "Prodid">
 <!ENTITY sortstringLabel "Sort String">
-<!ENTITY uidLabel "UID">
-<!ENTITY versionLabel "Verzija">
-<!ENTITY tzLabel "Vremenska zona">
+<!ENTITY uidLabel "Contact id">
+<!ENTITY versionLabel "Version">
+<!ENTITY tzLabel "Time Zone">
 
-<!ENTITY dirPrefIdLabel "DirPrefId">
-<!ENTITY cardurlLabel "URL kartica">
+<!ENTITY dirPrefIdLabel "Address Book id">
+<!ENTITY cardurlLabel "Card URL">
 <!ENTITY cacheuriLabel "Cache URI">
-<!ENTITY revLabel "Posljednji put obnovljeno">
+<!ENTITY revLabel "Last Updated">
 <!ENTITY etagLabel "Etag">
 
-<!ENTITY localizeadrTreeLabel "Lokaliziraj">
-<!ENTITY toEmailEmailTreeLabel "Napiši novu poruku">
-<!ENTITY ccEmailEmailTreeLabel "Napiši novu poruku (kopiraj / cc)">
-<!ENTITY bccemailemailTreeLabel "Napiši novu poruku (nevidljiva kopija / bcc)">
-<!ENTITY findemailemailTreeLabel "Nađi e-poštae vezane uz ovu e-pošta adresu">
-<!ENTITY findeventemailTreeLabel "Nađi događaje u kalendaru vezane uz ovu e-pošta adresu">
-<!ENTITY openURLTreeLabel "Otvori URL">
+<!ENTITY localizeadrTreeLabel "Show on Map">
+<!ENTITY toEmailEmailTreeLabel "Write a new message">
+<!ENTITY ccEmailEmailTreeLabel "Write a new message (copy / cc)">
+<!ENTITY bccemailemailTreeLabel "Write a new message (blind copy / bcc)">
+<!ENTITY findemailemailTreeLabel "Find emails related to this email address">
+<!ENTITY findeventemailTreeLabel "Find calendar events related to this email address">
+<!ENTITY openURLTreeLabel "Open URL">
 
-<!ENTITY copyCardTreeLabel "Kopiraj unos">
-<!ENTITY pasteCardTreeLabel "Zalijepi unos">
+<!ENTITY copyCardTreeLabel "Copy entry">
+<!ENTITY pasteCardTreeLabel "Paste entry">
 
-<!ENTITY toEmailCardFromAccountsOrCatsLabel "Napiši novu poruku">
-<!ENTITY toEmailCardFromCardsLabel "Napiši novu poruku">
-<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Napiši novu poruku(kopiraj / cc)">
-<!ENTITY ccEmailCardFromCardsLabel "Napiši novu poruku (Kopiraj / cc)">
-<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Napiši novu poruku (nevidljiva kopija / bcc)">
-<!ENTITY bccEmailCardFromCardsLabel "Napiši novu poruku (nevidljiva kopija / bcc)">
-<!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Podijeli putem e-pošta">
-<!ENTITY shareCardByEmailFromCardsLabel "Podijeli putem e-pošta">
-<!ENTITY categoryLabel "Kategorija">
-<!ENTITY findEmailsFromCardsLabel "Nađi e-poštae vezane uz ovaj kontakt">
-<!ENTITY findEventsFromCardsLabel "Nađi događaje u kalendaru vezane uz ovaj kontakt">
-<!ENTITY localizeCardFromCardsLabel "Lokaliziraj">
-<!ENTITY openURLCardFromCardsLabel "Otvori URLs">
-<!ENTITY cutCardFromAccountsOrCatsLabel "Izreži">
-<!ENTITY cutCardFromCardsLabel "Izreži">
-<!ENTITY copyCardFromAccountsOrCatsLabel "Kopiraj">
-<!ENTITY copyCardFromCardsLabel "Kopiraj">
-<!ENTITY pasteCardFromAccountsOrCatsLabel "Dodaj">
-<!ENTITY pasteCardFromCardsLabel "Dodaj">
-<!ENTITY exportCardToFileLabel "Izvezi u dosje">
-<!ENTITY exportCardToDirLabel "Prebaci u imenik">
-<!ENTITY importCardFromFileLabel "Unesi kontakte iz dosjea">
-<!ENTITY importCardFromDirLabel "Unesi kontakte iz imenika">
-<!ENTITY renameCatFromAccountsOrCatsLabel "Promijeni naziv">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Promijeni kategoriju u popis">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Obriši kategoriju">
-<!ENTITY findDuplicatesFromAccountsOrCatsLabel "Pronađi duplikate kontakata u postojećem adresaru">
-<!ENTITY generateFnFromAccountsOrCatsLabel "Stvori nazive za pokaz">
-<!ENTITY mergeCardsFromCardsLabel "Poveži kontakte">
-<!ENTITY duplicateCardFromCardsLabel "Duplicirani kontakti">
-<!ENTITY convertListToCategoryFromCardsLabel "Pretvori popis u kategoriju">
-<!ENTITY editAccountFromAccountsOrCatsLabel "Uredi adresar">
-<!ENTITY syncAccountFromAccountsOrCatsLabel "Sihroniziraj adresar">
-<!ENTITY removeAccountFromAccountsOrCatsLabel "Obriši adresar">
+<!ENTITY toEmailCardFromAccountsOrCatsLabel "Write a new message">
+<!ENTITY toEmailCardFromCardsLabel "Write a new message">
+<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Write a new message (copy / cc)">
+<!ENTITY ccEmailCardFromCardsLabel "Write a new message (copy / cc)">
+<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Write a new message (blind copy / bcc)">
+<!ENTITY bccEmailCardFromCardsLabel "Write a new message (blind copy / bcc)">
+<!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Share by email">
+<!ENTITY shareCardByEmailFromCardsLabel "Share by email">
+<!ENTITY categoryLabel "Category">
+<!ENTITY findEmailsFromCardsLabel "Find emails related to this contact">
+<!ENTITY findEventsFromCardsLabel "Find calendar events related to this contact">
+<!ENTITY localizeCardFromCardsLabel "Show on Map">
+<!ENTITY openURLCardFromCardsLabel "Open URLs">
+<!ENTITY cutCardFromAccountsOrCatsLabel "Cut">
+<!ENTITY cutCardFromCardsLabel "Cut">
+<!ENTITY copyCardFromAccountsOrCatsLabel "Copy">
+<!ENTITY copyCardFromCardsLabel "Copy">
+<!ENTITY pasteCardFromAccountsOrCatsLabel "Paste">
+<!ENTITY pasteCardFromCardsLabel "Paste">
+<!ENTITY exportCardToFileLabel "Export to a file">
+<!ENTITY exportCardToDirLabel "Export to a directory">
+<!ENTITY importCardFromFileLabel "Import contacts from a file">
+<!ENTITY importCardFromDirLabel "Import contacts from a directory">
+<!ENTITY renameCatFromAccountsOrCatsLabel "Rename category">
+<!ENTITY convertCatFromAccountsOrCatsLabel "Convert category to list">
+<!ENTITY removeCatFromAccountsOrCatsLabel "Remove category">
+<!ENTITY findDuplicatesFromAccountsOrCatsLabel "Find duplicate contacts in current address book">
+<!ENTITY generateFnFromAccountsOrCatsLabel "Generate Display Names">
+<!ENTITY mergeCardsFromCardsLabel "Merge contacts">
+<!ENTITY duplicateCardFromCardsLabel "Duplicate contact">
+<!ENTITY convertListToCategoryFromCardsLabel "Convert list to category">
+<!ENTITY editAccountFromAccountsOrCatsLabel "Edit address book">
+<!ENTITY syncAccountFromAccountsOrCatsLabel "Synchronize address book">
+<!ENTITY removeAccountFromAccountsOrCatsLabel "Delete address book">
 
-<!ENTITY IMPPMenuLabel "Poveži s">
+<!ENTITY IMPPMenuLabel "Connect To">
