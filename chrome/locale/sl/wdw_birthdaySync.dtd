@@ -1,5 +1,5 @@
-<!ENTITY calendarNameLabel "Koledar">
-<!ENTITY calendarIdLabel "ID koledarja">
-<!ENTITY existingLabel "Obstoječi">
-<!ENTITY failedLabel "Spodletelo">
-<!ENTITY succeededLabel "Uspelo">
+<!ENTITY calendarNameLabel "Calendar">
+<!ENTITY calendarIdLabel "Calendar id">
+<!ENTITY existingLabel "Existing">
+<!ENTITY failedLabel "Failed">
+<!ENTITY succeededLabel "Succeeded">
