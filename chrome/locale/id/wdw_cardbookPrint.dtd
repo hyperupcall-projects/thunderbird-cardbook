@@ -1,30 +1,30 @@
-<!ENTITY settingsTitlelabel "Pengaturan Cetak">
-<!ENTITY titleLabel "Judul">
-<!ENTITY titleAccesskey "J">
-<!ENTITY displayHeadersLabel "Tampilkan Paragraf Judul">
-<!ENTITY displayHeadersAccesskey "P">
-<!ENTITY displayFieldNamesLabel "Nama lapangan">
-<!ENTITY displayFieldNamesAccesskey "l">
-<!ENTITY displayTypesLabel "Jenis dan Preferensi">
-<!ENTITY displayTypesAccesskey "J">
-<!ENTITY fieldsToPrintGroupboxLabel "Bidang untuk dicetak">
-<!ENTITY displayLabel "Nama Tampilan">
-<!ENTITY displayAccesskey "T">
-<!ENTITY personalLabel "Informasi Pribadi">
+<!ENTITY settingsTitlelabel "Print Settings">
+<!ENTITY titleLabel "Title:">
+<!ENTITY titleAccesskey "T">
+<!ENTITY displayHeadersLabel "Display Paragraph Headers">
+<!ENTITY displayHeadersAccesskey "H">
+<!ENTITY displayFieldNamesLabel "Field names">
+<!ENTITY displayFieldNamesAccesskey "F">
+<!ENTITY displayTypesLabel "Types and Preferences">
+<!ENTITY displayTypesAccesskey "y">
+<!ENTITY fieldsToPrintGroupboxLabel "Fields to Print">
+<!ENTITY displayLabel "Display Name">
+<!ENTITY displayAccesskey "D">
+<!ENTITY personalLabel "Personal Information">
 <!ENTITY personalAccesskey "P">
-<!ENTITY orgLabel "Informasi Profesional">
-<!ENTITY orgAccesskey "r">
-<!ENTITY categoriesLabel "Kategori">
-<!ENTITY categoriesAccesskey "K">
-<!ENTITY adrLabel "Alamat">
+<!ENTITY orgLabel "Professional Information">
+<!ENTITY orgAccesskey "o">
+<!ENTITY categoriesLabel "Categories">
+<!ENTITY categoriesAccesskey "C">
+<!ENTITY adrLabel "Addresses">
 <!ENTITY adrAccesskey "A">
-<!ENTITY telLabel "Nomor Telepon">
+<!ENTITY telLabel "Telephone Numbers">
 <!ENTITY telAccesskey "T">
-<!ENTITY emailLabel "Alamat Email">
+<!ENTITY emailLabel "Email Addresses">
 <!ENTITY emailAccesskey "E">
-<!ENTITY imppLabel "Komunikasi Internet">
+<!ENTITY imppLabel "Internet Communications">
 <!ENTITY imppAccesskey "I">
-<!ENTITY urlLabel "Alamat URL">
+<!ENTITY urlLabel "URLs">
 <!ENTITY urlAccesskey "U">
-<!ENTITY noteLabel "Catatan">
-<!ENTITY noteAccesskey "C">
+<!ENTITY noteLabel "Notes">
+<!ENTITY noteAccesskey "N">
