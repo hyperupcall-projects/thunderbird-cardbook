@@ -1,11 +1,11 @@
-<!ENTITY wdw_logEditionTitle "Log Viewer">
+<!ENTITY wdw_logEditionTitle "Ataskaitų peržiūros programa">
 
-<!ENTITY logEditionValueLabel "Timestamp Event">
-<!ENTITY refreshLogEditionLabel "Refresh">
-<!ENTITY refreshLogEditionAccesskey "R">
-<!ENTITY flushLogEditionLabel "Clear List">
-<!ENTITY flushLogEditionAccesskey "C">
-<!ENTITY clipboardLogEditionLabel "Copy to Clipboard">
-<!ENTITY clipboardLogEditionAccesskey "p">
-<!ENTITY cancelLogEditionLabel "OK">
-<!ENTITY cancelLogEditionAccesskey "O">
+<!ENTITY logEditionValueLabel "Nurodyti renginio laiką">
+<!ENTITY refreshLogEditionLabel "Atnaujinti">
+<!ENTITY refreshLogEditionAccesskey "A">
+<!ENTITY flushLogEditionLabel "Ištuštinti sąrašą">
+<!ENTITY flushLogEditionAccesskey "š">
+<!ENTITY clipboardLogEditionLabel "Kopijuoti į iškarpinę">
+<!ENTITY clipboardLogEditionAccesskey "K">
+<!ENTITY cancelLogEditionLabel "Gerai">
+<!ENTITY cancelLogEditionAccesskey "G">
