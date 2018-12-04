@@ -1,43 +1,43 @@
-<!ENTITY cardbookMenuItemLabel "Kontak">
-<!ENTITY cardbookMenuItemAccesskey "K">
-<!ENTITY cardbookMenuItemKey "K">
-<!ENTITY cardbookMenuItemTooltip "Beralihlah ke Tab Kontak">
+<!ENTITY cardbookMenuItemLabel "CardBook">
+<!ENTITY cardbookMenuItemAccesskey "b">
+<!ENTITY cardbookMenuItemKey "b">
+<!ENTITY cardbookMenuItemTooltip "Switch to the CardBook tab">
 
-<!ENTITY cardbookToolbarButtonLabel "Kontak">
-<!ENTITY cardbookToolbarButtonTooltip "Beralihlah ke Tab Kontak">
+<!ENTITY cardbookToolbarButtonLabel "CardBook">
+<!ENTITY cardbookToolbarButtonTooltip "Switch to the CardBook tab">
 
-<!ENTITY cardbookTabButtonLabel "Kontak">
-<!ENTITY cardbookTabButtonTooltip "Beralihlah ke Tab Kontak">
+<!ENTITY cardbookTabButtonLabel "CardBook">
+<!ENTITY cardbookTabButtonTooltip "Switch to the CardBook tab">
 
-<!ENTITY newCardBookCardMenuLabel "Kontak…">
-<!ENTITY newCardBookCardMenuAccesskey "K">
+<!ENTITY newCardBookCardMenuLabel "CardBook Contact…">
+<!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">
-<!ENTITY newCardBookSearchMenuLabel "Cari Kontak…">
+<!ENTITY newCardBookSearchMenuLabel "Search CardBook…">
 <!ENTITY newCardBookSearchMenuAccesskey "C">
-<!ENTITY addToCardBookMenuLabel "Tambah Kontak">
-<!ENTITY addToCardBookMenuAccesskey "T">
-<!ENTITY editInCardBookMenuLabel "Ubah Kontak">
-<!ENTITY editInCardBookMenuAccesskey "U">
-<!ENTITY deleteInCardBookMenuLabel "Hapus Kontak">
-<!ENTITY deleteInCardBookMenuAccesskey "H">
-<!ENTITY IMPPMenuLabel "Terhubung Ke">
-<!ENTITY IMPPMenuAccesskey "K">
-<!ENTITY findAllEmailsFromContactMessengerLabel "Temukan email yang terkait dengan kontak ini">
-<!ENTITY findAllEmailsFromContactMessengerAccesskey "k">
-<!ENTITY findEmailsFromEmailMessengerLabel "Temukan email yang terkait dengan alamat email ini">
+<!ENTITY addToCardBookMenuLabel "Add CardBook Contact">
+<!ENTITY addToCardBookMenuAccesskey "d">
+<!ENTITY editInCardBookMenuLabel "Edit CardBook Contact">
+<!ENTITY editInCardBookMenuAccesskey "E">
+<!ENTITY deleteInCardBookMenuLabel "Delete CardBook Contact">
+<!ENTITY deleteInCardBookMenuAccesskey "D">
+<!ENTITY IMPPMenuLabel "Connect To">
+<!ENTITY IMPPMenuAccesskey "o">
+<!ENTITY findAllEmailsFromContactMessengerLabel "Find emails related to this contact">
+<!ENTITY findAllEmailsFromContactMessengerAccesskey "c">
+<!ENTITY findEmailsFromEmailMessengerLabel "Find emails related to this email address">
 <!ENTITY findEmailsFromEmailMessengerAccesskey "e">
-<!ENTITY findAllEventsFromContactMessengerLabel "Temukan acara kalender yang terkait dengan kontak ini">
-<!ENTITY findAllEventsFromContactMessengerAccesskey "k">
-<!ENTITY findEventsFromEmailMessengerLabel "Temukan acara kalender yang terkait dengan alamat email ini">
+<!ENTITY findAllEventsFromContactMessengerLabel "Find calendar events related to this contact">
+<!ENTITY findAllEventsFromContactMessengerAccesskey "c">
+<!ENTITY findEventsFromEmailMessengerLabel "Find calendar events related to this email address">
 <!ENTITY findEventsFromEmailMessengerAccesskey "e">
 
-<!ENTITY mailContext-addToCardBookMenuLabel "Tambah Kontak…">
-<!ENTITY mailContext-addToCardBookMenuAccesskey "b">
+<!ENTITY mailContext-addToCardBookMenuLabel "Add CardBook Contact…">
+<!ENTITY mailContext-addToCardBookMenuAccesskey "d">
 
-<!ENTITY addAllAttachementsToCardBookMenuLabel "Kepada Semua Kontak…">
-<!ENTITY addAttachementToCardBookMenuLabel "Kepada Kontak…">
+<!ENTITY addAllAttachementsToCardBookMenuLabel "To CardBook All…">
+<!ENTITY addAttachementToCardBookMenuLabel "To CardBook…">
 
-<!ENTITY cardbookABPaneItemLabel "Panel Buku Alamat">
+<!ENTITY cardbookABPaneItemLabel "Address Book Pane">
 <!ENTITY cardbookABPaneItemAccesskey "A">
-<!ENTITY cardbookContactPaneItemLabel "Panel Kontak">
-<!ENTITY cardbookContactPaneItemAccesskey "o">
+<!ENTITY cardbookContactPaneItemLabel "Contact Pane">
+<!ENTITY cardbookContactPaneItemAccesskey "O">
