@@ -1,27 +1,27 @@
-<!ENTITY viewResultEditionLabel "View result">
+<!ENTITY viewResultEditionLabel "Provjeri rezultat">
 <!ENTITY viewResultEditionAccesskey "V">
-<!ENTITY createEditionLabel "Create">
+<!ENTITY createEditionLabel "Kreiraj">
 <!ENTITY createEditionAccesskey "T">
-<!ENTITY createAndReplaceEditionLabel "Create and replace">
+<!ENTITY createAndReplaceEditionLabel "kreiraj i zamijeni">
 <!ENTITY createAndReplaceEditionAccesskey "R">
-<!ENTITY saveEditionLabel "Save">
+<!ENTITY saveEditionLabel "Sačuvaj">
 <!ENTITY saveEditionAccesskey "S">
-<!ENTITY validateEditionLabel "Validate">
+<!ENTITY validateEditionLabel "Potvrdi">
 <!ENTITY validateEditionAccesskey "V">
-<!ENTITY cancelEditionLabel "Cancel">
+<!ENTITY cancelEditionLabel "Poništi">
 <!ENTITY cancelEditionAccesskey "C">
-<!ENTITY closeEditionLabel "Close">
+<!ENTITY closeEditionLabel "Zatvori">
 <!ENTITY closeEditionAccesskey "C">
-<!ENTITY buttonAppendToListLabel "Add">
+<!ENTITY buttonAppendToListLabel "Dodaj">
 <!ENTITY buttonAppendToListAccesskey "A">
-<!ENTITY buttonRemoveFromListLabel "Remove">
+<!ENTITY buttonRemoveFromListLabel "Obriši">
 <!ENTITY buttonRemoveFromListAccesskey "O">
-<!ENTITY buttonGuessFromListLabel "Guess">
-<!ENTITY buttonGuessFromListAccesskey "G">
-<!ENTITY loadTemplateLabel "Select template">
-<!ENTITY loadTemplateAccesskey "t">
-<!ENTITY saveTemplateLabel "Save template">
-<!ENTITY saveTemplateAccesskey "e">
-<!ENTITY convertVCardsLabel "Convert vCards">
-<!ENTITY convertVCardsTooltip "The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards">
-<!ENTITY convertVCardsAccesskey "o">
+<!ENTITY buttonGuessFromListLabel "Nagađati">
+<!ENTITY buttonGuessFromListAccesskey "N">
+<!ENTITY loadTemplateLabel "Odaberi predložak">
+<!ENTITY loadTemplateAccesskey "O">
+<!ENTITY saveTemplateLabel "Spremi predložak">
+<!ENTITY saveTemplateAccesskey "k">
+<!ENTITY convertVCardsLabel "??Convert vCards??">
+<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards??">
+<!ENTITY convertVCardsAccesskey "C">
