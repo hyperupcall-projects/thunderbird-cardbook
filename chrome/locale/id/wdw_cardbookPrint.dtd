@@ -1,30 +1,30 @@
-<!ENTITY settingsTitlelabel "Print Settings">
-<!ENTITY titleLabel "Title:">
-<!ENTITY titleAccesskey "T">
-<!ENTITY displayHeadersLabel "Display Paragraph Headers">
-<!ENTITY displayHeadersAccesskey "H">
-<!ENTITY displayFieldNamesLabel "Field names">
-<!ENTITY displayFieldNamesAccesskey "F">
-<!ENTITY displayTypesLabel "Types and Preferences">
-<!ENTITY displayTypesAccesskey "y">
-<!ENTITY fieldsToPrintGroupboxLabel "Fields to Print">
-<!ENTITY displayLabel "Display Name">
-<!ENTITY displayAccesskey "D">
-<!ENTITY personalLabel "Personal Information">
+<!ENTITY settingsTitlelabel "Pengaturan Cetak">
+<!ENTITY titleLabel "Judul">
+<!ENTITY titleAccesskey "J">
+<!ENTITY displayHeadersLabel "Tampilkan Paragraf Judul">
+<!ENTITY displayHeadersAccesskey "P">
+<!ENTITY displayFieldNamesLabel "Nama lapangan">
+<!ENTITY displayFieldNamesAccesskey "l">
+<!ENTITY displayTypesLabel "Jenis dan Preferensi">
+<!ENTITY displayTypesAccesskey "J">
+<!ENTITY fieldsToPrintGroupboxLabel "Bidang untuk dicetak">
+<!ENTITY displayLabel "Nama Tampilan">
+<!ENTITY displayAccesskey "T">
+<!ENTITY personalLabel "Informasi Pribadi">
 <!ENTITY personalAccesskey "P">
-<!ENTITY orgLabel "Professional Information">
-<!ENTITY orgAccesskey "o">
-<!ENTITY categoriesLabel "Categories">
-<!ENTITY categoriesAccesskey "C">
-<!ENTITY adrLabel "Addresses">
+<!ENTITY orgLabel "Informasi Profesional">
+<!ENTITY orgAccesskey "r">
+<!ENTITY categoriesLabel "Kategori">
+<!ENTITY categoriesAccesskey "K">
+<!ENTITY adrLabel "Alamat">
 <!ENTITY adrAccesskey "A">
-<!ENTITY telLabel "Telephone Numbers">
+<!ENTITY telLabel "Nomor Telepon">
 <!ENTITY telAccesskey "T">
-<!ENTITY emailLabel "Email Addresses">
+<!ENTITY emailLabel "Alamat Email">
 <!ENTITY emailAccesskey "E">
-<!ENTITY imppLabel "Internet Communications">
+<!ENTITY imppLabel "Komunikasi Internet">
 <!ENTITY imppAccesskey "I">
-<!ENTITY urlLabel "URLs">
+<!ENTITY urlLabel "Alamat URL">
 <!ENTITY urlAccesskey "U">
-<!ENTITY noteLabel "Notes">
-<!ENTITY noteAccesskey "N">
+<!ENTITY noteLabel "Catatan">
+<!ENTITY noteAccesskey "C">
