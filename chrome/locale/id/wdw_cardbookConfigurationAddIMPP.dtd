@@ -1,4 +1,4 @@
-<!ENTITY wdw_cardbookConfigurationAddIMPPTitle "Protocol Editor">
-<!ENTITY IMPPCodeLabel "Code">
+<!ENTITY wdw_cardbookConfigurationAddIMPPTitle "Editor Protokol">
+<!ENTITY IMPPCodeLabel "Kode">
 <!ENTITY IMPPLabelLabel "Label">
-<!ENTITY IMPPProtocolLabel "Protocol">
+<!ENTITY IMPPProtocolLabel "Protokol">
