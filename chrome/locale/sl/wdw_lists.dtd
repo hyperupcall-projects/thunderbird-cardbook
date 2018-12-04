@@ -1,10 +1,10 @@
-<!ENTITY listTabLabel "List">
-<!ENTITY kindLabel "Kind">
-<!ENTITY kindAccesskey "K">
-<!ENTITY addEmailGroupboxLabel "Email Address">
-<!ENTITY availableCardsGroupboxLabel "Available contacts">
-<!ENTITY addedCardsGroupboxLabel "Selected items">
-<!ENTITY nameOrEmailLabel "Name or Email">
-<!ENTITY appendContactLabel "Add to list">
-<!ENTITY deletelistTreeLabel "Remove from list">
-<!ENTITY editCardFromListLabel "Edit this contact">
+<!ENTITY listTabLabel "Seznam">
+<!ENTITY kindLabel "Vrsta">
+<!ENTITY kindAccesskey "V">
+<!ENTITY addEmailGroupboxLabel "E-naslov">
+<!ENTITY availableCardsGroupboxLabel "Razpoložljivi stiki">
+<!ENTITY addedCardsGroupboxLabel "Izbrani predmeti">
+<!ENTITY nameOrEmailLabel "Ime ali e-pošta">
+<!ENTITY appendContactLabel "Dodaj na seznam">
+<!ENTITY deletelistTreeLabel "Odstrani s seznama">
+<!ENTITY editCardFromListLabel "Uredi ta stik">
