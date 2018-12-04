@@ -1,29 +1,29 @@
-<!ENTITY wdw_addressbooksEditTitle "Address book properties">
+<!ENTITY wdw_addressbooksEditTitle "Adreso knygos savybės">
 
-<!ENTITY colorLabel "Color">
-<!ENTITY colorAccesskey "C">
-<!ENTITY nameLabel "Name">
-<!ENTITY nameAccesskey "N">
-<!ENTITY typeLabel "Type">
-<!ENTITY urlLabel "URL">
-<!ENTITY usernameLabel "Username">
-<!ENTITY readonlyLabel "Read-only mode">
-<!ENTITY readonlyAccesskey "R">
+<!ENTITY colorLabel "Spalva">
+<!ENTITY colorAccesskey "S">
+<!ENTITY nameLabel "Vardas">
+<!ENTITY nameAccesskey "V">
+<!ENTITY typeLabel "Tipo">
+<!ENTITY urlLabel "Tinklalapis">
+<!ENTITY usernameLabel "Abonento vardas">
+<!ENTITY readonlyLabel "Tik skaitymo režimas">
+<!ENTITY readonlyAccesskey "T">
 <!ENTITY vCardVersionLabel "vCard">
-<!ENTITY urnuuidLabel "Use urn:uuid">
-<!ENTITY urnuuidAccesskey "U">
+<!ENTITY urnuuidLabel "Naudokite urn:uuid">
+<!ENTITY urnuuidAccesskey "u">
 
-<!ENTITY autoSyncGroupboxLabel "Periodic Synchronization">
-<!ENTITY autoSyncLabel "Enable periodic synchronization">
-<!ENTITY autoSyncAccesskey "E">
-<!ENTITY autoSyncIntervalLabel "Interval between periodic synchronizations (minutes)">
-<!ENTITY autoSyncIntervalAccesskey "I">
+<!ENTITY autoSyncGroupboxLabel "Periodiškas sinchronizavimas">
+<!ENTITY autoSyncLabel "Įgalinti periodinę sinchronizaciją">
+<!ENTITY autoSyncAccesskey "g">
+<!ENTITY autoSyncIntervalLabel "Periodinio sinchronizavimo intervalas (minutės)">
+<!ENTITY autoSyncIntervalAccesskey "į">
 
-<!ENTITY miscTabLabel "Miscellaneous">
-<!ENTITY fnLabelExplanation "It is possible to customize the way CardBook generates its Display Name. This formula consists in blocks enclosed by “()”. In these blocks, there are two parts delimited by “|”. The first part applies when the term involved, for example {{1}}, is not null, the second part applies when the term involved is null.">
-<!ENTITY fnFormulaLabel "Display Name Formula">
-<!ENTITY fnFormulaAccesskey "y">
-<!ENTITY resetFnFormulaLabel "Restore to Default">
-<!ENTITY resetFnFormulaAccesskey "R">
-<!ENTITY applyToABButtonLabel "Apply to…">
+<!ENTITY miscTabLabel "Įvairūs">
+<!ENTITY fnLabelExplanation "Galima pritaikyti „Kontaktų“ rodomo vardo būdą. Ši formulė susideda iš blokų, kuriuos apima skliausteliai „()“. Šiuose blokuose yra dvi dalys, kurias apibrėžia vertikalus brūkšnys „|“. Pirmoji dalis taikoma tada, kai susijusi sąlyga, pvz., {{1}}, nėra nulinė, antra dalis taikoma tada, kai susijęs terminas yra nulis.">
+<!ENTITY fnFormulaLabel "Sukurti rodomo pavadinimą">
+<!ENTITY fnFormulaAccesskey "ą">
+<!ENTITY resetFnFormulaLabel "Atstatyti numatytąjį">
+<!ENTITY resetFnFormulaAccesskey "A">
+<!ENTITY applyToABButtonLabel "??Apply to…??">
 <!ENTITY applyToABButtonAccesskey "A">
