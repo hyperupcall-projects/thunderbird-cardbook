@@ -1,43 +1,43 @@
 <!ENTITY cardbookMenuItemLabel "CardBook">
 <!ENTITY cardbookMenuItemAccesskey "b">
 <!ENTITY cardbookMenuItemKey "b">
-<!ENTITY cardbookMenuItemTooltip "Preklopi na zavihek CardBook">
+<!ENTITY cardbookMenuItemTooltip "Switch to the CardBook tab">
 
 <!ENTITY cardbookToolbarButtonLabel "CardBook">
-<!ENTITY cardbookToolbarButtonTooltip "Preklopi na zavihek CardBook">
+<!ENTITY cardbookToolbarButtonTooltip "Switch to the CardBook tab">
 
 <!ENTITY cardbookTabButtonLabel "CardBook">
-<!ENTITY cardbookTabButtonTooltip "Preklopi na zavihek CardBook">
+<!ENTITY cardbookTabButtonTooltip "Switch to the CardBook tab">
 
-<!ENTITY newCardBookCardMenuLabel "Stik CardBook …">
-<!ENTITY newCardBookCardMenuAccesskey "S">
+<!ENTITY newCardBookCardMenuLabel "CardBook Contact…">
+<!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">
-<!ENTITY newCardBookSearchMenuLabel "Išči po CardBooku …">
-<!ENTITY newCardBookSearchMenuAccesskey "š">
-<!ENTITY addToCardBookMenuLabel "Dodaj stik CardBook">
-<!ENTITY addToCardBookMenuAccesskey "D">
-<!ENTITY editInCardBookMenuLabel "Uredi stik CardBook">
-<!ENTITY editInCardBookMenuAccesskey "U">
-<!ENTITY deleteInCardBookMenuLabel "Izbriši stik CardBook">
-<!ENTITY deleteInCardBookMenuAccesskey "b">
-<!ENTITY IMPPMenuLabel "Poveži se s/z">
-<!ENTITY IMPPMenuAccesskey "P">
-<!ENTITY findAllEmailsFromContactMessengerLabel "Poišči e-pošto, povezano s tem stikom">
-<!ENTITY findAllEmailsFromContactMessengerAccesskey "s">
-<!ENTITY findEmailsFromEmailMessengerLabel "Poišči e-pošto, povezano s tem e-poštnim naslovom">
+<!ENTITY newCardBookSearchMenuLabel "Search CardBook…">
+<!ENTITY newCardBookSearchMenuAccesskey "C">
+<!ENTITY addToCardBookMenuLabel "Add CardBook Contact">
+<!ENTITY addToCardBookMenuAccesskey "d">
+<!ENTITY editInCardBookMenuLabel "Edit CardBook Contact">
+<!ENTITY editInCardBookMenuAccesskey "E">
+<!ENTITY deleteInCardBookMenuLabel "Delete CardBook Contact">
+<!ENTITY deleteInCardBookMenuAccesskey "D">
+<!ENTITY IMPPMenuLabel "Connect To">
+<!ENTITY IMPPMenuAccesskey "o">
+<!ENTITY findAllEmailsFromContactMessengerLabel "Find emails related to this contact">
+<!ENTITY findAllEmailsFromContactMessengerAccesskey "c">
+<!ENTITY findEmailsFromEmailMessengerLabel "Find emails related to this email address">
 <!ENTITY findEmailsFromEmailMessengerAccesskey "e">
-<!ENTITY findAllEventsFromContactMessengerLabel "Poišči dogodke koledarja, povezane s tem stikom">
-<!ENTITY findAllEventsFromContactMessengerAccesskey "d">
-<!ENTITY findEventsFromEmailMessengerLabel "Poišči dogodke koledarja, povezane s tem e-poštnim naslovom">
-<!ENTITY findEventsFromEmailMessengerAccesskey "o">
+<!ENTITY findAllEventsFromContactMessengerLabel "Find calendar events related to this contact">
+<!ENTITY findAllEventsFromContactMessengerAccesskey "c">
+<!ENTITY findEventsFromEmailMessengerLabel "Find calendar events related to this email address">
+<!ENTITY findEventsFromEmailMessengerAccesskey "e">
 
-<!ENTITY mailContext-addToCardBookMenuLabel "Dodaj stik CardBook …">
-<!ENTITY mailContext-addToCardBookMenuAccesskey "D">
+<!ENTITY mailContext-addToCardBookMenuLabel "Add CardBook Contact…">
+<!ENTITY mailContext-addToCardBookMenuAccesskey "d">
 
-<!ENTITY addAllAttachementsToCardBookMenuLabel "Vse v CardBook …">
-<!ENTITY addAttachementToCardBookMenuLabel "V CardBook …">
+<!ENTITY addAllAttachementsToCardBookMenuLabel "To CardBook All…">
+<!ENTITY addAttachementToCardBookMenuLabel "To CardBook…">
 
-<!ENTITY cardbookABPaneItemLabel "Podokno imenika">
-<!ENTITY cardbookABPaneItemAccesskey "m">
-<!ENTITY cardbookContactPaneItemLabel "Podokno stikov">
-<!ENTITY cardbookContactPaneItemAccesskey "s">
+<!ENTITY cardbookABPaneItemLabel "Address Book Pane">
+<!ENTITY cardbookABPaneItemAccesskey "A">
+<!ENTITY cardbookContactPaneItemLabel "Contact Pane">
+<!ENTITY cardbookContactPaneItemAccesskey "O">
