@@ -1,4 +1,4 @@
-<!ENTITY wdw_cardbookConfigurationAddIMPPTitle "Protokolo redaktorius">
-<!ENTITY IMPPCodeLabel "Kodas">
-<!ENTITY IMPPLabelLabel "Etiketė">
-<!ENTITY IMPPProtocolLabel "Protokolas">
+<!ENTITY wdw_cardbookConfigurationAddIMPPTitle "Protocol Editor">
+<!ENTITY IMPPCodeLabel "Code">
+<!ENTITY IMPPLabelLabel "Label">
+<!ENTITY IMPPProtocolLabel "Protocol">
