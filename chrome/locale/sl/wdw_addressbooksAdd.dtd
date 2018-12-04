@@ -1,67 +1,67 @@
-<!ENTITY wizard.title "Dodaj nov imenik">
-<!ENTITY wizard.label "Dodaj nov imenik">
+<!ENTITY wizard.title "Add a new address book">
+<!ENTITY wizard.label "Add a new address book">
 
-<!ENTITY welcomePage.wizard.description "Dobrodošli">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.wizard.description "Welcome">
+<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.">
 
-<!ENTITY initialPage.wizard.description "Mesto novega imenika.">
-<!ENTITY initialPage.description "Ali je vaš imenik shranjen krajevno ali oddaljeno?">
-<!ENTITY initialPage.computer.label "Krajevno">
-<!ENTITY initialPage.network.label "Oddaljeno">
-<!ENTITY initialPage.standard.label "Uvozi Thunderbirdove običajne imenike">
-<!ENTITY initialPage.search.label "Išči v obstoječih imenikih">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.wizard.description "Location for the new address book.">
+<!ENTITY initialPage.description "Address book location:">
+<!ENTITY initialPage.computer.label "Local">
+<!ENTITY initialPage.network.label "Remote">
+<!ENTITY initialPage.standard.label "Import Thunderbird's standard address books">
+<!ENTITY initialPage.search.label "Search into existing address books">
+<!ENTITY initialPage.find.label "Search for remote address books">
 
-<!ENTITY localPage.wizard.description "Vrsta in mesto novega krajevnega imenika.">
-<!ENTITY localPage.type.description "Katere vrste je vaš krajevni imenik?">
-<!ENTITY localPage.type.label "Vrsta">
-<!ENTITY localPage.createDB.label "Ustvari nov imenik">
-<!ENTITY localPage.createDirectory.label "Ustvari nov imenik (mapo)">
-<!ENTITY localPage.createFile.label "Ustvari nov imenik (datoteko)">
-<!ENTITY localPage.openDirectory.label "Odpri obstoječi imenik (mapo)">
-<!ENTITY localPage.openFile.label "Odpri obstoječi imenik (datoteko)">
-<!ENTITY localPage.uri.label "Mapa ali datoteka">
-<!ENTITY localPage.uri.description "Z uporabo brskalnika izberite mesto svojega novega krajevnega imenika. Če ustvarjate novo datoteko, kot končnico navedite .vcf.">
-<!ENTITY localPage.uributton.label "Brskaj">
+<!ENTITY localPage.wizard.description "Type and location of the new local address book.">
+<!ENTITY localPage.type.description "Type of local address book:">
+<!ENTITY localPage.type.label "Type">
+<!ENTITY localPage.createDB.label "Create a new address book">
+<!ENTITY localPage.createDirectory.label "Create a new address book (Directory)">
+<!ENTITY localPage.createFile.label "Create a new address book (File)">
+<!ENTITY localPage.openDirectory.label "Open an existing address book (Directory)">
+<!ENTITY localPage.openFile.label "Open an existing address book (File)">
+<!ENTITY localPage.uri.label "Directory or file">
+<!ENTITY localPage.uri.description "Using the browser, choose the location for your new local address book. If you are creating a new file, specify .vcf as the file extension.">
+<!ENTITY localPage.uributton.label "Browse">
 
 <!ENTITY remotePage.wizard.description "Type and location of the new remote address book.">
-<!ENTITY remotePage.description "Katere vrste je vaš oddaljeni imenik (pozor: Google NE podpira standardov vCard)?">
-<!ENTITY remotePage.type.label "Vrsta">
+<!ENTITY remotePage.description "What is the type of your remote address book (Caution: Google does NOT conform to vCard standards)?">
+<!ENTITY remotePage.type.label "Type">
 <!ENTITY remotePage.carddav.label "CardDAV">
 <!ENTITY remotePage.google.label "Google">
 <!ENTITY remotePage.apple.label "Apple">
 <!ENTITY remotePage.yahoo.label "Yahoo!">
-<!ENTITY remotePage.connection.label "Povezava">
-<!ENTITY remotePage.url.description "Če želite uporabljati vrsto CardDAV, vnesite URL oddaljenega imenika. Lahko uporabite delni URL (npr.: http(s)://carddav.example.org). Če želite uporabljati Googlov imenik, pustite to polje prazno.">
+<!ENTITY remotePage.connection.label "Connection">
+<!ENTITY remotePage.url.description "For a CardDAV type, enter the URL of your remote address book. You may try to use a partial URL (example : http(s)://carddav.example.org). For a Google address book, don't specify this field.">
 <!ENTITY remotePage.url.label "URL">
-<!ENTITY remotePage.credentials.description "Vnesite poverila za odstop do imenika. Če želite uporabljati Googlov imenik, kot uporabniško ime navedite svoj Googlov e-poštni naslov.">
-<!ENTITY remotePage.user.label "Uporabniško ime">
-<!ENTITY remotePage.password.label "Geslo">
-<!ENTITY remotePage.passwordShow.label "Prikaži">
-<!ENTITY remotePage.validatebutton.label "Potrdi">
+<!ENTITY remotePage.credentials.description "Enter the credentials for accessing your address book. For a Google address book, the username should be your Google email.">
+<!ENTITY remotePage.user.label "Username">
+<!ENTITY remotePage.password.label "Password">
+<!ENTITY remotePage.passwordShow.label "Show">
+<!ENTITY remotePage.validatebutton.label "Validate">
 
-<!ENTITY locationSearchPage.wizard.description "Določilo naprednega iskanja.">
-<!ENTITY locationSearchPage.label "Napredno iskanje">
+<!ENTITY locationSearchPage.wizard.description "Definition of the saved search.">
+<!ENTITY locationSearchPage.label "Saved Search">
 
-<!ENTITY googleOauthPage.wizard.description "Overitev Google">
+<!ENTITY googleOauthPage.wizard.description "Google Authentication">
 
-<!ENTITY namePage.wizard.description "Lastnosti imenika">
-<!ENTITY namePage.selected.label "Izbrano">
-<!ENTITY namePage.name.label "Ime">
-<!ENTITY namePage.color.label "Barva">
-<!ENTITY namePage.urnuuid.label "Uporabi urn:uuid">
-<!ENTITY namePage.readonly.label "Način samo za branje">
+<!ENTITY namePage.wizard.description "Address book properties">
+<!ENTITY namePage.selected.label "Selected">
+<!ENTITY namePage.name.label "Name">
+<!ENTITY namePage.color.label "Color">
+<!ENTITY namePage.urnuuid.label "Use urn:uuid">
+<!ENTITY namePage.readonly.label "Read-only mode">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
-<!ENTITY namesPage.wizard.description "Lastnosti imenikov">
-<!ENTITY namesPage.name.label "Imena">
-<!ENTITY namesPage.name.description "Odkritih je bilo več imenikov. Izberite, katere imenike želite odpreti, in njihova imena:">
+<!ENTITY namesPage.wizard.description "Address books properties">
+<!ENTITY namesPage.name.label "Names">
+<!ENTITY namesPage.name.description "Multiple address books have been discovered. Choose which address books you want to open and their names :">
 
-<!ENTITY findPage.wizard.description "??Remote address book search??">
-<!ENTITY findPage.name1.description "??No remote address books found.??">
-<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
-<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
+<!ENTITY findPage.wizard.description "Remote address book search">
+<!ENTITY findPage.name1.description "No remote address books found.">
+<!ENTITY findPage.name2.description "One remote address book found. Validate remote address book to add:">
+<!ENTITY findPage.name3.description "Multiple remote address books found. Validate remote address books to add:">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
-<!ENTITY finishPage.description "Vaš nov imenik je bil uspešno nastavljen.">
-<!ENTITY finishsPage.description "Novi imeniki so bili uspešno nastavljeni.">
+<!ENTITY finishPage.wizard.description "Address books configuration">
+<!ENTITY finishPage.description "Your new address book has been successfully configured.">
+<!ENTITY finishsPage.description "Your new address books have been successfully configured.">
