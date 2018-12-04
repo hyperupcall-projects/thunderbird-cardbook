@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Synkroniser med Lightning ved opstart">
 <!ENTITY syncWithLightningOnStartupAccesskey "y">
 <!ENTITY calendarEntryTitleLabel "Kalenderbegivenheds titel">
-<!ENTITY calendarEntryTitleTooltip "Titelskabelon for kalenderbegivenheden. Den bør indeholde to pladsholdere &#37;S, respektivt udskiftet med navn og alder. Hvis feltet er tomt, bliver en forvalgt besked brugt.">
+<!ENTITY calendarEntryTitleTooltip "Titelskabelon for kalenderbegivenheden. Den bør indeholde to pladsholdere %S, respektivt udskiftet med navn og alder. Hvis feltet er tomt, bliver en forvalgt besked brugt.">
 <!ENTITY calendarEntryTitleAccesskey "K">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Gendan standardvalg">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "G">
