@@ -1,16 +1,16 @@
-<!ENTITY persTitleLabel "Asmeninė informacija">
-<!ENTITY nameLabel "Vardas">
-<!ENTITY fnLabel "Rodomas pavadinimas">
-<!ENTITY lastnameLabel "Pavardė">
-<!ENTITY firstnameLabel "Vardas">
-<!ENTITY othernameLabel "Kitas vardas">
-<!ENTITY suffixnameLabel "Priesagos pavadinimas">
-<!ENTITY prefixnameLabel "Prefikso pavadinimas">
-<!ENTITY nicknameLabel "Slapyvardis">
-<!ENTITY genderLabel "Lytis">
-<!ENTITY bdayLabel "Gimimo diena">
-<!ENTITY birthplaceLabel "Gimimo vieta">
-<!ENTITY anniversaryLabel "Jubiliejus">
-<!ENTITY deathdateLabel "Mirties data">
-<!ENTITY deathplaceLabel "Mirties vieta">
-<!ENTITY uidLabel "Uid">
+<!ENTITY persTitleLabel "Personal Information">
+<!ENTITY nameLabel "Name">
+<!ENTITY fnLabel "Display Name">
+<!ENTITY lastnameLabel "Family Name">
+<!ENTITY firstnameLabel "Given Name">
+<!ENTITY othernameLabel "Other Name">
+<!ENTITY suffixnameLabel "Suffix">
+<!ENTITY prefixnameLabel "Prefix">
+<!ENTITY nicknameLabel "Nickname">
+<!ENTITY genderLabel "Gender">
+<!ENTITY bdayLabel "Birthday">
+<!ENTITY birthplaceLabel "Birth Place">
+<!ENTITY anniversaryLabel "Anniversary">
+<!ENTITY deathdateLabel "Death Date">
+<!ENTITY deathplaceLabel "Death Place">
+<!ENTITY uidLabel "Contact id">
