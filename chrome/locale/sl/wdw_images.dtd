@@ -1,6 +1,6 @@
-<!ENTITY addImageCardFromFileLabel "Dodaj sliko iz datotke">
-<!ENTITY pasteImageCardLabel "Prilepite sliko">
-<!ENTITY saveImageCardLabel "Shrani sliko kot …">
-<!ENTITY copyImageCardLabel "Kopiraj sliko">
-<!ENTITY copyImageLocationCardLabel "Kopiraj mesto slike">
-<!ENTITY deleteImageCardLabel "Izbriši sliko">
+<!ENTITY addImageCardFromFileLabel "Add image from a file">
+<!ENTITY pasteImageCardLabel "Paste Image">
+<!ENTITY saveImageCardLabel "Save Image As…">
+<!ENTITY copyImageCardLabel "Copy Image">
+<!ENTITY copyImageLocationCardLabel "Copy Image Location">
+<!ENTITY deleteImageCardLabel "Delete Image">
