@@ -80,11 +80,11 @@
 <!ENTITY advancedTabLabel "詳練">
 <!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "マップで表示する：">
-<!ENTITY localizeEngineOpenStreetMapLabel "オープンストリートマップ「OpenStreetMap」">
+<!ENTITY localizeEngineOpenStreetMapLabel "オープンストリートマップ">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "グーグルマップ">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
-<!ENTITY localizeEngineBingMapsLabel "ビン地図">
+<!ENTITY localizeEngineBingMapsLabel "Bingマップ">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
 <!ENTITY localizeTargetLabel "外部リンクを開く：">
 <!ENTITY localizeTargetInLabel "Thunderbirdの内部">
