@@ -66,8 +66,16 @@ if ("undefined" == typeof(ovl_filters)) {
 						if (cardbookRepository.cardbookCardEmails[aActionValue][myEmail]) {
 							for (let k = 0; k < cardbookRepository.cardbookCardEmails[aActionValue][myEmail].length; k++) {
 								var myCard = cardbookRepository.cardbookCardEmails[aActionValue][myEmail][k];
-								if (myCategory != "" && myCard.categories.includes(myCategory)) {
-									cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
+								if (myCategory != "") {
+									if (myCategory == cardbookRepository.cardbookUncategorizedCards) {
+										if (myCard.categories == "") {
+											cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
+										}
+									} else {
+										if (myCard.categories.includes(myCategory)) {
+											cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
+										}
+									}
 								} else if (myCategory == "") {
 									cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
 								}

@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Sinc. com Lightning no arranque">
 <!ENTITY syncWithLightningOnStartupAccesskey "S">
 <!ENTITY calendarEntryTitleLabel "Titulo do evento de calendário">
-<!ENTITY calendarEntryTitleTooltip "Titulo exemplo para calendário. Deve conter 2 campos %S, nome e idade respectivamente. Se o campo estiver vazio, será utilizada uma mensagem standard.">
+<!ENTITY calendarEntryTitleTooltip "Titulo exemplo para calendário. Deve conter 2 campos &#37;S, nome e idade respectivamente. Se o campo estiver vazio, será utilizada uma mensagem standard.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Restaurar para origem">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">

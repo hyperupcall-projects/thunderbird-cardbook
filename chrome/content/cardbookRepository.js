@@ -1302,8 +1302,14 @@ var cardbookRepository = {
 					if (cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString]) {
 						for (let i = 0; i < cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString].length; i++) {
 							var myCard = cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString][i];
-							if (myCard.categories.includes(myCategory)) {
-								return true;
+							if (myCategory == cardbookRepository.cardbookUncategorizedCards) {
+								if (myCard.categories == "") {
+									return true;
+								}
+							} else {
+								if (myCard.categories.includes(myCategory)) {
+									return true;
+								}
 							}
 						}
 					}

@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Synchronizuj z Lightning przy starcie">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Nazwa wydarzenia">
-<!ENTITY calendarEntryTitleTooltip "Szablon nazwy wydarzenia. Powinien zawierać dwa pola %S, odpowiednio zastępowane imieniem i nazwiskiem oraz wiekiem. Jeśli pole jest puste, użyty zostanie komunikat domyślny.">
+<!ENTITY calendarEntryTitleTooltip "Szablon nazwy wydarzenia. Powinien zawierać dwa pola &#37;S, odpowiednio zastępowane imieniem i nazwiskiem oraz wiekiem. Jeśli pole jest puste, użyty zostanie komunikat domyślny.">
 <!ENTITY calendarEntryTitleAccesskey "y">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Przywróć domyślne">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "P">

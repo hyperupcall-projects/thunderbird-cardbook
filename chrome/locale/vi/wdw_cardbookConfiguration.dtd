@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Đồng bộ với Lightning khi khởi động">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Tiêu đề cho sự kiện lịch">
-<!ENTITY calendarEntryTitleTooltip "Tiêu đề mẫu cho sự kiện lịch. Nó nên chứa hai người giữ chỗ %S, tương ứng được thay thế bằng tên và tuổi. Nếu trường trống, một thông báo chuẩn sẽ được sử dụng.">
+<!ENTITY calendarEntryTitleTooltip "Tiêu đề mẫu cho sự kiện lịch. Nó nên chứa hai người giữ chỗ &#37;S, tương ứng được thay thế bằng tên và tuổi. Nếu trường trống, một thông báo chuẩn sẽ được sử dụng.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Khôi phục về Mặc định">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "K">

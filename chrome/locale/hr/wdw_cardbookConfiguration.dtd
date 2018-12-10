@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Sinhroniziraj s Lightning kod uključenja">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Naslov za kalendarski događaj">
-<!ENTITY calendarEntryTitleTooltip "Naslov predloška za kalendarski događaj. Treba sadržavati dva rezervirana mjesta %S zamijenjena imenom i dobi. Ako je polje prazno, koristi se standardna poruka.">
+<!ENTITY calendarEntryTitleTooltip "Naslov predloška za kalendarski događaj. Treba sadržavati dva rezervirana mjesta &#37;S zamijenjena imenom i dobi. Ako je polje prazno, koristi se standardna poruka.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Vrati na uobičajeno">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "V">

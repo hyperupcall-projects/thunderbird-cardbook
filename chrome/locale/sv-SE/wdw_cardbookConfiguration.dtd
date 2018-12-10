@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Synkronisera med Lightning vid uppstart">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Titel för kalenderhändelse">
-<!ENTITY calendarEntryTitleTooltip "Mall titel för kalenderhändelsen. Den ska innehålla två platshållare %S, respektive ersatt med namn och ålder. Om fältet är tomt används ett standardmeddelande.">
+<!ENTITY calendarEntryTitleTooltip "Mall titel för kalenderhändelsen. Den ska innehålla två platshållare &#37;S, respektive ersatt med namn och ålder. Om fältet är tomt används ett standardmeddelande.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Återställ till standard">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "t">

@@ -80,11 +80,11 @@
 <!ENTITY advancedTabLabel "詳練">
 <!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "マップで表示する：">
-<!ENTITY localizeEngineOpenStreetMapLabel "オープンストリートマップ">
+<!ENTITY localizeEngineOpenStreetMapLabel "オープンストリートマップ「OpenStreetMap」">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "グーグルマップ">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
-<!ENTITY localizeEngineBingMapsLabel "Bingマップ">
+<!ENTITY localizeEngineBingMapsLabel "ビン地図">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
 <!ENTITY localizeTargetLabel "外部リンクを開く：">
 <!ENTITY localizeTargetInLabel "Thunderbirdの内部">
@@ -192,7 +192,7 @@
 
 <!ENTITY orgWarn "項目組織「ORG」には、セミコロン「;」文字で区切られたコンポーネントで構成される構造化テキスト値を含めることができます〈たとえば:あなたの会社;あなたのサービス;あなたの部署〉。以下のフィールドは、この構造のコンポーネントラベルを示しています。">
 
-<!ENTITY listPanelLabel "あなたの使用するサーバーが(Google, Apple, Zimbra等のような) カテゴリをサポートしていない場合は、リストは、グループにメール送信する良い方法です。vCard3.0はネイティブでリストをサポートしていませんが、これはカスタムフィールドで実現できるため、vCard3.0でリストを使用する場合は、これらのフィールドを定義する必要があります。">
+<!ENTITY listPanelLabel "サーバーがカテゴリ〈グーグル・リンゴ・ジンブラ・等〉をサポートしていない場合は、リストは、グループに電子メールを送信するための良い方法です。仮想カード「vCard」3.0はネイティブでリストをサポートしていませんが、これはカスタムフィールドで実現できるため、仮想カード「vCard」3.0でリストを使用する場合は、これらのフィールドを定義する必要があります。">
 <!ENTITY listGroupboxLabel "リストのカスタムフィールド">
 <!ENTITY kindCustomLabel "種類">
 <!ENTITY kindCustomAccesskey "K">
@@ -202,7 +202,7 @@
 <!ENTITY resetListAccesskey "R">
 
 <!ENTITY syncGroupboxLabel "同期する">
-<!ENTITY syncWarn "同期機能は、手元の変更内容をリモートサーバーへ、サーバーの変更内容を手元のデータに反映します。">
+<!ENTITY syncWarn "同期は、変更内容をリモートサーバーおよびサーバーの変更内容に反映します。">
 <!ENTITY initialSyncLabel "Thunderbirdの起動時に同期を実行する">
 <!ENTITY initialSyncAccesskey "R">
 <!ENTITY initialSyncDelayLabel "初期同期遅延〈秒〉">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "起動時に雷と同期する">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "カレンダーイベントのタイトル">
-<!ENTITY calendarEntryTitleTooltip "カレンダーイベントのテンプレートタイトル。2つのプレースホルダ%Sがそれぞれ名前と年齢に置き換えられます。フィールドが空の場合、標準メッセージが使用されます。">
+<!ENTITY calendarEntryTitleTooltip "カレンダーイベントのテンプレートタイトル。2つのプレースホルダ&#37;Sがそれぞれ名前と年齢に置き換えられます。フィールドが空の場合、標準メッセージが使用されます。">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "デフォルトに戻す">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">

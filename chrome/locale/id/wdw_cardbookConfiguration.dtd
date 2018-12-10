@@ -218,7 +218,7 @@
 <!ENTITY maxModifsPushedAccesskey "p">
 <!ENTITY requestsGroupboxLabel "Permintaan">
 <!ENTITY requestsTimeoutLabel "Waktu habis (detik)">
-<!ENTITY requestsTimeoutAccesskey "T">
+<!ENTITY requestsTimeoutAccesskey "">
 <!ENTITY multigetLabel "Untuk permintaan MENDAPATKAN, hubungi grup dengan">
 <!ENTITY multigetAccesskey "M">
 <!ENTITY discoveryGroupboxLabel "Alamat buku penemuan">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Sinkronkan dengan Lightning saat startup">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Judul untuk acara kalender">
-<!ENTITY calendarEntryTitleTooltip "Judul template untuk acara kalender. Ini harus berisi dua placeholder %S, masing-masing diganti dengan nama dan umur. Jika bidang kosong, pesan standar digunakan.">
+<!ENTITY calendarEntryTitleTooltip "Judul template untuk acara kalender. Ini harus berisi dua placeholder &#37;S, masing-masing diganti dengan nama dan umur. Jika bidang kosong, pesan standar digunakan.">
 <!ENTITY calendarEntryTitleAccesskey "p">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Kembalikan Nilai Default">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "K">

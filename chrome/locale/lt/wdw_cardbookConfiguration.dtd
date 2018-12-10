@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Programai pradedant, paleisti sinchronizavimas su „Lightning“">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Kalendorinio įvykio pavadinimas">
-<!ENTITY calendarEntryTitleTooltip "Kalendoriaus įvykio šablono pavadinimas. Jame turėtų būti du užpildai %S, atitinkamai pakeisti pavadinimu ir amžiumi. Jei laukas tuščias, naudojama standartinė žinutė.">
+<!ENTITY calendarEntryTitleTooltip "Kalendoriaus įvykio šablono pavadinimas. Jame turėtų būti du užpildai &#37;S, atitinkamai pakeisti pavadinimu ir amžiumi. Jei laukas tuščias, naudojama standartinė žinutė.">
 <!ENTITY calendarEntryTitleAccesskey "p">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Atstatyti numatytąjį">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "A">
