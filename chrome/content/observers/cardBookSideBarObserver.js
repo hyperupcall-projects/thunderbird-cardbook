@@ -48,30 +48,38 @@ if ("undefined" == typeof(cardBookSideBarObserver)) {
 		observe: function(aSubject, aTopic, aData) {
 			switch (aTopic) {
 				case "cardbook.accountsLoaded":
-				case "cardbook.ABAddedDirect":
-				case "cardbook.ABRemovedDirect":
-				case "cardbook.ABModifiedDirect":
+				case "cardbook.addressbookCreated":
+				case "cardbook.addressbookDeleted":
+				case "cardbook.addressbookModified":
 					wdw_cardbookContactsSidebar.loadAB();
 					break;
 				case "cardbook.syncRunning":
+				case "cardbook.cardCreated":
+				case "cardbook.cardModified":
+				case "cardbook.cardsConverted":
+				case "cardbook.cardsDeleted":
+				case "cardbook.cardsDragged":
+				case "cardbook.cardsMerged":
+				case "cardbook.cardsDuplicated":
+				case "cardbook.cardsImportedFromDir":
+				case "cardbook.cardsImportedFromFile":
+				case "cardbook.cardsMerged":
+				case "cardbook.cardsPasted":
+				case "cardbook.categoryConvertedToList":
+				case "cardbook.categoryCreated":
+				case "cardbook.categoryDeleted":
+				case "cardbook.categoryRenamed":
+				case "cardbook.categorySelected":
+				case "cardbook.categoryUnselected":
+				case "cardbook.displayNameGenerated":
+				case "cardbook.emailCollectedByFilter":
+				case "cardbook.emailDeletedByFilter":
+				case "cardbook.linePasted":
+				case "cardbook.listConvertedToCategory":
+				case "cardbook.outgoingEmailCollected":
+				case "cardbook.redoActionDone":
+				case "cardbook.undoActionDone":
 					wdw_cardbookContactsSidebar.onABChange(aData);
-					break;
-				case "cardbook.catAddedIndirect":
-				case "cardbook.cardAddedIndirect":
-				case "cardbook.cardRemovedIndirect":
-				case "cardbook.cardRemovedDirect":
-				case "cardbook.cardModifiedIndirect":
-				case "cardbook.cardPasted":
-				case "cardbook.cardDragged":
-				case "cardbook.cardImportedFromFile":
-				case "cardbook.catAddedDirect":
-				case "cardbook.catRemovedIndirect":
-				case "cardbook.catRemovedDirect":
-				case "cardbook.catModifiedIndirect":
-				case "cardbook.catModifiedDirect":
-				case "cardbook.cardAddedDirect":
-				case "cardbook.cardModifiedDirect":
-					wdw_cardbookContactsSidebar.onABChange();
 					break;
 				case "cardbook.preferencesChanged":
 					wdw_cardbookContactsSidebar.onRestrictionsChanged();

@@ -31,28 +31,36 @@ if ("undefined" == typeof(cardBookObserverRepository)) {
 
 	var cardBookObserverRepository = {
 		registerAll: function(aObserver) {
-			Services.obs.addObserver(aObserver, "cardbook.catModifiedIndirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.catModifiedDirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.catRemovedIndirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.catRemovedDirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.catAddedIndirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.catAddedDirect", false);
+			Services.obs.addObserver(aObserver, "cardbook.addressbookCreated", false);
+			Services.obs.addObserver(aObserver, "cardbook.addressbookDeleted", false);
+			Services.obs.addObserver(aObserver, "cardbook.addressbookModified", false);
 
-			Services.obs.addObserver(aObserver, "cardbook.ABAddedDirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.ABRemovedDirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.ABModifiedDirect", false);
-
-			Services.obs.addObserver(aObserver, "cardbook.cardAddedIndirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.cardAddedDirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.cardRemovedIndirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.cardRemovedDirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.cardModifiedIndirect", false);
-			Services.obs.addObserver(aObserver, "cardbook.cardModifiedDirect", false);
+			Services.obs.addObserver(aObserver, "cardbook.undoActionDone", false);
+			Services.obs.addObserver(aObserver, "cardbook.redoActionDone", false);
+			Services.obs.addObserver(aObserver, "cardbook.categoryRenamed", false);
+			Services.obs.addObserver(aObserver, "cardbook.categoryDeleted", false);
+			Services.obs.addObserver(aObserver, "cardbook.categoryCreated", false);
+			Services.obs.addObserver(aObserver, "cardbook.categoryConvertedToList", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardModified", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardCreated", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardsDeleted", false);
+			Services.obs.addObserver(aObserver, "cardbook.listConvertedToCategory", false);
+			Services.obs.addObserver(aObserver, "cardbook.displayNameGenerated", false);
+			Services.obs.addObserver(aObserver, "cardbook.categorySelected", false);
+			Services.obs.addObserver(aObserver, "cardbook.categoryUnselected", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardsConverted", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardsDuplicated", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardsMerged", false);
+			Services.obs.addObserver(aObserver, "cardbook.linePasted", false);
+			Services.obs.addObserver(aObserver, "cardbook.emailCollectedByFilter", false);
+			Services.obs.addObserver(aObserver, "cardbook.emailDeletedByFilter", false);
+			Services.obs.addObserver(aObserver, "cardbook.outgoingEmailCollected", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardsPasted", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardsDragged", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardsImportedFromFile", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardsImportedFromDir", false);
 
 			Services.obs.addObserver(aObserver, "cardbook.syncRunning", false);
-			Services.obs.addObserver(aObserver, "cardbook.cardPasted", false);
-			Services.obs.addObserver(aObserver, "cardbook.cardDragged", false);
-			Services.obs.addObserver(aObserver, "cardbook.cardImportedFromFile", false);
 
 			Services.obs.addObserver(aObserver, "cardbook.DBOpen", false);
 			Services.obs.addObserver(aObserver, "cardbook.complexSearchInitLoaded", false);
@@ -65,28 +73,36 @@ if ("undefined" == typeof(cardBookObserverRepository)) {
 		},
 		
 		unregisterAll: function(aObserver) {
-			Services.obs.removeObserver(aObserver, "cardbook.catModifiedIndirect");
-			Services.obs.removeObserver(aObserver, "cardbook.catModifiedDirect");
-			Services.obs.removeObserver(aObserver, "cardbook.catRemovedIndirect");
-			Services.obs.removeObserver(aObserver, "cardbook.catRemovedDirect");
-			Services.obs.removeObserver(aObserver, "cardbook.catAddedIndirect");
-			Services.obs.removeObserver(aObserver, "cardbook.catAddedDirect");
+			Services.obs.removeObserver(aObserver, "cardbook.addressbookCreated");
+			Services.obs.removeObserver(aObserver, "cardbook.addressbookDeleted");
+			Services.obs.removeObserver(aObserver, "cardbook.addressbookModified");
 
-			Services.obs.removeObserver(aObserver, "cardbook.ABAddedDirect");
-			Services.obs.removeObserver(aObserver, "cardbook.ABRemovedDirect");
-			Services.obs.removeObserver(aObserver, "cardbook.ABModifiedDirect");
-
-			Services.obs.removeObserver(aObserver, "cardbook.cardAddedIndirect");
-			Services.obs.removeObserver(aObserver, "cardbook.cardAddedDirect");
-			Services.obs.removeObserver(aObserver, "cardbook.cardRemovedIndirect");
-			Services.obs.removeObserver(aObserver, "cardbook.cardRemovedDirect");
-			Services.obs.removeObserver(aObserver, "cardbook.cardModifiedIndirect");
-			Services.obs.removeObserver(aObserver, "cardbook.cardModifiedDirect");
+			Services.obs.removeObserver(aObserver, "cardbook.undoActionDone");
+			Services.obs.removeObserver(aObserver, "cardbook.redoActionDone");
+			Services.obs.removeObserver(aObserver, "cardbook.categoryRenamed");
+			Services.obs.removeObserver(aObserver, "cardbook.categoryDeleted");
+			Services.obs.removeObserver(aObserver, "cardbook.categoryCreated");
+			Services.obs.removeObserver(aObserver, "cardbook.categoryConvertedToList");
+			Services.obs.removeObserver(aObserver, "cardbook.cardModified");
+			Services.obs.removeObserver(aObserver, "cardbook.cardCreated");
+			Services.obs.removeObserver(aObserver, "cardbook.cardsDeleted");
+			Services.obs.removeObserver(aObserver, "cardbook.listConvertedToCategory");
+			Services.obs.removeObserver(aObserver, "cardbook.displayNameGenerated");
+			Services.obs.removeObserver(aObserver, "cardbook.categorySelected");
+			Services.obs.removeObserver(aObserver, "cardbook.categoryUnselected");
+			Services.obs.removeObserver(aObserver, "cardbook.cardsConverted");
+			Services.obs.removeObserver(aObserver, "cardbook.cardsDuplicated");
+			Services.obs.removeObserver(aObserver, "cardbook.cardsMerged");
+			Services.obs.removeObserver(aObserver, "cardbook.linePasted");
+			Services.obs.removeObserver(aObserver, "cardbook.emailCollectedByFilter");
+			Services.obs.removeObserver(aObserver, "cardbook.emailDeletedByFilter");
+			Services.obs.removeObserver(aObserver, "cardbook.outgoingEmailCollected");
+			Services.obs.removeObserver(aObserver, "cardbook.cardsPasted");
+			Services.obs.removeObserver(aObserver, "cardbook.cardsDragged");
+			Services.obs.removeObserver(aObserver, "cardbook.cardsImportedFromFile");
+			Services.obs.removeObserver(aObserver, "cardbook.cardsImportedFromDir");
 
 			Services.obs.removeObserver(aObserver, "cardbook.syncRunning");
-			Services.obs.removeObserver(aObserver, "cardbook.cardPasted");
-			Services.obs.removeObserver(aObserver, "cardbook.cardDragged");
-			Services.obs.removeObserver(aObserver, "cardbook.cardImportedFromFile");
 
 			Services.obs.removeObserver(aObserver, "cardbook.DBOpen");
 			Services.obs.removeObserver(aObserver, "cardbook.complexSearchInitLoaded");

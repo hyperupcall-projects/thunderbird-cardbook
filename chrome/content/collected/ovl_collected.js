@@ -23,6 +23,8 @@ if ("undefined" == typeof(ovl_collected)) {
 					return;
 				}
 			}
+			var myTopic = "outgoingEmailCollected";
+			var myActionId = cardbookActions.startAction(myTopic);
 			if (!cardbookRepository.isEmailRegistered(aEmail, aIdentity)) {
 				for (var i = 0; i < aEmailsCollections.length; i++) {
 					var dirPrefId = aEmailsCollections[i][3];
@@ -31,7 +33,7 @@ if ("undefined" == typeof(ovl_collected)) {
 							if ((aIdentity == aEmailsCollections[i][2]) || ("allMailAccounts" == aEmailsCollections[i][2])) {
 								var dirPrefIdName = cardbookPreferences.getName(dirPrefId);
 								wdw_cardbooklog.updateStatusProgressInformationWithDebug2(dirPrefIdName + " : debug mode : trying to collect contact " + aDisplayName + " (" + aEmail + ")");
-								cardbookRepository.addCardFromDisplayAndEmail(dirPrefId, aDisplayName, aEmail, aEmailsCollections[i][4]);
+								cardbookRepository.addCardFromDisplayAndEmail(dirPrefId, aDisplayName, aEmail, aEmailsCollections[i][4], myActionId);
 							}
 						}
 					}
@@ -44,11 +46,11 @@ if ("undefined" == typeof(ovl_collected)) {
 						var myNewCard = new cardbookCardParser();
 						cardbookUtils.cloneCard(myCard, myNewCard);
 						myNewCard.fn = aDisplayName;
-						cardbookRepository.saveCard(myCard, myNewCard, "cardbook.cardAddedDirect");
-						cardbookRepository.reWriteFiles([myCard.dirPrefId]);
+						cardbookRepository.saveCard(myCard, myNewCard, myActionId, true);
 					}
 				}
 			}
+			cardbookActions.endAction(myActionId);
 		},
 	
 		collectToCardBook: function () {

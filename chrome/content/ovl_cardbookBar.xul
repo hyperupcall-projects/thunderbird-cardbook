@@ -101,12 +101,22 @@
 			<toolbarbutton id="cardbookToolbarRemoveButton"
 				label="&cardbookToolbarRemoveButtonLabel;"
 				tooltiptext="&cardbookToolbarRemoveButtonTooltip;"
-				oncommand="wdw_cardbook.deleteCardsAndValidate('cardbook.cardRemovedDirect');"
+				oncommand="wdw_cardbook.deleteCardsAndValidate();"
 				class="toolbarbutton-1"/>
 			<toolbarbutton id="cardbookToolbarPrintButton"
 				label="&cardbookToolbarPrintButtonLabel;"
 				tooltiptext="&cardbookToolbarPrintButtonTooltip;"
-				oncommand="wdw_cardbook.print();"
+				oncommand="wdw_cardbook.print()"
+				class="toolbarbutton-1"/>
+			<toolbarbutton id="cardbookToolbarBackButton"
+				label="&cardbookToolbarBackButtonLabel;"
+				tooltiptext="&cardbookToolbarBackButtonTooltip;"
+				oncommand="cardbookActions.undo()"
+				class="toolbarbutton-1"/>
+			<toolbarbutton id="cardbookToolbarForwardButton"
+				label="&cardbookToolbarForwardButtonLabel;"
+				tooltiptext="&cardbookToolbarForwardButtonTooltip;"
+				oncommand="cardbookActions.redo()"
 				class="toolbarbutton-1"/>
 			<toolbarbutton id="cardbookToolbarAppMenuButton"
 				title="&cardbookToolbarAppMenuButtonLabel;"
@@ -183,11 +193,11 @@
 			<menuitem id="cardbookContactsMenuAddContact" label="&cardbookToolbarAddContactButtonLabel;" oncommand="wdw_cardbook.newKey();"/>
 			<menuitem id="cardbookContactsMenuAddList" label="&cardbookToolbarAddListButtonLabel;" oncommand="wdw_cardbook.createList();"/>
 			<menuitem id="cardbookContactsMenuEditContact" label="&cardbookToolbarEditButtonLabel;" oncommand="wdw_cardbook.editCard();"/>
-			<menuitem id="cardbookContactsMenuRemoveCard" label="&cardbookToolbarRemoveButtonLabel;" oncommand="wdw_cardbook.deleteCardsAndValidate('cardbook.cardRemovedDirect');"/>
+			<menuitem id="cardbookContactsMenuRemoveCard" label="&cardbookToolbarRemoveButtonLabel;" oncommand="wdw_cardbook.deleteCardsAndValidate();"/>
 			<menuseparator/>
 			<menu id="cardbookContactsMenuCategories" label="&categoryLabel;">
 				<menupopup id="cardbookContactsMenuCategoriesMenuPopup">
-					<menuitem id="cardbookContactsMenuCategoriesNew" label="&categoryMenuLabel;" oncommand="wdw_cardbook.addNewCategory();"/>
+					<menuitem id="cardbookContactsMenuCategoriesNew" label="&categoryMenuLabel;" oncommand="wdw_cardbook.addCategory();"/>
 					<menuseparator/>
 				</menupopup>
 			</menu>
@@ -312,11 +322,11 @@
 		<menuitem id="addContactFromCards" label="&cardbookToolbarAddContactButtonLabel;" oncommand="wdw_cardbook.newKey();"/>
 		<menuitem id="addListFromCards" label="&cardbookToolbarAddListButtonLabel;" oncommand="wdw_cardbook.createList();"/>
 		<menuitem id="editCardFromCards" label="&cardbookToolbarEditButtonLabel;" oncommand="wdw_cardbook.editCard();"/>
-		<menuitem id="removeCardFromCards" label="&cardbookToolbarRemoveButtonLabel;" oncommand="wdw_cardbook.deleteCardsAndValidate('cardbook.cardRemovedDirect');"/>
+		<menuitem id="removeCardFromCards" label="&cardbookToolbarRemoveButtonLabel;" oncommand="wdw_cardbook.deleteCardsAndValidate();"/>
 		<menuseparator/>
 		<menu id="categoriesFromCards" label="&categoryLabel;">
 			<menupopup id="categoriesFromCardsMenuPopup">
-				<menuitem id="categoriesFromCardsNew" label="&categoryMenuLabel;" oncommand="wdw_cardbook.addNewCategory();"/>
+				<menuitem id="categoriesFromCardsNew" label="&categoryMenuLabel;" oncommand="wdw_cardbook.addCategory();"/>
 				<menuseparator/>
 			</menupopup>
 		</menu>

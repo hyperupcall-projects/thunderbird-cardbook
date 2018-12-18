@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "删除已选联系人">
 <!ENTITY cardbookToolbarPrintButtonLabel "打印预览">
 <!ENTITY cardbookToolbarPrintButtonTooltip "已选的打印预览">
+<!ENTITY cardbookToolbarBackButtonLabel "撤销">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "重做">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "CardBook 菜单">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "CardBook 菜单">
 <!ENTITY cardbookToolbarSearchBoxLabel "联系人搜索结果">

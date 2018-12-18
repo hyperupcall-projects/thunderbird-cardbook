@@ -128,5 +128,4 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 			}
 		};
 	}
-
 })();

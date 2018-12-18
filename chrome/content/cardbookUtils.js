@@ -2924,7 +2924,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 						myMenuItem.setAttribute("type", "checkbox");
 						myMenuItem.addEventListener("command", function(aEvent) {
 								if (this.getAttribute("checked") == "true") {
-									wdw_cardbook.addCategoryToSelectedCards(this.id, "", false);
+									wdw_cardbook.addCategoryToSelectedCards(this.id, false);
 								} else {
 									wdw_cardbook.removeCategoryFromSelectedCards(this.id);
 								}
@@ -2974,7 +2974,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return !cardbookUtils.isMyAccountRemote(aType);
 		},
 		
-		openEditionWindow: function(aCard, aMode, aSource) {
+		openEditionWindow: function(aCard, aMode) {
 			try {
 				var windowsList = Services.wm.getEnumerator("CardBook:contactEditionWindow");
 				var found = false;
@@ -2987,7 +2987,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 					}
 				}
 				if (!found) {
-					var myArgs = {cardIn: aCard, cardOut: {}, editionMode: aMode, editionSource: aSource, cardEditionAction: "", editionCallback: cardbookUtils.openEditionWindowSave};
+					var myArgs = {cardIn: aCard, cardOut: {}, editionMode: aMode, cardEditionAction: "", editionCallback: cardbookUtils.openEditionWindowSave};
 					var myWindow = window.openDialog("chrome://cardbook/content/cardEdition/wdw_cardEdition.xul", "", cardbookRepository.windowParams, myArgs);
 				}
 			}
@@ -2996,10 +2996,27 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 		},
 
-		openEditionWindowSave: function(aOrigCard, aOutCard, aSource) {
+		openEditionWindowSave: function(aOrigCard, aOutCard, aMode) {
 			try {
-				cardbookRepository.saveCard(aOrigCard, aOutCard, aSource);
-				cardbookRepository.reWriteFiles([aOutCard.dirPrefId]);
+				switch (aMode) {
+					// case "EditList":
+					// case "EditContact":
+					// case "CreateContact":
+					// case "CreateList":
+					// case "AddEmail":
+					case "ViewList":
+					case "ViewContact":
+						return;
+						break;
+				}
+				if (cardbookRepository.cardbookCards[aOutCard.dirPrefId+"::"+aOutCard.uid]) {
+					var myTopic = "cardModified";
+				} else {
+					var myTopic = "cardCreated";
+				}
+				var myActionId = cardbookActions.startAction(myTopic, [aOutCard.fn]);
+				cardbookRepository.saveCard(aOrigCard, aOutCard, myActionId, true);
+				cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
 				wdw_cardbooklog.updateStatusProgressInformation("cardbookUtils.openEditionWindowSave error : " + e, "Error");
@@ -3083,7 +3100,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 
 		notifyObservers: function (aTopic, aParam) {
 			if (aTopic != null && aTopic !== undefined && aTopic != "") {
-				Services.obs.notifyObservers(null, aTopic, aParam);
+				Services.obs.notifyObservers(null, "cardbook." + aTopic, aParam);
 			}
 		},
 

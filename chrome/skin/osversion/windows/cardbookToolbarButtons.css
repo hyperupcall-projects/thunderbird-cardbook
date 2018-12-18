@@ -19,6 +19,12 @@
 	#cardbookToolbarPrintButton {
 		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#print-flat");
 	}
+	#cardbookToolbarBackButton {
+		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goback-flat");
+	}
+	#cardbookToolbarForwardButton {
+		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goforward-flat");
+	}
 	#cardbookToolbarComplexSearch {
 		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#filter-flat");
 	}
@@ -71,6 +77,18 @@ toolbar[brighttext] #cardbookToolbarConfigurationButton {
 }
 toolbar[brighttext] #cardbookToolbarPrintButton {
 	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#print-inverted");
+}
+#cardbookToolbarBackButton {
+	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goback");
+}
+toolbar[brighttext] #cardbookToolbarBackButton {
+	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goback-inverted");
+}
+#cardbookToolbarForwardButton {
+	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goforward");
+}
+toolbar[brighttext] #cardbookToolbarForwardButton {
+	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goforward-inverted");
 }
 #cardbookToolbarComplexSearch {
 	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#filter");

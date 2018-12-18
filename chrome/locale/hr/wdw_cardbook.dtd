@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Obriši odabrane kontakte">
 <!ENTITY cardbookToolbarPrintButtonLabel "Pregled ispisa">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Pregled ispisa odabranog teksta">
+<!ENTITY cardbookToolbarBackButtonLabel "Vrati">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Ponovi">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Kontakti meni">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Kontakti meni">
 <!ENTITY cardbookToolbarSearchBoxLabel "Potraga kontakata">

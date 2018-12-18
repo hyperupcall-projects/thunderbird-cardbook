@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Névjegy törlése">
 <!ENTITY cardbookToolbarPrintButtonLabel "Nyomtatási kép">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Kiválasztás nyomtatás engedélyezése">
+<!ENTITY cardbookToolbarBackButtonLabel "Visszavonás">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Újra">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Névjegyzék menü">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "A névjegyzék megjelenítése">
 <!ENTITY cardbookToolbarSearchBoxLabel "Névjegyzék keresése">

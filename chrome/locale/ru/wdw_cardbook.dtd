@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Удаление существующего контакта">
 <!ENTITY cardbookToolbarPrintButtonLabel "Предварительный просмор печати">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Разрешить печатать выделение">
+<!ENTITY cardbookToolbarBackButtonLabel "Отменить">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Повторить">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Меню CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Меню CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Поиск контактов">

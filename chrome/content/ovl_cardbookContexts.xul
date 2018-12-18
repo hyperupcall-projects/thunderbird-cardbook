@@ -19,6 +19,7 @@
 	<script src="chrome://cardbook/content/mailContact/ovl_cardbookFindEmails.js"/>
 	<script src="chrome://cardbook/content/mailContact/ovl_cardbookFindEvents.js"/>
 	<script src="chrome://cardbook/content/layout/ovl_cardbookLayout.js"/>
+	<script src="chrome://cardbook/content/cardbookActions.js"/>
 	
 	<menupopup id="emailAddressPopup">
 		<menuseparator id="editCardBookSeparator" insertafter="viewContactItem"/>

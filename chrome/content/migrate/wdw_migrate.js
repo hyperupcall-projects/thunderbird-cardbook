@@ -109,8 +109,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				// one unusefull card for the nested lists
 				if (myCard.emails == "" || myCard.emails.join("").includes("@")) {
 					cardbookRepository.addCardToRepository(myCard, aMode);
-					cardbookUtils.formatStringForOutput("cardCreatedOK", [aDirPrefIdTargetName, myCard.fn]);
-					wdw_cardbooklog.addActivity("cardCreatedOK", [aDirPrefIdTargetName, myCard.fn], "addItem");
+					cardbookUtils.formatStringForOutput("cardCreated", [aDirPrefIdTargetName, myCard.fn]);
 	
 					var email = aABCard.getProperty("PrimaryEmail", "");
 					var emailValue = aABCard.getProperty("PopularityIndex", "0");
@@ -197,8 +196,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 							cardbookUtils.setCalculatedFields(myCard);
 							
 							cardbookRepository.addCardToRepository(myCard, aMode);
-							cardbookUtils.formatStringForOutput("cardCreatedOK", [aDirPrefIdTargetName, myCard.fn]);
-							wdw_cardbooklog.addActivity("cardCreatedOK", [aDirPrefIdTargetName, myCard.fn], "addItem");
+							cardbookUtils.formatStringForOutput("cardCreated", [aDirPrefIdTargetName, myCard.fn]);
 							cardbookRepository.cardbookServerSyncDone[aDirPrefIdTarget]++;
 
 							wdw_migrate.allLists[listName].solved = true;

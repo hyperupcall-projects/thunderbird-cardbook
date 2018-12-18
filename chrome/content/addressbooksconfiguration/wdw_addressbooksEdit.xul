@@ -109,10 +109,6 @@
 									<label value="&urnuuidLabel;" accesskey="&urnuuidAccesskey;" control="urnuuidCheckBox" class="header"/>
 									<checkbox id="urnuuidCheckBox" disabled="true"/>
 								</row>
-								<!-- button to enable the contact migration from previously defined custom types -->
-								<row align="center">
-									<button id="convertOldCustomTypesButton" label="Convert old custom types" oncommand="wdw_addressbooksEdit.convertOldCustomTypes();"/>
-								</row>
 							</rows>
 						</grid>
 					</hbox>

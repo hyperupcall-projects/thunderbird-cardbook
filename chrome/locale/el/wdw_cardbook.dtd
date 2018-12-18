@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Διαγραφή επιλεγμένης επαφής">
 <!ENTITY cardbookToolbarPrintButtonLabel "Προεπισκόπηση εκτύπωσης">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Προεπισκόπηση προεπισκόπησης της επιλογής">
+<!ENTITY cardbookToolbarBackButtonLabel "Αναίρεση">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Επανάληψη">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Μενού Επαφές">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Μενού Επαφές">
 <!ENTITY cardbookToolbarSearchBoxLabel "Επαφές αναζήτησης">

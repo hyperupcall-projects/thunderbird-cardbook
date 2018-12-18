@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Slet den valgte kontakt">
 <!ENTITY cardbookToolbarPrintButtonLabel "Vis udskrift">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Vis udskrift af de markerede">
+<!ENTITY cardbookToolbarBackButtonLabel "Fortryd">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Gendan">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "CardBook-menu">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "CardBook-menu">
 <!ENTITY cardbookToolbarSearchBoxLabel "Søg kontakter">

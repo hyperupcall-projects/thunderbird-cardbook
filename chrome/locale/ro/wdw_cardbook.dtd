@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Șterge contactul selectat">
 <!ENTITY cardbookToolbarPrintButtonLabel "Previzualizează tipărirea">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Previzualizează tipărirea selecției">
+<!ENTITY cardbookToolbarBackButtonLabel "Anulează">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Restaurează">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Meniu CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Meniu CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Caută contacte">

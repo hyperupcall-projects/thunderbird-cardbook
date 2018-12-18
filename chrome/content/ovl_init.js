@@ -101,11 +101,12 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "33.4");
+			prefs.setCharPref("addonVersion", "33.5");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			// not UI accessible prefs
-			prefs.setBoolPref("convertOldCustomTypes", false);
+			prefs.setCharPref("maxUndoChanges", "100");
+			prefs.setCharPref("currentUndoId", "0");
 		},
 
 		lEventTimerSync : { notify: function(lTimerSync) {
@@ -162,6 +163,10 @@ if ("undefined" == typeof(ovl_synchro)) {
 				// once openDB is finished, it will fire an event
 				// and then load the cache and maybe sync the accounts
 				cardbookIndexedDB.openDB();
+
+				// query for some undos
+				cardbookIndexedDB.openUndoDB();
+				
 				cardbookRepository.firstLoad = true;
 			}
 			}

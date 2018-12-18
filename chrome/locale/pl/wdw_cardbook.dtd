@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Usuń bieżącą wizytówkę">
 <!ENTITY cardbookToolbarPrintButtonLabel "Podgląd wydruku">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Wydrukuj wybrane elementy">
+<!ENTITY cardbookToolbarBackButtonLabel "Cofnij">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Przywróć">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menu CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menu CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Wyszukaj wizytówki">
