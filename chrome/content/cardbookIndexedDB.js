@@ -230,13 +230,20 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		// set the menu label for the undo and redo menu entries
 		setUndoAndRedoMenuAndButton: function (aMenuName, aButtonName, aUndoId) {
 			// CardBook tab not open or db not open
+			// for the standalone window it was unpossible to use the menus menu_undo et menu_redo
+			// so menu_undo1 and menu_redo1 were used
 			if (!document.getElementById(aMenuName)) {
-				return;
+				if (!document.getElementById(aMenuName + "1")) {
+					return;
+				} else {
+					var myMenu = document.getElementById(aMenuName + "1");
+				}
+			} else {
+				var myMenu = document.getElementById(aMenuName);
 			}
 			if (!cardbookRepository.cardbookActionsDatabase.db) {
 				return;
 			}
-			var myMenu = document.getElementById(aMenuName);
 			var db = cardbookRepository.cardbookActionsDatabase.db;
 			var transaction = db.transaction(["cardUndos"], "readonly");
 			var store = transaction.objectStore("cardUndos");
@@ -247,13 +254,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				var result = e.target.result;
 				if (result) {
 					myMenu.removeAttribute('disabled');
-					myMenu.setAttribute('label', cardbookRepository.strBundle.formatStringFromName(myMenu.id + ".long.label", [result.value.undoMessage], 1));
+					myMenu.setAttribute('label', cardbookRepository.strBundle.formatStringFromName(aMenuName + ".long.label", [result.value.undoMessage], 1));
 					if (document.getElementById(aButtonName)) {
 						document.getElementById(aButtonName).removeAttribute('disabled');
 					}
 				} else {
 					myMenu.setAttribute('disabled', 'true');
-					myMenu.setAttribute('label', cardbookRepository.strBundle.GetStringFromName(myMenu.id + ".short.label"));
+					myMenu.setAttribute('label', cardbookRepository.strBundle.GetStringFromName(aMenuName + ".short.label"));
 					if (document.getElementById(aButtonName)) {
 						document.getElementById(aButtonName).setAttribute('disabled', 'true');
 					}

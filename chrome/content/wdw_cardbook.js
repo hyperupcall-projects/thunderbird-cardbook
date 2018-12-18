@@ -448,9 +448,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						cardbookRepository.deleteCards(myArgs.cardsIn, myActionId);
 					case "CREATE":
 						cardbookRepository.saveCard({}, myArgs.cardsOut[0], myActionId, true);
-						cardbookActions.endAction(myActionId);
 						break;
 				}
+				cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
 				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardbook.mergeCards error : " + e, "Error");

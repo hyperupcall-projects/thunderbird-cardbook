@@ -30,7 +30,6 @@ if ("undefined" == typeof(cardBookObserver)) {
 				case "cardbook.cardsMerged":
 				case "cardbook.cardsImportedFromDir":
 				case "cardbook.cardsImportedFromFile":
-				case "cardbook.cardsMerged":
 				case "cardbook.cardsPasted":
 				case "cardbook.categoryConvertedToList":
 				case "cardbook.categoryCreated":
@@ -46,7 +45,7 @@ if ("undefined" == typeof(cardBookObserver)) {
 				case "cardbook.redoActionDone":
 				case "cardbook.undoActionDone":
 					// for the yellow star
-					if (ReloadMessage) {
+					if (!("undefined" == typeof(ReloadMessage))) {
 						ReloadMessage();
 					}
 					break;

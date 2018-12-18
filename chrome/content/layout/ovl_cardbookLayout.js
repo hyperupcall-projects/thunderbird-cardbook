@@ -129,3 +129,26 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 		};
 	}
 })();
+
+// for displaying the undo and redo
+// InitEditMessagesMenu
+(function() {
+	// for the standalone window, does not exist
+	if ("undefined" != typeof(InitEditMessagesMenu)) {
+		// Keep a reference to the original function.
+		var _original = InitEditMessagesMenu;
+		
+		// Override a function.
+		InitEditMessagesMenu = function() {
+			
+			// Execute some action afterwards.
+			if (cardbookUtils.getBroadcasterOnCardBook()) {
+				cardbookActions.setUndoAndRedoMenuAndButton();
+			} else {
+				// Execute original function.
+				_original.apply(null, arguments);
+			}
+		};
+	}
+})();
+

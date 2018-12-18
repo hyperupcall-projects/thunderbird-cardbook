@@ -80,7 +80,6 @@ if ("undefined" == typeof(cardBookWindowObserver)) {
 				case "cardbook.cardsDuplicated":
 				case "cardbook.cardsImportedFromDir":
 				case "cardbook.cardsImportedFromFile":
-				case "cardbook.cardsMerged":
 				case "cardbook.cardsPasted":
 				case "cardbook.categoryConvertedToList":
 				case "cardbook.categoryCreated":

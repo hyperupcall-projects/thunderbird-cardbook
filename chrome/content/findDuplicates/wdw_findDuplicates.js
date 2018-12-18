@@ -227,9 +227,9 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 					case "CREATE":
 						cardbookRepository.saveCard({}, myArgs.cardsOut[0], myActionId, true);
 						wdw_findDuplicates.finishMergeAction(myId);
-						cardbookActions.endAction(myActionId);
 						break;
 				}
+				cardbookActions.endAction(myActionId);
 			};
 			aButton.addEventListener("click", fireButton, false);
 			aButton.addEventListener("input", fireButton, false);
