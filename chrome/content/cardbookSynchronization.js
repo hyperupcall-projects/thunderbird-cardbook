@@ -2374,13 +2374,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
-		loadCSVFile: function (aFile, aTarget, aMode, aActionId) {
+		loadCSVFile: function (aFile, aTarget, aMode, aImportMode, aActionId) {
 			var myDirPrefId = cardbookUtils.getAccountId(aTarget);
 				
 			var params = {};
 			params["showError"] = true;
 			params["aFile"] = aFile;
 			params["aTarget"] = aTarget;
+			params["aImportMode"] = aImportMode;
 			params["aMode"] = aMode;
 			params["aPrefId"] = myDirPrefId;
 			params["aPrefIdType"] = cardbookPreferences.getType(myDirPrefId);

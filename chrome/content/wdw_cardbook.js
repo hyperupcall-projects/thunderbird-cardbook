@@ -33,7 +33,28 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		firstOpen: function () {
 			var firstOpen = cardbookPreferences.getBoolPref("extensions.cardbook.firstOpen");
+			cardbookPreferences.setBoolPref("extensions.cardbook.iconsMigrated", true);
 			if (firstOpen && cardbookRepository.cardbookAccounts.length == 0) {
+				// the accounts menu list goes to the cardbook-toolbar and not on cardbook-folderPane-toolbar
+				// so this hask is to move it back
+				var toolbar = document.getElementById("cardbook-folderPane-toolbar");
+				if (toolbar) {
+					var toolbarItems = toolbar.currentSet.split(",");
+					var found = false;
+					for (var i=0; i<toolbarItems.length; i++) {
+						if (toolbarItems[i] == "accountsOrCatsTreeToolbaritem") {
+							found = true;
+							break;
+						}
+					}
+					if (!found) {
+						toolbar.insertItem("accountsOrCatsTreeToolbaritem");
+						toolbar.setAttribute("currentset", toolbar.currentSet);
+					}
+				}
+				document.persist("cardbook-folderPane-toolbar", "currentset");
+				document.persist("cardbook-toolbar", "currentset");
+
 				wdw_cardbook.addAddressbook("first");
 				cardbookPreferences.setBoolPref("extensions.cardbook.firstOpen", false);
 				cardbookPreferences.setBoolPref("extensions.cardbook.mailPopularityTabView", false);

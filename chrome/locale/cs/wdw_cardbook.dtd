@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Náhled tisku">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Umožňue tisknout výběr">
 <!ENTITY cardbookToolbarBackButtonLabel "Zpět">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarBackButtonTooltip "Jít jednu akci zpět">
 <!ENTITY cardbookToolbarForwardButtonLabel "Znovu">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Jít jednu akci vpřed">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menu CardBooku">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menu CardBooku">
 <!ENTITY cardbookToolbarSearchBoxLabel "Hledání v kontaktech">

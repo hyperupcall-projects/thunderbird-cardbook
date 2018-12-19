@@ -1482,7 +1482,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 							}
 						}
 						if (!found) {
-							aCard[myField].push([ ["", "", "", "", "", "", ""], ["TYPE=" + myType2], "", [] ]);
+							if (myType != "notype") {
+								aCard[myField].push([ ["", "", "", "", "", "", ""], ["TYPE=" + myType2], "", [] ]);
+							} else {
+								aCard[myField].push([ ["", "", "", "", "", "", ""], [], "", [] ]);
+							}
 							aCard[myField][i][0][myPosition] = aValue;
 						} else {
 							// now merge the types if possible
@@ -1529,9 +1533,17 @@ if ("undefined" == typeof(cardbookUtils)) {
 								}
 							}
 							if (myPref) {
-								aCard[myField].push([ [aValueArray[i]], ["TYPE=PREF", "TYPE=" + myType2], "", [] ]);
+								if (myType != "notype") {
+									aCard[myField].push([ [aValueArray[i]], ["TYPE=PREF", "TYPE=" + myType2], "", [] ]);
+								} else {
+									aCard[myField].push([ [aValueArray[i]], ["TYPE=PREF"], "", [] ]);
+								}
 							} else {
-								aCard[myField].push([ [aValueArray[i]], ["TYPE=" + myType2], "", [] ]);
+								if (myType != "notype") {
+									aCard[myField].push([ [aValueArray[i]], ["TYPE=" + myType2], "", [] ]);
+								} else {
+									aCard[myField].push([ [aValueArray[i]], [], "", [] ]);
+								}
 							}
 						}
 					}
