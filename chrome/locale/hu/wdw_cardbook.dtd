@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Nyomtatási kép">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Kiválasztás nyomtatás engedélyezése">
 <!ENTITY cardbookToolbarBackButtonLabel "Visszavonás">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarBackButtonTooltip "Ugrás az előző műveletre">
 <!ENTITY cardbookToolbarForwardButtonLabel "Újra">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Ugrás a következő műveletre">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Névjegyzék menü">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "A névjegyzék megjelenítése">
 <!ENTITY cardbookToolbarSearchBoxLabel "Névjegyzék keresése">
