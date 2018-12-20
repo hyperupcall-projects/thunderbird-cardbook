@@ -2408,7 +2408,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						var myHeader = fileContentArray[0];
 					}
 					
-					var myArgs = {template: [], headers: myHeader, includePref: false, lineHeader: true, columnSeparator: myDelimiter, mode: "import", action: ""};
+					var myArgs = {template: [], headers: myHeader, includePref: false, lineHeader: true, columnSeparator: myDelimiter, mode: "import",
+									filename: aParams.aFile.leafName, action: ""};
 					var myWindow = window.openDialog("chrome://cardbook/content/csvTranslator/wdw_csvTranslator.xul", "", cardbookRepository.modalWindowParams, myArgs);
 					if (myArgs.action == "SAVE") {
 						var result = cardbookUtils.CSVToArray(aContent, myArgs.columnSeparator);
@@ -2566,7 +2567,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		writeCardsToCSVFile: function (aFileName, aFileLeafName, aListofCard) {
 			try {
 				var output = "";
-				var myArgs = {template: [], mode: "export", includePref: false, lineHeader: true, columnSeparator: ";", action: ""};
+				var myArgs = {template: [], mode: "export", includePref: false, lineHeader: true, columnSeparator: ";",
+								filename: aFileLeafName, action: ""};
 				var myWindow = window.openDialog("chrome://cardbook/content/csvTranslator/wdw_csvTranslator.xul", "", cardbookRepository.modalWindowParams, myArgs);
 				if (myArgs.action == "SAVE") {
 					var k = 0;

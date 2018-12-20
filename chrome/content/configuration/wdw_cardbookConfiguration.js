@@ -688,12 +688,9 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		},
 
 		refreshListBoxOrg: function () {
-			var myListBox = document.getElementById('orgListbox');
-			var count = myListBox.itemCount;
-			while(count-- > 0){
-				myListBox.removeItemAt(0);
-			}
+			cardbookElementTools.deleteRows('orgListbox');
 			
+			var myListBox = document.getElementById('orgListbox');
 			if (wdw_cardbookConfiguration.allOrg.length != 0) {
 				for (var i = 0; i < wdw_cardbookConfiguration.allOrg.length; i++) {
 					var aItem = myListBox.appendItem(wdw_cardbookConfiguration.allOrg[i], wdw_cardbookConfiguration.allOrg[i]);

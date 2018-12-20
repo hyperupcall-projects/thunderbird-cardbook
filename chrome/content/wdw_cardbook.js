@@ -162,7 +162,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			try {
 				var myTree = document.getElementById('accountsOrCatsTree');
 				var myPrefId = cardbookUtils.getAccountId(myTree.view.getCellText(myTree.currentIndex, {id: "accountId"}));
-				
 				cardbookSynchronization.syncAccount(myPrefId);
 			}
 			catch (e) {

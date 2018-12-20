@@ -148,7 +148,6 @@ if ("undefined" == typeof(cardbookElementTools)) {
 
 		loadCountries: function (aPopup, aMenu, aDefaultValue, aAddEmptyCountries, aUseCodeValues) {
 			var regionStrBundle = Services.strings.createBundle("chrome://global/locale/regionNames.properties");
-			aMenu.setAttribute('sizetopopup', 'none');
 			cardbookElementTools.deleteRows(aPopup.id);
 			var myResult = [];
 			var enumerator = regionStrBundle.getSimpleEnumeration();
