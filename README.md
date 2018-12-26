@@ -23,7 +23,7 @@
 [Skype](https://www.skype.com/), 
 [QQ](http://www.imqq.com/)) 
 to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presence_Protocol)
-* Connect directly to softphone ([Linphone](https://www.linphone.org/), [Ring](https://ring.cx/)) to make phone calls using [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
+* Connect directly to softphone ([Linphone](https://www.linphone.org/), [Jami](https://jami.net/)) to make phone calls using [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
 * [Digest access authentication](https://en.wikipedia.org/wiki/Digest_access_authentication)
 * [Drag and drop](https://en.wikipedia.org/wiki/Drag_and_drop) support
 * [Saved search](https://en.wikipedia.org/wiki/Saved_search)
