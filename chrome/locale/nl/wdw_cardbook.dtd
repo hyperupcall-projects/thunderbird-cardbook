@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Contactpersoon verwijderen toestaan">
 <!ENTITY cardbookToolbarPrintButtonLabel "Afdrukvoorbeeld">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Selectie afdrukken">
+<!ENTITY cardbookToolbarBackButtonLabel "Ongedaan maken">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Opnieuw uitvoeren">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "CardBook menu">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "CardBook menu">
 <!ENTITY cardbookToolbarSearchBoxLabel "Contactpersonen zoeken">

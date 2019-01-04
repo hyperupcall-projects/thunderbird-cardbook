@@ -284,11 +284,11 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			if (cardbookUtils.isMyAccountRemote(aPrefType)) {
 				if (cardbookRepository.cardbookServerSyncRequest[aPrefId] == 0) {
 					cardbookUtils.formatStringForOutput("synchroNotTried", [aPrefName]);
-					wdw_cardbooklog.finishSyncActivity(aPrefId, aPrefName);
+					cardbookActions.finishSyncActivity(aPrefId, aPrefName);
 				} else {
 					var errorNum = cardbookRepository.cardbookAccessTokenError[aPrefId] + cardbookRepository.cardbookRefreshTokenError[aPrefId] + cardbookRepository.cardbookServerDiscoveryError[aPrefId] + cardbookRepository.cardbookServerSyncError[aPrefId];
 					if (errorNum === 0) {
-						wdw_cardbooklog.finishSyncActivityOK(aPrefId, aPrefName);
+						cardbookActions.finishSyncActivityOK(aPrefId, aPrefName);
 						cardbookUtils.formatStringForOutput("synchroFinishedResult", [aPrefName]);
 						cardbookUtils.formatStringForOutput("synchroCardsUpToDate", [aPrefName, cardbookRepository.cardbookServerSyncNotUpdated[aPrefId]]);
 						cardbookUtils.formatStringForOutput("synchroCardsNewOnServer", [aPrefName, cardbookRepository.cardbookServerSyncNewOnServer[aPrefId]]);
@@ -309,7 +309,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookUtils.formatStringForOutput("imageGetResponse", [aPrefName, cardbookRepository.cardbookImageGetResponse[aPrefId]]);
 						cardbookUtils.formatStringForOutput("imageGetError", [aPrefName, cardbookRepository.cardbookImageGetError[aPrefId]]);
 					} else {
-						wdw_cardbooklog.finishSyncActivity(aPrefId, aPrefName);
+						cardbookActions.finishSyncActivity(aPrefId, aPrefName);
 						cardbookUtils.formatStringForOutput("synchroImpossible", [aPrefName]);
 					}
 				}
@@ -1106,7 +1106,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerSyncLoadCacheDone[aParams.aPrefId]++;
 		},
 
-		loadDir: function (aDir, aTarget, aMode, aImportMode, aSource) {
+		loadDir: function (aDir, aTarget, aMode, aImportMode, aActionId) {
 			var myDirPrefId = cardbookUtils.getAccountId(aTarget);
 			var aListOfFileName = [];
 			aListOfFileName = cardbookSynchronization.getFilesFromDir(aDir.path);
@@ -1121,7 +1121,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookRepository.cardbookFileRequest[myDirPrefId]++;
 						// then load the files one by one to avoid freeze
 						Services.tm.currentThread.dispatch({ run: function() {
-								cardbookSynchronization.loadFile(myFile, aTarget, aMode, aImportMode, aSource);
+							cardbookSynchronization.loadFile(myFile, aTarget, aMode, aImportMode, aActionId);
 						}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 					} else {
 						cardbookRepository.cardbookServerSyncDone[myDirPrefId]++;
@@ -1973,7 +1973,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 				if (myPrefEnabled) {
 					if (cardbookUtils.isMyAccountRemote(myPrefIdType)) {
-						wdw_cardbooklog.initSyncActivity(aPrefId, myPrefIdName);
+						cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
 						cardbookSynchronization.initMultipleOperations(aPrefId);
 						cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 						var params = {aMode: myMode, aPrefIdType: myPrefIdType};
@@ -2012,7 +2012,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.lTimerSyncAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lTimerSync = cardbookRepository.lTimerSyncAll[aPrefId];
 			lTimerSync.initWithCallback({ notify: function(lTimerSync) {
-						cardbookUtils.notifyObservers("cardbook.syncRunning", "syncaccountid:" + aPrefId);
+						cardbookUtils.notifyObservers("syncRunning", aPrefId);
 						if (cardbookRepository.cardbookServerSyncCompareWithCacheDone[aPrefId] != 0) {
 							if (cardbookRepository.cardbookServerSyncCompareWithCacheDone[aPrefId] == cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aPrefId]) {
 								cardbookRepository.cardbookServerSyncCompareWithCacheDone[aPrefId] = 0;
@@ -2027,7 +2027,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							var response = cardbookSynchronization.getResponse(aPrefId, aPrefName) + cardbookSynchronization.getDone(aPrefId, aPrefName);
 							var myPrefIdType = cardbookPreferences.getType(aPrefId);
 							if (cardbookUtils.isMyAccountRemote(myPrefIdType)) {
-								wdw_cardbooklog.fetchSyncActivity(aPrefId, cardbookRepository.cardbookServerSyncDone[aPrefId], cardbookRepository.cardbookServerSyncTotal[aPrefId]);
+								cardbookActions.fetchSyncActivity(aPrefId, cardbookRepository.cardbookServerSyncDone[aPrefId], cardbookRepository.cardbookServerSyncTotal[aPrefId]);
 							}
 							if (request == response) {
 								cardbookSynchronization.finishSync(aPrefId, aPrefName, myPrefIdType);
@@ -2082,7 +2082,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.lTimerDirAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lTimerDir = cardbookRepository.lTimerDirAll[aPrefId];
 			lTimerDir.initWithCallback({ notify: function(lTimerDir) {
-						cardbookUtils.notifyObservers("cardbook.syncRunning", "syncaccountid:" + aPrefId);
+						cardbookUtils.notifyObservers("syncRunning", aPrefId);
 						if (cardbookRepository.cardbookServerSyncHandleRemainingDone[aPrefId] == cardbookRepository.cardbookServerSyncHandleRemainingTotal[aPrefId]) {
 							var request = cardbookSynchronization.getRequest(aPrefId, aPrefName) + cardbookSynchronization.getTotal(aPrefId, aPrefName);
 							var response = cardbookSynchronization.getResponse(aPrefId, aPrefName) + cardbookSynchronization.getDone(aPrefId, aPrefName);
@@ -2107,7 +2107,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.lTimerLoadCacheAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lTimerLoadCache = cardbookRepository.lTimerLoadCacheAll[aPrefId];
 			lTimerLoadCache.initWithCallback({ notify: function(lTimerLoadCache) {
-					cardbookUtils.notifyObservers("cardbook.syncRunning", "syncaccountid:" + aPrefId);
+					cardbookUtils.notifyObservers("syncRunning", aPrefId);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncEmptyCache : ", cardbookRepository.cardbookServerSyncEmptyCache[aPrefId]);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncLoadCacheDone : ", cardbookRepository.cardbookServerSyncLoadCacheDone[aPrefId]);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncLoadCacheTotal : ", cardbookRepository.cardbookServerSyncLoadCacheTotal[aPrefId]);
@@ -2139,7 +2139,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.lTimerImportAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lTimerImport = cardbookRepository.lTimerImportAll[aPrefId];
 			lTimerImport.initWithCallback({ notify: function(lTimerImport) {
-						cardbookUtils.notifyObservers("cardbook.syncRunning", "syncaccountid:" + aPrefId);
+						cardbookUtils.notifyObservers("syncRunning", aPrefId);
 						var request = cardbookSynchronization.getRequest(aPrefId, aPrefName) + cardbookSynchronization.getTotal(aPrefId, aPrefName);
 						var response = cardbookSynchronization.getResponse(aPrefId, aPrefName) + cardbookSynchronization.getDone(aPrefId, aPrefName);
 						if (request == response) {
@@ -2159,7 +2159,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.lComplexSearchAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lComplexSearch = cardbookRepository.lComplexSearchAll[aPrefId];
 			lComplexSearch.initWithCallback({ notify: function(lComplexSearch) {
-						cardbookUtils.notifyObservers("cardbook.syncRunning", "syncaccountid:" + aPrefId);
+						cardbookUtils.notifyObservers("syncRunning", aPrefId);
 						var request = cardbookSynchronization.getRequest(aPrefId, aPrefName);
 						var response = cardbookSynchronization.getResponse(aPrefId, aPrefName);
 						if (request == response) {
@@ -2167,9 +2167,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							var total = cardbookSynchronization.getRequest() + cardbookSynchronization.getResponse();
 							if (total === 0) {
 								if (aMode == "INITIAL") {
-									cardbookUtils.notifyObservers("cardbook.complexSearchInitLoaded");
+									cardbookUtils.notifyObservers("complexSearchInitLoaded");
 								} else {
-									cardbookUtils.notifyObservers("cardbook.complexSearchLoaded", "accountid:" + aPrefId);
+									cardbookUtils.notifyObservers("complexSearchLoaded", aPrefId);
 								}
 							}
 							lComplexSearch.cancel();
@@ -2195,7 +2195,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				cardbookComplexSearch.loadComplexSearchAccount(result[i], false, myMode);
 			}
 			if (result.length == 0) {
-				cardbookUtils.notifyObservers("cardbook.complexSearchInitLoaded");
+				cardbookUtils.notifyObservers("complexSearchInitLoaded");
 			}
 		},
 
@@ -2208,7 +2208,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				cardbookSynchronization.loadAccount(result[i], initialSync, true, myMode);
 			}
 			cardbookSynchronization.setPeriodicSyncs();
-			cardbookUtils.notifyObservers("cardbook.accountsLoaded");
+			cardbookUtils.notifyObservers("accountsLoaded");
 		},
 
 		loadAccount: function (aDirPrefId, aSync, aAddAccount, aMode) {
@@ -2261,7 +2261,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
-		loadFile: function (aFile, aTarget, aMode, aImportMode, aSource) {
+		loadFile: function (aFile, aTarget, aMode, aImportMode, aActionId) {
 			var myDirPrefId = cardbookUtils.getAccountId(aTarget);
 
 			var params = {};
@@ -2276,7 +2276,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			params["aPrefIdUrl"] = cardbookPreferences.getUrl(myDirPrefId);
 			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(myDirPrefId);
 			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId);
-			params["aSource"] = aSource;
+			if (aActionId != null && aActionId !== undefined && aActionId != "") {
+				params["aActionId"] = aActionId;
+				cardbookRepository.currentAction[aActionId].total++;
+			}
 			cardbookSynchronization.getFileDataAsync(aFile.path, cardbookSynchronization.loadFileAsync, params);
 		},
 				
@@ -2326,15 +2329,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 											}
 										} else {
 											var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
-											// performance reason
-											// update the UI only at the end
-											if (i == fileContentArrayLength - 1) {
-												cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
-																					"", aParams.aPrefIdType, aParams.aSource);
-											} else {
-												cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
-																					"", aParams.aPrefIdType);
-											}
+											cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+																					"", aParams.aPrefIdType, aParams.aActionId);
 										}
 										cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;
 									}
@@ -2368,6 +2364,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookUtils.formatStringForOutput("fileEmpty", [aParams.aFile.path]);
 				}
 				cardbookRepository.cardbookFileResponse[aParams.aPrefId]++;
+				if (aParams.aActionId != null && aParams.aActionId !== undefined && aParams.aActionId != "") {
+					cardbookRepository.currentAction[aParams.aActionId].done++;
+				}
 			}
 			catch (e) {
 				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.loadFileAsync error : " + e, "Error");
@@ -2375,13 +2374,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
-		loadCSVFile: function (aFile, aTarget, aMode, aSource) {
+		loadCSVFile: function (aFile, aTarget, aMode, aImportMode, aActionId) {
 			var myDirPrefId = cardbookUtils.getAccountId(aTarget);
 				
 			var params = {};
 			params["showError"] = true;
 			params["aFile"] = aFile;
 			params["aTarget"] = aTarget;
+			params["aImportMode"] = aImportMode;
 			params["aMode"] = aMode;
 			params["aPrefId"] = myDirPrefId;
 			params["aPrefIdType"] = cardbookPreferences.getType(myDirPrefId);
@@ -2389,7 +2389,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			params["aPrefIdUrl"] = cardbookPreferences.getUrl(myDirPrefId);
 			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(myDirPrefId);
 			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId);
-			params["aSource"] = aSource;
+			if (aActionId != null && aActionId !== undefined && aActionId != "") {
+				params["aActionId"] = aActionId;
+				cardbookRepository.currentAction[aActionId].total++;
+			}
 			cardbookSynchronization.getFileDataAsync(aFile.path, cardbookSynchronization.loadCSVFileAsync, params);
 		},
 
@@ -2405,7 +2408,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						var myHeader = fileContentArray[0];
 					}
 					
-					var myArgs = {template: [], headers: myHeader, includePref: false, lineHeader: true, columnSeparator: myDelimiter, mode: "import", action: ""};
+					var myArgs = {template: [], headers: myHeader, includePref: false, lineHeader: true, columnSeparator: myDelimiter, mode: "import",
+									filename: aParams.aFile.leafName, action: ""};
 					var myWindow = window.openDialog("chrome://cardbook/content/csvTranslator/wdw_csvTranslator.xul", "", cardbookRepository.modalWindowParams, myArgs);
 					if (myArgs.action == "SAVE") {
 						var result = cardbookUtils.CSVToArray(aContent, myArgs.columnSeparator);
@@ -2447,15 +2451,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								continue;
 							}
 							var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
-							// performance reason
-							// update the UI only at the end
-							if (i == fileContentArrayLength - 1) {
-								cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
-																		"", aParams.aPrefIdType, aParams.aSource);
-							} else {
-								cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
-																		"", aParams.aPrefIdType);
-							}
+							cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+																	"", aParams.aPrefIdType, aParams.aActionId);
 							myCard = null;
 							cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;
 						}
@@ -2467,6 +2464,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookUtils.formatStringForOutput("fileEmpty", [aParams.aFile.path]);
 				}
 				cardbookRepository.cardbookFileResponse[aParams.aPrefId]++;
+				if (aParams.aActionId != null && aParams.aActionId !== undefined && aParams.aActionId != "") {
+					cardbookRepository.currentAction[aParams.aActionId].done++;
+				}
 			}
 			catch (e) {
 				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.loadCSVFileAsync error : " + e, "Error");
@@ -2474,13 +2474,12 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
-		importCard: function (aCard, aTarget, aAskUser, aTargetVersion, aDateFormatSource, aDateFormatTarget, aABTypeSource, aABTypeTarget, aSource) {
+		importCard: function (aCard, aTarget, aAskUser, aTargetVersion, aDateFormatSource, aDateFormatTarget, aABTypeSource, aABTypeTarget, aActionId) {
 			try {
 				var myTargetPrefId = cardbookUtils.getAccountId(aTarget);
 				var myTargetPrefIdName = cardbookPreferences.getName(myTargetPrefId);
 
 				var aNewCard = new cardbookCardParser();
-				var myNullCard = new cardbookCardParser();
 				cardbookUtils.cloneCard(aCard, aNewCard);
 				aNewCard.dirPrefId = myTargetPrefId;
 
@@ -2506,7 +2505,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookRepository.importConflictChoice = askUserResult.result;
 					cardbookRepository.importConflictChoicePersist = askUserResult.resultConfirm;
 					if (cardbookRepository.importConflictChoicePersist) {
-						cardbookUtils.notifyObservers("cardbook.importConflictChoicePersist");
+						cardbookUtils.notifyObservers("importConflictChoicePersist");
 					}
 				}
 				switch (cardbookRepository.importConflictChoice) {
@@ -2517,22 +2516,24 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						aNewCard.cardurl = "";
 						aNewCard.fn = aNewCard.fn + " " + cardbookRepository.strBundle.GetStringFromName("fnDuplicatedMessage");
 						cardbookUtils.setCardUUID(aNewCard);
-						cardbookRepository.saveCard(myNullCard, aNewCard, aSource);
+						cardbookRepository.saveCard({}, aNewCard, aActionId, true);
 						break;
 					case "write":
-						cardbookRepository.saveCard(myNullCard, aNewCard, aSource);
+						cardbookRepository.saveCard({}, aNewCard, aActionId, true);
 						break;
 					case "overwrite":
 						if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 							var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
-							cardbookRepository.deleteCard(myTargetCard);
+							cardbookRepository.currentAction[aActionId].total++;
+							cardbookRepository.deleteCards([myTargetCard], aActionId);
 						}
-						cardbookRepository.saveCard(myNullCard, aNewCard, aSource);
+						cardbookRepository.saveCard({}, aNewCard, aActionId, true);
 						break;
 					case "update":
 						if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 							var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
-							cardbookRepository.saveCard(myTargetCard, aNewCard, aSource);
+							cardbookRepository.currentAction[aActionId].total++;
+							cardbookRepository.saveCard(myTargetCard, aNewCard, aActionId, true);
 						}
 						break;
 					case "merge":
@@ -2540,14 +2541,11 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						var myArgs = {cardsIn: [myTargetCard, aNewCard], cardsOut: [], hideCreate: false, action: ""};
 						var myWindow = window.openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
 						if (myArgs.action == "CREATE") {
-							var myNullCard = new cardbookCardParser();
-							cardbookRepository.saveCard(myNullCard, myArgs.cardsOut[0], "cardbook.cardAddedDirect");
-							cardbookRepository.reWriteFiles([myArgs.cardsOut[0].dirPrefId]);
+							cardbookRepository.saveCard({}, myArgs.cardsOut[0], aActionId, true);
 						} else if (myArgs.action == "CREATEANDREPLACE") {
-							var myNullCard = new cardbookCardParser();
-							cardbookRepository.saveCard(myNullCard, myArgs.cardsOut[0], "cardbook.cardAddedDirect");
-							cardbookRepository.deleteCards(myArgs.cardsIn, "cardbook.cardRemovedDirect");
-							cardbookRepository.reWriteFiles([myArgs.cardsOut[0].dirPrefId]);
+							cardbookRepository.currentAction[aActionId].total = cardbookRepository.currentAction[aActionId].total + myArgs.cardsIn.length;
+							cardbookRepository.deleteCards(myArgs.cardsIn, aActionId);
+							cardbookRepository.saveCard({}, myArgs.cardsOut[0], aActionId, true);
 						}
 						break;
 				}
@@ -2557,7 +2555,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					if (myCategory && myCategory != cardbookRepository.cardbookUncategorizedCards) {
 						cardbookUtils.formatStringForOutput("cardAddedToCategory", [myTargetPrefIdName, aNewCard.fn, myCategory]);
 					} else if (myCategory && myCategory == cardbookRepository.cardbookUncategorizedCards) {
-						cardbookUtils.formatStringForOutput("cardRemovedFromAllCategory", [myTargetPrefIdName, aNewCard.fn]);
+						cardbookUtils.formatStringForOutput("cardDeletedFromAllCategory", [myTargetPrefIdName, aNewCard.fn]);
 					}
 				}
 			}
@@ -2569,7 +2567,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		writeCardsToCSVFile: function (aFileName, aFileLeafName, aListofCard) {
 			try {
 				var output = "";
-				var myArgs = {template: [], mode: "export", includePref: false, lineHeader: true, columnSeparator: ";", action: ""};
+				var myArgs = {template: [], mode: "export", includePref: false, lineHeader: true, columnSeparator: ";",
+								filename: aFileLeafName, action: ""};
 				var myWindow = window.openDialog("chrome://cardbook/content/csvTranslator/wdw_csvTranslator.xul", "", cardbookRepository.modalWindowParams, myArgs);
 				if (myArgs.action == "SAVE") {
 					var k = 0;

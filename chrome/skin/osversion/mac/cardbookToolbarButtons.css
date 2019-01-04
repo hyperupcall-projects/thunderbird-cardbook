@@ -17,6 +17,12 @@
 	#cardbookToolbarPrintButton {
 		list-style-image: url("chrome://messenger/skin/icons/mail-toolbar-osxlion.svg#print");
 	}
+	#cardbookToolbarBackButton {
+		list-style-image: url("chrome://messenger/skin/icons/mail-toolbar-osxlion.svg#goback");
+	}
+	#cardbookToolbarForwardButton {
+		list-style-image: url("chrome://messenger/skin/icons/mail-toolbar-osxlion.svg#goforward");
+	}
 	#cardbookToolbarComplexSearch {
 		list-style-image: url("chrome://messenger/skin/icons/mail-toolbar-osxlion.svg#filter");
 	}
@@ -53,6 +59,12 @@
 	#cardbookToolbarPrintButton {
 		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#print-flat");
 	}
+	#cardbookToolbarBackButton {
+		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goback-flat");
+	}
+	#cardbookToolbarForwardButton {
+		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goforward-flat");
+	}
 	#cardbookToolbarComplexSearch {
 		list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#filter-flat");
 	}
@@ -87,6 +99,12 @@ toolbar[brighttext] #cardbookToolbarConfigurationButton {
 }
 toolbar[brighttext] #cardbookToolbarPrintButton {
 	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#print-inverted");
+}
+toolbar[brighttext] #cardbookToolbarBackButton {
+	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goback-inverted");
+}
+toolbar[brighttext] #cardbookToolbarForwardButton {
+	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#goforward-inverted");
 }
 toolbar[brighttext] #cardbookToolbarComplexSearch {
 	list-style-image: url("chrome://cardbook/skin/cardbook-toolbar.svg#filter-inverted");

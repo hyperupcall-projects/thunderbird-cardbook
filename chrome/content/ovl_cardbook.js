@@ -90,6 +90,8 @@ if ("undefined" == typeof(cardbookTabType)) {
 						case "cmd_find":
 						case "cmd_findAgain":
 						case "cmd_showQuickFilterBar":
+						case "cmd_undo":
+						case "cmd_redo":
 							return true;
 						default:
 							return false;
@@ -112,6 +114,8 @@ if ("undefined" == typeof(cardbookTabType)) {
 						case "cmd_find":
 						case "cmd_findAgain":
 						case "cmd_showQuickFilterBar":
+						case "cmd_undo":
+						case "cmd_redo":
 							return true;
 						default:
 							return false;
@@ -153,6 +157,12 @@ if ("undefined" == typeof(cardbookTabType)) {
 						case "cmd_findAgain":
 						case "cmd_showQuickFilterBar":
 							wdw_cardbook.findKey();
+							break;
+						case "cmd_undo":
+							cardbookActions.undo();
+							break;
+						case "cmd_redo":
+							cardbookActions.redo();
 							break;
 					}
 				},

@@ -52,7 +52,7 @@
 					iconsize="small" defaulticonsize="small" lockiconsize="true"
 					context="cardbook-toolbar-context"
 					defaultset="accountsOrCatsTreeToolbaritem"
-					collapsed="true"/>
+					collapsed="false"/>
 				<tree id="accountsOrCatsTree"
 					class="cardbookTreeClass cardbookAccountTreeClass"
 					seltype="single"

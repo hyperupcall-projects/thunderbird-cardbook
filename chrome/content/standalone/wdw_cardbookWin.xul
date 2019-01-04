@@ -31,10 +31,12 @@
         height="550" width="710">
 
 	<script src="chrome://cardbook/content/layout/ovl_cardbookLayout.js"/>
+	<script src="chrome://cardbook/content/cardbookActions.js"/>
 	<script src="chrome://cardbook/content/wdw_cardbook.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserver.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookWindowObserver.js"/>
@@ -50,7 +52,6 @@
 	<script src="chrome://cardbook/content/complexSearch/cardbookComplexSearch.js"/>
 	<script src="chrome://cardbook/content/mailContact/ovl_cardbookFindEmails.js"/>
 	<script src="chrome://cardbook/content/mailContact/ovl_cardbookFindEvents.js"/>
-
 	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
 	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/standalone/wdw_cardbookWin.js"/>
@@ -67,6 +68,8 @@
 		<command id="cmd_paste" oncommand="wdw_cardbook.pasteKey();"/>
 		<command id="cmd_selectAll" oncommand="wdw_cardbook.selectAllKey();"/>
 		<command id="cmd_printpreview" oncommand="wdw_cardbook.print();"/>
+		<command id="cmd_undo1" oncommand="cardbookActions.undo();"/>
+		<command id="cmd_redo1" oncommand="cardbookActions.redo();"/>
 		<command id="cmd_find" oncommand="wdw_cardbook.findKey();"/>
 		<command id="cmd_delete" oncommand="wdw_cardbook.deleteKey();"/>
 	</commandset>
@@ -79,6 +82,8 @@
 		<key id="key_paste" key="V" observes="cmd_paste" modifiers="accel"/>
 		<key id="key_selectAll" key="A" observes="cmd_selectAll" modifiers="accel"/>
 		<key id="key_printpreview" key="P" observes="cmd_printpreview" modifiers="accel"/>
+		<key id="key_undo1" key="Z" observes="cmd_undo1" modifiers="accel"/>
+		<key id="key_redo1" key="Y" observes="cmd_redo1" modifiers="accel"/>
 		<key id="key_find" key="F" observes="cmd_find" modifiers="accel"/>
 		<key id="key_findAgain" keycode="VK_F3" observes="cmd_find"/>
 		<key id="key_delete" keycode="VK_DELETE" observes="cmd_delete"/>
@@ -95,8 +100,13 @@
 				<toolbaritem id="menubar-items" align="center">
 					<menubar id="main-menubar" style="border:0px;padding:0px;margin:0px;-moz-appearance:none">
 						<menu id="menu_Edit">
-							<menupopup id="menu_EditPopup">
+							<menupopup id="menu_EditPopup" onpopupshowing="cardbookActions.setUndoAndRedoMenuAndButton();">
+								<menuitem id="menu_undo1" command="cmd_undo1"/>
+								<menuitem id="menu_redo1" command="cmd_redo1"/>
+								<menuseparator/>
 								<menuitem id="menu_find" label="&findMenu.label;" accesskey="&findMenu.accesskey;" command="cmd_find"/>
+								<!-- <menuseparator/> -->
+								<!-- <menuitem id="appmenu_devtoolsToolbox" label="Developer Toolbox" oncommand="BrowserToolboxProcess.init();"/> -->
 							</menupopup>
 						</menu>
 						<menu id="menu_View">

@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "選択した連絡先を削除">
 <!ENTITY cardbookToolbarPrintButtonLabel "印刷プレビュー">
 <!ENTITY cardbookToolbarPrintButtonTooltip "選択の印刷プレビュー">
+<!ENTITY cardbookToolbarBackButtonLabel "元に戻す">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "やり直し">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "連絡先メニュー">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "連絡先メニュー">
 <!ENTITY cardbookToolbarSearchBoxLabel "連絡先を検索">
@@ -84,11 +88,11 @@
 <!ENTITY soundURILabel "音">
 <!ENTITY prodidLabel "製品身元">
 <!ENTITY sortstringLabel "ソート文字列">
-<!ENTITY uidLabel "連絡先身元">
+<!ENTITY uidLabel "連絡先ID">
 <!ENTITY versionLabel "バージョン">
 <!ENTITY tzLabel "タイムゾーン">
 
-<!ENTITY dirPrefIdLabel "ディレクトリ嗜好体元">
+<!ENTITY dirPrefIdLabel "アドレス帳ID">
 <!ENTITY cardurlLabel "カードのユニフォームリソースロケータ「URL」">
 <!ENTITY cacheuriLabel "キャッシュユニフォームリソース識別子「URI」">
 <!ENTITY revLabel "最終更新">

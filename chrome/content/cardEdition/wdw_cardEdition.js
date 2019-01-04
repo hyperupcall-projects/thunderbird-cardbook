@@ -1370,7 +1370,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				wdw_cardEdition.workingCard = null;
 				wdw_cardEdition.updateFormFields();
 				if (window.arguments[0].editionCallback) {
-					window.arguments[0].editionCallback(window.arguments[0].cardIn, window.arguments[0].cardOut, window.arguments[0].editionSource);
+					window.arguments[0].editionCallback(window.arguments[0].cardIn, window.arguments[0].cardOut, window.arguments[0].editionMode);
 				}
 				cardBookEditionPrefObserver.unregister();
 				wdw_cardEdition.closeWindow();

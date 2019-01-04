@@ -19,6 +19,8 @@
 	
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
+	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
+	<script src="chrome://cardbook/content/cardbookActions.js"/>
 	<script src="chrome://cardbook/content/cardbookDates.js"/>
 	<script src="chrome://cardbook/content/addressbooksconfiguration/wdw_addressbooksEdit.js"/>
 	<!-- // for converting old types -->
@@ -108,10 +110,6 @@
 								<row align="center">
 									<label value="&urnuuidLabel;" accesskey="&urnuuidAccesskey;" control="urnuuidCheckBox" class="header"/>
 									<checkbox id="urnuuidCheckBox" disabled="true"/>
-								</row>
-								<!-- button to enable the contact migration from previously defined custom types -->
-								<row align="center">
-									<button id="convertOldCustomTypesButton" label="Convert old custom types" oncommand="wdw_addressbooksEdit.convertOldCustomTypes();"/>
 								</row>
 							</rows>
 						</grid>

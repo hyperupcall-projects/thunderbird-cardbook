@@ -23,6 +23,32 @@ if ("undefined" == typeof(cardBookObserver)) {
 				case "cardbook.complexSearchInitLoaded":
 					cardbookSynchronization.loadAccounts();
 					break;
+				case "cardbook.cardCreated":
+				case "cardbook.cardModified":
+				case "cardbook.cardsDeleted":
+				case "cardbook.cardsDragged":
+				case "cardbook.cardsMerged":
+				case "cardbook.cardsImportedFromDir":
+				case "cardbook.cardsImportedFromFile":
+				case "cardbook.cardsPasted":
+				case "cardbook.categoryConvertedToList":
+				case "cardbook.categoryCreated":
+				case "cardbook.categoryDeleted":
+				case "cardbook.categoryRenamed":
+				case "cardbook.categorySelected":
+				case "cardbook.categoryUnselected":
+				case "cardbook.displayNameGenerated":
+				case "cardbook.emailCollectedByFilter":
+				case "cardbook.emailDeletedByFilter":
+				case "cardbook.listConvertedToCategory":
+				case "cardbook.outgoingEmailCollected":
+				case "cardbook.redoActionDone":
+				case "cardbook.undoActionDone":
+					// for the yellow star
+					if (!("undefined" == typeof(ReloadMessage))) {
+						ReloadMessage();
+					}
+					break;
 			}
 		}
 	};

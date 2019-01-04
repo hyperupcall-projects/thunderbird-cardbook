@@ -17,7 +17,7 @@ if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
 		newInCardBook: function() {
 			try {
 				var myNewCard = new cardbookCardParser();
-				cardbookUtils.openEditionWindow(myNewCard, "CreateContact", "cardbook.cardAddedIndirect");
+				cardbookUtils.openEditionWindow(myNewCard, "CreateContact");
 			}
 			catch (e) {
 				var errorTitle = "newInCardBook";

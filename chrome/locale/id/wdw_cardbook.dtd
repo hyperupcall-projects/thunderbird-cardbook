@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "hapus kontak yang dipilih">
 <!ENTITY cardbookToolbarPrintButtonLabel "Pratinjau Cetak">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Pratinjau Cetak Seleksi">
+<!ENTITY cardbookToolbarBackButtonLabel "Batal">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Ulangi">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menu Kontak">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menu Kontak">
 <!ENTITY cardbookToolbarSearchBoxLabel "Pencarian Kontak">

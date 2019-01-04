@@ -36,14 +36,17 @@ if ("undefined" == typeof(ovl_filters)) {
 				var myCategory = "";
 			}
 			let count = aMsgHdrs.length;
+			var myTopic = "emailCollectedByFilter";
+			var myActionId = cardbookActions.startAction(myTopic);
 			for (var i = 0; i < count; i++) {
 				let hdr = aMsgHdrs.queryElementAt(i, Components.interfaces.nsIMsgDBHdr);
 				var addresses = {}, names = {}, fullAddresses = {};
 				MailServices.headerParser.parseHeadersWithArray(hdr[aField], addresses, names, fullAddresses);
 				for (var j = 0; j < addresses.value.length; j++) {
-					cardbookRepository.addCardFromDisplayAndEmail(aActionValue, names.value[j], addresses.value[j], myCategory);
+					cardbookRepository.addCardFromDisplayAndEmail(aActionValue, names.value[j], addresses.value[j], myCategory, myActionId);
 				}
 			}
+			cardbookActions.endAction(myActionId);
 		},
 
 		_removeEmails: function(aMsgHdrs, aActionValue, aField) {
@@ -56,6 +59,8 @@ if ("undefined" == typeof(ovl_filters)) {
 				var myCategory = "";
 			}
 			let count = aMsgHdrs.length;
+			var myTopic = "emailDeletedByFilter";
+			var myActionId = cardbookActions.startAction(myTopic);
 			for (var i = 0; i < count; i++) {
 				let hdr = aMsgHdrs.queryElementAt(i, Components.interfaces.nsIMsgDBHdr);
 				var addresses = {}, names = {}, fullAddresses = {};
@@ -66,16 +71,25 @@ if ("undefined" == typeof(ovl_filters)) {
 						if (cardbookRepository.cardbookCardEmails[aActionValue][myEmail]) {
 							for (let k = 0; k < cardbookRepository.cardbookCardEmails[aActionValue][myEmail].length; k++) {
 								var myCard = cardbookRepository.cardbookCardEmails[aActionValue][myEmail][k];
-								if (myCategory != "" && myCard.categories.includes(myCategory)) {
-									cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
+								if (myCategory != "") {
+									if (myCategory == cardbookRepository.cardbookUncategorizedCards) {
+										if (myCard.categories == "") {
+											cardbookRepository.asyncDeleteCards([myCard], myActionId);
+										}
+									} else {
+										if (myCard.categories.includes(myCategory)) {
+											cardbookRepository.asyncDeleteCards([myCard], myActionId);
+										}
+									}
 								} else if (myCategory == "") {
-									cardbookRepository.deleteCards([myCard], "cardbook.cardRemovedIndirect");
+									cardbookRepository.asyncDeleteCards([myCard], myActionId);
 								}
 							}
 						}
 					}
 				}
 			}
+			cardbookActions.endAction(myActionId);
 		},
 
 		_matchEmails: function(aMsgHdrEmails, aSearchValue, aSearchOp) {
