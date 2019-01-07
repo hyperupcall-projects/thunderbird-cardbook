@@ -2532,7 +2532,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					case "update":
 						if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 							var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
-							cardbookRepository.currentAction[aActionId].total++;
 							cardbookRepository.saveCard(myTargetCard, aNewCard, aActionId, true);
 						}
 						break;

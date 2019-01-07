@@ -219,7 +219,6 @@ if ("undefined" == typeof(cardbookActions)) {
 					if (myAction.actionCode != "undoActionDone" && myAction.actionCode != "redoActionDone") {
 						cardbookActions.addUndoCardsAction(myAction.actionCode, myAction.message, myAction.oldCards, myAction.newCards);
 					}
-					myAction.refresh
 					if (myAction.refresh != "") {
 						cardbookUtils.notifyObservers(myAction.actionCode, "force::" + myAction.refresh);
 					} else {

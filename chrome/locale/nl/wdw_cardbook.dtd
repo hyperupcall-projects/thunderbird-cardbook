@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Afdrukvoorbeeld">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Selectie afdrukken">
 <!ENTITY cardbookToolbarBackButtonLabel "Ongedaan maken">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarBackButtonTooltip "Eén actie herstellen">
 <!ENTITY cardbookToolbarForwardButtonLabel "Opnieuw uitvoeren">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Eén actie re-herstellen">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "CardBook menu">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "CardBook menu">
 <!ENTITY cardbookToolbarSearchBoxLabel "Contactpersonen zoeken">
