@@ -39,7 +39,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 
 		get enabled() {
-			return cardbookPreferences.getBoolPref('extensions.cardbook.localDataEncryption.enabled', true);
+			return cardbookPreferences.getBoolPref('extensions.cardbook.localDataEncryption.enabled', false);
 		},
 
 		get crypto() {
