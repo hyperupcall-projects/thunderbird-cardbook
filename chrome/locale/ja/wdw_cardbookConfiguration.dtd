@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "X">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "フィールド設定">
 <!ENTITY usePreferenceValueLabel "優先度値を使用する〈仮想カード「vCard」4.0のみ〉">
 <!ENTITY usePreferenceValueAccesskey "P">

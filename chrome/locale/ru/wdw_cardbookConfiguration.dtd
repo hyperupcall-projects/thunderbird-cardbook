@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "д">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Поле ПРИОРитет">
 <!ENTITY usePreferenceValueLabel "Использовать предпочитаемое значение (только для vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "п">
