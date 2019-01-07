@@ -36,6 +36,7 @@
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
 	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserver.js"/>
@@ -52,8 +53,6 @@
 	<script src="chrome://cardbook/content/complexSearch/cardbookComplexSearch.js"/>
 	<script src="chrome://cardbook/content/mailContact/ovl_cardbookFindEmails.js"/>
 	<script src="chrome://cardbook/content/mailContact/ovl_cardbookFindEvents.js"/>
-	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
-	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/standalone/wdw_cardbookWin.js"/>
 	<script src="chrome://cardbook/content/standalone/ovl_winTaskBar.js"/>
 	<script src="chrome://cardbook/content/ovl_init.js"/>
