@@ -136,15 +136,20 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		decrypt: async function (aEncrypted) {
 			var key = await this.getStoredKey();
 			if (!key) throw new Error('failed to get secret key for decryption');
-			return this.crypto.subtle.decrypt(
-				{
-					name:    'AES-CTR',
-					counter: new Uint8Array(16),
-					length:  128
-				},
-				key,
-				aEncrypted
-			);
+			try {
+				return this.crypto.subtle.decrypt(
+					{
+						name:    'AES-CTR',
+						counter: new Uint8Array(16),
+						length:  128
+					},
+					key,
+					aEncrypted
+				);
+			}
+			catch(e) {
+				throw new Error('mismatched secret key');
+			}
 		}
 
 	};
