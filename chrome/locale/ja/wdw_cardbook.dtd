@@ -33,8 +33,8 @@
 <!ENTITY cardbookToolbarSyncButtonTooltip "すべてのリモートアドレス帳を同期">
 <!ENTITY cardbookToolbarWriteButtonLabel "作成">
 <!ENTITY cardbookToolbarWriteButtonTooltip "新しいメッセージを作成します">
-<!ENTITY cardbookToolbarChatButtonLabel "チャットを開始">
-<!ENTITY cardbookToolbarChatButtonTooltip "インスタントメッセージまたはチャットのメッセージを送信します">
+<!ENTITY cardbookToolbarChatButtonLabel "会話を開始">
+<!ENTITY cardbookToolbarChatButtonTooltip "インスタントメッセージまたは会話のメッセージを送信します">
 <!ENTITY cardbookToolbarConfigurationButtonLabel "設定">
 <!ENTITY cardbookToolbarConfigurationButtonTooltip "CardBookの設定">
 <!ENTITY cardbookToolbarAddContactButtonLabel "新しい連絡先">
@@ -64,12 +64,12 @@
 
 <!ENTITY generalTabLabel "一般">
 <!ENTITY mailPopularityTabLabel "メールの送信頻度">
-<!ENTITY technicalTabLabel "詳細">
+<!ENTITY technicalTabLabel "技術情報">
 <!ENTITY vCardTabLabel "vCard">
 
 <!ENTITY categoriesGroupboxLabel "カテゴリー">
 <!ENTITY noteTabLabel "メモ">
-<!ENTITY advancedTabLabel "詳練">
+<!ENTITY advancedTabLabel "詳細">
 
 <!ENTITY miscGroupboxLabel "雑多">
 <!ENTITY othersGroupboxLabel "その他">
@@ -144,4 +144,4 @@
 <!ENTITY syncAccountFromAccountsOrCatsLabel "アドレス帳を同期">
 <!ENTITY removeAccountFromAccountsOrCatsLabel "アドレス帳を削除">
 
-<!ENTITY IMPPMenuLabel "チャットを開始">
+<!ENTITY IMPPMenuLabel "会話を開始">

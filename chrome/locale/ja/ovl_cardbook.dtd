@@ -20,7 +20,7 @@
 <!ENTITY editInCardBookMenuAccesskey "E">
 <!ENTITY deleteInCardBookMenuLabel "CardBookの連絡先を削除">
 <!ENTITY deleteInCardBookMenuAccesskey "D">
-<!ENTITY IMPPMenuLabel "チャットを開始">
+<!ENTITY IMPPMenuLabel "会話を開始">
 <!ENTITY IMPPMenuAccesskey "O">
 <!ENTITY findAllEmailsFromContactMessengerLabel "この連絡先に関連する電子メールを検索">
 <!ENTITY findAllEmailsFromContactMessengerAccesskey "C">
