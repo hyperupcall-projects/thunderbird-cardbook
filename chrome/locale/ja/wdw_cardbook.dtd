@@ -1,4 +1,4 @@
-<!ENTITY wdw_cardbookWindowLabel "CardBook">
+<!ENTITY wdw_cardbookWindowLabel "連絡先">
 
 <!ENTITY enableAccountsTooltip "アドレス帳の検索と同期を有効または無効にします。">
 <!ENTITY colorAccountsTooltip "アドレス帳の検索結果を色分けします（検索が複数のアドレス帳にまたがる場合に使用）。">
@@ -63,7 +63,7 @@
 <!ENTITY cardbookToolbarABMenuTooltip "どのアドレス帳を表示するかを選択します">
 
 <!ENTITY generalTabLabel "一般">
-<!ENTITY mailPopularityTabLabel "メールの人気">
+<!ENTITY mailPopularityTabLabel "メールの送信頻度">
 <!ENTITY technicalTabLabel "詳細">
 <!ENTITY vCardTabLabel "vCard">
 
