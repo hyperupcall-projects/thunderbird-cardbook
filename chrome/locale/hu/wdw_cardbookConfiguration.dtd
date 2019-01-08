@@ -80,9 +80,9 @@
 <!ENTITY advancedTabLabel "Speciális">
 <!ENTITY advancedTabAccesskey "S">
 <!ENTITY localizeEditingGroupboxLabel "Térkép:">
-<!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
-<!ENTITY localizeEngineOpenStreetMapAccesskey "O">
-<!ENTITY localizeEngineGoogleMapsLabel "Google Térkép">
+<!ENTITY localizeEngineOpenStreetMapLabel "Nyitott utcai térkép">
+<!ENTITY localizeEngineOpenStreetMapAccesskey "N">
+<!ENTITY localizeEngineGoogleMapsLabel "Google térkép">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bing Térképek">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
@@ -202,12 +202,12 @@
 <!ENTITY resetListAccesskey "A">
 
 <!ENTITY syncGroupboxLabel "Összehangolás">
-<!ENTITY syncWarn "Összehangolás terjed a módosítások egy távoli szerver és a kiszolgáló módosításokat az Ön számára.">
+<!ENTITY syncWarn "Összehangolás terjed a módosítások egy távoli kiszolgáló és a kiszolgáló módosításokat az Ön számára.">
 <!ENTITY initialSyncLabel "Thunderbird indításkor összehangolási futtatása">
 <!ENTITY initialSyncAccesskey "f">
 <!ENTITY initialSyncDelayLabel "Késlelteti a kezdeti kérelmeket (másodperc)">
 <!ENTITY initialSyncDelayAccesskey "K">
-<!ENTITY solveConflictsLabel "Ha ugyanaz névjegy volt helyi és szerver frissített:">
+<!ENTITY solveConflictsLabel "Ha ugyanaz névjegy volt helyi és kiszolgáló frissített:">
 <!ENTITY solveConflictsLocalLabel "Inkább a helyi módosítás">
 <!ENTITY solveConflictsLocalAccesskey "h">
 <!ENTITY solveConflictsRemoteLabel "Inkább a szerver módosítás">
