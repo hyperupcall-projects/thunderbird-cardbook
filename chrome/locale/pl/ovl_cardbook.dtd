@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "CardBook">
 <!ENTITY cardbookTabButtonTooltip "Przełącz na zakładkę CardBook">
 
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
+
 <!ENTITY newCardBookCardMenuLabel "Wizytówkę CardBook…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">
