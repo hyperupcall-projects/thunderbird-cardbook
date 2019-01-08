@@ -63,14 +63,23 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			}
 		},
 
+		getStoredLogin: function() {
+			try {
+				var foundLogins = Services.logins.findLogins({}, 'cardbook', null, 'Local DB Encryption');
+				if (foundLogins.length > 0) return foundLogins[0];
+			}
+			catch(e) {
+			}
+			return null;
+		},
+
 		getStoredKey: async function() {
 			try {
-				var foundLogins = Services.logins.findLogins({}, 'cardbook', null, 'local-db-encryption');
-				if (foundLogins.length > 0) {
-					var key = foundLogins[0].password;
+				var login = this.getStoredLogin();
+				if (login) {
 					return this.crypto.subtle.importKey(
 						'jwk',
-						JSON.parse(key),
+						JSON.parse(login.password),
 						{ name: 'AES-CTR' },
 						false,
 						['encrypt', 'decrypt']
@@ -85,12 +94,12 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		storeKey: function(key) {
 			var newLogin = Components.classes['@mozilla.org/login-manager/loginInfo;1']
 							.createInstance(Components.interfaces.nsILoginInfo);
-			newLogin.init('cardbook', null, 'local-db-encryption', 'cardbook', key, 'cardbook', 'cardbook');
+			newLogin.init('cardbook', null, 'Local DB Encryption', '', key, '', '');
 			var modified = false;
 			try {
-				var foundLogins = Services.logins.findLogins({}, 'cardbook', null, 'local-db-encryption');
-				if (foundLogins.length > 0) {
-					Services.logins.modifyLogin(foundLogins[0], newLogin);
+				var foundLogin = this.getStoredLogin();
+				if (foundLogin) {
+					Services.logins.modifyLogin(foundLogin, newLogin);
 					modified = true;
 				}
 			}
