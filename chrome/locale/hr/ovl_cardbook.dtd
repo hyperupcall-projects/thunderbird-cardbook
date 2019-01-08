@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "Kontakti">
 <!ENTITY cardbookTabButtonTooltip "Prebaci u CardBook tab">
 
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
+
 <!ENTITY newCardBookCardMenuLabel "CardBook kontakt…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">
