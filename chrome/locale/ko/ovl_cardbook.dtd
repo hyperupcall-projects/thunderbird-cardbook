@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "연락처">
 <!ENTITY cardbookTabButtonTooltip "연락처 탭으로 전환하십시오">
 
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
+
 <!ENTITY newCardBookCardMenuLabel "연락처…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">
