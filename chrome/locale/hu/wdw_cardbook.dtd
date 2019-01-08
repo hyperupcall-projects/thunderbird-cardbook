@@ -53,7 +53,7 @@
 <!ENTITY cardbookToolbarSearchBoxTooltip "Névjegyzék keresése">
 <!ENTITY cardbookToolbarComplexSearchLabel "Mentett keresés">
 <!ENTITY cardbookToolbarComplexSearchTooltip "Több feltételek keresése">
-<!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
+<!ENTITY cardbookToolbarThMenuButtonLabel "Alkalmazásmenü">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "A &brandShortName; menü megjelenítése">
 <!ENTITY cardbookToolbarABMenuLabel "Névjegytár nézet">
 <!ENTITY cardbookToolbarABMenuTooltip "Névjegytár nézet szűrése">
@@ -82,7 +82,7 @@
 <!ENTITY photoURILabel "Fénykép">
 <!ENTITY logoURILabel "Embléma">
 <!ENTITY soundURILabel "Hang">
-<!ENTITY prodidLabel "Prodid">
+<!ENTITY prodidLabel "Termék azonosító">
 <!ENTITY sortstringLabel "String rendezése">
 <!ENTITY uidLabel "UID">
 <!ENTITY versionLabel "Változat">
