@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "Kontaktų">
 <!ENTITY cardbookTabButtonTooltip "Pereiti prie Kontaktų kortelės">
 
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
+
 <!ENTITY newCardBookCardMenuLabel "Kontaktų kontaktas">
 <!ENTITY newCardBookCardMenuAccesskey "K">
 <!ENTITY newCardBookCardMenuKey "N">
