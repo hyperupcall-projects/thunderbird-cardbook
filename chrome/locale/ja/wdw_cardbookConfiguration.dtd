@@ -1,7 +1,7 @@
 <!ENTITY generalTabLabel "一般">
 <!ENTITY CardBookTabLabel "タブ">
 <!ENTITY typesTabLabel "種類">
-<!ENTITY IMPPsTabLabel "会話">
+<!ENTITY IMPPsTabLabel "通話">
 <!ENTITY customFieldsTabLabel "追加情報">
 <!ENTITY listsTabLabel "リスト">
 <!ENTITY syncTabLabel "同期">
@@ -149,9 +149,9 @@
 <!ENTITY resetTypeLabel "デフォルトに戻す">
 <!ENTITY resetTypeAccesskey "R">
 
-<!ENTITY IMPPGroupboxWarn "この設定により、任意のプロトコルを使用したインターネット経由での会話が可能になります。">
-<!ENTITY IMPPGroupboxLabel "インターネット経由での会話">
-<!ENTITY preferIMPPPrefLabel "星印が付いた会話方法を優先する">
+<!ENTITY IMPPGroupboxWarn "この設定により、任意のプロトコルを使用したインターネット経由での通話が可能になります。">
+<!ENTITY IMPPGroupboxLabel "インターネット経由での通話">
+<!ENTITY preferIMPPPrefLabel "星印が付いた通話方法を優先する">
 <!ENTITY preferIMPPPrefAccesskey "P">
 <!ENTITY preferIMPPPrefWarn "どのアドレスにも星印が付けられていない場合、その連絡先のすべてのアドレスに対して接続が提案されます">
 <!ENTITY IMPPCodeLabel "コード">
