@@ -55,10 +55,20 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		init: async function () {
-			var key = cardbookPreferences.getStringPref('extensions.cardbook.localDataEncryption.secretKey', null);
-			if (key) {
-				try {
-					this.key = await this.crypto.subtle.importKey(
+			var key = await this.getStoredKey();
+			if (!key) {
+				var key = await this.generateKey();
+				var exportedKey = await this.crypto.subtle.exportKey('jwk', key);
+				this.storeKey(JSON.stringify(exportedKey));
+			}
+		},
+
+		getStoredKey: async function() {
+			try {
+				var foundLogins = Services.logins.findLogins({}, 'cardbook', null, 'local-db-encryption');
+				if (foundLogins.length > 0) {
+					var key = foundLogins[0].password;
+					return this.crypto.subtle.importKey(
 						'jwk',
 						JSON.parse(key),
 						{ name: 'AES-CTR' },
@@ -66,14 +76,27 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 						['encrypt', 'decrypt']
 					);
 				}
-				catch(e) {
+			}
+			catch(e) {
+			}
+			return null;
+		},
+
+		storeKey: function(key) {
+			var newLogin = Components.classes['@mozilla.org/login-manager/loginInfo;1']
+							.createInstance(Components.interfaces.nsILoginInfo);
+			newLogin.init('cardbook', null, 'local-db-encryption', 'cardbook', key, 'cardbook', 'cardbook');
+			var modified = false;
+			try {
+				var foundLogins = Services.logins.findLogins({}, 'cardbook', null, 'local-db-encryption');
+				if (foundLogins.length > 0) {
+					Services.logins.modifyLogin(foundLogins[0], newLogin);
+					modified = true;
 				}
 			}
-			if (!this.key) {
-				this.key = await this.generateKey();
-				var exportedKey = await this.crypto.subtle.exportKey('jwk', this.key);
-				cardbookPreferences.setStringPref('extensions.cardbook.localDataEncryption.secretKey', JSON.stringify(exportedKey));
+			catch(e) {
 			}
+			if (!modified) Services.logins.addLogin(newLogin);
 		},
 
 		generateKey: async function () {
@@ -88,25 +111,29 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		encrypt: async function (aInput) {
+			var key = await this.getStoredKey();
+			if (!key) throw new Error('failed to get secret key for encryption');
 			return this.crypto.subtle.encrypt(
 				{
 					name:    'AES-CTR',
 					counter: new Uint8Array(16),
 					length:  128
 				},
-				this.key,
+				key,
 				aInput
 			);
 		},
 
 		decrypt: async function (aEncrypted) {
+			var key = await this.getStoredKey();
+			if (!key) throw new Error('failed to get secret key for decryption');
 			return this.crypto.subtle.decrypt(
 				{
 					name:    'AES-CTR',
 					counter: new Uint8Array(16),
 					length:  128
 				},
-				this.key,
+				key,
 				aEncrypted
 			);
 		}
