@@ -20,22 +20,22 @@
 <!ENTITY editInCardBookMenuAccesskey "E">
 <!ENTITY deleteInCardBookMenuLabel "CardBookの連絡先を削除">
 <!ENTITY deleteInCardBookMenuAccesskey "D">
-<!ENTITY IMPPMenuLabel "接続先">
+<!ENTITY IMPPMenuLabel "チャットを開始">
 <!ENTITY IMPPMenuAccesskey "O">
-<!ENTITY findAllEmailsFromContactMessengerLabel "この連絡先に関連する電子メールを検索する">
+<!ENTITY findAllEmailsFromContactMessengerLabel "この連絡先に関連する電子メールを検索">
 <!ENTITY findAllEmailsFromContactMessengerAccesskey "C">
-<!ENTITY findEmailsFromEmailMessengerLabel "このメールアドレスに関連するメールを検索する">
+<!ENTITY findEmailsFromEmailMessengerLabel "このメールアドレスに関連するメールを検索">
 <!ENTITY findEmailsFromEmailMessengerAccesskey "E">
-<!ENTITY findAllEventsFromContactMessengerLabel "この連絡先に関連するカレンダーイベントを検索する">
+<!ENTITY findAllEventsFromContactMessengerLabel "この連絡先に関連するカレンダーイベントを検索">
 <!ENTITY findAllEventsFromContactMessengerAccesskey "C">
-<!ENTITY findEventsFromEmailMessengerLabel "このメールアドレスに関連するカレンダーイベントを検索する">
+<!ENTITY findEventsFromEmailMessengerLabel "このメールアドレスに関連するカレンダーイベントを検索">
 <!ENTITY findEventsFromEmailMessengerAccesskey "E">
 
 <!ENTITY mailContext-addToCardBookMenuLabel "CardBookの連絡先を追加">
 <!ENTITY mailContext-addToCardBookMenuAccesskey "D">
 
-<!ENTITY addAllAttachementsToCardBookMenuLabel "すべてCardBookの連絡先に追加する…">
-<!ENTITY addAttachementToCardBookMenuLabel "CardBookの連絡先に追加する…">
+<!ENTITY addAllAttachementsToCardBookMenuLabel "すべてCardBookの連絡先に追加…">
+<!ENTITY addAttachementToCardBookMenuLabel "CardBookの連絡先に追加…">
 
 <!ENTITY cardbookABPaneItemLabel "アドレス帳ペイン">
 <!ENTITY cardbookABPaneItemAccesskey "A">
