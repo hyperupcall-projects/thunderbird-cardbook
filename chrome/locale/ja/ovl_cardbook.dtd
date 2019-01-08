@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "連絡先">
 <!ENTITY cardbookTabButtonTooltip "連絡先タブに切り替える">
 
+<!ENTITY cardbookQFBButtonLabel "連絡先">
+<!ENTITY cardbookQFBButtonTooltip "アドレス帳に登録されている人からのメッセージを抽出します">
+
 <!ENTITY newCardBookCardMenuLabel "CardBookの連絡先…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">

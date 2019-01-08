@@ -46,7 +46,7 @@ if ("undefined" == typeof(cardbookDirTree)) {
 		},
 		canDrop: function(idx) {
 			return (this.visibleData[idx][5]
-						&& !this.visibleData[idx][7] 
+						&& !this.visibleData[idx][7]
 						&& this.visibleData[idx][6] != "SEARCH"
 						&& !(this.visibleData[idx][6] == "CAT" && this.visibleData[this.getParentIndex(idx)][6] == "SEARCH"));
 		},

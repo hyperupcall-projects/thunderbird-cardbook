@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "CardBook">
 <!ENTITY cardbookTabButtonTooltip "Переключиться на вкладку CardBook">
 
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Показывать только сообщения от людей в вашей адресной книге">
+
 <!ENTITY newCardBookCardMenuLabel "Контакт CardBook…">
 <!ENTITY newCardBookCardMenuAccesskey "К">
 <!ENTITY newCardBookCardMenuKey "N">

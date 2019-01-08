@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "연락처">
 <!ENTITY cardbookTabButtonTooltip "연락처 탭으로 전환하십시오">
 
+<!ENTITY cardbookQFBButtonLabel "연락처">
+<!ENTITY cardbookQFBButtonTooltip "연락처에 있는 사람들 메시지만 보기">
+
 <!ENTITY newCardBookCardMenuLabel "연락처…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">

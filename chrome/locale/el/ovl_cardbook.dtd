@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "Επαφές">
 <!ENTITY cardbookTabButtonTooltip "Μεταβείτε στην καρτέλα Επαφές">
 
+<!ENTITY cardbookQFBButtonLabel "Επαφές">
+<!ENTITY cardbookQFBButtonTooltip "Προβολή μόνο των μηνυμάτων από ανθρώπους που βρίσκονται στο ευρετήριο σας.">
+
 <!ENTITY newCardBookCardMenuLabel "Επαφές επαφή…">
 <!ENTITY newCardBookCardMenuAccesskey "Ε">
 <!ENTITY newCardBookCardMenuKey "ν">

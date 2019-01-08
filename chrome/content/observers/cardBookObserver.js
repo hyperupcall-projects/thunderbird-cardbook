@@ -18,6 +18,7 @@ if ("undefined" == typeof(cardBookObserver)) {
 		observe: function(aSubject, aTopic, aData) {
 			switch (aTopic) {
 				case "cardbook.DBOpen":
+					ovl_cardbook.reloadCardBookQFB();
 					cardbookSynchronization.loadComplexSearchAccounts();
 					break;
 				case "cardbook.complexSearchInitLoaded":
@@ -48,6 +49,8 @@ if ("undefined" == typeof(cardBookObserver)) {
 					if (!("undefined" == typeof(ReloadMessage))) {
 						ReloadMessage();
 					}
+					// for the quick filter bar
+					ovl_cardbook.reloadCardBookQFB();
 					break;
 			}
 		}
