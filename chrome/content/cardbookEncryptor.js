@@ -148,7 +148,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				);
 			}
 			catch(e) {
-				throw new Error('mismatched secret key');
+				throw new Error('mismatched secret key: you need to clear all encrypted local data.');
 			}
 		}
 
