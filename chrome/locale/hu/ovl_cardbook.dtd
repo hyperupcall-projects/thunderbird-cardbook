@@ -9,7 +9,7 @@
 <!ENTITY cardbookTabButtonLabel "Névjegyzék">
 <!ENTITY cardbookTabButtonTooltip "Átváltás a névjegyzék lapra">
 
-<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonLabel "Névjegyzék">
 <!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
 
 <!ENTITY newCardBookCardMenuLabel "Névjegy (Névjegyzék)…">
