@@ -38,7 +38,7 @@ hr: <br>
 hu: Névjegyzék (CardBook) alapul a CardDAV és a vCard szabványoknak.<br>
 id: Buku alamat Thunderbird baru berdasarkan standar KartuDAV dan vKartu.<br>
 it: Una nuova rubrica di Thunderbird basata sugli standard CardDAV e vCard.<br>
-ja: カード分散オーサリングとバージョン管理「CardDAV」および仮想カード「vCard」標準に基づく新しいThunderbirdアドレス帳<br>
+ja: CardDAVおよびvCard標準に基づく新しいThunderbirdアドレス帳<br>
 ko: 카드 분산 저작 및 버전 관리(CardDAV) 및 가상 카드(vCard) 표준에 기반한 새로운 썬더버드(Thunderbird) 주소록입니다.<br>
 lt: <br>
 nl: Een nieuw adresboek voor gebruik in Thunderbird, gebaseerd op de standaards CardDav en vCard.<br>

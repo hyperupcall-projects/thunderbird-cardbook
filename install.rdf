@@ -738,7 +738,7 @@
 			<Description>
 				<em:locale>ja</em:locale>
 				<em:name>連絡先「CardBook」</em:name>
-				<em:description>仮想カード「vCard」アドレス帳</em:description>
+				<em:description>vCardアドレス帳</em:description>
 				<em:contributor>Alexander Bergmann</em:contributor>
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
