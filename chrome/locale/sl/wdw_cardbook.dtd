@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Dovoli brisanje stika">
 <!ENTITY cardbookToolbarPrintButtonLabel "Predogled tiskanja">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Dovoli tiskanje izbire">
+<!ENTITY cardbookToolbarBackButtonLabel "Razveljavi">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Uveljavi">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Meni CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Meni CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Iskanje stikov">
