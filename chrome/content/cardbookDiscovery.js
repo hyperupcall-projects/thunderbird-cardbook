@@ -163,9 +163,9 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 					cardbookIndexedDB.removeAccount(aDirPrefId, myDirPrefIdName);
 					cardbookPreferences.delBranch(aDirPrefId);
 					wdw_cardbook.loadCssRules();
-					cardbookUtils.formatStringForOutput("addressbookClosed", [myDirPrefIdName]);
-					wdw_cardbooklog.addActivity("addressbookClosed", [myDirPrefIdName], "deleteMail");
-					cardbookUtils.notifyObservers("cardbook.ABRemovedDirect");
+					cardbookUtils.formatStringForOutput("addressbookDeleted", [myDirPrefIdName]);
+					cardbookActions.addActivity("addressbookDeleted", [myDirPrefIdName], "deleteMail");
+					cardbookUtils.notifyObservers("addressbookDeleted");
 				}
 			}
 			catch (e) {

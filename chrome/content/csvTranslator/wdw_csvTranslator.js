@@ -455,8 +455,21 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 			wdw_csvTranslator.close();
 		},
 
+		getDefaultTemplateName: function () {
+			if (window.arguments[0].filename.endsWith(".csv")) {
+				var defaultTemplateName = window.arguments[0].filename.replace(/\.csv$/, ".tpl");
+			} else if (window.arguments[0].filename.contains(".")) {
+				var tmpArray = window.arguments[0].filename.split(".");
+				tmpArray.pop();
+				var defaultTemplateName = tmpArray.join(".") + ".tpl";
+			} else {
+				var defaultTemplateName = window.arguments[0].filename + ".tpl";
+			}
+			return defaultTemplateName;
+		},
+
 		loadTemplate: function () {
-			cardbookUtils.callFilePicker("fileSelectionTPLTitle", "OPEN", "TPL", "", wdw_csvTranslator.loadTemplateNext);
+			cardbookUtils.callFilePicker("fileSelectionTPLTitle", "OPEN", "TPL", wdw_csvTranslator.getDefaultTemplateName(), wdw_csvTranslator.loadTemplateNext);
 		},
 
 		loadTemplateNext: function (aFile) {
@@ -483,7 +496,7 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 		},
 
 		saveTemplate: function () {
-			cardbookUtils.callFilePicker("fileCreationTPLTitle", "SAVE", "TPL", "", wdw_csvTranslator.saveTemplateNext);
+			cardbookUtils.callFilePicker("fileCreationTPLTitle", "SAVE", "TPL", wdw_csvTranslator.getDefaultTemplateName(), wdw_csvTranslator.saveTemplateNext);
 		},
 
 		saveTemplateNext: function (aFile) {

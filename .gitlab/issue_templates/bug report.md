@@ -1,5 +1,6 @@
-Please read our wiki at www.cardbook.icu/FAQ
-and make sure your bug isn't a duplicate of existing www.cardbook.icu/bugs
+Please read our FAQ: https://gitlab.com/CardBook/CardBook/wikis/FAQ
+and make sure your bug isn't a duplicate by searching within the open issues: 
+https://gitlab.com/CardBook/CardBook/issues
 
 <!-- If your bug is new, please describe it here (in English).
 Fill in ALL relevant sections below and delete inapplicable ones.
@@ -35,7 +36,7 @@ Screenshots and log files may be helpful (see below). -->
 ## CardBook log
 ````````````````````````````````````````````````
 CardBook tab > status bar > click on log entry
-increase log size: www.cardbook.icu/FAQ#4
+increase log size: https://gitlab.com/CardBook/CardBook/wikis/FAQ#4
 * copy/paste the log here *
 ````````````````````````````````````````````````
 

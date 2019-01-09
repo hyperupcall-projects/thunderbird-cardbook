@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Synchronisiere mit Lightning beim Starten">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Titel für Termin">
-<!ENTITY calendarEntryTitleTooltip "Das Feld sollte zwei Platzhalter %S für Namen und Alter enthalten. Falls leer, wird eine Standard-Nachricht verwendet.">
+<!ENTITY calendarEntryTitleTooltip "Das Feld sollte zwei Platzhalter &#37;S für Namen und Alter enthalten. Falls leer, wird eine Standard-Nachricht verwendet.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Zurücksetzen auf Standard">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "Z">

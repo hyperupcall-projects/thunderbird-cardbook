@@ -10,7 +10,7 @@
 <!ENTITY cardbookTabButtonTooltip "Växla till CardBook fliken">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
+<!ENTITY cardbookQFBButtonTooltip "Visar endast meddelanden från personer i adressboken">
 
 <!ENTITY newCardBookCardMenuLabel "CardBook kontakt…">
 <!ENTITY newCardBookCardMenuAccesskey "C">

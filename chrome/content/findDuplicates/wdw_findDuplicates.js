@@ -219,18 +219,17 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				var myId = this.id.replace(/Merge$/, "");
 				var myArgs = {cardsIn: wdw_findDuplicates.gResults[myId], cardsOut: [], hideCreate: false, action: ""};
 				var myWindow = window.openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
-				if (myArgs.action == "CREATE") {
-					var myNullCard = new cardbookCardParser();
-					cardbookRepository.saveCard(myNullCard, myArgs.cardsOut[0], "cardbook.cardAddedIndirect");
-					cardbookRepository.reWriteFiles([myArgs.cardsOut[0].dirPrefId]);
-					wdw_findDuplicates.finishMergeAction(myId);
-				} else if (myArgs.action == "CREATEANDREPLACE") {
-					var myNullCard = new cardbookCardParser();
-					cardbookRepository.saveCard(myNullCard, myArgs.cardsOut[0], "cardbook.cardAddedIndirect");
-					cardbookRepository.deleteCards(myArgs.cardsIn, "cardbook.cardRemovedDirect");
-					cardbookRepository.reWriteFiles([myArgs.cardsOut[0].dirPrefId]);
-					wdw_findDuplicates.finishMergeAction(myId);
+				var myTopic = "cardsMerged";
+				var myActionId = cardbookActions.startAction(myTopic);
+				switch (myArgs.action) {
+					case "CREATEANDREPLACE":
+						cardbookRepository.deleteCards(myArgs.cardsIn, myActionId);
+					case "CREATE":
+						cardbookRepository.saveCard({}, myArgs.cardsOut[0], myActionId, true);
+						wdw_findDuplicates.finishMergeAction(myId);
+						break;
 				}
+				cardbookActions.endAction(myActionId);
 			};
 			aButton.addEventListener("click", fireButton, false);
 			aButton.addEventListener("input", fireButton, false);

@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Synchronizovat s Lightningem při startu">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Titulek události v kalendáři">
-<!ENTITY calendarEntryTitleTooltip "Šablona titulku pro událost v kalendáři. Měla by obsahovat dva zástupné znaky %S, které budou nahrazeny jménem a věkem. Pokud je pole prázdné, použije se standardní zpráva.">
+<!ENTITY calendarEntryTitleTooltip "Šablona titulku pro událost v kalendáři. Měla by obsahovat dva zástupné znaky &#37;S, které budou nahrazeny jménem a věkem. Pokud je pole prázdné, použije se standardní zpráva.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Obnovit na výchozí hodnotu">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "h">

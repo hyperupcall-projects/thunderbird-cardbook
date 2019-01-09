@@ -1,6 +1,7 @@
 files:
   - source: /chrome/locale/en-US/*.*
     translation: /chrome/locale/%osx_locale%/%original_file_name%
+    escape_quotes: 0
     languages_mapping:
       osx_locale:
         es-ES: es-ES

@@ -280,12 +280,22 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		validatePrefEmailPref: function () {
 			var myNewCheck = document.getElementById('preferEmailPrefCheckBox').checked;
 			if (myNewCheck !== wdw_cardbookConfiguration.preferEmailPrefOld) {
+				cardbookRepository.preferEmailPref = myNewCheck;
+				cardbookPreferences.setBoolPref("extensions.cardbook.preferEmailPref", myNewCheck);
+				var listOfFilesToRewrite = [];
 				for (j in cardbookRepository.cardbookCards) {
-					let myCard = cardbookRepository.cardbookCards[j];
+					var myCard = cardbookRepository.cardbookCards[j];
 					if (!myCard.isAList) {
-						myCard.emails = cardbookUtils.getPrefAddressFromCard(myCard, "email", myNewCheck);
+						var myNewEmails = cardbookUtils.getPrefAddressFromCard(myCard, "email", myNewCheck);
+						if (myNewEmails.join(',') != myCard.emails.join(',')) {
+							var myTempCard = new cardbookCardParser();
+							cardbookUtils.cloneCard(myCard, myTempCard);
+							cardbookRepository.saveCard(myCard, myTempCard, null, false);
+							listOfFilesToRewrite.push(myCard.dirPrefId);
+						}
 					}
 				}
+				cardbookRepository.reWriteFiles(listOfFilesToRewrite);
 				cardbookRepository.preferEmailPref = myNewCheck;
 			}
 		},
@@ -678,12 +688,9 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		},
 
 		refreshListBoxOrg: function () {
-			var myListBox = document.getElementById('orgListbox');
-			var count = myListBox.itemCount;
-			while(count-- > 0){
-				myListBox.removeItemAt(0);
-			}
+			cardbookElementTools.deleteRows('orgListbox');
 			
+			var myListBox = document.getElementById('orgListbox');
 			if (wdw_cardbookConfiguration.allOrg.length != 0) {
 				for (var i = 0; i < wdw_cardbookConfiguration.allOrg.length; i++) {
 					var aItem = myListBox.appendItem(wdw_cardbookConfiguration.allOrg[i], wdw_cardbookConfiguration.allOrg[i]);
@@ -1943,7 +1950,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				throw "CardBook validation error";
 			}
 			wdw_cardbookConfiguration.validateCustomFields();
-			cardbookUtils.notifyObservers("cardbook.preferencesChanged");
+			cardbookUtils.notifyObservers("preferencesChanged");
 		},
 		
 

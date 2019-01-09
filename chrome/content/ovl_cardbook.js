@@ -3,11 +3,13 @@ if ("undefined" == typeof(cardbookTabType)) {
 		ChromeUtils.import("resource://gre/modules/Services.jsm");
 		ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
 		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+		ChromeUtils.import("resource:///modules/quickFilterManager.js");
 	}
 	catch(e) {
 		Components.utils.import("resource://gre/modules/Services.jsm");
 		Components.utils.import("resource://gre/modules/AddonManager.jsm");
 		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+		Components.utils.import("resource:///modules/quickFilterManager.js");
 	}
 
 	var cardbookTabMonitor = {
@@ -90,6 +92,8 @@ if ("undefined" == typeof(cardbookTabType)) {
 						case "cmd_find":
 						case "cmd_findAgain":
 						case "cmd_showQuickFilterBar":
+						case "cmd_undo":
+						case "cmd_redo":
 							return true;
 						default:
 							return false;
@@ -112,6 +116,8 @@ if ("undefined" == typeof(cardbookTabType)) {
 						case "cmd_find":
 						case "cmd_findAgain":
 						case "cmd_showQuickFilterBar":
+						case "cmd_undo":
+						case "cmd_redo":
 							return true;
 						default:
 							return false;
@@ -154,6 +160,12 @@ if ("undefined" == typeof(cardbookTabType)) {
 						case "cmd_showQuickFilterBar":
 							wdw_cardbook.findKey();
 							break;
+						case "cmd_undo":
+							cardbookActions.undo();
+							break;
+						case "cmd_redo":
+							cardbookActions.redo();
+							break;
 					}
 				},
 
@@ -168,6 +180,14 @@ if ("undefined" == typeof(cardbookTabType)) {
 
 if ("undefined" == typeof(ovl_cardbook)) {
 	var ovl_cardbook = {
+		reloadCardBookQFB: function () {
+			if (document.getElementById("quick-filter-bar-cardbook-bar") && !document.getElementById("quick-filter-bar-cardbook-bar").collapsed) {
+				try {
+					QuickFilterBarMuxer.updateSearch();
+				} catch (e) {}
+			}
+		},
+
 		// if Lightning is not installed the CardBook toolbar is shown this way
 		// if Lightning is installed the CardBook toolbar is shown in the file ovl_lightningMenus.js
 		overrideToolbarMenu: function(addon) {

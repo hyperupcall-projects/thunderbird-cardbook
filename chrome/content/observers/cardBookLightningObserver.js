@@ -17,9 +17,9 @@ if ("undefined" == typeof(cardBookLightningObserver)) {
 		
 		observe: function(aSubject, aTopic, aData) {
 			switch (aTopic) {
-				case "cardbook.ABAddedDirect":
-				case "cardbook.ABRemovedDirect":
-				case "cardbook.ABModifiedDirect":
+				case "cardbook.addressbookCreated":
+				case "cardbook.addressbookDeleted":
+				case "cardbook.addressbookModified":
 				case "cardbook.preferencesChanged":
 					cardbookAutocomplete.loadCssRules();
 					break;

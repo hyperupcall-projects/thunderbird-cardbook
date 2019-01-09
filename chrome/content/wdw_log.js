@@ -10,8 +10,6 @@ if ("undefined" == typeof(wdw_cardbooklog)) {
 
 	var wdw_cardbooklog = {
 
-		syncActivity : {},
-		
 		getTime: function() {
 			var objToday = new Date();
 			var year = objToday.getFullYear();
@@ -52,66 +50,6 @@ if ("undefined" == typeof(wdw_cardbooklog)) {
 			if (debugMode) {
 				wdw_cardbooklog.updateStatusProgressInformation(aLogLine);
 			}
-		},
-
-		initSyncActivity: function(aDirPrefId, aDirPrefName) {
-			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-			var process = Components.classes["@mozilla.org/activity-process;1"].createInstance(Components.interfaces.nsIActivityProcess);
-			
-			var processName = cardbookRepository.strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
-
-			process.init(processName, "CardBook");
-			process.iconClass = "syncMail";
-			process.groupingStyle = Components.interfaces.nsIActivity.GROUPING_STYLE_BYCONTEXT;
-			process.contextDisplayText = aDirPrefName;
-			process.contextType = aDirPrefId;
-			
-			gActivityManager.addActivity(process);
-
-			if (!(wdw_cardbooklog.syncActivity[aDirPrefId] != null && wdw_cardbooklog.syncActivity[aDirPrefId] !== undefined && wdw_cardbooklog.syncActivity[aDirPrefId] != "")) {
-				wdw_cardbooklog.syncActivity[aDirPrefId] = {};
-			}
-			wdw_cardbooklog.syncActivity[aDirPrefId].syncProcess = process;
-		},
-		
-		fetchSyncActivity: function(aDirPrefId, aCountDone, aCountTotal) {
-			if (wdw_cardbooklog.syncActivity[aDirPrefId] && wdw_cardbooklog.syncActivity[aDirPrefId].syncProcess) {
-				var processMessage = cardbookRepository.strBundle.formatStringFromName("synchroProcessed", [aCountDone, aCountTotal], 2);
-				wdw_cardbooklog.syncActivity[aDirPrefId].syncProcess.setProgress(processMessage, aCountDone, aCountTotal);
-			}
-		},
-		
-		finishSyncActivity: function(aDirPrefId, aDirPrefName) {
-			if (wdw_cardbooklog.syncActivity[aDirPrefId] && wdw_cardbooklog.syncActivity[aDirPrefId].syncProcess) {
-				var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-				wdw_cardbooklog.syncActivity[aDirPrefId].syncProcess.state = Components.interfaces.nsIActivityProcess.STATE_COMPLETED;
-				gActivityManager.removeActivity(wdw_cardbooklog.syncActivity[aDirPrefId].syncProcess.id);
-			}
-		},
-			
-		finishSyncActivityOK: function(aDirPrefId, aDirPrefName) {
-			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-			wdw_cardbooklog.finishSyncActivity(aDirPrefId, aDirPrefName);
-			if (wdw_cardbooklog.syncActivity[aDirPrefId].syncEvent) {
-				if (gActivityManager.containsActivity(wdw_cardbooklog.syncActivity[aDirPrefId].syncEvent.id)) {
-					gActivityManager.removeActivity(wdw_cardbooklog.syncActivity[aDirPrefId].syncEvent.id);
-				}
-			}
-			var eventName = cardbookRepository.strBundle.formatStringFromName("synchroFinished", [aDirPrefName], 1);
-			var event = Components.classes["@mozilla.org/activity-event;1"].createInstance(Components.interfaces.nsIActivityEvent);
-			event.init(eventName, null, "", null, Date.now());
-			event.iconClass = "syncMail";
-			gActivityManager.addActivity(event);
-			wdw_cardbooklog.syncActivity[aDirPrefId].syncEvent = event;
-		},
-			
-		addActivity: function(aMessageCode, aArray, aIcon) {
-			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-			var eventName = cardbookRepository.strBundle.formatStringFromName(aMessageCode, aArray, aArray.length);
-			var event = Components.classes["@mozilla.org/activity-event;1"].createInstance(Components.interfaces.nsIActivityEvent);
-			event.init(eventName, null, "", null, Date.now());
-			event.iconClass = aIcon;// deleteMail addItem
-			gActivityManager.addActivity(event);
 		}
 	};
 

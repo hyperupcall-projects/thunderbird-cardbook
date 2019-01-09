@@ -10,9 +10,9 @@
 <!ENTITY cardbookTabButtonTooltip "Átváltás a névjegyzék lapra">
 
 <!ENTITY cardbookQFBButtonLabel "Névjegyzék">
-<!ENTITY cardbookQFBButtonTooltip "Csak a névjegytárban lévő emberek üzeneteinek megjelenítése">
+<!ENTITY cardbookQFBButtonTooltip "Csak a címjegyzékben szereplő személyektől érkezett üzenetek megjelenítése">
 
-<!ENTITY newCardBookCardMenuLabel "Névjegy…">
+<!ENTITY newCardBookCardMenuLabel "Névjegy (Névjegyzék)…">
 <!ENTITY newCardBookCardMenuAccesskey "j">
 <!ENTITY newCardBookCardMenuKey "N">
 <!ENTITY newCardBookSearchMenuLabel "Keresése…">

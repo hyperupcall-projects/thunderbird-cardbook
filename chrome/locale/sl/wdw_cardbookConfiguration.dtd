@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "z">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Polje PREF">
 <!ENTITY usePreferenceValueLabel "??Use a preference value?? (samo za vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "??p??">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Sinhroniziraj z Lightningom ob zagonu">
 <!ENTITY syncWithLightningOnStartupAccesskey "n">
 <!ENTITY calendarEntryTitleLabel "Naziv dogodka">
-<!ENTITY calendarEntryTitleTooltip "Naziv predloge dogodka. Vsebovati mora dve označbi mesta %S, ki se ustrezno nadomestita z imenom in starostjo. Če je polje prazno se uporabi običajno sporočilo.">
+<!ENTITY calendarEntryTitleTooltip "Naziv predloge dogodka. Vsebovati mora dve označbi mesta &#37;S, ki se ustrezno nadomestita z imenom in starostjo. Če je polje prazno se uporabi običajno sporočilo.">
 <!ENTITY calendarEntryTitleAccesskey "a">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Obnovi na privzeto">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "O">

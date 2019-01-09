@@ -23,11 +23,12 @@ if ("undefined" == typeof(cardbookDates)) {
 		
 		getDateForCompare: function (aCard, aField) {
 			try {
-				if (aCard[aField] == "") {
+				var myFieldValue = aCard[aField];
+				if (myFieldValue == "") {
 					return new Date(Date.UTC('666', '6', '6'));
 				} else {
 					var dateFormat = cardbookPreferences.getDateFormat(aCard.dirPrefId);
-					var myDate = cardbookDates.convertDateStringToDate(aCard[aField], dateFormat);
+					var myDate = cardbookDates.convertDateStringToDate(myFieldValue, dateFormat);
 					if (myDate == "WRONGDATE") {
 						return new Date(Date.UTC('666', '6', '6'));
 					} else {
@@ -42,10 +43,15 @@ if ("undefined" == typeof(cardbookDates)) {
 
 		getDateTimeForCompare: function (aCard, aField) {
 			try {
-				if (aCard[aField] == "") {
+				var myFieldValue = aCard[aField];
+				if (myFieldValue == "") {
 					return new Date(Date.UTC('666', '6', '6'));
 				} else {
-					var myDate = new Date(Date.parse(aCard[aField]));
+					// the mozilla parser does not parse 20180904T161908Z
+					if (myFieldValue.length == 16) {
+						var myFieldValue = myFieldValue.slice(0,4) + "-" + myFieldValue.slice(4,6) + "-" + myFieldValue.slice(6,11) + ":" + myFieldValue.slice(11,13) + ":" + myFieldValue.slice(13,16);
+					}
+					var myDate = new Date(Date.parse(myFieldValue));
 					if (isNaN(myDate)) {
 						return new Date(Date.UTC('666', '6', '6'));
 					} else {
@@ -60,11 +66,12 @@ if ("undefined" == typeof(cardbookDates)) {
 
 		getFormattedDateForCard: function (aCard, aField) {
 			try {
-				if (aCard[aField] == "") {
+				var myFieldValue = aCard[aField];
+				if (myFieldValue == "") {
 					return "";
 				} else {
 					var dateFormat = cardbookPreferences.getDateFormat(aCard.dirPrefId);
-					return cardbookDates.getFormattedDateForDateString(aCard[aField], dateFormat, cardbookRepository.dateDisplayedFormat);
+					return cardbookDates.getFormattedDateForDateString(myFieldValue, dateFormat, cardbookRepository.dateDisplayedFormat);
 				}
 			}
 			catch (e) {
@@ -74,16 +81,16 @@ if ("undefined" == typeof(cardbookDates)) {
 
 		getFormattedDateTimeForCard: function (aCard, aField) {
 			try {
-				var myField = aCard[aField];
-				if (myField == "") {
+				var myFieldValue = aCard[aField];
+				if (myFieldValue == "") {
 					return "";
 				} else {
 					// the mozilla parser does not parse 20180904T161908Z
-					if (aCard.version == "4.0" && myField.length == 16) {
-						var myField = myField.slice(0,4) + "-" + myField.slice(4,6) + "-" + myField.slice(6,11) + ":" + myField.slice(11,13) + ":" + myField.slice(13,16);
-						return cardbookDates.getFormattedDateTimeForDateTimeString(myField, cardbookRepository.dateDisplayedFormat);
+					if (myFieldValue.length == 16) {
+						var myFieldValue = myFieldValue.slice(0,4) + "-" + myFieldValue.slice(4,6) + "-" + myFieldValue.slice(6,11) + ":" + myFieldValue.slice(11,13) + ":" + myFieldValue.slice(13,16);
+						return cardbookDates.getFormattedDateTimeForDateTimeString(myFieldValue, cardbookRepository.dateDisplayedFormat);
 					} else {
-						return cardbookDates.getFormattedDateTimeForDateTimeString(myField, cardbookRepository.dateDisplayedFormat);
+						return cardbookDates.getFormattedDateTimeForDateTimeString(myFieldValue, cardbookRepository.dateDisplayedFormat);
 					}
 				}
 			}

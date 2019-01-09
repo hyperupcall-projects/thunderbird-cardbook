@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "Μ">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Πεδίο προτιμήσεων">
 <!ENTITY usePreferenceValueLabel "Χρησιμοποιήστε μια τιμή προτίμησης (μόνο για εικονική κάρτα (vCard) 4,0)">
 <!ENTITY usePreferenceValueAccesskey "Χ">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Συγχρονισμός με Lightning κατά την εκκίνηση">
 <!ENTITY syncWithLightningOnStartupAccesskey "γ">
 <!ENTITY calendarEntryTitleLabel "Τίτλος για συμβάν ημερολογίου">
-<!ENTITY calendarEntryTitleTooltip "Τίτλος προτύπου για το συμβάν ημερολογίου. Θα πρέπει να περιέχει δύο σύμβολα %S, αντίστοιχα, αντικατασταθέντα από το όνομα και την ηλικία. Αν το πεδίο είναι κενό, χρησιμοποιείται ένα τυπικό μήνυμα.">
+<!ENTITY calendarEntryTitleTooltip "Τίτλος προτύπου για το συμβάν ημερολογίου. Θα πρέπει να περιέχει δύο σύμβολα &#37;S, αντίστοιχα, αντικατασταθέντα από το όνομα και την ηλικία. Αν το πεδίο είναι κενό, χρησιμοποιείται ένα τυπικό μήνυμα.">
 <!ENTITY calendarEntryTitleAccesskey "Τ">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Επαναφέρετε τις προεπιλογές">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "ρ">

@@ -58,7 +58,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 					var removed = myDisplayNameArray.splice(myDisplayNameArray.length - 1, 1);
 					myNewCard.firstname = myDisplayNameArray.join(" ");
 				}
-				cardbookUtils.openEditionWindow(myNewCard, "AddEmail", "cardbook.cardAddedIndirect");
+				cardbookUtils.openEditionWindow(myNewCard, "AddEmail");
 			}
 			catch (e) {
 				var errorTitle = "addToCardBook";
@@ -73,7 +73,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 				var url = gContextMenu.linkURL;
 				var myEmail = getEmail(url);
 				myNewCard.email.push([[myEmail], [], "", []]);
-				cardbookUtils.openEditionWindow(myNewCard, "AddEmail", "cardbook.cardAddedIndirect");
+				cardbookUtils.openEditionWindow(myNewCard, "AddEmail");
 			}
 			catch (e) {
 				var errorTitle = "mailContextAddToCardBook";
@@ -103,7 +103,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 				if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
 					cardbookUtils.openEditionWindow(myOutCard, "View" + myType);
 				} else {
-					cardbookUtils.openEditionWindow(myOutCard, "Edit" + myType, "cardbook.cardModifiedIndirect");
+					cardbookUtils.openEditionWindow(myOutCard, "Edit" + myType);
 				}
 			}
 		},
@@ -116,7 +116,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 	
 			if (isEmailRegistered) {
 				var myCard = cardbookUtils.getCardFromEmail(myEmail);
-				wdw_cardbook.deleteCardsAndValidate("cardbook.cardRemovedIndirect", [myCard]);
+				wdw_cardbook.deleteCardsAndValidate([myCard]);
 				UpdateEmailNodeDetails(myEmail, myEmailNode);
 			}
 		},

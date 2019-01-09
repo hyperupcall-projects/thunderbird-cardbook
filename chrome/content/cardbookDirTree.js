@@ -44,7 +44,12 @@ if ("undefined" == typeof(cardbookDirTree)) {
 				return cardbookRepository.getABStatusType(this.visibleData[idx][4]);
 			}
 		},
-		canDrop: function(idx) { return (this.visibleData[idx][5] && !this.visibleData[idx][7] && this.visibleData[idx][6] != "SEARCH"); },
+		canDrop: function(idx) {
+			return (this.visibleData[idx][5]
+						&& !this.visibleData[idx][7]
+						&& this.visibleData[idx][6] != "SEARCH"
+						&& !(this.visibleData[idx][6] == "CAT" && this.visibleData[this.getParentIndex(idx)][6] == "SEARCH"));
+		},
 		isContainer: function(idx) { return this.visibleData[idx][1]; },
 		isContainerOpen: function(idx) { return this.visibleData[idx][2]; },
 		isContainerEmpty: function(idx) { return this.visibleData[idx][3]; },
@@ -57,8 +62,8 @@ if ("undefined" == typeof(cardbookDirTree)) {
 		},
 		getParentIndex: function(idx) {
 			if (this.isContainer(idx)) return -1;
-				for (var t = idx - 1; t >= 0 ; t--) {
-					if (this.isContainer(t)) return t;
+			for (var t = idx - 1; t >= 0 ; t--) {
+				if (this.isContainer(t)) return t;
 			}
 		},
 		getLevel: function(idx) {

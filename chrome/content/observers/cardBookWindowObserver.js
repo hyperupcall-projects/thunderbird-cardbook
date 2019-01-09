@@ -53,24 +53,6 @@ if ("undefined" == typeof(cardBookWindowObserver)) {
 		
 		observe: function(aSubject, aTopic, aData) {
 			switch (aTopic) {
-				case "cardbook.accountsLoaded":
-					wdw_cardbook.loadFirstWindow();
-					break;
-				case "cardbook.catAddedIndirect":
-					break;
-				case "cardbook.syncRunning":
-						wdw_cardbook.refreshWindow(aData);
-					break;
-				case "cardbook.cardRemovedDirect":
-					wdw_cardbook.clearCard();
-				case "cardbook.cardAddedIndirect":
-				case "cardbook.cardRemovedIndirect":
-				case "cardbook.cardModifiedIndirect":
-				case "cardbook.cardPasted":
-				case "cardbook.cardDragged":
-				case "cardbook.cardImportedFromFile":
-					wdw_cardbook.refreshWindow();
-					break;
 				case "cardbook.preferencesChanged":
 					cardbookRepository.loadCustoms();
 					wdw_cardbook.loadCssRules();
@@ -79,19 +61,40 @@ if ("undefined" == typeof(cardBookWindowObserver)) {
 					cardbookUtils.setColumnsState(myColumns);
 					wdw_cardbook.refreshWindow();
 					break;
-				case "cardbook.ABAddedDirect":
-				case "cardbook.ABRemovedDirect":
-				case "cardbook.catRemovedDirect":
+				case "cardbook.accountsLoaded":
+					wdw_cardbook.loadFirstWindow();
+					break;
+				case "cardbook.addressbookCreated":
+				case "cardbook.addressbookDeleted":
 					wdw_cardbook.clearCard();
-				case "cardbook.catAddedDirect":
-				case "cardbook.catRemovedIndirect":
-				case "cardbook.catModifiedIndirect":
-				case "cardbook.catModifiedDirect":
-				case "cardbook.ABModifiedDirect":
-				case "cardbook.cardAddedDirect":
-				case "cardbook.cardModifiedDirect":
+				case "cardbook.addressbookModified":
 				case "cardbook.complexSearchLoaded":
 					wdw_cardbook.loadCssRules();
+				case "cardbook.syncRunning":
+				case "cardbook.cardCreated":
+				case "cardbook.cardModified":
+				case "cardbook.cardsConverted":
+				case "cardbook.cardsDeleted":
+				case "cardbook.cardsDragged":
+				case "cardbook.cardsMerged":
+				case "cardbook.cardsDuplicated":
+				case "cardbook.cardsImportedFromDir":
+				case "cardbook.cardsImportedFromFile":
+				case "cardbook.cardsPasted":
+				case "cardbook.categoryConvertedToList":
+				case "cardbook.categoryCreated":
+				case "cardbook.categoryDeleted":
+				case "cardbook.categoryRenamed":
+				case "cardbook.categorySelected":
+				case "cardbook.categoryUnselected":
+				case "cardbook.displayNameGenerated":
+				case "cardbook.emailCollectedByFilter":
+				case "cardbook.emailDeletedByFilter":
+				case "cardbook.linePasted":
+				case "cardbook.listConvertedToCategory":
+				case "cardbook.outgoingEmailCollected":
+				case "cardbook.redoActionDone":
+				case "cardbook.undoActionDone":
 					wdw_cardbook.refreshWindow(aData);
 					break;
 			}
