@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Formatul datei:">
 <!ENTITY dateDisplayedFormatAccesskey "F">
-<!ENTITY defaultRegionLabel "Regiunea implicită:">
+<!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "Regiunea implicită pentru adrese și formatul numerelor de telefon.">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
 <!ENTITY preferenceGroupboxLabel "Preferința câmpului">
 <!ENTITY usePreferenceValueLabel "Utilizați o valoare de preferință (numai pentru vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Sincronizează cu Lightning la pornire">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Titlul pentru evenimentul din calendar">
-<!ENTITY calendarEntryTitleTooltip "Titlul șablonului pentru evenimentul din calendar. Ar trebui să conțină doi substituenți &#37;S, respectiv înlocuiți de nume și vârstă. Dacă acest câmp este gol, se utilizează un mesaj standard.">
+<!ENTITY calendarEntryTitleTooltip "Titlul șablonului pentru evenimentul din calendar. Ar trebui să conțină doi substituenți %S, respectiv înlocuiți de nume și vârstă. Dacă acest câmp este gol, se utilizează un mesaj standard.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Resetează">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "z">
