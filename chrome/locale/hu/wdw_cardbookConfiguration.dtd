@@ -47,7 +47,7 @@
 <!ENTITY renameRestrictionAccesskey "z">
 <!ENTITY deleteRestrictionLabel "Törlés…">
 <!ENTITY deleteRestrictionAccesskey "T">
-<!ENTITY emailsCollectionLabel "Gyűjt kimenő e-mail">
+<!ENTITY emailsCollectionLabel "Kimenő levelek gyűjtése">
 <!ENTITY emailsCollectionTooltip "Kiterjeszti a Thunderbird szabványos kimenő email cím gyűjteménye. Ha engedélyezve van, e-mail címek nincs jelen semmilyen CardBook címjegyzéket bekerül a kiválasztott névjegytár(ok).">
 <!ENTITY emailsCollectionEnabledLabel "Engedélyezve">
 <!ENTITY emailsCollectionMailNameLabel "Postafiók">
