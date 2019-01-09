@@ -17,6 +17,9 @@ if ("undefined" == typeof(cardBookObserver)) {
 		
 		observe: function(aSubject, aTopic, aData) {
 			switch (aTopic) {
+				case "cardbook.preferencesChanged":
+					ovl_cardbook.reloadCardBookQFB();
+					break;
 				case "cardbook.DBOpen":
 					ovl_cardbook.reloadCardBookQFB();
 					cardbookSynchronization.loadComplexSearchAccounts();
