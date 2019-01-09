@@ -14,6 +14,9 @@ var cardbookRepository = {
 	cardbookActionsDatabase : {},
 	cardbookActionsDatabaseVersion : "4",
 	cardbookActionsDatabaseName : "CardBookUndo",
+	cardbookConfigDatabase : {},
+	cardbookConfigDatabaseVersion : "1",
+	cardbookConfigDatabaseName : "CardBookConfig",
 	
 	strBundle : Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties"),
 	

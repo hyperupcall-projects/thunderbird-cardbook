@@ -54,6 +54,18 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				} else {
 					cardbookIndexedDB.decryptAll();
 				}
+				cardbookIndexedDB.setConfigValue("encrypted", cardbookIndexedDB.encryptionEnabled);
+			});
+
+			cardbookIndexedDB.openConfigDB().then(async () => {
+				var encrypted = await cardbookIndexedDB.getConfigValue("encrypted", false);
+				if (encrypted == cardbookIndexedDB.encryptionEnabled) return;
+				// fix mismatched encryption status
+				if (encrypted) {
+					cardbookIndexedDB.decryptAll();
+				} else {
+					cardbookIndexedDB.encryptAll();
+				}
 			});
 		},
 
@@ -405,6 +417,61 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onerror = function(e) {
 				cardbookRepository.cardbookActionsDatabase.onerror(e);
 			};
+		},
+
+		openConfigDB: async function () {
+			cardbookRepository.cardbookConfigDatabase.onerror = function(e) {
+				wdw_cardbooklog.updateStatusProgressInformation("Config Database error : " + e.value, "Error");
+			};
+			var request = indexedDB.open(cardbookRepository.cardbookConfigDatabaseName, cardbookRepository.cardbookConfigDatabaseVersion);
+			return new Promise((resolve, reject) => {
+				request.onupgradeneeded = function(e) {
+					var db = e.target.result;
+					e.target.transaction.onerror = cardbookRepository.cardbookConfigDatabase.onerror;
+					if (db.objectStoreNames.contains("configs")) {
+						db.deleteObjectStore("configs");
+					}
+					var store = db.createObjectStore("configs", {keyPath: "key", autoIncrement: false});
+				};
+				request.onsuccess = function(e) {
+					cardbookRepository.cardbookConfigDatabase.db = e.target.result;
+					resolve();
+				};
+				request.onerror = reject;
+			});
+		},
+
+		setConfigValue: function (aKey, aValue) {
+			var db = cardbookRepository.cardbookConfigDatabase.db;
+			var transaction = db.transaction(["configs"], "readwrite");
+			var store = transaction.objectStore("configs");
+			var cursorRequest = store.put({ key: aKey, value: aValue });
+			cursorRequest.onsuccess = function(e) {
+				wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : Config " + aKey + " written to configDB");
+			};
+			cursorRequest.onerror = cardbookRepository.cardbookConfigDatabase.onerror;
+		},
+
+		getConfigValue: async function (aKey, aDefaultValue) {
+			var db = cardbookRepository.cardbookConfigDatabase.db;
+			var transaction = db.transaction(["configs"], "readonly");
+			var store = transaction.objectStore("configs");
+			var keyRange = IDBKeyRange.only(aKey);
+			var cursorRequest = store.openCursor(keyRange);
+			return new Promise((resolve, reject) => {
+				cursorRequest.onsuccess = async function(e) {
+					var result = e.target.result;
+					if (result) {
+						resolve(result.value.value);
+					} else {
+						resolve(aDefaultValue);
+					}
+				};
+				cursorRequest.onerror = function(e) {
+					cardbookRepository.cardbookConfigDatabase.onerror(e);
+					resolve(aDefaultValue);
+				};
+			});
 		},
 
 		encryptAll: function() {
