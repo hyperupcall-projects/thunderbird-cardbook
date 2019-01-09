@@ -24,15 +24,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			// when version changes
 			// for the moment delete all and recreate one new empty
 			request.onupgradeneeded = function(e) {
-				var db = e.target.result;
-				e.target.transaction.onerror = cardbookRepository.cardbookDatabase.onerror;
-				
-				if (db.objectStoreNames.contains("cards")) {
-					db.deleteObjectStore("cards");
-				}
-				
-				var store = db.createObjectStore("cards", {keyPath: "cbid", autoIncrement: false});
-				store.createIndex("cacheuriIndex", "cacheuri", { unique: false });
+				cardbookIndexedDB.recreateDB(e.target);
 			};
 
 			// when success, call the observer for starting the load cache and maybe the sync
@@ -67,6 +59,17 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					cardbookIndexedDB.encryptAll();
 				}
 			});
+		},
+
+		recreateDB: function (request) {
+			var db = request ? request.result : cardbookRepository.cardbookDatabase.db;
+			var transaction = request ? request.transaction : db.transaction(["cards"], "readwrite");
+			transaction.onerror = cardbookRepository.cardbookDatabase.onerror;
+			if (db.objectStoreNames.contains("cards")) {
+				db.deleteObjectStore("cards");
+			}
+			var store = db.createObjectStore("cards", {keyPath: "cbid", autoIncrement: false});
+			store.createIndex("cacheuriIndex", "cacheuri", { unique: false });
 		},
 
 		// add the contact to the cache only if it is missing
@@ -141,7 +144,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var card = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
+					try {
+						var card = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
+					}
+					catch(e) {
+						cardbookIndexedDB.onDecryptionFailed();
+						return;
+					}
 					if (!card.deleted) {
 						cardbookRepository.addCardToRepository(card, myMode, card.cacheuri);
 						cardbookUtils.formatStringForOutput("cardLoadedFromCacheDB", [aDirPrefName, card.fn]);
@@ -177,7 +186,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var card = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
+					try {
+						var card = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
+					}
+					catch(e) {
+						cardbookIndexedDB.onDecryptionFailed();
+						return;
+					}
 					if (card.cacheuri == aCacheuri && card.dirPrefId == params.aDirPrefId) {
 						cb(card, params);
 					}
@@ -234,14 +249,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			// when version changes
 			// for the moment delete all and recreate one new empty
 			request.onupgradeneeded = function(e) {
-				var db = e.target.result;
-				e.target.transaction.onerror = cardbookRepository.cardbookDatabase.onerror;
-				
-				if (db.objectStoreNames.contains("cardUndos")) {
-					db.deleteObjectStore("cardUndos");
-				}
-				
-				var store = db.createObjectStore("cardUndos", {keyPath: "undoId", autoIncrement: false});
+				cardbookIndexedDB.recreateUndoDB(e.target);
 			};
 
 			request.onsuccess = function(e) {
@@ -253,6 +261,16 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			request.onerror = function(e) {
 				cardbookRepository.cardbookActionsDatabase.onerror(e);
 			};
+		},
+
+		recreateUndoDB: function (request) {
+			var db = request ? request.result : cardbookRepository.cardbookActionsDatabase.db;
+			var transaction = request ? request.transaction : db.transaction(["cardUndos"], "readwrite");
+			transaction.onerror = cardbookRepository.cardbookActionsDatabase.onerror;
+			if (db.objectStoreNames.contains("cardUndos")) {
+				db.deleteObjectStore("cardUndos");
+			}
+			var store = db.createObjectStore("cardUndos", {keyPath: "undoId", autoIncrement: false});
 		},
 
 		// set the menu label for the undo and redo menu entries
@@ -356,7 +374,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var item = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
+					try {
+						var item = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
+					}
+					catch(e) {
+						cardbookIndexedDB.onDecryptionFailed();
+						return;
+					}
 					var myTopic = "undoActionDone";
 					var myActionId = cardbookActions.startAction(myTopic, [item.undoMessage]);
 					for (var i = 0; i < item.newCards.length; i++) {
@@ -394,7 +418,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var item = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
+					try {
+						var item = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
+					}
+					catch(e) {
+						cardbookIndexedDB.onDecryptionFailed();
+						return;
+					}
 					var myTopic = "redoActionDone";
 					var myActionId = cardbookActions.startAction(myTopic, [item.undoMessage]);
 					for (var i = 0; i < item.oldCards.length; i++) {
@@ -571,7 +601,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					if (!result || result.length == 0) return;
 					for (const card of result) {
 						if ("encrypted" in card) {
-							decryptedCards.push(await cardbookEncryptor.decryptCard(card));
+							try {
+								decryptedCards.push(await cardbookEncryptor.decryptCard(card));
+							}
+							catch(e) {
+								cardbookIndexedDB.onDecryptionFailed();
+								return;
+							}
 						}
 					}
 				};
@@ -605,7 +641,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					if (!result || result.length == 0) return;
 					for (const undoItem of result) {
 						if ("encrypted" in undoItem) {
-							decryptedUndos.push(await cardbookEncryptor.decryptUndoItem(undoItem));
+							try {
+								decryptedUndos.push(await cardbookEncryptor.decryptUndoItem(undoItem));
+							}
+							catch(e) {
+								cardbookIndexedDB.onDecryptionFailed();
+								return;
+							}
 						}
 					}
 				};
@@ -616,6 +658,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			catch(e) {
 				// it will fail if the DB is not initialized yet.
 			}
+		},
+
+		onDecryptionFailed: function () {
+			wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : Decryption failed due to missing or mismatched secret key. Starting auto recovery...");
+			cardbookEncryptor.resetKey();
+			cardbookIndexedDB.recreateDB();
+			cardbookIndexedDB.recreateUndoDB();
 		}
 
 	};

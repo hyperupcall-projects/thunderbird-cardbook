@@ -56,13 +56,15 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return Services.wm.getMostRecentWindow(null).crypto;
 		},
 
-		init: async function () {
+		init: function () {
 			var key = await this.getStoredKey();
-			if (!key) {
-				var key = await this.generateKey();
-				var exportedKey = await this.crypto.subtle.exportKey("jwk", key);
-				this.storeKey(JSON.stringify(exportedKey));
-			}
+			if (!key) this.resetKey();
+		},
+
+		resetKey: async function() {
+			var key = await this.generateKey();
+			var exportedKey = await this.crypto.subtle.exportKey("jwk", key);
+			this.storeKey(JSON.stringify(exportedKey));
 		},
 
 		getStoredLogin: function() {
