@@ -367,7 +367,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			var keyRange = IDBKeyRange.bound(nextUndoId, nextUndoId);
 			var cursorRequest = store.openCursor(keyRange);
 		
-			cursorRequest.onsuccess = function(e) {
+			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
 					var item = await cardbookEncryptor.decryptUndoItem(result.value);
