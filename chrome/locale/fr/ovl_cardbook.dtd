@@ -10,7 +10,7 @@
 <!ENTITY cardbookTabButtonTooltip "Aller à l'onglet CardBook">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Afficher seulement les messages des personnes présentes dans mon carnet d’adresses.">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
 
 <!ENTITY newCardBookCardMenuLabel "Contact CardBook…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
