@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Synchroniseren met Lightning bij opstarten">
 <!ENTITY syncWithLightningOnStartupAccesskey "S">
 <!ENTITY calendarEntryTitleLabel "Titel voor herinnering in agenda">
-<!ENTITY calendarEntryTitleTooltip "Standaard-titel voor herinnering. Deze moet twee onderdelen &#37;S bevatten, voor naam en leeftijd. Indien leeg, dan wordt een standaardherinnering gebruikt.">
+<!ENTITY calendarEntryTitleTooltip "Standaard-titel voor herinnering. Deze moet twee onderdelen %S bevatten, voor naam en leeftijd. Indien leeg, dan wordt een standaardherinnering gebruikt.">
 <!ENTITY calendarEntryTitleAccesskey "v">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Herstellen naar standaardwaarde">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "H">
