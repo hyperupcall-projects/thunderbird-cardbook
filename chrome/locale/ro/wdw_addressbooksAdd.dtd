@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Adăugă o agendă nouă">
 
 <!ENTITY welcomePage.wizard.description "Bine ai venit!">
-<!ENTITY welcomePage.description "Se pare că este prima dată când a fost rulat CardBook. CardBook va încerca să colecteze contactele din agendele standard Thunderbird și din agendele la distanță.">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Locația pentru agenda nouă.">
 <!ENTITY initialPage.description "Locație agendă nouă">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "La distanță">
 <!ENTITY initialPage.standard.label "Importă agendele standard din Thunderbird">
 <!ENTITY initialPage.search.label "Căută în agendele existente">
-<!ENTITY initialPage.find.label "Caută agende la distanță">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Tipul și locația agendei locale nouă.">
 <!ENTITY localPage.type.description "Tipul agendei locale:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Nume">
 <!ENTITY namesPage.name.description "Au fost descoperite mai multe agende. Alege agendele pe care dorești să le deschizi și numele lor :">
 
-<!ENTITY findPage.wizard.description "Căutare agendă la distanță">
-<!ENTITY findPage.name1.description "Nu au fost găsite agende la distanță.">
-<!ENTITY findPage.name2.description "A fost găsită o agendă la distanță. Validează agenda pentru a o adăuga:">
-<!ENTITY findPage.name3.description "Au fost găsite multiple agende la distanță. Validează agendele pentru a le adăuga:">
+<!ENTITY findPage.wizard.description "??Remote address book search??">
+<!ENTITY findPage.name1.description "??No remote address books found.??">
+<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
+<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
 
-<!ENTITY finishPage.wizard.description "Configurație agende">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
 <!ENTITY finishPage.description "Noua ta agendă a fost configurată cu succes.">
 <!ENTITY finishsPage.description "Noile tale agende au fost configurate cu succes.">
