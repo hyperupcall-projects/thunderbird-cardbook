@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Permet la suppression d'un contact">
 <!ENTITY cardbookToolbarPrintButtonLabel "Aperçu avant impression">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Permet d'imprimer la sélection">
+<!ENTITY cardbookToolbarBackButtonLabel "Annuler">
+<!ENTITY cardbookToolbarBackButtonTooltip "Annuler la précédente action">
+<!ENTITY cardbookToolbarForwardButtonLabel "Rétablir">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Rétablir l'action annulée">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menu CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menu CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Recherche des contacts">
@@ -84,11 +88,11 @@
 <!ENTITY soundURILabel "Son">
 <!ENTITY prodidLabel "Prodid">
 <!ENTITY sortstringLabel "Sort-String">
-<!ENTITY uidLabel "Uid">
+<!ENTITY uidLabel "Id du contact">
 <!ENTITY versionLabel "Version">
 <!ENTITY tzLabel "Timezone">
 
-<!ENTITY dirPrefIdLabel "Carnet id">
+<!ENTITY dirPrefIdLabel "Id du Carnet">
 <!ENTITY cardurlLabel "URL du contact">
 <!ENTITY cacheuriLabel "URI du cache">
 <!ENTITY revLabel "Dernière mise à jour">
