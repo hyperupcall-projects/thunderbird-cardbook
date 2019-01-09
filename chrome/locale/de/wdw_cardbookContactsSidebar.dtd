@@ -9,7 +9,7 @@
 <!ENTITY emailLabel "Emails">
 <!ENTITY addtoReplytoFieldMenu.label "Zu &quot;Antwort An&quot; hinzufügen">
 <!ENTITY addtoReplytoFieldMenu.accesskey "n">
-<!ENTITY replytoButton.label ">> &quot;Antwort An:&quot;">
+<!ENTITY replytoButton.label "&gt;&gt; &quot;Antwort An:&quot;">
 <!ENTITY replytoButton.accesskey "n">
 
 <!ENTITY newContactAbContext.label "Neuer Kontakt">
