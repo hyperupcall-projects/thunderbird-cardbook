@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "z">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Polje PREF">
 <!ENTITY usePreferenceValueLabel "??Use a preference value?? (samo za vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "??p??">
