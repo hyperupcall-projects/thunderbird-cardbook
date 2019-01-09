@@ -181,6 +181,11 @@ if ("undefined" == typeof(cardbookTabType)) {
 if ("undefined" == typeof(ovl_cardbook)) {
 	var ovl_cardbook = {
 		reloadCardBookQFB: function () {
+			if (cardbookPreferences.getBoolPref("extensions.cardbook.exclusive")) {
+				document.getElementById('qfb-inaddrbook').hidden = true;
+			} else {
+				document.getElementById('qfb-inaddrbook').hidden = false;
+			}
 			if (document.getElementById("quick-filter-bar-cardbook-bar") && !document.getElementById("quick-filter-bar-cardbook-bar").collapsed) {
 				try {
 					QuickFilterBarMuxer.updateSearch();
