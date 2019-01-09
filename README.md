@@ -184,7 +184,7 @@ You are encouraged to contribute to the [CardBook Manual](https://gitlab.com/Car
 
 You are welcomed to contribute to this project by:
 * [voting to replace the Thunderbird Address Book with CardBook](https://gitlab.com/CardBook/CardBook#vote-to-replace-the-thunderbird-address-book-with-cardbook)
-* adding or improving the localizations (i.e. translations) at [locale](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale) or by emailing (in English or French) [cardbook.thunderbird@gmail.com](mailto:cardbook.thunderbird@gmail.com)
+* adding or improving the localizations (i.e. translations) of CardBook via [Crowdin](https://crowdin.com/project/cardbook) (if your language is not listed, please create an [issue](https://gitlab.com/CardBook/CardBook/issues))
 * creating [issues](https://gitlab.com/CardBook/CardBook/issues) about problems
 * creating [issues](https://gitlab.com/CardBook/CardBook/issues) about possible improvements
 * helping people who have problems or questions
