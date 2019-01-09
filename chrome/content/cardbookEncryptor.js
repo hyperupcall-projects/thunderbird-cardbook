@@ -28,7 +28,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 
-		encryptString: async function(aInput) {
+		encryptString: async function (aInput) {
 			var data = (new TextEncoder()).encode(aInput);
 			var encryptedData = await this.encrypt(data);
 			return Array.from(new Uint8Array(encryptedData), function (aChar) {
@@ -36,7 +36,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			}).join("");
 		},
 
-		decryptString: async function(aEncrypted) {
+		decryptString: async function (aEncrypted) {
 			var data = Uint8Array.from(aEncrypted.split(""), function (aChar) {
 				return aChar.charCodeAt(0);
 			});
@@ -61,13 +61,13 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			if (!key) this.resetKey();
 		},
 
-		resetKey: async function() {
+		resetKey: async function () {
 			var key = await this.generateKey();
 			var exportedKey = await this.crypto.subtle.exportKey("jwk", key);
 			this.storeKey(JSON.stringify(exportedKey));
 		},
 
-		getStoredLogin: function() {
+		getStoredLogin: function () {
 			try {
 				var foundLogins = Services.logins.findLogins({}, "cardbook", null, "Local DB Encryption");
 				if (foundLogins.length > 0) return foundLogins[0];
@@ -77,7 +77,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return null;
 		},
 
-		getStoredKey: async function() {
+		getStoredKey: async function () {
 			try {
 				var login = this.getStoredLogin();
 				if (login) {
@@ -95,7 +95,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return null;
 		},
 
-		storeKey: function(key) {
+		storeKey: function (key) {
 			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"]
 							.createInstance(Components.interfaces.nsILoginInfo);
 			newLogin.init("cardbook", null, "Local DB Encryption", "", key, "", "");
