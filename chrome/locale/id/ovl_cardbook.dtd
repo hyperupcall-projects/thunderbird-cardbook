@@ -9,8 +9,8 @@
 <!ENTITY cardbookTabButtonLabel "Kontak">
 <!ENTITY cardbookTabButtonTooltip "Beralihlah ke Tab Kontak">
 
-<!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
+<!ENTITY cardbookQFBButtonLabel "Kontak">
+<!ENTITY cardbookQFBButtonTooltip "Hanya tampilkan pesan dari orang yang tercantum dalam buku alamat Anda">
 
 <!ENTITY newCardBookCardMenuLabel "Kontak…">
 <!ENTITY newCardBookCardMenuAccesskey "K">
