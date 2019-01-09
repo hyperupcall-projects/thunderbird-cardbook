@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "д">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
 <!ENTITY preferenceGroupboxLabel "Поле ПРИОРитет">
 <!ENTITY usePreferenceValueLabel "Использовать предпочитаемое значение (только для vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "п">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Синхронизация с Lightning при запуске">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Название события календаря">
-<!ENTITY calendarEntryTitleTooltip "Шаблон названия события в календаре. Он должен содержать две переменные «&#37;S», которые будут заменены, соответственно, именем и возрастом. Если поле пустое, будет использовано стандартное сообщение.">
+<!ENTITY calendarEntryTitleTooltip "Шаблон названия события в календаре. Он должен содержать две переменные «%S», которые будут заменены, соответственно, именем и возрастом. Если поле пустое, будет использовано стандартное сообщение.">
 <!ENTITY calendarEntryTitleAccesskey "Н">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Сбросить до значений по умолчанию">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "C">
