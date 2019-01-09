@@ -10,7 +10,7 @@
 <!ENTITY cardbookTabButtonTooltip "Jít na záložku CardBooku">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Zobrazí pouze zprávy od lidí v kontaktech">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
 
 <!ENTITY newCardBookCardMenuLabel "Kontak CardBooku…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
