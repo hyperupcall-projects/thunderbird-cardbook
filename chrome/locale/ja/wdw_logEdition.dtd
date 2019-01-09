@@ -1,6 +1,6 @@
 <!ENTITY wdw_logEditionTitle "ログビューア">
 
-<!ENTITY logEditionValueLabel "タイムスタンプイベント">
+<!ENTITY logEditionValueLabel "時系列のイベント">
 <!ENTITY refreshLogEditionLabel "リロード">
 <!ENTITY refreshLogEditionAccesskey "R">
 <!ENTITY flushLogEditionLabel "口グを消去">
