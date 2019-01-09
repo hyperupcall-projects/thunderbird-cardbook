@@ -9,8 +9,8 @@
 <!ENTITY cardbookTabButtonLabel "Контакти">
 <!ENTITY cardbookTabButtonTooltip "Перемикатись на Контакти вкладку">
 
-<!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
+<!ENTITY cardbookQFBButtonLabel "Контакти">
+<!ENTITY cardbookQFBButtonTooltip "Показувати листи лише від людей з вашої адресної книги">
 
 <!ENTITY newCardBookCardMenuLabel "Контакти…">
 <!ENTITY newCardBookCardMenuAccesskey "К">
