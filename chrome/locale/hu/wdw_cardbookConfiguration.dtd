@@ -12,7 +12,7 @@
 <!ENTITY integrationGroupboxLabel "Thunderbird integráció">
 <!ENTITY autocompletionLabel "E-mail címek automata kiegészítése">
 <!ENTITY autocompletionAccesskey "k">
-<!ENTITY autocompletionTooltip "Kiterjeszti az alapértelmezett automatikus kiegészítéséhez névjegyzéket a Thunderbird egy automatikus kiegészítéséhez kapcsolatok címjegyzékei CardBook.">
+<!ENTITY autocompletionTooltip "Kiterjeszti az alapértelmezett automatikus kiegészítéséhez névjegyzéket a Thunderbird egy automatikus kiegészítéséhez kapcsolatok címjegyzékei Névjegyzék.">
 <!ENTITY autocompleteSortByPopularityLabel "Rendezze az e-mail címeket népszerűsége szerint">
 <!ENTITY autocompleteSortByPopularityAccesskey "R">
 <!ENTITY autocompleteProposeConcatEmailsLabel "Javasoljuk a kapcsolattartó e-maileket">
@@ -48,7 +48,7 @@
 <!ENTITY deleteRestrictionLabel "Törlés…">
 <!ENTITY deleteRestrictionAccesskey "T">
 <!ENTITY emailsCollectionLabel "Kimenő levelek gyűjtése">
-<!ENTITY emailsCollectionTooltip "Kiterjeszti a Thunderbird szabványos kimenő email cím gyűjteménye. Ha engedélyezve van, e-mail címek nincs jelen semmilyen CardBook címjegyzéket bekerül a kiválasztott névjegytár(ok).">
+<!ENTITY emailsCollectionTooltip "Kiterjeszti a Thunderbird szabványos kimenő email cím gyűjteménye. Ha engedélyezve van, e-mail címek nincs jelen semmilyen Névjegytár címjegyzéket bekerül a kiválasztott névjegytár(ok).">
 <!ENTITY emailsCollectionEnabledLabel "Engedélyezve">
 <!ENTITY emailsCollectionMailNameLabel "Postafiók">
 <!ENTITY emailsCollectionABNameLabel "Névjegytár">
