@@ -1,12 +1,12 @@
 <!ENTITY categoriesPicker.label "Kategória szűrő:">
 <!ENTITY categoriesPicker.accesskey "K">
 <!ENTITY editAddrBookCard.label "Névjegy szerkesztése">
-<!ENTITY editAddrBookCard.accesskey "E">
+<!ENTITY editAddrBookCard.accesskey "S">
 <!ENTITY searchContacts.label "Névjegy keresése:">
 <!ENTITY searchContacts.accesskey "N">
 <!ENTITY nameLabel "Név">
 <!ENTITY ABLabel "Névjegytár">
-<!ENTITY emailLabel "E-mailek">
+<!ENTITY emailLabel "Üzenetek">
 <!ENTITY addtoReplytoFieldMenu.label "Hozzáadás a Válaszcím mezőhöz">
 <!ENTITY addtoReplytoFieldMenu.accesskey "V">
 <!ENTITY replytoButton.label "Válaszcím:">

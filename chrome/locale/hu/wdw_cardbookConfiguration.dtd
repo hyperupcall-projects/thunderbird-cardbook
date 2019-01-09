@@ -12,7 +12,7 @@
 <!ENTITY integrationGroupboxLabel "Thunderbird integráció">
 <!ENTITY autocompletionLabel "E-mail címek automata kiegészítése">
 <!ENTITY autocompletionAccesskey "k">
-<!ENTITY autocompletionTooltip "Kiterjeszti az alapértelmezett automatikus kiegészítéséhez névjegyzéket a Thunderbird egy automatikus kiegészítéséhez kapcsolatok címjegyzékei CardBook.">
+<!ENTITY autocompletionTooltip "Kiterjeszti az alapértelmezett automatikus kiegészítéséhez névjegyzéket a Thunderbird egy automatikus kiegészítéséhez kapcsolatok címjegyzékei Névjegyzék.">
 <!ENTITY autocompleteSortByPopularityLabel "Rendezze az e-mail címeket népszerűsége szerint">
 <!ENTITY autocompleteSortByPopularityAccesskey "R">
 <!ENTITY autocompleteProposeConcatEmailsLabel "Javasoljuk a kapcsolattartó e-maileket">
@@ -34,7 +34,7 @@
 <!ENTITY useColorTextAccesskey "S">
 <!ENTITY exclusiveLabel "Névjegyzék egyedi forrása">
 <!ENTITY exclusiveAccesskey "f">
-<!ENTITY exclusiveTooltip "Ha le van tiltva, ez az opció lehetővé teszi, hogy letölteni kapcsolatok Thunderbird szabvány címjegyzékek a sárga csillag, az e-mail megjelenítési nevét és az e-mail automatikus kiegészítésre.">
+<!ENTITY exclusiveTooltip "Ha le van tiltva, ez az opció lehetővé teszi, hogy letölteni kapcsolatok Thunderbird szabvány címjegyzékek a sárga csillag, az üzenet megjelenítési nevét és az e-mail automatikus kiegészítésre.">
 <!ENTITY accountsRestrictionsLabel "Postafiók korlátozások">
 <!ENTITY accountsRestrictionsEnabledLabel "Engedélyezve">
 <!ENTITY accountsRestrictionsMailNameLabel "Postafiók">
@@ -47,8 +47,8 @@
 <!ENTITY renameRestrictionAccesskey "z">
 <!ENTITY deleteRestrictionLabel "Törlés…">
 <!ENTITY deleteRestrictionAccesskey "T">
-<!ENTITY emailsCollectionLabel "Gyűjt kimenő e-mail">
-<!ENTITY emailsCollectionTooltip "Kiterjeszti a Thunderbird szabványos kimenő email cím gyűjteménye. Ha engedélyezve van, e-mail címek nincs jelen semmilyen CardBook címjegyzéket bekerül a kiválasztott névjegytár(ok).">
+<!ENTITY emailsCollectionLabel "Kimenő levelek gyűjtése">
+<!ENTITY emailsCollectionTooltip "Kiterjeszti a Thunderbird szabványos kimenő email cím gyűjteménye. Ha engedélyezve van, e-mail címek nincs jelen semmilyen Névjegytár címjegyzéket bekerül a kiválasztott névjegytár(ok).">
 <!ENTITY emailsCollectionEnabledLabel "Engedélyezve">
 <!ENTITY emailsCollectionMailNameLabel "Postafiók">
 <!ENTITY emailsCollectionABNameLabel "Névjegytár">
@@ -80,11 +80,11 @@
 <!ENTITY advancedTabLabel "Speciális">
 <!ENTITY advancedTabAccesskey "S">
 <!ENTITY localizeEditingGroupboxLabel "Térkép:">
-<!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
-<!ENTITY localizeEngineOpenStreetMapAccesskey "O">
-<!ENTITY localizeEngineGoogleMapsLabel "Google Térkép">
+<!ENTITY localizeEngineOpenStreetMapLabel "Nyitott utcai térkép">
+<!ENTITY localizeEngineOpenStreetMapAccesskey "o">
+<!ENTITY localizeEngineGoogleMapsLabel "Google térkép">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
-<!ENTITY localizeEngineBingMapsLabel "Bing Térképek">
+<!ENTITY localizeEngineBingMapsLabel "Bing térkép">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
 <!ENTITY localizeTargetLabel "Nyitott külső linkek:">
 <!ENTITY localizeTargetInLabel "Thunderbird belül">
@@ -131,9 +131,9 @@
 <!ENTITY typesGroupboxLabel "Típusok">
 <!ENTITY typesCategoryAdrLabel "Cím">
 <!ENTITY typesCategoryAdrAccesskey "C">
-<!ENTITY typesCategoryEmailLabel "E-mail">
-<!ENTITY typesCategoryEmailAccesskey "m">
-<!ENTITY typesCategoryImppLabel "IMPP">
+<!ENTITY typesCategoryEmailLabel "Üzenet">
+<!ENTITY typesCategoryEmailAccesskey "z">
+<!ENTITY typesCategoryImppLabel "Csevegés">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
 <!ENTITY typesCategoryTelAccesskey "f">
@@ -202,12 +202,12 @@
 <!ENTITY resetListAccesskey "A">
 
 <!ENTITY syncGroupboxLabel "Összehangolás">
-<!ENTITY syncWarn "Összehangolás terjed a módosítások egy távoli szerver és a kiszolgáló módosításokat az Ön számára.">
+<!ENTITY syncWarn "Összehangolás terjed a módosítások egy távoli kiszolgáló és a kiszolgáló módosításokat az Ön számára.">
 <!ENTITY initialSyncLabel "Thunderbird indításkor összehangolási futtatása">
 <!ENTITY initialSyncAccesskey "f">
 <!ENTITY initialSyncDelayLabel "Késlelteti a kezdeti kérelmeket (másodperc)">
 <!ENTITY initialSyncDelayAccesskey "K">
-<!ENTITY solveConflictsLabel "Ha ugyanaz névjegy volt helyi és szerver frissített:">
+<!ENTITY solveConflictsLabel "Ha ugyanaz névjegy volt helyi és kiszolgáló frissített:">
 <!ENTITY solveConflictsLocalLabel "Inkább a helyi módosítás">
 <!ENTITY solveConflictsLocalAccesskey "h">
 <!ENTITY solveConflictsRemoteLabel "Inkább a szerver módosítás">
@@ -256,7 +256,7 @@
 
 <!ENTITY remindersTabLabel "Emlékeztetők">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Emlékeztesd keresztül felugró ablakban">
-<!ENTITY numberOfDaysForSearchingLabel "Az évfordulók kereséséhez a következő napok intervallumában">
+<!ENTITY numberOfDaysForSearchingLabel "Az évfordulók kereséséhez a következő napok időközében">
 <!ENTITY numberOfDaysForSearchingAccesskey "s">
 <!ENTITY showPopupOnStartupLabel "Indításkor felugró ablakban megjelenítése">
 <!ENTITY showPopupOnStartupAccesskey "f">
@@ -266,11 +266,11 @@
 <!ENTITY periodicPopupTimeAccesskey "I">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "A felugró ablakok megjelenítése amikor az évfordulók listája üres">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "ü">
-<!ENTITY remindViaLightningGroupboxLabel "Thunderbird Lightning naptár kiegésztő keresztül emlékeztetés">
-<!ENTITY numberOfDaysForWritingLabel "Az évfordulók beírása a következő napok intervallumában">
+<!ENTITY remindViaLightningGroupboxLabel "Thunderbird Lightning naptár kiegészítő keresztül emlékeztetés">
+<!ENTITY numberOfDaysForWritingLabel "Az évfordulók beírása a következő napok időközében">
 <!ENTITY numberOfDaysForWritingAccesskey "e">
-<!ENTITY syncWithLightningOnStartupLabel "Összehangolni Lightning indításkor">
-<!ENTITY syncWithLightningOnStartupAccesskey "L">
+<!ENTITY syncWithLightningOnStartupLabel "Naptár összehangolása indításkor">
+<!ENTITY syncWithLightningOnStartupAccesskey "i">
 <!ENTITY calendarEntryTitleLabel "Naptári esemény címe">
 <!ENTITY calendarEntryTitleTooltip "Naptári esemény sablon címét. A bejelentésnek tartalmaznia kell a két helyőrzők &#37;S, illetve helyébe nevét és életkorát.  Ha a mező üres egy szabványos üzenet jelentés.">
 <!ENTITY calendarEntryTitleAccesskey "C">
@@ -281,8 +281,8 @@
 <!ENTITY calendarEntryWholeDayLabel "Naptár esemény egész nap">
 <!ENTITY calendarEntryWholeDayAccesskey "e">
 <!ENTITY calendarEntryAlarmLabel "Riasztás(ok) sz. óráig naptári eseményekhez (Példa: 4,+1)">
-<!ENTITY calendarEntryAlarmTooltip "Adja meg, hogy hány nappal az évforduló előtt emlékeztesse Önt a Lightning kiegészítő program. Dátum nélkül. Ha a mező üres, akkor nem lesz emlékeztető. Ha több riasztást szeretne, adja meg a riasztásokat a vesszővel elválasztott listán.">
-<!ENTITY calendarEntryAlarmAccesskey "n">
+<!ENTITY calendarEntryAlarmTooltip "Évforduló emlékeztető (órákkal korábban). Dátum nélkül. Ha a mező üres, akkor nem lesz emlékeztető. Ha több riasztást szeretne, adja meg a riasztásokat a vesszővel elválasztott listán.">
+<!ENTITY calendarEntryAlarmAccesskey "ó">
 <!ENTITY calendarEntryCategoriesLabel "Naptári események kategória">
 <!ENTITY calendarEntryCategoriesTooltip "Egy vagy több kategóriát, vesszővel elválasztva. Ha a mező üres, akkor nincs kategória.">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

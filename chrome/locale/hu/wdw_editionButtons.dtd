@@ -21,7 +21,7 @@
 <!ENTITY loadTemplateLabel "Válasszon sablont">
 <!ENTITY loadTemplateAccesskey "V">
 <!ENTITY saveTemplateLabel "Sablon mentése">
-<!ENTITY saveTemplateAccesskey "e">
+<!ENTITY saveTemplateAccesskey "n">
 <!ENTITY convertVCardsLabel "vCard átalakítása">
 <!ENTITY convertVCardsTooltip "Egyes névjegyek vCard verziója eltér a névjegytár vCard verziójától, ez a gomb átalakíthatja ezeket a névjegyeket.">
 <!ENTITY convertVCardsAccesskey "v">
