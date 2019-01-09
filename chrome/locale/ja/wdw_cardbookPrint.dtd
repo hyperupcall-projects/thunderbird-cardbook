@@ -22,9 +22,9 @@
 <!ENTITY telAccesskey "T">
 <!ENTITY emailLabel "メールアドレス">
 <!ENTITY emailAccesskey "E">
-<!ENTITY imppLabel "インターネット通話">
+<!ENTITY imppLabel "インターネット通信">
 <!ENTITY imppAccesskey "I">
-<!ENTITY urlLabel "URL">
+<!ENTITY urlLabel "ユニフォームリソースロケータ「URL」">
 <!ENTITY urlAccesskey "U">
 <!ENTITY noteLabel "メモ">
 <!ENTITY noteAccesskey "N">
