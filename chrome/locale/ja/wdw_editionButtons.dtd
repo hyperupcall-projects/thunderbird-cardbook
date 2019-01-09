@@ -10,7 +10,7 @@
 <!ENTITY validateEditionAccesskey "V">
 <!ENTITY cancelEditionLabel "キャンセル">
 <!ENTITY cancelEditionAccesskey "C">
-<!ENTITY closeEditionLabel "閉じる">
+<!ENTITY closeEditionLabel "閉じ">
 <!ENTITY closeEditionAccesskey "C">
 <!ENTITY buttonAppendToListLabel "追加">
 <!ENTITY buttonAppendToListAccesskey "A">
@@ -20,8 +20,8 @@
 <!ENTITY buttonGuessFromListAccesskey "G">
 <!ENTITY loadTemplateLabel "テンプレートを選択">
 <!ENTITY loadTemplateAccesskey "T">
-<!ENTITY saveTemplateLabel "テンプレートを保存">
+<!ENTITY saveTemplateLabel "テンプレートを保存する">
 <!ENTITY saveTemplateAccesskey "E">
-<!ENTITY convertVCardsLabel "vCardへ変換">
-<!ENTITY convertVCardsTooltip "いくつかの連絡先のvCardのバージョンがアドレス帳のvCardのバージョンと異なっています。このボタンはそれらのvCardを変換します。">
+<!ENTITY convertVCardsLabel "??Convert vCards??">
+<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards??">
 <!ENTITY convertVCardsAccesskey "C">
