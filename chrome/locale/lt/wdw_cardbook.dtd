@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Ištrinti pasirinktą kontaktą">
 <!ENTITY cardbookToolbarPrintButtonLabel "Spaudinio peržiūra">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Spaudinio peržiūra iš pasirinkimas">
+<!ENTITY cardbookToolbarBackButtonLabel "Atšaukti">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Atstatyti">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Kontaktai meniu">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Kontaktai meniu">
 <!ENTITY cardbookToolbarSearchBoxLabel "Kontaktai ieškoti">
