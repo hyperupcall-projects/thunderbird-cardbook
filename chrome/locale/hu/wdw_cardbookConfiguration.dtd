@@ -132,7 +132,7 @@
 <!ENTITY typesCategoryAdrLabel "Cím">
 <!ENTITY typesCategoryAdrAccesskey "C">
 <!ENTITY typesCategoryEmailLabel "Üzenet">
-<!ENTITY typesCategoryEmailAccesskey "m">
+<!ENTITY typesCategoryEmailAccesskey "z">
 <!ENTITY typesCategoryImppLabel "Csevegés">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Telefon">
