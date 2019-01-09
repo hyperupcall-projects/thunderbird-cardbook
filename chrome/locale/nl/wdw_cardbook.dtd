@@ -47,10 +47,6 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Contactpersoon verwijderen toestaan">
 <!ENTITY cardbookToolbarPrintButtonLabel "Afdrukvoorbeeld">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Selectie afdrukken">
-<!ENTITY cardbookToolbarBackButtonLabel "Ongedaan maken">
-<!ENTITY cardbookToolbarBackButtonTooltip "Eén actie herstellen">
-<!ENTITY cardbookToolbarForwardButtonLabel "Opnieuw uitvoeren">
-<!ENTITY cardbookToolbarForwardButtonTooltip "Eén actie re-herstellen">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "CardBook menu">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "CardBook menu">
 <!ENTITY cardbookToolbarSearchBoxLabel "Contactpersonen zoeken">
