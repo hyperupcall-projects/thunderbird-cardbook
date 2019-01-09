@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "x">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "필드 환경 설정">
 <!ENTITY usePreferenceValueLabel "기본 설정 값 사용 (가상 카드 전용 4점0)">
 <!ENTITY usePreferenceValueAccesskey "p">
