@@ -291,16 +291,18 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		},
 
 		// add an undo action
-		addUndoItem: function (aUndoId, aUndoCode, aUndoMessage, aOldCards, aNewCards) {
+		addUndoItem: async function (aUndoId, aUndoCode, aUndoMessage, aOldCards, aNewCards) {
 			var db = cardbookRepository.cardbookActionsDatabase.db;
 			var transaction = db.transaction(["cardUndos"], "readwrite");
 			var store = transaction.objectStore("cardUndos");
 			var keyRange = IDBKeyRange.lowerBound(aUndoId);
+			var undoItem = {undoId : aUndoId, undoCode : aUndoCode, undoMessage : aUndoMessage, oldCards: aOldCards, newCards: aNewCards};
+			var encryptedItem = await cardbookEncryptor.encryptUndoItem(undoItem);
 			var cursorDeleteRequest = store.delete(keyRange);
 			cursorDeleteRequest.onsuccess = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : undo(s) more than " + aUndoId + " deleted from undoDB");
 
-				var cursorAddRequest = store.put({undoId : aUndoId, undoCode : aUndoCode, undoMessage : aUndoMessage, oldCards: aOldCards, newCards: aNewCards});
+				var cursorAddRequest = store.put(encryptedItem);
 				cursorAddRequest.onsuccess = function(e) {
 					cardbookRepository.currentUndoId = aUndoId;
 					cardbookActions.saveCurrentUndoId();
@@ -327,18 +329,19 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			var keyRange = IDBKeyRange.bound(cardbookRepository.currentUndoId, cardbookRepository.currentUndoId);
 			var cursorRequest = store.openCursor(keyRange);
 		
-			cursorRequest.onsuccess = function(e) {
+			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
+					var item = await cardbookEncryptor.decryptUndoItem(result.value);
 					var myTopic = "undoActionDone";
-					var myActionId = cardbookActions.startAction(myTopic, [result.value.undoMessage]);
-					for (var i = 0; i < result.value.newCards.length; i++) {
-						var myCard = result.value.newCards[i];
+					var myActionId = cardbookActions.startAction(myTopic, [item.undoMessage]);
+					for (var i = 0; i < item.newCards.length; i++) {
+						var myCard = item.newCards[i];
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : executing undo " + cardbookRepository.currentUndoId + " deleting myCard.uid : "+ myCard.uid.toSource());
 						cardbookRepository.deleteCards([myCard], myActionId);
 					}
-					for (var i = 0; i < result.value.oldCards.length; i++) {
-						var myCard = result.value.oldCards[i];
+					for (var i = 0; i < item.oldCards.length; i++) {
+						var myCard = item.oldCards[i];
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : executing undo " + cardbookRepository.currentUndoId + " adding myCard.uid : "+ myCard.uid.toSource());
 						cardbookRepository.saveCard({}, myCard, myActionId, false);
 					}
@@ -355,7 +358,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		},
 
 		// do the redo action
-		executeRedoItem: function () {
+		executeRedoItem: async function () {
 			var db = cardbookRepository.cardbookActionsDatabase.db;
 			var transaction = db.transaction(["cardUndos"], "readonly");
 			var store = transaction.objectStore("cardUndos");
@@ -367,15 +370,16 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = function(e) {
 				var result = e.target.result;
 				if (result) {
+					var item = await cardbookEncryptor.decryptUndoItem(result.value);
 					var myTopic = "redoActionDone";
-					var myActionId = cardbookActions.startAction(myTopic, [result.value.undoMessage]);
-					for (var i = 0; i < result.value.oldCards.length; i++) {
-						var myCard = result.value.oldCards[i];
+					var myActionId = cardbookActions.startAction(myTopic, [item.undoMessage]);
+					for (var i = 0; i < item.oldCards.length; i++) {
+						var myCard = item.oldCards[i];
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : executing redo " + nextUndoId + " deleting myCard.uid : "+ myCard.uid.toSource());
 						cardbookRepository.deleteCards([myCard], myActionId);
 					}
-					for (var i = 0; i < result.value.newCards.length; i++) {
-						var myCard = result.value.newCards[i];
+					for (var i = 0; i < item.newCards.length; i++) {
+						var myCard = item.newCards[i];
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : executing redo " + nextUndoId + " adding myCard.uid : "+ myCard.uid.toSource());
 						cardbookRepository.saveCard({}, myCard, myActionId, false);
 					}

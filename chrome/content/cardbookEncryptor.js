@@ -20,6 +20,21 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return decryptedCard;
 		},
 
+		encryptUndoItem: async function (aItem) {
+			if (!this.enabled)
+				return aItem;
+			return {
+				undoId:    aItem.undoId,
+				encrypted: await this.encryptString(JSON.stringify(aItem))
+			};
+		},
+
+		decryptUndoItem: async function (aItem) {
+			if (!aItem.encrypted || !this.enabled)
+				return aItem;
+			return JSON.parse(await this.decryptString(aItem.encrypted));
+		},
+
 
 		encryptString: async function(aInput) {
 			var data = (new TextEncoder()).encode(aInput);
