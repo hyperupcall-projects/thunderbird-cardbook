@@ -9,8 +9,8 @@
 <!ENTITY cardbookTabButtonLabel "Danh bạ">
 <!ENTITY cardbookTabButtonTooltip "Chuyển sang Thẻ Danh bạ">
 
-<!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
+<!ENTITY cardbookQFBButtonLabel "Danh bạ">
+<!ENTITY cardbookQFBButtonTooltip "Chỉ hiện thư tin từ những người trong sổ địa chỉ của bạn">
 
 <!ENTITY newCardBookCardMenuLabel "Danh bạ…">
 <!ENTITY newCardBookCardMenuAccesskey "D">
