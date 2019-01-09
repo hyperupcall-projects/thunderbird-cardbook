@@ -56,7 +56,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return Services.wm.getMostRecentWindow(null).crypto;
 		},
 
-		init: function () {
+		init: async function () {
 			var key = await this.getStoredKey();
 			if (!key) this.resetKey();
 		},
