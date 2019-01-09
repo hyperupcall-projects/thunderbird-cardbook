@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Șterge contactul selectat">
 <!ENTITY cardbookToolbarPrintButtonLabel "Previzualizează tipărirea">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Previzualizează tipărirea selecției">
+<!ENTITY cardbookToolbarBackButtonLabel "Anulează">
+<!ENTITY cardbookToolbarBackButtonTooltip "Înapoi o acțiune">
+<!ENTITY cardbookToolbarForwardButtonLabel "Restaurează">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Înainte o acțiune">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Meniu CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Meniu CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Caută contacte">
@@ -55,8 +59,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Creează un dosar nou de căutare salvată">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Afişează meniu &brandShortName;">
-<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
-<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
+<!ENTITY cardbookToolbarABMenuLabel "Vizualizare agende">
+<!ENTITY cardbookToolbarABMenuTooltip "Filtrează modul în care sunt afișate agendele">
 
 <!ENTITY generalTabLabel "General">
 <!ENTITY mailPopularityTabLabel "Popularitate email">
