@@ -135,7 +135,7 @@
 <!ENTITY generateFnFromAccountsOrCatsLabel "Megjelenítendő nevek létrehozása">
 <!ENTITY mergeCardsFromCardsLabel "Névjegyek egyesítése">
 <!ENTITY duplicateCardFromCardsLabel "Névjegy másolata">
-<!ENTITY convertListToCategoryFromCardsLabel "Átalakítás listától kategórianak">
+<!ENTITY convertListToCategoryFromCardsLabel "Átalakítás listától kategóriának">
 <!ENTITY editAccountFromAccountsOrCatsLabel "Névjegytár szerkesztése">
 <!ENTITY syncAccountFromAccountsOrCatsLabel "Névjegytár összehangolása">
 <!ENTITY removeAccountFromAccountsOrCatsLabel "Névjegytár törlése">
