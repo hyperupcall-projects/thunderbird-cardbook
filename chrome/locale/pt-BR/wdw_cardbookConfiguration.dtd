@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "x">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
 <!ENTITY preferenceGroupboxLabel "Campo PREFerido">
 <!ENTITY usePreferenceValueLabel "Usar valor predefinido (só para vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Sincronizar com Lightning na abertura">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Titulo do evento de calendário">
-<!ENTITY calendarEntryTitleTooltip "Titulo exemplo para calendário. Deve conter dois campos &#37;S, nome e idade, respectivamente. Se o campo estiver vazio, será utilizada uma mensagem padrão.">
+<!ENTITY calendarEntryTitleTooltip "Titulo exemplo para calendário. Deve conter dois campos %S, nome e idade, respectivamente. Se o campo estiver vazio, será utilizada uma mensagem padrão.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Restaurar original">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
