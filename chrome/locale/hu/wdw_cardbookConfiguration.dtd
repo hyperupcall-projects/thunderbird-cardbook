@@ -266,7 +266,7 @@
 <!ENTITY periodicPopupTimeAccesskey "I">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "A felugró ablakok megjelenítése amikor az évfordulók listája üres">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "ü">
-<!ENTITY remindViaLightningGroupboxLabel "Thunderbird Lightning naptár kiegésztő keresztül emlékeztetés">
+<!ENTITY remindViaLightningGroupboxLabel "Thunderbird Lightning naptár kiegészítő keresztül emlékeztetés">
 <!ENTITY numberOfDaysForWritingLabel "Az évfordulók beírása a következő napok intervallumában">
 <!ENTITY numberOfDaysForWritingAccesskey "e">
 <!ENTITY syncWithLightningOnStartupLabel "Összehangolni Lightning indításkor">
