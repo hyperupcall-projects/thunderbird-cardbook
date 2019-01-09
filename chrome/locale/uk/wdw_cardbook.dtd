@@ -47,10 +47,6 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Видалити вибраний контакт">
 <!ENTITY cardbookToolbarPrintButtonLabel "Попередній перегляд">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Попередній перегляд вибору">
-<!ENTITY cardbookToolbarBackButtonLabel "Скасувати">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
-<!ENTITY cardbookToolbarForwardButtonLabel "Повторити">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Меню Контакти">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Меню Контакти">
 <!ENTITY cardbookToolbarSearchBoxLabel "Пошук контактів">
