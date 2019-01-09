@@ -1,11 +1,11 @@
 <!ENTITY wdw_logEditionTitle "ログビューア">
 
-<!ENTITY logEditionValueLabel "時系列のイベント">
+<!ENTITY logEditionValueLabel "タイムスタンプイベント">
 <!ENTITY refreshLogEditionLabel "リロード">
 <!ENTITY refreshLogEditionAccesskey "R">
 <!ENTITY flushLogEditionLabel "口グを消去">
 <!ENTITY flushLogEditionAccesskey "C">
 <!ENTITY clipboardLogEditionLabel "クリップボードにコピー">
 <!ENTITY clipboardLogEditionAccesskey "O">
-<!ENTITY cancelLogEditionLabel "OK">
+<!ENTITY cancelLogEditionLabel "確認する">
 <!ENTITY cancelLogEditionAccesskey "O">
