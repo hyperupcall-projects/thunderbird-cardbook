@@ -104,8 +104,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("addonVersion", "33.6");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
-			prefs.setCharPref("localDataEncryption.enabled", false);
-			prefs.setCharPref("localDataEncryption.secretKey", "");
+			prefs.setBoolPref("localDataEncryption.enabled", false);
 
 			// not UI accessible prefs
 			prefs.setCharPref("maxUndoChanges", "100");
