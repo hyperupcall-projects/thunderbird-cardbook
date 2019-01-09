@@ -471,7 +471,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					}
 				};
 				undoCursorRequest.onerror = function(e) {
-					cardbookRepository.cardbookDatabase.onerror(e);
+					cardbookRepository.cardbookActionsDatabase.onerror(e);
 				};
 			}
 			catch(e) {
@@ -543,7 +543,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					}
 				};
 				undoCursorRequest.onerror = function(e) {
-					cardbookRepository.cardbookDatabase.onerror(e);
+					cardbookRepository.cardbookActionsDatabase.onerror(e);
 				};
 			}
 			catch(e) {
