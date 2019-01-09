@@ -47,10 +47,6 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Permitir apagar contato">
 <!ENTITY cardbookToolbarPrintButtonLabel "Pré-visualização">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Pré-visualização da seleção">
-<!ENTITY cardbookToolbarBackButtonLabel "Desfazer">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
-<!ENTITY cardbookToolbarForwardButtonLabel "Refazer">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menu CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menu CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Busca por contatos">
