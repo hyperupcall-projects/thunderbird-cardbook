@@ -46,7 +46,7 @@
 <!ENTITY googleOauthPage.wizard.description "Google hitelesítés">
 
 <!ENTITY namePage.wizard.description "Névjegytár mappa tulajdonságok">
-<!ENTITY namePage.selected.label "Kiválasztott">
+<!ENTITY namePage.selected.label "Kijelölt">
 <!ENTITY namePage.name.label "Név">
 <!ENTITY namePage.color.label "Szín">
 <!ENTITY namePage.urnuuid.label "Használ urn:uuid">
