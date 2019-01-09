@@ -6,5 +6,5 @@
 <!ENTITY emailColumnLabel "E-mail">
 <!ENTITY sendEmailLabel "Új üzenet létrehozása">
 <!ENTITY sendEmailAccesskey "ü">
-<!ENTITY syncLightningMenuItemLabel "Lightning szinkronizálása">
-<!ENTITY syncLightningMenuAccesskey "s">
+<!ENTITY syncLightningMenuItemLabel "Naptár összehangolása">
+<!ENTITY syncLightningMenuAccesskey "ö">
