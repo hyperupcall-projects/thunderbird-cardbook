@@ -256,7 +256,7 @@
 
 <!ENTITY remindersTabLabel "Emlékeztetők">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Emlékeztesd keresztül felugró ablakban">
-<!ENTITY numberOfDaysForSearchingLabel "Az évfordulók kereséséhez a következő napok intervallumában">
+<!ENTITY numberOfDaysForSearchingLabel "Az évfordulók kereséséhez a következő napok időközében">
 <!ENTITY numberOfDaysForSearchingAccesskey "s">
 <!ENTITY showPopupOnStartupLabel "Indításkor felugró ablakban megjelenítése">
 <!ENTITY showPopupOnStartupAccesskey "f">
@@ -267,10 +267,10 @@
 <!ENTITY showPopupEvenIfNoBirthdayLabel "A felugró ablakok megjelenítése amikor az évfordulók listája üres">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "ü">
 <!ENTITY remindViaLightningGroupboxLabel "Thunderbird Lightning naptár kiegészítő keresztül emlékeztetés">
-<!ENTITY numberOfDaysForWritingLabel "Az évfordulók beírása a következő napok intervallumában">
+<!ENTITY numberOfDaysForWritingLabel "Az évfordulók beírása a következő napok időközében">
 <!ENTITY numberOfDaysForWritingAccesskey "e">
 <!ENTITY syncWithLightningOnStartupLabel "Naptár összehangolása indításkor">
-<!ENTITY syncWithLightningOnStartupAccesskey "L">
+<!ENTITY syncWithLightningOnStartupAccesskey "i">
 <!ENTITY calendarEntryTitleLabel "Naptári esemény címe">
 <!ENTITY calendarEntryTitleTooltip "Naptári esemény sablon címét. A bejelentésnek tartalmaznia kell a két helyőrzők %S, illetve helyébe nevét és életkorát.  Ha a mező üres egy szabványos üzenet jelentés.">
 <!ENTITY calendarEntryTitleAccesskey "C">
