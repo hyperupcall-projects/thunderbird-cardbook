@@ -10,7 +10,7 @@
 <!ENTITY cardbookTabButtonTooltip "Переключиться на вкладку CardBook">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Показывать только сообщения от людей в вашей адресной книге">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
 
 <!ENTITY newCardBookCardMenuLabel "Контакт CardBook…">
 <!ENTITY newCardBookCardMenuAccesskey "К">
