@@ -10,7 +10,7 @@
 <!ENTITY cardbookTabButtonTooltip "切换到 CardBook 标签页">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "仅显示来自地址簿中联系人的消息">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
 
 <!ENTITY newCardBookCardMenuLabel "CardBook 联系人…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
