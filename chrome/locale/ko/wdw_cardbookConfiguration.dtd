@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "x">
 <!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers. ??">
 <!ENTITY preferenceGroupboxLabel "필드 환경 설정">
 <!ENTITY usePreferenceValueLabel "기본 설정 값 사용 (가상 카드 전용 4점0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -230,7 +230,7 @@
 
 <!ENTITY miscEmailGroupboxLabel "이메일 보내는 중">
 <!ENTITY preferEmailPrefLabel "P로표시된 이메일 주소 선호">
-<!ENTITY preferEmailPrefAccesskey "">
+<!ENTITY preferEmailPrefAccesskey "P">
 <!ENTITY preferEmailPrefWarn "주소가 표시되지 않으면 메시지가 모든 연락처의 주소로 전송됩니다.">
 <!ENTITY warnEmptyEmailsLabel "이메일 주소없이 연락처에 이메일을 보내려고 할 때 경고하기">
 <!ENTITY warnEmptyEmailsAccesskey "W">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "시작시 번개와 동기화">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "캘린더 일정 제목">
-<!ENTITY calendarEntryTitleTooltip "캘린더 이벤트의 템플릿 제목. &#37;S라는 두 개의 플레이스홀더를 포함해야하며 이름과 나이로 각각 바꿉니다. 필드가 비어 있으면 표준 메시지가 사용됩니다.">
+<!ENTITY calendarEntryTitleTooltip "캘린더 이벤트의 템플릿 제목. %S라는 두 개의 플레이스홀더를 포함해야하며 이름과 나이로 각각 바꿉니다. 필드가 비어 있으면 표준 메시지가 사용됩니다.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "초기 설정">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
