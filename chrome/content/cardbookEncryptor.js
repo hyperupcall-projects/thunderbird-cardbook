@@ -41,11 +41,11 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			var encryptedData = await this.encrypt(data);
 			return Array.from(new Uint8Array(encryptedData), function (aChar) {
 				return String.fromCharCode(aChar);
-			}).join('');
+			}).join("");
 		},
 
 		decryptString: async function(aEncrypted) {
-			var data = Uint8Array.from(aEncrypted.split(''), function (aChar) {
+			var data = Uint8Array.from(aEncrypted.split(""), function (aChar) {
 				return aChar.charCodeAt(0);
 			});
 			var decryptedData = await this.decrypt(data);
@@ -54,7 +54,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 
 		get enabled() {
-			return cardbookPreferences.getBoolPref('extensions.cardbook.localDataEncryption.enabled', false);
+			return cardbookPreferences.getBoolPref("extensions.cardbook.localDataEncryption.enabled", false);
 		},
 
 		get crypto() {
@@ -73,14 +73,14 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			var key = await this.getStoredKey();
 			if (!key) {
 				var key = await this.generateKey();
-				var exportedKey = await this.crypto.subtle.exportKey('jwk', key);
+				var exportedKey = await this.crypto.subtle.exportKey("jwk", key);
 				this.storeKey(JSON.stringify(exportedKey));
 			}
 		},
 
 		getStoredLogin: function() {
 			try {
-				var foundLogins = Services.logins.findLogins({}, 'cardbook', null, 'Local DB Encryption');
+				var foundLogins = Services.logins.findLogins({}, "cardbook", null, "Local DB Encryption");
 				if (foundLogins.length > 0) return foundLogins[0];
 			}
 			catch(e) {
@@ -93,11 +93,11 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				var login = this.getStoredLogin();
 				if (login) {
 					return this.crypto.subtle.importKey(
-						'jwk',
+						"jwk",
 						JSON.parse(login.password),
-						{ name: 'AES-CTR' },
+						{ name: "AES-CTR" },
 						false,
-						['encrypt', 'decrypt']
+						["encrypt", "decrypt"]
 					);
 				}
 			}
@@ -107,9 +107,9 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		storeKey: function(key) {
-			var newLogin = Components.classes['@mozilla.org/login-manager/loginInfo;1']
+			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"]
 							.createInstance(Components.interfaces.nsILoginInfo);
-			newLogin.init('cardbook', null, 'Local DB Encryption', '', key, '', '');
+			newLogin.init("cardbook", null, "Local DB Encryption", "", key, "", "");
 			var modified = false;
 			try {
 				var foundLogin = this.getStoredLogin();
@@ -126,20 +126,20 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		generateKey: async function () {
 			return this.crypto.subtle.generateKey(
 				{
-					name:   'AES-CTR',
+					name:   "AES-CTR",
 					length: 256
 				},
 				true,
-				['encrypt', 'decrypt']
+				["encrypt", "decrypt"]
 			);
 		},
 
 		encrypt: async function (aInput) {
 			var key = await this.getStoredKey();
-			if (!key) throw new Error('failed to get secret key for encryption');
+			if (!key) throw new Error("failed to get secret key for encryption");
 			return this.crypto.subtle.encrypt(
 				{
-					name:    'AES-CTR',
+					name:    "AES-CTR",
 					counter: new Uint8Array(16),
 					length:  128
 				},
@@ -150,11 +150,11 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 		decrypt: async function (aEncrypted) {
 			var key = await this.getStoredKey();
-			if (!key) throw new Error('failed to get secret key for decryption');
+			if (!key) throw new Error("failed to get secret key for decryption");
 			try {
 				return this.crypto.subtle.decrypt(
 					{
-						name:    'AES-CTR',
+						name:    "AES-CTR",
 						counter: new Uint8Array(16),
 						length:  128
 					},
@@ -163,7 +163,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				);
 			}
 			catch(e) {
-				throw new Error('mismatched secret key: you need to clear all encrypted local data.');
+				throw new Error("mismatched secret key: you need to clear all encrypted local data.");
 			}
 		}
 
