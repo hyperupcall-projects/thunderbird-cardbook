@@ -8,6 +8,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 	var cardbookIndexedDB = {
 
+		get encryptionEnabled() {
+			return cardbookPreferences.getBoolPref("extensions.cardbook.localDataEncryption.enabled", false);
+		},
+
 		// first step in the initial load data
 		openDB: function () {
 			// generic output when errors on DB
@@ -64,12 +68,11 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		
 		// add or override the contact to the cache
 		addItem: async function (aDirPrefIdName, aCard) {
-			var encryptedCard = await cardbookEncryptor.encryptCard(aCard);
+			var storedCard = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.encryptCard(aCard)) : aCard;
 			var db = cardbookRepository.cardbookDatabase.db;
 			var transaction = db.transaction(["cards"], "readwrite");
 			var store = transaction.objectStore("cards");
-			//var cursorRequest = store.put(aCard);
-			var cursorRequest = store.put(encryptedCard);
+			var cursorRequest = store.put(storedCard);
 			cursorRequest.onsuccess = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to DB");
 			};
@@ -117,7 +120,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var card = await cardbookEncryptor.decryptCard(result.value);
+					var card = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
 					if (!card.deleted) {
 						cardbookRepository.addCardToRepository(card, myMode, card.cacheuri);
 						cardbookUtils.formatStringForOutput("cardLoadedFromCacheDB", [aDirPrefName, card.fn]);
@@ -153,7 +156,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var card = await cardbookEncryptor.decryptCard(result.value);
+					var card = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
 					if (card.cacheuri == aCacheuri && card.dirPrefId == params.aDirPrefId) {
 						cb(card, params);
 					}
@@ -297,12 +300,12 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			var store = transaction.objectStore("cardUndos");
 			var keyRange = IDBKeyRange.lowerBound(aUndoId);
 			var undoItem = {undoId : aUndoId, undoCode : aUndoCode, undoMessage : aUndoMessage, oldCards: aOldCards, newCards: aNewCards};
-			var encryptedItem = await cardbookEncryptor.encryptUndoItem(undoItem);
+			var storedItem = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.encryptUndoItem(undoItem)) : undoItem;
 			var cursorDeleteRequest = store.delete(keyRange);
 			cursorDeleteRequest.onsuccess = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : undo(s) more than " + aUndoId + " deleted from undoDB");
 
-				var cursorAddRequest = store.put(encryptedItem);
+				var cursorAddRequest = store.put(storedItem);
 				cursorAddRequest.onsuccess = function(e) {
 					cardbookRepository.currentUndoId = aUndoId;
 					cardbookActions.saveCurrentUndoId();
@@ -332,7 +335,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var item = await cardbookEncryptor.decryptUndoItem(result.value);
+					var item = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
 					var myTopic = "undoActionDone";
 					var myActionId = cardbookActions.startAction(myTopic, [item.undoMessage]);
 					for (var i = 0; i < item.newCards.length; i++) {
@@ -370,7 +373,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
-					var item = await cardbookEncryptor.decryptUndoItem(result.value);
+					var item = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
 					var myTopic = "redoActionDone";
 					var myActionId = cardbookActions.startAction(myTopic, [item.undoMessage]);
 					for (var i = 0; i < item.oldCards.length; i++) {

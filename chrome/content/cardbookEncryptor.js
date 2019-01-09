@@ -2,8 +2,6 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 	var cardbookEncryptor = {
 
 		encryptCard: async function (aCard) {
-			if (!this.enabled)
-				return aCard;
 			return {
 				cbid:      aCard.cbid,
 				cacheuri:  aCard.cacheuri,
@@ -13,16 +11,12 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		decryptCard: async function (aCard) {
-			if (!aCard.encrypted || !this.enabled)
-				return aCard;
 			var decryptedCard = JSON.parse(await this.decryptString(aCard.encrypted));
 			decryptedCard.deleted = aCard.deleted;
 			return decryptedCard;
 		},
 
 		encryptUndoItem: async function (aItem) {
-			if (!this.enabled)
-				return aItem;
 			return {
 				undoId:    aItem.undoId,
 				encrypted: await this.encryptString(JSON.stringify(aItem))
@@ -30,8 +24,6 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		decryptUndoItem: async function (aItem) {
-			if (!aItem.encrypted || !this.enabled)
-				return aItem;
 			return JSON.parse(await this.decryptString(aItem.encrypted));
 		},
 
@@ -50,11 +42,6 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			});
 			var decryptedData = await this.decrypt(data);
 			return (new TextDecoder()).decode(new Uint8Array(decryptedData));
-		},
-
-
-		get enabled() {
-			return cardbookPreferences.getBoolPref("extensions.cardbook.localDataEncryption.enabled", false);
 		},
 
 		get crypto() {
