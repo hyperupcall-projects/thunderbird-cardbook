@@ -92,6 +92,14 @@ if ("undefined" == typeof(ovl_filters)) {
 			cardbookActions.endAction(myActionId);
 		},
 
+		_searchEmails: function(aSearchValue, aEmail) {
+			if (aSearchValue != null && aSearchValue !== undefined && aSearchValue != "") {
+				return cardbookRepository.isEmailInPrefIdRegistered(aSearchValue, aEmail);
+			} else {
+				return cardbookRepository.isEmailRegistered(aEmail);
+			}
+		},
+
 		_matchEmails: function(aMsgHdrEmails, aSearchValue, aSearchOp) {
 			var addresses = {}, names = {}, fullAddresses = {};
 			MailServices.headerParser.parseHeadersWithArray(aMsgHdrEmails, addresses, names, fullAddresses);
@@ -102,13 +110,13 @@ if ("undefined" == typeof(ovl_filters)) {
 					case Components.interfaces.nsMsgSearchOp.IsInAB:
 					case Components.interfaces.nsMsgSearchOp.IsntInAB:
 						if (i === 0) {
-							if (cardbookRepository.isEmailInPrefIdRegistered(aSearchValue, addresses.value[i])) {
+							if (ovl_filters._searchEmails(aSearchValue, addresses.value[i])) {
 								matches = true;
 							} else {
 								matches = false;
 							}
 						} else {
-							if (cardbookRepository.isEmailInPrefIdRegistered(aSearchValue, addresses.value[i])) {
+							if (ovl_filters._searchEmails(aSearchValue, addresses.value[i])) {
 								matches = (matches && true);
 							} else {
 								matches = (matches && false);
@@ -258,6 +266,48 @@ if ("undefined" == typeof(ovl_filters)) {
 				}
 			};
 			MailServices.filters.addCustomTerm(searchAll);
+
+			var searchCorrespondents = {
+				id: "cardbook#searchCorrespondents",
+				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchCorrespondents.name"),
+				getEnabled: function (scope, op) {
+					return ovl_filters._isLocalSearch(scope);
+				},
+				needsBody: false,
+				getAvailable: function (scope, op) {
+					return ovl_filters._isLocalSearch(scope);
+				},
+				getAvailableOperators: function (scope, length) {
+					if (!ovl_filters._isLocalSearch(scope)) {
+						length.value = 0;
+						return [];
+					}
+					length.value = 2;
+					return [Components.interfaces.nsMsgSearchOp.IsInAB, Components.interfaces.nsMsgSearchOp.IsntInAB];
+				},
+				// true && false => false
+				// true || false => true
+				match: function (aMsgHdr, aSearchValue, aSearchOp) {
+					if (aSearchOp == Components.interfaces.nsMsgSearchOp.IsntInAB) {
+						if (cardbookRepository.isOutgoingMail(aMsgHdr)) {
+							return (ovl_filters._matchEmails(aMsgHdr.recipients, aSearchValue, aSearchOp) &&
+									ovl_filters._matchEmails(aMsgHdr.ccList, aSearchValue, aSearchOp) &&
+									ovl_filters._matchEmails(aMsgHdr.bccList, aSearchValue, aSearchOp));
+						} else {
+							return ovl_filters._matchEmails(aMsgHdr.author, aSearchValue, aSearchOp);
+						}
+					} else {
+						if (cardbookRepository.isOutgoingMail(aMsgHdr)) {
+							return (ovl_filters._matchEmails(aMsgHdr.recipients, aSearchValue, aSearchOp) ||
+									ovl_filters._matchEmails(aMsgHdr.ccList, aSearchValue, aSearchOp) ||
+									ovl_filters._matchEmails(aMsgHdr.bccList, aSearchValue, aSearchOp));
+						} else {
+							return ovl_filters._matchEmails(aMsgHdr.author, aSearchValue, aSearchOp);
+						}
+					}
+				}
+			};
+			MailServices.filters.addCustomTerm(searchCorrespondents);
 
 			var addFrom = {
 				id: "cardbook#addFrom",

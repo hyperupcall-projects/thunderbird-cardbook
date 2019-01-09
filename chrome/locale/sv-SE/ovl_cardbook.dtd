@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "CardBook">
 <!ENTITY cardbookTabButtonTooltip "Växla till CardBook fliken">
 
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Visar endast meddelanden från personer i adressboken">
+
 <!ENTITY newCardBookCardMenuLabel "CardBook kontakt…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">

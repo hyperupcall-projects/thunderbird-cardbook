@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "CardBook">
 <!ENTITY cardbookTabButtonTooltip "Ga naar CardBook-tab">
 
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Alleen berichten van personen in uw adresboek tonen">
+
 <!ENTITY newCardBookCardMenuLabel "CardBook contactpersoon…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">

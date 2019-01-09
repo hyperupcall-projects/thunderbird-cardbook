@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "CardBook">
 <!ENTITY cardbookTabButtonTooltip "Preklopi na zavihek CardBook">
 
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Prikaži samo sporočila od oseb v mojem imeniku">
+
 <!ENTITY newCardBookCardMenuLabel "Stik CardBook …">
 <!ENTITY newCardBookCardMenuAccesskey "S">
 <!ENTITY newCardBookCardMenuKey "N">

@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "Kontakti">
 <!ENTITY cardbookTabButtonTooltip "Prebaci u CardBook tab">
 
+<!ENTITY cardbookQFBButtonLabel "Kontakti">
+<!ENTITY cardbookQFBButtonTooltip "Prikaži samo poruke od ljudi iz vašeg adresara">
+
 <!ENTITY newCardBookCardMenuLabel "CardBook kontakt…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">

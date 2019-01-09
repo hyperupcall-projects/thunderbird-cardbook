@@ -9,6 +9,9 @@
 <!ENTITY cardbookTabButtonLabel "Danh bạ">
 <!ENTITY cardbookTabButtonTooltip "Chuyển sang Thẻ Danh bạ">
 
+<!ENTITY cardbookQFBButtonLabel "Danh bạ">
+<!ENTITY cardbookQFBButtonTooltip "Chỉ hiện thư tin từ những người trong sổ địa chỉ của bạn">
+
 <!ENTITY newCardBookCardMenuLabel "Danh bạ…">
 <!ENTITY newCardBookCardMenuAccesskey "D">
 <!ENTITY newCardBookCardMenuKey "D">

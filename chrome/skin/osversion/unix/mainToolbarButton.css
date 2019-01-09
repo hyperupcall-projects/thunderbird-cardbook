@@ -7,9 +7,11 @@
 	list-style-image: url("chrome://cardbook/skin/cardbook_16_16.png");
 }
 
+#qfb-cardbook,
 #cardbookToolbarButton {
 	list-style-image: url("chrome://cardbook/skin/cardbook_24_24.png");
 }
+toolbar[brighttext] #qfb-cardbook,
 toolbar[brighttext] #cardbookToolbarButton {
 	list-style-image: url("chrome://cardbook/skin/cardbook_24_24.png");
 }

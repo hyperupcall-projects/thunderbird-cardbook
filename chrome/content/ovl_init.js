@@ -101,7 +101,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "33.5");
+			prefs.setCharPref("addonVersion", "33.6");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			prefs.setCharPref("localDataEncryption.enabled", false);
@@ -179,7 +179,6 @@ if ("undefined" == typeof(ovl_synchro)) {
 			ovl_synchro.lTimerSync = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			ovl_synchro.lTimerSync.initWithCallback(ovl_synchro.lEventTimerSync, 1000, Components.interfaces.nsITimer.TYPE_ONE_SHOT);
 		}
-
 	};
 
 	var loader = Services.scriptloader;
