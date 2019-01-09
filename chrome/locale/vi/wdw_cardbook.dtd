@@ -47,6 +47,10 @@
 <!ENTITY cardbookToolbarRemoveButtonTooltip "Xóa liên hệ đã chọn">
 <!ENTITY cardbookToolbarPrintButtonLabel "Xem trước Bản in">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Xem trước Bản in của vùng lựa chọn">
+<!ENTITY cardbookToolbarBackButtonLabel "Hoàn tác">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarForwardButtonLabel "Làm lại">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Trình đơn Danh bạ">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Trình đơn Danh bạ">
 <!ENTITY cardbookToolbarSearchBoxLabel "Tìm kiếm danh bạ">
