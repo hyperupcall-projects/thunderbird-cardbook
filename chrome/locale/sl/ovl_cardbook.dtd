@@ -10,7 +10,7 @@
 <!ENTITY cardbookTabButtonTooltip "Preklopi na zavihek CardBook">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Prikaži samo sporočila od oseb v mojem imeniku">
+<!ENTITY cardbookQFBButtonTooltip "Show only messages from people in your address book">
 
 <!ENTITY newCardBookCardMenuLabel "Stik CardBook …">
 <!ENTITY newCardBookCardMenuAccesskey "S">
