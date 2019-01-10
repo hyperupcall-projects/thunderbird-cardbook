@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "起動時にLightningと同期する">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "イベントのタイトル">
-<!ENTITY calendarEntryTitleTooltip "イベントのテンプレートタイトル。2つのプレースホルダ%Sがそれぞれ名前と年齢に置き換えられます。フィールドが空の場合、標準メッセージが使用されます。">
+<!ENTITY calendarEntryTitleTooltip "イベントのテンプレートタイトル。2つのプレースホルダ&#37;Sがそれぞれ名前と年齢に置き換えられます。フィールドが空の場合、標準メッセージが使用されます。">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "デフォルトに戻す">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
