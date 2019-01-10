@@ -112,7 +112,7 @@
 <!ENTITY dateDisplayedFormatAccesskey "y">
 <!ENTITY defaultRegionLabel "Default Region:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "Default region for addresses and formatting phone numbers. ">
 <!ENTITY preferenceGroupboxLabel "Oznaczenie Podstawowy">
 <!ENTITY usePreferenceValueLabel "Używaj wartości ustawienia (tylko vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "Y">
@@ -163,8 +163,8 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "Usuń">
 <!ENTITY deleteIMPPAccesskey "U">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL opening for soft phones">
+<!ENTITY URLPhoneGroupboxWarn "This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.">
 <!ENTITY URLPhoneURLLabel "URL">
 <!ENTITY URLPhoneURLAccesskey "R">
 <!ENTITY URLPhoneUserLabel "Nazwa użytkownika">
@@ -173,7 +173,7 @@
 <!ENTITY URLPhonePasswordAccesskey "H">
 <!ENTITY URLPhonePasswordShowLabel "Pokaż">
 <!ENTITY URLPhonePasswordShowAccesskey "P">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Run in background">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Kolejność">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Synchronizuj z Lightning przy starcie">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Nazwa wydarzenia">
-<!ENTITY calendarEntryTitleTooltip "Szablon nazwy wydarzenia. Powinien zawierać dwa pola %S, odpowiednio zastępowane imieniem i nazwiskiem oraz wiekiem. Jeśli pole jest puste, użyty zostanie komunikat domyślny.">
+<!ENTITY calendarEntryTitleTooltip "Szablon nazwy wydarzenia. Powinien zawierać dwa pola &#37;S, odpowiednio zastępowane imieniem i nazwiskiem oraz wiekiem. Jeśli pole jest puste, użyty zostanie komunikat domyślny.">
 <!ENTITY calendarEntryTitleAccesskey "y">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Przywróć domyślne">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "P">
