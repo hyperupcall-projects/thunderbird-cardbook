@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Datum Textformat:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Default Region:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "Default region for addresses and formatting phone numbers. ">
 <!ENTITY preferenceGroupboxLabel "Fält PREF">
 <!ENTITY usePreferenceValueLabel "Använd ett preferensvärde (endast för vCard 4,0)">
 <!ENTITY usePreferenceValueAccesskey "v">
@@ -163,8 +163,8 @@
 <!ENTITY renameIMPPAccesskey "R">
 <!ENTITY deleteIMPPLabel "Ta bort">
 <!ENTITY deleteIMPPAccesskey "T">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL opening for soft phones">
+<!ENTITY URLPhoneGroupboxWarn "This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.">
 <!ENTITY URLPhoneURLLabel "Webbadress">
 <!ENTITY URLPhoneURLAccesskey "W">
 <!ENTITY URLPhoneUserLabel "Användarnamn">
@@ -173,7 +173,7 @@
 <!ENTITY URLPhonePasswordAccesskey "s">
 <!ENTITY URLPhonePasswordShowLabel "Visa">
 <!ENTITY URLPhonePasswordShowAccesskey "V">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Run in background">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Rankning">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Synkronisera med Lightning vid uppstart">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Titel för kalenderhändelse">
-<!ENTITY calendarEntryTitleTooltip "Mall titel för kalenderhändelsen. Den ska innehålla två platshållare %S, respektive ersatt med namn och ålder. Om fältet är tomt används ett standardmeddelande.">
+<!ENTITY calendarEntryTitleTooltip "Mall titel för kalenderhändelsen. Den ska innehålla två platshållare &#37;S, respektive ersatt med namn och ålder. Om fältet är tomt används ett standardmeddelande.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Återställ till standard">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "t">
