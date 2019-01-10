@@ -309,12 +309,3 @@ var ABFacetingFilter = {
 	},
 };
 QuickFilterManager.defineFilter(ABFacetingFilter);
-
-window.addEventListener("load", function(e) {
-
-	if (cardbookPreferences.getBoolPref("extensions.cardbook.exclusive")) {
-		document.getElementById('qfb-inaddrbook').hidden = true;
-	}
-
-	window.removeEventListener('load', arguments.callee, true);
-}, false);

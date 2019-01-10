@@ -184,7 +184,7 @@ You are encouraged to contribute to the [CardBook Manual](https://gitlab.com/Car
 
 You are welcomed to contribute to this project by:
 * [voting to replace the Thunderbird Address Book with CardBook](https://gitlab.com/CardBook/CardBook#vote-to-replace-the-thunderbird-address-book-with-cardbook)
-* adding or improving the localizations (i.e. translations) at [locale](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale) or by emailing (in English or French) [cardbook.thunderbird@gmail.com](mailto:cardbook.thunderbird@gmail.com)
+* adding or improving the localizations (i.e. translations) of CardBook via [Crowdin](https://crowdin.com/project/cardbook) (if your language is not listed, please create an [issue](https://gitlab.com/CardBook/CardBook/issues))
 * creating [issues](https://gitlab.com/CardBook/CardBook/issues) about problems
 * creating [issues](https://gitlab.com/CardBook/CardBook/issues) about possible improvements
 * helping people who have problems or questions
@@ -211,6 +211,7 @@ You are welcomed to contribute to this project by:
 * Boris Prüssmann
 * Michael Roland
 * Lukáš Tyrychtr
+* [YUKI "Piro" Hiroshi](https://gitlab.com/piroor)
 * Marco Zehe
 
 
@@ -236,6 +237,7 @@ You are welcomed to contribute to this project by:
 * Agnese Morettini ([it](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/it)) [Scarica ora](https://addons.thunderbird.net/it/addon/cardbook/)
 * いつき ([ja](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/ja)) [今すぐダウンロード](https://addons.thunderbird.net/ja/addon/cardbook/)
 * 千秋 ([ja](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/ja)) [今すぐダウンロード](https://addons.thunderbird.net/ja/addon/cardbook/)
+* [YUKI "Piro" Hiroshi](https://gitlab.com/piroor) ([ja](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/ja)) [今すぐダウンロード](https://addons.thunderbird.net/ja/addon/cardbook/)
 * 공성은 ([ko](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/ko)) [다운로드](https://addons.thunderbird.net/ko/addon/cardbook/)
 * Gintautas ([lt](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/lt)) [Parsiųsti dabar](https://addons.thunderbird.net/lt/thunderbird/addon/cardbook/)
 * Han Knols ([nl](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/nl)) [Nu downloaden](https://addons.thunderbird.net/nl/addon/cardbook/)

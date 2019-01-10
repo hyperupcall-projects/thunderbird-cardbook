@@ -1,6 +1,6 @@
 <!ENTITY cardbookMenuItemLabel "Névjegyzék">
 <!ENTITY cardbookMenuItemAccesskey "N">
-<!ENTITY cardbookMenuItemKey "b">
+<!ENTITY cardbookMenuItemKey "N">
 <!ENTITY cardbookMenuItemTooltip "A névjegyzék megjelenítése">
 
 <!ENTITY cardbookToolbarButtonLabel "Névjegyzék">
@@ -10,13 +10,13 @@
 <!ENTITY cardbookTabButtonTooltip "Átváltás a névjegyzék lapra">
 
 <!ENTITY cardbookQFBButtonLabel "Névjegyzék">
-<!ENTITY cardbookQFBButtonTooltip "Csak a címjegyzékben szereplő személyektől érkezett üzenetek megjelenítése">
+<!ENTITY cardbookQFBButtonTooltip "Csak a névjegytárban lévő emberek üzeneteinek megjelenítése">
 
-<!ENTITY newCardBookCardMenuLabel "Névjegy (Névjegyzék)…">
+<!ENTITY newCardBookCardMenuLabel "Névjegy…">
 <!ENTITY newCardBookCardMenuAccesskey "j">
 <!ENTITY newCardBookCardMenuKey "N">
-<!ENTITY newCardBookSearchMenuLabel "CardBook keresése…">
-<!ENTITY newCardBookSearchMenuAccesskey "C">
+<!ENTITY newCardBookSearchMenuLabel "Keresése…">
+<!ENTITY newCardBookSearchMenuAccesskey "K">
 <!ENTITY addToCardBookMenuLabel "Felvétel a névjegyzékbe (Névjegyzék)">
 <!ENTITY addToCardBookMenuAccesskey "v">
 <!ENTITY editInCardBookMenuLabel "Névjegy szerkesztése (Névjegyzék)">
