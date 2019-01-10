@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "启动时同步 Lightning">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "日历事件的标题">
-<!ENTITY calendarEntryTitleTooltip "日历事件的模板标题应包含两个占位符 %S, 分别替换为名称和年龄如果字段为空，使用标准消息">
+<!ENTITY calendarEntryTitleTooltip "日历事件的模板标题应包含两个占位符 &#37;S, 分别替换为名称和年龄如果字段为空，使用标准消息">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "恢复默认">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
