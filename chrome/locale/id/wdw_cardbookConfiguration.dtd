@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "K">
 <!ENTITY dateDisplayedFormatLabel "Format Teks Tanggal:">
 <!ENTITY dateDisplayedFormatAccesskey "F">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Default Region:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "Default region for addresses and formatting phone numbers. ">
 <!ENTITY preferenceGroupboxLabel "Lapangan PREFERENSI">
 <!ENTITY usePreferenceValueLabel "Gunakan nilai preferensi (hanya untuk vKartu 4,0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -163,8 +163,8 @@
 <!ENTITY renameIMPPAccesskey "h">
 <!ENTITY deleteIMPPLabel "Hapus">
 <!ENTITY deleteIMPPAccesskey "H">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL opening for soft phones">
+<!ENTITY URLPhoneGroupboxWarn "This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.">
 <!ENTITY URLPhoneURLLabel "Alamat URL">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "Nama Pengguna">
@@ -173,7 +173,7 @@
 <!ENTITY URLPhonePasswordAccesskey "S">
 <!ENTITY URLPhonePasswordShowLabel "Menunjukkan">
 <!ENTITY URLPhonePasswordShowAccesskey "M">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Run in background">
 <!ENTITY URLPhoneBackgroundAccesskey "R">
 
 <!ENTITY customFieldRankLabel "Pangkat">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Sinkronkan dengan Lightning saat startup">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Judul untuk acara kalender">
-<!ENTITY calendarEntryTitleTooltip "Judul template untuk acara kalender. Ini harus berisi dua placeholder %S, masing-masing diganti dengan nama dan umur. Jika bidang kosong, pesan standar digunakan.">
+<!ENTITY calendarEntryTitleTooltip "Judul template untuk acara kalender. Ini harus berisi dua placeholder &#37;S, masing-masing diganti dengan nama dan umur. Jika bidang kosong, pesan standar digunakan.">
 <!ENTITY calendarEntryTitleAccesskey "p">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Kembalikan Nilai Default">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "K">
