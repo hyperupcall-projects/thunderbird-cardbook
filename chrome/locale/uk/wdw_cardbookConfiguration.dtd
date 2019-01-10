@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "Д">
 <!ENTITY dateDisplayedFormatLabel "Формат формату дати:">
 <!ENTITY dateDisplayedFormatAccesskey "Ф">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Default Region:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "Default region for addresses and formatting phone numbers. ">
 <!ENTITY preferenceGroupboxLabel "Поле PREF">
 <!ENTITY usePreferenceValueLabel "Використовуйте значення параметрів (тільки для vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "п">
@@ -163,8 +163,8 @@
 <!ENTITY renameIMPPAccesskey "З">
 <!ENTITY deleteIMPPLabel "Видалити">
 <!ENTITY deleteIMPPAccesskey "В">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL opening for soft phones">
+<!ENTITY URLPhoneGroupboxWarn "This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.">
 <!ENTITY URLPhoneURLLabel "Уніфікований покажчик інформаційного ресурсу «URL»">
 <!ENTITY URLPhoneURLAccesskey "У">
 <!ENTITY URLPhoneUserLabel "Ім'я користувача">
@@ -173,7 +173,7 @@
 <!ENTITY URLPhonePasswordAccesskey "П">
 <!ENTITY URLPhonePasswordShowLabel "Показати">
 <!ENTITY URLPhonePasswordShowAccesskey "о">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Run in background">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Ранг">
@@ -272,7 +272,7 @@
 <!ENTITY syncWithLightningOnStartupLabel "Синхронізувати з Lightning при запуску">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "Назва для календарної події">
-<!ENTITY calendarEntryTitleTooltip "Назва шаблону для події календаря. Вона повинна містити два заповнювачі %S, відповідно замінити їх ім'ям та віком. Якщо поле порожнє, використовується стандартне повідомлення.">
+<!ENTITY calendarEntryTitleTooltip "Назва шаблону для події календаря. Вона повинна містити два заповнювачі &#37;S, відповідно замінити їх ім'ям та віком. Якщо поле порожнє, використовується стандартне повідомлення.">
 <!ENTITY calendarEntryTitleAccesskey "ш">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Відновити типові">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "т">
