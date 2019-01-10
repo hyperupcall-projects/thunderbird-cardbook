@@ -107,7 +107,7 @@
 <!ENTITY resetAdrFormulaAccesskey "R">
 <!ENTITY miscEditingGroupboxLabel "杂项">
 <!ENTITY preferEmailEditionLabel "双击联系人编辑联系人而非向其发送电子邮件">
-<!ENTITY preferEmailEditionAccesskey "k">
+<!ENTITY preferEmailEditionAccesskey "R">
 <!ENTITY dateDisplayedFormatLabel "日期文本格式:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
 <!ENTITY defaultRegionLabel "默认区域:">
