@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Dodaj nov imenik">
 
 <!ENTITY welcomePage.wizard.description "Dobrodošli">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.">
 
 <!ENTITY initialPage.wizard.description "Mesto novega imenika.">
 <!ENTITY initialPage.description "Ali je vaš imenik shranjen krajevno ali oddaljeno?">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Oddaljeno">
 <!ENTITY initialPage.standard.label "Uvozi Thunderbirdove običajne imenike">
 <!ENTITY initialPage.search.label "Išči v obstoječih imenikih">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.find.label "Search for remote address books">
 
 <!ENTITY localPage.wizard.description "Vrsta in mesto novega krajevnega imenika.">
 <!ENTITY localPage.type.description "Katere vrste je vaš krajevni imenik?">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Imena">
 <!ENTITY namesPage.name.description "Odkritih je bilo več imenikov. Izberite, katere imenike želite odpreti, in njihova imena:">
 
-<!ENTITY findPage.wizard.description "??Remote address book search??">
-<!ENTITY findPage.name1.description "??No remote address books found.??">
-<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
-<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
+<!ENTITY findPage.wizard.description "Remote address book search">
+<!ENTITY findPage.name1.description "No remote address books found.">
+<!ENTITY findPage.name2.description "One remote address book found. Validate remote address book to add:">
+<!ENTITY findPage.name3.description "Multiple remote address books found. Validate remote address books to add:">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.wizard.description "Address books configuration">
 <!ENTITY finishPage.description "Vaš nov imenik je bil uspešno nastavljen.">
 <!ENTITY finishsPage.description "Novi imeniki so bili uspešno nastavljeni.">
