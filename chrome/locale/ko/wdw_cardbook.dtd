@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "인쇄 미리보기">
 <!ENTITY cardbookToolbarPrintButtonTooltip "선택한 항목의 인쇄 미리보기">
 <!ENTITY cardbookToolbarBackButtonLabel "실행 취소">
-<!ENTITY cardbookToolbarBackButtonTooltip "Go back one action">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
 <!ENTITY cardbookToolbarForwardButtonLabel "재실행">
-<!ENTITY cardbookToolbarForwardButtonTooltip "Go forward one action">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "연락처 메뉴">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "연락처 메뉴">
 <!ENTITY cardbookToolbarSearchBoxLabel "연락처 검색">
@@ -59,8 +59,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "새 저장된 검색 폴더 만들기">
 <!ENTITY cardbookToolbarThMenuButtonLabel "응용 메뉴">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "&brandShortName; 메뉴 표시">
-<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
-<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "일반">
 <!ENTITY mailPopularityTabLabel "메일 인기">

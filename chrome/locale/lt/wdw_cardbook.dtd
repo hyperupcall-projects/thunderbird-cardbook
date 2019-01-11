@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Spaudinio peržiūra">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Spaudinio peržiūra iš pasirinkimas">
 <!ENTITY cardbookToolbarBackButtonLabel "Atšaukti">
-<!ENTITY cardbookToolbarBackButtonTooltip "Go back one action">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
 <!ENTITY cardbookToolbarForwardButtonLabel "Atstatyti">
-<!ENTITY cardbookToolbarForwardButtonTooltip "Go forward one action">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Kontaktai meniu">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Kontaktai meniu">
 <!ENTITY cardbookToolbarSearchBoxLabel "Kontaktai ieškoti">
@@ -59,8 +59,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Sukurkite naują išsaugotą paieškos aplanką">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Programos Meniu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Atverti programos &brandShortName; meniu">
-<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
-<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Bendrasis">
 <!ENTITY mailPopularityTabLabel "Pašto populiarumas">

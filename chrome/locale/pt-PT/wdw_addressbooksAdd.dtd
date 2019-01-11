@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Adicionar nova agenda">
 
 <!ENTITY welcomePage.wizard.description "Benvindo">
-<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Localização de nova agenda.">
 <!ENTITY initialPage.description "A agenda é local ou remota?">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Remota">
 <!ENTITY initialPage.standard.label "Importar agendas do Thunderbird">
 <!ENTITY initialPage.search.label "Procurar em agendas existentes">
-<!ENTITY initialPage.find.label "Search for remote address books">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Tipo e localização de nova agenda local.">
 <!ENTITY localPage.type.description "Qual o tipo de agenda local?">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Nomes">
 <!ENTITY namesPage.name.description "Fora descobertas várais agendas. Escolha qual quer abrir e o seu nome: ">
 
-<!ENTITY findPage.wizard.description "Remote address book search">
-<!ENTITY findPage.name1.description "No remote address books found.">
-<!ENTITY findPage.name2.description "One remote address book found. Validate remote address book to add:">
-<!ENTITY findPage.name3.description "Multiple remote address books found. Validate remote address books to add:">
+<!ENTITY findPage.wizard.description "??Remote address book search??">
+<!ENTITY findPage.name1.description "??No remote address books found.??">
+<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
+<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
 
-<!ENTITY finishPage.wizard.description "Address books configuration">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
 <!ENTITY finishPage.description "A sua nova agenda foi configurada com sucesso.">
 <!ENTITY finishsPage.description "As novas agendas estão configuradas com sucesso.">

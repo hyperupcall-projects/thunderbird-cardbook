@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Tekstualni oblik datuma:">
 <!ENTITY dateDisplayedFormatAccesskey "d">
-<!ENTITY defaultRegionLabel "Default Region:">
+<!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "Default region for addresses and formatting phone numbers. ">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Polje PREF">
 <!ENTITY usePreferenceValueLabel "Koristite željenu vrijednost (samo za vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "ž">
@@ -173,7 +173,7 @@
 <!ENTITY URLPhonePasswordAccesskey "L">
 <!ENTITY URLPhonePasswordShowLabel "Pokaži">
 <!ENTITY URLPhonePasswordShowAccesskey "P">
-<!ENTITY URLPhoneBackgroundLabel "Run in background">
+<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Rangiranje">

@@ -75,7 +75,7 @@
 <!ENTITY mailPopularityTabAccesskey "M">
 <!ENTITY technicalTabLabel "技術情報">
 <!ENTITY technicalTabAccesskey "T">
-<!ENTITY vCardTabLabel "仮想カード「vCard」">
+<!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTabLabel "詳細">
 <!ENTITY advancedTabAccesskey "A">
@@ -120,11 +120,11 @@
 <!ENTITY preferenceValueAccesskey "V">
 
 <!ENTITY ABtypesGroupboxLabel "アドレス帳">
-<!ENTITY typesCategoryGoogleLabel "グーグル">
+<!ENTITY typesCategoryGoogleLabel "Google">
 <!ENTITY typesCategoryGoogleAccesskey "G">
-<!ENTITY typesCategoryAppleLabel "リンゴ">
+<!ENTITY typesCategoryAppleLabel "Apple">
 <!ENTITY typesCategoryAppleAccesskey "A">
-<!ENTITY typesCategoryYahooLabel "ヤフー">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
 <!ENTITY typesCategoryYahooAccesskey "Y">
 <!ENTITY typesCategoryOthersLabel "その他">
 <!ENTITY typesCategoryOthersAccesskey "O">
@@ -133,11 +133,11 @@
 <!ENTITY typesCategoryAdrAccesskey "S">
 <!ENTITY typesCategoryEmailLabel "メール">
 <!ENTITY typesCategoryEmailAccesskey "M">
-<!ENTITY typesCategoryImppLabel "インスタントメッセージングとプレゼンスプロトコル「IMPP」">
+<!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "電話">
 <!ENTITY typesCategoryTelAccesskey "H">
-<!ENTITY typesCategoryUrlLabel "ユニフォームリソースロケータ「URL」">
+<!ENTITY typesCategoryUrlLabel "URL">
 <!ENTITY typesCategoryUrlAccesskey "U">
 <!ENTITY typesLabelLabel "ラベル">
 <!ENTITY addTypeLabel "追加">
@@ -165,7 +165,7 @@
 <!ENTITY deleteIMPPAccesskey "D">
 <!ENTITY URLPhoneGroupboxLabel "IP電話を開くURL">
 <!ENTITY URLPhoneGroupboxWarn "このセクションは電話用のプロトコルのURLを選択した場合に使われます。URLは電話番号を埋め込む箇所を示すための「$1」を含む必要があります。">
-<!ENTITY URLPhoneURLLabel "ユニフォームリソースロケータ「URL」">
+<!ENTITY URLPhoneURLLabel "URL">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "ユーザー名">
 <!ENTITY URLPhoneUserAccesskey "t">

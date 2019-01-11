@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Förhandsgranska utskrift">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Tillåt att skriva ut valda">
 <!ENTITY cardbookToolbarBackButtonLabel "Ångra">
-<!ENTITY cardbookToolbarBackButtonTooltip "Go back one action">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
 <!ENTITY cardbookToolbarForwardButtonLabel "Gör om">
-<!ENTITY cardbookToolbarForwardButtonTooltip "Go forward one action">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "CardBook meny">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "CardBook meny">
 <!ENTITY cardbookToolbarSearchBoxLabel "Kontakt sök">
@@ -59,8 +59,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Flervalssökning">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Visa &brandShortName; Menyn">
-<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
-<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Allmänt">
 <!ENTITY mailPopularityTabLabel "Mejl räknare">

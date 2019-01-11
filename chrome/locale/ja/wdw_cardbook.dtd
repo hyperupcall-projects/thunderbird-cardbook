@@ -65,7 +65,7 @@
 <!ENTITY generalTabLabel "一般">
 <!ENTITY mailPopularityTabLabel "メールの送信頻度">
 <!ENTITY technicalTabLabel "技術情報">
-<!ENTITY vCardTabLabel "仮想カード「vCard」">
+<!ENTITY vCardTabLabel "vCard">
 
 <!ENTITY categoriesGroupboxLabel "カテゴリー">
 <!ENTITY noteTabLabel "メモ">

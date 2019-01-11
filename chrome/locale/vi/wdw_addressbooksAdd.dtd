@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Thêm sổ địa chỉ mới">
 
 <!ENTITY welcomePage.wizard.description "Chào mừng!">
-<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Vị trí của sổ địa chỉ mới.">
 <!ENTITY initialPage.description "Vị trí của sổ địa chỉ:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Xa">
 <!ENTITY initialPage.standard.label "Nhập các sổ địa chỉ chuẩn Thunderbird">
 <!ENTITY initialPage.search.label "Tìm kiếm trong sổ địa chỉ hiện có">
-<!ENTITY initialPage.find.label "Search for remote address books">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Nhập và vị trí của sổ địa chỉ địa phương mới.">
 <!ENTITY localPage.type.description "Loại sổ địa chỉ địa phương:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Tên">
 <!ENTITY namesPage.name.description "Nhiều cuốn sách địa chỉ đã được phát hiện. Chọn sách địa chỉ bạn muốn mở và tên của họ:">
 
-<!ENTITY findPage.wizard.description "Remote address book search">
-<!ENTITY findPage.name1.description "No remote address books found.">
-<!ENTITY findPage.name2.description "One remote address book found. Validate remote address book to add:">
-<!ENTITY findPage.name3.description "Multiple remote address books found. Validate remote address books to add:">
+<!ENTITY findPage.wizard.description "??Remote address book search??">
+<!ENTITY findPage.name1.description "??No remote address books found.??">
+<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
+<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
 
-<!ENTITY finishPage.wizard.description "Address books configuration">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
 <!ENTITY finishPage.description "Sổ địa chỉ mới của bạn đã được định cấu hình thành công.">
 <!ENTITY finishsPage.description "Sổ địa chỉ mới của bạn đã được định cấu hình thành công.">

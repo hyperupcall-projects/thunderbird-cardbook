@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Tambahkan buku alamat baru">
 
 <!ENTITY welcomePage.wizard.description "SELAMAT DATANG!">
-<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Lokasi untuk buku alamat baru.">
 <!ENTITY initialPage.description "Alamat buku lokasi:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Jauh">
 <!ENTITY initialPage.standard.label "Impor buku alamat standar Thunderbird">
 <!ENTITY initialPage.search.label "Cari ke dalam buku alamat yang ada">
-<!ENTITY initialPage.find.label "Search for remote address books">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Jenis dan lokasi dari buku alamat lokal yang baru.">
 <!ENTITY localPage.type.description "Jenis buku alamat lokal:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Nama">
 <!ENTITY namesPage.name.description "Beberapa buku alamat telah ditemukan. Pilih buku alamat mana yang ingin Anda buka dan namanya:">
 
-<!ENTITY findPage.wizard.description "Remote address book search">
-<!ENTITY findPage.name1.description "No remote address books found.">
-<!ENTITY findPage.name2.description "One remote address book found. Validate remote address book to add:">
-<!ENTITY findPage.name3.description "Multiple remote address books found. Validate remote address books to add:">
+<!ENTITY findPage.wizard.description "??Remote address book search??">
+<!ENTITY findPage.name1.description "??No remote address books found.??">
+<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
+<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
 
-<!ENTITY finishPage.wizard.description "Address books configuration">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
 <!ENTITY finishPage.description "Buku alamat baru Anda telah berhasil dikonfigurasi.">
 <!ENTITY finishsPage.description "Buku alamat baru Anda telah berhasil dikonfigurasi.">

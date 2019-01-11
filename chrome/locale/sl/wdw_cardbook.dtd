@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Predogled tiskanja">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Dovoli tiskanje izbire">
 <!ENTITY cardbookToolbarBackButtonLabel "Razveljavi">
-<!ENTITY cardbookToolbarBackButtonTooltip "Go back one action">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
 <!ENTITY cardbookToolbarForwardButtonLabel "Uveljavi">
-<!ENTITY cardbookToolbarForwardButtonTooltip "Go forward one action">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Meni CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Meni CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Iskanje stikov">
@@ -59,8 +59,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Išči po več merilih">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Programski meni">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Prikaži meni &brandShortName;">
-<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
-<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Splošno">
 <!ENTITY mailPopularityTabLabel "Priljubljenost pošte">
@@ -107,7 +107,7 @@
 <!ENTITY openURLTreeLabel "Odpri URL">
 
 <!ENTITY copyCardTreeLabel "Kopiraj vnos">
-<!ENTITY pasteCardTreeLabel "Paste entry">
+<!ENTITY pasteCardTreeLabel "??Paste entry??">
 
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Sestavi novo sporočilo">
 <!ENTITY toEmailCardFromCardsLabel "Sestavi novo sporočilo">

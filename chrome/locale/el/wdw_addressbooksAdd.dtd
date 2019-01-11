@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Προσθέστε ένα νέο βιβλίο διευθύνσεων">
 
 <!ENTITY welcomePage.wizard.description "Καλώς ήρθατε">
-<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.">
+<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
 
 <!ENTITY initialPage.wizard.description "Θέση για το νέο βιβλίο διευθύνσεων.">
 <!ENTITY initialPage.description "Τοποθεσία του βιβλίου διευθύνσεων:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Μακρινός">
 <!ENTITY initialPage.standard.label "Εισαγάγετε τα συνηθισμένα βιβλία διευθύνσεων του Thunderbird">
 <!ENTITY initialPage.search.label "Αναζήτηση στα υπάρχοντα βιβλία διευθύνσεων">
-<!ENTITY initialPage.find.label "Search for remote address books">
+<!ENTITY initialPage.find.label "??Search for remote address books??">
 
 <!ENTITY localPage.wizard.description "Τύπος και θέση του νέου τοπικού βιβλίου διευθύνσεων.">
 <!ENTITY localPage.type.description "Τύπος τοπικού βιβλίου διευθύνσεων:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Ονόματα">
 <!ENTITY namesPage.name.description "Πολλαπλά βιβλία διευθύνσεων έχουν ανακαλυφθεί. Επιλέξτε ποια βιβλία διευθύνσεων θέλετε να ανοίξετε και τα ονόματά τους:">
 
-<!ENTITY findPage.wizard.description "Remote address book search">
-<!ENTITY findPage.name1.description "No remote address books found.">
-<!ENTITY findPage.name2.description "One remote address book found. Validate remote address book to add:">
-<!ENTITY findPage.name3.description "Multiple remote address books found. Validate remote address books to add:">
+<!ENTITY findPage.wizard.description "??Remote address book search??">
+<!ENTITY findPage.name1.description "??No remote address books found.??">
+<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
+<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
 
-<!ENTITY finishPage.wizard.description "Address books configuration">
+<!ENTITY finishPage.wizard.description "??Address books configuration??">
 <!ENTITY finishPage.description "Το νέο βιβλίο διευθύνσεων έχει ρυθμιστεί με επιτυχία.">
 <!ENTITY finishsPage.description "Τα νέα βιβλία διευθύνσεων έχουν διαμορφωθεί με επιτυχία.">

@@ -48,7 +48,7 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Vista preliminar">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Permite imprimir la selección">
 <!ENTITY cardbookToolbarBackButtonLabel "Deshacer">
-<!ENTITY cardbookToolbarBackButtonTooltip "Cancelar la última acción">
+<!ENTITY cardbookToolbarBackButtonTooltip "Deshacer la última acción">
 <!ENTITY cardbookToolbarForwardButtonLabel "Rehacer">
 <!ENTITY cardbookToolbarForwardButtonTooltip "Rehacer una acción">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menú CardBook">

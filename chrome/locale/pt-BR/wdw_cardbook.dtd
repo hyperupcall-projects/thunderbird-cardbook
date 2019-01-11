@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Pré-visualização">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Pré-visualização da seleção">
 <!ENTITY cardbookToolbarBackButtonLabel "Desfazer">
-<!ENTITY cardbookToolbarBackButtonTooltip "Go back one action">
+<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
 <!ENTITY cardbookToolbarForwardButtonLabel "Refazer">
-<!ENTITY cardbookToolbarForwardButtonTooltip "Go forward one action">
+<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menu CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menu CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Busca por contatos">
@@ -59,8 +59,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Criar um novo diretório de buscas salvas">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Menu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Mostra o menu &brandShortName;">
-<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
-<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
+<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
+<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
 
 <!ENTITY generalTabLabel "Geral">
 <!ENTITY mailPopularityTabLabel "Popularidade do email">

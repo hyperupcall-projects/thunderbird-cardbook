@@ -5,11 +5,11 @@
 <!ENTITY nameLabel "名">
 <!ENTITY nameAccesskey "N">
 <!ENTITY typeLabel "種類">
-<!ENTITY urlLabel "ユニフォームリソースロケータ「URL」">
+<!ENTITY urlLabel "URL">
 <!ENTITY usernameLabel "ユーザー名">
 <!ENTITY readonlyLabel "読み取り専用モード">
 <!ENTITY readonlyAccesskey "R">
-<!ENTITY vCardVersionLabel "仮想カード「vCard」">
+<!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "urn：uuidを使う">
 <!ENTITY urnuuidAccesskey "U">
 

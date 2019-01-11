@@ -22,6 +22,6 @@
 <!ENTITY loadTemplateAccesskey "m">
 <!ENTITY saveTemplateLabel "Lưu mẫu">
 <!ENTITY saveTemplateAccesskey "u">
-<!ENTITY convertVCardsLabel "Convert vCards">
-<!ENTITY convertVCardsTooltip "The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards">
+<!ENTITY convertVCardsLabel "??Convert vCards??">
+<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards??">
 <!ENTITY convertVCardsAccesskey "C">

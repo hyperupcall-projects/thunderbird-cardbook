@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "날짜 텍스트 형식:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
-<!ENTITY defaultRegionLabel "Default Region:">
+<!ENTITY defaultRegionLabel "??Default Region:??">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "Default region for addresses and formatting phone numbers. ">
+<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "필드 환경 설정">
 <!ENTITY usePreferenceValueLabel "기본 설정 값 사용 (가상 카드 전용 4점0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -163,8 +163,8 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "삭제">
 <!ENTITY deleteIMPPAccesskey "D">
-<!ENTITY URLPhoneGroupboxLabel "URL opening for soft phones">
-<!ENTITY URLPhoneGroupboxWarn "This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.">
+<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
+<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
 <!ENTITY URLPhoneURLLabel "URL 주소">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "사용자 이름">
@@ -173,7 +173,7 @@
 <!ENTITY URLPhonePasswordAccesskey "P">
 <!ENTITY URLPhonePasswordShowLabel "표시">
 <!ENTITY URLPhonePasswordShowAccesskey "S">
-<!ENTITY URLPhoneBackgroundLabel "Run in background">
+<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "계급">
@@ -186,7 +186,7 @@
 <!ENTITY addCustomFieldsLabel "추가">
 <!ENTITY addCustomFieldsAccesskey "A">
 <!ENTITY renameCustomFieldsLabel "수정">
-<!ENTITY renameCustomFieldsAccesskey "R">
+<!ENTITY renameCustomFieldsAccesskey "E">
 <!ENTITY deleteCustomFieldsLabel "삭제">
 <!ENTITY deleteCustomFieldsAccesskey "D">
 
