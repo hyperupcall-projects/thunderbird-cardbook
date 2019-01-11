@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "Κ">
 <!ENTITY dateDisplayedFormatLabel "Μορφή κειμένου ημερομηνίας:">
 <!ENTITY dateDisplayedFormatAccesskey "Μ">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Default Region:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "Default region for addresses and formatting phone numbers. ">
 <!ENTITY preferenceGroupboxLabel "Πεδίο προτιμήσεων">
 <!ENTITY usePreferenceValueLabel "Χρησιμοποιήστε μια τιμή προτίμησης (μόνο για εικονική κάρτα (vCard) 4,0)">
 <!ENTITY usePreferenceValueAccesskey "Χ">
@@ -163,8 +163,8 @@
 <!ENTITY renameIMPPAccesskey "Ε">
 <!ENTITY deleteIMPPLabel "Διαγραφή">
 <!ENTITY deleteIMPPAccesskey "φ">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL opening for soft phones">
+<!ENTITY URLPhoneGroupboxWarn "This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.">
 <!ENTITY URLPhoneURLLabel "Παγκόσμιους εντοπιστές πόρων">
 <!ENTITY URLPhoneURLAccesskey "Π">
 <!ENTITY URLPhoneUserLabel "Όνομα χρήστη">
@@ -173,7 +173,7 @@
 <!ENTITY URLPhonePasswordAccesskey "Κ">
 <!ENTITY URLPhonePasswordShowLabel "Προβολή">
 <!ENTITY URLPhonePasswordShowAccesskey "ο">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Run in background">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Τάξη">

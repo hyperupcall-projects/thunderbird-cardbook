@@ -7,5 +7,5 @@
 <!ENTITY flushLogEditionAccesskey "C">
 <!ENTITY clipboardLogEditionLabel "クリップボードにコピー">
 <!ENTITY clipboardLogEditionAccesskey "O">
-<!ENTITY cancelLogEditionLabel "OK">
+<!ENTITY cancelLogEditionLabel "確認する">
 <!ENTITY cancelLogEditionAccesskey "O">

@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "새 주소록 추가">
 
 <!ENTITY welcomePage.wizard.description "환영">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.">
 
 <!ENTITY initialPage.wizard.description "새 주소록의 위치.">
 <!ENTITY initialPage.description "주소록 위치:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "원격">
 <!ENTITY initialPage.standard.label "썬더 버드의 표준 주소록 가져 오기">
 <!ENTITY initialPage.search.label "기존 주소록 검색">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.find.label "Search for remote address books">
 
 <!ENTITY localPage.wizard.description "새 로컬 주소록의 유형 및 위치">
 <!ENTITY localPage.type.description "로컬 주소록 유형:">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "이름">
 <!ENTITY namesPage.name.description "여러 주소록이 발견되었습니다. 열려는 주소록과 이름을 선택하십시오:">
 
-<!ENTITY findPage.wizard.description "??Remote address book search??">
-<!ENTITY findPage.name1.description "??No remote address books found.??">
-<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
-<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
+<!ENTITY findPage.wizard.description "Remote address book search">
+<!ENTITY findPage.name1.description "No remote address books found.">
+<!ENTITY findPage.name2.description "One remote address book found. Validate remote address book to add:">
+<!ENTITY findPage.name3.description "Multiple remote address books found. Validate remote address books to add:">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.wizard.description "Address books configuration">
 <!ENTITY finishPage.description "새 주소록이 성공적으로 구성되었습니다.">
 <!ENTITY finishsPage.description "새 주소록이 성공적으로 구성되었습니다.">

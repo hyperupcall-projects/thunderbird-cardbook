@@ -16,12 +16,12 @@
 <!ENTITY buttonAppendToListAccesskey "D">
 <!ENTITY buttonRemoveFromListLabel "Odstrani">
 <!ENTITY buttonRemoveFromListAccesskey "n">
-<!ENTITY buttonGuessFromListLabel "??Guess??">
-<!ENTITY buttonGuessFromListAccesskey "??G??">
+<!ENTITY buttonGuessFromListLabel "Guess">
+<!ENTITY buttonGuessFromListAccesskey "G">
 <!ENTITY loadTemplateLabel "Izberite predlogo">
 <!ENTITY loadTemplateAccesskey "I">
-<!ENTITY saveTemplateLabel "??Save template??">
-<!ENTITY saveTemplateAccesskey "??e??">
-<!ENTITY convertVCardsLabel "??Convert vCards??">
-<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards??">
+<!ENTITY saveTemplateLabel "Save template">
+<!ENTITY saveTemplateAccesskey "e">
+<!ENTITY convertVCardsLabel "Convert vCards">
+<!ENTITY convertVCardsTooltip "The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards">
 <!ENTITY convertVCardsAccesskey "C">

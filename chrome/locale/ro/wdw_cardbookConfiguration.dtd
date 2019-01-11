@@ -70,7 +70,7 @@
 <!ENTITY noteTabLabel "Notițe">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Listă">
-<!ENTITY listTabAccesskey "L">
+<!ENTITY listTabAccesskey "l">
 <!ENTITY mailPopularityTabLabel "Popularitate email">
 <!ENTITY mailPopularityTabAccesskey "P">
 <!ENTITY technicalTabLabel "Tehnic">

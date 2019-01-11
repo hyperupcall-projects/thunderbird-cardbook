@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Попередній перегляд">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Попередній перегляд вибору">
 <!ENTITY cardbookToolbarBackButtonLabel "Скасувати">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarBackButtonTooltip "Go back one action">
 <!ENTITY cardbookToolbarForwardButtonLabel "Повторити">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Go forward one action">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Меню Контакти">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Меню Контакти">
 <!ENTITY cardbookToolbarSearchBoxLabel "Пошук контактів">
@@ -59,8 +59,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Нова віртуальна тека">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Меню програми">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Відобразити меню &brandShortName;">
-<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
-<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
+<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
+<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
 
 <!ENTITY generalTabLabel "Загальні">
 <!ENTITY mailPopularityTabLabel "Популярність пошти">

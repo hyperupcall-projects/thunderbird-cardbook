@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Pregled ispisa">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Pregled ispisa odabranog teksta">
 <!ENTITY cardbookToolbarBackButtonLabel "Vrati">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarBackButtonTooltip "Go back one action">
 <!ENTITY cardbookToolbarForwardButtonLabel "Ponovi">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Go forward one action">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Kontakti meni">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Kontakti meni">
 <!ENTITY cardbookToolbarSearchBoxLabel "Potraga kontakata">
@@ -59,8 +59,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "Kreiraj novu dosje sačuvane potrage">
 <!ENTITY cardbookToolbarThMenuButtonLabel "AppMenu">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Pokaži &brandShortName; meni">
-<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
-<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
+<!ENTITY cardbookToolbarABMenuLabel "Address Books View">
+<!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
 
 <!ENTITY generalTabLabel "Općenito">
 <!ENTITY mailPopularityTabLabel "Popularnost pošte">

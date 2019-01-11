@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Vista preliminar">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Permite imprimir la selección">
 <!ENTITY cardbookToolbarBackButtonLabel "Deshacer">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
+<!ENTITY cardbookToolbarBackButtonTooltip "Cancelar la última acción">
 <!ENTITY cardbookToolbarForwardButtonLabel "Rehacer">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Rehacer una acción">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menú CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menú CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Búsqueda de los contactos">
