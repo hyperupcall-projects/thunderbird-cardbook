@@ -63,7 +63,7 @@
 <!ENTITY cardbookToolbarABMenuTooltip "Настройка режимов просмотра адресных книг">
 
 <!ENTITY generalTabLabel "Основные">
-<!ENTITY mailPopularityTabLabel "Почта">
+<!ENTITY mailPopularityTabLabel "Рейтинг email">
 <!ENTITY technicalTabLabel "Технические данные">
 <!ENTITY vCardTabLabel "vCard">
 

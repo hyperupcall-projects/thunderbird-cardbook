@@ -71,7 +71,7 @@
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "목록">
 <!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "인기 메일">
+<!ENTITY mailPopularityTabLabel "메일 인기">
 <!ENTITY mailPopularityTabAccesskey "M">
 <!ENTITY technicalTabLabel "전문적">
 <!ENTITY technicalTabAccesskey "T">

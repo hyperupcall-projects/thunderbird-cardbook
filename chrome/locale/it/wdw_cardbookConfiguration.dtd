@@ -71,7 +71,7 @@
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Lista">
 <!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "Mail Popularity">
+<!ENTITY mailPopularityTabLabel "Popolarità Mail">
 <!ENTITY mailPopularityTabAccesskey "M">
 <!ENTITY technicalTabLabel "Tecnico">
 <!ENTITY technicalTabAccesskey "T">
