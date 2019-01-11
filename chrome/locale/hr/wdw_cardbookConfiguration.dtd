@@ -46,7 +46,7 @@
 <!ENTITY renameRestrictionLabel "Uredi">
 <!ENTITY renameRestrictionAccesskey "E">
 <!ENTITY deleteRestrictionLabel "Izbriši">
-<!ENTITY deleteRestrictionAccesskey "D">
+<!ENTITY deleteRestrictionAccesskey "b">
 <!ENTITY emailsCollectionLabel "Pokupi izlaznu e-pošta">
 <!ENTITY emailsCollectionTooltip "Produžava prikupljanje standardnih izlaznih e-pošta adresa u Thunderbird-u. Ako omogućen, e-pošta adrese nisu prisutne ni u jednom adresaru Kontakti-a adresar će biti dodat odabranom adresaru il adresarima.">
 <!ENTITY emailsCollectionEnabledLabel "Omogućen">
@@ -58,7 +58,7 @@
 <!ENTITY renameEmailsCollectionLabel "Uredi">
 <!ENTITY renameEmailsCollectionAccesskey "E">
 <!ENTITY deleteEmailsCollectionLabel "Izbriši">
-<!ENTITY deleteEmailsCollectionAccesskey "D">
+<!ENTITY deleteEmailsCollectionAccesskey "b">
 <!ENTITY logGroupboxLabel "Log - unesi">
 <!ENTITY debugModeLabel "Način Uklanjanja">
 <!ENTITY debugModeAccesskey "m">
@@ -145,7 +145,7 @@
 <!ENTITY renameTypeLabel "Uredi">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Izbriši">
-<!ENTITY deleteTypeAccesskey "D">
+<!ENTITY deleteTypeAccesskey "b">
 <!ENTITY resetTypeLabel "Vrati na uobičajeno">
 <!ENTITY resetTypeAccesskey "j">
 
@@ -162,9 +162,9 @@
 <!ENTITY renameIMPPLabel "Uredi">
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "Izbriši">
-<!ENTITY deleteIMPPAccesskey "D">
-<!ENTITY URLPhoneGroupboxLabel "URL opening for soft phones">
-<!ENTITY URLPhoneGroupboxWarn "This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.">
+<!ENTITY deleteIMPPAccesskey "b">
+<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
+<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
 <!ENTITY URLPhoneURLLabel "URL">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "Korisnik">
@@ -181,14 +181,14 @@
 <!ENTITY customFieldLabelLabel "Naziv polja">
 <!ENTITY customFieldsPersTitleLabel "Osobne informacije">
 <!ENTITY customFieldsPersTitleAccesskey "P">
-<!ENTITY customFieldsOrgTitleLabel "Professional Information">
+<!ENTITY customFieldsOrgTitleLabel "??Professional Information??">
 <!ENTITY customFieldsOrgTitleAccesskey "r">
 <!ENTITY addCustomFieldsLabel "Dodaj">
 <!ENTITY addCustomFieldsAccesskey "A">
 <!ENTITY renameCustomFieldsLabel "Uredi">
 <!ENTITY renameCustomFieldsAccesskey "E">
 <!ENTITY deleteCustomFieldsLabel "Izbriši">
-<!ENTITY deleteCustomFieldsAccesskey "D">
+<!ENTITY deleteCustomFieldsAccesskey "b">
 
 <!ENTITY orgWarn "Polje ORG može imati vrijednost organiziranog teksta sastavljenog od dijelova odvojenih znakom TOČKA SA ZAREZOM(npr. : vaša kompanija;vaša usluga;vaš odjel). Polja niže opisuju dijelove naziva ove strukture.">
 
@@ -207,12 +207,12 @@
 <!ENTITY initialSyncAccesskey "R">
 <!ENTITY initialSyncDelayLabel "Početno kašnjenje sinkronizacije (sekundi)">
 <!ENTITY initialSyncDelayAccesskey "P">
-<!ENTITY solveConflictsLabel "If a contact was updated both on server and locally:">
+<!ENTITY solveConflictsLabel "??If a contact was updated both on server and locally:??">
 <!ENTITY solveConflictsLocalLabel "Draža mi je lokalna preinaka">
 <!ENTITY solveConflictsLocalAccesskey "L">
-<!ENTITY solveConflictsRemoteLabel "Prefer the server modification">
+<!ENTITY solveConflictsRemoteLabel "??Prefer the server modification??">
 <!ENTITY solveConflictsRemoteAccesskey "S">
-<!ENTITY solveConflictsUserLabel "Ask user">
+<!ENTITY solveConflictsUserLabel "??Ask user??">
 <!ENTITY solveConflictsUserAccesskey "A">
 <!ENTITY maxModifsPushedLabel "Maksimalni broj promjena potisnutih po sinkronizaciji">
 <!ENTITY maxModifsPushedAccesskey "M">
@@ -248,14 +248,14 @@
 <!ENTITY renameVCardLabel "Uredi">
 <!ENTITY renameVCardAccesskey "E">
 <!ENTITY deleteVCardLabel "Izbriši">
-<!ENTITY deleteVCardAccesskey "D">
+<!ENTITY deleteVCardAccesskey "b">
 
 <!ENTITY birthdayListWarn "Traži samo godišnjice unutar Kontakti adresara. Format datuma za godišnjice je unijet u vrijednostima u adresaru.">
 <!ENTITY addressBooksGroupboxLabel "Adresar">
 <!ENTITY calendarsGroupboxLabel "Kalendari">
 
 <!ENTITY remindersTabLabel "Podsjetnici">
-<!ENTITY remindViaPopupWindowGroupboxLabel "Remind via Popup Window">
+<!ENTITY remindViaPopupWindowGroupboxLabel "??Remind via Popup Window??">
 <!ENTITY numberOfDaysForSearchingLabel "Broj dana do provjere godišnjice za">
 <!ENTITY numberOfDaysForSearchingAccesskey "N">
 <!ENTITY showPopupOnStartupLabel "Pokaži okno popup pri uključenju">

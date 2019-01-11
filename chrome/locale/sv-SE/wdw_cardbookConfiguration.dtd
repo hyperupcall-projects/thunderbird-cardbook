@@ -71,7 +71,7 @@
 <!ENTITY noteTabAccesskey "A">
 <!ENTITY listTabLabel "Lista">
 <!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "Mejl användning">
+<!ENTITY mailPopularityTabLabel "Mejl räknare">
 <!ENTITY mailPopularityTabAccesskey "M">
 <!ENTITY technicalTabLabel "Teknisk">
 <!ENTITY technicalTabAccesskey "T">

@@ -63,7 +63,7 @@
 <!ENTITY cardbookToolbarABMenuTooltip "Filter how address books are displayed">
 
 <!ENTITY generalTabLabel "Općenito">
-<!ENTITY mailPopularityTabLabel "Pošta prema popularnosti">
+<!ENTITY mailPopularityTabLabel "Popularnost pošte">
 <!ENTITY technicalTabLabel "Tehnički">
 <!ENTITY vCardTabLabel "vCard-kartica">
 

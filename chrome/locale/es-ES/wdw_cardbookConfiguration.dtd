@@ -71,7 +71,7 @@
 <!ENTITY noteTabAccesskey "e">
 <!ENTITY listTabLabel "Lista">
 <!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "Popularidad de las direcciones de correo electrónico">
+<!ENTITY mailPopularityTabLabel "Popularidad de los correos electrónicos">
 <!ENTITY mailPopularityTabAccesskey "u">
 <!ENTITY technicalTabLabel "Técnica">
 <!ENTITY technicalTabAccesskey "T">
