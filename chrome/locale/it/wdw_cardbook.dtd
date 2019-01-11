@@ -48,9 +48,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "Anteprima di stampa">
 <!ENTITY cardbookToolbarPrintButtonTooltip "Stampare la selezione">
 <!ENTITY cardbookToolbarBackButtonLabel "Annulla">
-<!ENTITY cardbookToolbarBackButtonTooltip "Go back one action">
+<!ENTITY cardbookToolbarBackButtonTooltip "Tornare indietro di una azione">
 <!ENTITY cardbookToolbarForwardButtonLabel "Ripeti">
-<!ENTITY cardbookToolbarForwardButtonTooltip "Go forward one action">
+<!ENTITY cardbookToolbarForwardButtonTooltip "Andare avanti di una azione">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menu CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menu CardBook">
 <!ENTITY cardbookToolbarSearchBoxLabel "Ricerca contatti">
