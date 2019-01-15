@@ -72,6 +72,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			store.createIndex("cacheuriIndex", "cacheuri", { unique: false });
 		},
 
+		clearDB: function () {
+			var db = cardbookRepository.cardbookDatabase.db;
+			var transaction = db.transaction(["cards"], "readwrite");
+			var store = transaction.objectStore("cards");
+			store.clear();
+		},
+
 		// add the contact to the cache only if it is missing
 		addItemIfMissing: function (aDirPrefIdName, aCard) {
 			var prefName = aDirPrefIdName;
@@ -271,6 +278,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				db.deleteObjectStore("cardUndos");
 			}
 			var store = db.createObjectStore("cardUndos", {keyPath: "undoId", autoIncrement: false});
+		},
+
+		clearUndoDB: function () {
+			var db = cardbookRepository.cardbookActionsDatabase.db;
+			var transaction = db.transaction(["cardUndos"], "readwrite");
+			var store = transaction.objectStore("cardUndos");
+			store.clear();
 		},
 
 		// set the menu label for the undo and redo menu entries
@@ -663,8 +677,8 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		onDecryptionFailed: function () {
 			wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : Decryption failed due to missing or mismatched secret key. Starting auto recovery...");
 			cardbookEncryptor.resetKey();
-			cardbookIndexedDB.recreateDB();
-			cardbookIndexedDB.recreateUndoDB();
+			cardbookIndexedDB.clearDB();
+			cardbookIndexedDB.clearUndoDB();
 		}
 
 	};
