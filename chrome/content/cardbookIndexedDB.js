@@ -287,6 +287,9 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			var transaction = db.transaction(["cardUndos"], "readwrite");
 			var store = transaction.objectStore("cardUndos");
 			store.clear();
+			cardbookRepository.currentUndoId = 0
+			cardbookActions.saveCurrentUndoId();
+			cardbookActions.setUndoAndRedoMenuAndButton();
 		},
 
 		// set the menu label for the undo and redo menu entries
