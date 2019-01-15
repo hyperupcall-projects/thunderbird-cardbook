@@ -19,7 +19,7 @@
 <!ENTITY cardbookToolsMenuSyncLightningLabel "Добавить дни рождения в календарь">
 <!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Искать повторяющиеся контакты во всех адресных книгах">
 <!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Искать повторяющиеся контакты во текущей адресной книге">
-<!ENTITY cardbookToolsMenuPrefsLabel "Настройки CardBook">
+<!ENTITY cardbookToolsMenuPrefsLabel "Настроить CardBook…">
 
 <!ENTITY cardbookToolbarLabel "Панель инструментов CardBook">
 <!ENTITY cardbookToolbarAccesskey "П">
@@ -35,8 +35,8 @@
 <!ENTITY cardbookToolbarWriteButtonTooltip "Создание сообщения">
 <!ENTITY cardbookToolbarChatButtonLabel "Соединиться">
 <!ENTITY cardbookToolbarChatButtonTooltip "Отправить мгновенное сообщение или начать беседу">
-<!ENTITY cardbookToolbarConfigurationButtonLabel "Настройки">
-<!ENTITY cardbookToolbarConfigurationButtonTooltip "Открывает окно настройки CardBook">
+<!ENTITY cardbookToolbarConfigurationButtonLabel "Параметры">
+<!ENTITY cardbookToolbarConfigurationButtonTooltip "Настроить параметры CardBook">
 <!ENTITY cardbookToolbarAddContactButtonLabel "Создать контакт">
 <!ENTITY cardbookToolbarAddContactButtonTooltip "Создание нового контакта адресной книги">
 <!ENTITY cardbookToolbarAddListButtonLabel "Создать список">
@@ -99,9 +99,9 @@
 <!ENTITY etagLabel "Etag">
 
 <!ENTITY localizeadrTreeLabel "Показать на карте">
-<!ENTITY toEmailEmailTreeLabel "Создать новое сообщение">
-<!ENTITY ccEmailEmailTreeLabel "Создать новое сообщение (копию)">
-<!ENTITY bccemailemailTreeLabel "Создать новое сообщение (скрытую копию)">
+<!ENTITY toEmailEmailTreeLabel "Создать сообщение">
+<!ENTITY ccEmailEmailTreeLabel "Создать сообщение (копию)">
+<!ENTITY bccemailemailTreeLabel "Создать сообщение (скрытую копию)">
 <!ENTITY findemailemailTreeLabel "Искать сообщения, связанные с этим адресом">
 <!ENTITY findeventemailTreeLabel "Искать события календаря, связанные с этим адресом">
 <!ENTITY openURLTreeLabel "Открыть URL">
@@ -109,12 +109,12 @@
 <!ENTITY copyCardTreeLabel "Копировать значение">
 <!ENTITY pasteCardTreeLabel "Вставить значение">
 
-<!ENTITY toEmailCardFromAccountsOrCatsLabel "Создать новое сообщение">
-<!ENTITY toEmailCardFromCardsLabel "Создать новое сообщение">
-<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Создать новое сообщение (копию)">
-<!ENTITY ccEmailCardFromCardsLabel "Создать новое сообщение (копию)">
-<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Создать новое сообщение (скрытую копию)">
-<!ENTITY bccEmailCardFromCardsLabel "Создать новое сообщение (скрытую копию)">
+<!ENTITY toEmailCardFromAccountsOrCatsLabel "Создать сообщение">
+<!ENTITY toEmailCardFromCardsLabel "Создать сообщение">
+<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Создать сообщение (копию)">
+<!ENTITY ccEmailCardFromCardsLabel "Создать сообщение (копию)">
+<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Создать сообщение (скрытую копию)">
+<!ENTITY bccEmailCardFromCardsLabel "Создать сообщение (скрытую копию)">
 <!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Поделиться по email">
 <!ENTITY shareCardByEmailFromCardsLabel "Поделиться по email">
 <!ENTITY categoryLabel "Категория">
@@ -137,7 +137,7 @@
 <!ENTITY removeCatFromAccountsOrCatsLabel "Удалить категорию">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Искать повторяющиеся контакты во текущей адресной книге">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Формировать поле «Отображаемое имя»">
-<!ENTITY mergeCardsFromCardsLabel "Объеденить контакты">
+<!ENTITY mergeCardsFromCardsLabel "Объединить контакты">
 <!ENTITY duplicateCardFromCardsLabel "Скопировать контакт">
 <!ENTITY convertListToCategoryFromCardsLabel "Преобразовать список в категорию">
 <!ENTITY editAccountFromAccountsOrCatsLabel "Редактировать адресную книгу">

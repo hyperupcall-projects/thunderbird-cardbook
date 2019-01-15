@@ -34,7 +34,7 @@
 <!ENTITY useColorTextAccesskey "Т">
 <!ENTITY exclusiveLabel "Единственный источник контактов">
 <!ENTITY exclusiveAccesskey "Е">
-<!ENTITY exclusiveTooltip "Отключение этой настройки позволяет Thunderbird запрашивать контакты из стандартной адресной книги для жёлтых звёздочек, отображаемого имени в сообщениях и автозавершения адресов email.">
+<!ENTITY exclusiveTooltip "Отключение этого параметра позволяет Thunderbird запрашивать контакты из стандартной адресной книги для жёлтых звёздочек, отображаемого имени в сообщениях и автоматического завершения адресов email.">
 <!ENTITY accountsRestrictionsLabel "Ограничения для учётных записей">
 <!ENTITY accountsRestrictionsEnabledLabel "Включено">
 <!ENTITY accountsRestrictionsMailNameLabel "Почтовый аккаунт">
@@ -106,8 +106,8 @@
 <!ENTITY resetAdrFormulaLabel "Сбросить до значений по умолчанию">
 <!ENTITY resetAdrFormulaAccesskey "y">
 <!ENTITY miscEditingGroupboxLabel "Дополнительные настройки">
-<!ENTITY preferEmailEditionLabel "Использовать двойной щелчок для редактирования контакта, а не для отправки письма">
-<!ENTITY preferEmailEditionAccesskey "щ">
+<!ENTITY preferEmailEditionLabel "Редактирование контакта двойным щелчком мыши">
+<!ENTITY preferEmailEditionAccesskey "Р">
 <!ENTITY dateDisplayedFormatLabel "Формат даты:">
 <!ENTITY dateDisplayedFormatAccesskey "д">
 <!ENTITY defaultRegionLabel "Регион по умолчанию:">

@@ -15,9 +15,9 @@
 <!ENTITY localPage.wizard.description "Тип и расположение новой адресной книги.">
 <!ENTITY localPage.type.description "Какой тип новой локальной адресной книги? :">
 <!ENTITY localPage.type.label "Тип">
-<!ENTITY localPage.createDB.label "Создать новую адресную книгу">
-<!ENTITY localPage.createDirectory.label "Создать новую адресную книгу (Каталог)">
-<!ENTITY localPage.createFile.label "Создать новую адресную книгу (Файл)">
+<!ENTITY localPage.createDB.label "Создать адресную книгу">
+<!ENTITY localPage.createDirectory.label "Создать адресную книгу (Каталог)">
+<!ENTITY localPage.createFile.label "Создать адресную книгу (Файл)">
 <!ENTITY localPage.openDirectory.label "Открыть существующую адресную книгу (Каталог)">
 <!ENTITY localPage.openFile.label "Открыть существующую адресную книгу (Файл)">
 <!ENTITY localPage.uri.label "Каталог или файл">

@@ -182,9 +182,13 @@ if ("undefined" == typeof(ovl_cardbook)) {
 	var ovl_cardbook = {
 		reloadCardBookQFB: function () {
 			if (cardbookPreferences.getBoolPref("extensions.cardbook.exclusive")) {
-				document.getElementById('qfb-inaddrbook').hidden = true;
+				if (document.getElementById('qfb-inaddrbook')) {
+					document.getElementById('qfb-inaddrbook').hidden = true;
+				}
 			} else {
-				document.getElementById('qfb-inaddrbook').hidden = false;
+				if (document.getElementById('qfb-inaddrbook')) {
+					document.getElementById('qfb-inaddrbook').hidden = false;
+				}
 			}
 			if (document.getElementById("quick-filter-bar-cardbook-bar") && !document.getElementById("quick-filter-bar-cardbook-bar").collapsed) {
 				try {
