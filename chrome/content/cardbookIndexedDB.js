@@ -14,6 +14,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 		// first step in the initial load data
 		openDB: function () {
+			return new Promise((resolve, reject) => {
 			// generic output when errors on DB
 			cardbookRepository.cardbookDatabase.onerror = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformation("Database error : " + e.value, "Error");
@@ -24,19 +25,28 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			// when version changes
 			// for the moment delete all and recreate one new empty
 			request.onupgradeneeded = function(e) {
-				cardbookIndexedDB.recreateDB(e.target);
+				var db = e.target.result;
+				e.target.transaction.onerror = cardbookRepository.cardbookDatabase.onerror;
+
+				if (db.objectStoreNames.contains("cards")) {
+					db.deleteObjectStore("cards");
+				}
+				var store = db.createObjectStore("cards", {keyPath: "cbid", autoIncrement: false});
+				store.createIndex("cacheuriIndex", "cacheuri", { unique: false });
 			};
 
 			// when success, call the observer for starting the load cache and maybe the sync
 			request.onsuccess = function(e) {
 				cardbookRepository.cardbookDatabase.db = e.target.result;
 				cardbookUtils.notifyObservers("DBOpen");
+				resolve();
 			};
 
 			// when error, call the observer for starting the load cache and maybe the sync
 			request.onerror = function(e) {
 				cardbookUtils.notifyObservers("DBOpen");
 				cardbookRepository.cardbookDatabase.onerror(e);
+				reject(e);
 			};
 
 			cardbookPreferences.addObserver(key => {
@@ -59,20 +69,11 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					cardbookIndexedDB.encryptAll();
 				}
 			});
+			});
 		},
 
-		recreateDB: function (request) {
-			var db = request ? request.result : cardbookRepository.cardbookDatabase.db;
-			var transaction = request ? request.transaction : db.transaction(["cards"], "readwrite");
-			transaction.onerror = cardbookRepository.cardbookDatabase.onerror;
-			if (db.objectStoreNames.contains("cards")) {
-				db.deleteObjectStore("cards");
-			}
-			var store = db.createObjectStore("cards", {keyPath: "cbid", autoIncrement: false});
-			store.createIndex("cacheuriIndex", "cacheuri", { unique: false });
-		},
-
-		clearDB: function () {
+		clearDB: async function () {
+			if (!cardbookRepository.cardbookDatabase.db) await cardbookIndexedDB.openDB();
 			var db = cardbookRepository.cardbookDatabase.db;
 			var transaction = db.transaction(["cards"], "readwrite");
 			var store = transaction.objectStore("cards");
@@ -246,6 +247,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 		// first step for getting the undos
 		openUndoDB: function () {
+			return new Promise((resolve, reject) => {
 			// generic output when errors on DB
 			cardbookRepository.cardbookActionsDatabase.onerror = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformation("Undo Database error : " + e.value, "Error");
@@ -256,31 +258,31 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			// when version changes
 			// for the moment delete all and recreate one new empty
 			request.onupgradeneeded = function(e) {
-				cardbookIndexedDB.recreateUndoDB(e.target);
+				var db = e.target.result;
+				e.target.transaction.onerror = cardbookRepository.cardbookActionsDatabase.onerror;
+
+				if (db.objectStoreNames.contains("cardUndos")) {
+					db.deleteObjectStore("cardUndos");
+				}
+				var store = db.createObjectStore("cardUndos", {keyPath: "undoId", autoIncrement: false});
 			};
 
 			request.onsuccess = function(e) {
 				cardbookRepository.cardbookActionsDatabase.db = e.target.result;
 				cardbookRepository.currentUndoId = Number(cardbookPreferences.getStringPref("extensions.cardbook.currentUndoId"));
 				cardbookActions.setUndoAndRedoMenuAndButton();
+				resolve();
 			};
 
 			request.onerror = function(e) {
 				cardbookRepository.cardbookActionsDatabase.onerror(e);
+				reject(e);
 			};
+			});
 		},
 
-		recreateUndoDB: function (request) {
-			var db = request ? request.result : cardbookRepository.cardbookActionsDatabase.db;
-			var transaction = request ? request.transaction : db.transaction(["cardUndos"], "readwrite");
-			transaction.onerror = cardbookRepository.cardbookActionsDatabase.onerror;
-			if (db.objectStoreNames.contains("cardUndos")) {
-				db.deleteObjectStore("cardUndos");
-			}
-			var store = db.createObjectStore("cardUndos", {keyPath: "undoId", autoIncrement: false});
-		},
-
-		clearUndoDB: function () {
+		clearUndoDB: async function () {
+			if (!cardbookRepository.cardbookActionsDatabaseName.db) await cardbookIndexedDB.openUndoDB();
 			var db = cardbookRepository.cardbookActionsDatabase.db;
 			var transaction = db.transaction(["cardUndos"], "readwrite");
 			var store = transaction.objectStore("cardUndos");
