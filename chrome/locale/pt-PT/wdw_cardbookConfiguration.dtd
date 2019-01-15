@@ -111,7 +111,7 @@
 <!ENTITY dateDisplayedFormatLabel "Formato de texto da data:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
 <!ENTITY defaultRegionLabel "Região por omissão:">
-<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionAccesskey "o">
 <!ENTITY defaultRegionTooltip "Região por omissão para moradas e números de telefone.">
 <!ENTITY preferenceGroupboxLabel "Campo PREFerido">
 <!ENTITY usePreferenceValueLabel "Usar valor predefinido (só para vCard 4.0)">

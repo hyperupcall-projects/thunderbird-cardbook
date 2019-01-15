@@ -192,7 +192,7 @@
 
 <!ENTITY orgWarn "Feltet ORG kan indeholde en struktureret tekstværdi bestående af komponenter adskilt af tegnet SEMIKOLON (for eksempel : dinvirksomhed;dintjeneste;dinafdeling). Felterne herunder beskriver komponentetiketterne i denne struktur.">
 
-<!ENTITY listPanelLabel "Hvis ikke din server understøtter kategorier (som Google, Apple, Zimbra, osv…), er lister en god måde at sende e-mails til grupper. vCard 3.0 har ikke indbygget understøttelse for lister, men det kan afstedkommes med brugerdefinerede felter, så hvis du vil bruge lister i vCard 3.0, er du nødt til at definere disse felter. ">
+<!ENTITY listPanelLabel "Hvis ikke din server understøtter kategorier (som Google, Apple, Zimbra, osv…), er lister en god måde at sende e-mails til grupper. vCard 3.0 har ikke indbygget understøttelse for lister, men det kan afstedkommes med brugerdefinerede felter, så hvis du vil bruge lister i vCard 3.0, er du nødt til at definere disse felter.">
 <!ENTITY listGroupboxLabel "Brugerdefinerede felter til lister">
 <!ENTITY kindCustomLabel "Type">
 <!ENTITY kindCustomAccesskey "T">
@@ -250,7 +250,7 @@
 <!ENTITY deleteVCardLabel "Slet">
 <!ENTITY deleteVCardAccesskey "S">
 
-<!ENTITY birthdayListWarn "Mærkedage bliver kun søgt i CardBook-adressebøger. Datoformater for mærkedage, indstilles i adressebogens egenskaber. ">
+<!ENTITY birthdayListWarn "Mærkedage bliver kun søgt i CardBook-adressebøger. Datoformater for mærkedage, indstilles i adressebogens egenskaber.">
 <!ENTITY addressBooksGroupboxLabel "Adressebøger">
 <!ENTITY calendarsGroupboxLabel "Kalendre">
 

@@ -6,7 +6,7 @@
 	<Description about="urn:mozilla:install-manifest">
 		<em:id>cardbook@vigneau.philippe</em:id>
 		<em:name>CardBook</em:name>
-		<em:version>33.6</em:version>
+		<em:version>33.7</em:version>
 		<em:type>2</em:type>
 		<em:description>vCard Address Book</em:description>
 		<em:creator>Philippe Vigneau</em:creator>
@@ -14,6 +14,7 @@
 		<em:contributor>John Bieling</em:contributor>
 		<em:contributor>Sisim Biva</em:contributor>
 		<em:contributor>Günter Gersdorf</em:contributor>
+		<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 		<em:contributor>R. Kent James</em:contributor>
 		<em:contributor>Axel Liedtke</em:contributor>
 		<em:contributor>Timothe Litt</em:contributor>
@@ -84,6 +85,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -145,6 +147,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -206,6 +209,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -267,6 +271,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -328,6 +333,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -389,6 +395,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -450,6 +457,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -511,6 +519,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -572,6 +581,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -633,6 +643,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -694,6 +705,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -755,6 +767,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -816,6 +829,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -877,6 +891,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -938,6 +953,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -999,6 +1015,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1060,6 +1077,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1121,6 +1139,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1182,6 +1201,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1244,6 +1264,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1305,6 +1326,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1366,6 +1388,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1427,6 +1450,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1488,6 +1512,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
@@ -1549,6 +1574,7 @@
                 <em:contributor>John Bieling</em:contributor>
 				<em:contributor>Sisim Biva</em:contributor>
 				<em:contributor>Günter Gersdorf</em:contributor>
+				<em:contributor>Yuki "Piro" Hiroshi</em:contributor>
 				<em:contributor>R. Kent James</em:contributor>
 				<em:contributor>Axel Liedtke</em:contributor>
 				<em:contributor>Timothe Litt</em:contributor>
