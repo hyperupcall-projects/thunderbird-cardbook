@@ -350,12 +350,12 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 		// add an undo action
 		addUndoItem: async function (aUndoId, aUndoCode, aUndoMessage, aOldCards, aNewCards) {
+			var undoItem = {undoId : aUndoId, undoCode : aUndoCode, undoMessage : aUndoMessage, oldCards: aOldCards, newCards: aNewCards};
+			var storedItem = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.encryptUndoItem(undoItem)) : undoItem;
 			var db = cardbookRepository.cardbookActionsDatabase.db;
 			var transaction = db.transaction(["cardUndos"], "readwrite");
 			var store = transaction.objectStore("cardUndos");
 			var keyRange = IDBKeyRange.lowerBound(aUndoId);
-			var undoItem = {undoId : aUndoId, undoCode : aUndoCode, undoMessage : aUndoMessage, oldCards: aOldCards, newCards: aNewCards};
-			var storedItem = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.encryptUndoItem(undoItem)) : undoItem;
 			var cursorDeleteRequest = store.delete(keyRange);
 			cursorDeleteRequest.onsuccess = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : undo(s) more than " + aUndoId + " deleted from undoDB");
