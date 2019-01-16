@@ -153,7 +153,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				var result = e.target.result;
 				if (result) {
 					try {
-						var card = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
+						var card = 'encrypted' in result.value ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
 					}
 					catch(e) {
 						cardbookIndexedDB.onDecryptionFailed();
@@ -195,7 +195,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				var result = e.target.result;
 				if (result) {
 					try {
-						var card = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
+						var card = 'encrypted' in result.value ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
 					}
 					catch(e) {
 						cardbookIndexedDB.onDecryptionFailed();
@@ -394,7 +394,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				var result = e.target.result;
 				if (result) {
 					try {
-						var item = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
+						var item = 'encrypted' in result.value ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
 					}
 					catch(e) {
 						cardbookIndexedDB.onDecryptionFailed();
@@ -438,7 +438,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				var result = e.target.result;
 				if (result) {
 					try {
-						var item = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
+						var item = 'encrypted' in result.value ? (await cardbookEncryptor.decryptUndoItem(result.value)) : result.value;
 					}
 					catch(e) {
 						cardbookIndexedDB.onDecryptionFailed();
