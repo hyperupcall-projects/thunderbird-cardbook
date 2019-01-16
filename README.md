@@ -17,6 +17,7 @@
 * Phone number validation
 * Unlimited phone, addresses, etc per contact
 * Call phone numbers using softphone, like [TBDialOut](https://addons.thunderbird.net/addon/tbdialout/)
+* Local cache encryption support (disabled by default)
 * Connect directly to chat programs 
 (Google, 
 [Jabber](https://www.jabber.org/), 
