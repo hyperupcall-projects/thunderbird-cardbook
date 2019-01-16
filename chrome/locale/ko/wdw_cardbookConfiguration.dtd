@@ -71,7 +71,7 @@
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "목록">
 <!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "인기 메일">
+<!ENTITY mailPopularityTabLabel "메일 인기">
 <!ENTITY mailPopularityTabAccesskey "M">
 <!ENTITY technicalTabLabel "전문적">
 <!ENTITY technicalTabAccesskey "T">
@@ -230,7 +230,7 @@
 
 <!ENTITY miscEmailGroupboxLabel "이메일 보내는 중">
 <!ENTITY preferEmailPrefLabel "P로표시된 이메일 주소 선호">
-<!ENTITY preferEmailPrefAccesskey "">
+<!ENTITY preferEmailPrefAccesskey "P">
 <!ENTITY preferEmailPrefWarn "주소가 표시되지 않으면 메시지가 모든 연락처의 주소로 전송됩니다.">
 <!ENTITY warnEmptyEmailsLabel "이메일 주소없이 연락처에 이메일을 보내려고 할 때 경고하기">
 <!ENTITY warnEmptyEmailsAccesskey "W">

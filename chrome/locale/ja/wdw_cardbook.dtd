@@ -96,7 +96,7 @@
 <!ENTITY cardurlLabel "カードのURL">
 <!ENTITY cacheuriLabel "キャッシュURI">
 <!ENTITY revLabel "最終更新">
-<!ENTITY etagLabel "etag">
+<!ENTITY etagLabel "エタグ">
 
 <!ENTITY localizeadrTreeLabel "地図上に表示">
 <!ENTITY toEmailEmailTreeLabel "新しいメッセージを作成">

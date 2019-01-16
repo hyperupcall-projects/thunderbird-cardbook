@@ -22,7 +22,6 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 				}
 				if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] == "CARDDAV") {
 					var myUrl = cardbookPreferences.getUrl(cardbookRepository.cardbookAccounts[i][4]);
-					var myRootUrl = cardbookSynchronization.getRootUrl(myUrl);
 					var myShortUrl = cardbookSynchronization.getShortUrl(myUrl);
 					var myUser = cardbookPreferences.getUser(cardbookRepository.cardbookAccounts[i][4]);
 					var found = false;
@@ -33,7 +32,7 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 						}
 					}
 					if (!found) {
-						sortedDiscoveryAccounts.push([myUser + " - " + myRootUrl, myUser + "::" + myShortUrl]);
+						sortedDiscoveryAccounts.push([myUser + " - " + myShortUrl, myUser + "::" + myShortUrl]);
 					}
 				}
 			}

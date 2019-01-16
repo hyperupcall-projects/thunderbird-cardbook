@@ -2,7 +2,7 @@
 <!ENTITY wizard.label "Adicionar nova agenda">
 
 <!ENTITY welcomePage.wizard.description "Benvindo">
-<!ENTITY welcomePage.description "??It seems that this is the first time CardBook has been run. CardBook will attempt to collect contacts from Thunderbird’s standard address books and remote address books.??">
+<!ENTITY welcomePage.description "Parece que é a primeira vez que o CardBook está rodando. CardBook tentará coletar os contatos da agenda padrão do Thunderbird e agendas remotas.">
 
 <!ENTITY initialPage.wizard.description "Localização da nova agenda.">
 <!ENTITY initialPage.description "Localização da agenda:">
@@ -10,7 +10,7 @@
 <!ENTITY initialPage.network.label "Remota">
 <!ENTITY initialPage.standard.label "Importar agendas do Thunderbird">
 <!ENTITY initialPage.search.label "Procurar em agendas existentes">
-<!ENTITY initialPage.find.label "??Search for remote address books??">
+<!ENTITY initialPage.find.label "Buscar por agendas remotas">
 
 <!ENTITY localPage.wizard.description "Tipo e localização de nova agenda local.">
 <!ENTITY localPage.type.description "Qual o tipo de agenda local">
@@ -57,11 +57,11 @@
 <!ENTITY namesPage.name.label "Nomes">
 <!ENTITY namesPage.name.description "Foram descobertas várias agendas. Escolha qual quer abrir e o seu nome: ">
 
-<!ENTITY findPage.wizard.description "??Remote address book search??">
-<!ENTITY findPage.name1.description "??No remote address books found.??">
-<!ENTITY findPage.name2.description "??One remote address book found. Validate remote address book to add:??">
-<!ENTITY findPage.name3.description "??Multiple remote address books found. Validate remote address books to add:??">
+<!ENTITY findPage.wizard.description "Busca por agendas remotas">
+<!ENTITY findPage.name1.description "Nenhuma agenda remota encontrada.">
+<!ENTITY findPage.name2.description "Uma agenda remota encontrada. Valide a agenda remota à adicionar:">
+<!ENTITY findPage.name3.description "Várias agendas remotas encontradas. Valide as agendas remotas à adicionar:">
 
-<!ENTITY finishPage.wizard.description "??Address books configuration??">
+<!ENTITY finishPage.wizard.description "Configuração das agendas">
 <!ENTITY finishPage.description "A sua nova agenda foi configurada com sucesso.">
 <!ENTITY finishsPage.description "As novas agendas estão configuradas com sucesso.">

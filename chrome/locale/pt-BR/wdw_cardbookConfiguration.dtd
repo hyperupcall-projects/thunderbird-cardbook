@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "Formato de texto da data:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Região padrão:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "Região padrão para formatação de números de telefone e endereços.">
 <!ENTITY preferenceGroupboxLabel "Campo PREFerido">
 <!ENTITY usePreferenceValueLabel "Usar valor predefinido (só para vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -163,8 +163,8 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "Apagar">
 <!ENTITY deleteIMPPAccesskey "D">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL de abertura para softphones">
+<!ENTITY URLPhoneGroupboxWarn "Esta seção se aplica se você tiver selecionado o protocolo URL para telefone. O URL deve conter US $1, referindo-se ao número de telefone.">
 <!ENTITY URLPhoneURLLabel "URL">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "Nome de usuário">
@@ -173,7 +173,7 @@
 <!ENTITY URLPhonePasswordAccesskey "S">
 <!ENTITY URLPhonePasswordShowLabel "Mostrar">
 <!ENTITY URLPhonePasswordShowAccesskey "M">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Executar em segundo plano">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 
 <!ENTITY customFieldRankLabel "Rank">

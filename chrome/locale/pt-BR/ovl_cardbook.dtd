@@ -10,7 +10,7 @@
 <!ENTITY cardbookTabButtonTooltip "Mudar para a aba do CardBook">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Exibir somente mensagens de pessoas de seu catálogo de endereços">
+<!ENTITY cardbookQFBButtonTooltip "Exibir somente mensagens de pessoas da sua agenda">
 
 <!ENTITY newCardBookCardMenuLabel "Contato do CardBook…">
 <!ENTITY newCardBookCardMenuAccesskey "C">

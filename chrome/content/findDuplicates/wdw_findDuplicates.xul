@@ -16,7 +16,6 @@
 	style="min-width:400px;min-height:100px;">
 	
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
-	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/wdw_log.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookActions.js"/>

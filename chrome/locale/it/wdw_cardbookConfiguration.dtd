@@ -71,7 +71,7 @@
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Lista">
 <!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "Mail Popularity">
+<!ENTITY mailPopularityTabLabel "Popolarità Mail">
 <!ENTITY mailPopularityTabAccesskey "M">
 <!ENTITY technicalTabLabel "Tecnico">
 <!ENTITY technicalTabAccesskey "T">
@@ -110,9 +110,9 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Formato testo data:">
 <!ENTITY dateDisplayedFormatAccesskey "F">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Regione predefinita:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "Regione predefinita per gli indirizzi e per la formattazione dei numeri di telefono.">
 <!ENTITY preferenceGroupboxLabel "Campo PREF">
 <!ENTITY usePreferenceValueLabel "Usa un valore preferito (solo per vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">

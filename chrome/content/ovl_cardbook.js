@@ -182,9 +182,13 @@ if ("undefined" == typeof(ovl_cardbook)) {
 	var ovl_cardbook = {
 		reloadCardBookQFB: function () {
 			if (cardbookPreferences.getBoolPref("extensions.cardbook.exclusive")) {
-				document.getElementById('qfb-inaddrbook').hidden = true;
+				if (document.getElementById('qfb-inaddrbook')) {
+					document.getElementById('qfb-inaddrbook').hidden = true;
+				}
 			} else {
-				document.getElementById('qfb-inaddrbook').hidden = false;
+				if (document.getElementById('qfb-inaddrbook')) {
+					document.getElementById('qfb-inaddrbook').hidden = false;
+				}
 			}
 			if (document.getElementById("quick-filter-bar-cardbook-bar") && !document.getElementById("quick-filter-bar-cardbook-bar").collapsed) {
 				try {
@@ -239,16 +243,21 @@ window.addEventListener("load", function(e) {
 		var toolbar = document.getElementById("mail-bar3");
 		if (toolbar) {
 			var toolbarItems = toolbar.currentSet.split(",");
+			var newSet = [];
 			var found = false;
 			for (var i=0; i<toolbarItems.length; i++) {
 				if (toolbarItems[i] == "cardbookToolbarButton") {
 					found = true;
-					break;
+				} else if (toolbarItems[i] == "button-address") {
+					newSet.push("cardbookToolbarButton");
+					newSet.push(toolbarItems[i]);
+				} else {
+					newSet.push(toolbarItems[i]);
 				}
 			}
 			if (!found) {
 				toolbar.insertItem("cardbookToolbarButton");
-				toolbar.setAttribute("currentset", toolbar.currentSet);
+				toolbar.setAttribute("currentset", newSet.join(","));
 				document.persist(toolbar.id, "currentset");
 			}
 		}

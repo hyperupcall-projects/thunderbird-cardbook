@@ -218,7 +218,7 @@
 <!ENTITY maxModifsPushedAccesskey "p">
 <!ENTITY requestsGroupboxLabel "Permintaan">
 <!ENTITY requestsTimeoutLabel "Waktu habis (detik)">
-<!ENTITY requestsTimeoutAccesskey "">
+<!ENTITY requestsTimeoutAccesskey "T">
 <!ENTITY multigetLabel "Untuk permintaan MENDAPATKAN, hubungi grup dengan">
 <!ENTITY multigetAccesskey "M">
 <!ENTITY discoveryGroupboxLabel "Alamat buku penemuan">

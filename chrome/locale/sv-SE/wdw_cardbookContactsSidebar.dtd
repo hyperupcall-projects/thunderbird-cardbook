@@ -9,7 +9,7 @@
 <!ENTITY emailLabel "Mejl">
 <!ENTITY addtoReplytoFieldMenu.label "Lägg till i Svara-Till fältet">
 <!ENTITY addtoReplytoFieldMenu.accesskey "l">
-<!ENTITY replytoButton.label ">> Svara-Till:">
+<!ENTITY replytoButton.label "&gt;&gt; Svara-Till:">
 <!ENTITY replytoButton.accesskey "l">
 
 <!ENTITY newContactAbContext.label "Ny kontakt">
