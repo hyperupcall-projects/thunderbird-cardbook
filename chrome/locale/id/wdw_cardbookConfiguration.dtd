@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "T">
 <!ENTITY maxModifsPushedLabel "Jumlah perubahan maksimum yang dipromosikan per sinkronisasi">
 <!ENTITY maxModifsPushedAccesskey "p">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Permintaan">
 <!ENTITY requestsTimeoutLabel "Waktu habis (detik)">
 <!ENTITY requestsTimeoutAccesskey "T">

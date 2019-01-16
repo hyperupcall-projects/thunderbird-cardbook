@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "a">
 <!ENTITY maxModifsPushedLabel "Numărul maxim de modificări transmise pe sincronizare">
 <!ENTITY maxModifsPushedAccesskey "m">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Cereri">
 <!ENTITY requestsTimeoutLabel "Timp de așteptare (secunde)">
 <!ENTITY requestsTimeoutAccesskey "T">

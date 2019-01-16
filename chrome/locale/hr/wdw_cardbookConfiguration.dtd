@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "A">
 <!ENTITY maxModifsPushedLabel "Maksimalni broj promjena potisnutih po sinkronizaciji">
 <!ENTITY maxModifsPushedAccesskey "M">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Zahtjevi">
 <!ENTITY requestsTimeoutLabel "Pauza (sekundi)">
 <!ENTITY requestsTimeoutAccesskey "T">

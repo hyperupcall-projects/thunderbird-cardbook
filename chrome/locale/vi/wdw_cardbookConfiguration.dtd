@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "H">
 <!ENTITY maxModifsPushedLabel "Số lần sửa đổi tối đa được đẩy cho mỗi lần đồng bộ hóa">
 <!ENTITY maxModifsPushedAccesskey "l">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Yêu cầu">
 <!ENTITY requestsTimeoutLabel "Thời gian chờ (giây)">
 <!ENTITY requestsTimeoutAccesskey "T">

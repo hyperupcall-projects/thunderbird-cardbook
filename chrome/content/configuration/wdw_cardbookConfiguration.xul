@@ -593,6 +593,7 @@
 			<preference id="extensions.cardbook.requestsTimeout" name="extensions.cardbook.requestsTimeout" type="string"/>
 			<preference id="extensions.cardbook.multiget" name="extensions.cardbook.multiget" type="string"/>
 			<preference id="extensions.cardbook.maxModifsPushed" name="extensions.cardbook.maxModifsPushed" type="string"/>
+			<preference id="extensions.cardbook.localDataEncryption.enabled" name="extensions.cardbook.localDataEncryption.enabled" type="bool"/>
 			<preference id="extensions.cardbook.discoveryAccountsNameList" name="extensions.cardbook.discoveryAccountsNameList" type="string"/>
 			<preference id="extensions.cardbook.decodeReport" name="extensions.cardbook.decodeReport" type="bool"/>
 		</preferences>
@@ -637,6 +638,12 @@
 					id="maxModifsPushed"/>
 				<textbox id="maxModifsPushedTextBox"
 					preference="extensions.cardbook.maxModifsPushed"/>
+			</hbox>
+			<separator class="thin"/>
+			<hbox align="center">
+				<checkbox id="localDataEncryptionEnabledCheckBox" label="&localDataEncryptionEnabledLabel;"
+					accesskey="&localDataEncryptionEnabledAccesskey;"
+					preference="extensions.cardbook.localDataEncryption.enabled"/>
 			</hbox>
 		</groupbox>
 

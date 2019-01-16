@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "K">
 <!ENTITY maxModifsPushedLabel "A maximális módosítások száma per összehangolás">
 <!ENTITY maxModifsPushedAccesskey "m">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Kérések">
 <!ENTITY requestsTimeoutLabel "Időkorlát (másodperc)">
 <!ENTITY requestsTimeoutAccesskey "I">

@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "P">
 <!ENTITY maxModifsPushedLabel "Maksimalus sinchronizacijos metu pakeltas modifikacijų skaičius">
 <!ENTITY maxModifsPushedAccesskey "M">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Prašymai">
 <!ENTITY requestsTimeoutLabel "Intervalas (sekundės)">
 <!ENTITY requestsTimeoutAccesskey "t">

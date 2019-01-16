@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "A">
 <!ENTITY maxModifsPushedLabel "同期ごとにプッシュされる変更の最大件数">
 <!ENTITY maxModifsPushedAccesskey "M">
+<!ENTITY localDataEncryptionEnabledLabel "ローカルにキャッシュされた連絡先を暗号化する">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "件">
 <!ENTITY requestsTimeoutLabel "タイムアウト（秒）">
 <!ENTITY requestsTimeoutAccesskey "T">

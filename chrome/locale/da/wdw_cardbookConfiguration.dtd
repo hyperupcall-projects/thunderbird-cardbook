@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "S">
 <!ENTITY maxModifsPushedLabel "Maximum antal ændringer sendt per synkronisering">
 <!ENTITY maxModifsPushedAccesskey "M">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Forespørgsler">
 <!ENTITY requestsTimeoutLabel "Tidsudløb (sekunder)">
 <!ENTITY requestsTimeoutAccesskey "T">

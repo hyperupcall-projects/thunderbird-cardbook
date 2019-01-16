@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "З">
 <!ENTITY maxModifsPushedLabel "Максимальна кількість модифікацій, що виштовхуються під час синхронізації">
 <!ENTITY maxModifsPushedAccesskey "М">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Запити">
 <!ENTITY requestsTimeoutLabel "Час вийшов (секунд)">
 <!ENTITY requestsTimeoutAccesskey "Ч">
