@@ -655,6 +655,22 @@ if ("undefined" == typeof(cardbookPreferences)) {
 			catch(e) {
 				dump("cardbookPreferences.delBranch : failed to delete" + this.prefCardBookData + aDirPrefId + "\n" + e + "\n");
 			}
+		},
+
+		observers: [],
+
+		addObserver: function(aObserver) {
+			if (this.observers.length == 0) {
+				Services.prefs.addObserver(this.prefCardBookRoot, this, false);
+			}
+			this.observers.push(aObserver);
+		},
+
+		observe: function(aSubject, aTopic, aData) {
+			if (aTopic !== "nsPref:changed" || !aData.startsWith(this.prefCardBookRoot)) return;
+			for (const observer of this.observers) {
+				observer(aData);
+			}
 		}
 	};
 

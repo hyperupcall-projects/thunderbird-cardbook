@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "χ">
 <!ENTITY maxModifsPushedLabel "Μέγιστος αριθμός αλλαγών που προωθούνται ανά συγχρονισμό">
 <!ENTITY maxModifsPushedAccesskey "M">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Αιτήσεων">
 <!ENTITY requestsTimeoutLabel "Τέλος χρόνου (1 δευτερόλεπτο)">
 <!ENTITY requestsTimeoutAccesskey "Τ">

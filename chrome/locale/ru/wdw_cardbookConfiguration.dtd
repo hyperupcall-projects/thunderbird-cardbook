@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "С">
 <!ENTITY maxModifsPushedLabel "Максимальное количество изменений за сеанс синхронизации">
 <!ENTITY maxModifsPushedAccesskey "з">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Запросы к серверу">
 <!ENTITY requestsTimeoutLabel "Таймаут (секунд)">
 <!ENTITY requestsTimeoutAccesskey "Т">

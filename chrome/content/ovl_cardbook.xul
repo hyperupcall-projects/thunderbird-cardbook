@@ -9,6 +9,7 @@
 	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
 	
 	<script src="wdw_log.js"/>
+	<script src="cardbookEncryptor.js"/>
 	<script src="cardbookIndexedDB.js"/>
 	<script src="cardbookUtils.js"/>
 	<script src="cardbookSynchronization.js"/>

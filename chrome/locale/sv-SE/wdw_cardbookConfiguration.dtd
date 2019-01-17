@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "a">
 <!ENTITY maxModifsPushedLabel "Maximalt antal ändringar som tryckts per synkronisering">
 <!ENTITY maxModifsPushedAccesskey "M">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Förfrågningar">
 <!ENTITY requestsTimeoutLabel "Avbrott (sekunder)">
 <!ENTITY requestsTimeoutAccesskey "A">

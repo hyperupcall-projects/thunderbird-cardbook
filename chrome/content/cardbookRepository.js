@@ -1823,6 +1823,7 @@ var cardbookRepository = {
 var loader = Services.scriptloader;
 loader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js");
 loader.loadSubScript("chrome://cardbook/content/cardbookDates.js");
+loader.loadSubScript("chrome://cardbook/content/cardbookEncryptor.js");
 loader.loadSubScript("chrome://cardbook/content/cardbookIndexedDB.js");
 loader.loadSubScript("chrome://cardbook/content/cardbookSynchronization.js");
 loader.loadSubScript("chrome://cardbook/content/cardbookActions.js");

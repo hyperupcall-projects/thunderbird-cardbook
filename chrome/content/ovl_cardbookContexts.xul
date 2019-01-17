@@ -9,6 +9,7 @@
 	<script src="cardbookCardParser.js"/>
 	<script src="cardbookUtils.js"/>
 	<script src="cardbookSynchronization.js"/>
+	<script src="cardbookEncryptor.js"/>
 	<script src="cardbookIndexedDB.js"/>
 	<script src="cardbookMailPopularity.js"/>
 	<script src="ovl_mailPopularity.js"/>

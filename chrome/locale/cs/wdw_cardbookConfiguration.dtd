@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "Z">
 <!ENTITY maxModifsPushedLabel "Nejvyšší počet změn nahraných na server při jedné synchronizaci">
 <!ENTITY maxModifsPushedAccesskey "N">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Požadavky">
 <!ENTITY requestsTimeoutLabel "Časový limit (sekundy)">
 <!ENTITY requestsTimeoutAccesskey "L">

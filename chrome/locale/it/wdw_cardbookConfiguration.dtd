@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "A">
 <!ENTITY maxModifsPushedLabel "Numero massimo di modifiche inviate per sincronizzazione">
 <!ENTITY maxModifsPushedAccesskey "N">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Richieste">
 <!ENTITY requestsTimeoutLabel "Timeout (Secondi)">
 <!ENTITY requestsTimeoutAccesskey "T">

@@ -216,6 +216,8 @@
 <!ENTITY solveConflictsUserAccesskey "A">
 <!ENTITY maxModifsPushedLabel "동기화 당 푸시 된 최대 수정 수">
 <!ENTITY maxModifsPushedAccesskey "M">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "요청">
 <!ENTITY requestsTimeoutLabel "제한 시간 (초)">
 <!ENTITY requestsTimeoutAccesskey "T">
