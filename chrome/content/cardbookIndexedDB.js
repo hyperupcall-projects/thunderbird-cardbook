@@ -497,89 +497,79 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 			await Promise.all([
 				new Promise((resolve, reject) => {
-			try {
-				var cardsTransaction = db.transaction(["cards"], "readonly");
-				var cardsStore = cardsTransaction.objectStore("cards");
-				var cardsGetAllRequest = cardsStore.getAll();
-				var encryptedCards = [];
-				cardsGetAllRequest.onsuccess = async (e) => {
-					const result = e.target.result;
-					if (!result || result.length == 0) return;
-					this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encryptCards_prepare'), 0);
-					for (const card of result) {
-						if (!("encrypted" in card)) {
-							encryptedCards.push(await cardbookEncryptor.encryptCard(card));
+					// this may fail if the DB is not initialized yet.
+					var cardsTransaction = db.transaction(["cards"], "readonly");
+					var cardsStore = cardsTransaction.objectStore("cards");
+					var cardsGetAllRequest = cardsStore.getAll();
+					var encryptedCards = [];
+					cardsGetAllRequest.onsuccess = async (e) => {
+						const result = e.target.result;
+						if (!result || result.length == 0) return;
+						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encryptCards_prepare'), 0);
+						for (const card of result) {
+							if (!("encrypted" in card)) {
+								encryptedCards.push(await cardbookEncryptor.encryptCard(card));
+							}
 						}
-					}
-					const updateTransaction = db.transaction(["cards"], "readwrite");
-					const store = updateTransaction.objectStore("cards");
-					let completeCount = 0;
-					for (const card of encryptedCards) {
-						const progress = completeCount / encryptedCards.length;
-						this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_encryptCards_progress', [completeCount + 1, encryptedCards.length], 2), Math.floor(progress * 100));
-						await new Promise((resolve, reject) => {
-							var cursor = store.put(card);
-							cursor.onsuccess = resolve;
-							cursor.onerror = reject;
-						});
-						completeCount++;
-					}
-					this.feedbackProgress('', 100);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + encryptedCards.length + " cards in the DB are encrypted.");
-					resolve();
-				};
-				cardsGetAllRequest.onerror = (e) => {
-					this.feedbackProgress(e, 100);
-					cardbookRepository.cardbookDatabase.onerror(e);
-					reject(e);
-				};
-			}
-			catch(e) {
-				// it will fail if the DB is not initialized yet.
-				reject(e);
-			}
+						const updateTransaction = db.transaction(["cards"], "readwrite");
+						const store = updateTransaction.objectStore("cards");
+						let completeCount = 0;
+						for (const card of encryptedCards) {
+							const progress = completeCount / encryptedCards.length;
+							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_encryptCards_progress', [completeCount + 1, encryptedCards.length], 2), Math.floor(progress * 100));
+							await new Promise((resolve, reject) => {
+								var cursor = store.put(card);
+								cursor.onsuccess = resolve;
+								cursor.onerror = reject;
+							});
+							completeCount++;
+						}
+						this.feedbackProgress('', 100);
+						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + encryptedCards.length + " cards in the DB are encrypted.");
+						resolve();
+					};
+					cardsGetAllRequest.onerror = (e) => {
+						this.feedbackProgress(e, 100);
+						cardbookRepository.cardbookDatabase.onerror(e);
+						reject(e);
+					};
 				}).catch(e => {}),
 				new Promise((resolve, reject) => {
-			try {
-				var undoTransaction = db.transaction(["cardUndos"], "readonly");
-				var undoStore = undoTransaction.objectStore("cardUndos");
-				var encryptedUndos = [];
-				undoGetAllRequest.onsuccess = async (e) => {
-					const result = e.target.result;
-					if (!result || result.length == 0) return;
-					this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encryptUndoItems_prepare'), 0);
-					for (const undoItem of result) {
-						if (!("encrypted" in undoItem)) {
-							encryptedUndos.push(await cardbookEncryptor.encryptUndoItem(undoItem));
+					// this may fail if the DB is not initialized yet.
+					var undoTransaction = db.transaction(["cardUndos"], "readonly");
+					var undoStore = undoTransaction.objectStore("cardUndos");
+					var encryptedUndos = [];
+					undoGetAllRequest.onsuccess = async (e) => {
+						const result = e.target.result;
+						if (!result || result.length == 0) return;
+						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encryptUndoItems_prepare'), 0);
+						for (const undoItem of result) {
+							if (!("encrypted" in undoItem)) {
+								encryptedUndos.push(await cardbookEncryptor.encryptUndoItem(undoItem));
+							}
 						}
-					}
-					const updateTransaction = db.transaction(["cardUndos"], "readwrite");
-					const store = updateTransaction.objectStore("cardUndos");
-					let completeCount = 0;
-					for (const undoItem of encryptedUndos) {
-						const progress = completeCount / encryptedUndos.length;
-						this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_encryptUndoItems_progress', [completeCount + 1, encryptedUndos.length], 2), Math.floor(progress * 100));
-						await new Promise((resolve, reject) => {
-							var cursor = store.put(undoItem);
-							cursor.onsuccess = resolve;
-							cursor.onerror = reject;
-						});
-						completeCount++;
-					}
-					this.feedbackProgress('', 100);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + encryptedUndos.length + " items in the undoDB are encrypted.");
-					resolve();
-				};
-				undoGetAllRequest.onerror = (e) => {
-					this.feedbackProgress(e, 100);
-					cardbookRepository.cardbookActionsDatabase.onerror(e);
-					reject(e);
-				};
-			}
-			catch(e) {
-				// it will fail if the DB is not initialized yet.
-				reject(e);
-			}
+						const updateTransaction = db.transaction(["cardUndos"], "readwrite");
+						const store = updateTransaction.objectStore("cardUndos");
+						let completeCount = 0;
+						for (const undoItem of encryptedUndos) {
+							const progress = completeCount / encryptedUndos.length;
+							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_encryptUndoItems_progress', [completeCount + 1, encryptedUndos.length], 2), Math.floor(progress * 100));
+							await new Promise((resolve, reject) => {
+								var cursor = store.put(undoItem);
+								cursor.onsuccess = resolve;
+								cursor.onerror = reject;
+							});
+							completeCount++;
+						}
+						this.feedbackProgress('', 100);
+						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + encryptedUndos.length + " items in the undoDB are encrypted.");
+						resolve();
+					};
+					undoGetAllRequest.onerror = (e) => {
+						this.feedbackProgress(e, 100);
+						cardbookRepository.cardbookActionsDatabase.onerror(e);
+						reject(e);
+					};
 				}).catch(e => {})
 			]);
 		},
@@ -590,106 +580,96 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 			await Promise.all([
 				new Promise((resolve, reject) => {
-			try {
-				var cardsTransaction = db.transaction(["cards"], "readonly");
-				var cardsStore = cardsTransaction.objectStore("cards");
-				var cardsGetAllRequest = cardsStore.getAll();
-				var decryptedCards = [];
-				cardsGetAllRequest.onsuccess = async (e) => {
-					const result = e.target.result;
-					if (!result || result.length == 0) return;
-					this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decryptCards_prepare'), 0);
-					for (const card of result) {
-						if ("encrypted" in card) {
-							try {
-								decryptedCards.push(await cardbookEncryptor.decryptCard(card));
-							}
-							catch(e) {
-								this.feedbackProgress(e, 100);
-								cardbookIndexedDB.onDecryptionFailed();
-								reject(e);
-								return;
+					// this may fail if the DB is not initialized yet.
+					var cardsTransaction = db.transaction(["cards"], "readonly");
+					var cardsStore = cardsTransaction.objectStore("cards");
+					var cardsGetAllRequest = cardsStore.getAll();
+					var decryptedCards = [];
+					cardsGetAllRequest.onsuccess = async (e) => {
+						const result = e.target.result;
+						if (!result || result.length == 0) return;
+						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decryptCards_prepare'), 0);
+						for (const card of result) {
+							if ("encrypted" in card) {
+								try {
+									decryptedCards.push(await cardbookEncryptor.decryptCard(card));
+								}
+								catch(e) {
+									this.feedbackProgress(e, 100);
+									cardbookIndexedDB.onDecryptionFailed();
+									reject(e);
+									return;
+								}
 							}
 						}
-					}
-					const updateTransaction = db.transaction(["cards"], "readwrite");
-					const store = updateTransaction.objectStore("cards");
-					let completeCount = 0;
-					for (const card of decryptedCards) {
-						const progress = completeCount / decryptedCards.length;
-						this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_decryptCards_progress', [completeCount + 1, decryptedCards.length], 2), Math.floor(progress * 100));
-						await new Promise((resolve, reject) => {
-							var cursor = store.put(card);
-							cursor.onsuccess = resolve;
-							cursor.onerror = reject;
-						});
-						completeCount++;
-					}
-					this.feedbackProgress('', 100);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + decryptedCards.length + " cards in the DB are decrypted.");
-					resolve();
-				};
-				cardsGetAllRequest.onerror = (e) => {
-					this.feedbackProgress(e, 100);
-					cardbookRepository.cardbookDatabase.onerror(e);
-					reject(e);
-				};
-			}
-			catch(e) {
-				// it will fail if the DB is not initialized yet.
-				reject(e);
-			}
+						const updateTransaction = db.transaction(["cards"], "readwrite");
+						const store = updateTransaction.objectStore("cards");
+						let completeCount = 0;
+						for (const card of decryptedCards) {
+							const progress = completeCount / decryptedCards.length;
+							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_decryptCards_progress', [completeCount + 1, decryptedCards.length], 2), Math.floor(progress * 100));
+							await new Promise((resolve, reject) => {
+								var cursor = store.put(card);
+								cursor.onsuccess = resolve;
+								cursor.onerror = reject;
+							});
+							completeCount++;
+						}
+						this.feedbackProgress('', 100);
+						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + decryptedCards.length + " cards in the DB are decrypted.");
+						resolve();
+					};
+					cardsGetAllRequest.onerror = (e) => {
+						this.feedbackProgress(e, 100);
+						cardbookRepository.cardbookDatabase.onerror(e);
+						reject(e);
+					};
 				}).catch(e => {}),
 				new Promise((resolve, reject) => {
-			try {
-				var undoTransaction = db.transaction(["cardUndos"], "readonly");
-				var undoStore = undoTransaction.objectStore("cardUndos");
-				var undoGetAllRequest = undoStore.getAll();
-				var decryptedUndos = [];
-				undoGetAllRequest.onsuccess = async (e) => {
-					const result = e.target.result;
-					if (!result || result.length == 0) return;
-					this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decryptUndoItems_prepare'), 0);
-					for (const undoItem of result) {
-						if ("encrypted" in undoItem) {
-							try {
-								decryptedUndos.push(await cardbookEncryptor.decryptUndoItem(undoItem));
-							}
-							catch(e) {
-								this.feedbackProgress(e, 100);
-								cardbookIndexedDB.onDecryptionFailed();
-								reject(e);
-								return;
+					// this may fail if the DB is not initialized yet.
+					var undoTransaction = db.transaction(["cardUndos"], "readonly");
+					var undoStore = undoTransaction.objectStore("cardUndos");
+					var undoGetAllRequest = undoStore.getAll();
+					var decryptedUndos = [];
+					undoGetAllRequest.onsuccess = async (e) => {
+						const result = e.target.result;
+						if (!result || result.length == 0) return;
+						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decryptUndoItems_prepare'), 0);
+						for (const undoItem of result) {
+							if ("encrypted" in undoItem) {
+								try {
+									decryptedUndos.push(await cardbookEncryptor.decryptUndoItem(undoItem));
+								}
+								catch(e) {
+									this.feedbackProgress(e, 100);
+									cardbookIndexedDB.onDecryptionFailed();
+									reject(e);
+									return;
+								}
 							}
 						}
-					}
-					const updateTransaction = db.transaction(["cardUndos"], "readwrite");
-					const store = updateTransaction.objectStore("cardUndos");
-					let completeCount = 0;
-					for (const undoItem of decryptedUndos) {
-						const progress = completeCount / decryptedUndos.length;
-						this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_decryptUndoItems_progress', [completeCount + 1, decryptedUndos.length], 2), Math.floor(progress * 100));
-						await new Promise((resolve, reject) => {
-							var cursor = store.put(undoItem);
-							cursor.onsuccess = resolve;
-							cursor.onerror = reject;
-						});
-						completeCount++;
-					}
-					this.feedbackProgress('', 100);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + decryptedUndos.length + " items in the undoDB are decrypted.");
-					resolve();
-				};
-				undoGetAllRequest.onerror = (e) => {
-					this.feedbackProgress(e, 100);
-					cardbookRepository.cardbookActionsDatabase.onerror(e);
-					reject(e);
-				};
-			}
-			catch(e) {
-				// it will fail if the DB is not initialized yet.
-				reject(e);
-			}
+						const updateTransaction = db.transaction(["cardUndos"], "readwrite");
+						const store = updateTransaction.objectStore("cardUndos");
+						let completeCount = 0;
+						for (const undoItem of decryptedUndos) {
+							const progress = completeCount / decryptedUndos.length;
+							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_decryptUndoItems_progress', [completeCount + 1, decryptedUndos.length], 2), Math.floor(progress * 100));
+							await new Promise((resolve, reject) => {
+								var cursor = store.put(undoItem);
+								cursor.onsuccess = resolve;
+								cursor.onerror = reject;
+							});
+							completeCount++;
+						}
+						this.feedbackProgress('', 100);
+						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + decryptedUndos.length + " items in the undoDB are decrypted.");
+						resolve();
+					};
+					undoGetAllRequest.onerror = (e) => {
+						this.feedbackProgress(e, 100);
+						cardbookRepository.cardbookActionsDatabase.onerror(e);
+						reject(e);
+					};
 				}).catch(e => {})
 			]);
 		},
