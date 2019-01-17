@@ -491,12 +491,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			}
 		},
 
-		encryptAll: function() {
+		encryptAll: async function() {
 			var db = cardbookRepository.cardbookDatabase.db;
+			this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encrypt_start'), 0);
 
+			await Promise.all([
+				new Promise((resolve, reject) => {
 			try {
-				this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encrypt_start'), 0);
-
 				var cardsTransaction = db.transaction(["cards"], "readonly");
 				var cardsStore = cardsTransaction.objectStore("cards");
 				var cardsGetAllRequest = cardsStore.getAll();
@@ -525,16 +526,20 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					}
 					this.feedbackProgress('', 100);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + encryptedCards.length + " cards in the DB are encrypted.");
+					resolve();
 				};
 				cardsGetAllRequest.onerror = (e) => {
 					this.feedbackProgress(e, 100);
 					cardbookRepository.cardbookDatabase.onerror(e);
+					reject(e);
 				};
 			}
 			catch(e) {
 				// it will fail if the DB is not initialized yet.
+				reject(e);
 			}
-
+				}).catch(e => {}),
+				new Promise((resolve, reject) => {
 			try {
 				var undoTransaction = db.transaction(["cardUndos"], "readonly");
 				var undoStore = undoTransaction.objectStore("cardUndos");
@@ -563,23 +568,29 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					}
 					this.feedbackProgress('', 100);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + encryptedUndos.length + " items in the undoDB are encrypted.");
+					resolve();
 				};
 				undoGetAllRequest.onerror = (e) => {
 					this.feedbackProgress(e, 100);
 					cardbookRepository.cardbookActionsDatabase.onerror(e);
+					reject(e);
 				};
 			}
 			catch(e) {
 				// it will fail if the DB is not initialized yet.
+				reject(e);
 			}
+				}).catch(e => {})
+			]);
 		},
 
-		decryptAll: function() {
+		decryptAll: async function() {
 			var db = cardbookRepository.cardbookDatabase.db;
+			this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decrypt_start'), 0);
 
+			await Promise.all([
+				new Promise((resolve, reject) => {
 			try {
-				this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decrypt_start'), 0);
-
 				var cardsTransaction = db.transaction(["cards"], "readonly");
 				var cardsStore = cardsTransaction.objectStore("cards");
 				var cardsGetAllRequest = cardsStore.getAll();
@@ -596,6 +607,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 							catch(e) {
 								this.feedbackProgress(e, 100);
 								cardbookIndexedDB.onDecryptionFailed();
+								reject(e);
 								return;
 							}
 						}
@@ -615,16 +627,20 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					}
 					this.feedbackProgress('', 100);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + decryptedCards.length + " cards in the DB are decrypted.");
+					resolve();
 				};
 				cardsGetAllRequest.onerror = (e) => {
 					this.feedbackProgress(e, 100);
 					cardbookRepository.cardbookDatabase.onerror(e);
+					reject(e);
 				};
 			}
 			catch(e) {
 				// it will fail if the DB is not initialized yet.
+				reject(e);
 			}
-
+				}).catch(e => {}),
+				new Promise((resolve, reject) => {
 			try {
 				var undoTransaction = db.transaction(["cardUndos"], "readonly");
 				var undoStore = undoTransaction.objectStore("cardUndos");
@@ -642,6 +658,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 							catch(e) {
 								this.feedbackProgress(e, 100);
 								cardbookIndexedDB.onDecryptionFailed();
+								reject(e);
 								return;
 							}
 						}
@@ -661,15 +678,20 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					}
 					this.feedbackProgress('', 100);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + decryptedUndos.length + " items in the undoDB are decrypted.");
+					resolve();
 				};
 				undoGetAllRequest.onerror = (e) => {
 					this.feedbackProgress(e, 100);
 					cardbookRepository.cardbookActionsDatabase.onerror(e);
+					reject(e);
 				};
 			}
 			catch(e) {
 				// it will fail if the DB is not initialized yet.
+				reject(e);
 			}
+				}).catch(e => {})
+			]);
 		},
 
 		onMismatchedEncryptionStateDetected: function () {
