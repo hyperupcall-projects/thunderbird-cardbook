@@ -493,8 +493,9 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 		encryptAll: async function() {
 			var db = cardbookRepository.cardbookDatabase.db;
-			this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encrypt_start'), 0);
 
+			var process = cardbookActions.initProcess(cardbookRepository.strBundle.GetStringFromName("localDataEncryptionActivityStarted"), cardbookRepository.strBundle.GetStringFromName("cardbookTitle"), "CardBook", "editItem");
+			var completeProcessCount = 0;
 			await Promise.all([
 				new Promise((resolve, reject) => {
 					// this may fail if the DB is not initialized yet.
@@ -505,7 +506,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					cardsGetAllRequest.onsuccess = async (e) => {
 						const result = e.target.result;
 						if (!result || result.length == 0) return;
-						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encryptCards_prepare'), 0);
+						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName("cardEncryptionStarted"), 0);
 						for (const card of result) {
 							if (!("encrypted" in card)) {
 								encryptedCards.push(await cardbookEncryptor.encryptCard(card));
@@ -516,7 +517,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 						let completeCount = 0;
 						for (const card of encryptedCards) {
 							const progress = completeCount / encryptedCards.length;
-							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_encryptCards_progress', [completeCount + 1, encryptedCards.length], 2), Math.floor(progress * 100));
+							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName("cardEncryptionRunning", [completeCount + 1, encryptedCards.length], 2), Math.floor(progress * 100));
 							await new Promise((resolve, reject) => {
 								var cursor = store.put(card);
 								cursor.onsuccess = resolve;
@@ -524,8 +525,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 							});
 							completeCount++;
 						}
-						this.feedbackProgress('', 100);
+						this.feedbackProgress("", 100);
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + encryptedCards.length + " cards in the DB are encrypted.");
+						completeProcessCount++;
+						process.setProgress(cardbookRepository.strBundle.GetStringFromName("localDataEncryptionActivityRunning"), completeProcessCount, 2);
 						resolve();
 					};
 					cardsGetAllRequest.onerror = (e) => {
@@ -542,7 +545,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					undoGetAllRequest.onsuccess = async (e) => {
 						const result = e.target.result;
 						if (!result || result.length == 0) return;
-						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_encryptUndoItems_prepare'), 0);
+						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName("undoItemEncryptionStarted"), 0);
 						for (const undoItem of result) {
 							if (!("encrypted" in undoItem)) {
 								encryptedUndos.push(await cardbookEncryptor.encryptUndoItem(undoItem));
@@ -553,7 +556,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 						let completeCount = 0;
 						for (const undoItem of encryptedUndos) {
 							const progress = completeCount / encryptedUndos.length;
-							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_encryptUndoItems_progress', [completeCount + 1, encryptedUndos.length], 2), Math.floor(progress * 100));
+							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName("undoItemEncryptionRunning", [completeCount + 1, encryptedUndos.length], 2), Math.floor(progress * 100));
 							await new Promise((resolve, reject) => {
 								var cursor = store.put(undoItem);
 								cursor.onsuccess = resolve;
@@ -561,8 +564,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 							});
 							completeCount++;
 						}
-						this.feedbackProgress('', 100);
+						this.feedbackProgress("", 100);
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + encryptedUndos.length + " items in the undoDB are encrypted.");
+						completeProcessCount++;
+						process.setProgress(cardbookRepository.strBundle.GetStringFromName("localDataEncryptionActivityRunning"), completeProcessCount, 2);
 						resolve();
 					};
 					undoGetAllRequest.onerror = (e) => {
@@ -572,12 +577,15 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					};
 				}).catch(e => {})
 			]);
+			cardbookActions.finishProcess(process);
+			cardbookActions.addEvent(cardbookRepository.strBundle.GetStringFromName("localDataEncryptionActivityEnded"), "editItem");
 		},
 
 		decryptAll: async function() {
 			var db = cardbookRepository.cardbookDatabase.db;
-			this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decrypt_start'), 0);
 
+			var process = cardbookActions.initProcess(cardbookRepository.strBundle.GetStringFromName("localDataDecryptionActivityStarted"), cardbookRepository.strBundle.GetStringFromName("cardbookTitle"), "CardBook", "editItem");
+			var completeProcessCount = 0;
 			await Promise.all([
 				new Promise((resolve, reject) => {
 					// this may fail if the DB is not initialized yet.
@@ -588,7 +596,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					cardsGetAllRequest.onsuccess = async (e) => {
 						const result = e.target.result;
 						if (!result || result.length == 0) return;
-						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decryptCards_prepare'), 0);
+						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName("cardDecryptionStarted"), 0);
 						for (const card of result) {
 							if ("encrypted" in card) {
 								try {
@@ -607,7 +615,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 						let completeCount = 0;
 						for (const card of decryptedCards) {
 							const progress = completeCount / decryptedCards.length;
-							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_decryptCards_progress', [completeCount + 1, decryptedCards.length], 2), Math.floor(progress * 100));
+							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName("cardDecryptionRunning", [completeCount + 1, decryptedCards.length], 2), Math.floor(progress * 100));
 							await new Promise((resolve, reject) => {
 								var cursor = store.put(card);
 								cursor.onsuccess = resolve;
@@ -615,8 +623,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 							});
 							completeCount++;
 						}
-						this.feedbackProgress('', 100);
+						this.feedbackProgress("", 100);
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + decryptedCards.length + " cards in the DB are decrypted.");
+						completeProcessCount++;
+						process.setProgress(cardbookRepository.strBundle.GetStringFromName("localDataDecryptionActivityRunning"), completeProcessCount, 2);
 						resolve();
 					};
 					cardsGetAllRequest.onerror = (e) => {
@@ -634,7 +644,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					undoGetAllRequest.onsuccess = async (e) => {
 						const result = e.target.result;
 						if (!result || result.length == 0) return;
-						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName('localDataEncryption_decryptUndoItems_prepare'), 0);
+						this.feedbackProgress(cardbookRepository.strBundle.GetStringFromName("undoItemDecryptionStarted"), 0);
 						for (const undoItem of result) {
 							if ("encrypted" in undoItem) {
 								try {
@@ -653,7 +663,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 						let completeCount = 0;
 						for (const undoItem of decryptedUndos) {
 							const progress = completeCount / decryptedUndos.length;
-							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName('localDataEncryption_decryptUndoItems_progress', [completeCount + 1, decryptedUndos.length], 2), Math.floor(progress * 100));
+							this.feedbackProgress(cardbookRepository.strBundle.formatStringFromName("undoItemDecryptionRunning", [completeCount + 1, decryptedUndos.length], 2), Math.floor(progress * 100));
 							await new Promise((resolve, reject) => {
 								var cursor = store.put(undoItem);
 								cursor.onsuccess = resolve;
@@ -661,8 +671,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 							});
 							completeCount++;
 						}
-						this.feedbackProgress('', 100);
+						this.feedbackProgress("", 100);
 						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : " + decryptedUndos.length + " items in the undoDB are decrypted.");
+						completeProcessCount++;
+						process.setProgress(cardbookRepository.strBundle.formatStringFromName("localDataDecryptionActivityRunning"), completeProcessCount, 2);
 						resolve();
 					};
 					undoGetAllRequest.onerror = (e) => {
@@ -672,6 +684,8 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 					};
 				}).catch(e => {})
 			]);
+			cardbookActions.finishProcess(process);
+			cardbookActions.addEvent(cardbookRepository.strBundle.GetStringFromName("localDataDecryptionActivityEnded"), "editItem");
 		},
 
 		onMismatchedEncryptionStateDetected: function () {
