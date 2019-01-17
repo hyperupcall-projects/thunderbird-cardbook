@@ -60,3 +60,14 @@ radio[pane=birthdaylistTab] {
 radio[pane=synclistTab] {
 	list-style-image: url("chrome://cardbook-config/skin/synclistTab.png");
 }
+
+
+/* Lock/unlock icon for security related items */
+
+#localDataEncryptionEnabledCheckBox {
+	list-style-image: url("chrome://cardbook-config/skin/unsecure.svg");
+}
+
+#localDataEncryptionEnabledCheckBox[checked="true"] {
+	list-style-image: url("chrome://cardbook-config/skin/secure.svg");
+}
