@@ -18,10 +18,14 @@ if ("undefined" == typeof(cardBookObserver)) {
 		observe: function(aSubject, aTopic, aData) {
 			switch (aTopic) {
 				case "cardbook.preferencesChanged":
-					ovl_cardbook.reloadCardBookQFB();
+					if (!("undefined" == typeof(ovl_cardbook))) {
+						ovl_cardbook.reloadCardBookQFB();
+					}
 					break;
 				case "cardbook.DBOpen":
-					ovl_cardbook.reloadCardBookQFB();
+					if (!("undefined" == typeof(ovl_cardbook))) {
+						ovl_cardbook.reloadCardBookQFB();
+					}
 					cardbookSynchronization.loadComplexSearchAccounts();
 					break;
 				case "cardbook.complexSearchInitLoaded":
@@ -53,7 +57,9 @@ if ("undefined" == typeof(cardBookObserver)) {
 						ReloadMessage();
 					}
 					// for the quick filter bar
-					ovl_cardbook.reloadCardBookQFB();
+					if (!("undefined" == typeof(ovl_cardbook))) {
+						ovl_cardbook.reloadCardBookQFB();
+					}
 					break;
 			}
 		}

@@ -104,8 +104,8 @@
 								<menuitem id="menu_redo1" command="cmd_redo1"/>
 								<menuseparator/>
 								<menuitem id="menu_find" label="&findMenu.label;" accesskey="&findMenu.accesskey;" command="cmd_find"/>
-								<!-- <menuseparator/> -->
-								<!-- <menuitem id="appmenu_devtoolsToolbox" label="Developer Toolbox" oncommand="BrowserToolboxProcess.init();"/> -->
+								<menuseparator/>
+								<menuitem id="appmenu_devtoolsToolbox" label="&devToolboxCmd.label;" oncommand="BrowserToolboxProcess.init();"/>
 							</menupopup>
 						</menu>
 						<menu id="menu_View">

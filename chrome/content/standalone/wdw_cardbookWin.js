@@ -1,13 +1,13 @@
 try {
 	ChromeUtils.import("resource://gre/modules/Services.jsm");
-	// ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 }
 catch(e) {
 	Components.utils.import("resource://gre/modules/Services.jsm");
-	// Components.utils.import("resource://gre/modules/XPCOMUtils.jsm");
+	Components.utils.import("resource://gre/modules/XPCOMUtils.jsm");
 }
 
-// XPCOMUtils.defineLazyModuleGetter(this, "BrowserToolboxProcess", "resource://devtools/client/framework/ToolboxProcess.jsm");
+XPCOMUtils.defineLazyModuleGetter(this, "BrowserToolboxProcess", "resource://devtools/client/framework/ToolboxProcess.jsm");
 
 window.addEventListener("focus", function() {
 	document.getElementById("cardboookModeBroadcasterWindow").setAttribute("mode", "cardbook");

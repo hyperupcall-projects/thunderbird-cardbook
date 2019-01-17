@@ -433,7 +433,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 				if (vString3 != null && vString3 !== undefined && vString3 != "") {
 					if (vString2 != null && vString2 !== undefined && vString2 != "") {
 						var lString4 = vString3.toUpperCase();
-						if (lString4.indexOf("TYPE=") != -1 || lString4.indexOf("PREF") != -1 || lString4.indexOf("ENCODING=") != -1 || lString4.indexOf("VALUE=") != -1) {
+						if (lString4.indexOf("TYPE=") != -1 || lString4.indexOf("PREF") != -1) {
 							lResult = vString1 + this.splitLine(vString2 + ";" + vString3) + "\r\n";
 						} else {
 							lResult = vString1 + this.splitLine(vString2 + ":" + vString3) + "\r\n";
@@ -462,6 +462,15 @@ if ("undefined" == typeof(cardbookUtils)) {
 				} else {
 					lResult = vString1;
 				}
+			}
+			return lResult;
+		},
+
+		// for media
+		appendToVcardData3: function (vString1, vString2, vString3) {
+			var lResult = vString1;
+			if (vString3 != null && vString3 !== undefined && vString3 != "") {
+				lResult = lResult + this.splitLine(vString2 + vString3) + "\r\n";
 			}
 			return lResult;
 		},
@@ -654,9 +663,9 @@ if ("undefined" == typeof(cardbookUtils)) {
 				}
 			}
 
-			vCardData = this.appendToVcardData1(vCardData,"PHOTO",false,cardbookUtils.getMediaContentForCard(vCard, "photo", aMediaConversion));
-			vCardData = this.appendToVcardData1(vCardData,"LOGO",false,cardbookUtils.getMediaContentForCard(vCard, "logo", aMediaConversion));
-			vCardData = this.appendToVcardData1(vCardData,"SOUND",false,cardbookUtils.getMediaContentForCard(vCard, "sound", aMediaConversion));
+			vCardData = this.appendToVcardData3(vCardData,"PHOTO",cardbookUtils.getMediaContentForCard(vCard, "photo", aMediaConversion));
+			vCardData = this.appendToVcardData3(vCardData,"LOGO",cardbookUtils.getMediaContentForCard(vCard, "logo", aMediaConversion));
+			vCardData = this.appendToVcardData3(vCardData,"SOUND",cardbookUtils.getMediaContentForCard(vCard, "sound", aMediaConversion));
 			
 			vCardData = this.appendToVcardData2(vCardData,"AGENT",false,vCard.agent);
 			vCardData = this.appendToVcardData2(vCardData,"TZ",false,this.escapeStrings(vCard.tz));
@@ -704,30 +713,30 @@ if ("undefined" == typeof(cardbookUtils)) {
 				var result = "";
 				if (aMediaConversion) {
 					if (aCard[aType].URI != null && aCard[aType].URI !== undefined && aCard[aType].URI != "") {
-						result = "VALUE=URI:" + aCard[aType].URI;
+						result = ";VALUE=URI:" + aCard[aType].URI;
 					} else if (aCard[aType].localURI != null && aCard[aType].localURI !== undefined && aCard[aType].localURI != "") {
-						result = "VALUE=URI:" + aCard[aType].localURI;
+						result = ";VALUE=URI:" + aCard[aType].localURI;
 						var myFileURI = Services.io.newURI(aCard[aType].localURI, null, null);
 						var content = btoa(cardbookSynchronization.getFileBinary(myFileURI));
 						if (aCard.version === "4.0") {
 							if (aCard[aType].extension != "") {
-								result = "DATA:IMAGE/" + aCard[aType].extension.toUpperCase() + ";BASE64," + content;
+								result = ":DATA:IMAGE/" + aCard[aType].extension.toUpperCase() + ";BASE64," + content;
 							} else {
-								result = "BASE64," + content;
+								result = ":BASE64," + content;
 							}
 						} else if (aCard.version === "3.0") {
 							if (aCard[aType].extension != "") {
-								result = "ENCODING=B;TYPE=" + aCard[aType].extension.toUpperCase() + ":" + content;
+								result = ";ENCODING=B;TYPE=" + aCard[aType].extension.toUpperCase() + ":" + content;
 							} else {
-								result = "ENCODING=B:" + content;
+								result = ";ENCODING=B:" + content;
 							}
 						}
 					}
 				} else {
 					if (aCard[aType].URI != null && aCard[aType].URI !== undefined && aCard[aType].URI != "") {
-						result = "VALUE=URI:" + aCard[aType].URI;
+						result = ";VALUE=URI:" + aCard[aType].URI;
 					} else if (aCard[aType].localURI != null && aCard[aType].localURI !== undefined && aCard[aType].localURI != "") {
-						result = "VALUE=URI:" + aCard[aType].localURI;
+						result = ";VALUE=URI:" + aCard[aType].localURI;
 					}
 				}
 				return result;

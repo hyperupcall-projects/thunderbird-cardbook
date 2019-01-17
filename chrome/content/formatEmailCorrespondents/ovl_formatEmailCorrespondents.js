@@ -1,9 +1,11 @@
 if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 	try {
 		ChromeUtils.import("resource://gre/modules/Services.jsm");
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 	catch(e) {
 		Components.utils.import("resource://gre/modules/Services.jsm");
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
 	}
 
 	var ovl_formatEmailCorrespondents = {
@@ -157,22 +159,33 @@ cardbookCorrespondentHandler.prototype = {
 	}
 };
 
-ovl_formatEmailCorrespondents.createObserver = {
-	observe: function(aMsgFolder, aTopic, aData) {
-		if (gDBView) {
-			gDBView.addColumnHandler("senderCol", new cardbookSenderHandler());
-			gDBView.addColumnHandler("recipientCol", new cardbookRecipientsHandler());
-			gDBView.addColumnHandler("correspondentCol", new cardbookCorrespondentHandler());
+window.addEventListener("load", function(e) {
+	var myFormatObserver = {
+		register: function() {
+			Services.obs.addObserver(this, "MsgCreateDBView", false);
+		},
+		
+		unregister: function() {
+			Services.obs.removeObserver(this, "MsgCreateDBView");
+		},
+		
+		observe: function(aSubject, aTopic, aData) {
+			switch (aTopic) {
+				case "MsgCreateDBView":
+					if (gDBView) {
+						gDBView.addColumnHandler("senderCol", new cardbookSenderHandler());
+						gDBView.addColumnHandler("recipientCol", new cardbookRecipientsHandler());
+						gDBView.addColumnHandler("correspondentCol", new cardbookCorrespondentHandler());
+					}
+					break;
+			}
 		}
-	}
-};
-
-ovl_formatEmailCorrespondents.addObserver = function() {
-	Services.obs.addObserver(ovl_formatEmailCorrespondents.createObserver, "MsgCreateDBView", false);
-};
-
-// for the displayed name of emails columns
-window.addEventListener("load", ovl_formatEmailCorrespondents.addObserver, false);
+	};
+	
+	myFormatObserver.register();
+	
+	window.removeEventListener('load', arguments.callee, true);
+}, false);
 
 
 
