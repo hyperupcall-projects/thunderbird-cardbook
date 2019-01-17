@@ -39,7 +39,6 @@ if ("undefined" == typeof(cardbookActions)) {
 		initProcess: function(aProcessName, aContextDisplayText, aContextType, aIcon) {
 			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
 			var process = Components.classes["@mozilla.org/activity-process;1"].createInstance(Components.interfaces.nsIActivityProcess);
-			var processName = cardbookRepository.strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
 			process.init(aProcessName, "CardBook");
 			process.iconClass = aIcon;
 			process.groupingStyle = Components.interfaces.nsIActivity.GROUPING_STYLE_BYCONTEXT;
