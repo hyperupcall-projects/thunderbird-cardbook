@@ -36,20 +36,38 @@ if ("undefined" == typeof(cardbookActions)) {
 		},
 
 
-		initSyncActivity: function(aDirPrefId, aDirPrefName) {
+		initProcess: function(aProcessName, aContextDisplayText, aContextType, aIcon) {
 			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
 			var process = Components.classes["@mozilla.org/activity-process;1"].createInstance(Components.interfaces.nsIActivityProcess);
-			
 			var processName = cardbookRepository.strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
-
-			process.init(processName, "CardBook");
-			process.iconClass = "syncMail";
+			process.init(aProcessName, "CardBook");
+			process.iconClass = aIcon;
 			process.groupingStyle = Components.interfaces.nsIActivity.GROUPING_STYLE_BYCONTEXT;
-			process.contextDisplayText = aDirPrefName;
-			process.contextType = aDirPrefId;
-			
+			process.contextDisplayText = aContextDisplayText;
+			process.contextType = aContextType;
 			gActivityManager.addActivity(process);
+			return process;
+		},
 
+		finishProcess: function(aProcess) {
+			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
+			aProcess.state = Components.interfaces.nsIActivityProcess.STATE_COMPLETED;
+			gActivityManager.removeActivity(aProcess.id);
+		},
+
+		addEvent: function(aEventName, aIcon) {
+			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
+			var event = Components.classes["@mozilla.org/activity-event;1"].createInstance(Components.interfaces.nsIActivityEvent);
+			event.init(aEventName, null, "", null, Date.now());
+			event.iconClass = aIcon;
+			gActivityManager.addActivity(event);
+			return event;
+		},
+
+
+		initSyncActivity: function(aDirPrefId, aDirPrefName) {
+			var processName = cardbookRepository.strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
+			var process = cardbookActions.initProcess(processName, aDirPrefId, aDirPrefName, 'syncMail');
 			if (!(cardbookActions.syncActivity[aDirPrefId] != null && cardbookActions.syncActivity[aDirPrefId] !== undefined && cardbookActions.syncActivity[aDirPrefId] != "")) {
 				cardbookActions.syncActivity[aDirPrefId] = {};
 			}
@@ -65,9 +83,7 @@ if ("undefined" == typeof(cardbookActions)) {
 		
 		finishSyncActivity: function(aDirPrefId, aDirPrefName) {
 			if (cardbookActions.syncActivity[aDirPrefId] && cardbookActions.syncActivity[aDirPrefId].syncProcess) {
-				var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-				cardbookActions.syncActivity[aDirPrefId].syncProcess.state = Components.interfaces.nsIActivityProcess.STATE_COMPLETED;
-				gActivityManager.removeActivity(cardbookActions.syncActivity[aDirPrefId].syncProcess.id);
+				cardbookActions.finishProcess(cardbookActions.syncActivity[aDirPrefId].syncProcess);
 			}
 		},
 			
@@ -80,27 +96,18 @@ if ("undefined" == typeof(cardbookActions)) {
 				}
 			}
 			var eventName = cardbookRepository.strBundle.formatStringFromName("synchroFinished", [aDirPrefName], 1);
-			var event = Components.classes["@mozilla.org/activity-event;1"].createInstance(Components.interfaces.nsIActivityEvent);
-			event.init(eventName, null, "", null, Date.now());
-			event.iconClass = "syncMail";
-			gActivityManager.addActivity(event);
+			var event = cardbookActions.addEvent(eventName, "syncMail");
 			cardbookActions.syncActivity[aDirPrefId].syncEvent = event;
 		},
 			
 		addActivity: function(aMessageCode, aArray, aIcon) {
-			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
 			var eventName = cardbookRepository.strBundle.formatStringFromName(aMessageCode, aArray, aArray.length);
-			var event = Components.classes["@mozilla.org/activity-event;1"].createInstance(Components.interfaces.nsIActivityEvent);
-			event.init(eventName, null, "", null, Date.now());
-			event.iconClass = aIcon;// deleteMail addItem editItem
-			gActivityManager.addActivity(event);
+			cardbookActions.addEvent(eventName, aIcon);
 		},
 			
 		addActivityFromUndo: function(aActionId) {
 			if (cardbookRepository.currentAction[aActionId]) {
-				var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-				var event = Components.classes["@mozilla.org/activity-event;1"].createInstance(Components.interfaces.nsIActivityEvent);
-				event.init(cardbookRepository.currentAction[aActionId].message, null, "", null, Date.now());
+				var eventName = cardbookRepository.currentAction[aActionId].message;
 				switch(cardbookRepository.currentAction[aActionId].actionCode) {
 					case "cardsConverted":
 					case "cardsMerged":
@@ -110,7 +117,7 @@ if ("undefined" == typeof(cardbookActions)) {
 					case "categoryRenamed":
 					case "categoryConvertedToList":
 					case "listConvertedToCategory":
-						event.iconClass = "editItem";
+						iconClass = "editItem";
 						break;
 					case "outgoingEmailCollected":
 					case "emailCollectedByFilter":
@@ -120,24 +127,24 @@ if ("undefined" == typeof(cardbookActions)) {
 					case "cardCreated":
 					case "categoryCreated":
 					case "categorySelected":
-						event.iconClass = "addItem";
+						iconClass = "addItem";
 						break;
 					case "cardsPasted":
 					case "cardsDragged":
 					case "linePasted":
-						event.iconClass = "moveMail";
+						iconClass = "moveMail";
 						break;
 					case "undoActionDone":
 					case "redoActionDone":
-						event.iconClass = "undo";
+						iconClass = "undo";
 						break;
 					case "categoryUnselected":
 					case "categoryDeleted":
 					case "cardsDeleted":
-						event.iconClass = "deleteMail";
+						iconClass = "deleteMail";
 						break;
 				}
-				gActivityManager.addActivity(event);
+				cardbookActions.addEvent(eventName, iconClass);
 			}
 		},
 			
