@@ -48,6 +48,15 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				cardbookRepository.cardbookDatabase.onerror(e);
 				reject(e);
 			};
+
+			cardbookPreferences.addObserver(key => {
+				if (key !== "extensions.cardbook.localDataEncryption.enabled") return;
+				if (cardbookIndexedDB.encryptionEnabled) {
+					cardbookIndexedDB.encryptAll();
+				} else {
+					cardbookIndexedDB.decryptAll();
+				}
+			});
 			});
 		},
 
