@@ -1884,7 +1884,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		alertLocalDataEncryptionChanged: function (enabled) {
 			var newStatus = enabled ? 'Enabled' : 'Disabled';
 			Services.prompt.alert(window, cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryption' + newStatus + 'Title'), cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryption' + newStatus + 'Message'));
-			Services.startup.quit(Services.startup.eForceQuit | Services.startup.eRestart);
 		},
 
 		loadCountries: function () {
