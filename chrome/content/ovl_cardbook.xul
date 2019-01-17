@@ -10,8 +10,6 @@
 	
 	<script src="wdw_log.js"/>
 	<script src="cardbookIndexedDB.js"/>
-	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
-	<script src="chrome://cardbook/content/observers/cardBookObserver.js"/>
 	<script src="cardbookUtils.js"/>
 	<script src="cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/standalone/ovl_winTaskBar.js"/>
@@ -25,6 +23,8 @@
 	<script src="chrome://cardbook/content/layout/ovl_cardbookLayout.js"/>
 	<script src="chrome://cardbook/content/cardbookActions.js"/>
 	<script src="ovl_cardbook.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookObserver.js"/>
 	
 	<window id="messengerWindow">
 		<broadcasterset id="cardbookBroadcasters">

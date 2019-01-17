@@ -12,11 +12,11 @@
 	<script src="cardbookUtils.js"/>
 	<script src="cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
+	<script src="ovl_cardbookComposeMsg.js"/>
+	<script src="ovl_cardbook.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookComposeMsgObserver.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserver.js"/>
-	<script src="ovl_cardbookComposeMsg.js"/>
-	<script src="ovl_cardbook.js"/>
 
 	<script src="cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/standalone/ovl_winTaskBar.js"/>
