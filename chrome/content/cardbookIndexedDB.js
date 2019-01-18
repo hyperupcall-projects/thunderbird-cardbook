@@ -137,31 +137,36 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				cardbookRepository.cardbookDatabase.onerror(e);
 			};
 
-			cursorRequest.onsuccess = async function(e) {
+			const handleCard = async card => {
+				try {
+					if ('encrypted' in card)
+						card = await cardbookEncryptor.decryptCard(card);
+				}
+				catch(e) {
+					cardbookIndexedDB.onDecryptionFailed();
+					return;
+				}
+				if (!card.deleted) {
+					cardbookRepository.addCardToRepository(card, myMode, card.cacheuri);
+					cardbookUtils.formatStringForOutput("cardLoadedFromCacheDB", [aDirPrefName, card.fn]);
+				} else {
+					if (cardbookRepository.cardbookFileCacheCards[aDirPrefId]) {
+						cardbookRepository.cardbookFileCacheCards[aDirPrefId][card.cacheuri] = card;
+					} else {
+						cardbookRepository.cardbookFileCacheCards[aDirPrefId] = {};
+						cardbookRepository.cardbookFileCacheCards[aDirPrefId][card.cacheuri] = card;
+					}
+				}
+				cardbookRepository.cardbookServerSyncDone[aDirPrefId]++;
+			};
+
+			cursorRequest.onsuccess = function(e) {
 				var result = e.target.result;
 				if (result) {
-					try {
-						if (cardbookIndexedDB.encryptionEnabled != 'encrypted' in result.value) {
-							return cardbookIndexedDB.onMismatchedEncryptionStateDetected();
-						}
-						var card = 'encrypted' in result.value ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
+					if (cardbookIndexedDB.encryptionEnabled != 'encrypted' in result.value) {
+						return cardbookIndexedDB.onMismatchedEncryptionStateDetected();
 					}
-					catch(e) {
-						cardbookIndexedDB.onDecryptionFailed();
-						return;
-					}
-					if (!card.deleted) {
-						cardbookRepository.addCardToRepository(card, myMode, card.cacheuri);
-						cardbookUtils.formatStringForOutput("cardLoadedFromCacheDB", [aDirPrefName, card.fn]);
-					} else {
-						if (cardbookRepository.cardbookFileCacheCards[aDirPrefId]) {
-							cardbookRepository.cardbookFileCacheCards[aDirPrefId][card.cacheuri] = card;
-						} else {
-							cardbookRepository.cardbookFileCacheCards[aDirPrefId] = {};
-							cardbookRepository.cardbookFileCacheCards[aDirPrefId][card.cacheuri] = card;
-						}
-					}
-					cardbookRepository.cardbookServerSyncDone[aDirPrefId]++;
+					handleCard(result.value);
 					result.continue();
 				}
 			};
@@ -181,23 +186,28 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			var store = transaction.objectStore("cards");
 			var keyRange = IDBKeyRange.bound(aCacheuri, aCacheuri + '\uffff');
 			var cursorRequest = store.index('cacheuriIndex').openCursor(keyRange);
-		
-			cursorRequest.onsuccess = async function(e) {
+
+			const handleCard = async card => {
+				try {
+					if ('encrypted' in card)
+						card = await cardbookEncryptor.decryptCard(card);
+				}
+				catch(e) {
+					cardbookIndexedDB.onDecryptionFailed();
+					return;
+				}
+				if (card.cacheuri == aCacheuri && card.dirPrefId == params.aDirPrefId) {
+					cb(card, params);
+				}
+			};
+
+			cursorRequest.onsuccess = function(e) {
 				var result = e.target.result;
 				if (result) {
-					try {
-						if (cardbookIndexedDB.encryptionEnabled != 'encrypted' in result.value) {
-							return cardbookIndexedDB.onMismatchedEncryptionStateDetected();
-						}
-						var card = 'encrypted' in result.value ? (await cardbookEncryptor.decryptCard(result.value)) : result.value;
+					if (cardbookIndexedDB.encryptionEnabled != 'encrypted' in result.value) {
+						return cardbookIndexedDB.onMismatchedEncryptionStateDetected();
 					}
-					catch(e) {
-						cardbookIndexedDB.onDecryptionFailed();
-						return;
-					}
-					if (card.cacheuri == aCacheuri && card.dirPrefId == params.aDirPrefId) {
-						cb(card, params);
-					}
+					handleCard(result.value);
 					result.continue();
 				}
 			};
