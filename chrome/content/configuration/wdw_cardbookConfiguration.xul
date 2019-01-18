@@ -643,8 +643,7 @@
 			<hbox align="center">
 				<checkbox id="localDataEncryptionEnabledCheckBox" label="&localDataEncryptionEnabledLabel;"
 					accesskey="&localDataEncryptionEnabledAccesskey;"
-					preference="extensions.cardbook.localDataEncryption.enabled"
-					oncommand="wdw_cardbookConfiguration.alertLocalDataEncryptionChanged(this.checked);"/>
+					preference="extensions.cardbook.localDataEncryption.enabled"/>
 			</hbox>
 		</groupbox>
 

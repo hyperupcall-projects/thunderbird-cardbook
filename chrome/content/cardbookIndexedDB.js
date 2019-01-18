@@ -502,6 +502,8 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		},
 
 		encryptAll: async function() {
+			Services.prompt.alert(null, cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryptionEnabledTitle'), cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryptionEnabledMessage'));
+
 			var db = cardbookRepository.cardbookDatabase.db;
 
 			var process = cardbookActions.initProcess(cardbookRepository.strBundle.GetStringFromName("localDataEncryptionActivityStarted"), cardbookRepository.strBundle.GetStringFromName("cardbookTitle"), "CardBook", "editItem");
@@ -592,6 +594,8 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		},
 
 		decryptAll: async function() {
+			Services.prompt.alert(null, cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryptionDisabledTitle'), cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryptionDisabledMessage'));
+
 			var db = cardbookRepository.cardbookDatabase.db;
 
 			var process = cardbookActions.initProcess(cardbookRepository.strBundle.GetStringFromName("localDataDecryptionActivityStarted"), cardbookRepository.strBundle.GetStringFromName("cardbookTitle"), "CardBook", "editItem");
