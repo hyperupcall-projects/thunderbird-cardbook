@@ -160,7 +160,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				cardbookRepository.cardbookServerSyncDone[aDirPrefId]++;
 			};
 
-			cursorRequest.onsuccess = async function(e) {
+			cursorRequest.onsuccess = function(e) {
 				var result = e.target.result;
 				if (result) {
 					if (cardbookIndexedDB.encryptionEnabled != 'encrypted' in result.value) {
@@ -201,7 +201,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				}
 			};
 
-			cursorRequest.onsuccess = async function(e) {
+			cursorRequest.onsuccess = function(e) {
 				var result = e.target.result;
 				if (result) {
 					if (cardbookIndexedDB.encryptionEnabled != 'encrypted' in result.value) {
