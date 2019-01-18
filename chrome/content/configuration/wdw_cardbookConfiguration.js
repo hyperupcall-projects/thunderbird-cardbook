@@ -1881,11 +1881,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			}
 		},
 
-		alertLocalDataEncryptionChanged: function (enabled) {
-			var newStatus = enabled ? 'Enabled' : 'Disabled';
-			Services.prompt.alert(window, cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryption' + newStatus + 'Title'), cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryption' + newStatus + 'Message'));
-		},
-
 		loadCountries: function () {
 			var countryList = document.getElementById('defaultRegionMenulist');
 			var countryPopup = document.getElementById('defaultRegionMenupopup');
