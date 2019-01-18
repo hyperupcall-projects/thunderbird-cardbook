@@ -22,6 +22,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		allEmailsCollections: [],
 		allVCards: [],
 		preferEmailPrefOld: false,
+		encryptionPrefOld: false,
 		autocompleteRestrictSearchFields: "",
 		
 		customFieldCheck: function (aTextBox) {
@@ -281,8 +282,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			var myNewCheck = document.getElementById('preferEmailPrefCheckBox').checked;
 			if (myNewCheck !== wdw_cardbookConfiguration.preferEmailPrefOld) {
 				cardbookRepository.preferEmailPref = myNewCheck;
-				cardbookPreferences.setBoolPref("extensions.cardbook.preferEmailPref", myNewCheck);
-				var listOfFilesToRewrite = [];
 				for (j in cardbookRepository.cardbookCards) {
 					var myCard = cardbookRepository.cardbookCards[j];
 					if (!myCard.isAList) {
@@ -291,17 +290,25 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 							var myTempCard = new cardbookCardParser();
 							cardbookUtils.cloneCard(myCard, myTempCard);
 							cardbookRepository.saveCard(myCard, myTempCard, null, false);
-							listOfFilesToRewrite.push(myCard.dirPrefId);
 						}
 					}
 				}
-				cardbookRepository.reWriteFiles(listOfFilesToRewrite);
-				cardbookRepository.preferEmailPref = myNewCheck;
 			}
 		},
 
-		validatePrefIMPPPref: function () {
-			cardbookRepository.preferIMPPPref = document.getElementById('preferIMPPPrefCheckBox').checked;
+		loadEncryptionPref: function () {
+			wdw_cardbookConfiguration.encryptionPrefOld = cardbookPreferences.getBoolPref("extensions.cardbook.localDataEncryption");
+		},
+
+		validateEncryptionPref: function () {
+			var myNewCheck = document.getElementById('localDataEncryptionEnabledCheckBox').checked;
+			if (myNewCheck !== wdw_cardbookConfiguration.encryptionPrefOld) {
+				if (myNewCheck) {
+					cardbookIndexedDB.encryptAll();
+				} else {
+					cardbookIndexedDB.decryptAll();
+				}
+			}
 		},
 
 		loadAdrFormula: function () {
@@ -1920,6 +1927,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			wdw_cardbookConfiguration.loadEmailsCollection();
 			wdw_cardbookConfiguration.sortTrees(null, "emailsCollectionTree");
 			wdw_cardbookConfiguration.loadPrefEmailPref();
+			wdw_cardbookConfiguration.loadEncryptionPref();
 			wdw_cardbookConfiguration.loadAdrFormula();
 			AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, wdw_cardbookConfiguration.loadCalendars);
 			wdw_cardbookConfiguration.remindViaPopup();
@@ -1938,7 +1946,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			wdw_cardbookConfiguration.validateTypes();
 			wdw_cardbookConfiguration.validateEmailsCollection();
 			wdw_cardbookConfiguration.validatePrefEmailPref();
-			wdw_cardbookConfiguration.validatePrefIMPPPref();
+			wdw_cardbookConfiguration.validateEncryptionPref();
 			wdw_cardbookConfiguration.saveURLPhonesPassword();
 			wdw_cardbookConfiguration.validateEventEntryTitle();
 			wdw_cardbookConfiguration.validateAdrFormula();

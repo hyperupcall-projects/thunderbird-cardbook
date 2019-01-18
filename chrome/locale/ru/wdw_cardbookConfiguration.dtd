@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Основные">
 <!ENTITY CardBookTabLabel "Вкладка CardBook">
-<!ENTITY typesTabLabel "Типы">
 <!ENTITY IMPPsTabLabel "Интернет–вызовы">
 <!ENTITY customFieldsTabLabel "Пользовательсткие поля">
 <!ENTITY listsTabLabel "Списки">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "o">
 <!ENTITY URLPhoneBackgroundLabel "Выполнять в воновом режиме">
 <!ENTITY URLPhoneBackgroundAccesskey "В">
+<!ENTITY encryptionGroupboxLabel "Шифрование">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Ранг">
 <!ENTITY customFieldCodeLabel "Открывать внешние ссылки:">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "С">
 <!ENTITY maxModifsPushedLabel "Максимальное количество изменений за сеанс синхронизации">
 <!ENTITY maxModifsPushedAccesskey "з">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Запросы к серверу">
 <!ENTITY requestsTimeoutLabel "Таймаут (секунд)">
 <!ENTITY requestsTimeoutAccesskey "Т">

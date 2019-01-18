@@ -67,7 +67,7 @@
 			</property>
 			<method name="showPrefs">
 				<body><![CDATA[
-					cardbookUtils.openConfigurationWindow("typesTab");
+					cardbookUtils.openConfigurationWindow("advancedTab");
 				]]></body>
 			</method>
 			<method name="getItems">

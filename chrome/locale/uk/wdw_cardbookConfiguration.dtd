@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Загальні">
 <!ENTITY CardBookTabLabel "Вкладка">
-<!ENTITY typesTabLabel "Типи">
 <!ENTITY IMPPsTabLabel "Спілкуватися">
 <!ENTITY customFieldsTabLabel "Користувацькі поля">
 <!ENTITY listsTabLabel "Списки">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "о">
 <!ENTITY URLPhoneBackgroundLabel "??Run in background??">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "Шифрування">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Ранг">
 <!ENTITY customFieldCodeLabel "Назва поля">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "З">
 <!ENTITY maxModifsPushedLabel "Максимальна кількість модифікацій, що виштовхуються під час синхронізації">
 <!ENTITY maxModifsPushedAccesskey "М">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Запити">
 <!ENTITY requestsTimeoutLabel "Час вийшов (секунд)">
 <!ENTITY requestsTimeoutAccesskey "Ч">

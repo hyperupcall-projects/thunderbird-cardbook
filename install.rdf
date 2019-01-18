@@ -6,7 +6,7 @@
 	<Description about="urn:mozilla:install-manifest">
 		<em:id>cardbook@vigneau.philippe</em:id>
 		<em:name>CardBook</em:name>
-		<em:version>33.8</em:version>
+		<em:version>33.9</em:version>
 		<em:type>2</em:type>
 		<em:description>vCard Address Book</em:description>
 		<em:creator>Philippe Vigneau</em:creator>
@@ -24,7 +24,6 @@
 		<em:contributor>Michael Roland</em:contributor>
 		<em:contributor>Lukáš Tyrychtr</em:contributor>
 		<em:contributor>Marco Zehe</em:contributor>
-		<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 		<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 		<em:translator>Johnny Nielsen (da)</em:translator>
 		<em:translator>Alexander Bergmann (de)</em:translator>
@@ -96,7 +95,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -159,7 +157,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -222,7 +219,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -285,7 +281,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -348,7 +343,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -411,7 +405,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -474,7 +467,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -537,7 +529,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -600,7 +591,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -663,7 +653,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -726,7 +715,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -789,7 +777,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -852,7 +839,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -915,7 +901,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -978,7 +963,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1041,7 +1025,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1104,7 +1087,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1167,7 +1149,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1230,7 +1211,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1294,7 +1274,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1357,7 +1336,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1420,7 +1398,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1483,7 +1460,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1546,7 +1522,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>
@@ -1609,7 +1584,6 @@
 				<em:contributor>Michael Roland</em:contributor>
 				<em:contributor>Lukáš Tyrychtr</em:contributor>
 				<em:contributor>Marco Zehe</em:contributor>
-				<em:contributor>YUKI "Piro" Hiroshi</em:contributor>
 				<em:translator>Lukáš Tyrychtr (cs)</em:translator>
 				<em:translator>Johnny Nielsen (da)</em:translator>
 				<em:translator>Alexander Bergmann (de)</em:translator>

@@ -36,6 +36,8 @@
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/csvTranslator/wdw_csvTranslator.js"/>
 	<script src="chrome://cardbook/content/cardbookTypes.js"/>
+	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
+	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 
 	<prefpane id="generalTab" label="&generalTabLabel;" index="general">
 		<preferences id="cardbookGeneralPreferences">
@@ -326,7 +328,11 @@
 		<!-- </groupbox> -->
 	</prefpane>
 
-	<prefpane id="typesTab" label="&typesTabLabel;" index="types">
+	<prefpane id="advancedTab" label="&advancedTabLabel;" index="types">
+		<preferences id="cardbookSyncPreferences">
+			<preference id="extensions.cardbook.localDataEncryption" name="extensions.cardbook.localDataEncryption" type="bool"/>
+		</preferences>
+
 		<groupbox>
 			<caption label="&typesGroupboxLabel;"/>
 			<groupbox>
@@ -372,6 +378,16 @@
 						<button id="resetTypeLabel" label="&resetTypeLabel;" accesskey="&resetTypeAccesskey;" oncommand="wdw_cardbookConfiguration.resetType();"/>
 					</vbox>
 				</hbox>
+			</hbox>
+		</groupbox>
+
+		<groupbox>
+			<caption label="&encryptionGroupboxLabel;"/>
+			<hbox align="center">
+				<checkbox id="localDataEncryptionEnabledCheckBox" label="&localDataEncryptionEnabledLabel;"
+					accesskey="&localDataEncryptionEnabledAccesskey;"
+					tooltiptext="&localDataEncryptionEnabledTooltip;"
+					preference="extensions.cardbook.localDataEncryption"/>
 			</hbox>
 		</groupbox>
 	</prefpane>
@@ -593,7 +609,6 @@
 			<preference id="extensions.cardbook.requestsTimeout" name="extensions.cardbook.requestsTimeout" type="string"/>
 			<preference id="extensions.cardbook.multiget" name="extensions.cardbook.multiget" type="string"/>
 			<preference id="extensions.cardbook.maxModifsPushed" name="extensions.cardbook.maxModifsPushed" type="string"/>
-			<preference id="extensions.cardbook.localDataEncryption.enabled" name="extensions.cardbook.localDataEncryption.enabled" type="bool"/>
 			<preference id="extensions.cardbook.discoveryAccountsNameList" name="extensions.cardbook.discoveryAccountsNameList" type="string"/>
 			<preference id="extensions.cardbook.decodeReport" name="extensions.cardbook.decodeReport" type="bool"/>
 		</preferences>
@@ -638,12 +653,6 @@
 					id="maxModifsPushed"/>
 				<textbox id="maxModifsPushedTextBox"
 					preference="extensions.cardbook.maxModifsPushed"/>
-			</hbox>
-			<separator class="thin"/>
-			<hbox align="center">
-				<checkbox id="localDataEncryptionEnabledCheckBox" label="&localDataEncryptionEnabledLabel;"
-					accesskey="&localDataEncryptionEnabledAccesskey;"
-					preference="extensions.cardbook.localDataEncryption.enabled"/>
 			</hbox>
 		</groupbox>
 

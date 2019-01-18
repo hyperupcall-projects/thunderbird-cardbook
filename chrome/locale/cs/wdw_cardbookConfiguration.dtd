@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Obecné">
 <!ENTITY CardBookTabLabel "Záložka CardBooku">
-<!ENTITY typesTabLabel "Typy">
 <!ENTITY IMPPsTabLabel "Adresy IM">
 <!ENTITY customFieldsTabLabel "Vlastní pole">
 <!ENTITY listsTabLabel "Seznamy">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "Z">
 <!ENTITY URLPhoneBackgroundLabel "Spustit na pozadí">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "Šifrování">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Pořadí">
 <!ENTITY customFieldCodeLabel "Název pole">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "Z">
 <!ENTITY maxModifsPushedLabel "Nejvyšší počet změn nahraných na server při jedné synchronizaci">
 <!ENTITY maxModifsPushedAccesskey "N">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Požadavky">
 <!ENTITY requestsTimeoutLabel "Časový limit (sekundy)">
 <!ENTITY requestsTimeoutAccesskey "L">

@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Ogólne">
 <!ENTITY CardBookTabLabel "Karta CardBook">
-<!ENTITY typesTabLabel "Typy">
 <!ENTITY IMPPsTabLabel "Komunikatory internetowe">
 <!ENTITY customFieldsTabLabel "Własne pola">
 <!ENTITY listsTabLabel "Listy">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "P">
 <!ENTITY URLPhoneBackgroundLabel "??Run in background??">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "Szyfrowanie wiadomości">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Kolejność">
 <!ENTITY customFieldCodeLabel "Nazwa pola">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "u">
 <!ENTITY maxModifsPushedLabel "Liczba maksymalna modyfikacji dodanej do synchronizacji">
 <!ENTITY maxModifsPushedAccesskey "L">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Połączenia">
 <!ENTITY requestsTimeoutLabel "Czas oczekiwania (w sekundach)">
 <!ENTITY requestsTimeoutAccesskey "C">

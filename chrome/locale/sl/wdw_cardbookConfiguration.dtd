@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Splošno">
 <!ENTITY CardBookTabLabel "Zavihek CardBook">
-<!ENTITY typesTabLabel "Vrste">
 <!ENTITY IMPPsTabLabel "Int. komunikacija">
 <!ENTITY customFieldsTabLabel "Polja po meri">
 <!ENTITY listsTabLabel "Seznami">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "P">
 <!ENTITY URLPhoneBackgroundLabel "??Run in background??">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "Šifriranje">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Uvrstitev">
 <!ENTITY customFieldCodeLabel "Ime polja">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "V">
 <!ENTITY maxModifsPushedLabel "??Maximum number of modifications pushed per synchronization??">
 <!ENTITY maxModifsPushedAccesskey "??M??">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Zahteve">
 <!ENTITY requestsTimeoutLabel "Časovna omejitev (sekunde)">
 <!ENTITY requestsTimeoutAccesskey "Č">

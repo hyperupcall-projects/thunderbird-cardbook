@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "一般">
 <!ENTITY CardBookTabLabel "タブ">
-<!ENTITY typesTabLabel "種類">
 <!ENTITY IMPPsTabLabel "通話">
 <!ENTITY customFieldsTabLabel "追加情報">
 <!ENTITY listsTabLabel "リスト">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "S">
 <!ENTITY URLPhoneBackgroundLabel "バックグラウンドで実行">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "暗号化">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "ランク">
 <!ENTITY customFieldCodeLabel "フィールド名">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "A">
 <!ENTITY maxModifsPushedLabel "同期ごとにプッシュされる変更の最大件数">
 <!ENTITY maxModifsPushedAccesskey "M">
-<!ENTITY localDataEncryptionEnabledLabel "ローカルにキャッシュされた連絡先を暗号化する">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "件">
 <!ENTITY requestsTimeoutLabel "タイムアウト（秒）">
 <!ENTITY requestsTimeoutAccesskey "T">

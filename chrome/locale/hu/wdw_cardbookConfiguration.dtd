@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Általános">
 <!ENTITY CardBookTabLabel "Névjegyzék lap">
-<!ENTITY typesTabLabel "Típusok">
 <!ENTITY IMPPsTabLabel "Internetes kommunikáció">
 <!ENTITY customFieldsTabLabel "Egyéni mezők">
 <!ENTITY listsTabLabel "Listák">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "m">
 <!ENTITY URLPhoneBackgroundLabel "Fut a háttérben">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "Titkosítás">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Sorrend">
 <!ENTITY customFieldCodeLabel "Mező neve">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "K">
 <!ENTITY maxModifsPushedLabel "A maximális módosítások száma per összehangolás">
 <!ENTITY maxModifsPushedAccesskey "m">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Kérések">
 <!ENTITY requestsTimeoutLabel "Időkorlát (másodperc)">
 <!ENTITY requestsTimeoutAccesskey "I">

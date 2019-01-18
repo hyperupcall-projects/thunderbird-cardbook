@@ -36,8 +36,8 @@ radio[pane=generalTab] {
 radio[pane=CardBookTab] {
 	list-style-image: url("chrome://cardbook-config/skin/CardBookTab.png");
 }
-radio[pane=typesTab] {
-	list-style-image: url("chrome://cardbook-config/skin/typesTab.png");
+radio[pane=advancedTab] {
+	list-style-image: url("chrome://cardbook-config/skin/advancedTab.png");
 }
 radio[pane=IMPPTab] {
 	list-style-image: url("chrome://cardbook-config/skin/IMPPTab.png");
@@ -59,15 +59,4 @@ radio[pane=birthdaylistTab] {
 }
 radio[pane=synclistTab] {
 	list-style-image: url("chrome://cardbook-config/skin/synclistTab.png");
-}
-
-
-/* Lock/unlock icon for security related items */
-
-#localDataEncryptionEnabledCheckBox {
-	list-style-image: url("chrome://cardbook-config/skin/unsecure.svg");
-}
-
-#localDataEncryptionEnabledCheckBox[checked="true"] {
-	list-style-image: url("chrome://cardbook-config/skin/secure.svg");
 }

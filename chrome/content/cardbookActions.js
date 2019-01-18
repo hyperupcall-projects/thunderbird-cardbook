@@ -35,7 +35,6 @@ if ("undefined" == typeof(cardbookActions)) {
 			cardbookIndexedDB.executeRedoItem();
 		},
 
-
 		initProcess: function(aProcessName, aContextDisplayText, aContextType, aIcon) {
 			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
 			var process = Components.classes["@mozilla.org/activity-process;1"].createInstance(Components.interfaces.nsIActivityProcess);
@@ -63,10 +62,9 @@ if ("undefined" == typeof(cardbookActions)) {
 			return event;
 		},
 
-
 		initSyncActivity: function(aDirPrefId, aDirPrefName) {
 			var processName = cardbookRepository.strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
-			var process = cardbookActions.initProcess(processName, aDirPrefId, aDirPrefName, 'syncMail');
+			var process = cardbookActions.initProcess(processName, aDirPrefName, aDirPrefId, 'syncMail');
 			if (!(cardbookActions.syncActivity[aDirPrefId] != null && cardbookActions.syncActivity[aDirPrefId] !== undefined && cardbookActions.syncActivity[aDirPrefId] != "")) {
 				cardbookActions.syncActivity[aDirPrefId] = {};
 			}
@@ -80,15 +78,14 @@ if ("undefined" == typeof(cardbookActions)) {
 			}
 		},
 		
-		finishSyncActivity: function(aDirPrefId, aDirPrefName) {
+		finishSyncActivity: function(aDirPrefId) {
 			if (cardbookActions.syncActivity[aDirPrefId] && cardbookActions.syncActivity[aDirPrefId].syncProcess) {
 				cardbookActions.finishProcess(cardbookActions.syncActivity[aDirPrefId].syncProcess);
 			}
 		},
 			
 		finishSyncActivityOK: function(aDirPrefId, aDirPrefName) {
-			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-			cardbookActions.finishSyncActivity(aDirPrefId, aDirPrefName);
+			cardbookActions.finishSyncActivity(aDirPrefId);
 			if (cardbookActions.syncActivity[aDirPrefId].syncEvent) {
 				if (gActivityManager.containsActivity(cardbookActions.syncActivity[aDirPrefId].syncEvent.id)) {
 					gActivityManager.removeActivity(cardbookActions.syncActivity[aDirPrefId].syncEvent.id);
@@ -107,6 +104,7 @@ if ("undefined" == typeof(cardbookActions)) {
 		addActivityFromUndo: function(aActionId) {
 			if (cardbookRepository.currentAction[aActionId]) {
 				var eventName = cardbookRepository.currentAction[aActionId].message;
+				var iconClass = "";
 				switch(cardbookRepository.currentAction[aActionId].actionCode) {
 					case "cardsConverted":
 					case "cardsMerged":

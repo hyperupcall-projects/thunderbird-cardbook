@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Filă CardBook">
-<!ENTITY typesTabLabel "Tipuri">
 <!ENTITY IMPPsTabLabel "Comunicații">
 <!ENTITY customFieldsTabLabel "Câmpuri personalizate">
 <!ENTITY listsTabLabel "Liste">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "r">
 <!ENTITY URLPhoneBackgroundLabel "Rulează în background">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "Criptare">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Rang">
 <!ENTITY customFieldCodeLabel "Nume câmp">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "a">
 <!ENTITY maxModifsPushedLabel "Numărul maxim de modificări transmise pe sincronizare">
 <!ENTITY maxModifsPushedAccesskey "m">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Cereri">
 <!ENTITY requestsTimeoutLabel "Timp de așteptare (secunde)">
 <!ENTITY requestsTimeoutAccesskey "T">

@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Bendrasis">
 <!ENTITY CardBookTabLabel "Kontaktų kortelė">
-<!ENTITY typesTabLabel "Tipai">
 <!ENTITY IMPPsTabLabel "Interneto pokalbiai">
 <!ENTITY customFieldsTabLabel "Pasirinktiniai laukai">
 <!ENTITY listsTabLabel "Sąrašai">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "R">
 <!ENTITY URLPhoneBackgroundLabel "??Run in background??">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "Šifravimas">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Reitingas">
 <!ENTITY customFieldCodeLabel "Lauko pavadinimas">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "P">
 <!ENTITY maxModifsPushedLabel "Maksimalus sinchronizacijos metu pakeltas modifikacijų skaičius">
 <!ENTITY maxModifsPushedAccesskey "M">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Prašymai">
 <!ENTITY requestsTimeoutLabel "Intervalas (sekundės)">
 <!ENTITY requestsTimeoutAccesskey "t">

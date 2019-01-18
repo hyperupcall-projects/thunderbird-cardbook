@@ -1,6 +1,5 @@
 <!ENTITY generalTabLabel "Algemeen">
 <!ENTITY CardBookTabLabel "CardBook tabblad">
-<!ENTITY typesTabLabel "Types">
 <!ENTITY IMPPsTabLabel "Instant Messenger adressen">
 <!ENTITY customFieldsTabLabel "Eigen rubrieken">
 <!ENTITY listsTabLabel "Lijsten">
@@ -175,6 +174,10 @@
 <!ENTITY URLPhonePasswordShowAccesskey "o">
 <!ENTITY URLPhoneBackgroundLabel "Uitvoeren op de achtergrond">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
+<!ENTITY encryptionGroupboxLabel "Versleuteling">
+<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledTooltip "??For a complete protection, activating the Thunderbird master password feature is recommended.??">
 
 <!ENTITY customFieldRankLabel "Volgorde">
 <!ENTITY customFieldCodeLabel "Rubriek naam">
@@ -216,8 +219,6 @@
 <!ENTITY solveConflictsUserAccesskey "V">
 <!ENTITY maxModifsPushedLabel "Maximaal aantal wijzigingen per synchronisatie">
 <!ENTITY maxModifsPushedAccesskey "M">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
 <!ENTITY requestsGroupboxLabel "Verzoeken">
 <!ENTITY requestsTimeoutLabel "Timeout (in seconden)">
 <!ENTITY requestsTimeoutAccesskey "T">

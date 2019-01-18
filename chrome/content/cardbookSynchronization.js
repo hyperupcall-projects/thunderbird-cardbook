@@ -284,7 +284,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			if (cardbookUtils.isMyAccountRemote(aPrefType)) {
 				if (cardbookRepository.cardbookServerSyncRequest[aPrefId] == 0) {
 					cardbookUtils.formatStringForOutput("synchroNotTried", [aPrefName]);
-					cardbookActions.finishSyncActivity(aPrefId, aPrefName);
+					cardbookActions.finishSyncActivity(aPrefId);
 				} else {
 					var errorNum = cardbookRepository.cardbookAccessTokenError[aPrefId] + cardbookRepository.cardbookRefreshTokenError[aPrefId] + cardbookRepository.cardbookServerDiscoveryError[aPrefId] + cardbookRepository.cardbookServerSyncError[aPrefId];
 					if (errorNum === 0) {
@@ -309,7 +309,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookUtils.formatStringForOutput("imageGetResponse", [aPrefName, cardbookRepository.cardbookImageGetResponse[aPrefId]]);
 						cardbookUtils.formatStringForOutput("imageGetError", [aPrefName, cardbookRepository.cardbookImageGetError[aPrefId]]);
 					} else {
-						cardbookActions.finishSyncActivity(aPrefId, aPrefName);
+						cardbookActions.finishSyncActivity(aPrefId);
 						cardbookUtils.formatStringForOutput("synchroImpossible", [aPrefName]);
 					}
 				}

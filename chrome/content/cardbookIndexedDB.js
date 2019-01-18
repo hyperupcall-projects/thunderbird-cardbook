@@ -9,12 +9,11 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 	var cardbookIndexedDB = {
 
 		get encryptionEnabled() {
-			return cardbookPreferences.getBoolPref("extensions.cardbook.localDataEncryption.enabled", false);
+			return cardbookPreferences.getBoolPref("extensions.cardbook.localDataEncryption", false);
 		},
 
 		// first step in the initial load data
 		openDB: function () {
-			return new Promise((resolve, reject) => {
 			// generic output when errors on DB
 			cardbookRepository.cardbookDatabase.onerror = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformation("Database error : " + e.value, "Error");
@@ -39,25 +38,13 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			request.onsuccess = function(e) {
 				cardbookRepository.cardbookDatabase.db = e.target.result;
 				cardbookUtils.notifyObservers("DBOpen");
-				resolve();
 			};
 
 			// when error, call the observer for starting the load cache and maybe the sync
 			request.onerror = function(e) {
 				cardbookUtils.notifyObservers("DBOpen");
 				cardbookRepository.cardbookDatabase.onerror(e);
-				reject(e);
 			};
-
-			cardbookPreferences.addObserver(key => {
-				if (key !== "extensions.cardbook.localDataEncryption.enabled") return;
-				if (cardbookIndexedDB.encryptionEnabled) {
-					cardbookIndexedDB.encryptAll();
-				} else {
-					cardbookIndexedDB.decryptAll();
-				}
-			});
-			});
 		},
 
 		clearDB: async function () {
@@ -70,8 +57,6 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 		// add the contact to the cache only if it is missing
 		addItemIfMissing: function (aDirPrefIdName, aCard) {
-			var prefName = aDirPrefIdName;
-			var card = aCard;
 			var db = cardbookRepository.cardbookDatabase.db;
 			var transaction = db.transaction(["cards"], "readonly");
 			var store = transaction.objectStore("cards");
@@ -79,7 +64,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		
 			cursorRequest.onsuccess = function(e) {
 				if (!(e.target.result != null)) {
-					cardbookIndexedDB.addItem(prefName, card);
+					cardbookIndexedDB.addItem(aDirPrefIdName, aCard);
 				}
 			};
 			
@@ -251,7 +236,6 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 		// first step for getting the undos
 		openUndoDB: function () {
-			return new Promise((resolve, reject) => {
 			// generic output when errors on DB
 			cardbookRepository.cardbookActionsDatabase.onerror = function(e) {
 				wdw_cardbooklog.updateStatusProgressInformation("Undo Database error : " + e.value, "Error");
@@ -275,14 +259,11 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				cardbookRepository.cardbookActionsDatabase.db = e.target.result;
 				cardbookRepository.currentUndoId = Number(cardbookPreferences.getStringPref("extensions.cardbook.currentUndoId"));
 				cardbookActions.setUndoAndRedoMenuAndButton();
-				resolve();
 			};
 
 			request.onerror = function(e) {
 				cardbookRepository.cardbookActionsDatabase.onerror(e);
-				reject(e);
 			};
-			});
 		},
 
 		clearUndoDB: async function () {
@@ -432,7 +413,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		},
 
 		// do the redo action
-		executeRedoItem: async function () {
+		executeRedoItem: function () {
 			var db = cardbookRepository.cardbookActionsDatabase.db;
 			var transaction = db.transaction(["cardUndos"], "readonly");
 			var store = transaction.objectStore("cardUndos");
@@ -502,15 +483,12 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		},
 
 		encryptAll: async function() {
-			Services.prompt.alert(null, cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryptionEnabledTitle'), cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryptionEnabledMessage'));
-
-			var db = cardbookRepository.cardbookDatabase.db;
-
 			var process = cardbookActions.initProcess(cardbookRepository.strBundle.GetStringFromName("localDataEncryptionActivityStarted"), cardbookRepository.strBundle.GetStringFromName("cardbookTitle"), "CardBook", "editItem");
 			var completeProcessCount = 0;
 			await Promise.all([
 				new Promise((resolve, reject) => {
 					// this may fail if the DB is not initialized yet.
+					var db = cardbookRepository.cardbookDatabase.db;
 					var cardsTransaction = db.transaction(["cards"], "readonly");
 					var cardsStore = cardsTransaction.objectStore("cards");
 					var cardsGetAllRequest = cardsStore.getAll();
@@ -551,6 +529,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				}).catch(e => {}),
 				new Promise((resolve, reject) => {
 					// this may fail if the DB is not initialized yet.
+					var db = cardbookRepository.cardbookActionsDatabase.db;
 					var undoTransaction = db.transaction(["cardUndos"], "readonly");
 					var undoStore = undoTransaction.objectStore("cardUndos");
 					var encryptedUndos = [];
@@ -594,8 +573,6 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		},
 
 		decryptAll: async function() {
-			Services.prompt.alert(null, cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryptionDisabledTitle'), cardbookRepository.strBundle.GetStringFromName('alertLocalDataEncryptionDisabledMessage'));
-
 			var db = cardbookRepository.cardbookDatabase.db;
 
 			var process = cardbookActions.initProcess(cardbookRepository.strBundle.GetStringFromName("localDataDecryptionActivityStarted"), cardbookRepository.strBundle.GetStringFromName("cardbookTitle"), "CardBook", "editItem");
