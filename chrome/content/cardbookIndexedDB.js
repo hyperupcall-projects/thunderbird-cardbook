@@ -445,7 +445,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 
 			cursorRequest.onsuccess = async function(e) {
 				var result = e.target.result;
-				if (result) {
+				if (result && result.length != 0) {
 					for (var item of result) {
 						handleItem(item);
 					}
