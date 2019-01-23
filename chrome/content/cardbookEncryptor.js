@@ -5,14 +5,12 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return {
 				cbid:      aCard.cbid,
 				cacheuri:  aCard.cacheuri,
-				deleted:   aCard.deleted,
 				encrypted: await this.encryptString(JSON.stringify(aCard))
 			};
 		},
 
 		decryptCard: async function (aCard) {
 			var decryptedCard = JSON.parse(await this.decryptString(aCard.encrypted));
-			decryptedCard.deleted = aCard.deleted;
 			return decryptedCard;
 		},
 

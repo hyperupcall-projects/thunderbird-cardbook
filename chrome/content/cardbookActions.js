@@ -24,7 +24,7 @@ if ("undefined" == typeof(cardbookActions)) {
 
 		addUndoCardsAction: function (aActionCode, aActionMessage, aOldCards, aNewCards) {
 			var myNextUndoId = cardbookRepository.currentUndoId + 1;
-			cardbookIndexedDB.addUndoItem(myNextUndoId, aActionCode, aActionMessage, aOldCards, aNewCards);
+			cardbookIndexedDB.addUndoItem(myNextUndoId, aActionCode, aActionMessage, aOldCards, aNewCards, false);
 		},
 
 		undo: function () {
@@ -87,6 +87,7 @@ if ("undefined" == typeof(cardbookActions)) {
 		finishSyncActivityOK: function(aDirPrefId, aDirPrefName) {
 			cardbookActions.finishSyncActivity(aDirPrefId);
 			if (cardbookActions.syncActivity[aDirPrefId].syncEvent) {
+				var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
 				if (gActivityManager.containsActivity(cardbookActions.syncActivity[aDirPrefId].syncEvent.id)) {
 					gActivityManager.removeActivity(cardbookActions.syncActivity[aDirPrefId].syncEvent.id);
 				}

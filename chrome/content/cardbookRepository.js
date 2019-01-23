@@ -897,9 +897,9 @@ var cardbookRepository = {
 					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aFileName] = aCard;
 				}
 				if (aMode === "INITIAL") {
-					cardbookIndexedDB.addItemIfMissing(myDirPrefIdName, aCard);
+					cardbookIndexedDB.addCardIfMissing(myDirPrefIdName, aCard);
 				} else {
-					cardbookIndexedDB.addItem(myDirPrefIdName, aCard);
+					cardbookIndexedDB.addCard(myDirPrefIdName, aCard);
 				}
 			}
 		}
@@ -926,7 +926,7 @@ var cardbookRepository = {
 			} else if (myDirPrefIdType === "FILE" || myDirPrefIdType === "SEARCH") {
 				return;
 			} else if (cardbookUtils.isMyAccountRemote(myDirPrefIdType) || myDirPrefIdType === "LOCALDB") {
-				cardbookIndexedDB.removeItem(myDirPrefIdName, aCard);
+				cardbookIndexedDB.removeCard(myDirPrefIdName, aCard);
 				if (cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri]) {
 					delete cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri];
 				}
@@ -1352,7 +1352,7 @@ var cardbookRepository = {
 	removeCardFromLongSearch: function(aCard) {
 		var myLongText = cardbookRepository.getLongSearchString(aCard);
 		if (myLongText != null && myLongText !== undefined && myLongText != "") {
-			if (cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId][myLongText]) {
+			if (cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId] && cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId][myLongText]) {
 				if (cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId][myLongText].length == 1) {
 					delete cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId][myLongText];
 				} else {
@@ -1402,7 +1402,7 @@ var cardbookRepository = {
 
 	saveCard: function(aOldCard, aNewCard, aActionId, aCheckCategory) {
 		try {
-			if (cardbookPreferences.getReadOnly(aNewCard.dirPrefId)) {
+			if (cardbookPreferences.getReadOnly(aNewCard.dirPrefId) || !cardbookPreferences.getEnabled(aNewCard.dirPrefId)) {
 				if (aActionId && cardbookRepository.currentAction[aActionId]) {
 					cardbookRepository.currentAction[aActionId].done++;
 				}
@@ -1547,7 +1547,7 @@ var cardbookRepository = {
 			var length = aListOfCards.length;
 			for (var i = 0; i < length; i++) {
 				var myDirPrefId = aListOfCards[i].dirPrefId;
-				if (cardbookPreferences.getReadOnly(myDirPrefId)) {
+				if (cardbookPreferences.getReadOnly(myDirPrefId) || !cardbookPreferences.getEnabled(myDirPrefId)) {
 					if (aActionId && cardbookRepository.currentAction[aActionId]) {
 						cardbookRepository.currentAction[aActionId].done++;
 					}
@@ -1596,7 +1596,7 @@ var cardbookRepository = {
 				var length = aListOfCards.length;
 				for (var i = 0; i < length; i++) {
 					var myDirPrefId = aListOfCards[i].dirPrefId;
-					if (cardbookPreferences.getReadOnly(myDirPrefId)) {
+					if (cardbookPreferences.getReadOnly(myDirPrefId) || !cardbookPreferences.getEnabled(myDirPrefId)) {
 						if (aActionId && cardbookRepository.currentAction[aActionId]) {
 							cardbookRepository.currentAction[aActionId].done++;
 						}

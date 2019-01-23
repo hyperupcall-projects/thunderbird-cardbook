@@ -1140,7 +1140,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					params["aMode"] = aMode;
 					params["aPrefIdType"] = aPrefIdType;
 					params["aDirPrefId"] = aConnection.connPrefId;
-					cardbookIndexedDB.getItemByCacheuri(i, cardbookSynchronization.handleRemainingCacheAsync, params);
+					cardbookIndexedDB.getCardByCacheuri(i, cardbookSynchronization.handleRemainingCacheAsync, params);
 				}
 			}
 		},

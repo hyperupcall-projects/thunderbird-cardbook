@@ -736,13 +736,13 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			if (window.arguments[0].action == "discovery") {
 				wdw_addressbooksAdd.setCanRewindFalse();
 			}
-			for (var i = 0; i < wdw_addressbooksAdd.gAccountsFound.length; i++) {
-				if (wdw_addressbooksAdd.gAccountsFound[i][4].length > 0) {
-					wdw_addressbooksAdd.createBoxesForNames(wdw_addressbooksAdd.gAccountsFound[i][0], wdw_addressbooksAdd.gAccountsFound[i][1], wdw_addressbooksAdd.gAccountsFound[i][3],
-													wdw_addressbooksAdd.gAccountsFound[i][4], wdw_addressbooksAdd.gAccountsFound[i][2], wdw_addressbooksAdd.gAccountsFound[i][5], wdw_addressbooksAdd.gAccountsFound[i][6], wdw_addressbooksAdd.gAccountsFound[i][7]);
+			for (var myAccountFound of wdw_addressbooksAdd.gAccountsFound) {
+				if (myAccountFound[4].length > 0) {
+					wdw_addressbooksAdd.createBoxesForNames(myAccountFound[0], myAccountFound[1], myAccountFound[3],
+													myAccountFound[4], myAccountFound[2], myAccountFound[5], myAccountFound[6], myAccountFound[7]);
 				} else {
-					wdw_addressbooksAdd.createBoxesForNames(wdw_addressbooksAdd.gAccountsFound[i][0], wdw_addressbooksAdd.gAccountsFound[i][1], wdw_addressbooksAdd.gAccountsFound[i][3],
-													[ "3.0" ], wdw_addressbooksAdd.gAccountsFound[i][2], wdw_addressbooksAdd.gAccountsFound[i][5], wdw_addressbooksAdd.gAccountsFound[i][6], wdw_addressbooksAdd.gAccountsFound[i][7]);
+					wdw_addressbooksAdd.createBoxesForNames(myAccountFound[0], myAccountFound[1], myAccountFound[3],
+													[ "3.0" ], myAccountFound[2], myAccountFound[5], myAccountFound[6], myAccountFound[7]);
 				}
 			}
 			wdw_addressbooksAdd.checkNamesLinesRequired();
@@ -848,7 +848,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			}
 			sortedEmailAccounts = cardbookUtils.sortArrayByString(sortedEmailAccounts,1);
 			sortedEmailAccounts = cardbookRepository.arrayUnique(sortedEmailAccounts);
-			
+
 			for (var i = 0; i < sortedEmailAccounts.length; i++) {
 				let found = false;
 				// first OAuth 
@@ -1012,65 +1012,66 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 		createAddressbook: function () {
 			for (var i = 0; i < wdw_addressbooksAdd.gFinishParams.length; i++) {
+				var myAccount = wdw_addressbooksAdd.gFinishParams[i];
 				if (window.arguments[0].action == "search") {
-					wdw_cardbook.modifySearchAddressbook(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, wdw_addressbooksAdd.gFinishParams[i].color, wdw_addressbooksAdd.gFinishParams[i].vcard, wdw_addressbooksAdd.gFinishParams[i].readonly,
-													wdw_addressbooksAdd.gFinishParams[i].urnuuid, wdw_addressbooksAdd.gFinishParams[i].searchDef);
+					wdw_cardbook.modifySearchAddressbook(myAccount.dirPrefId, myAccount.name, myAccount.color, myAccount.vcard, myAccount.readonly,
+													myAccount.urnuuid, myAccount.searchDef);
 				} else {
-					if (wdw_addressbooksAdd.gFinishParams[i].type === "SEARCH") {
-						var myFile = cardbookRepository.getRuleFile(wdw_addressbooksAdd.gFinishParams[i].dirPrefId);
+					if (myAccount.type === "SEARCH") {
+						var myFile = cardbookRepository.getRuleFile(myAccount.dirPrefId);
 						if (myFile.exists()) {
 							myFile.remove(true);
 						}
 						myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
-						cardbookSynchronization.writeContentToFile(myFile.path, wdw_addressbooksAdd.gFinishParams[i].searchDef, "UTF8");
-						cardbookRepository.addAccountToRepository(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, wdw_addressbooksAdd.gFinishParams[i].type, myFile.path, wdw_addressbooksAdd.gFinishParams[i].username, wdw_addressbooksAdd.gFinishParams[i].color,
-																	wdw_addressbooksAdd.gFinishParams[i].enabled, true, wdw_addressbooksAdd.gFinishParams[i].vcard, false, null, null, wdw_addressbooksAdd.gFinishParams[i].DBcached, true, "60", true);
-						cardbookComplexSearch.loadComplexSearchAccount(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, true, "WINDOW");
-					} else  if (cardbookUtils.isMyAccountRemote(wdw_addressbooksAdd.gFinishParams[i].type)) {
-						cardbookRepository.addAccountToRepository(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, wdw_addressbooksAdd.gFinishParams[i].type, wdw_addressbooksAdd.gFinishParams[i].url, wdw_addressbooksAdd.gFinishParams[i].username, wdw_addressbooksAdd.gFinishParams[i].color,
-																	true, true, wdw_addressbooksAdd.gFinishParams[i].vcard, wdw_addressbooksAdd.gFinishParams[i].readonly, wdw_addressbooksAdd.gFinishParams[i].urnuuid,
-																	wdw_addressbooksAdd.gFinishParams[i].DBcached, true, "60", true);
-						cardbookSynchronization.syncAccount(wdw_addressbooksAdd.gFinishParams[i].dirPrefId);
-					} else if (wdw_addressbooksAdd.gFinishParams[i].type === "STANDARD") {
-						if (wdw_addressbooksAdd.gFinishParams[i].collected) {
-							cardbookRepository.addAccountToCollected(wdw_addressbooksAdd.gFinishParams[i].dirPrefId);
+						cardbookSynchronization.writeContentToFile(myFile.path, myAccount.searchDef, "UTF8");
+						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myFile.path, myAccount.username, myAccount.color,
+																	myAccount.enabled, true, myAccount.vcard, false, null, null, myAccount.DBcached, true, "60", true);
+						cardbookComplexSearch.loadComplexSearchAccount(myAccount.dirPrefId, true, "WINDOW");
+					} else  if (cardbookUtils.isMyAccountRemote(myAccount.type)) {
+						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myAccount.url, myAccount.username, myAccount.color,
+																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	myAccount.DBcached, true, "60", true);
+						cardbookSynchronization.syncAccount(myAccount.dirPrefId);
+					} else if (myAccount.type === "STANDARD") {
+						if (myAccount.collected) {
+							cardbookRepository.addAccountToCollected(myAccount.dirPrefId);
 						}
-						cardbookRepository.addAccountToRepository(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, "LOCALDB", "", wdw_addressbooksAdd.gFinishParams[i].username, wdw_addressbooksAdd.gFinishParams[i].color,
-																	true, true, wdw_addressbooksAdd.gFinishParams[i].vcard, wdw_addressbooksAdd.gFinishParams[i].readonly, wdw_addressbooksAdd.gFinishParams[i].urnuuid,
-																	wdw_addressbooksAdd.gFinishParams[i].DBcached, true, "60", true);
-						cardbookSynchronization.initMultipleOperations(wdw_addressbooksAdd.gFinishParams[i].dirPrefId);
-						cardbookRepository.cardbookDirRequest[wdw_addressbooksAdd.gFinishParams[i].dirPrefId]++;
+						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, "LOCALDB", "", myAccount.username, myAccount.color,
+																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	myAccount.DBcached, true, "60", true);
+						cardbookSynchronization.initMultipleOperations(myAccount.dirPrefId);
+						cardbookRepository.cardbookDirRequest[myAccount.dirPrefId]++;
 						var myMode = "WINDOW";
-						wdw_migrate.importCards(wdw_addressbooksAdd.gFinishParams[i].sourceDirPrefId, wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, wdw_addressbooksAdd.gFinishParams[i].vcard, myMode);
-						cardbookSynchronization.waitForDirFinished(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, myMode);
+						wdw_migrate.importCards(myAccount.sourceDirPrefId, myAccount.dirPrefId, myAccount.name, myAccount.vcard, myMode);
+						cardbookSynchronization.waitForDirFinished(myAccount.dirPrefId, myAccount.name, myMode);
 						// if the first proposed import of standard address books is finished OK
 						// then set CardBook as exclusive
-						if (wdw_addressbooksAdd.gFinishParams[i].firstAction) {
+						if (myAccount.firstAction) {
 							cardbookPreferences.setBoolPref("extensions.cardbook.exclusive", true);
 						}
-					} else if (wdw_addressbooksAdd.gFinishParams[i].type === "LOCALDB") {
-						cardbookRepository.addAccountToRepository(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, wdw_addressbooksAdd.gFinishParams[i].type, "", wdw_addressbooksAdd.gFinishParams[i].username, wdw_addressbooksAdd.gFinishParams[i].color,
-																	true, true, wdw_addressbooksAdd.gFinishParams[i].vcard, wdw_addressbooksAdd.gFinishParams[i].readonly, wdw_addressbooksAdd.gFinishParams[i].urnuuid,
-																	wdw_addressbooksAdd.gFinishParams[i].DBcached, true, "60", true);
-					} else if (wdw_addressbooksAdd.gFinishParams[i].type === "FILE") {
-						cardbookRepository.addAccountToRepository(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, wdw_addressbooksAdd.gFinishParams[i].type, wdw_addressbooksAdd.gFinishParams[i].file.path, wdw_addressbooksAdd.gFinishParams[i].username, wdw_addressbooksAdd.gFinishParams[i].color,
-																	true, true, wdw_addressbooksAdd.gFinishParams[i].vcard, wdw_addressbooksAdd.gFinishParams[i].readonly, wdw_addressbooksAdd.gFinishParams[i].urnuuid,
-																	wdw_addressbooksAdd.gFinishParams[i].DBcached, true, "60", true);
-						cardbookSynchronization.initMultipleOperations(wdw_addressbooksAdd.gFinishParams[i].dirPrefId);
-						cardbookRepository.cardbookFileRequest[wdw_addressbooksAdd.gFinishParams[i].dirPrefId]++;
-						var myFile = wdw_addressbooksAdd.gFinishParams[i].file;
-						if (wdw_addressbooksAdd.gFinishParams[i].actionType === "CREATEFILE") {
+					} else if (myAccount.type === "LOCALDB") {
+						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, "", myAccount.username, myAccount.color,
+																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	myAccount.DBcached, true, "60", true);
+					} else if (myAccount.type === "FILE") {
+						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myAccount.file.path, myAccount.username, myAccount.color,
+																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	myAccount.DBcached, true, "60", true);
+						cardbookSynchronization.initMultipleOperations(myAccount.dirPrefId);
+						cardbookRepository.cardbookFileRequest[myAccount.dirPrefId]++;
+						var myFile = myAccount.file;
+						if (myAccount.actionType === "CREATEFILE") {
 							if (myFile.exists()) {
 								myFile.remove(true);
 							}
 							myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
 						}
 						var myMode = "WINDOW";
-						cardbookSynchronization.loadFile(myFile, wdw_addressbooksAdd.gFinishParams[i].dirPrefId, myMode, "NOIMPORTFILE", "");
-						cardbookSynchronization.waitForDirFinished(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, myMode);
-					} else if (wdw_addressbooksAdd.gFinishParams[i].type === "DIRECTORY") {
-						var myDir = wdw_addressbooksAdd.gFinishParams[i].file;
-						if (wdw_addressbooksAdd.gFinishParams[i].actionType === "CREATEDIRECTORY") {
+						cardbookSynchronization.loadFile(myFile, myAccount.dirPrefId, myMode, "NOIMPORTFILE", "");
+						cardbookSynchronization.waitForDirFinished(myAccount.dirPrefId, myAccount.name, myMode);
+					} else if (myAccount.type === "DIRECTORY") {
+						var myDir = myAccount.file;
+						if (myAccount.actionType === "CREATEDIRECTORY") {
 							if (myDir.exists()) {
 								var aListOfFileName = [];
 								aListOfFileName = cardbookSynchronization.getFilesFromDir(myDir.path);
@@ -1100,27 +1101,27 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 								}
 							}
 						}
-						cardbookRepository.addAccountToRepository(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, wdw_addressbooksAdd.gFinishParams[i].type, wdw_addressbooksAdd.gFinishParams[i].file.path, wdw_addressbooksAdd.gFinishParams[i].username, wdw_addressbooksAdd.gFinishParams[i].color,
-																	true, true, wdw_addressbooksAdd.gFinishParams[i].vcard, wdw_addressbooksAdd.gFinishParams[i].readonly, wdw_addressbooksAdd.gFinishParams[i].urnuuid,
-																	wdw_addressbooksAdd.gFinishParams[i].DBcached, true, "60", true);
-						cardbookSynchronization.initMultipleOperations(wdw_addressbooksAdd.gFinishParams[i].dirPrefId);
-						cardbookRepository.cardbookDirRequest[wdw_addressbooksAdd.gFinishParams[i].dirPrefId]++;
+						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myAccount.file.path, myAccount.username, myAccount.color,
+																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	myAccount.DBcached, true, "60", true);
+						cardbookSynchronization.initMultipleOperations(myAccount.dirPrefId);
+						cardbookRepository.cardbookDirRequest[myAccount.dirPrefId]++;
 						var myMode = "WINDOW";
-						cardbookSynchronization.loadDir(myDir, wdw_addressbooksAdd.gFinishParams[i].dirPrefId, myMode, "NOIMPORTDIR", "");
-						cardbookSynchronization.waitForDirFinished(wdw_addressbooksAdd.gFinishParams[i].dirPrefId, wdw_addressbooksAdd.gFinishParams[i].name, myMode);
+						cardbookSynchronization.loadDir(myDir, myAccount.dirPrefId, myMode, "NOIMPORTDIR", "");
+						cardbookSynchronization.waitForDirFinished(myAccount.dirPrefId, myAccount.name, myMode);
 					}
-					cardbookUtils.formatStringForOutput("addressbookCreated", [wdw_addressbooksAdd.gFinishParams[i].name]);
-					cardbookActions.addActivity("addressbookCreated", [wdw_addressbooksAdd.gFinishParams[i].name], "addItem");
-					cardbookUtils.notifyObservers("addressbookCreated", wdw_addressbooksAdd.gFinishParams[i].dirPrefId);
+					cardbookUtils.formatStringForOutput("addressbookCreated", [myAccount.name]);
+					cardbookActions.addActivity("addressbookCreated", [myAccount.name], "addItem");
+					cardbookUtils.notifyObservers("addressbookCreated", myAccount.dirPrefId);
 				}
 			}
 		},
 
 		cancelWizard: function () {
-			for (var i = 0; i < wdw_addressbooksAdd.gRunningDirPrefId.length; i++) {
-				cardbookPreferences.delBranch(wdw_addressbooksAdd.gRunningDirPrefId[i]);
-				cardbookSynchronization.finishMultipleOperations(wdw_addressbooksAdd.gRunningDirPrefId[i]);
-				cardbookSynchronization.stopDiscovery(wdw_addressbooksAdd.gRunningDirPrefId[i]);
+			for (var dirPrefId of wdw_addressbooksAdd.gRunningDirPrefId) {
+				cardbookPreferences.delBranch(dirPrefId);
+				cardbookSynchronization.finishMultipleOperations(dirPrefId);
+				cardbookSynchronization.stopDiscovery(dirPrefId);
 			}
 			for (var dirPrefId in wdw_addressbooksAdd.lTimerRefreshTokenAll) {
 				try {

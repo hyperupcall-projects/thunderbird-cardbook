@@ -67,8 +67,8 @@ cardbookAutocompleteResult.prototype = {
 			cardbookMailPopularity.updateMailPopularity(this.getEmailToUse(aIndex));
 			// this function getFinalCompleteValueAt is called many times so to update only once we need this variable
 			this.listUpdated = true;
-				return this.getValueAt(aIndex);
-			} else if (this.getTypeAt(aIndex) == "CB_CAT") {
+			return this.getValueAt(aIndex);
+		} else if (this.getTypeAt(aIndex) == "CB_CAT") {
 			var useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
 			var myCardList = [] ;
 			var myDirPrefId = this.getDirPrefIdAt(aIndex);
@@ -436,8 +436,8 @@ cardbookAutocompleteSearch.prototype = {
 							if (cardbookRepository.makeSearchString(myCategory).indexOf(aSearchString) >= 0) {
 								if (this.catExclRestrictions[myDirPrefId]) {
 									var add = true;
-									for (var l in this.catExclRestrictions[myDirPrefId]) {
-										if (myCard.categories.includes(l)) {
+									for (var k in this.catExclRestrictions[myDirPrefId]) {
+										if (myCategory == k) {
 											add = false;
 											break;
 										}
