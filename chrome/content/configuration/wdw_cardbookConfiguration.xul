@@ -383,10 +383,12 @@
 
 		<groupbox>
 			<caption label="&encryptionGroupboxLabel;"/>
+			<separator class="thin"/>
+			<description flex="1">&encryptionExplanation;</description>
+			<separator class="thin"/>
 			<hbox align="center">
 				<checkbox id="localDataEncryptionEnabledCheckBox" label="&localDataEncryptionEnabledLabel;"
 					accesskey="&localDataEncryptionEnabledAccesskey;"
-					tooltiptext="&localDataEncryptionEnabledTooltip;"
 					preference="extensions.cardbook.localDataEncryption"/>
 			</hbox>
 		</groupbox>

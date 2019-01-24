@@ -62,11 +62,10 @@ if ("undefined" == typeof(cardbookPasswordManager)) {
 		},
 		
 		getPassword: function (aUsername, aUrl) {
-			var myLoginManager = Services.logins;
 			if (aUrl.startsWith(cardbookRepository.cardbookOAuthData.GOOGLE.ROOT_API) || aUrl.startsWith(cardbookRepository.cardbookOAuthData.YAHOO.ROOT_API)) {
-				var logins = myLoginManager.findLogins({}, this.oauthPrefix, "User Refresh Token", null);
+				var logins = Services.logins.findLogins({}, this.oauthPrefix, "User Refresh Token", null);
 			} else {
-				var logins = myLoginManager.findLogins({}, cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
+				var logins = Services.logins.findLogins({}, cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
 			}
 			for (var i = 0; i < logins.length; i++) {
 				if (logins[i].username == aUsername) {
@@ -77,7 +76,6 @@ if ("undefined" == typeof(cardbookPasswordManager)) {
 		},
 		
 		addAccount: function (aUsername, aUrl, aPassword) {
-			var myLoginManager = Services.logins;
 			var nsLoginInfo = new Components.Constructor("@mozilla.org/login-manager/loginInfo;1", Components.interfaces.nsILoginInfo, "init");
 			if (aUrl != null && aUrl !== undefined && aUrl != "") {
 				var login_info = new nsLoginInfo(cardbookPasswordManager.getRootUrl(aUrl), "User login", null, aUsername, aPassword, "", "");
@@ -85,21 +83,20 @@ if ("undefined" == typeof(cardbookPasswordManager)) {
 				// google and yahoo cases
 				var login_info = new nsLoginInfo(this.oauthPrefix, "User Refresh Token", null, aUsername, aPassword, "", "");
 			}
-			myLoginManager.addLogin(login_info);
+			Services.logins.addLogin(login_info);
 			return true;
 		},
 		
 		removeAccount: function (aUsername, aUrl) {
-			var myLoginManager = Services.logins;
 			if (aUrl != null && aUrl !== undefined && aUrl != "") {
-				var logins = myLoginManager.findLogins({}, cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
+				var logins = Services.logins.findLogins({}, cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
 			} else {
 				// google and yahoo cases
-				var logins = myLoginManager.findLogins({}, this.oauthPrefix, "User Refresh Token", null);
+				var logins = Services.logins.findLogins({}, this.oauthPrefix, "User Refresh Token", null);
 			}
 			for (var i = 0; i < logins.length; i++) {
 				if (logins[i].username == aUsername) {
-					myLoginManager.removeLogin(logins[i]);
+					Services.logins.removeLogin(logins[i]);
 					return true;
 				}
 			}

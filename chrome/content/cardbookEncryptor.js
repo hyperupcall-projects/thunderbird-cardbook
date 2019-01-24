@@ -1,4 +1,11 @@
 if ("undefined" == typeof(cardbookEncryptor)) {
+	try {
+		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+	catch(e) {
+		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	}
+
 	var cardbookEncryptor = {
 
 		encryptCard: async function (aCard) {
@@ -43,8 +50,9 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		get crypto() {
-			if ("undefined" !== typeof(crypto))
+			if ("undefined" !== typeof(crypto)) {
 				return crypto;
+			}
 			try {
 				ChromeUtils.import("resource://gre/modules/Services.jsm");
 			}
@@ -56,7 +64,9 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 		init: async function () {
 			var key = await this.getStoredKey();
-			if (!key) this.resetKey();
+			if (!key) {
+				this.resetKey();
+			}
 		},
 
 		resetKey: async function () {
@@ -67,11 +77,12 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 		getStoredLogin: function () {
 			try {
-				var foundLogins = Services.logins.findLogins({}, "cardbook", null, "Local DB Encryption");
-				if (foundLogins.length > 0) return foundLogins[0];
+				var foundLogins = Services.logins.findLogins({}, "cardbook", null, "");
+				if (foundLogins.length > 0) {
+					return foundLogins[0];
+				}
 			}
-			catch(e) {
-			}
+			catch(e) {}
 			return null;
 		},
 
@@ -88,15 +99,13 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 					);
 				}
 			}
-			catch(e) {
-			}
+			catch(e) {}
 			return null;
 		},
 
 		storeKey: function (key) {
-			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"]
-							.createInstance(Components.interfaces.nsILoginInfo);
-			newLogin.init("cardbook", null, "Local DB Encryption", "", key, "", "");
+			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"].createInstance(Components.interfaces.nsILoginInfo);
+			newLogin.init("cardbook", null, cardbookRepository.strBundle.GetStringFromName("keyDescription"), "", key, "", "");
 			var modified = false;
 			try {
 				var foundLogin = this.getStoredLogin();
@@ -105,9 +114,10 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 					modified = true;
 				}
 			}
-			catch(e) {
+			catch(e) {}
+			if (!modified) {
+				Services.logins.addLogin(newLogin);
 			}
-			if (!modified) Services.logins.addLogin(newLogin);
 		},
 
 		generateKey: async function () {
@@ -153,7 +163,6 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				throw new Error("mismatched secret key: you need to clear all encrypted local data.");
 			}
 		}
-
 	};
 	cardbookEncryptor.init();
 };
