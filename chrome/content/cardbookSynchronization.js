@@ -319,10 +319,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				cardbookUtils.formatStringForOutput("synchroFileCardsKO", [aPrefName, cardbookRepository.cardbookServerSyncError[aPrefId]]);
 				cardbookUtils.formatStringForOutput("imageGetResponse", [aPrefName, cardbookRepository.cardbookImageGetResponse[aPrefId]]);
 				cardbookUtils.formatStringForOutput("imageGetError", [aPrefName, cardbookRepository.cardbookImageGetError[aPrefId]]);
-			} else if (aPrefType === "DIRECTORY" || aPrefType === "LOCALDB") {
+			} else if (aPrefType === "DIRECTORY") {
 				cardbookUtils.formatStringForOutput("synchroDirFinishedResult", [aPrefName]);
 				cardbookUtils.formatStringForOutput("synchroDirCardsOK", [aPrefName, cardbookRepository.cardbookServerSyncDone[aPrefId]]);
 				cardbookUtils.formatStringForOutput("synchroDirCardsKO", [aPrefName, cardbookRepository.cardbookServerSyncError[aPrefId]]);
+			} else if (aPrefType === "LOCALDB") {
+				cardbookUtils.formatStringForOutput("synchroDBFinishedResult", [aPrefName]);
+				cardbookUtils.formatStringForOutput("synchroDBCardsOK", [aPrefName, cardbookRepository.cardbookServerSyncDone[aPrefId]]);
+				cardbookUtils.formatStringForOutput("synchroDBCardsKO", [aPrefName, cardbookRepository.cardbookServerSyncError[aPrefId]]);
 			}
 		},
 		

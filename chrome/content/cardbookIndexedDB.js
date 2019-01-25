@@ -525,149 +525,173 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			};
 		},
 
-		feedbackProgress: function(aMessage, aProgress) {
-			var statusTextField = document.getElementById('statusText');
-			var progressMeter = document.getElementById('statusbar-icon');
-			var progressMeterContainer = document.getElementById('statusbar-progresspanel');
-			if (!statusTextField || !progressMeter || !progressMeterContainer) {
-				return;
-			}
-			if (aProgress >= 100) {
-				statusTextField.label = '';
-				progressMeterContainer.collapsed = true;
-			} else {
-				statusTextField.label = aMessage;
-				if (progressMeter <= 0) {
-					progressMeter.value = 0;
-					progressMeter.mode = 'undetermined';
-				} else {
-					progressMeter.value = aProgress;
-					progressMeter.mode = 'determined';
-				}
-				progressMeterContainer.collapsed = false;
-			}
-		},
-
-		encryptAll: function() {
+		encryptAllCards: async function() {
 			var db = cardbookRepository.cardbookDatabase.db;
 			var cardsTransaction = db.transaction(["cards"], "readonly");
 			var cardsStore = cardsTransaction.objectStore("cards");
 			var cardsGetAllRequest = cardsStore.getAll();
-
-			cardsGetAllRequest.onsuccess = function(e) {
-				var result = e.target.result;
-				if (result) {
-					for (var card of result) {
-						try {
-							if (!("encrypted" in card)) {
-								cardbookIndexedDB.addCard(cardbookPreferences.getName(card.dirPrefId), card);
-							}
-						}
-						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation("debug mode : Encryption failed e : " + e, "Error");
-						}
-					}
-				}
-			};
-
-			cardsGetAllRequest.onerror = (e) => {
-				cardbookRepository.cardbookDatabase.onerror(e);
-			};
-            
-			var undoDB = cardbookRepository.cardbookActionsDatabase.db;
-			var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
-			var undoStore = undoTransaction.objectStore("cardUndos");
-			var undoGetAllRequest = undoStore.getAll();
-            
-			undoGetAllRequest.onsuccess = function(e) {
-				var result = e.target.result;
-				if (result) {
-					for (var item of result) {
-						try {
-							if (!("encrypted" in item)) {
-								cardbookIndexedDB.addUndoItem(item.undoId, item.undoCode, item.undoMessage, item.oldCards, item.newCards, true);
-							}
-						}
-						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation("debug mode : Encryption failed e : " + e, "Error");
-						}
-					}
-				}
-			};
-            
-			undoGetAllRequest.onerror = (e) => {
-				cardbookRepository.cardbookActionsDatabase.onerror(e);
-			};
-			// cardbookActions.finishProcess(process);
-			// cardbookActions.addEvent(cardbookRepository.strBundle.GetStringFromName("localDataEncryptionActivityEnded"), "editItem");
-		},
-
-		decryptAll: async function() {
-			// var process = cardbookActions.initProcess(cardbookRepository.strBundle.GetStringFromName("localDataDecryptionActivityStarted"), cardbookRepository.strBundle.GetStringFromName("cardbookTitle"), "CardBook", "editItem");
-			// var completeProcessCount = 0;
-			var db = cardbookRepository.cardbookDatabase.db;
-			var cardsTransaction = db.transaction(["cards"], "readonly");
-			var cardsStore = cardsTransaction.objectStore("cards");
-			var cardsGetAllRequest = cardsStore.getAll();
+			var toBeDecrypted = [];
 
 			const handleCard = async card => {
 				try {
-					if ("encrypted" in card) {
-						card = await cardbookEncryptor.decryptCard(card);
-						cardbookIndexedDB.addCard(cardbookPreferences.getName(card.dirPrefId), card);
-					}
+					await cardbookIndexedDB.addCard(cardbookPreferences.getName(card.dirPrefId), card);
 				}
 				catch(e) {
-					wdw_cardbooklog.updateStatusProgressInformation("debug mode : Decryption failed e : " + e, "Error");
+					wdw_cardbooklog.updateStatusProgressInformation("debug mode : Encryption failed e : " + e, "Error");
 				}
+				cardbookActions.fetchCryptoActivity("encryption");
 			};
 
 			cardsGetAllRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
 					for (var item of result) {
+						if (!("encrypted" in item)) {
+							toBeDecrypted.push(item);
+						}
+					}
+					cardbookActions.fetchCryptoCount(toBeDecrypted.length);
+					for (var item of toBeDecrypted) {
 						handleCard(item);
+					}
+					if (toBeDecrypted.length == 0) {
+						cardbookActions.finishCryptoActivityOK("encryption");
 					}
 				}
 			};
-
+            
 			cardsGetAllRequest.onerror = (e) => {
+				cardbookActions.finishCryptoActivity();
 				cardbookRepository.cardbookDatabase.onerror(e);
 			};
-            
+		},
+
+		encryptAllUndos: async function() {
 			var undoDB = cardbookRepository.cardbookActionsDatabase.db;
 			var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
 			var undoStore = undoTransaction.objectStore("cardUndos");
 			var undoGetAllRequest = undoStore.getAll();
-            
+			var toBeDecrypted = [];
+
+
 			const handleItem = async item => {
 				try {
-					if ("encrypted" in item) {
-						item = await cardbookEncryptor.decryptUndoItem(item);
-						cardbookIndexedDB.addUndoItem(item.undoId, item.undoCode, item.undoMessage, item.oldCards, item.newCards, true);
-					}
+					await cardbookIndexedDB.addUndoItem(item.undoId, item.undoCode, item.undoMessage, item.oldCards, item.newCards, true);
 				}
 				catch(e) {
-					wdw_cardbooklog.updateStatusProgressInformation("debug mode : Decryption failed e : " + e, "Error");
+					wdw_cardbooklog.updateStatusProgressInformation("debug mode : Undo encryption failed e : " + e, "Error");
 				}
+				cardbookActions.fetchCryptoActivity("encryption");
 			};
 
 			undoGetAllRequest.onsuccess = async function(e) {
 				var result = e.target.result;
 				if (result) {
 					for (var item of result) {
+						if (!("encrypted" in item)) {
+							toBeDecrypted.push(item);
+						}
+					}
+					cardbookActions.fetchCryptoCount(toBeDecrypted.length);
+					for (var item of toBeDecrypted) {
 						handleItem(item);
+					}
+					if (toBeDecrypted.length == 0) {
+						cardbookActions.finishCryptoActivityOK("encryption");
+					}
+				}
+			};
+
+			undoGetAllRequest.onerror = (e) => {
+				cardbookActions.finishCryptoActivity();
+				cardbookRepository.cardbookActionsDatabase.onerror(e);
+			};
+		},
+
+		decryptAllCards: async function() {
+			var db = cardbookRepository.cardbookDatabase.db;
+			var cardsTransaction = db.transaction(["cards"], "readonly");
+			var cardsStore = cardsTransaction.objectStore("cards");
+			var cardsGetAllRequest = cardsStore.getAll();
+			var toBeEncrypted = [];
+			
+			const handleCard = async card => {
+				try {
+					card = await cardbookEncryptor.decryptCard(card);
+					await cardbookIndexedDB.addCard(cardbookPreferences.getName(card.dirPrefId), card);
+				}
+				catch(e) {
+					wdw_cardbooklog.updateStatusProgressInformation("debug mode : Decryption failed e : " + e, "Error");
+				}
+				cardbookActions.fetchCryptoActivity("decryption");
+			};
+
+			cardsGetAllRequest.onsuccess = async function(e) {
+				var result = e.target.result;
+				if (result) {
+					for (var item of result) {
+						if ("encrypted" in item) {
+							toBeEncrypted.push(item);
+						}
+					}
+					cardbookActions.fetchCryptoCount(toBeEncrypted.length);
+					for (var item of toBeEncrypted) {
+						handleCard(item);
+					}
+					if (toBeEncrypted.length == 0) {
+						cardbookActions.finishCryptoActivityOK("decryption");
+					}
+				}
+			};
+
+			cardsGetAllRequest.onerror = (e) => {
+				cardbookActions.finishCryptoActivity();
+				cardbookRepository.cardbookDatabase.onerror(e);
+			};
+		},
+
+		decryptAllUndos: async function() {
+			var undoDB = cardbookRepository.cardbookActionsDatabase.db;
+			var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
+			var undoStore = undoTransaction.objectStore("cardUndos");
+			var undoGetAllRequest = undoStore.getAll();
+			var toBeEncrypted = [];
+
+			const handleItem = async item => {
+				try {
+					item = await cardbookEncryptor.decryptUndoItem(item);
+					await cardbookIndexedDB.addUndoItem(item.undoId, item.undoCode, item.undoMessage, item.oldCards, item.newCards, true);
+				}
+				catch(e) {
+					wdw_cardbooklog.updateStatusProgressInformation("debug mode : Undo decryption failed e : " + e, "Error");
+				}
+				cardbookActions.fetchCryptoActivity("decryption");
+			};
+
+			undoGetAllRequest.onsuccess = async function(e) {
+				var result = e.target.result;
+				if (result) {
+					for (var item of result) {
+						if ("encrypted" in item) {
+							toBeEncrypted.push(item);
+						}
+					}
+					cardbookActions.fetchCryptoCount(toBeEncrypted.length);
+					for (var item of toBeEncrypted) {
+						handleItem(item);
+					}
+					if (toBeEncrypted.length == 0) {
+						cardbookActions.finishCryptoActivityOK("decryption");
 					}
 				}
 			};
             
 			undoGetAllRequest.onerror = (e) => {
+				cardbookActions.finishCryptoActivity();
 				cardbookRepository.cardbookActionsDatabase.onerror(e);
 			};
-			// cardbookActions.finishProcess(process);
-			// cardbookActions.addEvent(cardbookRepository.strBundle.GetStringFromName("localDataDecryptionActivityEnded"), "editItem");
 		}
-
+		
 	};
 };
 

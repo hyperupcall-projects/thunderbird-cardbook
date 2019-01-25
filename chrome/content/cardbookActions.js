@@ -8,6 +8,9 @@ if ("undefined" == typeof(cardbookActions)) {
 
 	var cardbookActions = {
 
+		mainContext: "CardBook",
+		cryptoCount: 0,
+		cryptoDone: 0,
 		lTimerActionAll: {},
 		syncActivity: {},
 
@@ -70,20 +73,20 @@ if ("undefined" == typeof(cardbookActions)) {
 			}
 			cardbookActions.syncActivity[aDirPrefId].syncProcess = process;
 		},
-		
+
 		fetchSyncActivity: function(aDirPrefId, aCountDone, aCountTotal) {
 			if (cardbookActions.syncActivity[aDirPrefId] && cardbookActions.syncActivity[aDirPrefId].syncProcess) {
 				var processMessage = cardbookRepository.strBundle.formatStringFromName("synchroProcessed", [aCountDone, aCountTotal], 2);
 				cardbookActions.syncActivity[aDirPrefId].syncProcess.setProgress(processMessage, aCountDone, aCountTotal);
 			}
 		},
-		
+
 		finishSyncActivity: function(aDirPrefId) {
 			if (cardbookActions.syncActivity[aDirPrefId] && cardbookActions.syncActivity[aDirPrefId].syncProcess) {
 				cardbookActions.finishProcess(cardbookActions.syncActivity[aDirPrefId].syncProcess);
 			}
 		},
-			
+
 		finishSyncActivityOK: function(aDirPrefId, aDirPrefName) {
 			cardbookActions.finishSyncActivity(aDirPrefId);
 			if (cardbookActions.syncActivity[aDirPrefId].syncEvent) {
@@ -96,7 +99,51 @@ if ("undefined" == typeof(cardbookActions)) {
 			var event = cardbookActions.addEvent(eventName, "syncMail");
 			cardbookActions.syncActivity[aDirPrefId].syncEvent = event;
 		},
-			
+
+		initCryptoActivity: function(aMode) {
+			var processName = cardbookRepository.strBundle.GetStringFromName(aMode + "Started");
+			var processTitle = cardbookRepository.strBundle.GetStringFromName("cardbookTitle");
+			var process = cardbookActions.initProcess(processName, processTitle, cardbookActions.mainContext, "editItem");
+			if (!(cardbookActions.syncActivity[cardbookActions.mainContext] != null && cardbookActions.syncActivity[cardbookActions.mainContext] !== undefined && cardbookActions.syncActivity[cardbookActions.mainContext] != "")) {
+				cardbookActions.syncActivity[cardbookActions.mainContext] = {};
+			}
+			cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess = process;
+		},
+
+		fetchCryptoCount: function(aCountTotal) {
+			cardbookActions.cryptoCount = cardbookActions.cryptoCount + aCountTotal;
+		},
+
+		fetchCryptoActivity: function(aMode) {
+			cardbookActions.cryptoDone++;
+			if (cardbookActions.syncActivity[cardbookActions.mainContext] && cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess) {
+				var processMessage = cardbookRepository.strBundle.formatStringFromName(aMode + "Processed", [cardbookActions.cryptoDone, cardbookActions.cryptoCount], 2);
+				cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess.setProgress(processMessage, cardbookActions.cryptoDone, cardbookActions.cryptoCount);
+			}
+			if (cardbookActions.cryptoDone == cardbookActions.cryptoCount) {
+				cardbookActions.finishCryptoActivityOK(aMode);
+			}
+		},
+
+		finishCryptoActivity: function() {
+			if (cardbookActions.syncActivity[cardbookActions.mainContext] && cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess) {
+				cardbookActions.finishProcess(cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess);
+			}
+		},
+
+		finishCryptoActivityOK: function(aMode) {
+			cardbookActions.finishCryptoActivity();
+			if (cardbookActions.syncActivity[cardbookActions.mainContext].syncEvent) {
+				var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
+				if (gActivityManager.containsActivity(cardbookActions.syncActivity[cardbookActions.mainContext].syncEvent.id)) {
+					gActivityManager.removeActivity(cardbookActions.syncActivity[cardbookActions.mainContext].syncEvent.id);
+				}
+			}
+			var eventName = cardbookRepository.strBundle.GetStringFromName(aMode + "Finished");
+			var event = cardbookActions.addEvent(eventName, "syncMail");
+			cardbookActions.syncActivity[cardbookActions.mainContext].syncEvent = event;
+		},
+
 		addActivity: function(aMessageCode, aArray, aIcon) {
 			var eventName = cardbookRepository.strBundle.formatStringFromName(aMessageCode, aArray, aArray.length);
 			cardbookActions.addEvent(eventName, aIcon);

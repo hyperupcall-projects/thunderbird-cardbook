@@ -300,13 +300,17 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			wdw_cardbookConfiguration.encryptionPrefOld = cardbookPreferences.getBoolPref("extensions.cardbook.localDataEncryption");
 		},
 
-		validateEncryptionPref: function () {
+		validateEncryptionPref: async function () {
 			var myNewCheck = document.getElementById('localDataEncryptionEnabledCheckBox').checked;
 			if (myNewCheck !== wdw_cardbookConfiguration.encryptionPrefOld) {
 				if (myNewCheck) {
-					cardbookIndexedDB.encryptAll();
+					cardbookActions.initCryptoActivity("encryption");
+					cardbookIndexedDB.encryptAllCards();
+					cardbookIndexedDB.encryptAllUndos();
 				} else {
-					cardbookIndexedDB.decryptAll();
+					cardbookActions.initCryptoActivity("decryption");
+					cardbookIndexedDB.decryptAllCards();
+					cardbookIndexedDB.decryptAllUndos();
 				}
 			}
 		},
