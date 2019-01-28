@@ -66,6 +66,8 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			var key = await this.getStoredKey();
 			if (!key) {
 				this.resetKey();
+			} else {
+				this.localizeLogin();
 			}
 		},
 
@@ -118,6 +120,22 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			if (!modified) {
 				Services.logins.addLogin(newLogin);
 			}
+		},
+
+		localizeLogin: function () {
+			var correctLogins = Services.logins.findLogins({}, "cardbook", null, cardbookRepository.strBundle.GetStringFromName("keyDescription"));
+			if (correctLogins.length > 0) {
+				return;
+			}
+			var uncorrectLogins = Services.logins.findLogins({}, "cardbook", null, "");
+			if (uncorrectLogins.length == 0) {
+				return;
+			} else {
+				var baseLogin = uncorrectLogins[0];
+			}
+			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"].createInstance(Components.interfaces.nsILoginInfo);
+			newLogin.init(baseLogin.hostname, null, cardbookRepository.strBundle.GetStringFromName("keyDescription"), "", baseLogin.password, "", "");
+			Services.logins.modifyLogin(baseLogin, newLogin);
 		},
 
 		generateKey: async function () {

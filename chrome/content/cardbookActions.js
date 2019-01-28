@@ -11,8 +11,9 @@ if ("undefined" == typeof(cardbookActions)) {
 		mainContext: "CardBook",
 		cryptoCount: 0,
 		cryptoDone: 0,
-		lTimerActionAll: {},
+		cryptoActivity: {},
 		syncActivity: {},
+		lTimerActionAll: {},
 
 		setUndoAndRedoMenuAndButton: function () {
 			var myCurrentUndoId = cardbookRepository.currentUndoId;
@@ -101,13 +102,15 @@ if ("undefined" == typeof(cardbookActions)) {
 		},
 
 		initCryptoActivity: function(aMode) {
+			cardbookActions.cryptoDone = 0;
+			cardbookActions.cryptoCount = 0;
 			var processName = cardbookRepository.strBundle.GetStringFromName(aMode + "Started");
 			var processTitle = cardbookRepository.strBundle.GetStringFromName("cardbookTitle");
 			var process = cardbookActions.initProcess(processName, processTitle, cardbookActions.mainContext, "editItem");
-			if (!(cardbookActions.syncActivity[cardbookActions.mainContext] != null && cardbookActions.syncActivity[cardbookActions.mainContext] !== undefined && cardbookActions.syncActivity[cardbookActions.mainContext] != "")) {
-				cardbookActions.syncActivity[cardbookActions.mainContext] = {};
+			if (!(cardbookActions.cryptoActivity[cardbookActions.mainContext] != null && cardbookActions.cryptoActivity[cardbookActions.mainContext] !== undefined && cardbookActions.cryptoActivity[cardbookActions.mainContext] != "")) {
+				cardbookActions.cryptoActivity[cardbookActions.mainContext] = {};
 			}
-			cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess = process;
+			cardbookActions.cryptoActivity[cardbookActions.mainContext].syncProcess = process;
 		},
 
 		fetchCryptoCount: function(aCountTotal) {
@@ -116,9 +119,9 @@ if ("undefined" == typeof(cardbookActions)) {
 
 		fetchCryptoActivity: function(aMode) {
 			cardbookActions.cryptoDone++;
-			if (cardbookActions.syncActivity[cardbookActions.mainContext] && cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess) {
+			if (cardbookActions.cryptoActivity[cardbookActions.mainContext] && cardbookActions.cryptoActivity[cardbookActions.mainContext].syncProcess) {
 				var processMessage = cardbookRepository.strBundle.formatStringFromName(aMode + "Processed", [cardbookActions.cryptoDone, cardbookActions.cryptoCount], 2);
-				cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess.setProgress(processMessage, cardbookActions.cryptoDone, cardbookActions.cryptoCount);
+				cardbookActions.cryptoActivity[cardbookActions.mainContext].syncProcess.setProgress(processMessage, cardbookActions.cryptoDone, cardbookActions.cryptoCount);
 			}
 			if (cardbookActions.cryptoDone == cardbookActions.cryptoCount) {
 				cardbookActions.finishCryptoActivityOK(aMode);
@@ -126,22 +129,22 @@ if ("undefined" == typeof(cardbookActions)) {
 		},
 
 		finishCryptoActivity: function() {
-			if (cardbookActions.syncActivity[cardbookActions.mainContext] && cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess) {
-				cardbookActions.finishProcess(cardbookActions.syncActivity[cardbookActions.mainContext].syncProcess);
+			if (cardbookActions.cryptoActivity[cardbookActions.mainContext] && cardbookActions.cryptoActivity[cardbookActions.mainContext].syncProcess) {
+				cardbookActions.finishProcess(cardbookActions.cryptoActivity[cardbookActions.mainContext].syncProcess);
 			}
 		},
 
 		finishCryptoActivityOK: function(aMode) {
 			cardbookActions.finishCryptoActivity();
-			if (cardbookActions.syncActivity[cardbookActions.mainContext].syncEvent) {
+			if (cardbookActions.cryptoActivity[cardbookActions.mainContext].syncEvent) {
 				var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
-				if (gActivityManager.containsActivity(cardbookActions.syncActivity[cardbookActions.mainContext].syncEvent.id)) {
-					gActivityManager.removeActivity(cardbookActions.syncActivity[cardbookActions.mainContext].syncEvent.id);
+				if (gActivityManager.containsActivity(cardbookActions.cryptoActivity[cardbookActions.mainContext].syncEvent.id)) {
+					gActivityManager.removeActivity(cardbookActions.cryptoActivity[cardbookActions.mainContext].syncEvent.id);
 				}
 			}
 			var eventName = cardbookRepository.strBundle.GetStringFromName(aMode + "Finished");
 			var event = cardbookActions.addEvent(eventName, "syncMail");
-			cardbookActions.syncActivity[cardbookActions.mainContext].syncEvent = event;
+			cardbookActions.cryptoActivity[cardbookActions.mainContext].syncEvent = event;
 		},
 
 		addActivity: function(aMessageCode, aArray, aIcon) {

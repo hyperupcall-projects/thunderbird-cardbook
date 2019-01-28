@@ -643,8 +643,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 			vCardData = this.appendToVcardData2(vCardData,"TITLE",false,this.escapeStrings(vCard.title));
 			vCardData = this.appendToVcardData2(vCardData,"ROLE",false,this.escapeStrings(vCard.role));
 			vCardData = this.appendToVcardData2(vCardData,"ORG",false,vCard.org.replace(/,/g,"\\,"));
-			vCardData = this.appendToVcardData2(vCardData,"CLASS",false,vCard.class1);
-			vCardData = this.appendToVcardData2(vCardData,"REV",false,vCard.rev);
 
 			vCardData = this.appendArrayToVcardData(vCardData, "EMAIL", vCard.version, vCard.email);
 			vCardData = this.appendArrayToVcardData(vCardData, "TEL", vCard.version, vCard.tel);
@@ -663,14 +661,16 @@ if ("undefined" == typeof(cardbookUtils)) {
 				}
 			}
 
-			vCardData = this.appendToVcardData3(vCardData,"PHOTO",cardbookUtils.getMediaContentForCard(vCard, "photo", aMediaConversion));
-			vCardData = this.appendToVcardData3(vCardData,"LOGO",cardbookUtils.getMediaContentForCard(vCard, "logo", aMediaConversion));
-			vCardData = this.appendToVcardData3(vCardData,"SOUND",cardbookUtils.getMediaContentForCard(vCard, "sound", aMediaConversion));
-			
+			vCardData = this.appendToVcardData2(vCardData,"CLASS",false,vCard.class1);
+			vCardData = this.appendToVcardData2(vCardData,"REV",false,vCard.rev);
 			vCardData = this.appendToVcardData2(vCardData,"AGENT",false,vCard.agent);
 			vCardData = this.appendToVcardData2(vCardData,"TZ",false,this.escapeStrings(vCard.tz));
 			vCardData = this.appendToVcardData2(vCardData,"KEY",false,vCard.key);
 
+			vCardData = this.appendToVcardData3(vCardData,"PHOTO",cardbookUtils.getMediaContentForCard(vCard, "photo", aMediaConversion));
+			vCardData = this.appendToVcardData3(vCardData,"LOGO",cardbookUtils.getMediaContentForCard(vCard, "logo", aMediaConversion));
+			vCardData = this.appendToVcardData3(vCardData,"SOUND",cardbookUtils.getMediaContentForCard(vCard, "sound", aMediaConversion));
+			
 			for (let i = 0; i < vCard.others.length; i++) {
 				vCardData = this.appendToVcardData2(vCardData,"",false,vCard.others[i]);
 			}
@@ -2693,11 +2693,9 @@ if ("undefined" == typeof(cardbookUtils)) {
 				}
 			}
 			for (var i = 0; i < cardbookRepository.allColumns.arrayColumns.length; i++) {
-				if (aMode != "export" && aMode != "import") {
-					for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
-						result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + ".all",
-													cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label")]);
-					}
+				for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
+					result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + ".all",
+												cardbookRepository.strBundle.GetStringFromName(cardbookRepository.allColumns.arrayColumns[i][1][k] + "Label")]);
 				}
 				for (var k = 0; k < cardbookRepository.allColumns.arrayColumns[i][1].length; k++) {
 					result.push([cardbookRepository.allColumns.arrayColumns[i][0] + "." + k + ".notype",

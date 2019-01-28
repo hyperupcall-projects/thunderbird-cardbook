@@ -175,8 +175,8 @@
 <!ENTITY URLPhoneBackgroundLabel "Lancer en arrière-plan">
 <!ENTITY URLPhoneBackgroundAccesskey "L">
 <!ENTITY encryptionGroupboxLabel "Chiffrement">
-<!ENTITY encryptionExplanation "??CardBook may encrypt your local data. For this purpose, it will use a secret key stored in the password manager. If you loose this key, the recovery of your local data is impossible. For a complete protection, activating the Thunderbird master password feature is recommended.??">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY encryptionExplanation "CardBook peut encrypter vos données locales. Pour ce faire, il utilise une clé stockée dans le gestionnaire de mots de passe. En cas de perte de cette clé, il sera impossible de récupérer les données. Pour une protection complète, il est recommandé d'utiliser un mot de passe maître.">
+<!ENTITY localDataEncryptionEnabledLabel "Crypter les contacts stockés localement">
 <!ENTITY localDataEncryptionEnabledAccesskey "E">
 
 <!ENTITY customFieldRankLabel "Position">
