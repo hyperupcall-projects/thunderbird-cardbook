@@ -177,7 +177,7 @@
 <!ENTITY encryptionGroupboxLabel "Chiffrement">
 <!ENTITY encryptionExplanation "CardBook peut encrypter vos données locales. Pour ce faire, il utilise une clé stockée dans le gestionnaire de mots de passe. En cas de perte de cette clé, il sera impossible de récupérer les données. Pour une protection complète, il est recommandé d'utiliser un mot de passe maître.">
 <!ENTITY localDataEncryptionEnabledLabel "Crypter les contacts stockés localement">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY localDataEncryptionEnabledAccesskey "C">
 
 <!ENTITY customFieldRankLabel "Position">
 <!ENTITY customFieldCodeLabel "Nom du champ">
