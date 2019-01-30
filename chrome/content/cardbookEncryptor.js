@@ -184,4 +184,3 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 	};
 	cardbookEncryptor.init();
 };
-

@@ -17,7 +17,7 @@
 <!ENTITY autocompleteProposeConcatEmailsLabel "Предлагать объединённые адреса эл.почты">
 <!ENTITY autocompleteProposeConcatEmailsAccesskey "ъ">
 <!ENTITY autocompleteShowAddressbookLabel "Показывать название адресной книги">
-<!ENTITY autocompleteShowAddressbookAccesskey "а">
+<!ENTITY autocompleteShowAddressbookAccesskey "н">
 <!ENTITY autocompleteWithColorLabel "Использовать цвет адресной книги">
 <!ENTITY autocompleteWithColorAccesskey "ц">
 <!ENTITY autocompleteRestrictSearchLabel "Ограничить поиск заданными полями">
@@ -110,7 +110,7 @@
 <!ENTITY dateDisplayedFormatLabel "Формат даты:">
 <!ENTITY dateDisplayedFormatAccesskey "д">
 <!ENTITY defaultRegionLabel "Регион по умолчанию:">
-<!ENTITY defaultRegionAccesskey "D">
+<!ENTITY defaultRegionAccesskey "Р">
 <!ENTITY defaultRegionTooltip "Регион по умолчанию, используемый для форматирования адресов и номеров телефона.">
 <!ENTITY preferenceGroupboxLabel "Поле ПРИОРитет">
 <!ENTITY usePreferenceValueLabel "Использовать предпочитаемое значение (только для vCard 4.0)">
@@ -175,9 +175,9 @@
 <!ENTITY URLPhoneBackgroundLabel "Выполнять в воновом режиме">
 <!ENTITY URLPhoneBackgroundAccesskey "В">
 <!ENTITY encryptionGroupboxLabel "Шифрование">
-<!ENTITY encryptionExplanation "??CardBook may encrypt your local data. For this purpose, it will use a secret key stored in the Password Manager. If you loose this key, the recovery of your local data is impossible. For a complete protection, activating the Thunderbird master password feature is recommended.??">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
-<!ENTITY localDataEncryptionEnabledAccesskey "E">
+<!ENTITY encryptionExplanation "Приложение может хранить локальные данные в зашифрованном виде, используя для этого закрытый ключ, сохраняемый в менеджере паролей Thunderbird. Для обеспечения комплексной безопасности рекомендуется использовать мастер-пароль Thunderbird.">
+<!ENTITY localDataEncryptionEnabledLabel "Шифровать карточки контактов">
+<!ENTITY localDataEncryptionEnabledAccesskey "Ш">
 
 <!ENTITY customFieldRankLabel "Ранг">
 <!ENTITY customFieldCodeLabel "Открывать внешние ссылки:">
@@ -238,7 +238,7 @@
 <!ENTITY warnEmptyEmailsLabel "Предупреждать при попытке отправить письма контактам, у которых нет адреса эл. почты">
 <!ENTITY warnEmptyEmailsAccesskey "W">
 <!ENTITY useOnlyEmailLabel "Не использовать отображаемое имя, а только адрес эл. почты">
-<!ENTITY useOnlyEmailAccesskey "O">
+<!ENTITY useOnlyEmailAccesskey "е">
 <!ENTITY attachVCardWarn "Добавлять визитку vCard к отправляемым писмам. Выберите карточку для каждого из аккаунтов. Если эта настройка включена, CardBook будет вкладывать указанную визитку vCard к каждому исходящему email аккаунта.">
 <!ENTITY attachVCardGroupboxLabel "Добавлять визитку vCard">
 <!ENTITY accountsVCardsEnabledLabel "Включено">
@@ -278,7 +278,7 @@
 <!ENTITY calendarEntryTitleTooltip "Шаблон названия события в календаре. Он должен содержать две переменные «&#37;S», которые будут заменены, соответственно, именем и возрастом. Если поле пустое, будет использовано стандартное сообщение.">
 <!ENTITY calendarEntryTitleAccesskey "Н">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Сбросить до значений по умолчанию">
-<!ENTITY resetCalendarEntryTitleButtonAccesskey "C">
+<!ENTITY resetCalendarEntryTitleButtonAccesskey "у">
 <!ENTITY calendarEntryTimeLabel "Время для события календаря  (чч:мм)">
 <!ENTITY calendarEntryTimeAccesskey "В">
 <!ENTITY calendarEntryWholeDayLabel "Событие на весь день">

@@ -714,4 +714,3 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		
 	};
 };
-
