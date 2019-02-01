@@ -3059,7 +3059,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookUtils.openEditionWindow error : " + e, "Error");
+				wdw_cardbooklog.updateStatusProgressInformation("cardbookUtils.openConfigurationWindow error : " + e, "Error");
 			}
 		},
 

@@ -179,7 +179,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				if (result) {
 					for (var card of result) {
 						Services.tm.currentThread.dispatch({ run: function() {
-								handleCard(card);
+							handleCard(card);
 						}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 					}
 				}

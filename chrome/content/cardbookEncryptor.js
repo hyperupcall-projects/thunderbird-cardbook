@@ -59,7 +59,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			catch(e) {
 				Components.utils.import("resource://gre/modules/Services.jsm");
 			}
-			return Services.wm.getMostRecentWindow(null).crypto;
+			return Services.wm.getMostRecentWindow("mail:3pane").crypto;
 		},
 
 		init: async function () {
