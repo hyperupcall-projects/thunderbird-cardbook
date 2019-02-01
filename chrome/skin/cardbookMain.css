@@ -90,3 +90,14 @@ panel[type="cardbookItemTypePanel"] {
 	color: -moz-DialogText;
 	background-color: -moz-Dialog;
 }
+
+
+/* the tree column icon */
+treecol#cardIcon.sortDirectionIndicator {
+	list-style-image: url("chrome://cardbook/skin/abcard.svg");
+	-moz-binding: url("chrome://global/content/bindings/tree.xml#treecol-image");
+	-moz-box-pack: center;
+}
+treecol#cardIcon.sortDirectionIndicator .treecol-text {
+	display: none;
+}
