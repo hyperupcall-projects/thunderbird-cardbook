@@ -490,6 +490,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var myOutCard = new cardbookCardParser();
 				cardbookUtils.cloneCard(myCard, myOutCard);
 				myOutCard.fn = myOutCard.fn + " " + cardbookRepository.strBundle.GetStringFromName("fnDuplicatedMessage");
+				myOutCard.cardurl = "";
 				cardbookUtils.setCardUUID(myOutCard);
 				cardbookRepository.saveCard({}, myOutCard, myActionId, false);
 			}

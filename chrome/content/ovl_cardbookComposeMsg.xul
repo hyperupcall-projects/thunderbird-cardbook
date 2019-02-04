@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookAutocomplete.css" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook-toolbar/skin/mainToolbarButton.css" type="text/css"?>
 
 <!DOCTYPE overlay SYSTEM "chrome://cardbook/locale/ovl_cardbook.dtd">
 
@@ -36,4 +37,12 @@
 			oncommand="ovl_cardbook.open();"
 			insertafter="tasksMenuAddressBook"/>
 	</menupopup>
+
+	<toolbarpalette id="MsgComposeToolbarPalette">
+		<toolbarbutton id="cardbookComposeToolbarButton"
+			label="&cardbookToolbarButtonLabel;"
+			tooltiptext="&cardbookToolbarButtonTooltip;"
+			oncommand="ovl_cardbook.open();"
+			class="toolbarbutton-1"/>
+	</toolbarpalette>
 </overlay>

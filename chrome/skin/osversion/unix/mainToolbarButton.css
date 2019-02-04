@@ -8,10 +8,12 @@
 }
 
 #qfb-cardbook,
+#cardbookComposeToolbarButton,
 #cardbookToolbarButton {
 	list-style-image: url("chrome://cardbook/skin/cardbook_24_24.png");
 }
 toolbar[brighttext] #qfb-cardbook,
+toolbar[brighttext] #cardbookComposeToolbarButton,
 toolbar[brighttext] #cardbookToolbarButton {
 	list-style-image: url("chrome://cardbook/skin/cardbook_24_24.png");
 }
