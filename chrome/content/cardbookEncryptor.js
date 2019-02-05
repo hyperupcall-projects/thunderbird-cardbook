@@ -13,9 +13,10 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 	}
 
 	var cardbookEncryptor = {
+		VERSION: 2,
+
 		IV_PREFIX_SIZE: 8,
 		IV_COUNTER_SIZE: 8,
-		VERSION: 2,
 
 		encryptCard: async function (aCard) {
 			var [encrypted, iv] = await this.encryptString(JSON.stringify(aCard));
@@ -23,7 +24,8 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				cbid:      aCard.cbid,
 				cacheuri:  aCard.cacheuri,
 				encrypted,
-				iv
+				iv,
+				encryptionVersion: this.VERSION
 			};
 		},
 
@@ -37,7 +39,8 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return {
 				undoId:    aItem.undoId,
 				encrypted,
-				iv
+				iv,
+				encryptionVersion: this.VERSION
 			};
 		},
 

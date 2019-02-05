@@ -616,6 +616,27 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			);
 		},
 
+		upgradeAllCards: async function() {
+			var db = cardbookRepository.cardbookDatabase.db;
+			var cardsTransaction = db.transaction(["cards"], "readonly");
+			return this.migrateAllItems(
+				cardbookRepository.cardbookDatabase,
+				cardsTransaction.objectStore("cards"),
+				async card => {
+					try {
+						card = await cardbookEncryptor.decryptCard(card);
+						cardbookIndexedDB.addCard(cardbookPreferences.getName(card.dirPrefId), card, "encryption");
+					}
+					catch(e) {
+						cardbookActions.fetchCryptoActivity("encryption");
+						wdw_cardbooklog.updateStatusProgressInformation("debug mode : Encryption failed e : " + e, "Error");
+					}
+				},
+				card => ("encrypted" in card && card.encryptionVersion != cardbookEncryptor.VERSION),
+				() => cardbookActions.finishCryptoActivityOK("encryption")
+			);
+		},
+
 		encryptAllUndos: async function() {
 			var undoDB = cardbookRepository.cardbookActionsDatabase.db;
 			var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
@@ -653,6 +674,27 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				},
 				item => ("encrypted" in item),
 				() => cardbookActions.finishCryptoActivityOK("decryption")
+			);
+		},
+
+		upgradeAllUndos: async function() {
+			var undoDB = cardbookRepository.cardbookActionsDatabase.db;
+			var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
+			return this.migrateAllItems(
+				cardbookRepository.cardbookActionsDatabase,
+				undoTransaction.objectStore("cardUndos"),
+				async item => {
+					try {
+						item = await cardbookEncryptor.decryptUndoItem(item);
+						cardbookIndexedDB.addUndoItem(item.undoId, item.undoCode, item.undoMessage, item.oldCards, item.newCards, true, "encryption");
+					}
+					catch(e) {
+						cardbookActions.fetchCryptoActivity("encryption");
+						wdw_cardbooklog.updateStatusProgressInformation("debug mode : Undo encryption failed e : " + e, "Error");
+					}
+				},
+				item => ("encrypted" in item && item.encryptionVersion != cardbookEncryptor.VERSION),
+				() => cardbookActions.finishCryptoActivityOK("encryption")
 			);
 		}
 

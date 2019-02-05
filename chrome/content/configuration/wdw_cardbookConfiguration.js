@@ -312,6 +312,18 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 					cardbookIndexedDB.decryptAllCards();
 					cardbookIndexedDB.decryptAllUndos();
 				}
+				cardbookPreferences.setStringPref("extensions.cardbook.localDataEncryption.validatedVersion", String(cardbookEncryptor.VERSION));
+			} else {
+				var lastValidatedVersion = cardbookPreferences.getStringPref("extensions.cardbook.localDataEncryption.validatedVersion", "");
+				if (lastValidatedVersion != cardbookEncryptor.VERSION) {
+					cardbookActions.initCryptoActivity("encryption");
+					Promise.all([
+						cardbookIndexedDB.upgradeAllCards(),
+						cardbookIndexedDB.upgradeAllUndos()
+					]).then(() => {
+						cardbookPreferences.setStringPref("extensions.cardbook.localDataEncryption.validatedVersion", String(cardbookEncryptor.VERSION));
+					});
+				}
 			}
 		},
 
