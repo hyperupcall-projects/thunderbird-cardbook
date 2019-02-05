@@ -15,6 +15,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 	var cardbookEncryptor = {
 		IV_PREFIX_SIZE: 8,
 		IV_COUNTER_SIZE: 8,
+		VERSION: 2,
 
 		encryptCard: async function (aCard) {
 			var [encrypted, iv] = await this.encryptString(JSON.stringify(aCard));
@@ -78,27 +79,27 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		init: async function () {
-			var key = await this.getStoredKey();
+			var key = await this.getStoredKey(this.VERSION);
 			if (!key) {
-				this.resetKey();
+				this.resetKey(this.VERSION);
 			} else {
 				this.loadCount();
 				this.localizeLogin();
 			}
 		},
 
-		resetKey: async function () {
-			var key = await this.generateKey();
+		resetKey: async function (version) {
+			var key = await this.generateKey(version);
 			var exportedKey = await this.crypto.subtle.exportKey("jwk", key);
 			var iv = this.crypto.getRandomValues(new Uint8Array(this.IV_PREFIX_SIZE));
 			this.counter = new Uint8Array(this.IV_COUNTER_SIZE);
 			this.saveCount();
-			this.storeKey(JSON.stringify({ key: exportedKey, iv: Array.from(iv) }));
+			this.storeKey(JSON.stringify({ key: exportedKey, iv: Array.from(iv) }), this.VERSION);
 		},
 
-		getStoredLogin: function () {
+		getStoredLogin: function (version) {
 			try {
-				var foundLogins = Services.logins.findLogins({}, "cardbook", null, "");
+				var foundLogins = Services.logins.findLogins({}, (version ? version + "." : "" ) + "cardbook", null, "");
 				if (foundLogins.length > 0) {
 					return foundLogins[0];
 				}
@@ -107,16 +108,17 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return null;
 		},
 
-		getStoredKey: async function () {
+		getStoredKey: async function (version) {
 			try {
-				var login = this.getStoredLogin();
+				var login = this.getStoredLogin(version);
 				if (login) {
 					var key = JSON.parse(login.password);
-					var iv = Uint8Array.from(key.iv);
+					var iv = key.iv ? Uint8Array.from(key.iv) : null;
+					key = iv ? key.key : key;
 					key = await this.crypto.subtle.importKey(
 						"jwk",
-						key.key,
-						{ name: "AES-GCM" },
+						key,
+						{ name: version > 1 ? "AES-GCM" : "AES-CTR" },
 						false,
 						["encrypt", "decrypt"]
 					);
@@ -127,12 +129,12 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return null;
 		},
 
-		storeKey: function (key) {
+		storeKey: function (key, version) {
 			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"].createInstance(Components.interfaces.nsILoginInfo);
-			newLogin.init("cardbook", null, cardbookRepository.strBundle.GetStringFromName("keyDescription"), "", key, "", "");
+			newLogin.init((version ? version + "." : "" ) + "cardbook", null, cardbookRepository.strBundle.GetStringFromName("keyDescription"), "", key, "", "");
 			var modified = false;
 			try {
-				var foundLogin = this.getStoredLogin();
+				var foundLogin = this.getStoredLogin(version);
 				if (foundLogin) {
 					Services.logins.modifyLogin(foundLogin, newLogin);
 					modified = true;
@@ -144,12 +146,12 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			}
 		},
 
-		localizeLogin: function () {
-			var correctLogins = Services.logins.findLogins({}, "cardbook", null, cardbookRepository.strBundle.GetStringFromName("keyDescription"));
+		localizeLogin: function (version) {
+			var correctLogins = Services.logins.findLogins({}, (version ? version + "." : "" ) + "cardbook", null, cardbookRepository.strBundle.GetStringFromName("keyDescription"));
 			if (correctLogins.length > 0) {
 				return;
 			}
-			var uncorrectLogins = Services.logins.findLogins({}, "cardbook", null, "");
+			var uncorrectLogins = Services.logins.findLogins({}, (version ? version + "." : "" ) + "cardbook", null, "");
 			if (uncorrectLogins.length == 0) {
 				return;
 			} else {
@@ -160,12 +162,21 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			Services.logins.modifyLogin(baseLogin, newLogin);
 		},
 
-		generateKey: async function () {
-			return this.crypto.subtle.generateKey(
-				{
+		generateKey: async function (version) {
+			var alforithm;
+			if (version > 1) {
+				algorithm = {
 					name:   "AES-GCM",
 					length: 256
-				},
+				};
+			} else {
+				algorithm = {
+					name:   "AES-CTR",
+					length: 256
+				};
+			}
+			return this.crypto.subtle.generateKey(
+				algorithm,
 				true,
 				["encrypt", "decrypt"]
 			);
@@ -217,7 +228,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		encrypt: async function (aInput) {
-			var key = await this.getStoredKey();
+			var key = await this.getStoredKey(this.VERSION);
 			if (!key) throw new Error("failed to get secret key for encryption");
 			var algorithm, iv;
 			var iv = this.generateIV(key.iv);
@@ -233,14 +244,25 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		decrypt: async function (aEncrypted, aIv) {
-			var key = await this.getStoredKey();
+			var key = await this.getStoredKey(this.VERSION);
 			if (!key) throw new Error("failed to get secret key for decryption");
+			var algorithm;
+			if (!aIv) { // backward compatibility: encrypted with an old version
+				key = await this.getStoredKey(null);
+				algorithm = {
+					name:    "AES-CTR",
+					counter: new Uint8Array(16),
+					length:  128
+				};
+			} else {
+				algorithm = {
+					name: "AES-GCM",
+					iv:   this.generateIV(key.iv, aIv)
+				};
+			}
 			try {
 				return this.crypto.subtle.decrypt(
-					{
-						name: "AES-GCM",
-						iv:   this.generateIV(key.iv, aIv)
-					},
+					algorithm,
 					key.key,
 					aEncrypted
 				);
