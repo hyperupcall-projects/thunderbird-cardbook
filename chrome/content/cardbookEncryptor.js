@@ -14,6 +14,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 	var cardbookEncryptor = {
 		VERSION: 2,
+		encryptionPrefix: "chrome://cardbook/encryption",
 
 		IV_PREFIX_SIZE: 8,
 		IV_COUNTER_SIZE: 8,
@@ -87,7 +88,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				this.resetKey(this.VERSION);
 			} else {
 				this.loadCount();
-				this.localizeLogin();
+				this.localizeLogin(this.VERSION);
 			}
 		},
 
@@ -100,9 +101,13 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			this.storeKey(JSON.stringify({ key: exportedKey, iv: Array.from(iv) }), this.VERSION);
 		},
 
+		getLoginName: function (version) {
+			return (version ? this.encryptionPrefix + "/" + version : "cardbook");
+		},
+
 		getStoredLogin: function (version) {
 			try {
-				var foundLogins = Services.logins.findLogins({}, (version ? version + "." : "" ) + "cardbook", null, "");
+				var foundLogins = Services.logins.findLogins({}, this.getLoginName(version), null, "");
 				if (foundLogins.length > 0) {
 					return foundLogins[0];
 				}
@@ -134,7 +139,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 		storeKey: function (key, version) {
 			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"].createInstance(Components.interfaces.nsILoginInfo);
-			newLogin.init((version ? version + "." : "" ) + "cardbook", null, cardbookRepository.strBundle.GetStringFromName("keyDescription"), "", key, "", "");
+			newLogin.init(this.getLoginName(version), null, cardbookRepository.strBundle.GetStringFromName("keyDescription"), "", key, "", "");
 			var modified = false;
 			try {
 				var foundLogin = this.getStoredLogin(version);
@@ -150,11 +155,11 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		localizeLogin: function (version) {
-			var correctLogins = Services.logins.findLogins({}, (version ? version + "." : "" ) + "cardbook", null, cardbookRepository.strBundle.GetStringFromName("keyDescription"));
+			var correctLogins = Services.logins.findLogins({}, this.getLoginName(version), null, cardbookRepository.strBundle.GetStringFromName("keyDescription"));
 			if (correctLogins.length > 0) {
 				return;
 			}
-			var uncorrectLogins = Services.logins.findLogins({}, (version ? version + "." : "" ) + "cardbook", null, "");
+			var uncorrectLogins = Services.logins.findLogins({}, this.getLoginName(version), null, "");
 			if (uncorrectLogins.length == 0) {
 				return;
 			} else {
@@ -166,18 +171,10 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		generateKey: async function (version) {
-			var alforithm;
-			if (version > 1) {
-				algorithm = {
-					name:   "AES-GCM",
+			var algorithm = {
+					name: version > 1 ? "AES-GCM" : "AES-CTR",
 					length: 256
-				};
-			} else {
-				algorithm = {
-					name:   "AES-CTR",
-					length: 256
-				};
-			}
+			};
 			return this.crypto.subtle.generateKey(
 				algorithm,
 				true,
@@ -195,8 +192,9 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 		incrementCount: function () {
 			let increment = slot => {
-				if (slot >= this.counter.length)
+				if (slot >= this.counter.length) {
 					return true;
+				}
 				let result = ++this.counter[slot];
 				if (result <= 255) {
 					return false;
@@ -205,8 +203,9 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				return increment(slot + 1);
 			}
 			let overflow = increment(0);
-			if (overflow)
+			if (overflow) {
 				this.counter.fill(0);
+			}
 			return this.counter;
 		},
 

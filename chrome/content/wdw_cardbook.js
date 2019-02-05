@@ -208,7 +208,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					else if (column.id == "bday") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
 					else if (column.id == "anniversary") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
 					else if (column.id == "deathdate") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
-					else if (column.id == "rev") return cardbookDates.getFormattedDateTimeForCard(aCardList[row], column.id);
+					else if (column.id == "rev") return cardbookDates.getFormattedDateForCard(aCardList[row], column.id);
 					else return cardbookUtils.getCardValueByField(aCardList[row], column.id, false);
 				}
 			}

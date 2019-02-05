@@ -27,35 +27,33 @@ if ("undefined" == typeof(cardbookDates)) {
 				if (myFieldValue == "") {
 					return new Date(Date.UTC('666', '6', '6'));
 				} else {
-					var dateFormat = cardbookPreferences.getDateFormat(aCard.dirPrefId);
-					var myDate = cardbookDates.convertDateStringToDate(myFieldValue, dateFormat);
-					if (myDate == "WRONGDATE") {
-						return new Date(Date.UTC('666', '6', '6'));
-					} else {
-						return myDate;
-					}
-				}
-			}
-			catch (e) {
-				return new Date(Date.UTC('666', '6', '6'));
-			}
-		},
+					switch(myFieldValue.length) {
+						// datetimes
+						// 20180904T161908Z
+						case 16:
+							// the mozilla parser does not parse 20180904T161908Z
+							if (myFieldValue.length == 16) {
+								myFieldValue = myFieldValue.slice(0,4) + "-" + myFieldValue.slice(4,6) + "-" + myFieldValue.slice(6,11) + ":" + myFieldValue.slice(11,13) + ":" + myFieldValue.slice(13,16);
+							}
+						// 2018-09-04T16:19:08Z
+						case 20:
+							var myDate = new Date(Date.parse(myFieldValue));
+							if (isNaN(myDate)) {
+								return new Date(Date.UTC('666', '6', '6'));
+							} else {
+								return myDate;
+							}
+							break;
 
-		getDateTimeForCompare: function (aCard, aField) {
-			try {
-				var myFieldValue = aCard[aField];
-				if (myFieldValue == "") {
-					return new Date(Date.UTC('666', '6', '6'));
-				} else {
-					// the mozilla parser does not parse 20180904T161908Z
-					if (myFieldValue.length == 16) {
-						var myFieldValue = myFieldValue.slice(0,4) + "-" + myFieldValue.slice(4,6) + "-" + myFieldValue.slice(6,11) + ":" + myFieldValue.slice(11,13) + ":" + myFieldValue.slice(13,16);
-					}
-					var myDate = new Date(Date.parse(myFieldValue));
-					if (isNaN(myDate)) {
-						return new Date(Date.UTC('666', '6', '6'));
-					} else {
-						return myDate;
+						// dates
+						default:
+							var dateFormat = cardbookPreferences.getDateFormat(aCard.dirPrefId);
+							var myDate = cardbookDates.convertDateStringToDate(myFieldValue, dateFormat);
+							if (myDate == "WRONGDATE") {
+								return new Date(Date.UTC('666', '6', '6'));
+							} else {
+								return myDate;
+							}
 					}
 				}
 			}
@@ -70,27 +68,23 @@ if ("undefined" == typeof(cardbookDates)) {
 				if (myFieldValue == "") {
 					return "";
 				} else {
-					var dateFormat = cardbookPreferences.getDateFormat(aCard.dirPrefId);
-					return cardbookDates.getFormattedDateForDateString(myFieldValue, dateFormat, cardbookRepository.dateDisplayedFormat);
-				}
-			}
-			catch (e) {
-				return aCard[aField];
-			}
-		},
+					switch(myFieldValue.length) {
+						// datetimes
+						// 20180904T161908Z
+						case 16:
+							// the mozilla parser does not parse 20180904T161908Z
+							if (myFieldValue.length == 16) {
+								myFieldValue = myFieldValue.slice(0,4) + "-" + myFieldValue.slice(4,6) + "-" + myFieldValue.slice(6,11) + ":" + myFieldValue.slice(11,13) + ":" + myFieldValue.slice(13,16);
+							}
+						// 2018-09-04T16:19:08Z
+						case 20:
+							return cardbookDates.getFormattedDateTimeForDateTimeString(myFieldValue, cardbookRepository.dateDisplayedFormat);
+							break;
 
-		getFormattedDateTimeForCard: function (aCard, aField) {
-			try {
-				var myFieldValue = aCard[aField];
-				if (myFieldValue == "") {
-					return "";
-				} else {
-					// the mozilla parser does not parse 20180904T161908Z
-					if (myFieldValue.length == 16) {
-						var myFieldValue = myFieldValue.slice(0,4) + "-" + myFieldValue.slice(4,6) + "-" + myFieldValue.slice(6,11) + ":" + myFieldValue.slice(11,13) + ":" + myFieldValue.slice(13,16);
-						return cardbookDates.getFormattedDateTimeForDateTimeString(myFieldValue, cardbookRepository.dateDisplayedFormat);
-					} else {
-						return cardbookDates.getFormattedDateTimeForDateTimeString(myFieldValue, cardbookRepository.dateDisplayedFormat);
+						// dates
+						default:
+							var dateFormat = cardbookPreferences.getDateFormat(aCard.dirPrefId);
+							return cardbookDates.getFormattedDateForDateString(myFieldValue, dateFormat, cardbookRepository.dateDisplayedFormat);
 					}
 				}
 			}
@@ -248,7 +242,22 @@ if ("undefined" == typeof(cardbookDates)) {
 
 		convertDateStringToDate: function (aDateString, aDateFormat) {
 			try {
-				// cleanup for partial dates and dates with timestamps
+				// datetimes
+				// the mozilla parser does not parse 20180904T161908Z
+				if (aDateString.length == 16 || aDateString.length == 20) {
+					if (aDateString.length == 16) {
+						aDateString = aDateString.slice(0,4) + "-" + aDateString.slice(4,6) + "-" + aDateString.slice(6,11) + ":" + aDateString.slice(11,13) + ":" + aDateString.slice(13,16);
+					}
+					var myDate = new Date(Date.parse(aDateString));
+					if (isNaN(myDate)) {
+						return "WRONGDATE";
+					} else {
+						return myDate;
+					}
+				}
+
+				// dates
+				// cleanup for partial dates
 				if (aDateString.startsWith("--") && aDateFormat == "YYYYMMDD") {
 					aDateString = aDateString.replace(/^--/, "");
 				}

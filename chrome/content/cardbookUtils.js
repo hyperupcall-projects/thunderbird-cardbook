@@ -276,8 +276,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			function compare5(a, b) { return collator.compareString(0, cardbookUtils.getCardValueByField(a, aIndex, false), cardbookUtils.getCardValueByField(b, aIndex, false))*aInvert; };
 			function compare6(a, b) { return collator.compareString(0, cardbookRepository.cardbookGenderLookup[a.gender], cardbookRepository.cardbookGenderLookup[b.gender])*aInvert; };
 			function compare7(a, b) { return (cardbookDates.getDateForCompare(a, aIndex)*aInvert > cardbookDates.getDateForCompare(b, aIndex)*aInvert); };
-			function compare8(a, b) { return (cardbookDates.getDateTimeForCompare(a, aIndex)*aInvert > cardbookDates.getDateTimeForCompare(b, aIndex)*aInvert); };
-			function compare9(a, b) { return (cardbookUtils.getCardValueByField(a, aIndex, false) - cardbookUtils.getCardValueByField(b, aIndex, false))*aInvert; };
+			function compare8(a, b) { return (cardbookUtils.getCardValueByField(a, aIndex, false) - cardbookUtils.getCardValueByField(b, aIndex, false))*aInvert; };
 			if (aIndex != -1) {
 				if (aIndex == "name") {
 					return aArray.sort(compare3);
@@ -285,14 +284,12 @@ if ("undefined" == typeof(cardbookUtils)) {
 					return aArray.sort(compare4);
 				} else if (aIndex == "gender") {
 					return aArray.sort(compare6);
-				} else if (aIndex == "bday" || aIndex == "anniversary" || aIndex == "deathdate") {
+				} else if (aIndex == "bday" || aIndex == "anniversary" || aIndex == "deathdate" || aIndex == "rev") {
 					return aArray.sort(compare7);
-				} else if (aIndex == "rev") {
-					return aArray.sort(compare8);
 				} else if (aIndex.startsWith("X-") || aIndex == "ABName") {
 					return aArray.sort(compare5);
 				} else if (aIndex == "age") {
-					return aArray.sort(compare9);
+					return aArray.sort(compare8);
 				} else {
 					return aArray.sort(compare5);
 				}
@@ -950,23 +947,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 					}
 				}
 			}
-			var fieldArray = [ "bday", "anniversary", "deathdate" ];
+			var fieldArray = [ "bday", "anniversary", "deathdate", "rev" ];
 			for (var i = 0; i < fieldArray.length; i++) {
 				if (document.getElementById(fieldArray[i] + 'TextBox') && aCard[fieldArray[i]]) {
 					if (aReadOnly) {
 						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getFormattedDateForCard(aCard, fieldArray[i]);
-						document.getElementById(fieldArray[i] + 'TextBox').setAttribute('readonly', 'true');
-					} else {
-						document.getElementById(fieldArray[i] + 'TextBox').value = aCard[fieldArray[i]];
-						document.getElementById(fieldArray[i] + 'TextBox').removeAttribute('readonly');
-					}
-				}
-			}
-			var fieldArray = [ "rev" ];
-			for (var i = 0; i < fieldArray.length; i++) {
-				if (document.getElementById(fieldArray[i] + 'TextBox') && aCard[fieldArray[i]]) {
-					if (aReadOnly) {
-						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getFormattedDateTimeForCard(aCard, fieldArray[i]);
 						document.getElementById(fieldArray[i] + 'TextBox').setAttribute('readonly', 'true');
 					} else {
 						document.getElementById(fieldArray[i] + 'TextBox').value = aCard[fieldArray[i]];
