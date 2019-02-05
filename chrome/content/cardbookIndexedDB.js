@@ -51,7 +51,9 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		// then decrypt the card if possible
 		checkCard: async function (aDirPrefName, aCard) {
 			try {
-				if (cardbookIndexedDB.encryptionEnabled != 'encrypted' in aCard) {
+				var stateMismatched = cardbookIndexedDB.encryptionEnabled != 'encrypted' in aCard;
+				var versionMismatched = aCard.encryptionVersion && aCard.encryptionVersion != cardbookEncryptor.VERSION;
+				if (stateMismatched || versionMismatched) {
 					if ('encrypted' in aCard) {
 						aCard = await cardbookEncryptor.decryptCard(aCard);
 					}
@@ -295,7 +297,9 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 		// then decrypt the card if possible
 		checkUndoItem: async function (aItem) {
 			try {
-				if (cardbookIndexedDB.encryptionEnabled != 'encrypted' in aItem) {
+				var stateMismatched = cardbookIndexedDB.encryptionEnabled != 'encrypted' in aItem;
+				var versionMismatched = aItem.encryptionVersion && aItem.encryptionVersion != cardbookEncryptor.VERSION;
+				if (stateMismatched || versionMismatched) {
 					if ('encrypted' in aItem) {
 						aItem = await cardbookEncryptor.decryptUndoItem(aItem);
 					}
