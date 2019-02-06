@@ -304,26 +304,11 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			var myNewCheck = document.getElementById('localDataEncryptionEnabledCheckBox').checked;
 			if (myNewCheck !== wdw_cardbookConfiguration.encryptionPrefOld) {
 				if (myNewCheck) {
-					cardbookActions.initCryptoActivity("encryption");
-					cardbookIndexedDB.encryptAllCards();
-					cardbookIndexedDB.encryptAllUndos();
+					cardbookIndexedDB.encryptDBs();
 				} else {
-					cardbookActions.initCryptoActivity("decryption");
-					cardbookIndexedDB.decryptAllCards();
-					cardbookIndexedDB.decryptAllUndos();
+					cardbookIndexedDB.decryptDBs();
 				}
 				cardbookPreferences.setStringPref("extensions.cardbook.localDataEncryption.validatedVersion", String(cardbookEncryptor.VERSION));
-			} else {
-				var lastValidatedVersion = cardbookPreferences.getStringPref("extensions.cardbook.localDataEncryption.validatedVersion", "");
-				if (lastValidatedVersion != cardbookEncryptor.VERSION) {
-					cardbookActions.initCryptoActivity("encryption");
-					Promise.all([
-						cardbookIndexedDB.upgradeAllCards(),
-						cardbookIndexedDB.upgradeAllUndos()
-					]).then(() => {
-						cardbookPreferences.setStringPref("extensions.cardbook.localDataEncryption.validatedVersion", String(cardbookEncryptor.VERSION));
-					});
-				}
 			}
 		},
 

@@ -286,6 +286,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				cardbookRepository.cardbookActionsDatabase.db = e.target.result;
 				cardbookRepository.currentUndoId = Number(cardbookPreferences.getStringPref("extensions.cardbook.currentUndoId"));
 				cardbookActions.setUndoAndRedoMenuAndButton();
+				cardbookUtils.notifyObservers("undoDBOpen");
 			};
 
 			request.onerror = function(e) {
@@ -552,7 +553,7 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			};
 		},
 
-		migrateAllItems: async function(aDatabase, aStore, aMigrateItem, aShouldMigrateItem, aOnComplete) {
+		migrateItems: async function(aDatabase, aStore, aMigrateItem, aShouldMigrateItem, aOnComplete) {
 			var getAllRequest = aStore.getAll();
 			var toBeMigrated = [];
 
@@ -580,10 +581,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			};
 		},
 
-		encryptAllCards: async function() {
+		encryptCards: async function() {
 			var db = cardbookRepository.cardbookDatabase.db;
 			var cardsTransaction = db.transaction(["cards"], "readonly");
-			return this.migrateAllItems(
+			return this.migrateItems(
 				cardbookRepository.cardbookDatabase,
 				cardsTransaction.objectStore("cards"),
 				async card => {
@@ -599,10 +600,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			);
 		},
 
-		decryptAllCards: async function() {
+		decryptCards: async function() {
 			var db = cardbookRepository.cardbookDatabase.db;
 			var cardsTransaction = db.transaction(["cards"], "readonly");
-			return this.migrateAllItems(
+			return this.migrateItems(
 				cardbookRepository.cardbookDatabase,
 				cardsTransaction.objectStore("cards"),
 				async card => {
@@ -620,10 +621,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			);
 		},
 
-		upgradeAllCards: async function() {
+		upgradeCards: async function() {
 			var db = cardbookRepository.cardbookDatabase.db;
 			var cardsTransaction = db.transaction(["cards"], "readonly");
-			return this.migrateAllItems(
+			return this.migrateItems(
 				cardbookRepository.cardbookDatabase,
 				cardsTransaction.objectStore("cards"),
 				async card => {
@@ -641,10 +642,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			);
 		},
 
-		encryptAllUndos: async function() {
+		encryptUndos: async function() {
 			var undoDB = cardbookRepository.cardbookActionsDatabase.db;
 			var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
-			return this.migrateAllItems(
+			return this.migrateItems(
 				cardbookRepository.cardbookActionsDatabase,
 				undoTransaction.objectStore("cardUndos"),
 				async item => {
@@ -660,10 +661,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			);
 		},
 
-		decryptAllUndos: async function() {
+		decryptUndos: async function() {
 			var undoDB = cardbookRepository.cardbookActionsDatabase.db;
 			var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
-			return this.migrateAllItems(
+			return this.migrateItems(
 				cardbookRepository.cardbookActionsDatabase,
 				undoTransaction.objectStore("cardUndos"),
 				async item => {
@@ -681,10 +682,10 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			);
 		},
 
-		upgradeAllUndos: async function() {
+		upgradeUndos: async function() {
 			var undoDB = cardbookRepository.cardbookActionsDatabase.db;
 			var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
-			return this.migrateAllItems(
+			return this.migrateItems(
 				cardbookRepository.cardbookActionsDatabase,
 				undoTransaction.objectStore("cardUndos"),
 				async item => {
@@ -700,7 +701,35 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 				item => ("encrypted" in item && item.encryptionVersion != cardbookEncryptor.VERSION),
 				() => cardbookActions.finishCryptoActivityOK("encryption")
 			);
-		}
+		},
 
+		encryptDBs: async function() {
+			cardbookActions.initCryptoActivity("encryption");
+			Promise.all([
+				this.encryptCards(),
+				this.encryptUndos()
+			]);
+		},
+
+		decryptDBs: async function() {
+			cardbookActions.initCryptoActivity("decryption");
+			Promise.all([
+				this.decryptCards(),
+				this.decryptUndos()
+			]);
+		},
+
+		upgradeDBs: async function() {
+			var lastValidatedVersion = cardbookPreferences.getStringPref("extensions.cardbook.localDataEncryption.validatedVersion", "");
+			if (lastValidatedVersion != cardbookEncryptor.VERSION) {
+				cardbookActions.initCryptoActivity("encryption");
+				Promise.all([
+					this.upgradeCards(),
+					this.upgradeUndos()
+				]).then(() => {
+					cardbookPreferences.setStringPref("extensions.cardbook.localDataEncryption.validatedVersion", String(cardbookEncryptor.VERSION));
+				});
+			}
+		}
 	};
 };

@@ -7,6 +7,10 @@ if ("undefined" == typeof(cardBookObserver)) {
 	}
 
 	var cardBookObserver = {
+		
+		DBOpen: false,
+		undoDBOpen: false,
+		
 		register: function() {
 			cardBookObserverRepository.registerAll(this);
 		},
@@ -23,10 +27,20 @@ if ("undefined" == typeof(cardBookObserver)) {
 					}
 					break;
 				case "cardbook.DBOpen":
+					this.DBOpen = true;
 					if (!("undefined" == typeof(ovl_cardbook))) {
 						ovl_cardbook.reloadCardBookQFB();
 					}
+					if (this.DBOpen && this.undoDBOpen) {
+						cardbookIndexedDB.upgradeDBs();
+					}
 					cardbookSynchronization.loadComplexSearchAccounts();
+					break;
+				case "cardbook.undoDBOpen":
+					this.undoDBOpen = true;
+					if (this.DBOpen && this.undoDBOpen) {
+						cardbookIndexedDB.upgradeDBs();
+					}
 					break;
 				case "cardbook.complexSearchInitLoaded":
 					cardbookSynchronization.loadAccounts();
