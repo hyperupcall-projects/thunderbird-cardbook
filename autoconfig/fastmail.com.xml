@@ -4,5 +4,5 @@
 		<vCardVersion>3.0</vCardVersion>
 		<password>password-application</password>
 		<passwordHelp>https://www.fastmail.com/help/clients/apppassword.html</passwordHelp>
-	</emailProvider>
+	</carddavProvider>
 </clientConfig>
