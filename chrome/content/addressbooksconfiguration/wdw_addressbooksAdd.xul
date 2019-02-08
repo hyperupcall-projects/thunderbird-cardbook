@@ -175,7 +175,7 @@
 							type="password"
 							required="true"
 							oninput="wdw_addressbooksAdd.remotePageTextboxInput();"/>
-						<checkbox id="passwordCheckBox" label="&remotePage.passwordShow.label;" oncommand="wdw_addressbooksAdd.showPassword();" disabled="false"/>
+						<checkbox id="remotePagePasswordCheckbox" label="&remotePage.passwordShow.label;" oncommand="wdw_addressbooksAdd.showPassword(this);" disabled="false"/>
 					</row>
 				</rows>
 			</grid>
@@ -271,7 +271,8 @@
 				<row id="findHeadersRow">
 					<label id="findPageValidateLabel" value="&remotePage.validatebutton.label;"/>
 					<label id="findPageUserLabel" flex="1" value="&remotePage.user.label;"/>
-					<label id="findPagePasswordLabel" value="&remotePage.password.label;" type="password"/>
+					<label id="findPagePasswordLabel" value="&remotePage.password.label;"/>
+					<label id="findPagePasswordShowLabel" value="&remotePage.passwordShow.label;"/>
 					<label id="findPageVCardVersionsLabel" hidden="true"/>
 					<label id="findPageURLLabel" hidden="true"/>
 					<label id="findPageABNameLabel" hidden="true"/>
