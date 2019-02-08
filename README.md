@@ -24,7 +24,7 @@
 [QQ](http://www.imqq.com/)) 
 to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presence_Protocol)
 * Connect directly to softphone ([Jami](https://jami.net/), [Linphone](https://www.linphone.org/)) to make phone calls using [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
-* Local cache encryption support (disabled by default)
+* Local cache [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)-[CTR](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation#Counter_(CTR)) encryption support (disabled by default)
 * [Digest access authentication](https://en.wikipedia.org/wiki/Digest_access_authentication)
 * [Drag and drop](https://en.wikipedia.org/wiki/Drag_and_drop) support
 * [Saved search](https://en.wikipedia.org/wiki/Saved_search)
