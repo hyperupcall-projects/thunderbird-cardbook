@@ -38,6 +38,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		},
 
 		loadWizard: function () {
+			// setting this for remote address books
+			cardbookPreferences.setBoolPref("network.cookie.same-site.enabled", false);
+			
 			if (window.arguments[0].action == "first") {
 				wdw_addressbooksAdd.loadStandardAddressBooks();
 				document.getElementById('addressbook-wizard').goTo("welcomePage");
