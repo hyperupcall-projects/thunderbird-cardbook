@@ -26,13 +26,19 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		lTimerDiscoveryAll : {},
 		
 		initSearchDefinition: function () {
-			if (cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId]) {
+			if (cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId] && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].searchAB) {
 				wdw_addressbooksAdd.gSearchDefinition['searchAB'] = cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].searchAB;
-				wdw_addressbooksAdd.gSearchDefinition['matchAll'] = cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].matchAll;
-				wdw_addressbooksAdd.gSearchDefinition['rules'] = JSON.parse(JSON.stringify(cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].rules));
 			} else {
 				wdw_addressbooksAdd.gSearchDefinition['searchAB'] = true;
+			}
+			if (cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId] && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].matchAll) {
+				wdw_addressbooksAdd.gSearchDefinition['matchAll'] = cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].matchAll;
+			} else {
 				wdw_addressbooksAdd.gSearchDefinition['matchAll'] = 'and';
+			}
+			if (cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId] && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].rules) {
+				wdw_addressbooksAdd.gSearchDefinition['rules'] = JSON.parse(JSON.stringify(cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].rules));
+			} else {
 				wdw_addressbooksAdd.gSearchDefinition['rules'] = [["","","",""]];
 			}
 		},

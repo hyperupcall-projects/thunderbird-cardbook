@@ -271,6 +271,9 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 			if (aData != null && aData !== undefined && aData != "") {
 				cardbookRepository.cardbookComplexSearch[aDirPrefId] = {}
 				var relative = aData.match("^searchAB:([^:]*):searchAll:([^:]*)(.*)");
+				if (!relative) {
+					return;
+				}
 				cardbookRepository.cardbookComplexSearch[aDirPrefId].searchAB = relative[1];
 				if (relative[2] == "true") {
 					cardbookRepository.cardbookComplexSearch[aDirPrefId].matchAll = true;
