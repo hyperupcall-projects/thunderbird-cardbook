@@ -461,8 +461,8 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 								var myDisplayedTypes = [];
 								if (aPgType.length != 0 && aPgName != "") {
 									let found = false;
-									for (var j = 0; j < aPgType.length; j++) {
-										let tmpArray = aPgType[j].split(":");
+									for (var l = 0; l < aPgType.length; l++) {
+										let tmpArray = aPgType[l].split(":");
 										if (tmpArray[0] == "X-ABLABEL") {
 											myDisplayedTypes.push(tmpArray[1]);
 											found = true;
