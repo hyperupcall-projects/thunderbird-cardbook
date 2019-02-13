@@ -1364,50 +1364,60 @@ if ("undefined" == typeof(cardbookUtils)) {
 				var myFieldArray = aField.split(".");
 				var myField = myFieldArray[0];
 				var myPosition = myFieldArray[1];
-				var myType = myFieldArray[2];
-				if (myType == "all") {
-					if (aCard[myField]) {
-						for (var i = 0; i < aCard[myField].length; i++) {
-							if (aCard[myField][i][0][myPosition] != "") {
-								result.push(aCard[myField][i][0][myPosition]);
-							}
-						}
-					}
-				} else if (myType == "array") {
-					if (aCard[myField].length != 0) {
-						result = result.concat(aCard[myField]);
+				if (myField == "org") {
+					var orgStructure = cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
+					if (orgStructure != "") {
+						var myOrgValue = cardbookUtils.unescapeArray(cardbookUtils.escapeString(aCard[myField]).split(";"));
+						result.push(myOrgValue[myPosition]);
+					} else {
+						result.push(aCard[myField]);
 					}
 				} else {
-					if (aCard[myField]) {
-						var ABType = cardbookPreferences.getType(aCard.dirPrefId);
-						var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
-						for (var i = 0; i < aCard[myField].length; i++) {
-							if (myType == "notype") {
-								if (aCard[myField][i][1].length == 0 && aCard[myField][i][3].length == 0 && aCard[myField][i][2] == "") {
+					var myType = myFieldArray[2];
+					if (myType == "all") {
+						if (aCard[myField]) {
+							for (var i = 0; i < aCard[myField].length; i++) {
+								if (aCard[myField][i][0][myPosition] != "") {
 									result.push(aCard[myField][i][0][myPosition]);
 								}
-							} else {
-								if (aCard[myField][i][3].length != 0 && aCard[myField][i][2] != "") {
-									let found = false;
-									for (var j = 0; j < aCard[myField][i][3].length; j++) {
-										let tmpArray = aCard[myField][i][3][j].split(":");
-										if (tmpArray[0] == "X-ABLABEL") {
-											var myInputTypes = [ tmpArray[1] ];
-											found = true;
-											break;
-										}
-									}
-									if (!found) {
-										var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
+							}
+						}
+					} else if (myType == "array") {
+						if (aCard[myField].length != 0) {
+							result = result.concat(aCard[myField]);
+						}
+					} else {
+						if (aCard[myField]) {
+							var ABType = cardbookPreferences.getType(aCard.dirPrefId);
+							var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
+							for (var i = 0; i < aCard[myField].length; i++) {
+								if (myType == "notype") {
+									if (aCard[myField][i][1].length == 0 && aCard[myField][i][3].length == 0 && aCard[myField][i][2] == "") {
+										result.push(aCard[myField][i][0][myPosition]);
 									}
 								} else {
-									var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
-								}
-								if (cardbookTypes.isMyCodePresent(myField, myType, ABTypeFormat, myInputTypes)) {
-									if (aIncludePref && myField!= "adr" && cardbookUtils.getPrefBooleanFromTypes(aCard[myField][i][1])) {
-										result.push(cardbookRepository.prefCSVPrefix + aCard[myField][i][0][myPosition]);
+									if (aCard[myField][i][3].length != 0 && aCard[myField][i][2] != "") {
+										let found = false;
+										for (var j = 0; j < aCard[myField][i][3].length; j++) {
+											let tmpArray = aCard[myField][i][3][j].split(":");
+											if (tmpArray[0] == "X-ABLABEL") {
+												var myInputTypes = [ tmpArray[1] ];
+												found = true;
+												break;
+											}
+										}
+										if (!found) {
+											var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
+										}
 									} else {
-										result.push(aCard[myField][i][0][myPosition]);
+										var myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
+									}
+									if (cardbookTypes.isMyCodePresent(myField, myType, ABTypeFormat, myInputTypes)) {
+										if (aIncludePref && myField!= "adr" && cardbookUtils.getPrefBooleanFromTypes(aCard[myField][i][1])) {
+											result.push(cardbookRepository.prefCSVPrefix + aCard[myField][i][0][myPosition]);
+										} else {
+											result.push(aCard[myField][i][0][myPosition]);
+										}
 									}
 								}
 							}

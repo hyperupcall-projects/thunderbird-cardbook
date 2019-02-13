@@ -200,7 +200,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			}
 			if (!found) {
 				var myCard = {};
-				myCard.uid = cardbookUtils.getUUID();;
+				cardbookUtils.setCardUUID(myCard);
 				myCard.fn = aEmail;
 				myCard.lastname = "";
 				myCard.firstname = "";
@@ -1365,6 +1365,10 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			if (wdw_cardEdition.validate()) {
 				var myOutCard = new cardbookCardParser();
 				wdw_cardEdition.calculateResult(myOutCard);
+				myOutCard.uid = myOutCard.uid.replace(/^urn:uuid:/i, "");
+				if (cardbookPreferences.getUrnuuid(myOutCard.dirPrefId)) {
+					myOutCard.uid = "urn:uuid:" + myOutCard.uid;
+				}
 				wdw_cardEdition.saveMailPopularity();
 				window.arguments[0].cardOut = myOutCard;
 				wdw_cardEdition.workingCard = null;

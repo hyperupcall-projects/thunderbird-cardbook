@@ -728,7 +728,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				wdw_cardbookConfiguration.allOrg[myListBox.selectedIndex-1] = wdw_cardbookConfiguration.allOrg[myListBox.selectedIndex];
 				wdw_cardbookConfiguration.allOrg[myListBox.selectedIndex] = temp;
 				wdw_cardbookConfiguration.refreshListBoxOrg();
-				wdw_cardbookConfiguration.loadFnFormula();
 			}
 		},
 
@@ -741,7 +740,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				wdw_cardbookConfiguration.allOrg[myListBox.selectedIndex+1] = wdw_cardbookConfiguration.allOrg[myListBox.selectedIndex];
 				wdw_cardbookConfiguration.allOrg[myListBox.selectedIndex] = temp;
 				wdw_cardbookConfiguration.refreshListBoxOrg();
-				wdw_cardbookConfiguration.loadFnFormula();
 			}
 		},
 
@@ -757,7 +755,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				}
 				wdw_cardbookConfiguration.allOrg.push(myArgs.type);
 				wdw_cardbookConfiguration.refreshListBoxOrg();
-				wdw_cardbookConfiguration.loadFnFormula();
 			}
 		},
 		
@@ -784,7 +781,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 						}
 					}
 					wdw_cardbookConfiguration.refreshListBoxOrg();
-					wdw_cardbookConfiguration.loadFnFormula();
 				}
 			}
 		},
@@ -801,7 +797,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 					}
 				}
 				wdw_cardbookConfiguration.refreshListBoxOrg();
-				wdw_cardbookConfiguration.loadFnFormula();
 			}
 		},
 		

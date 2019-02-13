@@ -1583,6 +1583,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			request.propfind(["DAV: resourcetype", "DAV: displayname"], true);
 		},
 
+		// no errors to report in this function
 		discoverPhase4: function(aConnection, aRootUrl, aOperationType, aParams) {
 			var listener_checkpropfind4 = {
 				onDAVQueryComplete: function(status, responseXML, askCertificate) {
@@ -1594,13 +1595,13 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								cardbookSynchronization.discoverPhase4(aConnection, aRootUrl, aOperationType, aParams);
 							} else {
 								cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "discoverPhase4", aConnection.connUrl, status], "Error");
-								cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
+								// cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 								cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 								cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 							}
 						} else {
 							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "discoverPhase4", aConnection.connUrl, status], "Error");
-							cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
+							// cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
@@ -1627,7 +1628,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						if (aOperationType == "GETDISPLAYNAME" || !cardbookSynchronization.handleWrondPassword(aConnection, status, response)) {
 							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "discoverPhase4", aConnection.connUrl, status], "Error");
 						}
-						cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
+						// cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}

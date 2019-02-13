@@ -105,7 +105,16 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var myColumns = cardbookUtils.getAllAvailableColumns("cardstree");
 				var myTreecols = document.getElementById('cardsTreecols');
 				cardbookElementTools.deleteRows(myTreecols.id)
-				
+
+				var orgStructure = cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
+				if (orgStructure != "") {
+					var orgArray = cardbookUtils.unescapeArray(cardbookUtils.escapeString(orgStructure).split(";"));
+					for (var i = 0; i < orgArray.length; i++) {
+						myColumns.push(["org." + i, orgArray[i]]);
+					}
+				}
+
+				myColumns = cardbookUtils.sortMultipleArrayByString(myColumns,1,1);
 				var myOrdinal = 0;
 				for (var i = 0; i < myColumns.length; i++) {
 					var myCode = myColumns[i][0];
@@ -2292,7 +2301,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					if (!myDirPrefIds[myCard.dirPrefId]) {
 						var myNewList = new cardbookCardParser();
 						myNewList.dirPrefId = myCard.dirPrefId;
-						myNewList.uid = cardbookUtils.getUUID();
+						cardbookUtils.setCardUUID(myNewList);
 						myNewList.version = cardbookPreferences.getVCardVersion(myCard.dirPrefId);
 						myNewList.fn = aCategoryName;
 						myDirPrefIds[myCard.dirPrefId] = {};

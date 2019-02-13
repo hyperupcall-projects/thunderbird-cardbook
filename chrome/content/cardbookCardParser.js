@@ -9,18 +9,22 @@ if ("undefined" == typeof(cardbookCardParser)) {
 	}
 
 	function cardbookCardParser(vCardData, vSiteUrl, vEtag, vDirPrefId) {
-		this._init();
+		this._init(vDirPrefId);
 		
 		if (vCardData != null && vCardData !== undefined && vCardData != "") {
-			this._parseCard(vCardData, vSiteUrl, vEtag, vDirPrefId);
+			this._parseCard(vCardData, vSiteUrl, vEtag);
 		}
 
 		this._finish();
 	}
 
 	cardbookCardParser.prototype = {
-		_init: function () {
-			this.dirPrefId = "";
+		_init: function (vDirPrefId) {
+			if (vDirPrefId != null && vDirPrefId !== undefined && vDirPrefId != "") {
+				this.dirPrefId = vDirPrefId;
+			} else {
+				this.dirPrefId = "";
+			}
 			this.cardurl = "";
 			this.cacheuri = "";
 			this.etag = "";
@@ -137,9 +141,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 			}
 		},
 	
-		_parseCard: function (vCardData, vSiteUrl, vEtag, vDirPrefId) {
-			this.dirPrefId = vDirPrefId;
-			
+		_parseCard: function (vCardData, vSiteUrl, vEtag) {
 			var re = /[\n\u0085\u2028\u2029]|\r\n?/;
 			var vCardDataArray = cardbookUtils.cleanArrayWithoutTrim(vCardData.split(re));
 			if (vCardDataArray.indexOf("VERSION:3.0") >= 0 || vCardDataArray.indexOf("VERSION:4.0") >= 0
