@@ -1,0 +1,5 @@
+<clientConfig version="1.1">
+	<carddavProvider id="CardDAVEngine">
+		<carddavURL>https://dav.mailbox.org/.well-known/carddav</carddavURL>
+	</carddavProvider>
+</clientConfig>
