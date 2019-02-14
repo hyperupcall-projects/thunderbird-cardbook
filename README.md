@@ -55,6 +55,7 @@ to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presenc
 * [Compatible and complementary with add-ons](https://gitlab.com/CardBook/CardBook#compatible-and-complementary-add-ons) 
 in the [ATN](https://addons.thunderbird.net/) [ecosystem](https://en.wikipedia.org/wiki/Software_ecosystem)
 * [Additional and optional software configuration support](https://gitlab.com/CardBook/CardBook#supports)
+* [Automatic configuration](https://gitlab.com/CardBook/CardBook#automatic-configuration)
 * Available in many [languages](https://gitlab.com/CardBook/CardBook#translators)
 * Fully integrated in the main Thunderbird window (yellow
 stars, possibility to edit|remove|add standard and CardBook contacts)
@@ -134,6 +135,21 @@ macOS Contacts Server,
 [Zentyal](http://www.zentyal.org/), 
 [Zimbra](https://www.zimbra.com/), 
 [Zoho](https://www.zoho.com/), 
+and more
+
+
+### Automatic configuration
+
+[aol.com](https://mail.aol.com/), 
+fastmail.*, 
+gmx.*, 
+[laposte.net](https://www.laposte.fr/), 
+[kolabnow.com](https://kolabnow.com/), 
+[orange.fr](https://www.orange.fr/), 
+posteo, 
+[web.de](https://web.de/), 
+[yandex.ru](https://yandex.ru/), 
+[zoho.com](https://www.zoho.com/), 
 and more
 
 
