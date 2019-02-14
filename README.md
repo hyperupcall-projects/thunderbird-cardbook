@@ -141,16 +141,18 @@ and more
 ### Automatic configuration
 
 [aol.com](https://mail.aol.com/), 
-fastmail.*, 
-gmx.*, 
-[laposte.net](https://www.laposte.fr/), 
+[fastmail](https://www.fastmail.com/), 
+[gmx](https://www.gmx.com/), 
+[google](https://www.google.com/), 
 [kolabnow.com](https://kolabnow.com/), 
+[laposte.net](https://www.laposte.fr/), 
+[mail.de](https://www.mail.de/), 
 [orange.fr](https://www.orange.fr/), 
-posteo, 
+[posteo](https://posteo.de), 
 [web.de](https://web.de/), 
+[yahoo!](https://www.yahoo.com/), 
 [yandex.ru](https://yandex.ru/), 
-[zoho.com](https://www.zoho.com/), 
-and more
+[zoho.com](https://www.zoho.com/) 
 
 
 ### Implemented standards
