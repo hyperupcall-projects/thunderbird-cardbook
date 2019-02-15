@@ -147,6 +147,8 @@ and more
 [kolabnow.com](https://kolabnow.com/), 
 [laposte.net](https://www.laposte.fr/), 
 [mail.de](https://www.mail.de/), 
+[mailbox.org](https://mailbox.org/),
+[mailfence.com](https://mailfence.com/),
 [orange.fr](https://www.orange.fr/), 
 [posteo](https://posteo.de), 
 [web.de](https://web.de/), 
