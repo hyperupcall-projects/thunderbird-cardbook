@@ -124,96 +124,132 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 		},
 
-		// allow the keyboard navigation for the type and category panel
-		enterPanelMenulist: function (aType, aEvent, aMenulist) {
-			let myPanel = document.getElementById(aMenulist.id.replace("Menulist", "Panel"));
-			let myListBox = document.getAnonymousElementByAttribute(myPanel, "anonid", "itemsListbox");
-			let myTextBox = document.getAnonymousElementByAttribute(myPanel, "anonid", "addItemTextbox");
-			if (aEvent.key == "Tab" && !aEvent.shiftKey) {
-				if (myTextBox.hasAttribute("focused")) {
-					if (myListBox.itemCount != 0) {
-						if (!myListBox.selectedItem) {
-							myListBox.selectedItem = myListBox.firstChild;
-						}
-						myListBox.selectedItem.focus();
-						aEvent.stopImmediatePropagation();
-					} else {
-						myPanel.hidePopup();
-						cardbookUtils.updatePanelMenulist(aType, myPanel);
-						aMenulist.focus();
-					}
+		panelMenupopupHiding: function (aEvent, aType, aMenupopupName) {
+			cardbookUtils.updateComplexMenulist(aType, aMenupopupName);
+			if (aType === "type") {
+				return true;
+			} else {
+				return aEvent.explicitOriginalTarget.localName != "menuitem";
+			}
+		},
+
+		panelMenulistKeydown: function (aEvent, aType, aMenupopupName) {
+			let myMenupopup = document.getElementById(aMenupopupName);
+			let myTextbox = document.getElementById(aMenupopupName.replace("Menupopup", "Textbox"));
+			switch (aEvent.key) {
+				case "ArrowDown":
+				case "ArrowUp":
+					myMenupopup.openPopup(myMenupopup, "after_start", 0, 0, false, false);
+					setTimeout(function() {
+							myTextbox.focus();
+						}, 0);
+					aEvent.preventDefault();
+					return;
+				default:
+					return;
+			}
+		},
+
+		panelMenulistKeyup: function (aEvent, aType, aMenupopupName) {
+			let myMenupopup = document.getElementById(aMenupopupName);
+			let myMenulist = document.getElementById(aMenupopupName.replace("Menupopup", "Menulist"));
+			var myLabel = myMenulist.getAttribute('label');
+			if (aType == "category") {
+				if (myLabel == cardbookRepository.strBundle.GetStringFromName("multipleCategories")) {
+					return;
+				}
+			} else if (aType == "type") {
+				if (myLabel == cardbookRepository.strBundle.GetStringFromName("multipleTypes")) {
+					return;
+				}
+			}
+			for (var i = 0; i < myMenupopup.childNodes.length; i++) {
+				var child = myMenupopup.childNodes[i];
+				if (child.getAttribute('label') == myLabel) {
+					child.setAttribute("checked", "true");
 				} else {
-					myPanel.hidePopup();
-					cardbookUtils.updatePanelMenulist(aType, myPanel);
-					aMenulist.focus();
-				}
-			} else if (aEvent.key == "Tab" && aEvent.shiftKey) {
-				if (myTextBox.hasAttribute("focused")) {
-					myPanel.hidePopup();
-				}
-			} else if (aEvent.key == "Escape") {
-				aMenulist.focus();
-				cardbookUtils.updatePanelMenulist(aType, myPanel);
-				aEvent.stopPropagation();
-			} else if (myTextBox.hasAttribute("focused")) {
-				aEvent.stopPropagation();
-			} else if (((aEvent.key == "ArrowDown") || (aEvent.key == "ArrowUp")) && (document.commandDispatcher.focusedElement == aMenulist)) {
-				myPanel.openPopup(aEvent.target, 'after_start');
-				if (aType === "type") {
-					if (!myListBox.selectedItem) {
-						myListBox.selectedItem = myListBox.firstChild;
-					}
-					myListBox.focus();
-				} else {
-					myTextBox.focus();
-				}
-			} else if ((aEvent.key != "ArrowDown") && (aEvent.key != "ArrowUp")) {
-				if (!myTextBox.hasAttribute("focused")) {
-					let found = false;
-					// first try to find if there is a matching entry
-					for (var i = 0; i < myListBox.itemCount; i++) {
-						var myItem = myListBox.getItemAtIndex(i);
-						if (myItem.getAttribute("label").substr(0,1).toLowerCase() == aEvent.key.toLowerCase()) {
-							myItem.checked = !myListBox.getItemAtIndex(i).checked;
-							if (myItem.checked) {
-								myPanel.validateCheckboxes(myItem.getAttribute("id"));
-							}
-							myListBox.selectedItem = myListBox.getItemAtIndex(i);
-							found = true;
-							break;
-						}
-					}
-					if (!found) {
-						// if not open the popup
-						myPanel.openPopup(aEvent.target, 'after_start');
-						if (!myListBox.selectedItem) {
-							myListBox.selectedItem = myListBox.firstChild;
-						}
-						myListBox.focus();
-					} else {
-						cardbookUtils.updatePanelMenulist(aType, myPanel);
-					}
+					child.removeAttribute("checked");
 				}
 			}
 		},
 
-		updatePanelMenulist: function (aType, aPanel) {
-			let myMenulist = document.getElementById(aPanel.id.replace("Panel", "Menulist"));
+		panelTextboxKeydown: function (aEvent, aType, aMenupopupName) {
+			let itemValue = aEvent.target.value;
+			let myMenupopup = document.getElementById(aMenupopupName);
+			let myMenulist = document.getElementById(aMenupopupName.replace("Menupopup", "Menulist"));
+			switch (aEvent.key) {
+				case "Escape":
+					if (itemValue) {
+						aEvent.target.value = "";
+					} else {
+						myMenupopup.hidePopup();
+					}
+					setTimeout(function() {
+							myMenulist.focus();
+						}, 0);
+					aEvent.preventDefault();
+					return;
+				case "Enter":
+					itemValue = itemValue.trim();
+					if (itemValue != "") {
+						break;
+					}
+					return;
+				default:
+					return;
+			}
+			aEvent.preventDefault();
+
+			let itemList = myMenupopup.querySelectorAll("menuitem.cardbook-item");
+			let items = Array.from(itemList, item => item.getAttribute("value"));
 			
+			let newIndex = items.indexOf(itemValue);
+			if (newIndex > -1) {
+				itemList[newIndex].setAttribute("checked", true);
+			} else {
+				items.push(itemValue);
+				items = cardbookUtils.sortArrayByString(items,1);
+				newIndex = items.indexOf(itemValue);
+				
+				let item = document.createElement("menuitem");
+				item.setAttribute("class", "menuitem-iconic cardbook-item");
+				item.setAttribute("label", itemValue);
+				item.setAttribute("value", itemValue);
+				if (aType == "type") {
+					item.setAttribute("type", "radio");
+				} else {
+					item.setAttribute("type", "checkbox");
+				}
+				item.setAttribute("checked", true);
+				myMenupopup.insertBefore(item, itemList[newIndex]);
+			}
+			
+			aEvent.target.value = "";
+			// By pushing this to the end of the event loop, the other checked items in the list
+			// are cleared, where only one category is allowed.
+			setTimeout(function() {
+					cardbookUtils.updateComplexMenulist(aType, aMenupopupName);
+				}, 0);
+		},
+
+		updateComplexMenulist: function (aType, aMenupopupName) {
+			let myMenupopup = document.getElementById(aMenupopupName);
+			let myMenulist = document.getElementById(aMenupopupName.replace("Menupopup", "Menulist"));
+
 			let label = "";
-			let itemsList = aPanel.itemsLabel;
+			let itemsList = myMenupopup.querySelectorAll("menuitem.cardbook-item[checked]");
 			if (itemsList.length > 1) {
-				if (aType === "category") {
+				if (aType == "category") {
 					label = cardbookRepository.strBundle.GetStringFromName("multipleCategories");
-				} else if (aType === "type") {
+				} else if (aType == "type") {
 					label = cardbookRepository.strBundle.GetStringFromName("multipleTypes");
 				}
 			} else if (itemsList.length == 1) {
-				label = itemsList[0];
+				label = itemsList[0].getAttribute("label");
 			} else {
-				if (aType === "category") {
+				if (aType == "category") {
 					label = cardbookRepository.strBundle.GetStringFromName("none");
-				} else if (aType === "type") {
+				} else if (aType == "type") {
 					// label = cardbookRepository.strBundle.GetStringFromName("noType");
 					// better empty
 					label = "";
@@ -522,17 +558,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return vArrayNew;
 		},
 	
-		escapeArraySemiColon: function (vArray) {
-			vArrayNew = [];
-			vArrayNew = JSON.parse(JSON.stringify(vArray));
-			for (let i = 0; i<vArrayNew.length; i++){
-				if (vArrayNew[i] && vArrayNew[i] != ""){
-					vArrayNew[i] = vArrayNew[i].replace(/;/g,"@ESCAPEDSEMICOLON@");
-				}
-			}
-			return vArrayNew;
-		},
-
 		escapeStringSemiColon: function (vString) {
 			return vString.replace(/;/g,"@ESCAPEDSEMICOLON@");
 		},
@@ -2936,6 +2961,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 						var myMenuItem = document.createElement("menuitem");
 						myMenuItem.setAttribute("id", myCategory);
 						myMenuItem.setAttribute("type", "checkbox");
+						myMenuItem.setAttribute("class", "menuitem-iconic");
 						myMenuItem.addEventListener("command", function(aEvent) {
 								if (this.getAttribute("checked") == "true") {
 									wdw_cardbook.addCategoryToSelectedCards(this.id, false);

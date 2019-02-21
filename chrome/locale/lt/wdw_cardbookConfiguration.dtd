@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "D">
 
 <!ENTITY orgWarn "ORG lauke gali būti struktūruota teksto vertė, susidedanti iš komponentų, atskirtų simboliu KABLIATAŠKIS (pvz., Jūsų įmonė, jūsų paslauga; jūsų skyrius). Toliau pateikti laukai apibūdina šios struktūros komponentų etiketes.">
+<!ENTITY orgRankLabel "Reitingas">
+<!ENTITY orgLabelLabel "Lauko etiketė">
 
 <!ENTITY listPanelLabel "Jei jūsų serveryje nepalaikomos kategorijos (pvz., „Google“, „Apple“, „Zimbra“ ir kt.), Sąrašai yra geras būdas siųsti el. laiškus grupėms. „vCard 3.0“ iš esmės nepalaiko sąrašų, tačiau tai gali būti padaryta naudojant tinkintus laukus, taigi, jei norite naudoti sąrašus „vCard 3.0“, turite apibrėžti šiuos laukus.">
 <!ENTITY listGroupboxLabel "Tinkinti laukai sąrašams">

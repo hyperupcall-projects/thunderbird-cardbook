@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "L">
 
 <!ENTITY orgWarn "Das Feld ORG darf mehrere durch SEMIKOLON getrennte Zeichenketten enthalten, z.B.: yourcompany;yourservice;yourdepartment. Die Felder unten definieren die Namen der jeweiligen Zeichenketten.">
+<!ENTITY orgRankLabel "Rang">
+<!ENTITY orgLabelLabel "Feldlabel">
 
 <!ENTITY listPanelLabel "Falls Ihr Server keine Kategorien unterstützt (z.B. Google, Apple, Zimbra, etc.), dann sind Listen eine gute Alternative, um Emails an Gruppen zu senden. vCard 3.0 hat keine native Unterstützung für Listen; stattdessen können Benutzerdefinierte Felder verwendet werden. Wenn Sie Listen in vCard 3.0 benutzen möchten, dann müssen Sie diese Felder definieren.">
 <!ENTITY listGroupboxLabel "Benutzerdefinierte Felder für Listen">

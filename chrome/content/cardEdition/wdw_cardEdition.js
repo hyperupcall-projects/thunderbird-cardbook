@@ -368,14 +368,37 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			}
 		},
 
-		loadCategories: function (aCategoryList) {
-			var categoryPanel = document.getElementById("categoriesPanel");
-			categoryPanel.loadItems("category", "0", cardbookRepository.cardbookAccountsCategories[wdw_cardEdition.workingCard.dirPrefId], aCategoryList);
+		loadCategories: function (aCategoryChecked) {
+			let categoryList = cardbookRepository.cardbookAccountsCategories[wdw_cardEdition.workingCard.dirPrefId].concat(aCategoryChecked);
+			categoryList = cardbookUtils.cleanCategories(categoryList);
+			categoryList = cardbookUtils.sortArrayByString(categoryList,1);
+
+			let listRows = document.getElementById('categoriesMenupopup');
+			for (let i = listRows.childNodes.length -1; i >= 0; i--) {
+				let child = listRows.childNodes[i];
+				if (child.tagName != "textbox" && child.tagName != "menuseparator") {
+					listRows.removeChild(child);
+				}
+			}
+
+			for (let cat of categoryList) {
+				let item = document.createElement("menuitem");
+				item.setAttribute("class", "menuitem-iconic cardbook-item");
+				item.setAttribute("label", cat);
+				item.setAttribute("value", cat);
+				item.setAttribute("type", "checkbox");
+				if (aCategoryChecked.includes(cat)) {
+					item.setAttribute("checked", "true");
+				}
+				listRows.appendChild(item);
+			}
+
+			cardbookUtils.updateComplexMenulist('category', 'categoriesMenupopup');
 		},
 
 		getCategories: function () {
-			var categoryPanel = document.getElementById("categoriesPanel");
-			return categoryPanel.itemsLabel;
+			let categoryList = document.getElementById("categoriesMenupopup").querySelectorAll("menuitem.cardbook-item[checked]");
+			return Array.from(categoryList, cat => cat.getAttribute("value"));
 		},
 
 		display40: function (aCardVersion, aReadOnly) {
@@ -588,6 +611,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", "");
 				menuItem.setAttribute("value", "");
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				myPopup.appendChild(menuItem);
 				document.getElementById('contactMenulist').selectedIndex = 0;
 				var mySortedContacts = [];
@@ -602,6 +627,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					var menuItem = document.createElement("menuitem");
 					menuItem.setAttribute("label", mySortedContacts[i][0]);
 					menuItem.setAttribute("value", mySortedContacts[i][1]);
+					menuItem.setAttribute("class", "menuitem-iconic");
+					menuItem.setAttribute("type", "radio");
 					myPopup.appendChild(menuItem);
 				}
 				wdw_cardEdition.contactNotLoaded = false;

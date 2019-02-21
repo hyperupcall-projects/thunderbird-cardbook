@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "D">
 
 <!ENTITY orgWarn "字段 ORG 可以包含结构化的文本值，该值由分号分隔的组件组成 (例如: yourcompany;yourservice;yourdepartment)以下字段描述了此结构的组件标签">
+<!ENTITY orgRankLabel "设置级别">
+<!ENTITY orgLabelLabel "字段标签">
 
 <!ENTITY listPanelLabel "如果你的服务器不支持类别 (例如 Google, Apple, Zimbra 等), 列表是一个发送邮件给群组的好方式vCard 3.0 不能原生支持列表，但是可通过自定义字段实现，所以如果你要在 vCard 3.0 使用列表，你必须定义这些字段">
 <!ENTITY listGroupboxLabel "用于列表的自定义字段">

@@ -1866,12 +1866,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		enableOrDisableAddressbook: function (aDirPrefId, aValue) {
-			if (cardbookUtils.isMyAccountSyncing(aDirPrefId)) {
-				return;
-			}
-			cardbookSynchronization.initMultipleOperations(aDirPrefId);
-			wdw_cardbook.setNoComplexSearchMode();
-			wdw_cardbook.setNoSearchMode();
 			if (!(aDirPrefId != null && aDirPrefId !== undefined && aDirPrefId != "")) {
 				var myTree = document.getElementById('accountsOrCatsTree');
 				if (myTree.currentIndex != -1) {
@@ -1881,6 +1875,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					return;
 				}
 			}
+			if (cardbookUtils.isMyAccountSyncing(aDirPrefId)) {
+				return;
+			}
+			cardbookSynchronization.initMultipleOperations(aDirPrefId);
+			wdw_cardbook.setNoComplexSearchMode();
+			wdw_cardbook.setNoSearchMode();
 			if (!aValue) {
 				cardbookSynchronization.removePeriodicSync(aDirPrefId);
 				cardbookRepository.removeAccountFromCollected(aDirPrefId);

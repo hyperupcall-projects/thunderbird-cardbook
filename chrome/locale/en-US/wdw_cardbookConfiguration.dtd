@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "D">
 
 <!ENTITY orgWarn "The field ORG may contain a structured text value consisting of components separated by the SEMICOLON character (for example : yourcompany;yourservice;yourdepartment). The fields below describe the component labels of this structure.">
+<!ENTITY orgRankLabel "Rank">
+<!ENTITY orgLabelLabel "Field Label">
 
 <!ENTITY listPanelLabel "If your server does not support categories (like Google, Apple, Zimbra, etc…), lists are a good way to send emails to groups. vCard 3.0 do not natively support lists, but this may be achieved with custom fields, so if you want to use lists in vCard 3.0, you have to define these fields.">
 <!ENTITY listGroupboxLabel "Custom fields for lists">

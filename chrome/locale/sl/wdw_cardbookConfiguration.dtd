@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "b">
 
 <!ENTITY orgWarn "Polje ORG lahko vsebuje besedilno vrednost z zgradbo, ki je sestavljena iz delov, ločenih s PODPIČJEM (npr.: podjetje;storitev;oddelek). Spodnja polja opisujejo oznake delov te zgradbe.">
+<!ENTITY orgRankLabel "Uvrstitev">
+<!ENTITY orgLabelLabel "Oznaka polja">
 
 <!ENTITY listPanelLabel "Če vaš strežnik ne podpira kategorij (kot npr. Google, Apple, Zimbra itd. …), lahko za pošiljanje e-pošte skupinam uporabite sezname. vCard 3.0 izvirno ne podpra seznamov, vendar lahko to dosežete s polji po meri. Če želite s standardom vCard 3.0 uporabiti sezname, morate ta polja določiti.">
 <!ENTITY listGroupboxLabel "Polja po meri za sezname">

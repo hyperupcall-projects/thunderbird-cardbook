@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "S">
 
 <!ENTITY orgWarn "El campo ORG puede contener un valor estructurado, compuesto de elementos separados por el carácter PUNTO Y COMA (por ejemplo: compañia;servicio;departamento). Los campos siguientes describen las etiquetas de estos elementos.">
+<!ENTITY orgRankLabel "Ubicación">
+<!ENTITY orgLabelLabel "Etiqueta del campo">
 
 <!ENTITY listPanelLabel "Si su servidor no usa las categorías (como Google, Apple, Zimbra, etc…), las listas son una buena manera de enviar correos electrónicos a grupos. vCard 3.0 no toma en cuenta las listas de manera nativa, pero se puede habilitar de toda forma con campos personalizados, entonces para poder utilizar listas en vCard 3.0, tiene que definir estos campos.">
 <!ENTITY listGroupboxLabel "Campos personalizados para las listas">

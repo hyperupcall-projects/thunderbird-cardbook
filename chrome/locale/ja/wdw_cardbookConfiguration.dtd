@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "D">
 
 <!ENTITY orgWarn "ORGフィールドには、各部分がセミコロン文字で区切られた構造化テキスト値を含めることができます（例：あなたの会社;あなたのサービス;あなたの部署）。以下のフィールドは、この構造におけるそれぞれの部分に対するラベルを示します。">
+<!ENTITY orgRankLabel "ランク">
+<!ENTITY orgLabelLabel "フィールドラベル">
 
 <!ENTITY listPanelLabel "あなたの使用するサーバーが（Google, Apple, Zimbra等のように）カテゴリーをサポートしていない場合、グループ単位でメールを送信するにはリストを使うのがおすすめです。vCard3.0はネイティブでリストをサポートしていませんが、これはカスタムフィールドで実現できるため、vCard3.0でリストを使用する場合は、これらのフィールドを定義する必要があります。">
 <!ENTITY listGroupboxLabel "リスト用のカスタムフィールド">

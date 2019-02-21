@@ -311,19 +311,41 @@ if ("undefined" == typeof(cardbookTypes)) {
 			}
 			
 			var myLineTypeType = [];
-			var myPanel = document.getElementById(aType + '_' + aIndex + '_PanelType');
-			var myOutputPg = [];
-			var myPgName = "";
-			if (myPanel) {
-				if (myPanel.types.length != 0) {
-					if (myPanel.types[1] == "PG") {
-						myOutputPg = [ "X-ABLABEL:" + myPanel.types[0] ];
-						myPgName = "ITEM1";
-					} else {
-						myLineTypeType.push("TYPE=" + myPanel.types[0]);
+
+			var itemsListbox = document.getElementById(aType + '_' + aIndex + '_MenulistType');
+			var myTypes = [];
+			if (itemsListbox) {
+				var item = itemsListbox.querySelectorAll("menuitem.cardbook-item[checked]");
+				if (item[0]) {
+					var myValue = item[0].getAttribute('value').trim();
+					myTypes = [myValue, "PG"];
+					var ABType = cardbookPreferences.getType(wdw_cardEdition.workingCard.dirPrefId);
+					var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
+					for (var i = 0; i < cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType].length; i++) {
+						if (myValue == cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][0]) {
+							var prefPossibility = cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][1].split(";")[0];
+							if (cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][2] && cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][2] == "PG") {
+								myTypes = [prefPossibility, "PG"];
+							} else {
+								myTypes = [prefPossibility, "NOPG"];
+							}
+						}
 					}
+				} else {
+					myTypes = [];
 				}
 			}
+			var myOutputPg = [];
+			var myPgName = "";
+			if (myTypes.length != 0) {
+				if (myTypes[1] == "PG") {
+					myOutputPg = [ "X-ABLABEL:" + myTypes[0] ];
+					myPgName = "ITEM1";
+				} else {
+					myLineTypeType.push("TYPE=" + myTypes[0]);
+				}
+			}
+
 			if (myLineTypeType.length > 0) {
 				myLineTypeResult = myLineTypeResult.concat(myLineTypeType);
 				myLineTypeResult = cardbookUtils.unescapeArray(cardbookUtils.formatTypes(cardbookUtils.escapeArray(myLineTypeResult)));

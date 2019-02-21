@@ -118,8 +118,15 @@
 								<groupbox id="categoriesReadWriteGroupbox" flex="1">
 									<caption label="&categoriesGroupboxLabel;" class="header"/>
 									<hbox align="center" flex="1" style="min-height:36px;">
-										<menulist id="categoriesMenulist" type="cardbookCategoriesPanelMenulist" flex="1" onkeydown="cardbookUtils.enterPanelMenulist('category', event, this);">
-											<panel id="categoriesPanel" type="cardbookItemCategoryPanel"/>
+										<menulist id="categoriesMenulist" flex="1" onkeydown="cardbookUtils.panelMenulistKeydown(event, 'category', 'categoriesMenupopup');"
+											onkeyup="cardbookUtils.panelMenulistKeyup(event, 'category', 'categoriesMenupopup');">
+											<menupopup id="categoriesMenupopup"
+												onpopuphiding="return cardbookUtils.panelMenupopupHiding(event, 'category', this.id);" ignorekeys="true">
+												<textbox id="categoriesTextbox"
+													placeholder="&categoriesTextboxLabel;"
+													onkeydown="cardbookUtils.panelTextboxKeydown(event, 'category', 'categoriesMenupopup');"/>
+												<menuseparator/>
+											</menupopup>
 										</menulist>
 									</hbox>
 								</groupbox>

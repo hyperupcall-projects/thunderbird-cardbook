@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "H">
 
 <!ENTITY orgWarn "Bidang ORG mungkin berisi nilai teks terstruktur yang terdiri dari komponen yang dipisahkan oleh karakter TITIK KOMA (sebagai contoh: PerusahaanAnda;LayananAnda;DepartemenAnda).Bidang di bawah ini menggambarkan label komponen dari struktur ini.">
+<!ENTITY orgRankLabel "Pangkat">
+<!ENTITY orgLabelLabel "Label Lapangan">
 
 <!ENTITY listPanelLabel "Jika server Anda tidak mendukung kategori (sebagai contoh Google, Apple, Zimbra dan sebagainya), daftar adalah cara yang baik untuk mengirim email ke grup. VKartu 3,0 tidak secara native mendukung daftar, namun hal ini dapat dicapai dengan bidang kustom, jadi jika Anda ingin menggunakan daftar di vKartu 3,0, Anda harus menentukan bidang ini.">
 <!ENTITY listGroupboxLabel "Bidang khusus untuk daftar">

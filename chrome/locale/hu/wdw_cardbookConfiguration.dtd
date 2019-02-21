@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "T">
 
 <!ENTITY orgWarn "A mező ORG tartalmazhat strukturált szöveges érték komponensekből álló amelyeket pontosvessző karaktert (például: cég;szolgáltatás;osztály). Az alábbi mezőket a részegység megnevezésére címkék ezt a struktúrát.">
+<!ENTITY orgRankLabel "Sorrend">
+<!ENTITY orgLabelLabel "Mező címke">
 
 <!ENTITY listPanelLabel "Ha a kiszolgáló nem támogatja a kategóriákat (például: Google, Apple, Zimbra, stb), listák egy jó módja annak, hogy küldjön e-mailt a csoportoknak. vCard 3.0 nem támogatja natívan listákat, de ez lehet elérni egyéni mezőket, így ha a használni kívánt listákat vCard 3.0, meg kell határozni ezeket a mezőket.">
 <!ENTITY listGroupboxLabel "Listák egyéni mezők">

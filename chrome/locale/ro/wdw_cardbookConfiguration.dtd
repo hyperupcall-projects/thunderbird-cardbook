@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "g">
 
 <!ENTITY orgWarn "Câmpul ORG poate conține o valoare de text structurată care constă din componente separate prin caracterul PUNCT ŞI VIRGULĂ (de exemplu: companiaDvs;serviciulDvs;departamentulDvs). Câmpurile de mai jos descriu etichetele componente ale acestei structuri.">
+<!ENTITY orgRankLabel "Rang">
+<!ENTITY orgLabelLabel "Etichetă câmp">
 
 <!ENTITY listPanelLabel "Dacă serverul tău nu acceptă categorii (cum ar fi Google, Apple, Zimbra, etc…), listele sunt o modalitate bună de a trimite email-uri către grupuri. VCard 3.0 nu suportă liste în mod nativ, dar acest lucru poate fi realizat cu ajutorul câmpurilor personalizate, deci dacă dorești să utilizezi liste în vCard 3.0, trebuie să definești aceste câmpuri.">
 <!ENTITY listGroupboxLabel "Câmpuri personalizate pentru liste">

@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "X">
 
 <!ENTITY orgWarn "Lĩnh vực tổ chức có thể chứa giá trị văn bản có cấu trúc bao gồm các thành phần được cách nhau bởi dấu chấm phẩy (ví dụ: công;vụ;phận). Các trường bên dưới mô tả nhãn thành phần của cấu trúc này.">
+<!ENTITY orgRankLabel "Cấp">
+<!ENTITY orgLabelLabel "Nhãn Trường">
 
 <!ENTITY listPanelLabel "Nếu máy chủ của bạn không hỗ trợ các loại (ví dụ Google, Apple, Zimbra, vân vân), danh sách là một cách hay để gửi email đến các nhóm. Thẻ Ảo 3,0 không hỗ trợ danh sách, nhưng điều này có thể đạt được với các lĩnh vực tùy chỉnh, vì vậy nếu bạn muốn sử dụng các danh sách trong Thẻ Ảo 3,0, bạn phải xác định các trường này.">
 <!ENTITY listGroupboxLabel "Trường tùy chỉnh cho danh sách">

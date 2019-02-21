@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "b">
 
 <!ENTITY orgWarn "Polje ORG može imati vrijednost organiziranog teksta sastavljenog od dijelova odvojenih znakom TOČKA SA ZAREZOM(npr. : vaša kompanija;vaša usluga;vaš odjel). Polja niže opisuju dijelove naziva ove strukture.">
+<!ENTITY orgRankLabel "Rangiranje">
+<!ENTITY orgLabelLabel "Naziv polja">
 
 <!ENTITY listPanelLabel "Ako vaš poslužitelj ne podržava kategorije  (kao Google, Apple, Zimbra, itd…), dobar način za slanje e-pošta skupinama jest putem liste. vCard 3.0 normalno ne podržava liste, no to se može postići pomoću prilagođenih polja, pa ako se želite koristiti popisima u vCard 3.0, morate definirati ta polja.">
 <!ENTITY listGroupboxLabel "Prilagođena polja za popise">

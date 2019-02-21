@@ -500,7 +500,7 @@
 		<groupbox>
 			<caption label="&customFieldsTabLabel;"/>
 			<hbox align="center">
-				<radiogroup id="customFieldsCategoryRadiogroup" orient="horizontal" onselect="wdw_cardbookConfiguration.sortTrees(null, 'customFields');">
+				<radiogroup id="customFieldsCategoryRadiogroup" orient="horizontal" onselect="wdw_cardbookConfiguration.sortTrees(null, 'customFieldsTree');">
 					<radio value="pers" label="&customFieldsPersTitleLabel;" accesskey="&customFieldsPersTitleAccesskey;" selected="true"/>
 					<radio value="org" label="&customFieldsOrgTitleLabel;" accesskey="&customFieldsOrgTitleAccesskey;"/>
 				</radiogroup>
@@ -509,15 +509,15 @@
 			<hbox flex="1">
 				<vbox flex="1">
 					<hbox flex="1">
-						<tree id="customFields" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" seltype="single" enableColumnDrag="false" onselect="wdw_cardbookConfiguration.selectCustomFields();" sortDirection="ascending" sortResource="customFieldsRank">
+						<tree id="customFieldsTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" seltype="single" enableColumnDrag="false" onselect="wdw_cardbookConfiguration.selectCustomFields();" sortDirection="ascending" sortResource="customFieldsRank">
 							<treecols id="customFieldsTreeCols">
-								<treecol id="customFieldsRank" label="&customFieldRankLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'customFields');" persist="width ordinal hidden" style="text-align:left"/>
+								<treecol id="customFieldsRank" label="&customFieldRankLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'customFieldsTree');" persist="width ordinal hidden" style="text-align:left"/>
 								<splitter class="tree-splitter"/>
-								<treecol id="customFieldsCode" label="&customFieldCodeLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'customFields');" persist="width ordinal hidden" style="text-align:left"/>
+								<treecol id="customFieldsCode" label="&customFieldCodeLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'customFieldsTree');" persist="width ordinal hidden" style="text-align:left"/>
 								<splitter class="tree-splitter"/>
-								<treecol id="customFieldsLabel" label="&customFieldLabelLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'customFields');" flex="1" persist="width ordinal hidden" style="text-align:left"/>
+								<treecol id="customFieldsLabel" label="&customFieldLabelLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'customFieldsTree');" flex="1" persist="width ordinal hidden" style="text-align:left"/>
 							</treecols>
-							<treechildren id="customFieldsTreeChildren" ondblclick="wdw_cardbookConfiguration.doubleClickTree(event, 'customFields');"/>
+							<treechildren id="customFieldsTreeChildren" ondblclick="wdw_cardbookConfiguration.doubleClickTree(event, 'customFieldsTree');"/>
 						</tree>
 					</hbox>
 				</vbox>
@@ -540,7 +540,16 @@
 			<separator class="thin"/>
 			<hbox flex="1">
 				<vbox flex="1">
-					<listbox rows="8" id="orgListbox" onselect="wdw_cardbookConfiguration.selectOrg();" ondblclick="wdw_cardbookConfiguration.renameOrg();"/>
+					<hbox flex="1">
+						<tree id="orgTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" seltype="single" enableColumnDrag="false" editable="true" onselect="wdw_cardbookConfiguration.selectOrg();" sortDirection="ascending" sortResource="orgRank">
+							<treecols id="orgTreeCols">
+								<treecol id="orgRank" label="&orgRankLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'orgTree');" persist="width ordinal hidden" style="text-align:left"/>
+								<splitter class="tree-splitter"/>
+								<treecol id="orgLabel" label="&orgLabelLabel;" onclick="wdw_cardbookConfiguration.sortTreesFromCol(event, this, 'orgTree');" flex="1" persist="width ordinal hidden" style="text-align:left"/>
+							</treecols>
+							<treechildren id="orgTreeChildren" ondblclick="wdw_cardbookConfiguration.doubleClickTree(event, 'orgTree');"/>
+						</tree>
+					</hbox>
 				</vbox>
 				<hbox align="top">
 					<vbox flex="1">

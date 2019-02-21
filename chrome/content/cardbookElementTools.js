@@ -213,6 +213,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName(typeName[i] + "Label"));
 				menuItem.setAttribute("value", typeName[i]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				myPopup.appendChild(menuItem);
 				if (typeName[i] == aDefaultId) {
 					defaultIndex=j;
@@ -220,6 +222,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				j++;
 			}
 			document.getElementById(aMenuName).selectedIndex = defaultIndex;
+			document.getElementById(aMenuName).selectedItem.setAttribute("checked", "true");
 		},
 
 		loadGender: function (aPopupName, aMenuName, aDefaultId) {
@@ -235,6 +238,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", myResult[i][1]);
 				menuItem.setAttribute("value", myResult[i][0]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				myPopup.appendChild(menuItem);
 				if (myResult[i][0] == aDefaultId) {
 					defaultIndex=j;
@@ -242,6 +247,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				j++;
 			}
 			document.getElementById(aMenuName).selectedIndex = defaultIndex;
+			document.getElementById(aMenuName).selectedItem.setAttribute("checked", "true");
 		},
 
 		loadMailAccounts: function (aPopupName, aMenuName, aDefaultId, aAddAllMailAccounts) {
@@ -253,6 +259,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("allMailAccounts"));
 				menuItem.setAttribute("value", "allMailAccounts");
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				myPopup.appendChild(menuItem);
 				if ("allMailAccounts" == aDefaultId) {
 					defaultIndex=j;
@@ -281,6 +289,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedEmailAccounts[i][0]);
 				menuItem.setAttribute("value", sortedEmailAccounts[i][1]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				myPopup.appendChild(menuItem);
 				if (sortedEmailAccounts[i][1] == aDefaultId) {
 					defaultIndex=j;
@@ -288,6 +298,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				j++;
 			}
 			document.getElementById(aMenuName).selectedIndex = defaultIndex;
+			document.getElementById(aMenuName).selectedItem.setAttribute("checked", "true");
 		},
 
 		loadAddressBooks: function (aPopup, aMenu, aDefaultId, aExclusive, aAddAllABs, aIncludeReadOnly, aIncludeSearch, aIncludeDisabled,
@@ -300,6 +311,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", ABStrBundle.GetStringFromName("allAddressBooks"));
 				menuItem.setAttribute("value", "allAddressBooks");
+				menuItem.setAttribute("class", "menuitem-iconic");
 				aPopup.appendChild(menuItem);
 				if ("allAddressBooks" == aDefaultId) {
 					defaultIndex=j;
@@ -366,6 +378,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", "");
 				menuItem.setAttribute("value", "");
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				myPopup.appendChild(menuItem);
 				j++;
 			}
@@ -374,6 +388,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					var menuItem = document.createElement("menuitem");
 					menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("allCategories"));
 					menuItem.setAttribute("value", "allCategories");
+					menuItem.setAttribute("class", "menuitem-iconic");
+					menuItem.setAttribute("type", "radio");
 					myPopup.appendChild(menuItem);
 					if ("allCategories" == aDefaultCatId) {
 						defaultIndex=j;
@@ -384,6 +400,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					var menuItem = document.createElement("menuitem");
 					menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("onlyCategories"));
 					menuItem.setAttribute("value", "onlyCategories");
+					menuItem.setAttribute("class", "menuitem-iconic");
+					menuItem.setAttribute("type", "radio");
 					myPopup.appendChild(menuItem);
 					if ("onlyCategories" == aDefaultCatId) {
 						defaultIndex=j;
@@ -394,6 +412,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					var menuItem = document.createElement("menuitem");
 					menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("noCategory"));
 					menuItem.setAttribute("value", "noCategory");
+					menuItem.setAttribute("class", "menuitem-iconic");
+					menuItem.setAttribute("type", "radio");
 					myPopup.appendChild(menuItem);
 					if ("noCategory" == aDefaultCatId) {
 						defaultIndex=j;
@@ -422,6 +442,8 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedCategories[i][0]);
 				menuItem.setAttribute("value", sortedCategories[i][1]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				myPopup.appendChild(menuItem);
 				if (sortedCategories[i][1] == aDefaultCatId) {
 					defaultIndex=j;
@@ -429,6 +451,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				j++;
 			}
 			document.getElementById(aMenuName).selectedIndex = defaultIndex;
+			document.getElementById(aMenuName).selectedItem.setAttribute("checked", "true");
 		},
 
 		loadContacts: function (aPopupName, aMenuName, aDirPrefId, aDefaultId) {
@@ -460,8 +483,6 @@ if ("undefined" == typeof(cardbookElementTools)) {
 		loadVCardVersions: function (aPopupName, aMenuName, aDefaultList) {
 			var myPopup = document.getElementById(aPopupName);
 			cardbookElementTools.deleteRows(aPopupName);
-			var defaultIndex = 0;
-			var j = 0;
 			if (aDefaultList && aDefaultList.length && aDefaultList.length > 0) {
 				var versions = aDefaultList;
 			} else {
@@ -473,17 +494,20 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var defaultValue = "3.0";
 			}
 
-			for (var i in versions) {
+			var defaultIndex = 0;
+			for (var i = 0; i < versions.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", versions[i]);
 				menuItem.setAttribute("value", versions[i]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				myPopup.appendChild(menuItem);
 				if (versions[i] == defaultValue) {
-					defaultIndex=j;
+					defaultIndex = i;
 				}
-				j++;
 			}
 			document.getElementById(aMenuName).selectedIndex = defaultIndex;
+			document.getElementById(aMenuName).selectedItem.setAttribute("checked", "true");
 		},
 
 		addMenuIMPPlist: function (aParent, aType, aIndex, aArray, aCode, aProtocol) {
@@ -555,23 +579,60 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var aMenulist = document.createElement('menulist');
 			aParent.appendChild(aMenulist);
 			aMenulist.setAttribute('id', aType + '_' + aIndex + '_MenulistType');
-			aMenulist.setAttribute('type', 'cardbookTypesPanelMenulist');
 			aMenulist.setAttribute('sizetopopup', 'none');
-			var aPanel = document.createElement('panel');
-			aPanel.setAttribute('id', aType + '_' + aIndex + '_PanelType');
-			aPanel.setAttribute('type', 'cardbookItemTypePanel');
-			aMenulist.appendChild(aPanel);
-			// need to wait this end of load to populate
-			aPanel.addEventListener("load", function() {
-				this.loadItems(aType, aIndex, [], aCheckedArray);
+			aMenulist.addEventListener("keydown", function(aEvent) {
+				cardbookUtils.panelMenulistKeydown(aEvent, 'type', aType + '_' + aIndex + '_MenupopupType');
 			}, false);
-			aPanel.addEventListener("popupshowing", function() {
-				this.loadItems(aType, aIndex, [], aCheckedArray);
+			aMenulist.addEventListener("keyup", function(aEvent) {
+				cardbookUtils.panelMenulistKeyup(aEvent, 'type', aType + '_' + aIndex + '_MenupopupType');
 			}, false);
-			function fireKeyDown(aEvent) {
-				cardbookUtils.enterPanelMenulist('type', aEvent, this);
-			};
-			aMenulist.addEventListener("keydown", fireKeyDown, false);
+
+			var aMenupopup = document.createElement('menupopup');
+			aMenupopup.setAttribute('id', aType + '_' + aIndex + '_MenupopupType');
+			aMenupopup.setAttribute('ignorekeys', 'true');
+			aMenulist.appendChild(aMenupopup);
+			aMenupopup.addEventListener("popuphiding", function(aEvent) {
+				cardbookUtils.panelMenupopupHiding(aEvent, aType, this.id);
+			}, false);
+
+			cardbookElementTools.deleteRows(aType + '_' + aIndex + '_MenupopupType');
+			var myDirPrefId = wdw_cardEdition.workingCard.dirPrefId;
+			var ABType = cardbookPreferences.getType(myDirPrefId);
+			var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
+			if (cardbookRepository.cardbookCoreTypes[ABTypeFormat].addnew == true) {
+				var aTextbox = document.createElement('textbox');
+				aTextbox.setAttribute('id', aType + '_' + aIndex + '_TextboxType');
+				aTextbox.setAttribute('placeholder', cardbookRepository.strBundle.GetStringFromName("typeAddNew"));
+				aMenupopup.appendChild(aTextbox);
+				aTextbox.addEventListener("keydown", function(aEvent) {
+					cardbookUtils.panelTextboxKeydown(aEvent, 'type', aType + '_' + aIndex + '_MenupopupType');
+				}, false);
+			}
+			var aMenuseparator = document.createElement('menuseparator');
+			aMenupopup.appendChild(aMenuseparator);
+			
+			var sourceList = cardbookTypes.getTypesFromDirPrefId(aType, myDirPrefId);
+			var checkedCode = cardbookTypes.whichCodeTypeShouldBeChecked(aType, myDirPrefId, aCheckedArray);
+			if (checkedCode.isAPg && !checkedCode.isAlreadyThere) {
+				sourceList.push([checkedCode.result, checkedCode.result]);
+				sourceList = cardbookUtils.sortMultipleArrayByString(sourceList,0,1);
+			}
+			var myCheckedLabel = "";
+			for (let type of sourceList) {
+				let item = document.createElement("menuitem");
+				item.setAttribute("class", "menuitem-iconic cardbook-item");
+				item.setAttribute("label", type[0]);
+				item.setAttribute("value", type[1]);
+				item.setAttribute("type", "radio");
+				if (checkedCode.result == type[1]) {
+					item.setAttribute("checked", "true");
+					myCheckedLabel = type[0];
+				}
+				aMenupopup.appendChild(item);
+			}
+			setTimeout(function() {
+					cardbookUtils.updateComplexMenulist('type', aMenupopup.id);
+				}, 0);
 		},
 
 		addMenuCaselist: function (aParent, aType, aIndex, aValue, aParameters) {
@@ -587,7 +648,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aMenulist.appendChild(aMenupopup);
 			aMenupopup.setAttribute('id', aType + '_' + aIndex + '_menupopupCase');
 			cardbookElementTools.deleteRows(aMenupopup.id);
-			var found = false;
+			var defaultIndex = 0;
 			var caseOperators = [['dig', 'ignoreCaseIgnoreDiacriticLabel'], ['ig', 'ignoreCaseMatchDiacriticLabel'],
 									['dg', 'matchCaseIgnoreDiacriticLabel'], ['g', 'matchCaseMatchDiacriticLabel']]
 			for (var i = 0; i < caseOperators.length; i++) {
@@ -595,15 +656,15 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				menuItem.setAttribute('id', aType + '_' + aIndex + '_menuitemCase_' + i);
 				menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName(caseOperators[i][1]));
 				menuItem.setAttribute("value", caseOperators[i][0]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				aMenupopup.appendChild(menuItem);
 				if (aValue == caseOperators[i][0]) {
-					aMenulist.selectedIndex = i;
-					found = true;
+					defaultIndex = i;
 				}
 			}
-			if (!found) {
-				aMenulist.selectedIndex = 0;
-			}
+			aMenulist.selectedIndex = defaultIndex;
+			aMenulist.selectedItem.setAttribute("checked", "true");
 		},
 
 		addMenuObjlist: function (aParent, aType, aIndex, aValue, aParameters) {
@@ -619,22 +680,22 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aMenulist.appendChild(aMenupopup);
 			aMenupopup.setAttribute('id', aType + '_' + aIndex + '_menupopupObj');
 			cardbookElementTools.deleteRows(aMenupopup.id);
+			var defaultIndex = 0;
 			var myColumns = cardbookUtils.getAllAvailableColumns("search");
-			var found = false;
 			for (var i = 0; i < myColumns.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute('id', aType + '_' + aIndex + '_menuitemObj_' + i);
 				menuItem.setAttribute("label", myColumns[i][1]);
 				menuItem.setAttribute("value", myColumns[i][0]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				aMenupopup.appendChild(menuItem);
 				if (aValue == myColumns[i][0]) {
-					aMenulist.selectedIndex = i;
-					found = true;
+					defaultIndex = i;
 				}
 			}
-			if (!found) {
-				aMenulist.selectedIndex = 0;
-			}
+			aMenulist.selectedIndex = defaultIndex;
+			aMenulist.selectedItem.setAttribute("checked", "true");
 		},
 
 		addMenuTermlist: function (aParent, aType, aIndex, aValue, aParameters) {
@@ -649,23 +710,23 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aMenulist.appendChild(aMenupopup);
 			aMenupopup.setAttribute('id', aType + '_' + aIndex + '_menupopupTerm');
 			cardbookElementTools.deleteRows(aMenupopup.id);
+			var defaultIndex = 0;
 			var operatorsStrBundle = Services.strings.createBundle("chrome://messenger/locale/search-operators.properties");
-			var found = false;
 			var operators = ['Contains', 'DoesntContain', 'Is', 'Isnt', 'BeginsWith', 'EndsWith', 'IsEmpty', 'IsntEmpty']
 			for (var i = 0; i < operators.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute('id', aType + '_' + aIndex + '_menuitemTerm_' + i);
 				menuItem.setAttribute("label", operatorsStrBundle.GetStringFromName(Components.interfaces.nsMsgSearchOp[operators[i]]));
 				menuItem.setAttribute("value", operators[i]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.setAttribute("type", "radio");
 				aMenupopup.appendChild(menuItem);
 				if (aValue == operators[i]) {
-					aMenulist.selectedIndex = i;
-					found = true;
+					defaultIndex = i;
 				}
 			}
-			if (!found) {
-				aMenulist.selectedIndex = 0;
-			}
+			aMenulist.selectedIndex = defaultIndex;
+			aMenulist.selectedItem.setAttribute("checked", "true");
 
 			function fireMenuTerm(event) {
 				if (document.getElementById(this.id).disabled) {

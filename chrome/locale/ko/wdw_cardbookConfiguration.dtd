@@ -194,6 +194,8 @@
 <!ENTITY deleteCustomFieldsAccesskey "D">
 
 <!ENTITY orgWarn "필드조직(ORG)은 세미콜론으로 분리된 구조화된 텍스트값을 포함할 수 있습니다. (예: 회사;서비스;부서). 아래 필드는 이 구조의 구성 요소 레이블을 설명합니다.">
+<!ENTITY orgRankLabel "계급">
+<!ENTITY orgLabelLabel "필드 레이블">
 
 <!ENTITY listPanelLabel "서버가 카테고리를 지원하지 않는 경우 (구글, 애플 , 짐브라 등), 그룹에 이메일을 보내는 좋은 방법은 목록입니다. 가상 카드 3.0은 기본적으로리스트를 지원하지 않습니다, 그러나 이것은 사용자 정의 필드를 사용하여 수행 할 수 있습니다, 그래서 만약 당신이 가상 카드에서 목록을 사용하고 싶다면 3.0 필드를 정의해야합니다.">
 <!ENTITY listGroupboxLabel "목록의 사용자 정의 필드">

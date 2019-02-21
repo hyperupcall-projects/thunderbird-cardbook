@@ -29,14 +29,14 @@ if ("undefined" == typeof(cardbookDates)) {
 				} else {
 					switch(myFieldValue.length) {
 						// datetimes
-						// 20180904T161908Z
+						// the mozilla parser does not parse 20180904T161908Z or 20180904T161908
+						case 15:
 						case 16:
-							// the mozilla parser does not parse 20180904T161908Z
-							if (myFieldValue.length == 16) {
-								myFieldValue = myFieldValue.slice(0,4) + "-" + myFieldValue.slice(4,6) + "-" + myFieldValue.slice(6,11) + ":" + myFieldValue.slice(11,13) + ":" + myFieldValue.slice(13,16);
-							}
-						// 2018-09-04T16:19:08Z
+						case 17:
+						case 18:
+						case 19:
 						case 20:
+							myFieldValue = cardbookDates.getCorrectDatetime(myFieldValue);
 							var myDate = new Date(Date.parse(myFieldValue));
 							if (isNaN(myDate)) {
 								return new Date(Date.UTC('666', '6', '6'));
@@ -70,14 +70,14 @@ if ("undefined" == typeof(cardbookDates)) {
 				} else {
 					switch(myFieldValue.length) {
 						// datetimes
-						// 20180904T161908Z
+						// the mozilla parser does not parse 20180904T161908Z or 20180904T161908
+						case 15:
 						case 16:
-							// the mozilla parser does not parse 20180904T161908Z
-							if (myFieldValue.length == 16) {
-								myFieldValue = myFieldValue.slice(0,4) + "-" + myFieldValue.slice(4,6) + "-" + myFieldValue.slice(6,11) + ":" + myFieldValue.slice(11,13) + ":" + myFieldValue.slice(13,16);
-							}
-						// 2018-09-04T16:19:08Z
+						case 17:
+						case 18:
+						case 19:
 						case 20:
+							myFieldValue = cardbookDates.getCorrectDatetime(myFieldValue);
 							return cardbookDates.getFormattedDateTimeForDateTimeString(myFieldValue, cardbookRepository.dateDisplayedFormat);
 							break;
 
@@ -217,6 +217,31 @@ if ("undefined" == typeof(cardbookDates)) {
 			}
 		},
 
+		getCorrectDatetime: function (aValue) {
+			// 20190208T000004
+			// 20190208T000004Z
+			if (aValue.length == 15 ||aValue.length == 16) {
+				aValue = aValue.slice(0,4) + "-" + aValue.slice(4,6) + "-" + aValue.slice(6,11) + ":" + aValue.slice(11,13) + ":" + aValue.slice(13,15) + "Z";
+			// 2019-02-08T000004
+			} else if (aValue.length == 17 && aValue.includes("-")) {
+				aValue = aValue.slice(0,4) + "-" + aValue.slice(5,7) + "-" + aValue.slice(8,13) + ":" + aValue.slice(13,15) + ":" + aValue.slice(15,17) + "Z";
+			// 20190208T00:00:04
+			} else if (aValue.length == 17 && aValue.includes(":")) {
+				aValue = aValue.slice(0,4) + "-" + aValue.slice(4,6) + "-" + aValue.slice(6,17) + "Z";
+			// 2019-02-08T000004Z
+			} else if (aValue.length == 18 && aValue.includes("-")) {
+				aValue = aValue.slice(0,4) + "-" + aValue.slice(5,7) + "-" + aValue.slice(8,13) + ":" + aValue.slice(13,15) + ":" + aValue.slice(15,17) + "Z";
+			// 20190208T00:00:04Z
+			} else if (aValue.length == 18 && aValue.includes(":")) {
+				aValue = aValue.slice(0,4) + "-" + aValue.slice(4,6) + "-" + aValue.slice(6,17) + "Z";
+			// 2019-02-08T00:00:04
+			} else if (aValue.length == 19) {
+				aValue = aValue + "Z";
+			}
+			// 2019-02-08T00:00:04Z
+			return aValue;
+		},
+
 		getSeparator: function (aDateFormat) {
 			switch(aDateFormat) {
 				case "YYYY-MM-DD":
@@ -243,11 +268,9 @@ if ("undefined" == typeof(cardbookDates)) {
 		convertDateStringToDate: function (aDateString, aDateFormat) {
 			try {
 				// datetimes
-				// the mozilla parser does not parse 20180904T161908Z
-				if (aDateString.length == 16 || aDateString.length == 20) {
-					if (aDateString.length == 16) {
-						aDateString = aDateString.slice(0,4) + "-" + aDateString.slice(4,6) + "-" + aDateString.slice(6,11) + ":" + aDateString.slice(11,13) + ":" + aDateString.slice(13,16);
-					}
+				// the mozilla parser does not parse 20180904T161908Z or 20180904T161908
+				if (aDateString.length >= 15 && aDateString.length <= 20) {
+					aDateString = cardbookDates.getCorrectDatetime(aDateString);
 					var myDate = new Date(Date.parse(aDateString));
 					if (isNaN(myDate)) {
 						return "WRONGDATE";

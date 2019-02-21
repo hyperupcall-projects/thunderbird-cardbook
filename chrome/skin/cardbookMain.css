@@ -66,22 +66,6 @@
 	-moz-image-region: rect(0 16px 16px 0);
 }
 
-menulist[type="cardbookCategoriesPanelMenulist"] {
-	-moz-binding: url("chrome://cardbook/content/widgets/cardbookCategoriesPanel.xml#cardbookCategoriesPanelMenulist");
-}
-
-panel[type="cardbookItemCategoryPanel"] {
-	-moz-binding: url("chrome://cardbook/content/widgets/cardbookCategoriesPanel.xml#cardbookItemCategoryPanel");
-}
-
-menulist[type="cardbookTypesPanelMenulist"] {
-	-moz-binding: url("chrome://cardbook/content/widgets/cardbookTypesPanel.xml#cardbookTypesPanelMenulist");
-}
-
-panel[type="cardbookItemTypePanel"] {
-	-moz-binding: url("chrome://cardbook/content/widgets/cardbookTypesPanel.xml#cardbookItemTypePanel");
-}
-
 #cardsTreecols > treecolpicker {
 	-moz-binding: url("chrome://cardbook/content/widgets/cardbookTreeColPicker.xml#cardsTreeColumnPicker");
 }
