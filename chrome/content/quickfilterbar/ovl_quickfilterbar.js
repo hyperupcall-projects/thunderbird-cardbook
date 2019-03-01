@@ -261,9 +261,6 @@ var ABFacetingFilter = {
 		for (var prop in document.styleSheets) {
 			var styleSheet = document.styleSheets[prop];
 			if (styleSheet.href == "chrome://cardbook/skin/cardbookQFB.css") {
-				if (!(cardbookRepository.cardbookDynamicCssRules[styleSheet.href])) {
-					cardbookRepository.cardbookDynamicCssRules[styleSheet.href] = [];
-				}
 				cardbookRepository.deleteCssAllRules(styleSheet);
 
 				var allAddressBooks = [];
@@ -294,7 +291,6 @@ var ABFacetingFilter = {
 						let color = cardbookPreferences.getColor(dirPrefId)
 						let ruleString = ".qfb-cardbook-button-color[buttonColor=color_" + dirPrefId + "] {color: " + color + " !important;}";
 						let ruleIndex = styleSheet.insertRule(ruleString, styleSheet.cssRules.length);
-						cardbookRepository.cardbookDynamicCssRules[styleSheet.href].push(ruleIndex);
 
 						button.setAttribute("buttonColor", "color_" + dirPrefId);
 						button.setAttribute("class", "qfb-cardbook-button qfb-cardbook-button-color");

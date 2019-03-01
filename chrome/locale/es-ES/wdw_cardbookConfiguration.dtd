@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "f">
 <!ENTITY useColorTextLabel "El color del texto">
 <!ENTITY useColorTextAccesskey "x">
+<!ENTITY useColorNothingLabel "Nada">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "CardBook, única fuente para los contactos">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "Si está desactivada, esta opción permite la búsqueda de contactos en los directorios estándar de Thunderbird para las estrellas amarillas, para el nombre mostrado en los correos electrónicos y la sugestión de direcciones de correo.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "S">
 
 <!ENTITY birthdayListWarn "Los cumpleaños están buscados unicamente en los directorios de CardBook. El formato de la fecha está definido en las propiedades del directorio.">
-<!ENTITY addressBooksGroupboxLabel "Directorios">
+<!ENTITY addressbooksGroupboxLabel "Directorios">
 <!ENTITY calendarsGroupboxLabel "Calendarios">
 
 <!ENTITY remindersTabLabel "Recodatorios">

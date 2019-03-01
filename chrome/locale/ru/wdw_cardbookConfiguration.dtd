@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "Ф">
 <!ENTITY useColorTextLabel "Текста">
 <!ENTITY useColorTextAccesskey "Т">
+<!ENTITY useColorNothingLabel "ничего">
+<!ENTITY useColorNothingAccesskey "н">
 <!ENTITY exclusiveLabel "Единственный источник контактов">
 <!ENTITY exclusiveAccesskey "Е">
 <!ENTITY exclusiveTooltip "Отключение этого параметра позволяет Thunderbird запрашивать контакты из стандартной адресной книги для жёлтых звёздочек, отображаемого имени в сообщениях и автоматического завершения адресов email.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "У">
 
 <!ENTITY birthdayListWarn "Поиск дней рождения производиться только по адресным книгам CardBook. Формат даты для записей дней рождения задаётся в свойствах адресной книги.">
-<!ENTITY addressBooksGroupboxLabel "Контакты">
+<!ENTITY addressbooksGroupboxLabel "Контакты">
 <!ENTITY calendarsGroupboxLabel "Календари">
 
 <!ENTITY remindersTabLabel "Напоминания">

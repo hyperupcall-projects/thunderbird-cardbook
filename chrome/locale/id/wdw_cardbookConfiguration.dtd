@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "b">
 <!ENTITY useColorTextLabel "Warna teks">
 <!ENTITY useColorTextAccesskey "t">
+<!ENTITY useColorNothingLabel "Jangan lakukan apa pun">
+<!ENTITY useColorNothingAccesskey "J">
 <!ENTITY exclusiveLabel "Sumber unik untuk kontak">
 <!ENTITY exclusiveAccesskey "u">
 <!ENTITY exclusiveTooltip "Jika dinonaktifkan, opsi ini memungkinkan untuk mengambil kontak di buku alamat standar Thunderbird untuk bintang kuning, untuk nama tampilan email dan untuk pelengkapan otomatis email.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "H">
 
 <!ENTITY birthdayListWarn "Peringatan hanya dicari di dalam buku alamat kontak. Format tanggal ulang tahun ditetapkan di properti buku alamat.">
-<!ENTITY addressBooksGroupboxLabel "Buku Alamat">
+<!ENTITY addressbooksGroupboxLabel "Buku Alamat">
 <!ENTITY calendarsGroupboxLabel "Kalender">
 
 <!ENTITY remindersTabLabel "Pengingat">

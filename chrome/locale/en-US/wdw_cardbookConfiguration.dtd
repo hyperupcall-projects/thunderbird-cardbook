@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "B">
 <!ENTITY useColorTextLabel "Text color">
 <!ENTITY useColorTextAccesskey "T">
+<!ENTITY useColorNothingLabel "Nothing">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "Unique source for contacts">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "If disabled, this option allows to retrieve contacts in Thunderbird standard address books for the yellow stars, for the email display name and the for the email autocompletion.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "D">
 
 <!ENTITY birthdayListWarn "Anniversaries are only searched within CardBook address books. Anniversary date formats are set up in the address book properties.">
-<!ENTITY addressBooksGroupboxLabel "Address Books">
+<!ENTITY addressbooksGroupboxLabel "Address Books">
 <!ENTITY calendarsGroupboxLabel "Calendars">
 
 <!ENTITY remindersTabLabel "Reminders">

@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "g">
 <!ENTITY useColorTextLabel "Tekstfarve">
 <!ENTITY useColorTextAccesskey "e">
+<!ENTITY useColorNothingLabel "Gør ingenting">
+<!ENTITY useColorNothingAccesskey "G">
 <!ENTITY exclusiveLabel "Unik kilde til kontakter">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "Hvis deaktiveret, tillader denne indstilling at hente kontakter i Thunderbirds almindelige adressebøger til de gule stjerner, til e-mailens viste navn, og til autofuldførelsen af e-mail.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "S">
 
 <!ENTITY birthdayListWarn "Mærkedage bliver kun søgt i CardBook-adressebøger. Datoformater for mærkedage, indstilles i adressebogens egenskaber.">
-<!ENTITY addressBooksGroupboxLabel "Adressebøger">
+<!ENTITY addressbooksGroupboxLabel "Adressebøger">
 <!ENTITY calendarsGroupboxLabel "Kalendre">
 
 <!ENTITY remindersTabLabel "Påmindelser">

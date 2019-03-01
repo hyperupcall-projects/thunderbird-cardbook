@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "H">
 <!ENTITY useColorTextLabel "Szövegszín">
 <!ENTITY useColorTextAccesskey "S">
+<!ENTITY useColorNothingLabel "Ne tegyen semmit">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "Névjegyzék egyedi forrása">
 <!ENTITY exclusiveAccesskey "f">
 <!ENTITY exclusiveTooltip "Ha le van tiltva, ez az opció lehetővé teszi, hogy letölteni kapcsolatok Thunderbird szabvány címjegyzékek a sárga csillag, az üzenet megjelenítési nevét és az e-mail automatikus kiegészítésre.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "T">
 
 <!ENTITY birthdayListWarn "Az évfordulókat csak a névjegyzék kiegészítő program névjegytárában keresi. Az évfordulók dátumformátumait a névjegytár beállításai tartalmazzák.">
-<!ENTITY addressBooksGroupboxLabel "Minden mappa">
+<!ENTITY addressbooksGroupboxLabel "Minden mappa">
 <!ENTITY calendarsGroupboxLabel "Naptár">
 
 <!ENTITY remindersTabLabel "Emlékeztetők">

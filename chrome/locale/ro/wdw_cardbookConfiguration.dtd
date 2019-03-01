@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "f">
 <!ENTITY useColorTextLabel "Text">
 <!ENTITY useColorTextAccesskey "t">
+<!ENTITY useColorNothingLabel "Nimic">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "Sursă unică pentru contacte">
 <!ENTITY exclusiveAccesskey "u">
 <!ENTITY exclusiveTooltip "Dacă este dezactivată, această opțiune permite preluarea contactelor în agenda standard Thunderbird pentru stelele galbene, pentru afișarea numelui afisat al email-ului și pentru completarea automată a adresei de email.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "g">
 
 <!ENTITY birthdayListWarn "Aniversările sunt căutate doar în agendele CardBook. Formatele pentru datele aniversare sunt configurate în proprietățile agendei.">
-<!ENTITY addressBooksGroupboxLabel "Agende">
+<!ENTITY addressbooksGroupboxLabel "Agende">
 <!ENTITY calendarsGroupboxLabel "Calendare">
 
 <!ENTITY remindersTabLabel "Mementouri">

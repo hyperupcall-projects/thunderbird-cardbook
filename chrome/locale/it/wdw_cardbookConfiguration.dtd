@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "s">
 <!ENTITY useColorTextLabel "Colore testo">
 <!ENTITY useColorTextAccesskey "t">
+<!ENTITY useColorNothingLabel "Niente">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "CardBook come fonte unica dei contatti">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "Se disabilitata, questa opzione permette di recuperare i contatti nelle rubriche standard di Thunderbird per le stelline gialle, il nome mostrato nell'email e l'autocompletamento dell'email.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "E">
 
 <!ENTITY birthdayListWarn "È possibile effettuare una ricerca per compleanno solo nelle rubriche di CardBook. I formati delle date di compleanno sono organizzati nelle proprietà delle rubriche.">
-<!ENTITY addressBooksGroupboxLabel "Rubriche">
+<!ENTITY addressbooksGroupboxLabel "Rubriche">
 <!ENTITY calendarsGroupboxLabel "Calendari">
 
 <!ENTITY remindersTabLabel "Promemoria">

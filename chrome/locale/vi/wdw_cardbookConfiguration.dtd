@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "n">
 <!ENTITY useColorTextLabel "Văn bản màu">
 <!ENTITY useColorTextAccesskey "V">
+<!ENTITY useColorNothingLabel "Không">
+<!ENTITY useColorNothingAccesskey "K">
 <!ENTITY exclusiveLabel "Nguồn duy nhất cho địa chỉ liên hệ">
 <!ENTITY exclusiveAccesskey "d">
 <!ENTITY exclusiveTooltip "Nếu bị vô hiệu hóa, tùy chọn này cho phép lấy địa chỉ liên lạc trong sổ địa chỉ chuẩn Thunderbird cho các ngôi sao màu vàng, cho tên hiển thị email và cho tự động hoàn thành email.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "X">
 
 <!ENTITY birthdayListWarn "Các ngày kỷ niệm chỉ được tìm kiếm trong sổ địa chỉ của Danh bạ. Định dạng ngày kỷ niệm được thiết lập trong thuộc tính của sổ địa chỉ.">
-<!ENTITY addressBooksGroupboxLabel "Sổ Địa Chỉ">
+<!ENTITY addressbooksGroupboxLabel "Sổ Địa Chỉ">
 <!ENTITY calendarsGroupboxLabel "Lịch">
 
 <!ENTITY remindersTabLabel "Nhắc nhở">

@@ -1037,7 +1037,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			if (document.getElementById('tel_' + wdw_cardbook.currentIndex + '_valueBox').getAttribute('link') == "true") {
 				var telProtocolLine = cardbookPreferences.getStringPref("extensions.cardbook.tels.0");
 				var telProtocolLineArray = telProtocolLine.split(':');
-				var telProtocol = telProtocolLineArray[2];
+				if (telProtocolLineArray[2]) {
+					var telProtocol = telProtocolLineArray[2];
+				} else {
+					var telProtocol = "callto";
+				}
 				var myValue = cardbookUtils.formatTelForOpenning(wdw_cardbook.currentValue);
 				if (telProtocol != "url") {
 					var myResult = telProtocol + ":" + myValue;
@@ -2088,9 +2092,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			for (var prop in document.styleSheets) {
 				var styleSheet = document.styleSheets[prop];
 				if (styleSheet.href == "chrome://cardbook/skin/cardbookTreeChildrens.css") {
-					if (!(cardbookRepository.cardbookDynamicCssRules[styleSheet.href])) {
-						cardbookRepository.cardbookDynamicCssRules[styleSheet.href] = [];
-					}
 					cardbookRepository.deleteCssAllRules(styleSheet);
 					var createSearchRules = cardbookRepository.isthereSearchRulesToCreate();
 					for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {

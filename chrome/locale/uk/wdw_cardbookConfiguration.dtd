@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "ф">
 <!ENTITY useColorTextLabel "Колір тексту">
 <!ENTITY useColorTextAccesskey "т">
+<!ENTITY useColorNothingLabel "нічого">
+<!ENTITY useColorNothingAccesskey "н">
 <!ENTITY exclusiveLabel "Унікальне джерело для контактів">
 <!ENTITY exclusiveAccesskey "У">
 <!ENTITY exclusiveTooltip "Якщо цей параметр вимкнено, цей параметр дає змогу завантажувати контакти в стандартні адресні книги Thunderbird для жовтих зірок, для відображення імені електронної пошти та автоматичного завершення електронної пошти.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "В">
 
 <!ENTITY birthdayListWarn "Ювілеї проводяться лише в адресній книзі  Контакти. Формат дати річниці встановлюється в властивості адресної книги.">
-<!ENTITY addressBooksGroupboxLabel "Адресні книги">
+<!ENTITY addressbooksGroupboxLabel "Адресні книги">
 <!ENTITY calendarsGroupboxLabel "Календарі">
 
 <!ENTITY remindersTabLabel "Сповіщення">

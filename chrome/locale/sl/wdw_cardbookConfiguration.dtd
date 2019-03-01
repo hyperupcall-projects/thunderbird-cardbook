@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "o">
 <!ENTITY useColorTextLabel "Barva besedila">
 <!ENTITY useColorTextAccesskey "b">
+<!ENTITY useColorNothingLabel "Nič">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "Edinstven vir za stike">
 <!ENTITY exclusiveAccesskey "E">
 <!ENTITY exclusiveTooltip "Če je omogočena, ta možnost omogoča pridobivanje stikov iz Thunderbirdovih imenikov za rumene zvezdice, prikazano ime in samodokončevanje e-pošte.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "b">
 
 <!ENTITY birthdayListWarn "Obletnice se išče samo v imenikih CardBook. Oblike datuma obletnic so nastavljene v lastnostih imenika.">
-<!ENTITY addressBooksGroupboxLabel "Imeniki">
+<!ENTITY addressbooksGroupboxLabel "Imeniki">
 <!ENTITY calendarsGroupboxLabel "Koledarji">
 
 <!ENTITY remindersTabLabel "Opomniki">

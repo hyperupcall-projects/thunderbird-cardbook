@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "i">
 <!ENTITY useColorTextLabel "Barvu textu">
 <!ENTITY useColorTextAccesskey "t">
+<!ENTITY useColorNothingLabel "Nedělejte nic">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "Unikátní zdroj pro kontakty">
 <!ENTITY exclusiveAccesskey "z">
 <!ENTITY exclusiveTooltip "Pokud je zakázáno, tato možnost dovolí Thunderbirdu získat údaje pro žluté hvězdy, zobrazované jméno e-mailů a dokončování z standardního adresáře.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "S">
 
 <!ENTITY birthdayListWarn "Narozeniny jsou hledány pouze v adresářích CardBooku. Formáty data narozenin se nastavují ve vlastnostech adresáře.">
-<!ENTITY addressBooksGroupboxLabel "Adresáře">
+<!ENTITY addressbooksGroupboxLabel "Adresáře">
 <!ENTITY calendarsGroupboxLabel "Kalendáře">
 
 <!ENTITY remindersTabLabel "Připomínky">

@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "B">
 <!ENTITY useColorTextLabel "Textfärg">
 <!ENTITY useColorTextAccesskey "x">
+<!ENTITY useColorNothingLabel "Ingenting">
+<!ENTITY useColorNothingAccesskey "I">
 <!ENTITY exclusiveLabel "Unik källa för kontakter">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "Om den här är inaktiverad, så hämtas kontakter från Thunderbird standard adressböcker för de gula stjärnorna, visningsnamn och autoifyllnad av mejladresser">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "T">
 
 <!ENTITY birthdayListWarn "Årsdagen söks endast i Kontakter adressböcker. Årsdagformat upprättas i adressbokens egenskaper.">
-<!ENTITY addressBooksGroupboxLabel "Adressböcker">
+<!ENTITY addressbooksGroupboxLabel "Adressböcker">
 <!ENTITY calendarsGroupboxLabel "Kalendrar">
 
 <!ENTITY remindersTabLabel "Påminnelser">

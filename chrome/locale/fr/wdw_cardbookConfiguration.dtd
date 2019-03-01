@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "f">
 <!ENTITY useColorTextLabel "La couleur du texte">
 <!ENTITY useColorTextAccesskey "x">
+<!ENTITY useColorNothingLabel "Rien">
+<!ENTITY useColorNothingAccesskey "R">
 <!ENTITY exclusiveLabel "CardBook, unique source pour les contacts">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "Si décochée, cette option permet la recherche des contacts dans les carnets d'adresses standards de Thunderbird pour les étoiles jaunes, pour le nom affiché des emails et la suggestion d'emails.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "S">
 
 <!ENTITY birthdayListWarn "Les anniversaires sont uniquement recherchés dans les carnets d'adresses de CardBook. Le format de la date est définie dans les propriétés du carnet d'adresses.">
-<!ENTITY addressBooksGroupboxLabel "Carnets d'adresses">
+<!ENTITY addressbooksGroupboxLabel "Carnets d'adresses">
 <!ENTITY calendarsGroupboxLabel "Calendriers">
 
 <!ENTITY remindersTabLabel "Rappels">

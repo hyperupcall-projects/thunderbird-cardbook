@@ -110,6 +110,7 @@
 				<radiogroup id="useColorRadiogroup" orient="horizontal" preference="extensions.cardbook.useColor" class="indent">
 					<radio value="background" label="&useColorBackgroundLabel;" accesskey="&useColorBackgroundAccesskey;"/>
 					<radio value="text" label="&useColorTextLabel;" accesskey="&useColorTextAccesskey;"/>
+					<radio value="nothing" label="&useColorNothingLabel;" accesskey="&useColorNothingAccesskey;"/>
 				</radiogroup>
 			</vbox>
 		</groupbox>
@@ -693,11 +694,23 @@
 			<separator class="thin"/>
 			<description flex="1">&discoveryWarn;</description>
 			<separator class="thin"/>
-			<groupbox id="discoveryAccountsNameListGoupbox">
+			<groupbox>
 				<caption>
-					<checkbox id="discoveryAccountsNameListCheckbox" oncommand="wdw_cardbookConfiguration.changeDiscoveryAccountsPref(this.id);" label="&discoveryAccountsGroupboxLabel;"/>
+					<checkbox id="discoveryAccountsCheckbox" oncommand="wdw_cardbookConfiguration.changedDiscoveryMainCheckbox();" label="&discoveryAccountsGroupboxLabel;"/>
 				</caption>
-				<listbox rows="4" id="discoveryAccountsNameListListbox"/>
+				<vbox flex="1">
+					<hbox flex="1">
+						<tree id="discoveryAccountsTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" rows="4" seltype="single" enableColumnDrag="false" editable="true" sortDirection="ascending" sortResource="discoveryAccountsName"
+							onkeyup="wdw_cardbookConfiguration.discoveryAccountsKeyup(event);">
+							<treecols id="discoveryAccountsTreeCols">
+								<treecol id="discoveryAccountsSelect" type="checkbox" editable="true" width="17" persist="width ordinal hidden" hideheader="true"/>
+								<splitter class="tree-splitter"/>
+								<treecol id="discoveryAccountsName" flex="1" persist="width ordinal hidden" style="text-align:left" hideheader="true"/>
+							</treecols>
+							<treechildren id="discoveryAccountsTreeChildren"/>
+						</tree>
+					</hbox>
+				</vbox>
 			</groupbox>
 		</groupbox>
 
@@ -828,18 +841,42 @@
 			<description flex="1">&birthdayListWarn;</description>
 		</hbox>
 		<separator class="thin"/>
-		<groupbox id="addressBooksNameListGoupbox">
+		<groupbox>
 			<caption>
-				<checkbox id="addressBooksNameListCheckbox" oncommand="wdw_cardbookConfiguration.changeAddressBooksPref(this.id);" label="&addressBooksGroupboxLabel;"/>
+				<checkbox id="addressbooksCheckbox" oncommand="wdw_cardbookConfiguration.changedAddressbooksMainCheckbox();" label="&addressbooksGroupboxLabel;"/>
 			</caption>
-			<listbox rows="4" id="addressBooksNameListListbox"/>
+			<vbox flex="1">
+				<hbox flex="1">
+					<tree id="addressbooksTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" rows="4" seltype="single" enableColumnDrag="false" editable="true" sortDirection="ascending" sortResource="addressbooksName"
+						onkeyup="wdw_cardbookConfiguration.addressbooksKeyup(event);">
+						<treecols id="addressbooksTreeCols">
+							<treecol id="addressbooksSelect" type="checkbox" editable="true" width="17" persist="width ordinal hidden" hideheader="true"/>
+							<splitter class="tree-splitter"/>
+							<treecol id="addressbooksName" flex="1" persist="width ordinal hidden" style="text-align:left" hideheader="true"/>
+						</treecols>
+						<treechildren id="addressbooksTreeChildren"/>
+					</tree>
+				</hbox>
+			</vbox>
 		</groupbox>
 		<separator class="thin"/>
 		<groupbox id="calendarsGoupbox">
 			<caption>
-				<checkbox id="calendarsCheckbox" oncommand="wdw_cardbookConfiguration.changeCalendarsPref();" label="&calendarsGroupboxLabel;"/>
+				<checkbox id="calendarsCheckbox" oncommand="wdw_cardbookConfiguration.changedCalendarsMainCheckbox();" label="&calendarsGroupboxLabel;"/>
 			</caption>
-			<listbox rows="4" id="calendarsListbox"/>
+			<vbox flex="1">
+				<hbox flex="1">
+					<tree id="calendarsTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" rows="4" seltype="single" enableColumnDrag="false" editable="true" sortDirection="ascending" sortResource="calendarsName"
+						onkeyup="wdw_cardbookConfiguration.calendarsKeyup(event);">
+						<treecols id="calendarsTreeCols">
+							<treecol id="calendarsSelect" type="checkbox" editable="true" width="17" persist="width ordinal hidden" hideheader="true"/>
+							<splitter class="tree-splitter"/>
+							<treecol id="calendarsName" flex="1" persist="width ordinal hidden" style="text-align:left" hideheader="true"/>
+						</treecols>
+						<treechildren id="calendarsTreeChildren"/>
+					</tree>
+				</hbox>
+			</vbox>
 		</groupbox>
 	</prefpane>
 

@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "A">
 <!ENTITY useColorTextLabel "Tekstkleur">
 <!ENTITY useColorTextAccesskey "T">
+<!ENTITY useColorNothingLabel "Niets">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "CardBook als enige bron voor contactpersonen">
 <!ENTITY exclusiveAccesskey "e">
 <!ENTITY exclusiveTooltip "Als deze optie ingeschakeld is, dan wordt bij het typen uitsluitend naar email adressen in CardBook gezocht; als de optie uit staat, dan wordt ook in de Thunderbird-boeken gezocht.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "V">
 
 <!ENTITY birthdayListWarn "Let op: geboortedata worden uitsluitend in CardBook adresboeken gezocht. Datumformaten zijn instelbaar per adresboek.">
-<!ENTITY addressBooksGroupboxLabel "Adresboeken">
+<!ENTITY addressbooksGroupboxLabel "Adresboeken">
 <!ENTITY calendarsGroupboxLabel "Agenda's">
 
 <!ENTITY remindersTabLabel "Verjaardagsherinneringen">

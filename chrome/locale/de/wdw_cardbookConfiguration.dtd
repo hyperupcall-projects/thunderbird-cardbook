@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "g">
 <!ENTITY useColorTextLabel "Textfarbe">
 <!ENTITY useColorTextAccesskey "T">
+<!ENTITY useColorNothingLabel "Nichts">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "Einzige Quelle für Kontakte">
 <!ENTITY exclusiveAccesskey "E">
 <!ENTITY exclusiveTooltip "Falls deaktiviert, ermöglicht diese Einstellung die Zuordnung von Kontakten aus den Standardadressbüchern von Thunderbird für die Gelben Sterne, die Anzeigenamen und die Autovervollständigung.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "L">
 
 <!ENTITY birthdayListWarn "Geburtstage werden nur in Adressbüchern von CardBook gesucht. Das Format für Geburtstage wird unter den Eigenschaften des Adressbuchs festgelegt.">
-<!ENTITY addressBooksGroupboxLabel "Adressbücher">
+<!ENTITY addressbooksGroupboxLabel "Adressbücher">
 <!ENTITY calendarsGroupboxLabel "Kalender">
 
 <!ENTITY remindersTabLabel "Erinnerungen">

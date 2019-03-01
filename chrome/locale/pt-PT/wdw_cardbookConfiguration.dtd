@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "f">
 <!ENTITY useColorTextLabel "Cor do texto">
 <!ENTITY useColorTextAccesskey "T">
+<!ENTITY useColorNothingLabel "Nada">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "CardBook como fonte unica de contactos">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "Se não seleccionado, a opção pertmite que sejam utilizados contactos das agendas do próprio Thunderbird.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "g">
 
 <!ENTITY birthdayListWarn "Os aniversários são procurados dentro das agendas no CardBook. O formato das datas de aniversários é configurado nas propriedades da agenda.">
-<!ENTITY addressBooksGroupboxLabel "Agendas">
+<!ENTITY addressbooksGroupboxLabel "Agendas">
 <!ENTITY calendarsGroupboxLabel "Calendarios">
 
 <!ENTITY remindersTabLabel "Lembrete">

@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "B">
 <!ENTITY useColorTextLabel "テキストの色">
 <!ENTITY useColorTextAccesskey "T">
+<!ENTITY useColorNothingLabel "何も">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "連絡先のソースをCardBookに限定する">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "このオプションを無効にすると、星マークの検出、メールアドレスからの表示名の検出、およびメールアドレスの自動補完において、Thunderbird標準のアドレス帳の連絡先も使われるようになります。">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "D">
 
 <!ENTITY birthdayListWarn "記念日はCardBookのアドレス帳内でのみ検索されます。記念日の日付形式はアドレス帳のプロパティで設定されます。">
-<!ENTITY addressBooksGroupboxLabel "アドレス帳">
+<!ENTITY addressbooksGroupboxLabel "アドレス帳">
 <!ENTITY calendarsGroupboxLabel "カレンダー">
 
 <!ENTITY remindersTabLabel "リマインダー">

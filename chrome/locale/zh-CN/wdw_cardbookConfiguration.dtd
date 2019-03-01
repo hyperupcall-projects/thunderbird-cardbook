@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "B">
 <!ENTITY useColorTextLabel "文本颜色">
 <!ENTITY useColorTextAccesskey "T">
+<!ENTITY useColorNothingLabel "什么也不做">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "联系人的唯一来源">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "如果禁用，该选项允许检索 Thunderbird 的标准通讯录联系人为黄色星标，用于电子邮件显示名称和电子邮件自动补全">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "D">
 
 <!ENTITY birthdayListWarn "周年纪念日仅在 CardBook 通讯录中搜索周年纪念日期格式在通讯录属性中设置">
-<!ENTITY addressBooksGroupboxLabel "通讯录">
+<!ENTITY addressbooksGroupboxLabel "通讯录">
 <!ENTITY calendarsGroupboxLabel "日历">
 
 <!ENTITY remindersTabLabel "提醒">

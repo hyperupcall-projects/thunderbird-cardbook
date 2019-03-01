@@ -21,6 +21,9 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		allRestrictions: [],
 		allEmailsCollections: [],
 		allVCards: [],
+		allDiscoveryAccounts: [],
+		allAddressbooks: [],
+		allCalendars: [],
 		preferEmailPrefOld: false,
 		encryptionPrefOld: false,
 		autocompleteRestrictSearchFields: "",
@@ -122,6 +125,15 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				case "orgRank":
 					columnArray=1;
 					break;
+				case "discoveryAccountsName":
+					columnArray=1;
+					break;
+				case "addressbooksName":
+					columnArray=1;
+					break;
+				case "calendarsName":
+					columnArray=1;
+					break;
 			}
 			if (aTreeName == "accountsVCardsTree") {
 				var myData = wdw_cardbookConfiguration.allVCards;
@@ -141,6 +153,12 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				var myData = wdw_cardbookConfiguration.allCustomFields[document.getElementById('customFieldsCategoryRadiogroup').selectedItem.value];
 			} else if (aTreeName == "orgTree") {
 				var myData = wdw_cardbookConfiguration.allOrg;
+			} else if (aTreeName == "discoveryAccountsTree") {
+				var myData = wdw_cardbookConfiguration.allDiscoveryAccounts;
+			} else if (aTreeName == "addressbooksTree") {
+				var myData = wdw_cardbookConfiguration.allAddressbooks;
+			} else if (aTreeName == "calendarsTree") {
+				var myData = wdw_cardbookConfiguration.allCalendars;
 			}
 			
 			if (myData && myData.length) {
@@ -165,6 +183,12 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 				wdw_cardbookConfiguration.displayCustomFields();
 			} else if (aTreeName == "orgTree") {
 				wdw_cardbookConfiguration.displayOrg();
+			} else if (aTreeName == "discoveryAccountsTree") {
+				wdw_cardbookConfiguration.displayDiscoveryAccounts();
+			} else if (aTreeName == "addressbooksTree") {
+				wdw_cardbookConfiguration.displayAddressbooks();
+			} else if (aTreeName == "calendarsTree") {
+				wdw_cardbookConfiguration.displayCalendars();
 			}
 			
 			//set the appropriate attributes to show to indicator
@@ -406,7 +430,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		LightningInstallation: function (aValue) {
 			document.getElementById('calendarsGoupbox').disabled = aValue;
 			document.getElementById('calendarsCheckbox').disabled = aValue;
-			document.getElementById('calendarsListbox').disabled = aValue;
+			document.getElementById('calendarsTree').disabled = aValue;
 			document.getElementById('numberOfDaysForWritingLabel').disabled = aValue;
 			document.getElementById('numberOfDaysForWritingTextBox').disabled = aValue;
 			document.getElementById('syncWithLightningOnStartupCheckBox').disabled = aValue;
@@ -431,237 +455,352 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			document.getElementById('calendarEntryCategoriesTextBox').disabled = aValue;
 		},
 
-		changeDiscoveryAccountsPref: function (aCheckboxName) {
-			var aCheckBox = document.getElementById(aCheckboxName);
-			var aListBox = document.getElementById(aCheckboxName.replace('Checkbox', 'Listbox'));
-			var discoveryAccountsNameList = [];
+		loadDiscoveryAccounts: function () {
+			var myPref = cardbookPreferences.getStringPref("extensions.cardbook.discoveryAccountsNameList");
 
-			for (var i=0; i<aListBox.itemCount; i++) {
-				var aItem = aListBox.getItemAtIndex(i);
-				aItem.setAttribute('checked', aCheckBox.checked);
-				if (aCheckBox.checked) {
-					discoveryAccountsNameList.push(aItem.getAttribute('value'));
-				}
-			}
-
-			var aPref = document.getElementById('extensions.cardbook.' + aCheckboxName.replace('Checkbox', ''));
-			aPref.value = discoveryAccountsNameList.join(',');
-		},
-
-		changeDiscoveryAccountPref: function (aCheckboxName) {
-			var aCheckBox = document.getElementById(aCheckboxName);
-			var aListBox = document.getElementById(aCheckboxName.replace('Checkbox', 'Listbox'));
-			var discoveryAccountsNameList = [];
-			var totalChecked = 0;
-
-			for (var i=0; i<aListBox.itemCount; i++) {
-				var aItem = aListBox.getItemAtIndex(i);
-				var aItemChecked = aItem.getAttribute('checked');
-				aItemChecked = typeof aItemChecked == "boolean" ? aItemChecked : (aItemChecked == 'true' ? true : false);
-				if (aItemChecked) {
-					totalChecked++;
-					discoveryAccountsNameList.push(aItem.getAttribute('value'));
-				}
-			}
-			
-			if (totalChecked === aListBox.itemCount && totalChecked != 0) {
-				aCheckBox.checked = true;
-			} else {
-				aCheckBox.checked = false;
-			}
-
-			var aPref = document.getElementById('extensions.cardbook.' + aCheckboxName.replace('Checkbox', ''));
-			aPref.value = discoveryAccountsNameList.join(',');
-		},
-		
-		loadDiscoveryAccounts: function (aType) {
-			var aCheckBox = document.getElementById(aType + 'Checkbox');
-			var aListBox = document.getElementById(aType + 'Listbox');
-			var aPref = document.getElementById('extensions.cardbook.' + aType);
-
-			var sortedDiscoveryAccounts = [];
-			sortedDiscoveryAccounts = cardbookDiscovery.getAllURLsToDiscover();
+			var tmpArray = cardbookDiscovery.getAllURLsToDiscover();
+			wdw_cardbookConfiguration.allDiscoveryAccounts = [];
 
 			var totalChecked = 0;
-			for (var i = 0; i < sortedDiscoveryAccounts.length; i++) {
-				var aItem = aListBox.appendItem(sortedDiscoveryAccounts[i][0], sortedDiscoveryAccounts[i][1]);
-				aItem.setAttribute('id', aCheckBox.id + '_' + i);
-				aItem.setAttribute('type', 'checkbox');
-				if ( (aPref.value.includes(sortedDiscoveryAccounts[i][1])) || (aPref.value === "allAddressBooks") ) {
+			for (var i = 0; i < tmpArray.length; i++) {
+				if (myPref.includes(tmpArray[i][1])) {
+					wdw_cardbookConfiguration.allDiscoveryAccounts.push([true, tmpArray[i][0], tmpArray[i][1]]);
 					totalChecked++;
-					aItem.setAttribute('checked', true);
 				} else {
-					aItem.setAttribute('checked', false);
-				}
-				aItem.addEventListener("command", function(event) {
-						var myCheckBoxIdArray = this.id.split('_');
-						wdw_cardbookConfiguration.changeDiscoveryAccountPref(myCheckBoxIdArray[0]);
-					}, false);
-			}
-			if (totalChecked === aListBox.itemCount && totalChecked != 0) {
-				aCheckBox.checked = true;
-			} else {
-				aCheckBox.checked = false;
-			}
-		},
-
-		changeAddressBooksPref: function (aCheckboxName) {
-			var aCheckBox = document.getElementById(aCheckboxName);
-			var aListBox = document.getElementById(aCheckboxName.replace('Checkbox', 'Listbox'));
-			var addressBooksNameList = [];
-
-			for (var i=0; i<aListBox.itemCount; i++) {
-				var aItem = aListBox.getItemAtIndex(i);
-				aItem.setAttribute('checked', aCheckBox.checked);
-				if (aCheckBox.checked) {
-					addressBooksNameList.push(aItem.getAttribute('value'));
+					wdw_cardbookConfiguration.allDiscoveryAccounts.push([false, tmpArray[i][0], tmpArray[i][1]]);
 				}
 			}
-
-			var aPref = document.getElementById('extensions.cardbook.' + aCheckboxName.replace('Checkbox', ''));
-			aPref.value = addressBooksNameList.join(',');
-		},
-
-		changeAddressBookPref: function (aCheckboxName) {
-			var aCheckBox = document.getElementById(aCheckboxName);
-			var aListBox = document.getElementById(aCheckboxName.replace('Checkbox', 'Listbox'));
-			var addressBooksNameList = [];
-			var totalChecked = 0;
-
-			for (var i=0; i<aListBox.itemCount; i++) {
-				var aItem = aListBox.getItemAtIndex(i);
-				var aItemChecked = aItem.getAttribute('checked');
-				aItemChecked = typeof aItemChecked == "boolean" ? aItemChecked : (aItemChecked == 'true' ? true : false);
-				if (aItemChecked) {
-					totalChecked++;
-					addressBooksNameList.push(aItem.getAttribute('value'));
-				}
-			}
-			
-			if (totalChecked === aListBox.itemCount && totalChecked != 0) {
-				aCheckBox.checked = true;
-			} else {
-				aCheckBox.checked = false;
-			}
-
-			var aPref = document.getElementById('extensions.cardbook.' + aCheckboxName.replace('Checkbox', ''));
-			aPref.value = addressBooksNameList.join(',');
+			wdw_cardbookConfiguration.changeDiscoveryMainCheckbox(totalChecked);
 		},
 		
-		loadAddressBooks: function (aType) {
-			var aCheckBox = document.getElementById(aType + 'Checkbox');
-			var aListBox = document.getElementById(aType + 'Listbox');
-			var aPref = document.getElementById('extensions.cardbook.' + aType);
+		displayDiscoveryAccounts: function () {
+			var discoveryAccountsTreeView = {
+				get rowCount() { return wdw_cardbookConfiguration.allDiscoveryAccounts.length; },
+				isContainer: function(idx) { return false },
+				cycleHeader: function(idx) { return false },
+				getCellText: function(idx, column) {
+					if (column.id == "discoveryAccountsSelect") return wdw_cardbookConfiguration.allDiscoveryAccounts[idx][0];
+					else if (column.id == "discoveryAccountsName") return wdw_cardbookConfiguration.allDiscoveryAccounts[idx][1];
+				},
+				getCellValue: function(idx, column) {
+					if (column.id == "discoveryAccountsSelect") return wdw_cardbookConfiguration.allDiscoveryAccounts[idx][0];
+					else if (column.id == "discoveryAccountsName") return true;
+				},
+				setCellValue: function(idx, column) {
+					if (column.id == "discoveryAccountsSelect") {
+						wdw_cardbookConfiguration.allDiscoveryAccounts[idx][0] = !wdw_cardbookConfiguration.allDiscoveryAccounts[idx][0];
+						wdw_cardbookConfiguration.changeDiscoveryCheckbox();
+					}
+				},
+				isEditable: function(idx, column) {
+					if (column.id == "discoveryAccountsSelect") return true;
+					else return false;
+				}
+			}
+			document.getElementById('discoveryAccountsTree').view = discoveryAccountsTreeView;
+		},
+		
+		discoveryAccountsKeyup: function (aEvent) {
+			switch (aEvent.key) {
+				case " ":
+					var myTree = document.getElementById('discoveryAccountsTree');
+					var myIndex = myTree.currentIndex;
+					if (myIndex != -1) {
+						var myFirstRow = myTree.boxObject.getFirstVisibleRow();
+						wdw_cardbookConfiguration.allDiscoveryAccounts[myIndex][0] = !wdw_cardbookConfiguration.allDiscoveryAccounts[myIndex][0];
+						wdw_cardbookConfiguration.sortTrees(null, "discoveryAccountsTree");
+						wdw_cardbookConfiguration.changeDiscoveryCheckbox();
+						myTree.boxObject.scrollToRow(myFirstRow);
+						myTree.view.selection.select(myIndex);
+						aEvent.preventDefault();
+					} else {
+						return;
+					}
+			}
+		},
 
-			var sortedAddressBooks = [];
+		changeDiscoveryCheckbox: function () {
+			var totalChecked = 0;
+			for (var i = 0; i < wdw_cardbookConfiguration.allDiscoveryAccounts.length; i++) {
+				if (wdw_cardbookConfiguration.allDiscoveryAccounts[i][0]) {
+					totalChecked++;
+				}
+			}
+			wdw_cardbookConfiguration.changeDiscoveryMainCheckbox(totalChecked);
+		},
+
+		changeDiscoveryMainCheckbox: function (aTotalChecked) {
+			var myCheckBox = document.getElementById('discoveryAccountsCheckbox');
+			if (aTotalChecked == wdw_cardbookConfiguration.allDiscoveryAccounts.length && aTotalChecked != 0) {
+				myCheckBox.checked = true;
+			} else {
+				myCheckBox.checked = false;
+			}
+		},
+
+		changedDiscoveryMainCheckbox: function () {
+			var myCheckBox = document.getElementById('discoveryAccountsCheckbox');
+			if (myCheckBox.getAttribute('checked') == "true") {
+				var myState = true;
+			} else {
+				var myState = false;
+			}
+			var tmpArray = [];
+			for (var i = 0; i < wdw_cardbookConfiguration.allDiscoveryAccounts.length; i++) {
+				tmpArray.push([myState, wdw_cardbookConfiguration.allDiscoveryAccounts[i][1], wdw_cardbookConfiguration.allDiscoveryAccounts[i][2]]);
+			}
+
+			wdw_cardbookConfiguration.allDiscoveryAccounts = JSON.parse(JSON.stringify(tmpArray));
+			wdw_cardbookConfiguration.sortTrees(null, "discoveryAccountsTree");
+		},
+		
+		validateDiscoveryAccounts: function () {
+			var tmpArray = [];
+			for (var i = 0; i < wdw_cardbookConfiguration.allDiscoveryAccounts.length; i++) {
+				if (wdw_cardbookConfiguration.allDiscoveryAccounts[i][0]) {
+					tmpArray.push(wdw_cardbookConfiguration.allDiscoveryAccounts[i][2]);
+				}
+			}
+			cardbookPreferences.setStringPref("extensions.cardbook.discoveryAccountsNameList", tmpArray.join(','));
+		},
+
+		loadAddressbooks: function () {
+			var myPref = cardbookPreferences.getStringPref("extensions.cardbook.addressBooksNameList");
+
+			var tmpArray = [];
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
 				if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] !== "SEARCH") {
-					sortedAddressBooks.push([cardbookRepository.cardbookAccounts[i][0], cardbookRepository.cardbookAccounts[i][4]]);
+					tmpArray.push([cardbookRepository.cardbookAccounts[i][0], cardbookRepository.cardbookAccounts[i][4]]);
 				}
 			}
-			sortedAddressBooks = cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
+			tmpArray = cardbookUtils.sortMultipleArrayByString(tmpArray,0,1);
+			wdw_cardbookConfiguration.allAddressbooks = [];
 
 			var totalChecked = 0;
-			for (var i = 0; i < sortedAddressBooks.length; i++) {
-				var aItem = aListBox.appendItem(sortedAddressBooks[i][0], sortedAddressBooks[i][1]);
-				aItem.setAttribute('id', aCheckBox.id + '_' + i);
-				aItem.setAttribute('type', 'checkbox');
-				if ( (aPref.value.includes(sortedAddressBooks[i][1])) || (aPref.value === "allAddressBooks") ) {
+			for (var i = 0; i < tmpArray.length; i++) {
+				if ( (myPref.includes(tmpArray[i][1])) || (myPref == "allAddressBooks") ) {
+					wdw_cardbookConfiguration.allAddressbooks.push([true, tmpArray[i][0], tmpArray[i][1]]);
 					totalChecked++;
-					aItem.setAttribute('checked', true);
 				} else {
-					aItem.setAttribute('checked', false);
+					wdw_cardbookConfiguration.allAddressbooks.push([false, tmpArray[i][0], tmpArray[i][1]]);
 				}
-				aItem.addEventListener("command", function(event) {
-						var myCheckBoxIdArray = this.id.split('_');
-						wdw_cardbookConfiguration.changeAddressBookPref(myCheckBoxIdArray[0]);
-					}, false);
 			}
-			if (totalChecked === aListBox.itemCount && totalChecked != 0) {
-				aCheckBox.checked = true;
-			} else {
-				aCheckBox.checked = false;
+			wdw_cardbookConfiguration.changeAddressbooksMainCheckbox(totalChecked);
+		},
+		
+		displayAddressbooks: function () {
+			var addressbooksTreeView = {
+				get rowCount() { return wdw_cardbookConfiguration.allAddressbooks.length; },
+				isContainer: function(idx) { return false },
+				cycleHeader: function(idx) { return false },
+				getCellText: function(idx, column) {
+					if (column.id == "addressbooksSelect") return wdw_cardbookConfiguration.allAddressbooks[idx][0];
+					else if (column.id == "addressbooksName") return wdw_cardbookConfiguration.allAddressbooks[idx][1];
+				},
+				getCellValue: function(idx, column) {
+					if (column.id == "addressbooksSelect") return wdw_cardbookConfiguration.allAddressbooks[idx][0];
+					else if (column.id == "addressbooksName") return true;
+				},
+				setCellValue: function(idx, column) {
+					if (column.id == "addressbooksSelect") {
+						wdw_cardbookConfiguration.allAddressbooks[idx][0] = !wdw_cardbookConfiguration.allAddressbooks[idx][0];
+						wdw_cardbookConfiguration.changeAddressbooksCheckbox();
+					}
+				},
+				isEditable: function(idx, column) {
+					if (column.id == "addressbooksSelect") return true;
+					else return false;
+				}
+			}
+			document.getElementById('addressbooksTree').view = addressbooksTreeView;
+		},
+		
+		addressbooksKeyup: function (aEvent) {
+			switch (aEvent.key) {
+				case " ":
+					var myTree = document.getElementById('addressbooksTree');
+					var myIndex = myTree.currentIndex;
+					if (myIndex != -1) {
+						var myFirstRow = myTree.boxObject.getFirstVisibleRow();
+						wdw_cardbookConfiguration.allAddressbooks[myIndex][0] = !wdw_cardbookConfiguration.allAddressbooks[myIndex][0];
+						wdw_cardbookConfiguration.sortTrees(null, "addressbooksTree");
+						wdw_cardbookConfiguration.changeAddressbooksCheckbox();
+						myTree.boxObject.scrollToRow(myFirstRow);
+						myTree.view.selection.select(myIndex);
+						aEvent.preventDefault();
+					} else {
+						return;
+					}
 			}
 		},
 
-		changeCalendarsPref: function () {
-			var aCheckBox = document.getElementById('calendarsCheckbox');
-			var aListBox = document.getElementById('calendarsListbox');
-			var calendarsNameList = [];
-			for (var i=0; i<aListBox.itemCount; i++) {
-				var aItem = aListBox.getItemAtIndex(i);
-				aItem.setAttribute('checked', aCheckBox.checked);
-				if (aCheckBox.checked) {
-					calendarsNameList.push(aItem.getAttribute('value'));
-				}
-			}
-			var aPref = document.getElementById('extensions.cardbook.calendarsNameList');
-			aPref.value = calendarsNameList.join(',');
-		},
-
-		changeCalendarPref: function () {
-			var aCheckBox = document.getElementById('calendarsCheckbox');
-			var aListBox = document.getElementById('calendarsListbox');
-			var calendarsNameList = [];
+		changeAddressbooksCheckbox: function () {
 			var totalChecked = 0;
-			for (var i=0; i<aListBox.itemCount; i++) {
-				var aItem = aListBox.getItemAtIndex(i);
-				var aItemChecked = aItem.getAttribute('checked');
-				aItemChecked = typeof aItemChecked == "boolean" ? aItemChecked : (aItemChecked == 'true' ? true : false);
-				if (aItemChecked) {
+			for (var i = 0; i < wdw_cardbookConfiguration.allAddressbooks.length; i++) {
+				if (wdw_cardbookConfiguration.allAddressbooks[i][0]) {
 					totalChecked++;
-					calendarsNameList.push(aItem.getAttribute('value'));
 				}
 			}
-			if (totalChecked === aListBox.itemCount && totalChecked != 0) {
-				aCheckBox.checked = true;
+			wdw_cardbookConfiguration.changeAddressbooksMainCheckbox(totalChecked);
+		},
+
+		changeAddressbooksMainCheckbox: function (aTotalChecked) {
+			var myCheckBox = document.getElementById('addressbooksCheckbox');
+			if (aTotalChecked == wdw_cardbookConfiguration.allAddressbooks.length && aTotalChecked != 0) {
+				myCheckBox.checked = true;
 			} else {
-				aCheckBox.checked = false;
+				myCheckBox.checked = false;
 			}
-			var aPref = document.getElementById('extensions.cardbook.calendarsNameList');
-			aPref.value = calendarsNameList.join(',');
+		},
+
+		changedAddressbooksMainCheckbox: function () {
+			var myCheckBox = document.getElementById('addressbooksCheckbox');
+			if (myCheckBox.getAttribute('checked') == "true") {
+				var myState = true;
+			} else {
+				var myState = false;
+			}
+			var tmpArray = [];
+			for (var i = 0; i < wdw_cardbookConfiguration.allAddressbooks.length; i++) {
+				tmpArray.push([myState, wdw_cardbookConfiguration.allAddressbooks[i][1], wdw_cardbookConfiguration.allAddressbooks[i][2]]);
+			}
+
+			wdw_cardbookConfiguration.allAddressbooks = JSON.parse(JSON.stringify(tmpArray));
+			wdw_cardbookConfiguration.sortTrees(null, "addressbooksTree");
+		},
+		
+		validateAddressbooks: function () {
+			var tmpArray = [];
+			for (var i = 0; i < wdw_cardbookConfiguration.allAddressbooks.length; i++) {
+				if (wdw_cardbookConfiguration.allAddressbooks[i][0]) {
+					tmpArray.push(wdw_cardbookConfiguration.allAddressbooks[i][2]);
+				}
+			}
+			cardbookPreferences.setStringPref("extensions.cardbook.addressBooksNameList", tmpArray.join(','));
 		},
 		
 		loadCalendars: function (addon) {
 			if (addon && addon.isActive) {
-				var aCheckBox = document.getElementById('calendarsCheckbox');
-				var aListBox = document.getElementById('calendarsListbox');
-				var aPref = document.getElementById('extensions.cardbook.calendarsNameList');
-		
-				var sortedCalendars = [];
+				var myPref = cardbookPreferences.getStringPref("extensions.cardbook.calendarsNameList");
+
+				var tmpArray = [];
 				var calendarManager = Components.classes["@mozilla.org/calendar/manager;1"].getService(Components.interfaces.calICalendarManager);
 				var calendars = calendarManager.getCalendars({});
 				for (var prop in calendars) {
 					var cal = calendars[prop];
-					sortedCalendars.push([cal.name, cal.id]);
+					tmpArray.push([cal.name, cal.id]);
 				}
-				sortedCalendars = cardbookUtils.sortMultipleArrayByString(sortedCalendars,0,1);
-		
+				tmpArray = cardbookUtils.sortMultipleArrayByString(tmpArray,0,1);
+				wdw_cardbookConfiguration.allCalendars = [];
+			
 				var totalChecked = 0;
-				for (var i = 0; i < sortedCalendars.length; i++) {
-					var aItem = aListBox.appendItem(sortedCalendars[i][0], sortedCalendars[i][1]);
-					aItem.setAttribute('type', 'checkbox');
-					if (aPref.value.includes(sortedCalendars[i][1])) {
+				for (var i = 0; i < tmpArray.length; i++) {
+					if ( (myPref.includes(tmpArray[i][1])) || (myPref == "allCalendars") ) {
+						wdw_cardbookConfiguration.allCalendars.push([true, tmpArray[i][0], tmpArray[i][1]]);
 						totalChecked++;
-						aItem.setAttribute('checked', true);
 					} else {
-						aItem.setAttribute('checked', false);
+						wdw_cardbookConfiguration.allCalendars.push([false, tmpArray[i][0], tmpArray[i][1]]);
 					}
-					aItem.addEventListener("command", function(event) {
-							wdw_cardbookConfiguration.changeCalendarPref();
-						}, false);
-					}
-				if (totalChecked === aListBox.itemCount && totalChecked != 0) {
-					aCheckBox.checked = true;
-				} else {
-					aCheckBox.checked = false;
 				}
+				wdw_cardbookConfiguration.changeCalendarsMainCheckbox(totalChecked);
 				wdw_cardbookConfiguration.LightningInstallation(false);
 			} else {
 				wdw_cardbookConfiguration.LightningInstallation(true);
 			}
+			wdw_cardbookConfiguration.sortTrees(null, "calendarsTree");
 		},
-	
+		
+		displayCalendars: function () {
+			var calendarsTreeView = {
+				get rowCount() { return wdw_cardbookConfiguration.allCalendars.length; },
+				isContainer: function(idx) { return false },
+				cycleHeader: function(idx) { return false },
+				getCellText: function(idx, column) {
+					if (column.id == "calendarsSelect") return wdw_cardbookConfiguration.allCalendars[idx][0];
+					else if (column.id == "calendarsName") return wdw_cardbookConfiguration.allCalendars[idx][1];
+				},
+				getCellValue: function(idx, column) {
+					if (column.id == "calendarsSelect") return wdw_cardbookConfiguration.allCalendars[idx][0];
+					else if (column.id == "calendarsName") return true;
+				},
+				setCellValue: function(idx, column) {
+					if (column.id == "calendarsSelect") {
+						wdw_cardbookConfiguration.allCalendars[idx][0] = !wdw_cardbookConfiguration.allCalendars[idx][0];
+						wdw_cardbookConfiguration.changeCalendarsCheckbox();
+					}
+				},
+				isEditable: function(idx, column) {
+					if (column.id == "calendarsSelect") return true;
+					else return false;
+				}
+			}
+			document.getElementById('calendarsTree').view = calendarsTreeView;
+		},
+		
+		calendarsKeyup: function (aEvent) {
+			switch (aEvent.key) {
+				case " ":
+					var myTree = document.getElementById('calendarsTree');
+					var myIndex = myTree.currentIndex;
+					if (myIndex != -1) {
+						var myFirstRow = myTree.boxObject.getFirstVisibleRow();
+						wdw_cardbookConfiguration.allCalendars[myIndex][0] = !wdw_cardbookConfiguration.allCalendars[myIndex][0];
+						wdw_cardbookConfiguration.sortTrees(null, "calendarsTree");
+						wdw_cardbookConfiguration.changeCalendarsCheckbox();
+						myTree.boxObject.scrollToRow(myFirstRow);
+						myTree.view.selection.select(myIndex);
+						aEvent.preventDefault();
+					} else {
+						return;
+					}
+			}
+		},
+
+		changeCalendarsCheckbox: function () {
+			var totalChecked = 0;
+			for (var i = 0; i < wdw_cardbookConfiguration.allCalendars.length; i++) {
+				if (wdw_cardbookConfiguration.allCalendars[i][0]) {
+					totalChecked++;
+				}
+			}
+			wdw_cardbookConfiguration.changeCalendarsMainCheckbox(totalChecked);
+		},
+
+		changeCalendarsMainCheckbox: function (aTotalChecked) {
+			var myCheckBox = document.getElementById('calendarsCheckbox');
+			if (aTotalChecked == wdw_cardbookConfiguration.allCalendars.length && aTotalChecked != 0) {
+				myCheckBox.checked = true;
+			} else {
+				myCheckBox.checked = false;
+			}
+		},
+
+		changedCalendarsMainCheckbox: function () {
+			var myCheckBox = document.getElementById('calendarsCheckbox');
+			if (myCheckBox.getAttribute('checked') == "true") {
+				var myState = true;
+			} else {
+				var myState = false;
+			}
+			var tmpArray = [];
+			for (var i = 0; i < wdw_cardbookConfiguration.allCalendars.length; i++) {
+				tmpArray.push([myState, wdw_cardbookConfiguration.allCalendars[i][1], wdw_cardbookConfiguration.allCalendars[i][2]]);
+			}
+
+			wdw_cardbookConfiguration.allCalendars = JSON.parse(JSON.stringify(tmpArray));
+			wdw_cardbookConfiguration.sortTrees(null, "calendarsTree");
+		},
+		
+		validateCalendars: function () {
+			var tmpArray = [];
+			for (var i = 0; i < wdw_cardbookConfiguration.allCalendars.length; i++) {
+				if (wdw_cardbookConfiguration.allCalendars[i][0]) {
+					tmpArray.push(wdw_cardbookConfiguration.allCalendars[i][2]);
+				}
+			}
+			cardbookPreferences.setStringPref("extensions.cardbook.calendarsNameList", tmpArray.join(','));
+		},
+
 		resetCalendarEntryTitle: function () {
 			document.getElementById('calendarEntryTitleTextBox').value = cardbookRepository.strBundle.GetStringFromName("eventEntryTitleMessage");
 		},
@@ -1951,14 +2090,17 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			// who use this ?
 			// wdw_cardbookConfiguration.loadPref();
 			wdw_cardbookConfiguration.loadOrg();
-			wdw_cardbookConfiguration.displayOrg();
+			wdw_cardbookConfiguration.sortTrees(null, "orgTree");
 			// who use this ?
 			// wdw_cardbookConfiguration.loadPreferenceValue();
 			wdw_cardbookConfiguration.loadCountries();
 			wdw_cardbookConfiguration.loadDateDisplayedFormat();
-			wdw_cardbookConfiguration.loadDiscoveryAccounts("discoveryAccountsNameList");
+			wdw_cardbookConfiguration.loadDiscoveryAccounts();
+			wdw_cardbookConfiguration.sortTrees(null, "discoveryAccountsTree");
+			wdw_cardbookConfiguration.loadAddressbooks();
+			wdw_cardbookConfiguration.sortTrees(null, "addressbooksTree");
+			AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, wdw_cardbookConfiguration.loadCalendars);
 			wdw_cardbookConfiguration.loadInitialSyncDelay();
-			wdw_cardbookConfiguration.loadAddressBooks("addressBooksNameList");
 			wdw_cardbookConfiguration.loadVCards();
 			wdw_cardbookConfiguration.sortTrees(null, "accountsVCardsTree");
 			wdw_cardbookConfiguration.loadRestrictions();
@@ -1970,7 +2112,6 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			wdw_cardbookConfiguration.loadPrefEmailPref();
 			wdw_cardbookConfiguration.loadEncryptionPref();
 			wdw_cardbookConfiguration.loadAdrFormula();
-			AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, wdw_cardbookConfiguration.loadCalendars);
 			wdw_cardbookConfiguration.remindViaPopup();
 			wdw_cardbookConfiguration.cardbookAutoComplete();
 			wdw_cardbookConfiguration.loadAutocompleteRestrictSearchFields();
@@ -1991,6 +2132,9 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			wdw_cardbookConfiguration.saveURLPhonesPassword();
 			wdw_cardbookConfiguration.validateEventEntryTitle();
 			wdw_cardbookConfiguration.validateAdrFormula();
+			wdw_cardbookConfiguration.validateDiscoveryAccounts();
+			wdw_cardbookConfiguration.validateAddressbooks();
+			wdw_cardbookConfiguration.validateCalendars();
 			wdw_cardbookConfiguration.validateAutocompleteRestrictSearchFields();
 			wdw_cardbookConfiguration.validateDisplaySettings();
 			if (!(wdw_cardbookConfiguration.validateCustomValues())) {

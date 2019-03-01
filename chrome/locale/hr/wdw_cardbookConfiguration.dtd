@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "B">
 <!ENTITY useColorTextLabel "Boja teksta">
 <!ENTITY useColorTextAccesskey "T">
+<!ENTITY useColorNothingLabel "Ne radi ništa">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "Jedinstven izvor za kontakte">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "Ako onemogućena ova opcija omogućava povrat kontakata u Thunderbird standardni adresar za žute zvjezdice, za prikaz naziva e-pošta i automatsko okončanje e-pošta.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "b">
 
 <!ENTITY birthdayListWarn "Traži samo godišnjice unutar Kontakti adresara. Format datuma za godišnjice je unijet u vrijednostima u adresaru.">
-<!ENTITY addressBooksGroupboxLabel "Adresar">
+<!ENTITY addressbooksGroupboxLabel "Adresar">
 <!ENTITY calendarsGroupboxLabel "Kalendari">
 
 <!ENTITY remindersTabLabel "Podsjetnici">

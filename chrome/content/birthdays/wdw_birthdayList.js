@@ -56,9 +56,6 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 			for (var prop in document.styleSheets) {
 				var styleSheet = document.styleSheets[prop];
 				if (styleSheet.href == "chrome://cardbook/skin/cardbookBirthday.css") {
-					if (!(cardbookRepository.cardbookDynamicCssRules[styleSheet.href])) {
-						cardbookRepository.cardbookDynamicCssRules[styleSheet.href] = [];
-					}
 					cardbookRepository.deleteCssAllRules(styleSheet);
 					var createSearchRules = 0;
 					for (var i in cardbookBirthdaysUtils.lBirthdayAccountList) {

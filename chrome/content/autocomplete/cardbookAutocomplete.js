@@ -15,15 +15,12 @@ if ("undefined" == typeof(cardbookAutocomplete)) {
 		textRuleStrings: {},
 		
 		createCssMsgIconsRules: function (aStyleSheet, aOSName) {
-			var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.iconRuleStrings["local"][aOSName], aStyleSheet.cssRules.length);
-			cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-			var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.iconRuleStrings["remote"][aOSName], aStyleSheet.cssRules.length);
-			cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-			var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.iconRuleStrings["standard-abook"][aOSName], aStyleSheet.cssRules.length);
-			cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
+			var ruleIndex1 = aStyleSheet.insertRule(cardbookAutocomplete.iconRuleStrings["local"][aOSName], aStyleSheet.cssRules.length);
+			var ruleIndex2 = aStyleSheet.insertRule(cardbookAutocomplete.iconRuleStrings["remote"][aOSName], aStyleSheet.cssRules.length);
+			var ruleIndex3 = aStyleSheet.insertRule(cardbookAutocomplete.iconRuleStrings["standard-abook"][aOSName], aStyleSheet.cssRules.length);
 		},
 
-		createCssMsgAccountRules: function (aStyleSheet, aStyle, aColor, aOSName, aUseColor, aTreeCellProperty, aColorProperty) {
+		createCssMsgBaseRules: function (aStyleSheet, aStyle, aOSName) {
 			cardbookAutocomplete.celltextRuleStrings["LINUX"] = "treechildren::-moz-tree-cell-text(" + aStyle + ") {\
 				}";
 			cardbookAutocomplete.celltextRuleStrings["WIN"] = "treechildren::-moz-tree-cell-text(" + aStyle + ") {\
@@ -36,36 +33,45 @@ if ("undefined" == typeof(cardbookAutocomplete)) {
 				border: none;\
 				}";
 			var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.celltextRuleStrings[aOSName], aStyleSheet.cssRules.length);
-			cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-			if (aUseColor) {
-				cardbookAutocomplete.textRuleStrings["LINUX"] = "treechildren::" + aTreeCellProperty + "(" + aStyle + ") {\
-					" + aColorProperty + ": " + aColor + ";\
-					}";
-				cardbookAutocomplete.textRuleStrings["WIN"] = "treechildren::" + aTreeCellProperty + "(" + aStyle + ") {\
-					" + aColorProperty + ": " + aColor + ";\
-					}";
-				cardbookAutocomplete.textRuleStrings["OSX"] = "treechildren::" + aTreeCellProperty + "(" + aStyle + ") {\
-					" + aColorProperty + ": " + aColor + ";\
-					}";
-				var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.textRuleStrings[aOSName], aStyleSheet.cssRules.length);
-				cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-			}
 		},
 
-		createCssMsgAccountRules60: function (aStyleSheet, aStyle, aColor, aOSName, aUseColor, aTreeCellProperty, aColorProperty) {
-			if (aUseColor) {
-				cardbookAutocomplete.textRuleStrings["LINUX"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"]{\
-					" + aColorProperty + ": " + aColor + ";\
-					}";
-				cardbookAutocomplete.textRuleStrings["WIN"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"]{\
-					" + aColorProperty + ": " + aColor + ";\
-					}";
-				cardbookAutocomplete.textRuleStrings["OSX"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"]{\
-					" + aColorProperty + ": " + aColor + ";\
-					}";
-				var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.textRuleStrings[aOSName], aStyleSheet.cssRules.length);
-				cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-			}
+		createCssMsgAccountRules: function (aStyleSheet, aStyle, aColor, aOSName, aTreeCellProperty, aColorProperty) {
+			cardbookAutocomplete.textRuleStrings["LINUX"] = "treechildren::" + aTreeCellProperty + "(" + aStyle + ") {\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			cardbookAutocomplete.textRuleStrings["WIN"] = "treechildren::" + aTreeCellProperty + "(" + aStyle + ") {\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			cardbookAutocomplete.textRuleStrings["OSX"] = "treechildren::" + aTreeCellProperty + "(" + aStyle + ") {\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.textRuleStrings[aOSName], aStyleSheet.cssRules.length);
+		},
+
+		createCssMsgAccountRules60: function (aStyleSheet, aStyle, aColor, aOSName, aColorProperty) {
+			cardbookAutocomplete.textRuleStrings["LINUX"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"]{\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			cardbookAutocomplete.textRuleStrings["WIN"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"]{\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			cardbookAutocomplete.textRuleStrings["OSX"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"]{\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.textRuleStrings[aOSName], aStyleSheet.cssRules.length);
+		},
+
+		createCssMsgAccountSelectedRules60: function (aStyleSheet, aStyle, aColor, aOSName, aColorProperty) {
+			cardbookAutocomplete.textRuleStrings["LINUX"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"][selected=\"true\"]{\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			cardbookAutocomplete.textRuleStrings["WIN"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"][selected=\"true\"]{\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			cardbookAutocomplete.textRuleStrings["OSX"] = ".autocomplete-richlistitem[type=\"" + aStyle + "\"][selected=\"true\"]{\
+				" + aColorProperty + ": " + aColor + ";\
+				}";
+			var ruleIndex = aStyleSheet.insertRule(cardbookAutocomplete.textRuleStrings[aOSName], aStyleSheet.cssRules.length);
 		},
 
 		loadCssRules: function () {
@@ -79,29 +85,42 @@ if ("undefined" == typeof(cardbookAutocomplete)) {
 				}
 				var autocompleteWithColor = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteWithColor");
 				var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
-				if (useColor == "text") {
-					var colorProperty = "color";
-					var treeCellProperty="-moz-tree-cell-text";
-				} else {
-					var colorProperty = "background-color";
-					var treeCellProperty="-moz-tree-cell";
-				}
 				for (var prop in document.styleSheets) {
 					var styleSheet = document.styleSheets[prop];
 					if (styleSheet.href == "chrome://cardbook/skin/cardbookAutocomplete.css") {
-						if (!(cardbookRepository.cardbookDynamicCssRules[styleSheet.href])) {
-							cardbookRepository.cardbookDynamicCssRules[styleSheet.href] = [];
-						}
 						cardbookRepository.deleteCssAllRules(styleSheet);
 						for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
 							if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
 								var dirPrefId = cardbookRepository.cardbookAccounts[i][4];
 								var myColor = cardbookPreferences.getColor(dirPrefId)
+								var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(myColor);
 								var myStyle = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]) + "_color_" + dirPrefId;
 								if (Services.vc.compare(Services.appinfo.version, "60") >= 0) {
-									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, myColor, OSName, autocompleteWithColor, treeCellProperty, colorProperty);
+									if (useColor == "text" && autocompleteWithColor) {
+										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, myColor, OSName, "color");
+										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "background-color");
+										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
+										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
+									} else if (useColor == "background" && autocompleteWithColor) {
+										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, myColor, OSName, "background-color");
+										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "color");
+										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
+										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
+									}
 								} else {
-									cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, myColor, OSName, autocompleteWithColor, treeCellProperty, colorProperty);
+									var myFocusedStyle = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]) + "_color_" + dirPrefId + ", selected";
+									cardbookAutocomplete.createCssMsgBaseRules(styleSheet, myStyle, OSName);
+									if (useColor == "text" && autocompleteWithColor) {
+										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, myColor, OSName, "-moz-tree-cell-text", "color");
+										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, oppositeColor, OSName, "-moz-tree-cell", "background-color");
+										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "HighlightText", OSName, "-moz-tree-cell-text", "color");
+										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "Highlight", OSName, "-moz-tree-cell", "background-color");
+									} else if (useColor == "background" && autocompleteWithColor) {
+										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, myColor, OSName, "-moz-tree-cell", "background-color");
+										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, oppositeColor, OSName, "-moz-tree-cell-text", "color");
+										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "Highlight", OSName, "-moz-tree-cell", "background-color");
+										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "HighlightText", OSName, "-moz-tree-cell-text", "color");
+									}
 								}
 							}
 						}

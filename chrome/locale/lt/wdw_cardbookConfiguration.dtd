@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "F">
 <!ENTITY useColorTextLabel "Teksto spalva">
 <!ENTITY useColorTextAccesskey "T">
+<!ENTITY useColorNothingLabel "Nekas">
+<!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "Unikalus kontaktų šaltinis">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "Jei ši funkcija išjungta, ši parinktis leidžia iš „Thunderbird“ standartinių adresų knygų gauti kontaktų geltonosioms žvaigždutėms, el. Pašto pavadinimui ir elektroninio pašto automatinio užbaigimo funkcijoms.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "š">
 
 <!ENTITY birthdayListWarn "Jubiliejai ieškom tik „Kontaktų“ adresų knygose. Jubiliejaus datos formos yra nustatytos adresų knygos parinktyse.">
-<!ENTITY addressBooksGroupboxLabel "Adresų knygos">
+<!ENTITY addressbooksGroupboxLabel "Adresų knygos">
 <!ENTITY calendarsGroupboxLabel "Kalendoriai">
 
 <!ENTITY remindersTabLabel "Priminimai">

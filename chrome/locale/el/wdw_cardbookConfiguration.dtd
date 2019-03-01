@@ -31,6 +31,8 @@
 <!ENTITY useColorBackgroundAccesskey "ν">
 <!ENTITY useColorTextLabel "Χρώμα κειμένου">
 <!ENTITY useColorTextAccesskey "κ">
+<!ENTITY useColorNothingLabel "Μην κάνετε τίποτα">
+<!ENTITY useColorNothingAccesskey "Μ">
 <!ENTITY exclusiveLabel "Μοναδική πηγή επαφών">
 <!ENTITY exclusiveAccesskey "Μ">
 <!ENTITY exclusiveTooltip "Εάν είναι απενεργοποιημένη, η επιλογή αυτή σας επιτρέπει να ανακτήσετε επαφές στα τυπικά βιβλία διευθύνσεων για τα κίτρινα αστέρια, για το εμφανιζόμενο όνομα ηλεκτρονικού ταχυδρομείου και για την αυτόματη ολοκλήρωση του ηλεκτρονικού ταχυδρομείου.">
@@ -256,7 +258,7 @@
 <!ENTITY deleteVCardAccesskey "φ">
 
 <!ENTITY birthdayListWarn "Οι επετείες αναζητούνται μόνο στα βιβλία διευθύνσεων επαφών. Οι μορφές ημερομηνίας επετείου ρυθμίζονται στις ιδιότητες του βιβλίου διευθύνσεων.">
-<!ENTITY addressBooksGroupboxLabel "Βιβλία διευθύνσεων">
+<!ENTITY addressbooksGroupboxLabel "Βιβλία διευθύνσεων">
 <!ENTITY calendarsGroupboxLabel "Ημερολόγια">
 
 <!ENTITY remindersTabLabel "Υπενθυμίσεις">

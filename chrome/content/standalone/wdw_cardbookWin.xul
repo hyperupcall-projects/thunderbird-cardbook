@@ -160,7 +160,7 @@
 		<statusbarpanel id="component-bar"/>
 		<statusbarpanel id="statusText" crop="right" flex="1"/>
 		<statusbarpanel class="statusbarpanel-progress" id="statusbar-progresspanel" collapsed="true">
-			<progressmeter class="progressmeter-statusbar" id="statusbar-icon" mode="normal" value="0"/>
+			<html:progress class="progressmeter-statusbar" id="statusbar-icon" mode="normal" value="0"/>
 		</statusbarpanel>
 		<statusbarpanel id="unreadMessageCount" hidden="true"/>
 		<statusbarpanel id="totalMessageCount" hidden="true" onclick="wdw_cardbook.openLogEdition();"/>

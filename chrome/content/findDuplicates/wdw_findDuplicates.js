@@ -12,42 +12,30 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		
 		gResults: [],
 		gResultsDirPrefId: [],
-		gDynamicCss: {},
 		gHideForgotten: true,
-
-		deleteCssAllRules: function (aStyleSheet) {
-			for (var i = wdw_findDuplicates.gDynamicCss[aStyleSheet.href].length - 1 ; i >= 0; i--) {
-				try {
-					aStyleSheet.deleteRule(wdw_findDuplicates.gDynamicCss[aStyleSheet.href][i]);
-				} catch(e) {}
-			}
-			wdw_findDuplicates.gDynamicCss[aStyleSheet.href] = [];
-		},
 
 		createCssTextBoxRules: function (aStyleSheet, aDirPrefId, aColor, aColorProperty) {
 			var ruleString = ".cardbookFindDuplicatesClass textbox[findDuplicates=color_" + aDirPrefId + "] {-moz-appearance: none !important; " + aColorProperty + ": " + aColor + " !important; border: 1px !important;}";
 			var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
-			wdw_findDuplicates.gDynamicCss[aStyleSheet.href].push(ruleIndex);
 		},
 
 		loadCssRules: function () {
 			for (var prop in document.styleSheets) {
 				var styleSheet = document.styleSheets[prop];
 				if (styleSheet.href == "chrome://cardbook/skin/findDuplicates.css") {
-					if (!(wdw_findDuplicates.gDynamicCss[styleSheet.href])) {
-						wdw_findDuplicates.gDynamicCss[styleSheet.href] = [];
-					}
-					wdw_findDuplicates.deleteCssAllRules(styleSheet);
+					cardbookRepository.deleteCssAllRules(styleSheet);
 					for (var i = 0; i < wdw_findDuplicates.gResultsDirPrefId.length; i++) {
 						var dirPrefId = wdw_findDuplicates.gResultsDirPrefId[i];
 						var color = cardbookPreferences.getColor(dirPrefId)
+						var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(color);
 						var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 						if (useColor == "text") {
-							var colorProperty = "color";
-						} else {
-							var colorProperty = "background-color";
+							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, "color");
+							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, oppositeColor, "background-color");
+						} else if (useColor == "background") {
+							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, "background-color");
+							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, oppositeColor, "color");
 						}
-						wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, colorProperty);
 					}
 					cardbookRepository.reloadCss(styleSheet.href);
 				}

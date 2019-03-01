@@ -220,8 +220,6 @@ var cardbookRepository = {
 	showNameAs : "",
 	dateDisplayedFormat : "0",
 
-	cardbookDynamicCssRules : {},
-
 	cardbookUncategorizedCards : "",
 	
 	cardbookMailPopularityFile : "mailPopularityIndex.txt",
@@ -1703,42 +1701,58 @@ var cardbookRepository = {
 		return cacheDir;
 	},
 
-	deleteCssAllRules: function (aStyleSheet) {
-		for (var i = cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].length - 1 ; i >= 0; i--) {
-			try {
-				aStyleSheet.deleteRule(cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href][i]);
-			} catch(e) {}
+	getTextColorFromBackgroundColor: function (aHexBackgroundColor) {
+		function hexToRgb(aColor) {
+			var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(aColor);
+			return result ? {r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16)} : null;
 		}
-		cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href] = [];
+
+		var rgbColor = hexToRgb(aHexBackgroundColor);
+		// http://www.w3.org/TR/AERT#color-contrast
+		var o = Math.round(((parseInt(rgbColor.r) * 299) + (parseInt(rgbColor.g) * 587) + (parseInt(rgbColor.b) * 114)) / 1000);
+		var fore = (o > 125) ? 'black' : 'white';
+		return fore;
+	},
+
+	deleteCssAllRules: function (aStyleSheet) {
+		while(aStyleSheet.cssRules.length > 0) {
+			aStyleSheet.deleteRule(0);
+		}
 	},
 
 	createCssAccountRules: function (aStyleSheet, aDirPrefId, aColor) {
-		var ruleString = ".cardbookAccountTreeClass treechildren::-moz-tree-cell(accountColor odd container color_" + aDirPrefId + ") {}";
+		var ruleString = ".cardbookAccountTreeClass treechildren::-moz-tree-cell(accountColor container color_" + aDirPrefId + ") {}";
 		var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
 		aStyleSheet.cssRules[ruleIndex].style.backgroundColor = aColor;
-		cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-		var ruleString = ".cardbookAccountTreeClass treechildren::-moz-tree-cell(accountColor even container color_" + aDirPrefId + ") {}";
-		var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
-		aStyleSheet.cssRules[ruleIndex].style.backgroundColor = aColor;
-		cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
 	},
 
 	createCssCardRules: function (aStyleSheet, aDirPrefId, aColor) {
 		var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
+		var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(aColor);
 		if (useColor == "text") {
-			var ruleString = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH odd color_" + aDirPrefId + ") {color: " + aColor + ";}";
-			var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
-			cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-			var ruleString = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH even color_" + aDirPrefId + ") {color: " + aColor + ";}";
-			var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
-			cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-		} else {
-			var ruleString = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH odd color_" + aDirPrefId + ") {background-color: " + aColor + ";}";
-			var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
-			cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
-			var ruleString = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH even color_" + aDirPrefId + ") {background-color: " + aColor + ";}";
-			var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
-			cardbookRepository.cardbookDynamicCssRules[aStyleSheet.href].push(ruleIndex);
+			var ruleString1 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ") {color: " + aColor + ";}";
+			var ruleIndex1 = aStyleSheet.insertRule(ruleString1, aStyleSheet.cssRules.length);
+
+			var ruleString2 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ") {background-color: " + oppositeColor + ";}";
+			var ruleIndex2 = aStyleSheet.insertRule(ruleString2, aStyleSheet.cssRules.length);
+			
+			var ruleString3 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ", selected, focus) {color: HighlightText;}";
+			var ruleIndex3 = aStyleSheet.insertRule(ruleString3, aStyleSheet.cssRules.length);
+
+			var ruleString4 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ", selected, focus) {background-color: Highlight;}";
+			var ruleIndex4 = aStyleSheet.insertRule(ruleString4, aStyleSheet.cssRules.length);
+		} else if (useColor == "background") {
+			var ruleString1 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ") {background-color: " + aColor + ";}";
+			var ruleIndex1 = aStyleSheet.insertRule(ruleString1, aStyleSheet.cssRules.length);
+
+			var ruleString2 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ") {color: " + oppositeColor + ";}";
+			var ruleIndex2 = aStyleSheet.insertRule(ruleString2, aStyleSheet.cssRules.length);
+
+			var ruleString3 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ", selected, focus) {background-color: Highlight;}";
+			var ruleIndex3 = aStyleSheet.insertRule(ruleString3, aStyleSheet.cssRules.length);
+
+			var ruleString4 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ", selected, focus) {color: HighlightText;}";
+			var ruleIndex4 = aStyleSheet.insertRule(ruleString4, aStyleSheet.cssRules.length);
 		}
 	},
 
