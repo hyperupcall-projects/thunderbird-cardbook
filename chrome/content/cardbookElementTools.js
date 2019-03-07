@@ -72,9 +72,10 @@ if ("undefined" == typeof(cardbookElementTools)) {
 		},
 
 		addProgressmeter: function (aParent, aId, aParameters) {
-			var aProgressmeter = document.createElement('progressmeter');
+			var aProgressmeter =  document.createElementNS("http://www.w3.org/1999/xhtml","progress");
 			aParent.appendChild(aProgressmeter);
 			aProgressmeter.setAttribute('id', aId);
+			aProgressmeter.setAttribute('max', "100");
 
 			for (var prop in aParameters) {
 				aProgressmeter.setAttribute(prop, aParameters[prop]);

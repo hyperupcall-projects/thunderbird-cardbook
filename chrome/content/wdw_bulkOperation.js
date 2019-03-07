@@ -24,7 +24,7 @@ if ("undefined" == typeof(wdw_logEdition)) {
 								if (!(document.getElementById("bulkProgressmeter_" + dirPrefId))) {
 									var currentRow = cardbookElementTools.addGridRow(document.getElementById("bulkOperationRows"), 'bulkOperationRow_' + dirPrefId, {align: 'center'});
 									cardbookElementTools.addLabel(currentRow, 'bulkOperationRowLabel_' + dirPrefId, cardbookPreferences.getName(dirPrefId), 'bulkOperationProgressmeter_' + dirPrefId);
-									cardbookElementTools.addProgressmeter(currentRow, "bulkProgressmeter_" + dirPrefId, {mode: "determined"});
+									cardbookElementTools.addProgressmeter(currentRow, "bulkProgressmeter_" + dirPrefId);
 								}
 								var value = Math.round(done / total * 100);
 								document.getElementById("bulkProgressmeter_" + dirPrefId).value = value;
