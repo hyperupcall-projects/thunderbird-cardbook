@@ -2,9 +2,12 @@
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <!DOCTYPE window [
 	<!ENTITY % buttonsDTD SYSTEM "chrome://cardbook/locale/wdw_editionButtons.dtd"> %buttonsDTD;
+	<!ENTITY % renameFieldDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookRenameField.dtd"> %renameFieldDTD;
+	<!ENTITY % addressbooksEditDTD SYSTEM "chrome://cardbook/locale/wdw_addressbooksEdit.dtd"> %addressbooksEditDTD;
 ]>
 
 <window xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+	xmlns:html="http://www.w3.org/1999/xhtml"
 	onload="wdw_cardbookRenameField.load();" resizable="true"
 	onclose="wdw_cardbookRenameField.cancel();"
 	id="wdw_cardbookRenameField"
@@ -31,6 +34,13 @@
 					<row align="center">
 						<label id="typeLabel" control="typeTextBox"/>
 						<textbox id="typeTextBox" oninput="wdw_cardbookRenameField.validate();"/>
+					</row>
+					<row align="center" id="colorRow">
+						<label value="&colorLabel;" control="useColorCheck"/>
+						<hbox align="center">
+							<checkbox id="useColorCheck" label="&useColorCheckLabel;"/>
+							<html:input id="colorInput" type="color"/>
+						</hbox>
 					</row>
 				</rows>
 			</grid>

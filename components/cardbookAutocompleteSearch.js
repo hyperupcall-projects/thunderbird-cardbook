@@ -130,6 +130,8 @@ cardbookAutocompleteSearch.prototype = {
 	debugMode: false,
 	showAddressbookComments: false,
 	proposeConcatEmails: false,
+	autocompleteWithColor: true,
+	useColor: "background",
 	sortUsePopularity: true,
 	ABInclRestrictions: {},
 	ABExclRestrictions: {},
@@ -326,6 +328,9 @@ cardbookAutocompleteSearch.prototype = {
 		this.showAddressbookComments = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteShowAddressbook");
 		this.useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
 		this.proposeConcatEmails = cardbookPreferences.getBoolPref("extensions.cardbook.proposeConcatEmails");
+		this.autocompleteWithColor = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteWithColor");
+		this.useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
+
 		if (cardbookRepository.autocompleteRestrictSearch) {
 			var mySearchArray = cardbookRepository.cardbookCardShortSearch;
 		} else {
@@ -340,7 +345,7 @@ cardbookAutocompleteSearch.prototype = {
 			if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
 				var myDirPrefId = cardbookRepository.cardbookAccounts[i][4];
 				if (cardbookRepository.verifyABRestrictions(myDirPrefId, "allAddressBooks", this.ABExclRestrictions, this.ABInclRestrictions)) {
-					var myStyle = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]) + "_color_" + myDirPrefId;
+					var myType = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]);
 					var myComment = null;
 					if (this.showAddressbookComments) {
 						// display addressbook name in the comments column
@@ -374,6 +379,26 @@ cardbookAutocompleteSearch.prototype = {
 										continue;
 									}
 								}
+
+								var myStyle = "";
+								if (this.autocompleteWithColor && this.useColor != "nothing") {
+									if (myCard.categories.length > 0) {
+										myStyle = myType + "_color_" + myDirPrefId;
+										for (var category in cardbookRepository.cardbookCategoryColors) {
+											if (myCard.categories.includes(category)) {
+												myStyle = myType + "_color_category_" + category;
+												break;
+											}
+										}
+									} else {
+										if (cardbookRepository.cardbookCategoryColors[cardbookRepository.cardbookUncategorizedCards]) {
+											myStyle = myType + "_color_category_" + cardbookRepository.cardbookUncategorizedCards;
+										} else {
+											myStyle = myType + "_color_" + myDirPrefId;
+										}
+									}
+								}
+
 								var myMinPopularity = 0;
 								var first = true;
 								for (var l = 0; l < myCard.email.length; l++) {
@@ -423,7 +448,7 @@ cardbookAutocompleteSearch.prototype = {
 			if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
 				var myDirPrefId = cardbookRepository.cardbookAccounts[i][4];
 				if (cardbookRepository.verifyABRestrictions(myDirPrefId, "allAddressBooks", this.ABExclRestrictions, this.ABInclRestrictions)) {
-					var myStyle = cardbookRepository.getABIconType(cardbookPreferences.getType(myDirPrefId)) + "_color_" + myDirPrefId;
+					var myType = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]);
 					var myComment = null;
 					if (this.showAddressbookComments) {
 						// display addressbook name in the comments column
@@ -445,6 +470,11 @@ cardbookAutocompleteSearch.prototype = {
 									if (!add) {
 										continue;
 									}
+								}
+								if (cardbookRepository.cardbookCategoryColors[myCategory]) {
+									var myStyle = myType + "_color_category_" + myCategory;
+								} else {
+									var myStyle = myType + "_color_" + myDirPrefId;
 								}
 								this.addResult(result, myCategory, myComment, 0, "CB_CAT", myStyle, myCategory.toLowerCase(), myDirPrefId);
 							}

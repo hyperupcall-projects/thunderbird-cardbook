@@ -72,7 +72,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 		},
 
 		addProgressmeter: function (aParent, aId, aParameters) {
-			var aProgressmeter = document.createElement('html:progress');
+			var aProgressmeter = document.createElement('progressmeter');
 			aParent.appendChild(aProgressmeter);
 			aProgressmeter.setAttribute('id', aId);
 

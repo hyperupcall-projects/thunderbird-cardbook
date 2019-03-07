@@ -21,6 +21,10 @@ var cardbookRepository = {
 	
 	windowParams : "chrome,titlebar,resizable,all,dialog=no",
 	modalWindowParams : "modal,chrome,titlebar,resizable,minimizable=no",
+	// Workaround for Bug 1151440 - the HTML color picker won't work
+	// in linux when opened from modal dialog
+	colorPickableDialogParams : (Services.appinfo.OS == 'Linux') ? "chrome,resizable,centerscreen" : "modal,chrome,resizable,centerscreen",
+	colorPickableModalDialogParams : (Services.appinfo.OS == 'Linux') ? "chrome,titlebar,resizable,minimizable=no" : "modal,chrome,titlebar,resizable,minimizable=no",
 	
 	allColumns : { "display": ["fn"],
 					"personal": ["prefixname", "firstname", "othername", "lastname", "suffixname", "nickname", "gender", "bday",
@@ -101,6 +105,7 @@ var cardbookRepository = {
 
 	cardbookAccounts : [],
 	cardbookAccountsCategories : {},
+	cardbookCategoryColors : {},
 	cardbookCards : {},
 	cardbookDisplayCards : {},
 	cardbookCardLongSearch : {},
@@ -1014,6 +1019,10 @@ var cardbookRepository = {
 		cardbookRepository.cardbookUncategorizedCards = aNewCategoryName;
 	},
 
+	saveCategoryColors: function() {
+		cardbookPreferences.setStringPref("extensions.cardbook.categoryColors", JSON.stringify(cardbookRepository.cardbookCategoryColors));
+	},
+
 	addCardToDisplay: function(aCard, aDirPrefId) {
 		cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.push(aCard);
 		cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId);
@@ -1679,21 +1688,6 @@ var cardbookRepository = {
 		}
 	},
 
-	isthereSearchRulesToCreate: function () {
-		var todo = 0;
-		var allRules = false;
-		for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-			if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && (cardbookRepository.cardbookAccounts[i][6] != "SEARCH")) {
-				todo++;
-			}
-			if (todo >= 2) {
-				allRules = true;
-				break;
-			}
-		}
-		return allRules;
-	},
-
 	getRuleFile: function (aPrefId) {
 		var cacheDir = cardbookRepository.getLocalDirectory();
 		cacheDir.append(aPrefId);
@@ -1721,9 +1715,8 @@ var cardbookRepository = {
 	},
 
 	createCssAccountRules: function (aStyleSheet, aDirPrefId, aColor) {
-		var ruleString = ".cardbookAccountTreeClass treechildren::-moz-tree-cell(accountColor container color_" + aDirPrefId + ") {}";
+		var ruleString = ".cardbookAccountTreeClass treechildren::-moz-tree-cell(accountColor color_" + aDirPrefId + ") {background-color: " + aColor + ";}";
 		var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
-		aStyleSheet.cssRules[ruleIndex].style.backgroundColor = aColor;
 	},
 
 	createCssCardRules: function (aStyleSheet, aDirPrefId, aColor) {
@@ -1804,6 +1797,9 @@ var cardbookRepository = {
 				break;
 			case "SEARCH":
 				return "search";
+				break;
+			case "ALL":
+				return [ "local", "remote", "search" ];
 				break;
 		};
 		return aType.toLowerCase();

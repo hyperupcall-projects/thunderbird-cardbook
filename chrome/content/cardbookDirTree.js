@@ -36,8 +36,12 @@ if ("undefined" == typeof(cardbookDirTree)) {
 		getRowProperties: function(idx) { return "" },
 		getColumnProperties: function(column) { return column.id },
 		getCellProperties: function(idx, column) {
-			if (column.id == "accountColor" && this.visibleData[idx][1] && this.visibleData[idx][6] != "SEARCH") {
-				return "color_" + this.visibleData[idx][4];
+			if (column.id == "accountColor" && this.visibleData[idx][6] != "SEARCH") {
+				if (this.visibleData[idx][6] == "CAT") {
+					return "color_category_" + this.visibleData[idx][0];
+				} else {
+					return "color_" + this.visibleData[idx][4];
+				}
 			} else if (column.id == "accountTypeCheckbox" && this.visibleData[idx][1]) {
 				return cardbookRepository.getABIconType(this.visibleData[idx][6]);
 			} else if (column.id == "accountStatusCheckbox" && this.visibleData[idx][1] && this.visibleData[idx][5] && this.visibleData[idx][6] != "SEARCH") {
@@ -122,12 +126,16 @@ if ("undefined" == typeof(cardbookDirTreeUtils)) {
 			}
 			var enabledColumn = document.getElementById('accountEnabled');
 			var typeColumn = document.getElementById('accountTypeCheckbox');
-			var accountColumn = document.getElementById('accountColor');
+			var colorColumn = document.getElementById('accountColor');
 			cardbookDirTreeUtils.newArray = JSON.parse(JSON.stringify(cardbookRepository.cardbookAccounts));
 			
 			typeColumn.removeAttribute('hidden');
 			enabledColumn.removeAttribute('hidden');
-			accountColumn.removeAttribute('hidden');
+			if (cardbookPreferences.getStringPref("extensions.cardbook.useColor") == "nothing") {
+				colorColumn.setAttribute("hidden", true);
+			} else {
+				colorColumn.removeAttribute('hidden');
+			}
 			switch(accountsShown) {
 				case "enabled":
 					function enabledAccount(element) {
@@ -163,7 +171,7 @@ if ("undefined" == typeof(cardbookDirTreeUtils)) {
 					}
 					cardbookDirTreeUtils.newArray = cardbookDirTreeUtils.newArray.filter(searchAccount);
 					typeColumn.setAttribute('hidden', 'true');
-					accountColumn.setAttribute('hidden', 'true');
+					colorColumn.setAttribute('hidden', 'true');
 					break;
 			};
 			return cardbookDirTreeUtils.newArray;

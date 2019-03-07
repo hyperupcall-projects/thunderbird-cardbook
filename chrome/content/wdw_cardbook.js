@@ -188,16 +188,36 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		displayAccountOrCat: function (aCardList) {
+			var autocompleteWithColor = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteWithColor");
+			var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 			var accountsOrCatsTreeView = {
 				get rowCount() { return aCardList.length; },
 				isContainer: function(row) { return false },
 				cycleHeader: function(row) { return false },
 				getRowProperties: function(row) {
 					if (cardbookRepository.cardbookSearchMode === "SEARCH" || cardbookRepository.cardbookComplexSearchMode === "SEARCH") {
+						var myStyle = "";
+						if (autocompleteWithColor && useColor != "nothing") {
+							if (aCardList[row].categories.length > 0) {
+								myStyle = "color_" + aCardList[row].dirPrefId;
+								for (var category in cardbookRepository.cardbookCategoryColors) {
+									if (aCardList[row].categories.includes(category)) {
+										myStyle = "color_category_" + category;
+										break;
+									}
+								}
+							} else {
+								if (cardbookRepository.cardbookCategoryColors[cardbookRepository.cardbookUncategorizedCards]) {
+									myStyle = "color_category_" + cardbookRepository.cardbookUncategorizedCards;
+								} else {
+									myStyle = "color_" + aCardList[row].dirPrefId;
+								}
+							}
+						}
 						if (aCardList[row].isAList) {
-							return "SEARCH MailList color_" + aCardList[row].dirPrefId;
+							return "SEARCH MailList " + myStyle;
 						} else {
-							return "SEARCH color_" + aCardList[row].dirPrefId;
+							return "SEARCH " + myStyle;
 						}
 					} else {
 						if (aCardList[row].isAList) {
@@ -1744,10 +1764,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					cardbookSynchronization.initMultipleOperations(myPrefId);
 					var myArgs = {dirPrefId: myPrefId, serverCallback: wdw_cardbook.modifyAddressbook};
 					var myWindow = window.openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_addressbooksEdit.xul", "",
-													   // Workaround for Bug 1151440 - the HTML color picker won't work
-													   // in linux when opened from modal dialog
-													   (Services.appinfo.OS == 'Linux') ? "chrome,resizable,centerscreen" : "modal,chrome,resizable,centerscreen"
-													   , myArgs);
+													   cardbookRepository.colorPickableDialogParams, myArgs);
 				}
 			}
 		},
@@ -2093,16 +2110,20 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var styleSheet = document.styleSheets[prop];
 				if (styleSheet.href == "chrome://cardbook/skin/cardbookTreeChildrens.css") {
 					cardbookRepository.deleteCssAllRules(styleSheet);
-					var createSearchRules = cardbookRepository.isthereSearchRulesToCreate();
 					for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
 						if (cardbookRepository.cardbookAccounts[i][1]) {
 							var dirPrefId = cardbookRepository.cardbookAccounts[i][4];
 							var color = cardbookPreferences.getColor(dirPrefId)
 							cardbookRepository.createCssAccountRules(styleSheet, dirPrefId, color);
-							if (createSearchRules && cardbookRepository.cardbookAccounts[i][5]) {
+							if (cardbookRepository.cardbookAccounts[i][5]) {
 								cardbookRepository.createCssCardRules(styleSheet, dirPrefId, color);
 							}
 						}
+					}
+					for (category in cardbookRepository.cardbookCategoryColors) {
+						var color = cardbookRepository.cardbookCategoryColors[category];
+						cardbookRepository.createCssAccountRules(styleSheet, 'category_' + category, color);
+						cardbookRepository.createCssCardRules(styleSheet, 'category_' + category, color);
 					}
 					cardbookRepository.reloadCss(styleSheet.href);
 				}
@@ -2113,11 +2134,17 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			var selectedUid = cardbookUtils.getSelectedCardsId();
 			var myFirstCard = cardbookRepository.cardbookCards[selectedUid[0]];
 			var myValidationList = JSON.parse(JSON.stringify(cardbookRepository.cardbookAccountsCategories[myFirstCard.dirPrefId]));
-			var myArgs = {type: "", context: "AddCat", typeAction: "", validationList: myValidationList};
-			var myWindow = window.openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xul", "", cardbookRepository.modalWindowParams, myArgs);
-			if (myArgs.typeAction == "SAVE" && myArgs.type != "") {
-				wdw_cardbook.addCategoryToSelectedCards(myArgs.type, true);
-			}
+			var onSaved = () => {
+				if (myArgs.typeAction == "SAVE" && myArgs.type != "") {
+					if (myArgs.color) {
+						cardbookRepository.cardbookCategoryColors[myArgs.type] = myArgs.color;
+						cardbookRepository.saveCategoryColors();
+					}
+					wdw_cardbook.addCategoryToSelectedCards(myArgs.type, true);
+				}
+			};
+			var myArgs = {type: "", context: "AddCat", typeAction: "", validationList: myValidationList, color: "", onSaved};
+			var myWindow = window.openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xul", "", cardbookRepository.colorPickableModalDialogParams, myArgs);
 		},
 
 		addCategoryToSelectedCards: function (aCategory, aCategorySelect) {
@@ -2142,6 +2169,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 			}
 			cardbookActions.endAction(myActionId);
+			wdw_cardbook.loadCssRules();
 		},
 
 		removeCategoryFromSelectedCards: function (aCategory) {
@@ -2177,36 +2205,63 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					return (element != aCategoryName);
 				}
 				myValidationList = myValidationList.filter(filterOriginal);
-				var myArgs = {type: aCategoryName, context: "EditCat", typeAction: "", validationList: myValidationList};
-				var myWindow = window.openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xul", "", cardbookRepository.modalWindowParams, myArgs);
-				if (myArgs.typeAction == "SAVE" && myArgs.type != "" && myArgs.type != aCategoryName) {
-					var myTopic = "categoryRenamed";
-					var myNewCategoryName = myArgs.type;
-					var myActionId = cardbookActions.startAction(myTopic, [aCategoryName], aDirPrefId+"::"+myNewCategoryName);
-					if (uncategorized) {
-						cardbookPreferences.setStringPref("extensions.cardbook.uncategorizedCards", myNewCategoryName);
-						cardbookRepository.renameUncategorized(aCategoryName, myNewCategoryName);
-						cardbookUtils.notifyObservers(myTopic, "force::"+aDirPrefId+"::"+myNewCategoryName);
-					} else {
-						var myDirPrefIdName = cardbookPreferences.getName(aDirPrefId);
-						
-						var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards));
-						var length = myCards.length;
-						for (var i = 0; i < length; i++) {
-							var myCard = myCards[i];
-							// as it is possible to rename a category from a virtual folder
-							// should avoid to modify cards belonging to a read-only address book
-							if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
-								continue;
-							}
-							var myOutCard = new cardbookCardParser();
-							cardbookUtils.cloneCard(myCard, myOutCard);
-							cardbookRepository.renameCategoryFromCard(myOutCard, aCategoryName, myNewCategoryName);
-							cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
-						}
-						cardbookActions.endAction(myActionId);
+				var onSaved = () => {
+					var nameChanged = myArgs.type != aCategoryName;
+					var colorChanged = myArgs.color != myArgs.oldColor;
+					if (myArgs.typeAction != "SAVE" || myArgs.type == "" || (!nameChanged && !colorChanged)) {
+						return;
 					}
-				}
+
+					if (nameChanged) {
+						var myTopic = "categoryRenamed";
+						var myNewCategoryName = myArgs.type;
+						var myActionId = cardbookActions.startAction(myTopic, [aCategoryName], aDirPrefId+"::"+myNewCategoryName);
+						if (uncategorized) {
+							cardbookPreferences.setStringPref("extensions.cardbook.uncategorizedCards", myNewCategoryName);
+							cardbookRepository.renameUncategorized(aCategoryName, myNewCategoryName);
+							cardbookUtils.notifyObservers(myTopic, "force::"+aDirPrefId+"::"+myNewCategoryName);
+						} else {
+							var myDirPrefIdName = cardbookPreferences.getName(aDirPrefId);
+							var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCategoryName].cards));
+							var length = myCards.length;
+							for (var i = 0; i < length; i++) {
+								var myCard = myCards[i];
+								// as it is possible to rename a category from a virtual folder
+								// should avoid to modify cards belonging to a read-only address book
+								if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
+									continue;
+								}
+								var myOutCard = new cardbookCardParser();
+								cardbookUtils.cloneCard(myCard, myOutCard);
+								cardbookRepository.renameCategoryFromCard(myOutCard, aCategoryName, myNewCategoryName);
+								cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
+							}
+							cardbookActions.endAction(myActionId);
+						}
+						if (aCategoryName in cardbookRepository.cardbookCategoryColors) {
+							cardbookRepository.cardbookCategoryColors[myNewCategoryName] = cardbookRepository.cardbookCategoryColors[aCategoryName];
+							delete cardbookRepository.cardbookCategoryColors[aCategoryName];
+							cardbookRepository.saveCategoryColors();
+							wdw_cardbook.loadCssRules();
+						}
+					}
+					if (colorChanged) {
+						if (nameChanged) {
+							delete cardbookRepository.cardbookCategoryColors[aCategoryName];
+						}
+						if (myArgs.color) {
+							cardbookRepository.cardbookCategoryColors[myArgs.type] = myArgs.color;
+						} else {
+							delete cardbookRepository.cardbookCategoryColors[myArgs.type];
+						}
+						cardbookRepository.saveCategoryColors();
+						wdw_cardbook.loadCssRules();
+					}
+				};
+				var myArgs = {type: aCategoryName, context: "EditCat", typeAction: "", validationList: myValidationList, 
+								color: cardbookRepository.cardbookCategoryColors[aCategoryName], oldColor: cardbookRepository.cardbookCategoryColors[aCategoryName],
+								onSaved};
+				var myWindow = window.openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xul", "", cardbookRepository.colorPickableModalDialogParams, myArgs);
 			}
 			catch (e) {
 				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardbook.renameCategory error : " + e, "Error");

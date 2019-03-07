@@ -27,6 +27,14 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 		load: function () {
 			document.title = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Title");
 			document.getElementById('typeLabel').value = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].context + "Label");
+			if ('color' in window.arguments[0]) {
+				if (window.arguments[0].color != null && window.arguments[0].color !== undefined && window.arguments[0].color != "") {
+					document.getElementById('useColorCheck').checked = window.arguments[0].color;
+					document.getElementById('colorInput').value = window.arguments[0].color;
+				}
+			} else {
+				document.getElementById('colorRow').hidden = true;
+			}
 			document.getElementById('typeTextBox').value = window.arguments[0].type;
 			document.getElementById('typeTextBox').focus();
 		},
@@ -34,7 +42,13 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 		save: function () {
 			if (wdw_cardbookRenameField.validate()) {
 				window.arguments[0].type = document.getElementById('typeTextBox').value.trim();
+				if (document.getElementById('colorRow').getAttribute("hidden") != "true") {
+					window.arguments[0].color = document.getElementById('useColorCheck').checked ? document.getElementById('colorInput').value : '';
+				}
 				window.arguments[0].typeAction="SAVE";
+				if (typeof window.arguments[0].onSaved == "function") {
+					window.arguments[0].onSaved();
+				}
 				close();
 			}
 		},

@@ -101,7 +101,8 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountsShown", "all");
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
-			prefs.setCharPref("addonVersion", "34.7");
+			prefs.setCharPref("categoryColors", "");
+			prefs.setCharPref("addonVersion", "34.8");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			prefs.setBoolPref("localDataEncryption", false);
@@ -154,6 +155,14 @@ if ("undefined" == typeof(ovl_synchro)) {
 				cardbookRepository.setCalendarEntryAlarm();
 				cardbookRepository.setEventEntryTitle();
 				cardbookRepository.migrateFnFormula();
+
+				// load category colors
+				try {
+					cardbookRepository.cardbookCategoryColors = JSON.parse(cardbookPreferences.getStringPref("extensions.cardbook.categoryColors"));
+				}
+				catch (e) {
+					cardbookRepository.cardbookCategoryColors = {};
+				}
 				
 				// observers are needed not only UI but also for synchro
 				// there is no unregister launched
