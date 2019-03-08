@@ -202,13 +202,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 								myStyle = "color_" + aCardList[row].dirPrefId;
 								for (var category in cardbookRepository.cardbookCategoryColors) {
 									if (aCardList[row].categories.includes(category)) {
-										myStyle = "color_category_" + category;
+										myStyle = "color_category_" + category.replace(/ /g, "_");
 										break;
 									}
 								}
 							} else {
 								if (cardbookRepository.cardbookCategoryColors[cardbookRepository.cardbookUncategorizedCards]) {
-									myStyle = "color_category_" + cardbookRepository.cardbookUncategorizedCards;
+									myStyle = "color_category_" + cardbookRepository.cardbookUncategorizedCards.replace(/ /g, "_");
 								} else {
 									myStyle = "color_" + aCardList[row].dirPrefId;
 								}
@@ -2119,9 +2119,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					}
 					for (category in cardbookRepository.cardbookCategoryColors) {
 						var color = cardbookRepository.cardbookCategoryColors[category];
-						cardbookRepository.createCssAccountRules(styleSheet, 'category_' + category, color);
-						cardbookRepository.createCssCategoryRules(styleSheet, 'category_' + category, color);
-						cardbookRepository.createCssCardRules(styleSheet, 'category_' + category, color);
+						cardbookRepository.createCssAccountRules(styleSheet, 'category_' + category.replace(/ /g, "_"), color);
+						cardbookRepository.createCssCategoryRules(styleSheet, 'category_' + category.replace(/ /g, "_"), color);
+						cardbookRepository.createCssCardRules(styleSheet, 'category_' + category.replace(/ /g, "_"), color);
 					}
 					cardbookRepository.reloadCss(styleSheet.href);
 				}

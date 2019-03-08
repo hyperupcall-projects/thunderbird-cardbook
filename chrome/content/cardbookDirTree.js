@@ -38,7 +38,7 @@ if ("undefined" == typeof(cardbookDirTree)) {
 		getCellProperties: function(idx, column) {
 			if (column.id == "accountColor" && this.visibleData[idx][6] != "SEARCH") {
 				if (this.visibleData[idx][6] == "CAT") {
-					return "color_category_" + this.visibleData[idx][0];
+					return "color_category_" + this.visibleData[idx][0].replace(/ /g, "_");
 				} else {
 					return "color_" + this.visibleData[idx][4];
 				}

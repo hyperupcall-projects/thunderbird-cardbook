@@ -44,7 +44,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				if (category in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
 					aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
 				}
-				aLabel.setAttribute('type', 'category_' + category);
+				aLabel.setAttribute('type', 'category_' + category.replace(/ /g, "_"));
 			}
 		},
 
