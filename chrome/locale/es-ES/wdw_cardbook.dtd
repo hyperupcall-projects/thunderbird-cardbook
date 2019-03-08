@@ -132,7 +132,7 @@
 <!ENTITY exportCardToDirLabel "Exportar hacia una carpeta">
 <!ENTITY importCardFromFileLabel "Importar contactos desde un archivo">
 <!ENTITY importCardFromDirLabel "Importar contactos desde una carpeta">
-<!ENTITY renameCatFromAccountsOrCatsLabel "Cambiar el nombre de la categoría">
+<!ENTITY editCatFromAccountsOrCatsLabel "Editar categoría">
 <!ENTITY convertCatFromAccountsOrCatsLabel "Convertir la categoría en lista">
 <!ENTITY removeCatFromAccountsOrCatsLabel "Eliminar la categoría">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Búsqueda de contactos duplicados en el directorio corriente">

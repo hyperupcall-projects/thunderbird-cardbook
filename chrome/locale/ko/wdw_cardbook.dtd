@@ -132,7 +132,7 @@
 <!ENTITY exportCardToDirLabel "디렉토리로 내보내기">
 <!ENTITY importCardFromFileLabel "파일에서 연락처 가져 오기">
 <!ENTITY importCardFromDirLabel "디렉토리에서 연락처 가져 오기">
-<!ENTITY renameCatFromAccountsOrCatsLabel "카테고리 이름 변경">
+<!ENTITY editCatFromAccountsOrCatsLabel "분류 편집">
 <!ENTITY convertCatFromAccountsOrCatsLabel "카테고리를 목록으로 변환">
 <!ENTITY removeCatFromAccountsOrCatsLabel "카테고리 삭제">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "현재 주소록에서 연락처 중복 찾기">

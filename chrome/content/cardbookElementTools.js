@@ -31,6 +31,23 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			} catch (e) {}
 		},
 
+		addCategoriesRow: function (aCategories) {
+			var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
+			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
+			var aParent = document.getElementById('categories' + panesView + 'Row');
+
+			for (category of aCategories) {
+				var aLabel = document.createElement('label');
+				aParent.appendChild(aLabel);
+				aLabel.setAttribute('id', category + 'Label');
+				aLabel.setAttribute('value', category);
+				if (category in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
+					aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
+				}
+				aLabel.setAttribute('type', 'category_' + category);
+			}
+		},
+
 		addGroupbox: function (aType) {
 			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
 			var aParent = document.getElementById(panesView + 'Rows');

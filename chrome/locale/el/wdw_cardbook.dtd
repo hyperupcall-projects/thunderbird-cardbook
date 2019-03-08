@@ -132,7 +132,7 @@
 <!ENTITY exportCardToDirLabel "Εξαγωγή σε έναν κατάλογο">
 <!ENTITY importCardFromFileLabel "Εισαγωγή επαφών από ένα αρχείο">
 <!ENTITY importCardFromDirLabel "Εισαγωγή επαφών από έναν κατάλογο">
-<!ENTITY renameCatFromAccountsOrCatsLabel "Μετονομασία κατηγορίας">
+<!ENTITY editCatFromAccountsOrCatsLabel "Επεξεργασία κατηγορίας">
 <!ENTITY convertCatFromAccountsOrCatsLabel "Μετατροπή κατηγορίας στη λίστα">
 <!ENTITY removeCatFromAccountsOrCatsLabel "Κατάργηση κατηγορίας">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Βρείτε διπλές επαφές στο τρέχον βιβλίο διευθύνσεων">

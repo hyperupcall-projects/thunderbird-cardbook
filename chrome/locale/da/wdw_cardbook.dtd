@@ -132,7 +132,7 @@
 <!ENTITY exportCardToDirLabel "Eksporter til et katalog">
 <!ENTITY importCardFromFileLabel "Importer kontakter fra en fil">
 <!ENTITY importCardFromDirLabel "Importer kontakter fra et katalog">
-<!ENTITY renameCatFromAccountsOrCatsLabel "Omdøb kategori">
+<!ENTITY editCatFromAccountsOrCatsLabel "Rediger kategori">
 <!ENTITY convertCatFromAccountsOrCatsLabel "Konverter kategori til liste">
 <!ENTITY removeCatFromAccountsOrCatsLabel "Fjern kategori">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Find duplikerede kontakter i nuværende adressebog">

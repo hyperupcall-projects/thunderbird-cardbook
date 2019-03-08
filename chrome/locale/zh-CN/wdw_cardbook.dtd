@@ -132,7 +132,7 @@
 <!ENTITY exportCardToDirLabel "导出到目录">
 <!ENTITY importCardFromFileLabel "从文件导入联系人">
 <!ENTITY importCardFromDirLabel "从目录导入联系人">
-<!ENTITY renameCatFromAccountsOrCatsLabel "重命名类别">
+<!ENTITY editCatFromAccountsOrCatsLabel "编辑类别">
 <!ENTITY convertCatFromAccountsOrCatsLabel "转换类别为列表">
 <!ENTITY removeCatFromAccountsOrCatsLabel "删除类别">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "在当前通讯录中查找重复联系人">

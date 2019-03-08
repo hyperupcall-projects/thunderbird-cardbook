@@ -1075,7 +1075,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 		adjustFields: function () {
 			var nullableFields = {fn: [ 'fn' ],
 									pers: [ 'lastname', 'firstname', 'othername', 'prefixname', 'suffixname', 'nickname', 'bday', 'gender', 'birthplace', 'anniversary', 'deathdate', 'deathplace' ],
-									categories: [ 'categories' ],
 									note: [ 'note' ],
 									misc: [ 'mailer', 'geo', 'sortstring', 'class1', 'tz', 'agent', 'key', 'photolocalURI', 'photoURI', 'logolocalURI', 'logoURI', 'soundlocalURI', 'soundURI' ],
 									tech: [ 'dirPrefId', 'version', 'prodid', 'uid', 'cardurl', 'rev', 'etag' ],
@@ -1218,6 +1217,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 				}
 			}
 			
+			var groupbox = document.getElementById('categoriesclassicalGroupbox');
+			if (document.getElementById('categoriesclassicalRow').childElementCount != "0") {
+				groupbox.removeAttribute('hidden');
+			} else {
+				groupbox.setAttribute('hidden', 'true');
+			}
+			var groupbox = document.getElementById('categoriesmodernGroupbox');
+			if (document.getElementById('categoriesmodernRow').childElementCount != "0") {
+				groupbox.removeAttribute('hidden');
+			} else {
+				groupbox.setAttribute('hidden', 'true');
+			}
 			var groupbox = document.getElementById('orgGroupbox');
 			if (document.getElementById('orgRows').childElementCount != "0") {
 				groupbox.removeAttribute('hidden');

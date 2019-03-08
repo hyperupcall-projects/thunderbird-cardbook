@@ -247,8 +247,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		clearCard: function () {
 			cardbookUtils.clearCard();
 			cardbookElementTools.deleteRowsAllTypes();
-			document.getElementById('categoriesclassicalTextBox').value = "";
-			document.getElementById('categoriesmodernTextBox').value = "";
+			cardbookElementTools.deleteRows('categoriesclassicalRow');
+			cardbookElementTools.deleteRows('categoriesmodernRow');
 			cardbookUtils.adjustFields();
 		},
 		
@@ -257,10 +257,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			cardbookUtils.displayCard(aCard, true, true);
 			document.getElementById('vcardTextBox').value = cardbookUtils.cardToVcardData(aCard, false);
 			document.getElementById('vcardTextBox').setAttribute('readonly', 'true');
-			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
-			document.getElementById('categories' + panesView + 'TextBox').value = cardbookUtils.formatCategories(aCard.categories);
-			document.getElementById('categories' + panesView + 'TextBox').setAttribute('readonly', 'true');
-			document.getElementById('categories' + panesView + 'TextBox').setAttribute('rows', aCard.categories.length);
+			cardbookElementTools.addCategoriesRow(cardbookUtils.sortArrayByString(aCard.categories,1));
 			cardbookUtils.adjustFields();
 		},
 		
@@ -2101,7 +2098,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			} else if (myTarget == cardbookUtils.getAccountId(myTarget)) {
 				wdw_cardbook.editAddressbook();
 			} else {
-				wdw_cardbook.selectCategoryToAction('RENAME');
+				wdw_cardbook.selectCategoryToAction('EDIT');
 			}
 		},
 
@@ -2123,6 +2120,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					for (category in cardbookRepository.cardbookCategoryColors) {
 						var color = cardbookRepository.cardbookCategoryColors[category];
 						cardbookRepository.createCssAccountRules(styleSheet, 'category_' + category, color);
+						cardbookRepository.createCssCategoryRules(styleSheet, 'category_' + category, color);
 						cardbookRepository.createCssCardRules(styleSheet, 'category_' + category, color);
 					}
 					cardbookRepository.reloadCss(styleSheet.href);
@@ -2323,7 +2321,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							wdw_cardbook.removeCategory(myDirPrefId, myCategoryName, true);
 						} else if (aAction === "CONVERT") {
 							wdw_cardbook.convertCategoryToList(myDirPrefId, myCategoryName);
-						} else if (aAction === "RENAME") {
+						} else if (aAction === "EDIT") {
 							wdw_cardbook.renameCategory(myDirPrefId, myCategoryName, true);
 						}
 					}
@@ -2690,22 +2688,22 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					wdw_cardbook.enableOrDisableElement(['pasteCardsFromAccountsOrCats', 'importCardsFromFileFromAccountsOrCats', 'importCardsFromDirFromAccountsOrCats', 'syncAccountFromAccountsOrCats'], true);
 				}
 				if (myTree.view.isContainer(myTree.currentIndex)) {
-					wdw_cardbook.enableOrDisableElement(['removeCatFromAccountsOrCats', 'renameCatFromAccountsOrCats', 'convertCatFromAccountsOrCats'], true);
+					wdw_cardbook.enableOrDisableElement(['removeCatFromAccountsOrCats', 'editCatFromAccountsOrCats', 'convertCatFromAccountsOrCats'], true);
 				} else {
 					var mySepPosition = myAccountId.indexOf("::",0);
 					var myCategoryName = myAccountId.substr(mySepPosition+2, myAccountId.length);
 					if (myCategoryName == cardbookRepository.cardbookUncategorizedCards) {
 						wdw_cardbook.enableOrDisableElement(['removeCatFromAccountsOrCats'], true);
-						wdw_cardbook.enableOrDisableElement(['renameCatFromAccountsOrCats'], false);
+						wdw_cardbook.enableOrDisableElement(['editCatFromAccountsOrCats'], false);
 						wdw_cardbook.enableOrDisableElement(['convertCatFromAccountsOrCats'], true);
 					} else {
 						if (cardbookPreferences.getReadOnly(myPrefId)) {
 							wdw_cardbook.enableOrDisableElement(['removeCatFromAccountsOrCats'], true);
-							wdw_cardbook.enableOrDisableElement(['renameCatFromAccountsOrCats'], true);
+							wdw_cardbook.enableOrDisableElement(['editCatFromAccountsOrCats'], true);
 							wdw_cardbook.enableOrDisableElement(['convertCatFromAccountsOrCats'], true);
 						} else {
 							wdw_cardbook.enableOrDisableElement(['removeCatFromAccountsOrCats'], false);
-							wdw_cardbook.enableOrDisableElement(['renameCatFromAccountsOrCats'], false);
+							wdw_cardbook.enableOrDisableElement(['editCatFromAccountsOrCats'], false);
 							wdw_cardbook.enableOrDisableElement(['convertCatFromAccountsOrCats'], false);
 						}
 					}
@@ -2730,7 +2728,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (document.getElementById('cardsTree').view.rowCount == 0) {
 					wdw_cardbook.enableOrDisableElement(['toEmailCardsFromAccountsOrCats', 'ccEmailCardsFromAccountsOrCats', 'bccEmailCardsFromAccountsOrCats', 'shareCardsByEmailFromAccountsOrCats', 'cutCardsFromAccountsOrCats',
 														'copyCardsFromAccountsOrCats', 'exportCardsToFileFromAccountsOrCats', 'exportCardsToDirFromAccountsOrCats', 'generateFnFromAccountsOrCats',
-														'findDuplicatesFromAccountsOrCats', 'renameCatFromAccountsOrCats', 'removeCatFromAccountsOrCats', 'convertCatFromAccountsOrCats', 'printFromAccountsOrCats'], true);
+														'findDuplicatesFromAccountsOrCats', 'editCatFromAccountsOrCats', 'removeCatFromAccountsOrCats', 'convertCatFromAccountsOrCats', 'printFromAccountsOrCats'], true);
 				} else if (document.getElementById('cardsTree').view.rowCount == 1) {
 					wdw_cardbook.enableOrDisableElement(['toEmailCardsFromAccountsOrCats', 'ccEmailCardsFromAccountsOrCats', 'bccEmailCardsFromAccountsOrCats', 'shareCardsByEmailFromAccountsOrCats',
 														'copyCardsFromAccountsOrCats', 'exportCardsToFileFromAccountsOrCats', 'exportCardsToDirFromAccountsOrCats', 'findDuplicatesFromAccountsOrCats',
@@ -2752,7 +2750,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				wdw_cardbook.enableOrDisableElement(['toEmailCardsFromAccountsOrCats', 'ccEmailCardsFromAccountsOrCats', 'bccEmailCardsFromAccountsOrCats', 'shareCardsByEmailFromAccountsOrCats', 'cutCardsFromAccountsOrCats',
 													'copyCardsFromAccountsOrCats', 'pasteCardsFromAccountsOrCats', 'exportCardsToFileFromAccountsOrCats', 'exportCardsToDirFromAccountsOrCats', 'importCardsFromFileFromAccountsOrCats',
 													'importCardsFromDirFromAccountsOrCats', 'editAccountFromAccountsOrCats', 'removeAccountFromAccountsOrCats',
-													'renameCatFromAccountsOrCats', 'removeCatFromAccountsOrCats', 'convertCatFromAccountsOrCats', 'enableOrDisableFromAccountsOrCats', 'readOnlyOrReadWriteFromAccountsOrCats',
+													'editCatFromAccountsOrCats', 'removeCatFromAccountsOrCats', 'convertCatFromAccountsOrCats', 'enableOrDisableFromAccountsOrCats', 'readOnlyOrReadWriteFromAccountsOrCats',
 													'syncAccountFromAccountsOrCats', 'generateFnFromAccountsOrCats', 'findDuplicatesFromAccountsOrCats', 'printFromAccountsOrCats'], true);
 			}
 		},

@@ -132,7 +132,7 @@
 <!ENTITY exportCardToDirLabel "Exportar para diretoria">
 <!ENTITY importCardFromFileLabel "Importar cartões de ficheiro">
 <!ENTITY importCardFromDirLabel "Importar cartões de diretoria">
-<!ENTITY renameCatFromAccountsOrCatsLabel "Renomear categoria">
+<!ENTITY editCatFromAccountsOrCatsLabel "Editar categoria">
 <!ENTITY convertCatFromAccountsOrCatsLabel "Converter categoria para lista">
 <!ENTITY removeCatFromAccountsOrCatsLabel "Remover categoria">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Procurar duplicados na agenda actual">

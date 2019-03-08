@@ -25,13 +25,13 @@
 <!ENTITY deleteInCardBookMenuAccesskey "D">
 <!ENTITY IMPPMenuLabel "Connect To">
 <!ENTITY IMPPMenuAccesskey "o">
-<!ENTITY findAllEmailsFromContactMessengerLabel "Find emails related to this contact">
+<!ENTITY findAllEmailsFromContactMessengerLabel "Find Emails Related to this Contact">
 <!ENTITY findAllEmailsFromContactMessengerAccesskey "c">
-<!ENTITY findEmailsFromEmailMessengerLabel "Find emails related to this email address">
+<!ENTITY findEmailsFromEmailMessengerLabel "Find Emails Related to this Email Address">
 <!ENTITY findEmailsFromEmailMessengerAccesskey "e">
-<!ENTITY findAllEventsFromContactMessengerLabel "Find calendar events related to this contact">
+<!ENTITY findAllEventsFromContactMessengerLabel "Find Calendar Events Related to this Contact">
 <!ENTITY findAllEventsFromContactMessengerAccesskey "c">
-<!ENTITY findEventsFromEmailMessengerLabel "Find calendar events related to this email address">
+<!ENTITY findEventsFromEmailMessengerLabel "Find Calendar Events Related to this Email Address">
 <!ENTITY findEventsFromEmailMessengerAccesskey "e">
 
 <!ENTITY mailContext-addToCardBookMenuLabel "Add CardBook Contact…">

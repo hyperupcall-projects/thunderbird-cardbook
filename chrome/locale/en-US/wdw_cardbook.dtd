@@ -7,18 +7,18 @@
 <!ENTITY cardbookAccountMenuLabel "Address Book">
 
 <!ENTITY cardbookAccountMenuAddServerLabel "New Address Book">
-<!ENTITY cardbookAccountMenuEditServerLabel "Edit address book">
-<!ENTITY cardbookAccountMenuCloseServerLabel "Delete address book">
-<!ENTITY cardbookAccountMenuSyncLabel "Synchronize address book">
-<!ENTITY cardbookAccountMenuSyncsLabel "Synchronize all address books">
+<!ENTITY cardbookAccountMenuEditServerLabel "Edit Address Book">
+<!ENTITY cardbookAccountMenuCloseServerLabel "Delete Address Book">
+<!ENTITY cardbookAccountMenuSyncLabel "Synchronize Address Book">
+<!ENTITY cardbookAccountMenuSyncsLabel "Synchronize All Address Books">
 
 <!ENTITY cardbookContactsMenuLabel "Contacts">
 
 <!ENTITY cardbookToolsMenuLabel "Tools">
-<!ENTITY cardbookToolsMenuBirthdayListLabel "View anniversary list">
-<!ENTITY cardbookToolsMenuSyncLightningLabel "Add anniversaries to calendar">
-<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Find duplicate contacts in all address books">
-<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Find duplicate contacts in current address book">
+<!ENTITY cardbookToolsMenuBirthdayListLabel "View Anniversary List">
+<!ENTITY cardbookToolsMenuSyncLightningLabel "Add Anniversaries to Calendar">
+<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Find Duplicate Contacts in all Address Books">
+<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Find Duplicate Contacts in Current Address Book">
 <!ENTITY cardbookToolsMenuPrefsLabel "CardBook Preferences">
 
 <!ENTITY cardbookToolbarLabel "CardBook Toolbar">
@@ -99,27 +99,27 @@
 <!ENTITY etagLabel "Etag">
 
 <!ENTITY localizeadrTreeLabel "Show on Map">
-<!ENTITY toEmailEmailTreeLabel "Write a new message">
-<!ENTITY ccEmailEmailTreeLabel "Write a new message (copy / cc)">
-<!ENTITY bccemailemailTreeLabel "Write a new message (blind copy / bcc)">
-<!ENTITY findemailemailTreeLabel "Find emails related to this email address">
-<!ENTITY findeventemailTreeLabel "Find calendar events related to this email address">
+<!ENTITY toEmailEmailTreeLabel "Write a New Message">
+<!ENTITY ccEmailEmailTreeLabel "Write a New Message (copy / cc)">
+<!ENTITY bccemailemailTreeLabel "Write a New Message (blind copy / bcc)">
+<!ENTITY findemailemailTreeLabel "Find Emails Related to this Email Address">
+<!ENTITY findeventemailTreeLabel "Find Calendar Events Related to this Email Address">
 <!ENTITY openURLTreeLabel "Open URL">
 
-<!ENTITY copyCardTreeLabel "Copy entry">
-<!ENTITY pasteCardTreeLabel "Paste entry">
+<!ENTITY copyCardTreeLabel "Copy Entry">
+<!ENTITY pasteCardTreeLabel "Paste Entry">
 
-<!ENTITY toEmailCardFromAccountsOrCatsLabel "Write a new message">
-<!ENTITY toEmailCardFromCardsLabel "Write a new message">
-<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Write a new message (copy / cc)">
-<!ENTITY ccEmailCardFromCardsLabel "Write a new message (copy / cc)">
-<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Write a new message (blind copy / bcc)">
-<!ENTITY bccEmailCardFromCardsLabel "Write a new message (blind copy / bcc)">
-<!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Share by email">
-<!ENTITY shareCardByEmailFromCardsLabel "Share by email">
+<!ENTITY toEmailCardFromAccountsOrCatsLabel "Write a New Message">
+<!ENTITY toEmailCardFromCardsLabel "Write a New Message">
+<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Write a New Message (copy / cc)">
+<!ENTITY ccEmailCardFromCardsLabel "Write a New Message (copy / cc)">
+<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Write a New Message (blind copy / bcc)">
+<!ENTITY bccEmailCardFromCardsLabel "Write a New Message (blind copy / bcc)">
+<!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Share by Email">
+<!ENTITY shareCardByEmailFromCardsLabel "Share by Email">
 <!ENTITY categoryLabel "Category">
-<!ENTITY findEmailsFromCardsLabel "Find emails related to this contact">
-<!ENTITY findEventsFromCardsLabel "Find calendar events related to this contact">
+<!ENTITY findEmailsFromCardsLabel "Find Emails Related to this Contact">
+<!ENTITY findEventsFromCardsLabel "Find Calendar Events Related to this Contact">
 <!ENTITY localizeCardFromCardsLabel "Show on Map">
 <!ENTITY openURLCardFromCardsLabel "Open URLs">
 <!ENTITY cutCardFromAccountsOrCatsLabel "Cut">
@@ -128,20 +128,20 @@
 <!ENTITY copyCardFromCardsLabel "Copy">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Paste">
 <!ENTITY pasteCardFromCardsLabel "Paste">
-<!ENTITY exportCardToFileLabel "Export to a file">
-<!ENTITY exportCardToDirLabel "Export to a directory">
-<!ENTITY importCardFromFileLabel "Import contacts from a file">
-<!ENTITY importCardFromDirLabel "Import contacts from a directory">
-<!ENTITY renameCatFromAccountsOrCatsLabel "Rename category">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Convert category to list">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Remove category">
-<!ENTITY findDuplicatesFromAccountsOrCatsLabel "Find duplicate contacts in current address book">
+<!ENTITY exportCardToFileLabel "Export to a File">
+<!ENTITY exportCardToDirLabel "Export to a Directory">
+<!ENTITY importCardFromFileLabel "Import Contacts from a File">
+<!ENTITY importCardFromDirLabel "Import Contacts from a Directory">
+<!ENTITY editCatFromAccountsOrCatsLabel "Edit Category">
+<!ENTITY convertCatFromAccountsOrCatsLabel "Convert Category to List">
+<!ENTITY removeCatFromAccountsOrCatsLabel "Remove Category">
+<!ENTITY findDuplicatesFromAccountsOrCatsLabel "Find Duplicate Contacts in Current Address Book">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Generate Display Names">
-<!ENTITY mergeCardsFromCardsLabel "Merge contacts">
-<!ENTITY duplicateCardFromCardsLabel "Duplicate contact">
-<!ENTITY convertListToCategoryFromCardsLabel "Convert list to category">
-<!ENTITY editAccountFromAccountsOrCatsLabel "Edit address book">
-<!ENTITY syncAccountFromAccountsOrCatsLabel "Synchronize address book">
-<!ENTITY removeAccountFromAccountsOrCatsLabel "Delete address book">
+<!ENTITY mergeCardsFromCardsLabel "Merge Contacts">
+<!ENTITY duplicateCardFromCardsLabel "Duplicate Contact">
+<!ENTITY convertListToCategoryFromCardsLabel "Convert List to Category">
+<!ENTITY editAccountFromAccountsOrCatsLabel "Edit Address Book">
+<!ENTITY syncAccountFromAccountsOrCatsLabel "Synchronize Address Book">
+<!ENTITY removeAccountFromAccountsOrCatsLabel "Delete Address Book">
 
 <!ENTITY IMPPMenuLabel "Connect To">

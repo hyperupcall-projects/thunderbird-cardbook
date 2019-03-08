@@ -132,7 +132,7 @@
 <!ENTITY exportCardToDirLabel "ディレクトリにエクスポート">
 <!ENTITY importCardFromFileLabel "ファイルから連絡先をインポート">
 <!ENTITY importCardFromDirLabel "ディレクトリから連絡先をインポート">
-<!ENTITY renameCatFromAccountsOrCatsLabel "カテゴリー名を変更">
+<!ENTITY editCatFromAccountsOrCatsLabel "カテゴリーの編集">
 <!ENTITY convertCatFromAccountsOrCatsLabel "カテゴリーをリストに変換">
 <!ENTITY removeCatFromAccountsOrCatsLabel "カテゴリーを削除">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "重複する連絡先を現在のアドレス帳から検索">

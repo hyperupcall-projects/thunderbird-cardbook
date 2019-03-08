@@ -4,7 +4,7 @@
 <!ENTITY dateOfBirthColumnLabel "Date of event">
 <!ENTITY dateOfBirthFoundColumnLabel "Date found">
 <!ENTITY emailColumnLabel "Email">
-<!ENTITY sendEmailLabel "Write a new message">
+<!ENTITY sendEmailLabel "Write a New Message">
 <!ENTITY sendEmailAccesskey "E">
 <!ENTITY syncLightningMenuItemLabel "Synchronize with Lightning">
 <!ENTITY syncLightningMenuAccesskey "S">

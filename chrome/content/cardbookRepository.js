@@ -1719,6 +1719,14 @@ var cardbookRepository = {
 		var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
 	},
 
+	createCssCategoryRules: function (aStyleSheet, aDirPrefId, aColor) {
+		var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(aColor);
+		var ruleString1 = ".cardbookCategoryClass[type=\"" + aDirPrefId + "\"] {background-color: " + aColor + ";}";
+		var ruleIndex1 = aStyleSheet.insertRule(ruleString1, aStyleSheet.cssRules.length);
+		var ruleString2 = ".cardbookCategoryClass[type=\"" + aDirPrefId + "\"] {color: " + oppositeColor + ";}";
+		var ruleIndex2 = aStyleSheet.insertRule(ruleString2, aStyleSheet.cssRules.length);
+	},
+
 	createCssCardRules: function (aStyleSheet, aDirPrefId, aColor) {
 		var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 		var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(aColor);

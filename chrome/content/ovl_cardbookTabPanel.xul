@@ -200,9 +200,7 @@
 													<caption label="&categoriesGroupboxLabel;" class="header"/>
 													<hbox flex="1">
 														<image id="dummyCatclassicalPrefBox" class="cardbookNoPrefStarClass"/>
-														<vbox flex="1">
-															<textbox id="categoriesclassicalTextBox" flex="1" multiline="true" wrap="virtual"/>
-														</vbox>
+														<vbox id="categoriesclassicalRow"/>
 													</hbox>
 												</groupbox>
 											</hbox>
@@ -242,9 +240,7 @@
 												<caption label="&categoriesGroupboxLabel;" class="header"/>
 												<hbox flex="1">
 													<image id="dummyCatmodernPrefBox" class="cardbookNoPrefStarClass"/>
-													<vbox flex="1">
-														<textbox id="categoriesmodernTextBox" flex="1" multiline="true" wrap="virtual"/>
-													</vbox>
+													<vbox id="categoriesmodernRow"/>
 												</hbox>
 											</groupbox>
 										</vbox>
