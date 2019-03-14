@@ -381,12 +381,16 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				}
 			}
 
+			var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 			for (let cat of categoryList) {
 				let item = document.createElement("menuitem");
-				item.setAttribute("class", "menuitem-iconic cardbook-item");
+				item.setAttribute("class", "menuitem-iconic cardbook-item cardbookCategoryMenuClass");
 				item.setAttribute("label", cat);
 				item.setAttribute("value", cat);
 				item.setAttribute("type", "checkbox");
+				if (cat in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
+					item.setAttribute("colorType", 'category_' + cardbookUtils.formatCategoryForCss(cat));
+				}
 				if (aCategoryChecked.includes(cat)) {
 					item.setAttribute("checked", "true");
 				}
@@ -1173,6 +1177,20 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			}
 		},
 
+		loadCssRules: function () {
+			for (var prop in document.styleSheets) {
+				var styleSheet = document.styleSheets[prop];
+				if (styleSheet.href == "chrome://cardbook/skin/cardbookEmpty.css") {
+					cardbookRepository.deleteCssAllRules(styleSheet);
+					for (category in cardbookRepository.cardbookCategoryColors) {
+						var color = cardbookRepository.cardbookCategoryColors[category];
+						cardbookRepository.createCssCategoryRules(styleSheet, 'category_' + cardbookUtils.formatCategoryForCss(category), color);
+					}
+					cardbookRepository.reloadCss(styleSheet.href);
+				}
+			}
+		},
+
 		load: function () {
 			cardBookEditionPrefObserver.register();
 
@@ -1186,6 +1204,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			// the dirPrefId may be different from the one loaded in case of a complex search
 			wdw_cardEdition.workingCard.dirPrefId = document.getElementById('addressbookMenulist').selectedItem.value;
 			
+			wdw_cardEdition.loadCssRules();
 			wdw_cardEdition.chooseCalendarPanel();
 			wdw_cardEdition.loadDefaultVersion();
 			wdw_cardEdition.showCorrectTabs();
@@ -1300,7 +1319,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			aCard.prefixname = document.getElementById('prefixnameTextBox').value.trim();
 			aCard.nickname = document.getElementById('nicknameTextBox').value.trim();
 			aCard.bday = document.getElementById('bdayTextBox').value.trim();
-			aCard.gender = document.getElementById('genderMenulist').selectedItem.value.trim();
+			if (document.getElementById('genderMenulist') && document.getElementById('genderMenulist').selectedItem && document.getElementById('genderMenulist').selectedItem.value) {
+				aCard.gender = document.getElementById('genderMenulist').selectedItem.value.trim();
+			} else {
+				aCard.gender = "";
+			}
 			aCard.birthplace = document.getElementById('birthplaceTextBox').value.trim();
 			aCard.anniversary = document.getElementById('anniversaryTextBox').value.trim();
 			aCard.deathdate = document.getElementById('deathdateTextBox').value.trim();
@@ -1316,8 +1339,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			aCard.photo.extension = document.getElementById('photoExtensionTextBox').value;
 
 			var typesList = [ 'email', 'tel', 'url', 'adr' ];
-			for (var i in typesList) {
-				aCard[typesList[i]] = cardbookTypes.getAllTypes(typesList[i], true);
+			for (var type of typesList) {
+				aCard[type] = cardbookTypes.getAllTypes(type, true);
 			}
 			aCard.impp = cardbookTypes.getIMPPTypes();
 			

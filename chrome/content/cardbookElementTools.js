@@ -37,14 +37,20 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var aParent = document.getElementById('categories' + panesView + 'Row');
 
 			for (category of aCategories) {
+				var aBox = document.createElement('box');
+				aParent.appendChild(aBox);
+				aBox.setAttribute('flex', '1');
 				var aLabel = document.createElement('label');
-				aParent.appendChild(aLabel);
+				aBox.appendChild(aLabel);
 				aLabel.setAttribute('id', category + 'Label');
 				aLabel.setAttribute('value', category);
 				if (category in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
 					aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
 				}
-				aLabel.setAttribute('type', 'category_' + category.replace(/ /g, "_"));
+				aLabel.setAttribute('type', 'category_' + cardbookUtils.formatCategoryForCss(category));
+				var aSpacer = document.createElement('spacer');
+				aBox.appendChild(aSpacer);
+				aSpacer.setAttribute('flex', '1');
 			}
 		},
 

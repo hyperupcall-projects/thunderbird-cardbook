@@ -265,7 +265,7 @@ if ("undefined" == typeof(cardbookActions)) {
 			}
 		},
 
-		endAction: function (aActionId) {
+		endAction: function (aActionId, aForceRefresh) {
 			if (cardbookRepository.currentAction[aActionId]) {
 				var myAction = cardbookRepository.currentAction[aActionId];
 				if (myAction.files.length > 0) {
@@ -279,6 +279,8 @@ if ("undefined" == typeof(cardbookActions)) {
 					} else {
 						cardbookUtils.notifyObservers(myAction.actionCode);
 					}
+				} else if (aForceRefresh == true) {
+					cardbookUtils.notifyObservers(myAction.actionCode, "force::" + myAction.refresh);
 				}
 			}
 		}

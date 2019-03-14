@@ -57,6 +57,10 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return cardbookUtils.sortArrayByString(aCategoryList,1).join("\n");
 		},
 
+		formatCategoryForCss: function (aCategory) {
+			return aCategory.replace(/[!\"#$%&'\(\)\*\+,\.\/:;<=>\?\@\[\\\]\^`\{\|\}~ ]/g, '_');
+		},
+
 		formatTypesForDisplay: function (aTypeList) {
 			aTypeList = cardbookUtils.cleanArray(aTypeList);
 			return cardbookUtils.sortArrayByString(aTypeList,1).join("    ");
@@ -2964,16 +2968,19 @@ if ("undefined" == typeof(cardbookUtils)) {
 
 				var listOfDirPrefId = cardbookUtils.getSelectedCardsDirPrefId();
 				var selectedUid = cardbookUtils.getSelectedCardsId();
+				var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 				if (selectedUid.length > 0 && listOfDirPrefId.length == 1) {
 					var myDirPrefId = listOfDirPrefId[0];
 					var myCategoryList = cardbookUtils.cleanCategories(cardbookRepository.cardbookAccountsCategories[myDirPrefId]);
-					for (var i = 0; i < myCategoryList.length; i++) {
-						var myCategory = myCategoryList[i];
-						var myMenuItem = document.createElement("menuitem");
-						myMenuItem.setAttribute("id", myCategory);
-						myMenuItem.setAttribute("type", "checkbox");
-						myMenuItem.setAttribute("class", "menuitem-iconic");
-						myMenuItem.addEventListener("command", function(aEvent) {
+					for (category of myCategoryList) {
+						var item = document.createElement("menuitem");
+						item.setAttribute("id", category);
+						item.setAttribute("type", "checkbox");
+						item.setAttribute("class", "menuitem-iconic cardbookCategoryMenuClass");
+						if (category in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
+							item.setAttribute("colorType", 'category_' + cardbookUtils.formatCategoryForCss(category));
+						}
+						item.addEventListener("command", function(aEvent) {
 								if (this.getAttribute("checked") == "true") {
 									wdw_cardbook.addCategoryToSelectedCards(this.id, false);
 								} else {
@@ -2981,9 +2988,9 @@ if ("undefined" == typeof(cardbookUtils)) {
 								}
 								aEvent.stopPropagation();
 							}, false);
-						myMenuItem.setAttribute("label", myCategory);
-						myMenuItem.setAttribute("checked", "false");
-						myPopup.appendChild(myMenuItem);
+						item.setAttribute("label", category);
+						item.setAttribute("checked", "false");
+						myPopup.appendChild(item);
 					}
 					if (selectedUid.length == 1) {
 						var myCard = cardbookRepository.cardbookCards[selectedUid[0]];

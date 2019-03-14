@@ -77,7 +77,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 						}
 					}
 				}
-				return {result: aSourceArray[0], isAPg: true, isAlreadyThere: false};
+				return {result: aSourceArray[0], isAPg: true, isAlreadyThere: true};
 			}
 		},
 

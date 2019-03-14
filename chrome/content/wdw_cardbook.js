@@ -202,13 +202,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 								myStyle = "color_" + aCardList[row].dirPrefId;
 								for (var category in cardbookRepository.cardbookCategoryColors) {
 									if (aCardList[row].categories.includes(category)) {
-										myStyle = "color_category_" + category.replace(/ /g, "_");
+										myStyle = "color_category_" + cardbookUtils.formatCategoryForCss(category);
 										break;
 									}
 								}
 							} else {
 								if (cardbookRepository.cardbookCategoryColors[cardbookRepository.cardbookUncategorizedCards]) {
-									myStyle = "color_category_" + cardbookRepository.cardbookUncategorizedCards.replace(/ /g, "_");
+									myStyle = "color_category_" + cardbookUtils.formatCategoryForCss(cardbookRepository.cardbookUncategorizedCards);
 								} else {
 									myStyle = "color_" + aCardList[row].dirPrefId;
 								}
@@ -2105,7 +2105,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		loadCssRules: function () {
 			for (var prop in document.styleSheets) {
 				var styleSheet = document.styleSheets[prop];
-				if (styleSheet.href == "chrome://cardbook/skin/cardbookTreeChildrens.css") {
+				if (styleSheet.href == "chrome://cardbook/skin/cardbookEmpty.css") {
 					cardbookRepository.deleteCssAllRules(styleSheet);
 					for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
 						if (cardbookRepository.cardbookAccounts[i][1]) {
@@ -2119,9 +2119,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					}
 					for (category in cardbookRepository.cardbookCategoryColors) {
 						var color = cardbookRepository.cardbookCategoryColors[category];
-						cardbookRepository.createCssAccountRules(styleSheet, 'category_' + category.replace(/ /g, "_"), color);
-						cardbookRepository.createCssCategoryRules(styleSheet, 'category_' + category.replace(/ /g, "_"), color);
-						cardbookRepository.createCssCardRules(styleSheet, 'category_' + category.replace(/ /g, "_"), color);
+						var categoryCleanName = cardbookUtils.formatCategoryForCss(category);
+						cardbookRepository.createCssAccountRules(styleSheet, 'category_' + categoryCleanName, color);
+						cardbookRepository.createCssCategoryRules(styleSheet, 'category_' + categoryCleanName, color);
+						cardbookRepository.createCssCardRules(styleSheet, 'category_' + categoryCleanName, color);
 					}
 					cardbookRepository.reloadCss(styleSheet.href);
 				}
@@ -2210,10 +2211,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						return;
 					}
 
+					var myTopic = "categoryRenamed";
+					var myNewCategoryName = myArgs.type;
+					var myActionId = cardbookActions.startAction(myTopic, [aCategoryName], aDirPrefId+"::"+myNewCategoryName);
 					if (nameChanged) {
-						var myTopic = "categoryRenamed";
-						var myNewCategoryName = myArgs.type;
-						var myActionId = cardbookActions.startAction(myTopic, [aCategoryName], aDirPrefId+"::"+myNewCategoryName);
 						if (uncategorized) {
 							cardbookPreferences.setStringPref("extensions.cardbook.uncategorizedCards", myNewCategoryName);
 							cardbookRepository.renameUncategorized(aCategoryName, myNewCategoryName);
@@ -2234,7 +2235,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 								cardbookRepository.renameCategoryFromCard(myOutCard, aCategoryName, myNewCategoryName);
 								cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
 							}
-							cardbookActions.endAction(myActionId);
 						}
 						if (aCategoryName in cardbookRepository.cardbookCategoryColors) {
 							cardbookRepository.cardbookCategoryColors[myNewCategoryName] = cardbookRepository.cardbookCategoryColors[aCategoryName];
@@ -2255,6 +2255,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						cardbookRepository.saveCategoryColors();
 						wdw_cardbook.loadCssRules();
 					}
+					cardbookActions.endAction(myActionId, true);
 				};
 				var myArgs = {type: aCategoryName, context: "EditCat", typeAction: "", validationList: myValidationList, 
 								color: cardbookRepository.cardbookCategoryColors[aCategoryName], oldColor: cardbookRepository.cardbookCategoryColors[aCategoryName],

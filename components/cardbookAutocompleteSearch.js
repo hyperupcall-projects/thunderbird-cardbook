@@ -386,13 +386,13 @@ cardbookAutocompleteSearch.prototype = {
 										myStyle = myType + "_color_" + myDirPrefId;
 										for (var category in cardbookRepository.cardbookCategoryColors) {
 											if (myCard.categories.includes(category)) {
-												myStyle = myType + "_color_category_" + category.replace(/ /g, "_");
+												myStyle = myType + "_color_category_" + cardbookUtils.formatCategoryForCss(category);
 												break;
 											}
 										}
 									} else {
 										if (cardbookRepository.cardbookCategoryColors[cardbookRepository.cardbookUncategorizedCards]) {
-											myStyle = myType + "_color_category_" + cardbookRepository.cardbookUncategorizedCards.replace(/ /g, "_");
+											myStyle = myType + "_color_category_" + cardbookUtils.formatCategoryForCss(cardbookRepository.cardbookUncategorizedCards);
 										} else {
 											myStyle = myType + "_color_" + myDirPrefId;
 										}
@@ -472,7 +472,7 @@ cardbookAutocompleteSearch.prototype = {
 									}
 								}
 								if (cardbookRepository.cardbookCategoryColors[myCategory]) {
-									var myStyle = myType + "_color_category_" + myCategory.replace(/ /g, "_");
+									var myStyle = myType + "_color_category_" + cardbookUtils.formatCategoryForCss(myCategory);
 								} else {
 									var myStyle = myType + "_color_" + myDirPrefId;
 								}

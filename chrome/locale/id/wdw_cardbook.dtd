@@ -132,7 +132,7 @@
 <!ENTITY exportCardToDirLabel "Ekspor ke direktori">
 <!ENTITY importCardFromFileLabel "mpor kontak dari sebuah file">
 <!ENTITY importCardFromDirLabel "Impor kontak dari sebuah direktori">
-<!ENTITY editCatFromAccountsOrCatsLabel "Edit Kategori">
+<!ENTITY editCatFromAccountsOrCatsLabel "Edit kategori">
 <!ENTITY convertCatFromAccountsOrCatsLabel "Ubah kategori ke daftar">
 <!ENTITY removeCatFromAccountsOrCatsLabel "Hapus kategori">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Temukan duplikat kontak di buku alamat saat ini">
