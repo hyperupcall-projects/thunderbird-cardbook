@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Mengaktifkan atau menonaktifkan pencarian dan sinkronisasi buku alamat.">
 <!ENTITY colorAccountsTooltip "Warna buku alamat hasil pencarian (gunakan saat pencarian mencakup beberapa buku alamat)">
 <!ENTITY readonlyAccountsTooltip "Setel buku alamat dalam mode baca-tulis atau baca tulis.">
+<!ENTITY searchRemoteLabel "??This address book shows contacts only after a search??">
 
 <!ENTITY cardbookAccountMenuLabel "Buku Alamat">
 

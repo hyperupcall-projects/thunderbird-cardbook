@@ -26,6 +26,7 @@
 	<!-- for drag and drop -->
 	<script type="application/javascript" src="chrome://global/content/nsDragAndDrop.js"/>
 
+	<script src="chrome://cardbook/content/cardbookActions.js"/>
 	<script src="chrome://cardbook/content/wdw_log.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
@@ -98,7 +99,7 @@
 				id="peopleSearchInput"
 				class="searchBox"
 				flex="1"
-				oncommand="wdw_cardbookContactsSidebar.search();"/>
+				oncommand="wdw_cardbookContactsSidebar.onSearchEntered();"/>
 		</vbox>
 		
 		<separator class="thin"/>

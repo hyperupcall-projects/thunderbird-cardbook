@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Nume">
 <!ENTITY namePage.color.label "Culoare">
 <!ENTITY namePage.urnuuid.label "Utilizează urn:uuid">
-<!ENTITY namePage.readonly.label "Mod numai citire">
+<!ENTITY namePage.DBCached.label "Lucrează offline">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Proprietăți agendă">

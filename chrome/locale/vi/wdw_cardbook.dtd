@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Bật hoặc vô hiệu hóa tìm kiếm và đồng bộ hóa sổ địa chỉ.">
 <!ENTITY colorAccountsTooltip "Kết quả tìm kiếm sổ địa chỉ màu (sử dụng khi tìm kiếm kéo dài nhiều sổ địa chỉ)">
 <!ENTITY readonlyAccountsTooltip "Đặt sổ địa chỉ ở chế độ chỉ đọc hoặc chế độ đọc-ghi.">
+<!ENTITY searchRemoteLabel "??This address book shows contacts only after a search??">
 
 <!ENTITY cardbookAccountMenuLabel "Sổ Địa Chỉ">
 

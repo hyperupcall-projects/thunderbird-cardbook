@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "In- of uitschakelen van zoeken en synchroniseren van adresboeken.">
 <!ENTITY colorAccountsTooltip "Kleur adresboek.">
 <!ENTITY readonlyAccountsTooltip "Zet adresboeken in lezen-/schrijven-modus of in alleen lezen-modus">
+<!ENTITY searchRemoteLabel "Dit adresboek toont alleen contacten na een zoekopdracht">
 
 <!ENTITY cardbookAccountMenuLabel "Adresboek">
 

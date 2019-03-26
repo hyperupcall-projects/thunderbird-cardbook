@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Név">
 <!ENTITY namePage.color.label "Szín">
 <!ENTITY namePage.urnuuid.label "Használ urn:uuid">
-<!ENTITY namePage.readonly.label "Mód: csak olvasható">
+<!ENTITY namePage.DBCached.label "Kapcsolat nélküli munka">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Névjegytár mappák tulajdonságok">

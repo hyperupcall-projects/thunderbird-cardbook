@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Provincie">
 <!ENTITY adrPostalCodeLabel "Postcode">
 <!ENTITY adrCountryLabel "Land">
+<!ENTITY deprecatedLabel "Niet meer ondersteund">

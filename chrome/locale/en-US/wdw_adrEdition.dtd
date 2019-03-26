@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Region (State or Province)">
 <!ENTITY adrPostalCodeLabel "Postal code">
 <!ENTITY adrCountryLabel "Country">
+<!ENTITY deprecatedLabel "Deprecated">

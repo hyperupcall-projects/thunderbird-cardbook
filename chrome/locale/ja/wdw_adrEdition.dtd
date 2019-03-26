@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "都道府県">
 <!ENTITY adrPostalCodeLabel "郵便番号">
 <!ENTITY adrCountryLabel "国">
+<!ENTITY deprecatedLabel "廃止予定">

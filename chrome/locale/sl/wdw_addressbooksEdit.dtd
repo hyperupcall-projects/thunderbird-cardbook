@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "N">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Uporabi urn:uuid">
-<!ENTITY urnuuidAccesskey "U">
+<!ENTITY DBCachedLabel "Nepovezan način">
 
 <!ENTITY autoSyncGroupboxLabel "Občasna sinhronizacija">
 <!ENTITY autoSyncLabel "Omnogoči občasno sinhronizacijo">

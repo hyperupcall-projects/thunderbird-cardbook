@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Województwo">
 <!ENTITY adrPostalCodeLabel "Kod pocztowy">
 <!ENTITY adrCountryLabel "Państwo">
+<!ENTITY deprecatedLabel "Przestarzałe">

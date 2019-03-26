@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Tiểu bang / Tỉnh">
 <!ENTITY adrPostalCodeLabel "Mã ZIP/Bưu chính">
 <!ENTITY adrCountryLabel "Quốc gia">
+<!ENTITY deprecatedLabel "Không phát triển nữa">

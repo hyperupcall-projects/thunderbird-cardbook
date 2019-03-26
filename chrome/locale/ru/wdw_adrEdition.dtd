@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Регион (Край или Район)">
 <!ENTITY adrPostalCodeLabel "Почтовый индекс">
 <!ENTITY adrCountryLabel "Страна">
+<!ENTITY deprecatedLabel "Устарело">

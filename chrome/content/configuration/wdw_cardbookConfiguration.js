@@ -1247,7 +1247,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 
 		validateTypes: function () {
 			Services.prefs.deleteBranch(cardbookPreferences.prefCardBookCustomTypes);
-			var ABTypes = [ 'CARDDAV' , 'GOOGLE', 'APPLE', 'YAHOO' ];
+			var ABTypes = [ 'CARDDAV', 'GOOGLE', 'APPLE', 'YAHOO' ];
 			for (var i in ABTypes) {
 				var myABType = ABTypes[i];
 				for (var j in cardbookRepository.multilineFields) {

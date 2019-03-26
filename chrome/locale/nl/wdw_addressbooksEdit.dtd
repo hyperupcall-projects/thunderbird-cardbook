@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "A">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Gebruik maken van urn:uuid">
-<!ENTITY urnuuidAccesskey "G">
+<!ENTITY DBCachedLabel "Offline werken">
 
 <!ENTITY autoSyncGroupboxLabel "Periodiek synchroniseren">
 <!ENTITY autoSyncLabel "Periodiek synchroniseren inschakelen">

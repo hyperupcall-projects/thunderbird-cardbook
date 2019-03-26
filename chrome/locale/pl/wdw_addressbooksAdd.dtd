@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Nazwa">
 <!ENTITY namePage.color.label "Kolor">
 <!ENTITY namePage.urnuuid.label "Używaj urn:uuid">
-<!ENTITY namePage.readonly.label "Tryb tylko do odczytu">
+<!ENTITY namePage.DBCached.label "Pracuj w trybie offline">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Właściwości książek adresowych">

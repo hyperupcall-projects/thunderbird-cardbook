@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Povolit nebo zakázat vyhledávání a synchronizaci adresářů.">
 <!ENTITY colorAccountsTooltip "Obarvit výsledky vyhledáváání (použít když vyhledávání zahrnují více adresářů).">
 <!ENTITY readonlyAccountsTooltip "Nastavte adresáře jako zapisovatelné, nebo jako jen pro čtení.">
+<!ENTITY searchRemoteLabel "Tato složka kontaktů zobrazuje kontakty pouze po vyhledání">
 
 <!ENTITY cardbookAccountMenuLabel "Adresář">
 

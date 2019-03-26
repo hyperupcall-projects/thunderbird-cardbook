@@ -281,6 +281,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 		
 		finishSync: function(aPrefId, aPrefName, aPrefType) {
+			cardbookUtils.notifyObservers("syncFisnished", aPrefId);
 			if (cardbookUtils.isMyAccountRemote(aPrefType)) {
 				if (cardbookRepository.cardbookServerSyncRequest[aPrefId] == 0) {
 					cardbookUtils.formatStringForOutput("synchroNotTried", [aPrefName]);
@@ -951,7 +952,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 												} else {
 													var etag = prop2["getetag"][0];
 												}
-												var myUrl = aConnection.connUrl + href;
 												try {
 													var myContent = decodeURIComponent(prop2["address-data"][0]);
 												}
@@ -1016,7 +1016,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				var subArray = cardbookRepository.cardbookServerMultiGetArray[aConnection.connPrefId].slice(i, i + +multiget);
 				let request = new cardbookWebDAV(aConnection, listener_multiget, "", true);
 				cardbookRepository.cardbookServerMultiGetRequest[aConnection.connPrefId]++;
-				request.report(subArray);
+				request.reportMultiget(subArray);
 			}
 		},
 
@@ -1027,13 +1027,13 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 
 		getCacheFiles: function (aPrefId) {
-			if (!(cardbookRepository.filesFromCacheDB[aPrefId])) {
-				cardbookRepository.filesFromCacheDB[aPrefId] = {};
+			cardbookRepository.filesFromCacheDB[aPrefId] = {};
+			if (cardbookRepository.cardbookFileCacheCards[aPrefId]) {
+				cardbookRepository.filesFromCacheDB[aPrefId] = JSON.parse(JSON.stringify(cardbookRepository.cardbookFileCacheCards[aPrefId]));
 			}
 			var length = 0;
 			if (cardbookRepository.cardbookFileCacheCards[aPrefId]) {
 				for (var i in cardbookRepository.cardbookFileCacheCards[aPrefId]) {
-					cardbookRepository.filesFromCacheDB[aPrefId][i] = "1";
 					length++;
 				}
 			}
@@ -1144,7 +1144,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					params["aMode"] = aMode;
 					params["aPrefIdType"] = aPrefIdType;
 					params["aDirPrefId"] = aConnection.connPrefId;
-					cardbookIndexedDB.getCardByCacheuri(i, cardbookSynchronization.handleRemainingCacheAsync, params);
+					cardbookSynchronization.handleRemainingCacheAsync(cardbookRepository.filesFromCacheDB[aConnection.connPrefId][i], params);
 				}
 			}
 		},
@@ -1313,7 +1313,114 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerSyncCompareWithCacheDone[aConnection.connPrefId]++;
 		},
 
-		googleSyncCards: function(aConnection, aMode, aPrefIdType) {
+		serverSearchRemote: function(aConnection, aMode, aValue, aPrefIdType) {
+			var listener_reportQuery = {
+				onDAVQueryComplete: function(status, response, askCertificate) {
+					if (status == 0) {
+						if (askCertificate) {
+							var certificateExceptionAdded = false;
+							var certificateExceptionAdded = cardbookSynchronization.addCertificateException(cardbookSynchronization.getRootUrl(aConnection.connUrl));
+							if (certificateExceptionAdded) {
+								cardbookSynchronization.serverSearchRemote(aConnection, aValue, aPrefIdType);
+							} else {
+								cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSearchRemote", aConnection.connUrl, status], "Error");
+								cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+								cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+							}
+						} else {
+							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSearchRemote", aConnection.connUrl, status], "Error");
+							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+						}
+					} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
+						cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+						try {
+							if (response["multistatus"][0] && response["multistatus"][0]["response"]) {
+								let jsonResponses = response["multistatus"][0]["response"];
+								for (var prop in jsonResponses) {
+									var jsonResponse = jsonResponses[prop];
+									try {
+										let href = decodeURIComponent(jsonResponse["href"][0]);
+										let propstats = jsonResponse["propstat"];
+										for (var prop1 in propstats) {
+											var propstat = propstats[prop1];
+											cardbookRepository.cardbookServerGetRequest[aConnection.connPrefId]++;
+											if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
+												if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
+													let prop2 = propstat["prop"][0];
+													if (typeof(prop2["getetag"]) == "undefined") {
+														var etag = "";
+													} else {
+														var etag = prop2["getetag"][0];
+													}
+													try {
+														var myContent = decodeURIComponent(prop2["address-data"][0]);
+													}
+													catch (e) {
+														var myContent = prop2["address-data"][0];
+													}
+													try {
+														var aRootUrl = cardbookSynchronization.getRootUrl(aConnection.connUrl);
+														var myCard = new cardbookCardParser(myContent, aRootUrl + href, etag, aConnection.connPrefId);
+													}
+													catch (e) {
+														cardbookRepository.cardbookServerGetResponse[aConnection.connPrefId]++;
+														cardbookRepository.cardbookServerGetError[aConnection.connPrefId]++;
+														if (e.message == "") {
+															cardbookUtils.formatStringForOutput("parsingCardError", [aConnection.connDescription, cardbookRepository.strBundle.GetStringFromName(e.code), myContent], "Error");
+														} else {
+															cardbookUtils.formatStringForOutput("parsingCardError", [aConnection.connDescription, e.message, myContent], "Error");
+														}
+														continue;
+													}
+													cardbookRepository.addCardToRepository(myCard, aMode, cardbookUtils.getFileNameFromUrl(aConnection.connUrl + href));
+													cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, myCard.fn]);
+												} else {
+													cardbookRepository.cardbookServerGetError[aConnection.connPrefId]++;
+													cardbookUtils.formatStringForOutput("serverCardGetFailed", [aConnection.connDescription, aConnection.connUrl, status], "Error");
+												}
+											} else {
+												cardbookRepository.cardbookServerGetError[aConnection.connPrefId]++;
+												cardbookUtils.formatStringForOutput("serverCardGetFailed", [aConnection.connDescription, aConnection.connUrl, status], "Error");
+											}
+											cardbookRepository.cardbookServerGetResponse[aConnection.connPrefId]++;
+										}
+									}
+									catch(e) {
+										cardbookRepository.cardbookServerGetResponse[aConnection.connPrefId]++;
+										cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+										wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSearchRemote error : " + e, "Error");
+									}
+								}
+							}
+						}
+						catch(e) {
+							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSearchRemote error : " + e, "Error");
+							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+						}
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					} else {
+						if (!cardbookSynchronization.handleWrondPassword(aConnection, status, response)) {
+							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSearchRemote", aConnection.connUrl, status], "Error");
+						}
+						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					}
+				}
+			};
+			var baseUrl = aConnection.connUrl;
+			if (baseUrl.indexOf("/", baseUrl.length -1) === -1) {
+				baseUrl = baseUrl + "/";
+			}
+			cardbookUtils.formatStringForOutput("synchronizationSearchingCards", [aConnection.connDescription]);
+			let request = new cardbookWebDAV(aConnection, listener_reportQuery, "", true);
+			request.reportQuery(["D:getetag", "C:address-data content-type='text/vcard'"], aValue);
+		},
+		
+		googleSyncCards: function(aConnection, aMode, aPrefIdType, aValue) {
 			var listener_propfind = {
 				onDAVQueryComplete: function(status, response, askCertificate) {
 					if (status == 0) {
@@ -1340,32 +1447,34 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						try {
 							var length = cardbookSynchronization.getCacheFiles(aConnection.connPrefId);
 							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = length;
-							let jsonResponses = response["multistatus"][0]["response"];
-							for (var prop in jsonResponses) {
-								var jsonResponse = jsonResponses[prop];
-								let href = decodeURIComponent(jsonResponse["href"][0]);
-								let propstats = jsonResponse["propstat"];
-								// 2015.04.27 13:53:48 : href : /carddav/v1/principals/foo.bar@gmail.com/lists/default/
-								// 2015.04.27 13:53:48 : propstats : [{status:["HTTP/1.1 200 OK"]}, {status:["HTTP/1.1 404 Not Found"], prop:[{getetag:[null]}]}]
-								// 2015.04.27 14:03:54 : href : /carddav/v1/principals/foo.bar@gmail.com/lists/default/69ada43d89c0d90b
-								// 2015.04.27 14:03:54 : propstats : [{status:["HTTP/1.1 200 OK"], prop:[{getetag:["\"2014-07-15T13:43:23.997-07:00\""]}]}]
-								for (var prop1 in propstats) {
-									var propstat = propstats[prop1];
-									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
-										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
-											cardbookRepository.cardbookServerSyncTotal[aConnection.connPrefId]++;
-											cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aConnection.connPrefId]++;
-											var prop = propstat["prop"][0];
-											var etag = prop["getetag"][0];
-											var keyArray = href.split("/");
-											var key = decodeURIComponent(keyArray[keyArray.length - 1]);
-											var myUrl = baseUrl + key;
-											var myFileName = cardbookUtils.getFileNameFromUrl(myUrl);
-											var aCardConnection = {accessToken: aConnection.accessToken, connPrefId: aConnection.connPrefId, connUrl: myUrl, connDescription: aConnection.connDescription};
-											cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aMode, aPrefIdType, myUrl, etag, myFileName);
-											if (cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName]) {
-												delete cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName];
-												cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId]--;
+							if (response["multistatus"][0] && response["multistatus"][0]["response"]) {
+								let jsonResponses = response["multistatus"][0]["response"];
+								for (var prop in jsonResponses) {
+									var jsonResponse = jsonResponses[prop];
+									let href = decodeURIComponent(jsonResponse["href"][0]);
+									let propstats = jsonResponse["propstat"];
+									// 2015.04.27 13:53:48 : href : /carddav/v1/principals/foo.bar@gmail.com/lists/default/
+									// 2015.04.27 13:53:48 : propstats : [{status:["HTTP/1.1 200 OK"]}, {status:["HTTP/1.1 404 Not Found"], prop:[{getetag:[null]}]}]
+									// 2015.04.27 14:03:54 : href : /carddav/v1/principals/foo.bar@gmail.com/lists/default/69ada43d89c0d90b
+									// 2015.04.27 14:03:54 : propstats : [{status:["HTTP/1.1 200 OK"], prop:[{getetag:["\"2014-07-15T13:43:23.997-07:00\""]}]}]
+									for (var prop1 in propstats) {
+										var propstat = propstats[prop1];
+										if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
+											if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
+												cardbookRepository.cardbookServerSyncTotal[aConnection.connPrefId]++;
+												cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aConnection.connPrefId]++;
+												var prop = propstat["prop"][0];
+												var etag = prop["getetag"][0];
+												var keyArray = href.split("/");
+												var key = decodeURIComponent(keyArray[keyArray.length - 1]);
+												var myUrl = baseUrl + key;
+												var myFileName = cardbookUtils.getFileNameFromUrl(myUrl);
+												var aCardConnection = {accessToken: aConnection.accessToken, connPrefId: aConnection.connPrefId, connUrl: myUrl, connDescription: aConnection.connDescription};
+												cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aMode, aPrefIdType, myUrl, etag, myFileName);
+												if (cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName]) {
+													delete cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName];
+													cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId]--;
+												}
 											}
 										}
 									}
@@ -1392,10 +1501,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 			cardbookUtils.formatStringForOutput("synchronizationSearchingCards", [aConnection.connDescription]);
 			let request = new cardbookWebDAV(aConnection, listener_propfind, "", true);
-			request.propfind(["DAV: getetag"]);
+			if (aValue) {
+				request.reportQuery(["D:getetag"], aValue);
+			} else {
+				request.propfind(["D:getetag"]);
+			}
 		},
 
-		serverSyncCards: function(aConnection, aMode, aPrefIdType) {
+		serverSyncCards: function(aConnection, aMode, aPrefIdType, aValue) {
 			var listener_propfind = {
 				onDAVQueryComplete: function(status, response, askCertificate) {
 					if (status == 0) {
@@ -1422,44 +1535,46 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						try {
 							var length = cardbookSynchronization.getCacheFiles(aConnection.connPrefId);
 							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = length;
-							let jsonResponses = response["multistatus"][0]["response"];
-							for (var prop in jsonResponses) {
-								var jsonResponse = jsonResponses[prop];
-								let href = decodeURIComponent(jsonResponse["href"][0]);
-								let propstats = jsonResponse["propstat"];
-								// 2015.04.27 14:03:55 : href : /remote.php/carddav/addressbooks/11111/contacts/
-								// 2015.04.27 14:03:55 : propstats : [{prop:[{getcontenttype:[null], getetag:[null]}], status:["HTTP/1.1 404 Not Found"]}]
-								// 2015.04.27 14:03:55 : href : /remote.php/carddav/addressbooks/11111/contacts/C68894CF-D340-0001-78C3-1E301B4011F5.vcf
-								// 2015.04.27 14:03:55 : propstats : [{prop:[{getcontenttype:["text/x-vcard"], getetag:["\"6163e30117192647e1967de751fb5467\""]}], status:["HTTP/1.1 200 OK"]}]
-								for (var prop1 in propstats) {
-									var propstat = propstats[prop1];
-									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
-										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
-											let prop2 = propstat["prop"][0];
-											if (href != aConnection.connUrl) {
-												var contType = "";
-												if (prop2["getcontenttype"]) {
-													contType = prop2["getcontenttype"][0];
-												}
-												if (typeof(prop2["getetag"]) == "undefined") {
-													continue;
-												}
-												if (href.indexOf("/", href.length -1) !== -1) {
-													continue;
-												}
-												var etag = prop2["getetag"][0];
-												var keyArray = href.split("/");
-												var key = decodeURIComponent(keyArray[keyArray.length - 1]);
-												var myUrl = baseUrl + key;
-												var myFileName = cardbookUtils.getFileNameFromUrl(myUrl);
-												if (cardbookSynchronization.isSupportedContentType(contType, myFileName)) {
-													cardbookRepository.cardbookServerSyncTotal[aConnection.connPrefId]++;
-													cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aConnection.connPrefId]++;
-													var aCardConnection = {connPrefId: aConnection.connPrefId, connUrl: myUrl, connDescription: aConnection.connDescription};
-													cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aMode, aPrefIdType, myUrl, etag, myFileName);
-													if (cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName]) {
-														delete cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName];
-														cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId]--;
+							if (response["multistatus"][0] && response["multistatus"][0]["response"]) {
+								let jsonResponses = response["multistatus"][0]["response"];
+								for (var prop in jsonResponses) {
+									var jsonResponse = jsonResponses[prop];
+									let href = decodeURIComponent(jsonResponse["href"][0]);
+									let propstats = jsonResponse["propstat"];
+									// 2015.04.27 14:03:55 : href : /remote.php/carddav/addressbooks/11111/contacts/
+									// 2015.04.27 14:03:55 : propstats : [{prop:[{getcontenttype:[null], getetag:[null]}], status:["HTTP/1.1 404 Not Found"]}]
+									// 2015.04.27 14:03:55 : href : /remote.php/carddav/addressbooks/11111/contacts/C68894CF-D340-0001-78C3-1E301B4011F5.vcf
+									// 2015.04.27 14:03:55 : propstats : [{prop:[{getcontenttype:["text/x-vcard"], getetag:["\"6163e30117192647e1967de751fb5467\""]}], status:["HTTP/1.1 200 OK"]}]
+									for (var prop1 in propstats) {
+										var propstat = propstats[prop1];
+										if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
+											if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
+												let prop2 = propstat["prop"][0];
+												if (href != aConnection.connUrl) {
+													var contType = "";
+													if (prop2["getcontenttype"]) {
+														contType = prop2["getcontenttype"][0];
+													}
+													if (typeof(prop2["getetag"]) == "undefined") {
+														continue;
+													}
+													if (href.indexOf("/", href.length -1) !== -1) {
+														continue;
+													}
+													var etag = prop2["getetag"][0];
+													var keyArray = href.split("/");
+													var key = decodeURIComponent(keyArray[keyArray.length - 1]);
+													var myUrl = baseUrl + key;
+													var myFileName = cardbookUtils.getFileNameFromUrl(myUrl);
+													if (cardbookSynchronization.isSupportedContentType(contType, myFileName)) {
+														cardbookRepository.cardbookServerSyncTotal[aConnection.connPrefId]++;
+														cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aConnection.connPrefId]++;
+														var aCardConnection = {connPrefId: aConnection.connPrefId, connUrl: myUrl, connDescription: aConnection.connDescription};
+														cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aMode, aPrefIdType, myUrl, etag, myFileName);
+														if (cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName]) {
+															delete cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName];
+															cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId]--;
+														}
 													}
 												}
 											}
@@ -1488,9 +1603,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			if (baseUrl.indexOf("/", baseUrl.length -1) === -1) {
 				baseUrl = baseUrl + "/";
 			}
+
 			cardbookUtils.formatStringForOutput("synchronizationSearchingCards", [aConnection.connDescription]);
 			let request = new cardbookWebDAV(aConnection, listener_propfind, "", true);
-			request.propfind(["DAV: getcontenttype", "DAV: getetag"]);
+			if (aValue) {
+				request.reportQuery(["D:getcontenttype", "D:getetag"], aValue);
+			} else {
+				request.propfind(["D:getcontenttype", "D:getetag"]);
+			}
 		},
 		
 		// only called at setup
@@ -1580,7 +1700,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerDiscoveryRequest[aConnection.connPrefId]++;
 			cardbookUtils.formatStringForOutput("synchronizationRequestDiscovery", [aConnection.connDescription, aConnection.connUrl]);
 			var request = new cardbookWebDAV(aConnection, listener_checkpropfind4, "", true);
-			request.propfind(["DAV: resourcetype", "DAV: displayname"], true);
+			request.propfind(["D:resourcetype", "D:displayname"], true);
 		},
 
 		// no errors to report in this function
@@ -1642,7 +1762,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerDiscoveryRequest[aConnection.connPrefId]++;
 			cardbookUtils.formatStringForOutput("synchronizationRequestDiscovery4", [aConnection.connDescription, aConnection.connUrl]);
 			var request = new cardbookWebDAV(aConnection, listener_checkpropfind4, "", false);
-			request.propfind(["urn:ietf:params:xml:ns:carddav supported-address-data"], true);
+			request.propfind(["C:supported-address-data"], true);
 		},
 
 		discoverPhase3: function(aConnection, aRootUrl, aOperationType, aParams) {
@@ -1708,11 +1828,11 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 														var aABConnection = {connPrefId: aConnection.connPrefId, connUser: aConnection.connUser, connUrl: aConnection.connUrl, connDescription: aConnection.connDescription};
 														cardbookSynchronization.discoverPhase4(aABConnection, aRootUrl, aOperationType, aParams);
 													} else if (aOperationType == "GOOGLE") {
-														cardbookSynchronization.googleSyncCards(aConnection, aParams.aMode, aParams.aPrefIdType);
+														cardbookSynchronization.googleSyncCards(aConnection, aParams.aMode, aParams.aPrefIdType, aParams.aValue);
 													} else if (aOperationType == "YAHOO") {
-														cardbookSynchronization.serverSyncCards(aConnection, aParams.aMode, aParams.aPrefIdType);
+														cardbookSynchronization.serverSyncCards(aConnection, aParams.aMode, aParams.aPrefIdType, aParams.aValue);
 													} else if (aOperationType == "SYNCSERVER") {
-														cardbookSynchronization.serverSyncCards(aConnection, aParams.aMode, aParams.aPrefIdType);
+														cardbookSynchronization.serverSyncCards(aConnection, aParams.aMode, aParams.aPrefIdType, aParams.aValue);
 													}
 												}
 											}
@@ -1742,7 +1862,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerDiscoveryRequest[aConnection.connPrefId]++;
 			cardbookUtils.formatStringForOutput("synchronizationRequestDiscovery3", [aConnection.connDescription, aConnection.connUrl]);
 			var request = new cardbookWebDAV(aConnection, listener_checkpropfind3, "", true);
-			request.propfind(["DAV: resourcetype", "DAV: displayname"], true);
+			request.propfind(["D:resourcetype", "D:displayname"], true);
 		},
 
 		discoverPhase2: function(aConnection, aRootUrl, aOperationType, aParams) {
@@ -1819,7 +1939,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerDiscoveryRequest[aConnection.connPrefId]++;
 			cardbookUtils.formatStringForOutput("synchronizationRequestDiscovery2", [aConnection.connDescription, aConnection.connUrl]);
 			var request = new cardbookWebDAV(aConnection, listener_checkpropfind2, "", true);
-			request.propfind(["urn:ietf:params:xml:ns:carddav addressbook-home-set"], false);
+			request.propfind(["C:addressbook-home-set"], false);
 		},
 
 		discoverPhase1: function(aConnection, aOperationType, aParams) {
@@ -1892,7 +2012,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerDiscoveryRequest[aConnection.connPrefId]++;
 			cardbookUtils.formatStringForOutput("synchronizationRequestDiscovery1", [aConnection.connDescription, aConnection.connUrl]);
 			var request = new cardbookWebDAV(aConnection, listener_checkpropfind1, "", true);
-			request.propfind(["DAV: current-user-principal"], false);
+			request.propfind(["D:current-user-principal"], false);
 		},
 
 		addCertificateException: function (aUrl) {
@@ -1908,7 +2028,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 
 		setPeriodicSyncs: function () {
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-				if (cardbookRepository.cardbookAccounts[i][5] && cardbookUtils.isMyAccountRemote(cardbookRepository.cardbookAccounts[i][6])) {
+				if (cardbookRepository.cardbookAccounts[i][5] && cardbookUtils.isMyAccountRemote(cardbookRepository.cardbookAccounts[i][6])
+					&& cardbookPreferences.getDBCached(cardbookRepository.cardbookAccounts[i][4])) {
 					var dirPrefId = cardbookRepository.cardbookAccounts[i][4];
 					var dirPrefName = cardbookRepository.cardbookAccounts[i][0];
 					var autoSync = cardbookPreferences.getAutoSyncEnabled(dirPrefId);
@@ -1971,6 +2092,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				var myPrefIdName = cardbookPreferences.getName(aPrefId);
 				var myPrefIdUser = cardbookPreferences.getUser(aPrefId);
 				var myPrefEnabled = cardbookPreferences.getEnabled(aPrefId);
+				var myPrefDBCached = cardbookPreferences.getDBCached(aPrefId);
 				if (aMode != null && aMode !== undefined && aMode != "") {
 					var myMode = aMode;
 				} else {
@@ -1978,30 +2100,50 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 				if (myPrefEnabled) {
 					if (cardbookUtils.isMyAccountRemote(myPrefIdType)) {
-						cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
-						cardbookSynchronization.initMultipleOperations(aPrefId);
-						cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 						var params = {aMode: myMode, aPrefIdType: myPrefIdType};
+						if (!myPrefDBCached) {
+							params.aValue = cardbookPreferences.getLastSearch(aPrefId);
+						}
 						if (myPrefIdType == "GOOGLE") {
+							cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
+							cardbookSynchronization.initMultipleOperations(aPrefId);
+							cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 							var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
 							var myCode = cardbookPasswordManager.getPassword(myPrefIdUser, myPrefIdUrl);
 							cardbookSynchronizationGoogle.getNewAccessTokenForGoogle(connection, myCode, "GOOGLE", params);
 						} else if (myPrefIdType == "YAHOO") {
+							cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
+							cardbookSynchronization.initMultipleOperations(aPrefId);
+							cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 							var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.YAHOO.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
 							var myCode = cardbookPasswordManager.getPassword(myPrefIdUser, myPrefIdUrl);
 							cardbookSynchronizationYahoo.getNewAccessTokenForYahoo(connection, myCode, "YAHOO", params);
 						} else if (myPrefIdType == "APPLE") {
+							cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
+							cardbookSynchronization.initMultipleOperations(aPrefId);
+							cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 							var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: myPrefIdUrl, connDescription: myPrefIdName};
 							connection.connUrl = cardbookSynchronization.getSlashedUrl(connection.connUrl);
 							cardbookSynchronization.discoverPhase1(connection, "SYNCSERVER", params);
+						} else if (myPrefIdType == "CARDDAV" && !myPrefDBCached) {
+							if (params.aValue != null && params.aValue !== undefined && params.aValue != "") {
+								cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
+								cardbookSynchronization.initMultipleOperations(aPrefId);
+								cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
+								var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: myPrefIdUrl, connDescription: myPrefIdName};
+								cardbookSynchronization.serverSyncCards(connection, myMode, myPrefIdType, params.aValue);
+							}
 						} else {
+							cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
+							cardbookSynchronization.initMultipleOperations(aPrefId);
+							cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 							var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: myPrefIdUrl, connDescription: myPrefIdName};
 							// bug for supporting old format URL that might be short (for example carddav.gmx)
 							if (cardbookSynchronization.getSlashedUrl(connection.connUrl) == cardbookSynchronization.getSlashedUrl(cardbookSynchronization.getRootUrl(connection.connUrl))) {
 								connection.connUrl = cardbookSynchronization.getWellKnownUrl(connection.connUrl);
 								cardbookSynchronization.discoverPhase1(connection, "SYNCSERVER", params);
 							} else {
-								cardbookSynchronization.serverSyncCards(connection, "SYNCSERVER", params);
+								cardbookSynchronization.serverSyncCards(connection, myMode, myPrefIdType);
 							}
 						}
 						cardbookSynchronization.waitForSyncFinished(aPrefId, myPrefIdName, myMode);
@@ -2010,6 +2152,30 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 			catch (e) {
 				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.syncAccount error : " + e, "Error");
+			}
+		},
+
+		searchRemote: function (aPrefId, aValue) {
+			try {
+				cardbookRepository.removeAccountFromComplexSearch(aPrefId);
+				cardbookRepository.emptyAccountFromRepository(aPrefId);
+				var myPrefIdType = cardbookPreferences.getType(aPrefId);
+				var myPrefIdUrl = cardbookPreferences.getUrl(aPrefId);
+				var myPrefIdName = cardbookPreferences.getName(aPrefId);
+				var myPrefIdUser = cardbookPreferences.getUser(aPrefId);
+				var myPrefEnabled = cardbookPreferences.getEnabled(aPrefId);
+				var myPrefDBCached = cardbookPreferences.getDBCached(aPrefId);
+				if (myPrefEnabled && !myPrefDBCached && cardbookUtils.isMyAccountRemote(myPrefIdType)) {
+					cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
+					cardbookSynchronization.initMultipleOperations(aPrefId);
+					cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
+					var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: myPrefIdUrl, connDescription: myPrefIdName};
+					cardbookSynchronization.serverSearchRemote(connection, "WINDOW", aValue, myPrefIdType);
+					cardbookSynchronization.waitForSyncFinished(aPrefId, myPrefIdName);
+				}
+			}
+			catch (e) {
+				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.searchRemote error : " + e, "Error");
 			}
 		},
 
@@ -2241,22 +2407,23 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 
 			if (myPrefEnabled) {
-				if (myPrefType !== "SEARCH") {
+				if (cardbookUtils.isMyAccountRemote(myPrefType) && myPrefDBCached) {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
-				}
-				if (cardbookUtils.isMyAccountRemote(myPrefType)) {
 					cardbookSynchronization.loadCache(aDirPrefId, myPrefName, myPrefType, myPrefUser, myPrefUrl, aSync, aMode, myPrefDBCached);
 				} else if (myPrefType === "LOCALDB") {
+					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookDBRequest[aDirPrefId]++;
 					cardbookIndexedDB.loadDB(aDirPrefId, myPrefName, aMode);
 					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
 				} else if (myPrefType === "FILE") {
+					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookFileRequest[aDirPrefId]++;
 					var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myFile.initWithPath(myPrefUrl);
 					cardbookSynchronization.loadFile(myFile, aDirPrefId, aMode, "NOIMPORTFILE", "");
 					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
 				} else if (myPrefType === "DIRECTORY") {
+					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookDirRequest[aDirPrefId]++;
 					var myDir = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myDir.initWithPath(myPrefUrl);

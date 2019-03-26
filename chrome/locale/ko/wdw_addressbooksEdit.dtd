@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "가상 카드">
 <!ENTITY urnuuidLabel "urn:uuid 사용">
-<!ENTITY urnuuidAccesskey "U">
+<!ENTITY DBCachedLabel "오프라인으로 작업">
 
 <!ENTITY autoSyncGroupboxLabel "주기적 동기화">
 <!ENTITY autoSyncLabel "주기적 동기화 사용">

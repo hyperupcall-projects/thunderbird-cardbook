@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Adressbücher zur Suche und Synchronisierung aktivieren oder deaktivieren.">
 <!ENTITY colorAccountsTooltip "Adressbuch-Farbe zur Unterscheidung mehrerer Adressbücher.">
 <!ENTITY readonlyAccountsTooltip "Setzt das Adressbuch in den schreibgeschützen oder Lese- und Schreibmodus.">
+<!ENTITY searchRemoteLabel "Dieses Adressbuch zeigt Kontakte erst nach einer Suche an">
 
 <!ENTITY cardbookAccountMenuLabel "Adressbuch">
 

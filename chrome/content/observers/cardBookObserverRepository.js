@@ -61,6 +61,7 @@ if ("undefined" == typeof(cardBookObserverRepository)) {
 			Services.obs.addObserver(aObserver, "cardbook.cardsImportedFromDir", false);
 
 			Services.obs.addObserver(aObserver, "cardbook.syncRunning", false);
+			Services.obs.addObserver(aObserver, "cardbook.syncFisnished", false);
 
 			Services.obs.addObserver(aObserver, "cardbook.DBOpen", false);
 			Services.obs.addObserver(aObserver, "cardbook.undoDBOpen", false);
@@ -104,6 +105,7 @@ if ("undefined" == typeof(cardBookObserverRepository)) {
 			Services.obs.removeObserver(aObserver, "cardbook.cardsImportedFromDir");
 
 			Services.obs.removeObserver(aObserver, "cardbook.syncRunning");
+			Services.obs.removeObserver(aObserver, "cardbook.syncFisnished");
 
 			Services.obs.removeObserver(aObserver, "cardbook.DBOpen");
 			Services.obs.removeObserver(aObserver, "cardbook.undoDBOpen");

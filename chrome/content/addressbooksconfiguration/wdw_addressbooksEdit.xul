@@ -63,28 +63,28 @@
 								</row>
 								<separator class="thin"/>
 								<row align="center">
-									<label id="typeLabel" value="&typeLabel;" control="typeTextBox" class="header"/>
-									<textbox id="typeTextBox" disabled="true"/>
-								</row>
-								<separator class="thin"/>
-								<row align="center">
-									<label id="urlLabel" value="&urlLabel;" control="urlTextBox" class="header"/>
-									<textbox id="urlTextBox" disabled="true"/>
-								</row>
-								<separator class="thin"/>
-								<row align="center">
-									<label id="usernameLabel" value="&usernameLabel;" control="usernameTextBox" class="header"/>
-									<textbox id="usernameTextBox" disabled="true"/>
-								</row>
-								<separator class="thin"/>
-								<row align="center">
 									<label id="readonlyLabel" value="&readonlyLabel;" accesskey="&readonlyAccesskey;" control="readonlyCheckBox" class="header"/>
 									<checkbox id="readonlyCheckBox"/>
 								</row>
 								<separator class="thin"/>
 								<row align="center">
+									<label id="typeLabel" value="&typeLabel;" control="typeTextBox" class="header"/>
+									<textbox id="typeTextBox" class="plain"/>
+								</row>
+								<separator class="thin"/>
+								<row align="center">
+									<label id="urlLabel" value="&urlLabel;" control="urlTextBox" class="header"/>
+									<textbox id="urlTextBox" class="plain"/>
+								</row>
+								<separator class="thin"/>
+								<row align="center">
+									<label id="usernameLabel" value="&usernameLabel;" control="usernameTextBox" class="header"/>
+									<textbox id="usernameTextBox" class="plain"/>
+								</row>
+								<separator class="thin"/>
+								<row align="center">
 									<label value="&vCardVersionLabel;" control="vCardVersionTextBox" class="header"/>
-									<textbox id="vCardVersionTextBox" disabled="true"/>
+									<textbox id="vCardVersionTextBox" class="plain"/>
 									<button id="convertVCardsLabel" label="&convertVCardsLabel;" accesskey="&convertVCardsAccesskey;"
 										tooltiptext="&convertVCardsTooltip;" hidden="true" oncommand="wdw_addressbooksEdit.convertVCards();"/>
 								</row>
@@ -105,8 +105,13 @@
 				
 							<rows>
 								<row align="center">
-									<label value="&urnuuidLabel;" accesskey="&urnuuidAccesskey;" control="urnuuidCheckBox" class="header"/>
+									<label value="&urnuuidLabel;" control="urnuuidCheckBox" class="header"/>
 									<checkbox id="urnuuidCheckBox" disabled="true"/>
+								</row>
+								<separator class="thin"/>
+								<row align="center">
+									<label value="&DBCachedLabel;" control="DBCachedCheckBox" class="header"/>
+									<checkbox id="DBCachedCheckBox" disabled="true"/>
 								</row>
 							</rows>
 						</grid>

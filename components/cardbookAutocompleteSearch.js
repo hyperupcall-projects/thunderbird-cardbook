@@ -142,7 +142,7 @@ cardbookAutocompleteSearch.prototype = {
 	searchResult: null,
 	searchTimeout: null,
 	
-	addResult: function addResult(aResult, aEmailValue, aComment, aPopularity, aType, aStyle, aLowerFn, aDirPrefId) {
+	addResult: function addResult(aResult, aEmailValue, aComment, aPopularity, aType, aStyle, aLowerFn, aDirPrefId, aEmail) {
 		if (aEmailValue != null && aEmailValue !== undefined && aEmailValue != "") {
 			var myComment = "";
 			if (aComment != null && aComment !== undefined) {
@@ -164,6 +164,7 @@ cardbookAutocompleteSearch.prototype = {
 											 fn: aLowerFn,
 											 dirPrefId: aDirPrefId,
 											 type: aType,
+											 email: aEmail
 										 });
 			} else {
 				var done = 0;
@@ -180,7 +181,8 @@ cardbookAutocompleteSearch.prototype = {
 														 style: aStyle,
 														 fn: aLowerFn,
 														 dirPrefId: aDirPrefId,
-														 type: aType
+														 type: aType,
+														 email: aEmail
 													 });
 							done = 1;
 							break;
@@ -196,7 +198,8 @@ cardbookAutocompleteSearch.prototype = {
 															 style: aStyle,
 															 fn: aLowerFn,
 															 dirPrefId: aDirPrefId,
-															 type: aType
+															 type: aType,
+															 email: aEmail
 														 });
 								done = 1;
 								break;
@@ -214,7 +217,8 @@ cardbookAutocompleteSearch.prototype = {
 														 style: aStyle,
 														 fn: aLowerFn,
 														 dirPrefId: aDirPrefId,
-														 type: aType
+														 type: aType,
+														 email: aEmail
 													 });
 							done = 1;
 							break;
@@ -230,7 +234,8 @@ cardbookAutocompleteSearch.prototype = {
 															 style: aStyle,
 															 fn: aLowerFn,
 															 dirPrefId: aDirPrefId,
-															 type: aType
+															 type: aType,
+															 email: aEmail
 														 });
 								done = 1;
 								break;
@@ -249,7 +254,8 @@ cardbookAutocompleteSearch.prototype = {
 												 style: aStyle,
 												 fn: aLowerFn,
 												 dirPrefId: aDirPrefId,
-												 type: aType
+												 type: aType,
+												 email: aEmail
 											 });
 				}
 			}
@@ -414,10 +420,10 @@ cardbookAutocompleteSearch.prototype = {
 										myMinPopularity = myCurrentPopularity;
 									}
 									if (this.useOnlyEmail) {
-										this.addResult(result, myCard.email[l][0][0], myComment, myCurrentPopularity, "CB_ONE", myStyle, myCard.fn.toLowerCase(), myDirPrefId);
+										this.addResult(result, myCard.email[l][0][0], myComment, myCurrentPopularity, "CB_ONE", myStyle, myCard.fn.toLowerCase(), myDirPrefId,  myCard.email[l][0][0]);
 									} else {
 										var myCurrentEmail = MailServices.headerParser.makeMimeAddress(myCard.fn, myCard.email[l][0][0]);
-										this.addResult(result, myCurrentEmail, myComment, myCurrentPopularity, "CB_ONE", myStyle, myCard.fn.toLowerCase(), myDirPrefId);
+										this.addResult(result, myCurrentEmail, myComment, myCurrentPopularity, "CB_ONE", myStyle, myCard.fn.toLowerCase(), myDirPrefId,  myCard.email[l][0][0]);
 									}
 								}
 								// add Lists
@@ -425,14 +431,14 @@ cardbookAutocompleteSearch.prototype = {
 									if (cardbookRepository.cardbookMailPopularityIndex[myCard.fn.toLowerCase()]) {
 										myCurrentPopularity = cardbookRepository.cardbookMailPopularityIndex[myCard.fn.toLowerCase()];
 									}
-									this.addResult(result, myCard.fn + " <" + myCard.fn + ">", myComment, myCurrentPopularity, "CB_LIST", myStyle, myCard.fn.toLowerCase(), myDirPrefId);
+									this.addResult(result, myCard.fn + " <" + myCard.fn + ">", myComment, myCurrentPopularity, "CB_LIST", myStyle, myCard.fn.toLowerCase(), myDirPrefId, myCard.fn);
 								} else {
 									// otherwise it is already fetched above
 									if (this.proposeConcatEmails && myCard.emails.length > 1) {
 										if (this.useOnlyEmail) {
-											this.addResult(result, myCard.emails.join(" , "), myComment, myMinPopularity, "CB_ALL", myStyle, myCard.fn.toLowerCase(), myDirPrefId);
+											this.addResult(result, myCard.emails.join(" , "), myComment, myMinPopularity, "CB_ALL", myStyle, myCard.fn.toLowerCase(), myDirPrefId, myCard.emails.join(" , "));
 										} else {
-											this.addResult(result, cardbookUtils.getMimeEmailsFromCards([myCard]).join(" , "), myComment, myMinPopularity, "CB_ALL", myStyle, myCard.fn.toLowerCase(), myDirPrefId);
+											this.addResult(result, cardbookUtils.getMimeEmailsFromCards([myCard]).join(" , "), myComment, myMinPopularity, "CB_ALL", myStyle, myCard.fn.toLowerCase(), myDirPrefId, myCard.emails.join(" , "));
 										}
 									}
 								}
@@ -476,7 +482,7 @@ cardbookAutocompleteSearch.prototype = {
 								} else {
 									var myStyle = myType + "_color_" + myDirPrefId;
 								}
-								this.addResult(result, myCategory, myComment, 0, "CB_CAT", myStyle, myCategory.toLowerCase(), myDirPrefId);
+								this.addResult(result, myCategory, myComment, 0, "CB_CAT", myStyle, myCategory.toLowerCase(), myDirPrefId, myCategory);
 							}
 						}
 					}
@@ -525,9 +531,9 @@ cardbookAutocompleteSearch.prototype = {
 										}
 										var myPopularity = myABCard.getProperty("PopularityIndex", "0");
 										if (this.useOnlyEmail) {
-											this.addResult(result,  myPrimaryEmail, myComment, myPopularity, "TH_CARD", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId);
+											this.addResult(result,  myPrimaryEmail, myComment, myPopularity, "TH_CARD", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId, myPrimaryEmail);
 										} else {
-											this.addResult(result,  MailServices.headerParser.makeMimeAddress(myDisplayName, myPrimaryEmail), myComment, myPopularity, "TH_CARD", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId);
+											this.addResult(result,  MailServices.headerParser.makeMimeAddress(myDisplayName, myPrimaryEmail), myComment, myPopularity, "TH_CARD", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId, myPrimaryEmail);
 										}
 									}
 								}
@@ -542,9 +548,9 @@ cardbookAutocompleteSearch.prototype = {
 										}
 										var myPopularity = myABCard.getProperty("PopularityIndex", "0");
 										if (this.useOnlyEmail) {
-											this.addResult(result,  mySecondEmail, myComment, myPopularity, "TH_CARD", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId);
+											this.addResult(result,  mySecondEmail, myComment, myPopularity, "TH_CARD", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId, mySecondEmail);
 										} else {
-											this.addResult(result,  MailServices.headerParser.makeMimeAddress(myDisplayName, mySecondEmail), myComment, myPopularity, "TH_CARD", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId);
+											this.addResult(result,  MailServices.headerParser.makeMimeAddress(myDisplayName, mySecondEmail), myComment, myPopularity, "TH_CARD", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId, mySecondEmail);
 										}
 									}
 								}
@@ -554,7 +560,7 @@ cardbookAutocompleteSearch.prototype = {
 								lSearchString = cardbookRepository.makeSearchString(lSearchString);
 								if (lSearchString.indexOf(aSearchString) >= 0) {
 									var myPopularity = myABCard.getProperty("PopularityIndex", "0");
-									this.addResult(result,  MailServices.headerParser.makeMimeAddress(myDisplayName, myDisplayName), myComment, myPopularity, "TH_LIST", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId);
+									this.addResult(result,  MailServices.headerParser.makeMimeAddress(myDisplayName, myDisplayName), myComment, myPopularity, "TH_LIST", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId, myDisplayName);
 								}
 							}
 						}
@@ -563,22 +569,16 @@ cardbookAutocompleteSearch.prototype = {
 			}
 		}
 
+		this.searchListener = aListener;
+		this.searchResult = result;
 		if (performLDAPSearch) {
 			var myStyle = "remote"; //"standard-abook";
-			this.searchListener = aListener;
-			this.searchResult = result;
 			this.searchTimeout.init(this, 60000, Components.interfaces.nsITimer.TYPE_ONE_SHOT);
 			ldapSearchURIs.forEach(function(aDirEntry) {
 				this.startSearchFor(aSearchString, aDirEntry, myStyle);
 			}, this);
 		} else {
-			// since there is no pending LDAP search we can immediately return results
-			if (result.matchCount) {
-				result.searchResult = ACR.RESULT_SUCCESS;
-				result.defaultIndex = 0;
-			}
-
-			aListener.onSearchResult(this, result);
+			this.onSearchFinished();
 		}
 	},
 
@@ -691,7 +691,23 @@ cardbookAutocompleteSearch.prototype = {
 		}
 	},
 
-	onSearchFinished: function onSearchFinished(aResult, aErrorMsg, aContext) {
+	onSearchFoundCard: function onSearchFoundCard(aCard, aContext) {
+		if (!this.searchListener) {
+			return;
+		}
+
+		var myComment = null;
+		if (aContext.showAddressbookComments) {
+			myComment = LDAPAbCardFormatter.commentFromCard(aCard, aContext.book, aContext.bookName);
+		}
+		if (this.useOnlyEmail) {
+			this.addResult(this.searchResult, aCard.primaryEmail, myComment, 0, "TH_LDAP", aContext.style, aCard.displayName.toLowerCase(), "", aCard.primaryEmail);
+		} else {
+			this.addResult(this.searchResult, MailServices.headerParser.makeMimeAddress(aCard.displayName, aCard.primaryEmail), myComment, 0, "TH_LDAP", aContext.style, aCard.displayName.toLowerCase(), "", aCard.primaryEmail);
+		}
+	},
+
+	onSearchFinished: function onSearchFinished(aResult) {
 		if (!this.searchListener) {
 			return;
 		}
@@ -711,26 +727,12 @@ cardbookAutocompleteSearch.prototype = {
 				this.searchResult.searchResult = ACR.RESULT_NOMATCH;
 			}
 		}
-		
+		// removing all duplicates email
+		this.searchResult._searchResults = this.searchResult._searchResults.filter((thing, index, self) => self.findIndex(t => t.email === thing.email) === index)
+
 		this.searchListener.onSearchResult(this, this.searchResult);
 		this.searchListener = null;
 		this.searchResult = null;
-	},
-
-	onSearchFoundCard: function onSearchFoundCard(aCard, aContext) {
-		if (!this.searchListener) {
-			return;
-		}
-
-		var myComment = null;
-		if (aContext.showAddressbookComments) {
-			myComment = LDAPAbCardFormatter.commentFromCard(aCard, aContext.book, aContext.bookName);
-		}
-		if (this.useOnlyEmail) {
-			this.addResult(this.searchResult, aCard.primaryEmail, myComment, 0, "TH_LDAP", aContext.style, aCard.displayName.toLowerCase(), "");
-		} else {
-			this.addResult(this.searchResult, MailServices.headerParser.makeMimeAddress(aCard.displayName, aCard.primaryEmail), myComment, 0, "TH_LDAP", aContext.style, aCard.displayName.toLowerCase(), "");
-		}
 	},
 
 	observe: function observer(subject, topic, data) {

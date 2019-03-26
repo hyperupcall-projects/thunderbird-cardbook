@@ -308,7 +308,7 @@
 					<label id="namesPageColorLabel" value="&namePage.color.label;"/>
 					<label id="namesPageVCardVersionLabel" value="&namePage.vCardVersion.label;"/>
 					<label id="namesPageURLLabel" hidden="true"/>
-					<label id="namesPageReadonlyLabel" value="&namePage.readonly.label;"/>
+					<label id="namesPageDBCachedLabel" value="&namePage.DBCached.label;"/>
 					<label id="namesPageUrnuuidLabel" value="&namePage.urnuuid.label;"/>
 				</row>
 			</rows>

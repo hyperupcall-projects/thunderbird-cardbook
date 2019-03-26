@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "名前">
 <!ENTITY namePage.color.label "色">
 <!ENTITY namePage.urnuuid.label "urn：uuidを使う">
-<!ENTITY namePage.readonly.label "読み取り専用モード">
+<!ENTITY namePage.DBCached.label "オフライン作業">
 <!ENTITY namePage.vCardVersion.label "vCardのバージョン">
 
 <!ENTITY namesPage.wizard.description "アドレス帳のプロパティ">

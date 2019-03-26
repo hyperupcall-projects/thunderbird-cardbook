@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Naam">
 <!ENTITY namePage.color.label "Kleur">
 <!ENTITY namePage.urnuuid.label "Gebruik maken van urn:uuid">
-<!ENTITY namePage.readonly.label "Alleen lezen-modus">
+<!ENTITY namePage.DBCached.label "Offline werken">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Eigenschappen van adresboeken">

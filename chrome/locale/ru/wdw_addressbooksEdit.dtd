@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "P">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Использовать urn:uuid">
-<!ENTITY urnuuidAccesskey "U">
+<!ENTITY DBCachedLabel "Работать автономно">
 
 <!ENTITY autoSyncGroupboxLabel "Переодическая синхронизация">
 <!ENTITY autoSyncLabel "Включить периодическую синхронизацию">

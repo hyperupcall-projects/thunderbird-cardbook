@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Назва">
 <!ENTITY namePage.color.label "Колір">
 <!ENTITY namePage.urnuuid.label "Використовувати урну:uuid">
-<!ENTITY namePage.readonly.label "Режим Лише для читання">
+<!ENTITY namePage.DBCached.label "Працювати автономно">
 <!ENTITY namePage.vCardVersion.label "Особиста картка «vCard»">
 
 <!ENTITY namesPage.wizard.description "Властивості адресної книги">

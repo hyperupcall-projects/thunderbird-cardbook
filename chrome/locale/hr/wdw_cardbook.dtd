@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Omogući ili spriječi potragu i sinhronizaciju adresara.">
 <!ENTITY colorAccountsTooltip "oboji rezultat potrage za adresarom (upotrijebi kad se potragom nađe nekoliko adresara).">
 <!ENTITY readonlyAccountsTooltip "Stavi adresar u moguće je samo-za-čitanje ili čitanje i pisanje.">
+<!ENTITY searchRemoteLabel "Ovaj adresar prikazuje kontakte samo nakon pretrage">
 
 <!ENTITY cardbookAccountMenuLabel "Adresar">
 

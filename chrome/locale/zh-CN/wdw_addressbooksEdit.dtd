@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "使用 urn:uuid">
-<!ENTITY urnuuidAccesskey "U">
+<!ENTITY DBCachedLabel "脱机工作">
 
 <!ENTITY autoSyncGroupboxLabel "定期同步">
 <!ENTITY autoSyncLabel "启用定期同步">

@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Activar o desactivar los directorios durante las búsquedas y sincronizaciones.">
 <!ENTITY colorAccountsTooltip "Elegir un color para los directorios durante las búsquedas sobre varios directorios.">
 <!ENTITY readonlyAccountsTooltip "Poner o no los directorios en solo lectura.">
+<!ENTITY searchRemoteLabel "Esta libreta de direcciones muestra contactos solo tras una búsqueda">
 
 <!ENTITY cardbookAccountMenuLabel "Directorio">
 

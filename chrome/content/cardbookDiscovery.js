@@ -88,16 +88,19 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 									var myCurrentUrl = cardbookPreferences.getUrl(myCurrentAccounts[i][4]);
 									var myCurrentUser = cardbookPreferences.getUser(myCurrentAccounts[i][4]);
 									if ((myCurrentUser == cardbookRepository.cardbookServerValidation[dirPrefId].user) && (myCurrentUrl == cardbookUtils.decodeURL(url))) {
-										cardbookRepository.cardbookServerValidation[dirPrefId].length--;
 										cardbookRepository.cardbookServerValidation[dirPrefId][url].forget = true;
 										myCurrentAccounts[i][6] = "CARDDAVFOUND";
-										break;
 									}
 								}
 							}
 							// add accounts
-							if (cardbookRepository.cardbookServerValidation[dirPrefId].length > 0) {
-								myAccountsToAdd.push(cardbookUtils.fromValidationToArray(dirPrefId, "CARDDAV"));
+							for (var url in cardbookRepository.cardbookServerValidation[dirPrefId]) {
+								if (url == "length" || url == "user") {
+									continue;
+								}
+								if (!cardbookRepository.cardbookServerValidation[dirPrefId][url].forget) {
+									myAccountsToAdd.push(cardbookUtils.fromValidationToArray(dirPrefId, "CARDDAV"));
+								}
 							}
 						}
 					}

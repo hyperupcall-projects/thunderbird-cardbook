@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Használ urn:uuid">
-<!ENTITY urnuuidAccesskey "H">
+<!ENTITY DBCachedLabel "Kapcsolat nélküli munka">
 
 <!ENTITY autoSyncGroupboxLabel "Időszakos összehangolása">
 <!ENTITY autoSyncLabel "Engedélyezze időszakos összehangolás">

@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Region">
 <!ENTITY adrPostalCodeLabel "Postnummer">
 <!ENTITY adrCountryLabel "Land">
+<!ENTITY deprecatedLabel "Forældet">

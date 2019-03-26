@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vKartu">
 <!ENTITY urnuuidLabel "Gunakan urn:uuid">
-<!ENTITY urnuuidAccesskey "G">
+<!ENTITY DBCachedLabel "Bekerja Luring">
 
 <!ENTITY autoSyncGroupboxLabel "Sinkronisasi Berkala">
 <!ENTITY autoSyncLabel "Aktifkan sinkronisasi berkala">

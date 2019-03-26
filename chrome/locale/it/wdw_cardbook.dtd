@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Abilita o disabilita la ricerca e la sincronizzazione delle rubriche.">
 <!ENTITY colorAccountsTooltip "Evidenzia i risultati di ricerca nelle rubriche (Da utilizzare quando si effettuano ricerche in più rubriche).">
 <!ENTITY readonlyAccountsTooltip "Imposta le rubriche in modalità sola lettura oppure in modalità lettura-scrittura.">
+<!ENTITY searchRemoteLabel "Per questa rubrica verranno visualizzati i contatti solo dopo una ricerca">
 
 <!ENTITY cardbookAccountMenuLabel "Rubrica">
 

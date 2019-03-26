@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "启用或禁用通讯录搜索和同步">
 <!ENTITY colorAccountsTooltip "显示通讯录搜索结果的颜色(当跨多个通讯录搜索时)">
 <!ENTITY readonlyAccountsTooltip "设置通讯录为只读或读写模式">
+<!ENTITY searchRemoteLabel "进行搜索后才会显示此通讯录的联系人">
 
 <!ENTITY cardbookAccountMenuLabel "通讯录">
 

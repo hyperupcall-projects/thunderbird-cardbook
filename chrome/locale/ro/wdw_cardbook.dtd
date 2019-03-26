@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Activează sau dezactivează căutarea şi sincronizarea agendelor.">
 <!ENTITY colorAccountsTooltip "Colorează rezultatele căutării în agende (atunci când căutările se fac în mai multe agende)">
 <!ENTITY readonlyAccountsTooltip "Setează agendele în mod „doar citire” sau „citire-scriere”.">
+<!ENTITY searchRemoteLabel "Această agendă afișează contacte doar după o căutare">
 
 <!ENTITY cardbookAccountMenuLabel "Agendă">
 

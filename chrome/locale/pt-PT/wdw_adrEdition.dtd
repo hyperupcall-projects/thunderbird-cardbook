@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Região">
 <!ENTITY adrPostalCodeLabel "Código Postal">
 <!ENTITY adrCountryLabel "País">
+<!ENTITY deprecatedLabel "Descontinuada">

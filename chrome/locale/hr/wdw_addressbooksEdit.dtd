@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Koristite urn:uuid">
-<!ENTITY urnuuidAccesskey "K">
+<!ENTITY DBCachedLabel "Izvanmrežni rad">
 
 <!ENTITY autoSyncGroupboxLabel "Periodic Syncing">
 <!ENTITY autoSyncLabel "Omogući povremeno usklađivanje">

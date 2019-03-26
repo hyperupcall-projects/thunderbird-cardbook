@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Vardas">
 <!ENTITY namePage.color.label "Spalva">
 <!ENTITY namePage.urnuuid.label "Naudokite urn:uuid">
-<!ENTITY namePage.readonly.label "Tik skaitymo režimas">
+<!ENTITY namePage.DBCached.label "Atsijungti nuo tinklo">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Adresų knygų savybės">

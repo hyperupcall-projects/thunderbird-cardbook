@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Tên">
 <!ENTITY namePage.color.label "Màu">
 <!ENTITY namePage.urnuuid.label "Sử dụng urn:uuid">
-<!ENTITY namePage.readonly.label "Chế độ chỉ đọc">
+<!ENTITY namePage.DBCached.label "Làm việc ngoại tuyến">
 <!ENTITY namePage.vCardVersion.label "Thẻ Ảo">
 
 <!ENTITY namesPage.wizard.description "Thuộc tính của sổ địa chỉ">

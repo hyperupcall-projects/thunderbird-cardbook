@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Propinsi/Negara Begian">
 <!ENTITY adrPostalCodeLabel "Kode Pos/ZIP">
 <!ENTITY adrCountryLabel "Negara">
+<!ENTITY deprecatedLabel "Sudah Usang">

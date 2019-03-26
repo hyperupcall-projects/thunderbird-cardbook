@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Nome">
 <!ENTITY namePage.color.label "Colore">
 <!ENTITY namePage.urnuuid.label "Usa urn:uuid">
-<!ENTITY namePage.readonly.label "Modalità sola lettura">
+<!ENTITY namePage.DBCached.label "Lavora non in linea">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Proprietà delle rubriche">

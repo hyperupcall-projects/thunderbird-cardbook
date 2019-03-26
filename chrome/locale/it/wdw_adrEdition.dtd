@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Provincia/Stato">
 <!ENTITY adrPostalCodeLabel "CAP">
 <!ENTITY adrCountryLabel "Paese">
+<!ENTITY deprecatedLabel "Deprecato">

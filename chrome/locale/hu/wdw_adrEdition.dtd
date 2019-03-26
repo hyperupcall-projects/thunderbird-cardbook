@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Kerület (állam vagy tartomány)">
 <!ENTITY adrPostalCodeLabel "Irányítószám">
 <!ENTITY adrCountryLabel "Ország">
+<!ENTITY deprecatedLabel "Elavult">

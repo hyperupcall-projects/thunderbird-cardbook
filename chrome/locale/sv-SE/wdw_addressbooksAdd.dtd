@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Namn">
 <!ENTITY namePage.color.label "Färg">
 <!ENTITY namePage.urnuuid.label "Använd urn:uuid">
-<!ENTITY namePage.readonly.label "Skrivskyddat läge">
+<!ENTITY namePage.DBCached.label "Arbeta nedkopplad">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Adressboks inställningar">

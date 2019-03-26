@@ -281,11 +281,11 @@
 									<rows>
 										<row align="center">
 											<label value="&adrPostOfficeLabel;" control="adrPostOfficeTextBox" class="header"/>
-											<textbox id="adrPostOfficeTextBox" placeholder="deprecated"/>
+											<textbox id="adrPostOfficeTextBox" placeholder="&deprecatedLabel;"/>
 										</row>
 										<row align="center">
 											<label value="&adrExtendedAddrLabel;" control="adrExtendedAddrTextBox" class="header"/>
-											<textbox id="adrExtendedAddrTextBox" placeholder="deprecated"/>
+											<textbox id="adrExtendedAddrTextBox" placeholder="&deprecatedLabel;"/>
 										</row>
 										<row align="center">
 											<label value="&adrStreetLabel;" control="adrStreetTextBox" class="header"/>

@@ -560,6 +560,14 @@ if ("undefined" == typeof(cardbookPreferences)) {
 			}
 		},
 
+		getLastSearch: function (aDirPrefId) {
+			return this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "lastSearch");
+		},
+
+		setLastSearch: function (aDirPrefId, name) {
+			this.setStringPref(this.prefCardBookData + aDirPrefId + "." + "lastSearch", name);
+		},
+
 		// deprecated (here for cards migration)
 		getDateFormat: function (aDirPrefId) {
 			let dateFormat = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "dateFormat");

@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "urn：uuidを使う">
-<!ENTITY urnuuidAccesskey "U">
+<!ENTITY DBCachedLabel "オフライン作業">
 
 <!ENTITY autoSyncGroupboxLabel "定期的な同期">
 <!ENTITY autoSyncLabel "定期的な同期を有効にする">

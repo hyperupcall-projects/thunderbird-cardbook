@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Nome">
 <!ENTITY namePage.color.label "Cor">
 <!ENTITY namePage.urnuuid.label "Usar urn:uuid">
-<!ENTITY namePage.readonly.label "Modo de só de leitura">
+<!ENTITY namePage.DBCached.label "Trabalhar desconectado">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Propriedades da agenda">

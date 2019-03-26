@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Регіон (штат або провінція)">
 <!ENTITY adrPostalCodeLabel "Поштовий індекс">
 <!ENTITY adrCountryLabel "Країна">
+<!ENTITY deprecatedLabel "Застаріле">

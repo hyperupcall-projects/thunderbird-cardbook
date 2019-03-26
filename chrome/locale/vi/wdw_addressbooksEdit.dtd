@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "C">
 <!ENTITY vCardVersionLabel "Thẻ Ảo">
 <!ENTITY urnuuidLabel "Sử dụng urn:uuid">
-<!ENTITY urnuuidAccesskey "u">
+<!ENTITY DBCachedLabel "Làm việc ngoại tuyến">
 
 <!ENTITY autoSyncGroupboxLabel "Đồng bộ định kỳ">
 <!ENTITY autoSyncLabel "Bật đồng bộ hóa định kỳ">

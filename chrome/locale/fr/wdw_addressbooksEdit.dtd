@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "M">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Utiliser urn:uuid">
-<!ENTITY urnuuidAccesskey "U">
+<!ENTITY DBCachedLabel "Travailler hors connexion">
 
 <!ENTITY autoSyncGroupboxLabel "Synchronisation périodique">
 <!ENTITY autoSyncLabel "Activer la synchronisation périodique">

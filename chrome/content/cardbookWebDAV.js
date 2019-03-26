@@ -511,12 +511,16 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 				}
 			} else if (operation == "PROPFIND") {
 				let headers = { "depth": (parameters.deep ? "1": "0"), "content-type": "application/xml; charset=utf-8"};
-				let query = this._propfindQuery(parameters.props);
+				let query = this._buildPropfindRequest(parameters.props);
 				this.sendHTTPRequest(operation, query, headers);
-		   } else if (operation == "REPORT") {
+		   } else if (operation == "REPORTMULTIGET") {
 				let headers = { "depth": (parameters.deep ? "1": "0"), "content-type": "application/xml; charset=utf-8"};
-				let query = this._reportQuery(parameters.props);
-				this.sendHTTPRequest(operation, query, headers);
+				let query = this._buildMultigetRequest(parameters.props);
+				this.sendHTTPRequest("REPORT", query, headers);
+		   } else if (operation == "REPORTQUERY") {
+				let headers = { "depth": (parameters.deep ? "1": "0"), "content-type": "application/xml; charset=utf-8"};
+				let query = this._buildQueryRequest(parameters.props);
+				this.sendHTTPRequest("REPORT", query, headers);
 			} else if (operation == "DELETE") {
 				this.sendHTTPRequest(operation, null, {});
 			}
@@ -541,11 +545,18 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			this.load("PROPFIND", {props: props, deep: deep});
 		},
 	
-		report: function(props, deep) {
+		reportMultiget: function(props, deep) {
 			if (typeof deep == "undefined") {
 				deep = true;
 			}
-			this.load("REPORT", {props: props, deep: deep});
+			this.load("REPORTMULTIGET", {props: props, deep: deep});
+		},
+	
+		reportQuery: function(aProps, aValue, deep) {
+			if (typeof deep == "undefined") {
+				deep = true;
+			}
+			this.load("REPORTQUERY", {props: {value: aValue, props: aProps}, deep: deep});
 		},
 	
 		googleToken: function(aType, aParams, aHeaders) {
@@ -571,39 +582,42 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			this.load("DELETE");
 		},
 		
-		_propfindQuery: function(props) {
-			let nsDict = { "DAV:": "D" };
-			let propPart = "";
-			let nsCount = 0;
-			for (let property in props) {
-				let prop = props[property];
-				let propParts = prop.split(" ");
-				let ns = propParts[0];
-				let nsS = nsDict[ns];
-				if (!nsS) {
-					nsS = "x" + nsCount;
-					nsDict[ns] = nsS;
-					nsCount++;
-				}
-				propPart += "<" + nsS + ":" + propParts[1] + "/>";
+		_buildMultigetRequest: function(props) {
+			var query = "<?xml version=\"1.0\" encoding=\"utf-8\"?>";
+			query += "<C:addressbook-multiget xmlns:D=\"DAV:\" xmlns:C=\"urn:ietf:params:xml:ns:carddav\">";
+			query += "<D:prop><D:getetag/><C:address-data content-type='text/vcard'/></D:prop>";
+			for (var i = 0; i < props.length; i++) {
+				this.reportLength++;
+				query += "<D:href>" + this._formatRelativeHref(props[i]) + "</D:href>";
 			}
-			let query = "<?xml version=\"1.0\" encoding=\"utf-8\"?><D:propfind";
-			for (let ns in nsDict) {
-				query += " xmlns:" + nsDict[ns] + "=\"" + ns + "\"";
-			}
-			query += ("><D:prop>" + propPart + "</D:prop></D:propfind>");
+			query += "</C:addressbook-multiget>";
 			return query;
 		},
 	
-		_reportQuery: function(props) {
+		_buildPropfindRequest: function(props) {
 			var query = "<?xml version=\"1.0\" encoding=\"utf-8\"?>";
-			query = query + "<C:addressbook-multiget xmlns:D=\"DAV:\" xmlns:C=\"urn:ietf:params:xml:ns:carddav\">";
-			query = query + "<D:prop><D:getetag/><C:address-data content-type='text/vcard'/></D:prop>";
+			query += "<D:propfind xmlns:D=\"DAV:\" xmlns:C=\"urn:ietf:params:xml:ns:carddav\">";
+			query += "<D:prop>";
 			for (var i = 0; i < props.length; i++) {
-				this.reportLength++;
-				query = query + "<D:href>" + this._formatRelativeHref(props[i]) + "</D:href>";
+				query += "<" + props[i] + "/>";
 			}
-			query = query + "</C:addressbook-multiget>";
+			query += "</D:prop></D:propfind>";
+			return query;
+		},
+	
+		_buildQueryRequest: function(props) {
+			var query = "<?xml version=\"1.0\" encoding=\"utf-8\"?>";
+			query += "<C:addressbook-query xmlns:D=\"DAV:\" xmlns:C=\"urn:ietf:params:xml:ns:carddav\">";
+			query += "<D:prop>";
+			for (var i = 0; i < props.props.length; i++) {
+				query += "<" + props.props[i] + "/>";
+			}
+			query += "</D:prop>";
+			query += "<C:filter test=\"anyof\">";
+			query += "<C:prop-filter name=\"FN\"><C:text-match collation=\"i;unicode-casemap\" match-type=\"contains\">" + props.value + "</C:text-match></C:prop-filter>";
+			query += "<C:prop-filter name=\"EMAIL\"><C:text-match collation=\"i;unicode-casemap\" match-type=\"contains\">" + props.value + "</C:text-match></C:prop-filter>";
+			query += "</C:filter>";
+			query += "</C:addressbook-query>";
 			return query;
 		},
 	

@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Nama">
 <!ENTITY namePage.color.label "Warna">
 <!ENTITY namePage.urnuuid.label "Gunakan urn:uuid">
-<!ENTITY namePage.readonly.label "Mode baca-saja">
+<!ENTITY namePage.DBCached.label "Bekerja Luring">
 <!ENTITY namePage.vCardVersion.label "vKartu">
 
 <!ENTITY namesPage.wizard.description "Alamat buku properti">

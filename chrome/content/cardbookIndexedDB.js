@@ -192,43 +192,6 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 			};
 		},
 
-		// once the DB is open, this is the second step for the AB
-		// which use the DB caching
-		getCardByCacheuri: function (aCacheuri, aCallback, aParams) {
-			var cb = aCallback;
-			var params = aParams;
-			var db = cardbookRepository.cardbookDatabase.db;
-			var transaction = db.transaction(["cards"], "readonly");
-			var store = transaction.objectStore("cards");
-			var keyRange = IDBKeyRange.bound(aCacheuri, aCacheuri + '\uffff');
-			var cursorRequest = store.index('cacheuriIndex').getAll(keyRange);
-
-			const handleCard = async card => {
-				try {
-					card = await cardbookIndexedDB.checkCard(cardbookPreferences.getName(card.dirPrefId), card);
-				}
-				catch(e) {
-					return;
-				}
-				if (card.cacheuri == aCacheuri && card.dirPrefId == params.aDirPrefId) {
-					cb(card, params);
-				}
-			};
-
-			cursorRequest.onsuccess = async function(e) {
-				var result = e.target.result;
-				if (result) {
-					for (var card of result) {
-						handleCard(card);
-					}
-				}
-			};
-
-			cursorRequest.onerror = function(e) {
-				cardbookRepository.cardbookDatabase.onerror(e);
-			};
-		},
-
 		// remove an account
 		removeAccount: function (aDirPrefId, aDirPrefName) {
 			var db = cardbookRepository.cardbookDatabase.db;

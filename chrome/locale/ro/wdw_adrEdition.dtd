@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Județ/provincie">
 <!ENTITY adrPostalCodeLabel "Cod poştal">
 <!ENTITY adrCountryLabel "Țară">
+<!ENTITY deprecatedLabel "Depreciată">

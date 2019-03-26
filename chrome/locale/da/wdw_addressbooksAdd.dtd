@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Navn">
 <!ENTITY namePage.color.label "Farve">
 <!ENTITY namePage.urnuuid.label "Brug urn:uuid">
-<!ENTITY namePage.readonly.label "Skrivebeskyttet tilstand">
+<!ENTITY namePage.DBCached.label "Arbejd offline">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Adressebogsegenskaber">

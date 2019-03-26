@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Όνομα">
 <!ENTITY namePage.color.label "Χρώμα">
 <!ENTITY namePage.urnuuid.label "Χρησιμοποιήστε το urn:uuid">
-<!ENTITY namePage.readonly.label "Λειτουργία μόνο για ανάγνωση">
+<!ENTITY namePage.DBCached.label "Εργασία χωρίς σύνδεση">
 <!ENTITY namePage.vCardVersion.label "εικονική κάρτα (vCard)">
 
 <!ENTITY namesPage.wizard.description "Ιδιότητες βιβλίων διευθύνσεων">

@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Naziv">
 <!ENTITY namePage.color.label "Boja">
 <!ENTITY namePage.urnuuid.label "Koristite urn:uuid">
-<!ENTITY namePage.readonly.label "Moguće je samo čitati">
+<!ENTITY namePage.DBCached.label "Izvanmrežni rad">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Svojstva adresara">

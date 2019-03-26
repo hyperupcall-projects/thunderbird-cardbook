@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "アドレス帳の検索と同期を有効または無効にします。">
 <!ENTITY colorAccountsTooltip "アドレス帳の検索結果を色分けします（検索が複数のアドレス帳にまたがる場合に使用）。">
 <!ENTITY readonlyAccountsTooltip "アドレス帳を読み取り専用または読み取り/書き込みモードに設定します。">
+<!ENTITY searchRemoteLabel "このアドレス帳には検索後の連絡先のみが表示されます">
 
 <!ENTITY cardbookAccountMenuLabel "アドレス帳">
 

@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Włącz lub wyłącz przeszukiwanie i synchronizację książek adresowych.">
 <!ENTITY colorAccountsTooltip "Zaznaczaj kolorem wyniki wyszukiwania w książkach adresowych (gdy wyszukiwanie obejmuje wiele książek adresowych).">
 <!ENTITY readonlyAccountsTooltip "Ustaw książki adresowe w tryb tylko do odczytu lub odczytu i zapisu.">
+<!ENTITY searchRemoteLabel "Ta książka adresowa wyświetla kontakty wyłącznie po wyszukiwaniu">
 
 <!ENTITY cardbookAccountMenuLabel "Książka adresowa">
 

@@ -70,6 +70,8 @@ if ("undefined" == typeof(cardBookWindowObserver)) {
 				case "cardbook.addressbookModified":
 				case "cardbook.complexSearchLoaded":
 					wdw_cardbook.loadCssRules();
+				case "cardbook.syncFisnished":
+					wdw_cardbook.setSearchRemoteHboxOnSyncFinished(aData);
 				case "cardbook.syncRunning":
 				case "cardbook.cardCreated":
 				case "cardbook.cardModified":

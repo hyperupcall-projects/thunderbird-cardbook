@@ -7,3 +7,5 @@
 <!ENTITY adrRegionLabel "Oblast (Stát nebo provincie)">
 <!ENTITY adrPostalCodeLabel "Poštovní směrovací číslo">
 <!ENTITY adrCountryLabel "Zěmě">
+<!ENTITY deprecatedLabel "Zastaralé">
+

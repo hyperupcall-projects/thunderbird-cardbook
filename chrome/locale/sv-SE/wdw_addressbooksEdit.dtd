@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "S">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Använd urn:uuid">
-<!ENTITY urnuuidAccesskey "A">
+<!ENTITY DBCachedLabel "Arbeta nedkopplad">
 
 <!ENTITY autoSyncGroupboxLabel "Periodisk synkning">
 <!ENTITY autoSyncLabel "Aktivera periodisk synkning">

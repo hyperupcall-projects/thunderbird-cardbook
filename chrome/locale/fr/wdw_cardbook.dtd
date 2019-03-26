@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Activer ou désactiver les carnets d'adresses lors des recherches et des synchronisations.">
 <!ENTITY colorAccountsTooltip "Choisir une couleur pour les carnets d'adresses lors des recherches sur plusieurs carnets d'adresses.">
 <!ENTITY readonlyAccountsTooltip "Mettre ou non les carnets d'adresses en lecture seule.">
+<!ENTITY searchRemoteLabel "Ce carnet d’adresses affiche uniquement les contacts lorsque vous effectuez une recherche">
 
 <!ENTITY cardbookAccountMenuLabel "Carnet d'adresses">
 

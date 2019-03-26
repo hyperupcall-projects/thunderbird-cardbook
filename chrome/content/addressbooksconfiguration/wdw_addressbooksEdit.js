@@ -111,11 +111,14 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			document.getElementById("colorInput").value = cardbookPreferences.getColor(window.arguments[0].dirPrefId);
 			document.getElementById("nameTextBox").value = cardbookPreferences.getName(window.arguments[0].dirPrefId);
 			document.getElementById("typeTextBox").value = cardbookPreferences.getType(window.arguments[0].dirPrefId);
+			
 			document.getElementById("urlTextBox").value = cardbookPreferences.getUrl(window.arguments[0].dirPrefId);
 			document.getElementById("usernameTextBox").value = cardbookPreferences.getUser(window.arguments[0].dirPrefId);
 			document.getElementById("readonlyCheckBox").setAttribute('checked', cardbookPreferences.getReadOnly(window.arguments[0].dirPrefId));
 			document.getElementById("vCardVersionTextBox").value = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
+
 			document.getElementById("urnuuidCheckBox").setAttribute('checked', cardbookPreferences.getUrnuuid(window.arguments[0].dirPrefId));
+			document.getElementById("DBCachedCheckBox").setAttribute('checked', cardbookPreferences.getDBCached(window.arguments[0].dirPrefId));
 
 			if (cardbookUtils.isMyAccountRemote(document.getElementById("typeTextBox").value)) {
 				document.getElementById('syncTab').setAttribute("collapsed", false);

@@ -1989,17 +1989,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return true;
 		},
 
-		isThereNetworkAccountToSync: function() {
-			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-				if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][6] != "FILE"
-					&& cardbookRepository.cardbookAccounts[i][6] != "DIRECTORY" && cardbookRepository.cardbookAccounts[i][6] != "SEARCH" && cardbookRepository.cardbookAccounts[i][6] != "LOCALDB"
-					&& cardbookRepository.cardbookAccounts[i][5]) {
-					return true;
-				}
-			}
-			return false;
-		},
-
 		getAvailableAccountNumber: function() {
 			var result = 0;
 			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
@@ -3005,6 +2994,15 @@ if ("undefined" == typeof(cardbookUtils)) {
 				var errorTitle = "addCardToCategoryMenuSubMenu";
 				Services.prompt.alert(null, errorTitle, e);
 			}
+		},
+
+		isThereNetworkAccountToSync: function() {
+			for (var account of cardbookRepository.cardbookAccounts) {
+				if (account[1] && account[5] && cardbookUtils.isMyAccountRemote(account[6])) {
+					return true;
+				}
+			}
+			return false;
 		},
 
 		isMyAccountSyncing: function (aPrefId) {

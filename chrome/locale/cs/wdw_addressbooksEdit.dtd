@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Použít urn:uuid">
-<!ENTITY urnuuidAccesskey "P">
+<!ENTITY DBCachedLabel "Pracovat offline">
 
 <!ENTITY autoSyncGroupboxLabel "Opakovaná synchronizace">
 <!ENTITY autoSyncLabel "Povolit opakovanou synchronizaci">

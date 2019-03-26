@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "Л">
 <!ENTITY vCardVersionLabel "Особиста картка «vCard»">
 <!ENTITY urnuuidLabel "Використовувати урну:uuid">
-<!ENTITY urnuuidAccesskey "В">
+<!ENTITY DBCachedLabel "Працювати автономно">
 
 <!ENTITY autoSyncGroupboxLabel "Періодична синхронізація">
 <!ENTITY autoSyncLabel "Увімкнути періодичну синхронізацію">

@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Enable or disable search and synchronization of address books.">
 <!ENTITY colorAccountsTooltip "Color address books search results (use when searches span multiple address books).">
 <!ENTITY readonlyAccountsTooltip "Set address books in read-only or read-write mode.">
+<!ENTITY searchRemoteLabel "This address book shows contacts only after a search">
 
 <!ENTITY cardbookAccountMenuLabel "Address Book">
 

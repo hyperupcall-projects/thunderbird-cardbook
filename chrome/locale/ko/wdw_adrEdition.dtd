@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "시/도">
 <!ENTITY adrPostalCodeLabel "우편 번호">
 <!ENTITY adrCountryLabel "국가">
+<!ENTITY deprecatedLabel "더 이상 사용되지 않습니다">

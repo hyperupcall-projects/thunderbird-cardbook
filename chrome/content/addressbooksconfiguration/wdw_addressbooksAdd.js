@@ -737,9 +737,14 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 			var aCheckbox1 = document.createElement('checkbox');
 			aRow.appendChild(aCheckbox1);
-			aCheckbox1.setAttribute('checked', false);
-			aCheckbox1.setAttribute('id', 'readonlyCheckbox' + aId);
-			aCheckbox1.setAttribute("aria-labelledby", "namesPageReadonlyLabel");
+			aCheckbox1.setAttribute('checked', true);
+			aCheckbox1.setAttribute('id', 'DBCachedCheckbox' + aId);
+			aCheckbox1.setAttribute("aria-labelledby", "namesPageDBCachedLabel");
+			if (aType == "CARDDAV") {
+				aCheckbox1.setAttribute('disabled', false);
+			} else {
+				aCheckbox1.setAttribute('disabled', true);
+			}
 			var aCheckbox2 = document.createElement('checkbox');
 			aRow.appendChild(aCheckbox2);                                              
 			aCheckbox2.setAttribute('checked', false);
@@ -1064,7 +1069,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						var aAddressbookName = document.getElementById('namesTextbox' + i).value;
 						var aAddressbookColor = document.getElementById('serverColorInput' + i).value;
 						var aAddressbookVCard = document.getElementById('vCardVersionPageName' + i).value;
-						var aAddressbookReadOnly = document.getElementById('readonlyCheckbox' + i).checked;
+						var aAddressbookDBCached = document.getElementById('DBCachedCheckbox' + i).checked;
 						var aAddressbookURL = document.getElementById('URLTextbox' + i).value;
 						var aAddressbookUrnuuid = document.getElementById('urnuuidCheckbox' + i).checked;
 						var aAddressbookUsername = aCheckbox.getAttribute('username');
@@ -1078,14 +1083,14 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 								aAddressbookURL = cardbookRepository.APPLE_API;
 							}
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, url: aAddressbookURL, name: aAddressbookName, username: aAddressbookUsername, color: aAddressbookColor,
-																	vcard: aAddressbookVCard, readonly: aAddressbookReadOnly, dirPrefId: aAddressbookId,
-																	urnuuid: aAddressbookUrnuuid, DBcached: true, firstAction: false});
+																	vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId,
+																	urnuuid: aAddressbookUrnuuid, DBcached: aAddressbookDBCached, firstAction: false});
 						} else if (myType == "LOCALDB") {
-							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, name: aAddressbookName, username: "", color: aAddressbookColor, vcard: aAddressbookVCard, readonly: aAddressbookReadOnly, dirPrefId: aAddressbookId,
+							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, name: aAddressbookName, username: "", color: aAddressbookColor, vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId,
 																		urnuuid: aAddressbookUrnuuid, DBcached: true, firstAction: false});
 						} else if (myType == "FILE" || myType == "DIRECTORY") {
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, actionType: aAddressbookActionType, file: wdw_addressbooksAdd.gFile, name: aAddressbookName, username: "",
-																	color: aAddressbookColor, vcard: aAddressbookVCard, readonly: aAddressbookReadOnly, dirPrefId: aAddressbookId, urnuuid: aAddressbookUrnuuid, DBcached: false, firstAction: false});
+																	color: aAddressbookColor, vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId, urnuuid: aAddressbookUrnuuid, DBcached: false, firstAction: false});
 						} else if (myType == "STANDARD") {
 							if (window.arguments[0].action == "first") {
 								var aFirstAction = true;
@@ -1093,7 +1098,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 								var aFirstAction = false;
 							}
 							wdw_addressbooksAdd.gFinishParams.push({type: "STANDARD", sourceDirPrefId: aAddressbookSourceDirPrefId,
-																name: aAddressbookName, username: "", color: aAddressbookColor, vcard: aAddressbookVCard, readonly: aAddressbookReadOnly,
+																name: aAddressbookName, username: "", color: aAddressbookColor, vcard: aAddressbookVCard, readonly: false,
 																dirPrefId: aAddressbookId, collected: aAddressbookSourceCollected,
 																urnuuid: aAddressbookUrnuuid, DBcached: true, firstAction: aFirstAction});
 						}

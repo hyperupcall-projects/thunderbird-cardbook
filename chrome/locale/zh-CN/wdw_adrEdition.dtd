@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "省份">
 <!ENTITY adrPostalCodeLabel "邮编">
 <!ENTITY adrCountryLabel "国家">
+<!ENTITY deprecatedLabel "已不赞成使用">

@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Omogoči ali onemogoči iskanje in sinhronizacjo imenikov.">
 <!ENTITY colorAccountsTooltip "Obarvaj rezultate iskanja v menikih (uporabite med iskanjem v več imenikih).">
 <!ENTITY readonlyAccountsTooltip "Nastavi imenike v način samo za branje ali branje/pisanje.">
+<!ENTITY searchRemoteLabel "Ta imenik bo prikazal stike samo po iskanju">
 
 <!ENTITY cardbookAccountMenuLabel "Imenik">
 

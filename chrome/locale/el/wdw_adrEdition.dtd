@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Επαρχία">
 <!ENTITY adrPostalCodeLabel "Ταχυδρομικος Κωδικος">
 <!ENTITY adrCountryLabel "Χώρα">
+<!ENTITY deprecatedLabel "Απορρίφθηκε">

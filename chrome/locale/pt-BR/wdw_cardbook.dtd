@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Ligar ou deligar a busca e sincronização das agendas.">
 <!ENTITY colorAccountsTooltip "Colorir os resultados da pesquisa.">
 <!ENTITY readonlyAccountsTooltip "Colocar agendas em modo só de leitura ou em modo de leitura e escrita.">
+<!ENTITY searchRemoteLabel "Este catálogo de endereços mostra contatos somente após uma pesquisa">
 
 <!ENTITY cardbookAccountMenuLabel "Agenda">
 

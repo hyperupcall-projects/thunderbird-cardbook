@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Engedélyezése vagy letiltása a keresési és összehangolásai névjegytárak.">
 <!ENTITY colorAccountsTooltip "Színes névjegytárat keresés eredménye (használatra keresések kiterj több névjegytárakat).">
 <!ENTITY readonlyAccountsTooltip "Állítsa névjegytárak csak olvasható vagy írható-olvasható módban.">
+<!ENTITY searchRemoteLabel "Ez a címjegyzék csak keresés után jelenít meg névjegyeket">
 
 <!ENTITY cardbookAccountMenuLabel "Mappák">
 

@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Regija (država ili teritorija)">
 <!ENTITY adrPostalCodeLabel "Poštanski broj">
 <!ENTITY adrCountryLabel "Zemlja">
+<!ENTITY deprecatedLabel "Obustavljeno">

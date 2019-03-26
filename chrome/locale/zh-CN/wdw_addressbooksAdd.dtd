@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "姓名">
 <!ENTITY namePage.color.label "颜色">
 <!ENTITY namePage.urnuuid.label "使用 urn:uuid">
-<!ENTITY namePage.readonly.label "只读模式">
+<!ENTITY namePage.DBCached.label "脱机工作">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "通讯录属性">

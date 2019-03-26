@@ -11,7 +11,7 @@
 <!ENTITY readonlyAccesskey "T">
 <!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Naudokite urn:uuid">
-<!ENTITY urnuuidAccesskey "u">
+<!ENTITY DBCachedLabel "Atsijungti nuo tinklo">
 
 <!ENTITY autoSyncGroupboxLabel "Periodiškas sinchronizavimas">
 <!ENTITY autoSyncLabel "Įgalinti periodinę sinchronizaciją">

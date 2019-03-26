@@ -870,6 +870,7 @@ var cardbookRepository = {
 			var myDirPrefIdName = cardbookPreferences.getName(aCard.dirPrefId);
 			var myDirPrefIdType = cardbookPreferences.getType(aCard.dirPrefId);
 			var myDirPrefIdUrl = cardbookPreferences.getUrl(aCard.dirPrefId);
+			var myDirPrefIdDBCached = cardbookPreferences.getDBCached(aCard.dirPrefId);
 
 			cardbookSynchronization.cachePutMediaCard(aCard, "photo", myDirPrefIdType);
 			cardbookSynchronization.cachePutMediaCard(aCard, "logo", myDirPrefIdType);
@@ -889,9 +890,7 @@ var cardbookRepository = {
 					cardbookSynchronization.writeCardsToFile(myFile.path, [aCard], true);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to directory");
 				}
-			} else if (myDirPrefIdType === "FILE" || myDirPrefIdType === "SEARCH") {
-				return;
-			} else if (cardbookUtils.isMyAccountRemote(myDirPrefIdType) || myDirPrefIdType === "LOCALDB") {
+			} else {
 				aCard.cacheuri = aFileName;
 				if (cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId]) {
 					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aFileName] = aCard;
@@ -899,10 +898,12 @@ var cardbookRepository = {
 					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId] = {};
 					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aFileName] = aCard;
 				}
-				if (aMode === "INITIAL") {
-					cardbookIndexedDB.addCardIfMissing(myDirPrefIdName, aCard);
-				} else {
-					cardbookIndexedDB.addCard(myDirPrefIdName, aCard);
+				if (myDirPrefIdDBCached) {
+					if (aMode === "INITIAL") {
+						cardbookIndexedDB.addCardIfMissing(myDirPrefIdName, aCard);
+					} else {
+						cardbookIndexedDB.addCard(myDirPrefIdName, aCard);
+					}
 				}
 			}
 		}
@@ -918,6 +919,8 @@ var cardbookRepository = {
 			var myDirPrefIdName = cardbookPreferences.getName(aCard.dirPrefId);
 			var myDirPrefIdType = cardbookPreferences.getType(aCard.dirPrefId);
 			var myDirPrefIdUrl = cardbookPreferences.getUrl(aCard.dirPrefId);
+			var myDirPrefIdDBCached = cardbookPreferences.getDBCached(aCard.dirPrefId);
+
 			if (myDirPrefIdType === "DIRECTORY") {
 				var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 				myFile.initWithPath(myDirPrefIdUrl);
@@ -926,10 +929,10 @@ var cardbookRepository = {
 					myFile.remove(true);
 					wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " deleted from directory");
 				}
-			} else if (myDirPrefIdType === "FILE" || myDirPrefIdType === "SEARCH") {
-				return;
-			} else if (cardbookUtils.isMyAccountRemote(myDirPrefIdType) || myDirPrefIdType === "LOCALDB") {
-				cardbookIndexedDB.removeCard(myDirPrefIdName, aCard);
+			} else {
+				if (myDirPrefIdDBCached) {
+					 cardbookIndexedDB.removeCard(myDirPrefIdName, aCard);
+				}
 				if (cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri]) {
 					delete cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri];
 				}

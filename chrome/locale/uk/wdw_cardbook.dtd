@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Увімкнення або вимкнення пошуку та синхронізації адресних книг.">
 <!ENTITY colorAccountsTooltip "Кольорова адресна книга результатів пошуку (Використовуйте, коли пошуки охоплюють кілька адресних книг).">
 <!ENTITY readonlyAccountsTooltip "Встановити адресну книгу в режимі читання або в режимі читання та запису.">
+<!ENTITY searchRemoteLabel "Ця адресна книга показує контакти лише після пошуку">
 
 <!ENTITY cardbookAccountMenuLabel "Адресна книга">
 

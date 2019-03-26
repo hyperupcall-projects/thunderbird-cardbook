@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "Aktivera eller Avaktivera synkronisering och sökning av adressböcker.">
 <!ENTITY colorAccountsTooltip "Färga adressbokssökresultat (använd när du har flera adressböcker).">
 <!ENTITY readonlyAccountsTooltip "Ställ in om adressboken skall vara skrivskyddad eller inte.">
+<!ENTITY searchRemoteLabel "Denna adressbok visar kontakter endast efter en sökning">
 
 <!ENTITY cardbookAccountMenuLabel "Adressbok">
 

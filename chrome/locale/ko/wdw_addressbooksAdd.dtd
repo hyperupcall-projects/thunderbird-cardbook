@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "이름">
 <!ENTITY namePage.color.label "색깔">
 <!ENTITY namePage.urnuuid.label "urn:uuid 사용">
-<!ENTITY namePage.readonly.label "읽기 전용 모드">
+<!ENTITY namePage.DBCached.label "오프라인으로 작업">
 <!ENTITY namePage.vCardVersion.label "가상 카드">
 
 <!ENTITY namesPage.wizard.description "주소록 속성">

@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "AKtiver eller deaktiver søgning og synkronisering af adressebøger.">
 <!ENTITY colorAccountsTooltip "Farv søgeresultater fra adressebøger (brugt når søgninger spænder over flere adressebøger).">
 <!ENTITY readonlyAccountsTooltip "Sæt adressebøger i skrivebeskyttet eller skrivbar tilstand.">
+<!ENTITY searchRemoteLabel "Denne adressebog viser kun kontakter efter en søgning">
 
 <!ENTITY cardbookAccountMenuLabel "Adressebog">
 

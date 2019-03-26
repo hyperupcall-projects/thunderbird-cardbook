@@ -7,3 +7,4 @@
 <!ENTITY adrRegionLabel "Departamento">
 <!ENTITY adrPostalCodeLabel "Código postal">
 <!ENTITY adrCountryLabel "País">
+<!ENTITY deprecatedLabel "Obsoleto">

@@ -50,7 +50,7 @@
 <!ENTITY namePage.name.label "Jméno">
 <!ENTITY namePage.color.label "Barva">
 <!ENTITY namePage.urnuuid.label "Použít urn:uuid">
-<!ENTITY namePage.readonly.label "Režim jen pro čtení">
+<!ENTITY namePage.DBCached.label "Pracovat offline">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "Vlastnosti adresářů">

@@ -3,6 +3,7 @@
 <!ENTITY enableAccountsTooltip "주소록 검색 및 동기화 사용 또는 사용 안 함.">
 <!ENTITY colorAccountsTooltip "컬러 주소록 검색 결과 (검색이 여러 주소록에 걸쳐있을 때 사용).">
 <!ENTITY readonlyAccountsTooltip "주소록은 읽기 전용 또는 읽기-쓰기 모드로 설정하십시오.">
+<!ENTITY searchRemoteLabel "이 주소록은 검색된 연락처만 보여줍니다">
 
 <!ENTITY cardbookAccountMenuLabel "주소록 ">
 
