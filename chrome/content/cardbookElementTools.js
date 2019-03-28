@@ -48,9 +48,6 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
 				}
 				aLabel.setAttribute('type', 'category_' + cardbookUtils.formatCategoryForCss(category));
-				// test var aSpacer = document.createElement('spacer');
-				// test aBox.appendChild(aSpacer);
-				// test aSpacer.setAttribute('flex', '1');
 			}
 		},
 
