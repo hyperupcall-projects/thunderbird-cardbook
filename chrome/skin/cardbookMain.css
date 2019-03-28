@@ -76,6 +76,32 @@
 }
 
 
+/* Show categories like tags */
+
+#rightPaneDownHbox #categoriesmodernGroupbox .groupbox-body,
+#rightPaneDownHbox #categoriesmodernGroupbox hbox,
+#rightPaneDownHbox #categoriesmodernRow {
+  display: block;
+}
+
+#rightPaneDownHbox #categoriesmodernRow {
+  margin-left: 16px;
+}
+
+#rightPaneDownHbox #categoriesmodernRow box {
+  display: inline;
+}
+
+#rightPaneDownHbox #categoriesmodernRow label {
+  display: inline-block;
+}
+
+#rightPaneDownHbox #categoriesmodernGroupbox #dummyCatmodernPrefBox,
+#rightPaneDownHbox #categoriesmodernRow spacer {
+  display: none;
+}
+
+
 /* the tree column icon */
 treecol#cardIcon.sortDirectionIndicator {
 	list-style-image: url("chrome://cardbook/skin/abcard.svg");
