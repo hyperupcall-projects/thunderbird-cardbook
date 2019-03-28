@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Режим отладки">
 <!ENTITY debugModeAccesskey "о">
 <!ENTITY debugModeTooltip "Включает режим отладки для расширенного протоколирования.">
-<!ENTITY statusInformationLineNumberLabel "Максимальное количество строк для файла журнала">
+<!ENTITY statusInformationLineNumberLabel "Максимальное количество строк для файла журнала:">
 <!ENTITY statusInformationLineNumberAccesskey "к">
 
-<!ENTITY tabsEditingGroupboxLabel "Показывать вкладки">
+<!ENTITY tabsEditingGroupboxLabel "Показывать вкладки:">
 <!ENTITY noteTabLabel "Заметки">
 <!ENTITY noteTabAccesskey "З">
 <!ENTITY listTabLabel "Список">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "у">
 <!ENTITY localizeTargetOutLabel "Вне Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "е">
-<!ENTITY showNameAsLabel "Показывать имя как">
+<!ENTITY showNameAsLabel "Показывать имя как:">
 <!ENTITY showNameAsLFLabel "Фамилия Имя">
 <!ENTITY showNameAsLFAccesskey "Ф">
 <!ENTITY showNameAsLFCommaLabel "Фамилия, Имя">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "И">
 <!ENTITY showNameAsDSPLabel "Отображаемое имя">
 <!ENTITY showNameAsDSPAccesskey "О">
+<!ENTITY adrFormulaCaption "Адрес">
 <!ENTITY adrLabelExplanation "Возможно задать правило заполнения адресной информации. Формула состоит из блоков, ограниченных «()». В каждом из блоков есть две части, разделяемые «|». Первая часть применяется, если указанное поле присутствует, например {{1}} — не пустое значение, вторая часть применяется если указанное значение является пустым.">
-<!ENTITY adrFormulaLabel "Формула заполнения адреса">
+<!ENTITY adrFormulaLabel "Формула заполнения адреса:">
 <!ENTITY adrFormulaAccesskey "д">
 <!ENTITY resetAdrFormulaLabel "Сбросить до значений по умолчанию">
 <!ENTITY resetAdrFormulaAccesskey "y">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "У">
 <!ENTITY URLPhoneGroupboxLabel "URL для программных телефонов">
 <!ENTITY URLPhoneGroupboxWarn "Параметры этого раздела применяются в случае, если в качестве протокола телефона выбран URL. URL должен содержать переменную «$1», которая будет заменена на номер телефона.">
-<!ENTITY URLPhoneURLLabel "URL">
+<!ENTITY URLPhoneURLLabel "URL:">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "Имя пользователя">
+<!ENTITY URLPhoneUserLabel "Имя пользователя:">
 <!ENTITY URLPhoneUserAccesskey "И">
-<!ENTITY URLPhonePasswordLabel "Пароль">
+<!ENTITY URLPhonePasswordLabel "Пароль:">
 <!ENTITY URLPhonePasswordAccesskey "П">
 <!ENTITY URLPhonePasswordShowLabel "Показать">
 <!ENTITY URLPhonePasswordShowAccesskey "o">
@@ -182,7 +183,7 @@
 <!ENTITY localDataEncryptionEnabledAccesskey "Ш">
 
 <!ENTITY customFieldRankLabel "Ранг">
-<!ENTITY customFieldCodeLabel "Открывать внешние ссылки:">
+<!ENTITY customFieldCodeLabel "Открывать внешние ссылки">
 <!ENTITY customFieldLabelLabel "Метка поля">
 <!ENTITY customFieldsPersTitleLabel "Персональная информация">
 <!ENTITY customFieldsPersTitleAccesskey "П">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Если ваш сервер не поддерживает категории (как, например, Google, Apple, Zimbra, и т.д.…), то списки — это хороший способ для отправки email группам получателей. Протокол vCard версии 3.0 не поддерживает списки, но этого можно добиться используя пользовательские поля. Поэтому, для использования списков в vCard версии 3.0, необходимо определить эти поля.">
 <!ENTITY listGroupboxLabel "Пользовательские поля для списков">
-<!ENTITY kindCustomLabel "Тип">
+<!ENTITY kindCustomLabel "Тип:">
 <!ENTITY kindCustomAccesskey "Т">
-<!ENTITY memberCustomLabel "Участник">
+<!ENTITY memberCustomLabel "Участник:">
 <!ENTITY memberCustomAccesskey "У">
 <!ENTITY resetListLabel "Сбросить до значений по умолчанию">
 <!ENTITY resetListAccesskey "C">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Синхронизация переносит локальные изменения на удалённый сервер и изменения с сервера на диск.">
 <!ENTITY initialSyncLabel "Выполнять синхронизацию при запуске Thunderbird">
 <!ENTITY initialSyncAccesskey "з">
-<!ENTITY initialSyncDelayLabel "Задержка перед выполнением первого запроса (сек.)">
+<!ENTITY initialSyncDelayLabel "Задержка перед выполнением первого запроса (сек.):">
 <!ENTITY initialSyncDelayAccesskey "З">
 <!ENTITY solveConflictsLabel "Если контакт был изменён и на сервере и локально:">
 <!ENTITY solveConflictsLocalLabel "Предпочитать локальное изменение">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "с">
 <!ENTITY solveConflictsUserLabel "Спрашивать">
 <!ENTITY solveConflictsUserAccesskey "С">
-<!ENTITY maxModifsPushedLabel "Максимальное количество изменений за сеанс синхронизации">
+<!ENTITY maxModifsPushedLabel "Максимальное количество изменений за сеанс синхронизации:">
 <!ENTITY maxModifsPushedAccesskey "з">
 <!ENTITY requestsGroupboxLabel "Запросы к серверу">
-<!ENTITY requestsTimeoutLabel "Таймаут (секунд)">
+<!ENTITY requestsTimeoutLabel "Таймаут (секунд):">
 <!ENTITY requestsTimeoutAccesskey "Т">
-<!ENTITY multigetLabel "Для запросов типа GET, группировать контакты по">
+<!ENTITY multigetLabel "Для запросов типа GET, группировать контакты по:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "Проверять изменение набора адресных книг">
 <!ENTITY discoveryWarn "Для URL, отмеченных ниже, при каждом запуске будет производится проверка появления новых или удаления существующих адресных книг.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Напоминания">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Открывать всплывающее окно для напоминаний">
-<!ENTITY numberOfDaysForSearchingLabel "Количество дней до дня рождения">
+<!ENTITY numberOfDaysForSearchingLabel "Количество дней до дня рождения:">
 <!ENTITY numberOfDaysForSearchingAccesskey "К">
 <!ENTITY showPopupOnStartupLabel "Показывать всплывающее окно при запуске">
 <!ENTITY showPopupOnStartupAccesskey "з">
 <!ENTITY showPeriodicPopupLabel "Показывать всплывающее окно ежедневно">
 <!ENTITY showPeriodicPopupAccesskey "е">
-<!ENTITY periodicPopupTimeLabel "В указанное время (чч:мм)">
+<!ENTITY periodicPopupTimeLabel "В указанное время (чч:мм):">
 <!ENTITY periodicPopupTimeAccesskey "в">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Показывать всплывающее окно при пустом списке дней рождения">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "п">
 <!ENTITY remindViaLightningGroupboxLabel "Вывод напоминаний при помощи расширения Lightning">
-<!ENTITY numberOfDaysForWritingLabel "Количество дней для записи дня рождения">
+<!ENTITY numberOfDaysForWritingLabel "Количество дней для записи дня рождения:">
 <!ENTITY numberOfDaysForWritingAccesskey "д">
 <!ENTITY syncWithLightningOnStartupLabel "Синхронизация с Lightning при запуске">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "Название события календаря">
+<!ENTITY calendarEntryTitleLabel "Название события календаря:">
 <!ENTITY calendarEntryTitleTooltip "Шаблон названия события в календаре. Он должен содержать две переменные «&#37;S», которые будут заменены, соответственно, именем и возрастом. Если поле пустое, будет использовано стандартное сообщение.">
 <!ENTITY calendarEntryTitleAccesskey "Н">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Сбросить до значений по умолчанию">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "у">
-<!ENTITY calendarEntryTimeLabel "Время для события календаря  (чч:мм)">
+<!ENTITY calendarEntryTimeLabel "Время для события календаря  (чч:мм):">
 <!ENTITY calendarEntryTimeAccesskey "В">
 <!ENTITY calendarEntryWholeDayLabel "Событие на весь день">
 <!ENTITY calendarEntryWholeDayAccesskey "д">
-<!ENTITY calendarEntryAlarmLabel "Уведомлять за заданное количество часов до начала события (Пример: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Уведомлять за заданное количество часов до начала события (Пример: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Укажите, за сколько дней до дня рождения Lightning должен показать оповещение. Без даты. Если поле пустое, то оповещения не будет. Что бы задать нескольно напоминаний — разделите числа запятой.">
 <!ENTITY calendarEntryAlarmAccesskey "д">
-<!ENTITY calendarEntryCategoriesLabel "Категория (категории) для событий календаря">
+<!ENTITY calendarEntryCategoriesLabel "Категория (категории) для событий календаря:">
 <!ENTITY calendarEntryCategoriesTooltip "Одна или больше категорий, разделённые запятыми. Если поле пустое, то категория не назначается.">
 <!ENTITY calendarEntryCategoriesAccesskey "к">

@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Skapa en ny adressbok (Fil)">
 <!ENTITY localPage.openDirectory.label "Öppna en befintlig adressbok (Katalog)">
 <!ENTITY localPage.openFile.label "Öppna en befintlig adressbok (Fil)">
-<!ENTITY localPage.uri.label "Katalog eller fil">
+<!ENTITY localPage.uri.groupbox "Adress">
+<!ENTITY localPage.uri.label "Katalog eller fil:">
 <!ENTITY localPage.uri.description "Bläddra fram var du vill skapa din nya adressbok, om du vill använda en fil, välj .vcf som filändelse">
 <!ENTITY localPage.uributton.label "Bläddra">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Anslutning">
 <!ENTITY remotePage.url.description "För CardDAV, ange URL'en till din online adressbok. Du kan prova att ange en del av URL'n (t.ex : http(s)://carddav.example.org). Lämna tomt om du ansluter till en Google adressbok.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Ange dina inloggningsuppgifter för adressboken. För en Google adressbok, ange din Google mejladress.">
-<!ENTITY remotePage.user.label "Användarnamn">
-<!ENTITY remotePage.password.label "Lösenord">
+<!ENTITY remotePage.user.label "Användarnamn:">
+<!ENTITY remotePage.password.label "Lösenord:">
 <!ENTITY remotePage.passwordShow.label "Visa">
 <!ENTITY remotePage.validatebutton.label "Validera/Testa">
 

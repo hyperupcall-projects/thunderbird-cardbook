@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Ustvari nov imenik (datoteko)">
 <!ENTITY localPage.openDirectory.label "Odpri obstoječi imenik (mapo)">
 <!ENTITY localPage.openFile.label "Odpri obstoječi imenik (datoteko)">
-<!ENTITY localPage.uri.label "Mapa ali datoteka">
+<!ENTITY localPage.uri.groupbox "Naslov">
+<!ENTITY localPage.uri.label "Mapa ali datoteka:">
 <!ENTITY localPage.uri.description "Z uporabo brskalnika izberite mesto svojega novega krajevnega imenika. Če ustvarjate novo datoteko, kot končnico navedite .vcf.">
 <!ENTITY localPage.uributton.label "Brskaj">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Povezava">
 <!ENTITY remotePage.url.description "Če želite uporabljati vrsto CardDAV, vnesite URL oddaljenega imenika. Lahko uporabite delni URL (npr.: http(s)://carddav.example.org). Če želite uporabljati Googlov imenik, pustite to polje prazno.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Vnesite poverila za odstop do imenika. Če želite uporabljati Googlov imenik, kot uporabniško ime navedite svoj Googlov e-poštni naslov.">
-<!ENTITY remotePage.user.label "Uporabniško ime">
-<!ENTITY remotePage.password.label "Geslo">
+<!ENTITY remotePage.user.label "Uporabniško ime:">
+<!ENTITY remotePage.password.label "Geslo:">
 <!ENTITY remotePage.passwordShow.label "Prikaži">
 <!ENTITY remotePage.validatebutton.label "Potrdi">
 

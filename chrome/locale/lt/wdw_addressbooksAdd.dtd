@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Sukurti naują adresų knygą (Failas)">
 <!ENTITY localPage.openDirectory.label "Atidaryti esamą adresų knygą (Katalogas)">
 <!ENTITY localPage.openFile.label "Atidaryti esamą adresų knygą (Failas)">
-<!ENTITY localPage.uri.label "Katalogas arba failas">
+<!ENTITY localPage.uri.groupbox "Vieta">
+<!ENTITY localPage.uri.label "Katalogas arba failas:">
 <!ENTITY localPage.uri.description "Naudodamiesi naršykle, pasirinkite naują vietinės adresų knygos vietą. Jei kuriate naują failą, kaip failo plėtinį nurodykite .vcf.">
 <!ENTITY localPage.uributton.label "Naršyti">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Ryšys">
 <!ENTITY remotePage.url.description "Įveskite CardDAV“ tipo nuotolinės adresų knygos URL adresą. Galite pabandyti naudoti dalinį URL (pavyzdžiui: http(s)://carddav.example.org). Google“ adresų knygelėje nenurodykite šio lauko.">
-<!ENTITY remotePage.url.label "Tinklalapis">
+<!ENTITY remotePage.url.label "Tinklalapis:">
 <!ENTITY remotePage.credentials.description "Įveskite prieigos prie savo adresų knygos įgaliojimus. Google“ adresų knygoje naudotojo vardas turėtų būti jūsų Google“ el. pašto adresas.">
-<!ENTITY remotePage.user.label "Abonento vardas">
-<!ENTITY remotePage.password.label "Slaptažodis">
+<!ENTITY remotePage.user.label "Abonento vardas:">
+<!ENTITY remotePage.password.label "Slaptažodis:">
 <!ENTITY remotePage.passwordShow.label "Rodyti">
 <!ENTITY remotePage.validatebutton.label "Patvirtinti">
 

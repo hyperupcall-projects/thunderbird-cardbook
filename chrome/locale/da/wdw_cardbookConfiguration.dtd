@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Fejlsøgningstilstand">
 <!ENTITY debugModeAccesskey "F">
 <!ENTITY debugModeTooltip "Aktiver fejlsøgningstilstand for udvidet logning.">
-<!ENTITY statusInformationLineNumberLabel "Antal linjer der beholdes i logfilen">
+<!ENTITY statusInformationLineNumberLabel "Antal linjer der beholdes i logfilen:">
 <!ENTITY statusInformationLineNumberAccesskey "n">
 
-<!ENTITY tabsEditingGroupboxLabel "Vis faner">
+<!ENTITY tabsEditingGroupboxLabel "Vis faner:">
 <!ENTITY noteTabLabel "Noter">
 <!ENTITY noteTabAccesskey "r">
 <!ENTITY listTabLabel "Liste">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "h">
 <!ENTITY localizeTargetOutLabel "Udenfor Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Vis navn som">
+<!ENTITY showNameAsLabel "Vis navn som:">
 <!ENTITY showNameAsLFLabel "Efternavn Fornavn">
 <!ENTITY showNameAsLFAccesskey "E">
 <!ENTITY showNameAsLFCommaLabel "Efternavn, Fornavn">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "F">
 <!ENTITY showNameAsDSPLabel "Vist navn">
 <!ENTITY showNameAsDSPAccesskey "i">
+<!ENTITY adrFormulaCaption "Adresse">
 <!ENTITY adrLabelExplanation "Det er muligt at indstille den måde CardBook formaterer sine adresser. Denne formel består af blokke omgivet af „()”. I disse blokke er der to dele adskilt af „|”. Den første del anvendes når det involverede led, for eksempel {{1}}, ikke er nul, den anden del anvendes når det involverede led er nul.">
-<!ENTITY adrFormulaLabel "Adresseformatformel">
+<!ENTITY adrFormulaLabel "Adresseformatformel:">
 <!ENTITY adrFormulaAccesskey "r">
 <!ENTITY resetAdrFormulaLabel "Gendan standardvalg">
 <!ENTITY resetAdrFormulaAccesskey "d">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "S">
 <!ENTITY URLPhoneGroupboxLabel "URL-åbning til softwaretelefoner">
 <!ENTITY URLPhoneGroupboxWarn "Denne sektion er relevant hvis du har valgt url-protokollen til telefon. URL'en bør indeholde $1, der refererer til telefonnummeret.">
-<!ENTITY URLPhoneURLLabel "URL">
+<!ENTITY URLPhoneURLLabel "URL:">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "Brugernavn">
+<!ENTITY URLPhoneUserLabel "Brugernavn:">
 <!ENTITY URLPhoneUserAccesskey "B">
-<!ENTITY URLPhonePasswordLabel "Adgangskode">
+<!ENTITY URLPhonePasswordLabel "Adgangskode:">
 <!ENTITY URLPhonePasswordAccesskey "A">
 <!ENTITY URLPhonePasswordShowLabel "Vis">
 <!ENTITY URLPhonePasswordShowAccesskey "V">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Hvis ikke din server understøtter kategorier (som Google, Apple, Zimbra, osv…), er lister en god måde at sende e-mails til grupper. vCard 3.0 har ikke indbygget understøttelse for lister, men det kan afstedkommes med brugerdefinerede felter, så hvis du vil bruge lister i vCard 3.0, er du nødt til at definere disse felter.">
 <!ENTITY listGroupboxLabel "Brugerdefinerede felter til lister">
-<!ENTITY kindCustomLabel "Type">
+<!ENTITY kindCustomLabel "Type:">
 <!ENTITY kindCustomAccesskey "T">
-<!ENTITY memberCustomLabel "Medlem">
+<!ENTITY memberCustomLabel "Medlem:">
 <!ENTITY memberCustomAccesskey "M">
 <!ENTITY resetListLabel "Gendan standardvalg">
 <!ENTITY resetListAccesskey "d">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Synkronisering sender dine ændringer til en fjern server, og sender serverens ændringer til dig.">
 <!ENTITY initialSyncLabel "Kør synkronisering når Thunderbird starter">
 <!ENTITY initialSyncAccesskey "K">
-<!ENTITY initialSyncDelayLabel "Forsinkelse før første synkronisering (sekunder)">
+<!ENTITY initialSyncDelayLabel "Forsinkelse før første synkronisering (sekunder):">
 <!ENTITY initialSyncDelayAccesskey "n">
 <!ENTITY solveConflictsLabel "Hvis en kontakt blev opdateret på både serveren og lokalt:">
 <!ENTITY solveConflictsLocalLabel "Foretræk den lokale ændring">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "o">
 <!ENTITY solveConflictsUserLabel "Spørg bruger">
 <!ENTITY solveConflictsUserAccesskey "S">
-<!ENTITY maxModifsPushedLabel "Maximum antal ændringer sendt per synkronisering">
+<!ENTITY maxModifsPushedLabel "Maximum antal ændringer sendt per synkronisering:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Forespørgsler">
-<!ENTITY requestsTimeoutLabel "Tidsudløb (sekunder)">
+<!ENTITY requestsTimeoutLabel "Tidsudløb (sekunder):">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "For GET-forespørgsler, grupper kontakter i">
+<!ENTITY multigetLabel "For GET-forespørgsler, grupper kontakter i:">
 <!ENTITY multigetAccesskey "r">
 <!ENTITY discoveryGroupboxLabel "Adressebogsopdagelse">
 <!ENTITY discoveryWarn "Ved hver synkronisering køres et tjek på URLerne herunder, for at søge efter nye eller slettede adressebøger.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Påmindelser">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Påmind via pop-op-vindue">
-<!ENTITY numberOfDaysForSearchingLabel "Antal dage at tjekke for mærkedage">
+<!ENTITY numberOfDaysForSearchingLabel "Antal dage at tjekke for mærkedage:">
 <!ENTITY numberOfDaysForSearchingAccesskey "A">
 <!ENTITY showPopupOnStartupLabel "Vis pop-op-vindue ved opstart">
 <!ENTITY showPopupOnStartupAccesskey "V">
 <!ENTITY showPeriodicPopupLabel "Vis daglig pop-op">
 <!ENTITY showPeriodicPopupAccesskey "i">
-<!ENTITY periodicPopupTimeLabel "Tidspunkt for visning (tt:mm)">
+<!ENTITY periodicPopupTimeLabel "Tidspunkt for visning (tt:mm):">
 <!ENTITY periodicPopupTimeAccesskey "T">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Vis pop-op-vindue når liste over mærkedage er tom">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "s">
 <!ENTITY remindViaLightningGroupboxLabel "Påmind via Lightning (kalenderudvidelse til Thunderbird)">
-<!ENTITY numberOfDaysForWritingLabel "Antal dage at skrive mærkedage">
+<!ENTITY numberOfDaysForWritingLabel "Antal dage at skrive mærkedage:">
 <!ENTITY numberOfDaysForWritingAccesskey "n">
 <!ENTITY syncWithLightningOnStartupLabel "Synkroniser med Lightning ved opstart">
 <!ENTITY syncWithLightningOnStartupAccesskey "y">
-<!ENTITY calendarEntryTitleLabel "Kalenderbegivenheds titel">
+<!ENTITY calendarEntryTitleLabel "Kalenderbegivenheds titel:">
 <!ENTITY calendarEntryTitleTooltip "Titelskabelon for kalenderbegivenheden. Den bør indeholde to pladsholdere &#37;S, respektivt udskiftet med navn og alder. Hvis feltet er tomt, bliver en forvalgt besked brugt.">
 <!ENTITY calendarEntryTitleAccesskey "K">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Gendan standardvalg">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "G">
-<!ENTITY calendarEntryTimeLabel "Tidspunkt for kalenderbegivenhed (tt:mm)">
+<!ENTITY calendarEntryTimeLabel "Tidspunkt for kalenderbegivenhed (tt:mm):">
 <!ENTITY calendarEntryTimeAccesskey "d">
 <!ENTITY calendarEntryWholeDayLabel "Kalenderbegivenhed for hele dagen">
 <!ENTITY calendarEntryWholeDayAccesskey "l">
-<!ENTITY calendarEntryAlarmLabel "Alarm(er) til n timer for kalenderbegivenhed (Eksempel: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Alarm(er) til n timer for kalenderbegivenhed (Eksempel: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Indtast hvor mange dage før mærkedagen at Lightning bør påminde dig. Uden dato. Hvis feltet er tomt, bliver der ikke påmindet. Hvis du vil have flere alarmer; indtast alarmerne i en kommasepareret liste.">
 <!ENTITY calendarEntryAlarmAccesskey "P">
-<!ENTITY calendarEntryCategoriesLabel "Kategori(er) for kalenderbegivenhed">
+<!ENTITY calendarEntryCategoriesLabel "Kategori(er) for kalenderbegivenhed:">
 <!ENTITY calendarEntryCategoriesTooltip "En eller flere kategorier, adskilt af komma. Hvis feltet er tomt, er der ingen kategori.">
 <!ENTITY calendarEntryCategoriesAccesskey "e">

@@ -113,8 +113,7 @@
 												<vbox flex="1">
 													<groupbox id="fnGroupbox">
 														<caption id="fnLabel" label="&fnLabel;" class="header"/>
-														<hbox flex="1">
-															<image id="dummyFnPrefBox" class="cardbookNoPrefStarClass"/>
+														<hbox flex="1" class="indent">
 															<textbox id="fnTextBox" flex="1"/>
 														</hbox>
 													</groupbox>
@@ -123,8 +122,7 @@
 											<hbox id="persBox" flex="1">
 												<groupbox id="persGroupbox" flex="1">
 													<caption label="&persTitleLabel;" class="header"/>
-													<hbox flex="1">
-														<image id="dummyPersPrefBox" class="cardbookNoPrefStarClass"/>
+													<hbox flex="1" class="indent">
 														<grid align="center" flex="1">
 															<columns>
 																<column/>
@@ -188,8 +186,7 @@
 											<hbox id="orgBox" flex="1">
 												<groupbox id="orgGroupbox" flex="1">
 													<caption label="&orgTitleLabel;" class="header"/>
-													<hbox flex="1">
-														<image id="dummyOrgPrefBox" class="cardbookNoPrefStarClass"/>
+													<hbox flex="1" class="indent">
 														<grid align="center" flex="1">
 															<columns>
 																<column/>
@@ -204,8 +201,7 @@
 											<hbox flex="1">
 												<groupbox id="categoriesclassicalGroupbox" flex="1">
 													<caption label="&categoriesGroupboxLabel;" class="header"/>
-													<hbox flex="1">
-														<image id="dummyCatclassicalPrefBox" class="cardbookNoPrefStarClass"/>
+													<hbox id="categoriesclassicalHbox" flex="1" class="indent">
 														<vbox id="categoriesclassicalRow" flex="1"/>
 													</hbox>
 												</groupbox>
@@ -213,8 +209,7 @@
 											<hbox flex="1">
 												<groupbox id="noteclassicalGroupbox" flex="1">
 													<caption label="&noteTabLabel;" class="header"/>
-													<hbox flex="1">
-														<image id="dummyNoteclassicalPrefBox" class="cardbookNoPrefStarClass"/>
+													<hbox flex="1" class="indent">
 														<vbox flex="1">
 															<textbox id="noteclassicalTextBox" flex="1" multiline="true" wrap="virtual"/>
 														</vbox>
@@ -244,8 +239,7 @@
 										<vbox flex="1">
 											<groupbox id="categoriesmodernGroupbox" flex="1">
 												<caption label="&categoriesGroupboxLabel;" class="header"/>
-												<hbox flex="1">
-													<image id="dummyCatmodernPrefBox" class="cardbookNoPrefStarClass"/>
+												<hbox id="categoriesmodernHbox" flex="1" class="indent">
 													<vbox id="categoriesmodernRow"/>
 												</hbox>
 											</groupbox>
@@ -280,8 +274,7 @@
 									<hbox flex="1">
 										<groupbox id="notemodernGroupbox" flex="1">
 											<caption label="&noteTabLabel;" class="header"/>
-											<hbox flex="1">
-												<image id="dummyNotemodernPrefBox" class="cardbookNoPrefStarClass"/>
+											<hbox flex="1" class="indent">
 												<vbox flex="1">
 													<textbox id="notemodernTextBox" flex="1" multiline="true" wrap="virtual"/>
 												</vbox>

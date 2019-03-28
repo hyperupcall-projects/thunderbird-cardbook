@@ -1,4 +1,4 @@
 <!ENTITY wdw_cardbookConfigurationAddIMPPTitle "IMPP Editor">
-<!ENTITY IMPPCodeLabel "Kód">
-<!ENTITY IMPPLabelLabel "Popisek">
-<!ENTITY IMPPProtocolLabel "Protokol">
+<!ENTITY IMPPCodeLabel "Kód:">
+<!ENTITY IMPPLabelLabel "Popisek:">
+<!ENTITY IMPPProtocolLabel "Protokol:">

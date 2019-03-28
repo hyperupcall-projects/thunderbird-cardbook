@@ -75,33 +75,6 @@
 	background-color: -moz-Dialog;
 }
 
-
-/* Show categories like tags */
-
-#rightPaneDownHbox #categoriesmodernGroupbox .groupbox-body,
-#rightPaneDownHbox #categoriesmodernGroupbox hbox,
-#rightPaneDownHbox #categoriesmodernRow {
-  display: block;
-}
-
-#rightPaneDownHbox #categoriesmodernRow {
-  margin-left: 16px;
-}
-
-#rightPaneDownHbox #categoriesmodernRow box {
-  display: inline;
-}
-
-#rightPaneDownHbox #categoriesmodernRow label {
-  display: inline-block;
-}
-
-#rightPaneDownHbox #categoriesmodernGroupbox #dummyCatmodernPrefBox,
-#rightPaneDownHbox #categoriesmodernRow spacer {
-  display: none;
-}
-
-
 /* the tree column icon */
 treecol#cardIcon.sortDirectionIndicator {
 	list-style-image: url("chrome://cardbook/skin/abcard.svg");
@@ -111,3 +84,22 @@ treecol#cardIcon.sortDirectionIndicator {
 treecol#cardIcon.sortDirectionIndicator .treecol-text {
 	display: none;
 }
+
+/* categories */
+#categoriesclassicalHbox,
+#categoriesmodernHbox {
+	display: block;
+}
+
+#categoriesclassicalRow box,
+#categoriesmodernRow box {
+	display: inline;
+}
+
+#categoriesclassicalRow label,
+#categoriesmodernRow label {
+	display: inline-block;
+}
+
+
+

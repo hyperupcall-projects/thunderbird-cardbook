@@ -1,27 +1,27 @@
 <!ENTITY wdw_addressbooksEditTitle "Propriedades da agenda">
 
-<!ENTITY colorLabel "Cor">
-<!ENTITY colorAccesskey "C">
-<!ENTITY nameLabel "Nome">
+<!ENTITY colorLabel "Cor:">
+<!ENTITY nameLabel "Nome:">
 <!ENTITY nameAccesskey "N">
-<!ENTITY typeLabel "Tipo">
-<!ENTITY urlLabel "URL">
-<!ENTITY usernameLabel "Nome de utilizador">
+<!ENTITY typeLabel "Tipo:">
+<!ENTITY urlLabel "URL:">
+<!ENTITY usernameLabel "Nome de utilizador:">
+<!ENTITY vCardVersionLabel "vCard:">
 <!ENTITY readonlyLabel "Modo de só de leitura">
 <!ENTITY readonlyAccesskey "M">
-<!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Usar urn:uuid">
 <!ENTITY DBCachedLabel "Trabalhar offline">
 
 <!ENTITY autoSyncGroupboxLabel "Sincronização periódica">
 <!ENTITY autoSyncLabel "Activar sincronização periódica">
 <!ENTITY autoSyncAccesskey "P">
-<!ENTITY autoSyncIntervalLabel "Intervalo para sincronização periódica em minutos">
+<!ENTITY autoSyncIntervalLabel "Intervalo para sincronização periódica em minutos:">
 <!ENTITY autoSyncIntervalAccesskey "I">
 
 <!ENTITY miscTabLabel "Diversos">
+<!ENTITY fnFormulaCaption "Nome de apresentação">
 <!ENTITY fnLabelExplanation "É possivel determinar como o CardBook gera o nome. A formula consiste num bloco dentro de «()». Nesse bloco existem 2 partes delimitadas por «|». A primeira é aplicada quando o termo envolvido (ex: {{1}}), não é nulo e a segunda parte é aplicada quando o termo é nulo">
-<!ENTITY fnFormulaLabel "Gerar Nome">
+<!ENTITY fnFormulaLabel "Gerar nome de apresentação:">
 <!ENTITY fnFormulaAccesskey "P">
 <!ENTITY resetFnFormulaLabel "Restaurar para origem">
 <!ENTITY resetFnFormulaAccesskey "R">

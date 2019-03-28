@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Créér un nouveau carnet d'adresses (Fichier)">
 <!ENTITY localPage.openDirectory.label "Ouvrir un carnet d'adresses existant (Répertoire)">
 <!ENTITY localPage.openFile.label "Ouvrir un carnet d'adresses existant (Fichier)">
-<!ENTITY localPage.uri.label "Répertoire ou fichier">
+<!ENTITY localPage.uri.groupbox "Emplacement">
+<!ENTITY localPage.uri.label "Répertoire ou fichier :">
 <!ENTITY localPage.uri.description "Choisissez l'emplacement du nouveau carnet d'adresses local. Si c'est un nouveau fichier, il est conseillé de choisir une extension en .vcf.">
 <!ENTITY localPage.uributton.label "Naviguer">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Connection">
 <!ENTITY remotePage.url.description "Pour un type CardDAV, entrez l'URL de votre carnet d'adresses distant. Vous pouvez utiliser une URL partielle (par exemple : http(s)://carddav.example.org). Pour un type Google, ce champ ne doit pas être rempli.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL :">
 <!ENTITY remotePage.credentials.description "Entrez les identifiants de connection. Pour un type Google, l'utilisateur doit être votre email Google.">
-<!ENTITY remotePage.user.label "Utilisateur">
-<!ENTITY remotePage.password.label "Mot de passe">
+<!ENTITY remotePage.user.label "Utilisateur :">
+<!ENTITY remotePage.password.label "Mot de passe :">
 <!ENTITY remotePage.passwordShow.label "Voir">
 <!ENTITY remotePage.validatebutton.label "Valider">
 

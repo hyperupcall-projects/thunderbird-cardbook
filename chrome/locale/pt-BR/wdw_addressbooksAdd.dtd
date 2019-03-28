@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Criar uma nova agenda (Arquivo)">
 <!ENTITY localPage.openDirectory.label "Abrir uma agenda existente (Diretório)">
 <!ENTITY localPage.openFile.label "Abrir uma agenda existente (Arquivo)">
-<!ENTITY localPage.uri.label "Diretório ou arquivo">
+<!ENTITY localPage.uri.groupbox "Endereço">
+<!ENTITY localPage.uri.label "Diretório ou arquivo:">
 <!ENTITY localPage.uri.description "Usando o browser, escolha uma localização para a nova agenda local. Se está criando um novo arquivo, especifique .vcf como extensão.">
 <!ENTITY localPage.uributton.label "navegue">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Conexão">
 <!ENTITY remotePage.url.description "Para CardDAV, insira o URL da agenda remota. Use um URL do tipo (ex: http(s)://carddav.example.org). Para agenda do Google, não coloque nada neste campo.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Coloque as credenciais de acesso à agenda. Para a agenda da Google, o ‘nome de usário’ deve ser o seu email Google.">
-<!ENTITY remotePage.user.label "Nome de usuário">
-<!ENTITY remotePage.password.label "Senha">
+<!ENTITY remotePage.user.label "Nome de usuário:">
+<!ENTITY remotePage.password.label "Senha:">
 <!ENTITY remotePage.passwordShow.label "Mostrar">
 <!ENTITY remotePage.validatebutton.label "Validar">
 

@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Derinimo režimas">
 <!ENTITY debugModeAccesskey "D">
 <!ENTITY debugModeTooltip "Įgalinti derinimo režimą, jei norima pratęsti registravimą.">
-<!ENTITY statusInformationLineNumberLabel "Žurnalo faile laikomų eilučių skaičius">
+<!ENTITY statusInformationLineNumberLabel "Žurnalo faile laikomų eilučių skaičius:">
 <!ENTITY statusInformationLineNumberAccesskey "Ž">
 
-<!ENTITY tabsEditingGroupboxLabel "Rodyti korteles">
+<!ENTITY tabsEditingGroupboxLabel "Rodyti korteles:">
 <!ENTITY noteTabLabel "Pastabos">
 <!ENTITY noteTabAccesskey "a">
 <!ENTITY listTabLabel "Sąrašas">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "T">
 <!ENTITY localizeTargetOutLabel "Naudojant kitą programą">
 <!ENTITY localizeTargetOutAccesskey "k">
-<!ENTITY showNameAsLabel "Vardo ir pavardės rodymo būdas">
+<!ENTITY showNameAsLabel "Vardo ir pavardės rodymo būdas:">
 <!ENTITY showNameAsLFLabel "Pavardė Vardas">
 <!ENTITY showNameAsLFAccesskey "P">
 <!ENTITY showNameAsLFCommaLabel "Pavardė, Vardas">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "V">
 <!ENTITY showNameAsDSPLabel "Rodomas vardas">
 <!ENTITY showNameAsDSPAccesskey "R">
+<!ENTITY adrFormulaCaption "Adresas">
 <!ENTITY adrLabelExplanation "Galima pritaikyti, kaip „Kontaktai“ formato savo adresus. Ši formulė susideda iš blokų, kuriuos apima skliausteliai „()“. Šiuose blokuose yra dvi dalys, kurias apibrėžia vertikalus brūkšnys „|“. Pirmoji dalis taikoma tada, kai susijusi sąlyga, pvz., {{1}}, nėra nulinė, antra dalis taikoma tada, kai susijęs terminas yra nulis.">
-<!ENTITY adrFormulaLabel "Formatas adreso formatas">
+<!ENTITY adrFormulaLabel "Formatas adreso formatas:">
 <!ENTITY adrFormulaAccesskey "r">
 <!ENTITY resetAdrFormulaLabel "Atstatyti numatytąjį">
 <!ENTITY resetAdrFormulaAccesskey "A">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "š">
 <!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
 <!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
-<!ENTITY URLPhoneURLLabel "Tinklalapis">
+<!ENTITY URLPhoneURLLabel "Tinklalapis:">
 <!ENTITY URLPhoneURLAccesskey "T">
-<!ENTITY URLPhoneUserLabel "Abonento vardas">
+<!ENTITY URLPhoneUserLabel "Abonento vardas:">
 <!ENTITY URLPhoneUserAccesskey "A">
-<!ENTITY URLPhonePasswordLabel "Slaptažodis">
+<!ENTITY URLPhonePasswordLabel "Slaptažodis:">
 <!ENTITY URLPhonePasswordAccesskey "S">
 <!ENTITY URLPhonePasswordShowLabel "Rodyti">
 <!ENTITY URLPhonePasswordShowAccesskey "R">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Jei jūsų serveryje nepalaikomos kategorijos (pvz., „Google“, „Apple“, „Zimbra“ ir kt.), Sąrašai yra geras būdas siųsti el. laiškus grupėms. „vCard 3.0“ iš esmės nepalaiko sąrašų, tačiau tai gali būti padaryta naudojant tinkintus laukus, taigi, jei norite naudoti sąrašus „vCard 3.0“, turite apibrėžti šiuos laukus.">
 <!ENTITY listGroupboxLabel "Tinkinti laukai sąrašams">
-<!ENTITY kindCustomLabel "Rūšis">
+<!ENTITY kindCustomLabel "Rūšis:">
 <!ENTITY kindCustomAccesskey "R">
-<!ENTITY memberCustomLabel "Narys">
+<!ENTITY memberCustomLabel "Narys:">
 <!ENTITY memberCustomAccesskey "N">
 <!ENTITY resetListLabel "Atstatyti numatytąjį">
 <!ENTITY resetListAccesskey "A">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Sinchronizavimas skleidžia jūsų pakeitimus nuotoliniame serveryje ir serverio pakeitimus jums.">
 <!ENTITY initialSyncLabel "Paleisti „Thunderbird“ sinchronizavimą kai programa pradeda.">
 <!ENTITY initialSyncAccesskey "P">
-<!ENTITY initialSyncDelayLabel "Pradinio sinchronizavimo delsimas (sekundės)">
+<!ENTITY initialSyncDelayLabel "Pradinio sinchronizavimo delsimas (sekundės):">
 <!ENTITY initialSyncDelayAccesskey "z">
 <!ENTITY solveConflictsLabel "Jei kontaktas buvo atnaujintas tiek serveryje, tiek lokaliai:">
 <!ENTITY solveConflictsLocalLabel "Naudoti vietines modifikacijos">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "s">
 <!ENTITY solveConflictsUserLabel "Paklausti naudotojo">
 <!ENTITY solveConflictsUserAccesskey "P">
-<!ENTITY maxModifsPushedLabel "Maksimalus sinchronizacijos metu pakeltas modifikacijų skaičius">
+<!ENTITY maxModifsPushedLabel "Maksimalus sinchronizacijos metu pakeltas modifikacijų skaičius:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Prašymai">
-<!ENTITY requestsTimeoutLabel "Intervalas (sekundės)">
+<!ENTITY requestsTimeoutLabel "Intervalas (sekundės):">
 <!ENTITY requestsTimeoutAccesskey "t">
-<!ENTITY multigetLabel "„GET“ užklausoms, grupuoti kontaktus pagal">
+<!ENTITY multigetLabel "„GET“ užklausoms, grupuoti kontaktus pagal:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "Adresų knygų atradimas">
 <!ENTITY discoveryWarn "Kiekvieną kartą sinchronizuojant, bus atliekamas toliau nurodytų URL patikrinimas, kad būtų galima ieškoti bet kokių naujų ar ištrintų adresų knygų.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Priminimai">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Priminti per iššokantį langelį">
-<!ENTITY numberOfDaysForSearchingLabel "Dienų, skirtų tikrinti jubiliejus, skaičius">
+<!ENTITY numberOfDaysForSearchingLabel "Dienų, skirtų tikrinti jubiliejus, skaičius:">
 <!ENTITY numberOfDaysForSearchingAccesskey "s">
 <!ENTITY showPopupOnStartupLabel "Rodyti iššokantį langelį kai programa prasideda">
 <!ENTITY showPopupOnStartupAccesskey "R">
 <!ENTITY showPeriodicPopupLabel "Rodyti iššokantį langelį kasdien">
 <!ENTITY showPeriodicPopupAccesskey "d">
-<!ENTITY periodicPopupTimeLabel "Ekrane rodomas laikas (vv:mm)">
+<!ENTITY periodicPopupTimeLabel "Ekrane rodomas laikas (vv:mm):">
 <!ENTITY periodicPopupTimeAccesskey "i">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Rodyti iššokantį langelį, kai jubiliejų sąrašas tuščias">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "š">
 <!ENTITY remindViaLightningGroupboxLabel "Priminti per „Thunderbird Lightning Calendar Extension“ ">
-<!ENTITY numberOfDaysForWritingLabel "Dienų, kuriose reikia rašyti metines, skaičius">
+<!ENTITY numberOfDaysForWritingLabel "Dienų, kuriose reikia rašyti metines, skaičius:">
 <!ENTITY numberOfDaysForWritingAccesskey "r">
 <!ENTITY syncWithLightningOnStartupLabel "Programai pradedant, paleisti sinchronizavimas su „Lightning“">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "Kalendorinio įvykio pavadinimas">
+<!ENTITY calendarEntryTitleLabel "Kalendorinio įvykio pavadinimas:">
 <!ENTITY calendarEntryTitleTooltip "Kalendoriaus įvykio šablono pavadinimas. Jame turėtų būti du užpildai &#37;S, atitinkamai pakeisti pavadinimu ir amžiumi. Jei laukas tuščias, naudojama standartinė žinutė.">
 <!ENTITY calendarEntryTitleAccesskey "p">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Atstatyti numatytąjį">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "A">
-<!ENTITY calendarEntryTimeLabel "Kalendoriaus įvykio laikas (vv:mm)">
+<!ENTITY calendarEntryTimeLabel "Kalendoriaus įvykio laikas (vv:mm):">
 <!ENTITY calendarEntryTimeAccesskey "l">
 <!ENTITY calendarEntryWholeDayLabel "Kalendoriaus įvykis visą dieną">
 <!ENTITY calendarEntryWholeDayAccesskey "v">
-<!ENTITY calendarEntryAlarmLabel "Signalai iki n valandų kalendoriniams įvykiams (Pavyzdys: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Signalai iki n valandų kalendoriniams įvykiams (Pavyzdys: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Įveskite, kiek dienų prieš jubiliejų „Lightning“ signalas turėtų jums priminti. Be datos, jei laukas yra tuščias, signal0 nebus. Jei norite kelis pavojaus signalus, įveskite įspėjimus kableliais atskirtu sąrašu.">
 <!ENTITY calendarEntryAlarmAccesskey "n">
-<!ENTITY calendarEntryCategoriesLabel "Kalendoriaus įvykio kategorija">
+<!ENTITY calendarEntryCategoriesLabel "Kalendoriaus įvykio kategorija:">
 <!ENTITY calendarEntryCategoriesTooltip "Viena ar daugiau kategorijų, atskirtos kableliais. Jei laukas tuščias, kategorijos nebus.">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

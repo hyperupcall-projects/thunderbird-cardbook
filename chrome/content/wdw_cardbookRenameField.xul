@@ -3,7 +3,6 @@
 <!DOCTYPE window [
 	<!ENTITY % buttonsDTD SYSTEM "chrome://cardbook/locale/wdw_editionButtons.dtd"> %buttonsDTD;
 	<!ENTITY % renameFieldDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookRenameField.dtd"> %renameFieldDTD;
-	<!ENTITY % addressbooksEditDTD SYSTEM "chrome://cardbook/locale/wdw_addressbooksEdit.dtd"> %addressbooksEditDTD;
 ]>
 
 <window xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"

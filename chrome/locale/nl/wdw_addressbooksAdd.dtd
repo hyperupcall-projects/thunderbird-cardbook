@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Nieuw adresboek toevoegen (Bestand)">
 <!ENTITY localPage.openDirectory.label "Open een bestaand adresboek (Map)">
 <!ENTITY localPage.openFile.label "Open een bestaand adresboek (Bestand)">
-<!ENTITY localPage.uri.label "Map of bestand">
+<!ENTITY localPage.uri.groupbox "Locatie">
+<!ENTITY localPage.uri.label "Map of bestand:">
 <!ENTITY localPage.uri.description "Gebruik Verkenner om de lokatie van het nieuwe adresboek te kiezen. In geval van een nieuw bestand, kies „.vcf” als bestandsextensie.">
 <!ENTITY localPage.uributton.label "Verkenner">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Verbinding">
 <!ENTITY remotePage.url.description "Bij een CardDAV-type: vul de URL van het internet-adresboek in.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Toegangscodes voor het internet-adresboek. (Let op: voor Google-adresboek de Google-email invullen.)">
-<!ENTITY remotePage.user.label "Gebruikersnaam">
-<!ENTITY remotePage.password.label "Wachtwoord">
+<!ENTITY remotePage.user.label "Gebruikersnaam:">
+<!ENTITY remotePage.password.label "Wachtwoord:">
 <!ENTITY remotePage.passwordShow.label "Toon">
 <!ENTITY remotePage.validatebutton.label "Controleren">
 

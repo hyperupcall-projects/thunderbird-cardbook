@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Create a new address book (File)">
 <!ENTITY localPage.openDirectory.label "Open an existing address book (Directory)">
 <!ENTITY localPage.openFile.label "Open an existing address book (File)">
-<!ENTITY localPage.uri.label "Directory or file">
+<!ENTITY localPage.uri.groupbox "Location">
+<!ENTITY localPage.uri.label "Directory or file:">
 <!ENTITY localPage.uri.description "Using the browser, choose the location for your new local address book. If you are creating a new file, specify .vcf as the file extension.">
 <!ENTITY localPage.uributton.label "Browse">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Connection">
 <!ENTITY remotePage.url.description "For a CardDAV type, enter the URL of your remote address book. You may try to use a partial URL (example : http(s)://carddav.example.org). For a Google address book, don't specify this field.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Enter the credentials for accessing your address book. For a Google address book, the username should be your Google email.">
-<!ENTITY remotePage.user.label "Username">
-<!ENTITY remotePage.password.label "Password">
+<!ENTITY remotePage.user.label "Username:">
+<!ENTITY remotePage.password.label "Password:">
 <!ENTITY remotePage.passwordShow.label "Show">
 <!ENTITY remotePage.validatebutton.label "Validate">
 
@@ -45,7 +46,7 @@
 
 <!ENTITY googleOauthPage.wizard.description "Google Authentication">
 
-<!ENTITY namePage.wizard.description "Address book properties">
+<!ENTITY namePage.wizard.description "Address Book Properties">
 <!ENTITY namePage.selected.label "Selected">
 <!ENTITY namePage.name.label "Name">
 <!ENTITY namePage.color.label "Color">
@@ -53,7 +54,7 @@
 <!ENTITY namePage.DBCached.label "Work Offline">
 <!ENTITY namePage.vCardVersion.label "vCard">
 
-<!ENTITY namesPage.wizard.description "Address books properties">
+<!ENTITY namesPage.wizard.description "Address Books Properties">
 <!ENTITY namesPage.name.label "Names">
 <!ENTITY namesPage.name.description "Multiple address books have been discovered. Choose which address books you want to open and their names :">
 

@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Chế độ kiểm tra sửa lỗi">
 <!ENTITY debugModeAccesskey "k">
 <!ENTITY debugModeTooltip "Bật chế độ gỡ lỗi cho nhật ký mở rộng.">
-<!ENTITY statusInformationLineNumberLabel "Số dòng lưu trong tệp nhật ký">
+<!ENTITY statusInformationLineNumberLabel "Số dòng lưu trong tệp nhật ký:">
 <!ENTITY statusInformationLineNumberAccesskey "k">
 
-<!ENTITY tabsEditingGroupboxLabel "Thẻ Hiển thị">
+<!ENTITY tabsEditingGroupboxLabel "Thẻ Hiển thị:">
 <!ENTITY noteTabLabel "Lưu ý">
 <!ENTITY noteTabAccesskey "L">
 <!ENTITY listTabLabel "Danh sách">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "t">
 <!ENTITY localizeTargetOutLabel "Bên ngoài Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "n">
-<!ENTITY showNameAsLabel "Hiển thị tên dưới dạng">
+<!ENTITY showNameAsLabel "Hiển thị tên dưới dạng:">
 <!ENTITY showNameAsLFLabel "Họ Tên">
 <!ENTITY showNameAsLFAccesskey "H">
 <!ENTITY showNameAsLFCommaLabel "Họ, Tên">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "T">
 <!ENTITY showNameAsDSPLabel "Hiển thị">
 <!ENTITY showNameAsDSPAccesskey "i">
+<!ENTITY adrFormulaCaption "Địa chỉ">
 <!ENTITY adrLabelExplanation "Có thể tùy chỉnh cách thức Danh bạ định dạng Địa chỉ của nó. Công thức này bao gồm các khối kèm theo “()”. Trong các khối này, có hai phần được phân cách bởi “|”. Phần thứ nhất áp dụng khi thuật ngữ có liên quan, ví dụ {{1}}, không phải là không, phần thứ hai áp dụng khi thuật ngữ có liên quan là vô giá trị.">
-<!ENTITY adrFormulaLabel "Địa chỉ Định dạng Công thức">
+<!ENTITY adrFormulaLabel "Địa chỉ Định dạng Công thức:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "Khôi phục về Mặc định">
 <!ENTITY resetAdrFormulaAccesskey "M">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "X">
 <!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
 <!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
-<!ENTITY URLPhoneURLLabel "Địa chỉ URL">
+<!ENTITY URLPhoneURLLabel "Địa chỉ URL:">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "Tên đăng nhập">
+<!ENTITY URLPhoneUserLabel "Tên đăng nhập:">
 <!ENTITY URLPhoneUserAccesskey "T">
-<!ENTITY URLPhonePasswordLabel "Mật khẩu">
+<!ENTITY URLPhonePasswordLabel "Mật khẩu:">
 <!ENTITY URLPhonePasswordAccesskey "M">
 <!ENTITY URLPhonePasswordShowLabel "Chỉ">
 <!ENTITY URLPhonePasswordShowAccesskey "h">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Nếu máy chủ của bạn không hỗ trợ các loại (ví dụ Google, Apple, Zimbra, vân vân), danh sách là một cách hay để gửi email đến các nhóm. Thẻ Ảo 3,0 không hỗ trợ danh sách, nhưng điều này có thể đạt được với các lĩnh vực tùy chỉnh, vì vậy nếu bạn muốn sử dụng các danh sách trong Thẻ Ảo 3,0, bạn phải xác định các trường này.">
 <!ENTITY listGroupboxLabel "Trường tùy chỉnh cho danh sách">
-<!ENTITY kindCustomLabel "Loại">
+<!ENTITY kindCustomLabel "Loại:">
 <!ENTITY kindCustomAccesskey "L">
-<!ENTITY memberCustomLabel "Hội viên">
+<!ENTITY memberCustomLabel "Hội viên:">
 <!ENTITY memberCustomAccesskey "H">
 <!ENTITY resetListLabel "Khôi phục về Mặc định">
 <!ENTITY resetListAccesskey "M">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Đồng bộ hoá truyền tải các sửa đổi của bạn tới một máy chủ từ xa và các sửa đổi của máy chủ cho bạn.">
 <!ENTITY initialSyncLabel "Chạy đồng bộ hóa khi khởi động Thunderbird">
 <!ENTITY initialSyncAccesskey "C">
-<!ENTITY initialSyncDelayLabel "Ban đầu Đồng bộ hóa Sự chậm trễ (giây)">
+<!ENTITY initialSyncDelayLabel "Ban đầu Đồng bộ hóa Sự chậm trễ (giây):">
 <!ENTITY initialSyncDelayAccesskey "S">
 <!ENTITY solveConflictsLabel "Nếu liên hệ được cập nhật trên máy chủ và cục bộ:">
 <!ENTITY solveConflictsLocalLabel "Thích sửa đổi địa phương">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "m">
 <!ENTITY solveConflictsUserLabel "Hỏi người dùng">
 <!ENTITY solveConflictsUserAccesskey "H">
-<!ENTITY maxModifsPushedLabel "Số lần sửa đổi tối đa được đẩy cho mỗi lần đồng bộ hóa">
+<!ENTITY maxModifsPushedLabel "Số lần sửa đổi tối đa được đẩy cho mỗi lần đồng bộ hóa:">
 <!ENTITY maxModifsPushedAccesskey "l">
 <!ENTITY requestsGroupboxLabel "Yêu cầu">
-<!ENTITY requestsTimeoutLabel "Thời gian chờ (giây)">
+<!ENTITY requestsTimeoutLabel "Thời gian chờ (giây):">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "Đối với yêu cầu ĐƯỢC, hãy liên hệ nhóm theo">
+<!ENTITY multigetLabel "Đối với yêu cầu ĐƯỢC, hãy liên hệ nhóm theo:">
 <!ENTITY multigetAccesskey "C">
 <!ENTITY discoveryGroupboxLabel "Phát hiện sổ địa chỉ">
 <!ENTITY discoveryWarn "Tại mỗi lần đồng bộ hóa, kiểm tra các URL bên dưới sẽ được chạy để tìm kiếm bất kỳ sổ địa chỉ mới hoặc đã bị xóa nào.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Nhắc nhở">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Nhắc nhở qua cửa sổ bật lên">
-<!ENTITY numberOfDaysForSearchingLabel "Số ngày kiểm tra ngày kỷ niệm cho">
+<!ENTITY numberOfDaysForSearchingLabel "Số ngày kiểm tra ngày kỷ niệm cho:">
 <!ENTITY numberOfDaysForSearchingAccesskey "c">
 <!ENTITY showPopupOnStartupLabel "Hiển thị cửa sổ bật lên khi khởi động">
 <!ENTITY showPopupOnStartupAccesskey "H">
 <!ENTITY showPeriodicPopupLabel "Hiển thị quảng cáo hàng ngày">
 <!ENTITY showPeriodicPopupAccesskey "y">
-<!ENTITY periodicPopupTimeLabel "Hiển thị thời gian (gg:pp)">
+<!ENTITY periodicPopupTimeLabel "Hiển thị thời gian (gg:pp):">
 <!ENTITY periodicPopupTimeAccesskey "i">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Hiển thị cửa sổ bật lên khi danh sách kỷ niệm rỗng">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "h">
 <!ENTITY remindViaLightningGroupboxLabel "Nhắc nhở qua Thunderbird Lightning Lịch Phần mở rộng">
-<!ENTITY numberOfDaysForWritingLabel "Số ngày ghi ngày kỷ niệm">
+<!ENTITY numberOfDaysForWritingLabel "Số ngày ghi ngày kỷ niệm:">
 <!ENTITY numberOfDaysForWritingAccesskey "h">
 <!ENTITY syncWithLightningOnStartupLabel "Đồng bộ với Lightning khi khởi động">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "Tiêu đề cho sự kiện lịch">
+<!ENTITY calendarEntryTitleLabel "Tiêu đề cho sự kiện lịch:">
 <!ENTITY calendarEntryTitleTooltip "Tiêu đề mẫu cho sự kiện lịch. Nó nên chứa hai người giữ chỗ &#37;S, tương ứng được thay thế bằng tên và tuổi. Nếu trường trống, một thông báo chuẩn sẽ được sử dụng.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Khôi phục về Mặc định">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "K">
-<!ENTITY calendarEntryTimeLabel "Thời gian cho sự kiện lịch (gg:pp)">
+<!ENTITY calendarEntryTimeLabel "Thời gian cho sự kiện lịch (gg:pp):">
 <!ENTITY calendarEntryTimeAccesskey "h">
 <!ENTITY calendarEntryWholeDayLabel "Sự kiện trên lịch cho cả ngày">
 <!ENTITY calendarEntryWholeDayAccesskey "y">
-<!ENTITY calendarEntryAlarmLabel "Báo thức số giờ cho sự kiện lịch (ví dụ: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Báo thức số giờ cho sự kiện lịch (ví dụ: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Nhập vào bao nhiêu giờ trước khi báo thức của Lightning nhắc nhở bạn. Nếu trường trống, sẽ không báo động. Nếu bạn muốn nhiều cảnh báo, hãy nhập báo thức vào danh sách được phân cách bằng dấu phẩy.">
 <!ENTITY calendarEntryAlarmAccesskey "n">
-<!ENTITY calendarEntryCategoriesLabel "Danh mục sự kiện lịch">
+<!ENTITY calendarEntryCategoriesLabel "Danh mục sự kiện lịch:">
 <!ENTITY calendarEntryCategoriesTooltip "Một hoặc nhiều loại, dấu phẩy. Nếu trường trống, sẽ không có loại.">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

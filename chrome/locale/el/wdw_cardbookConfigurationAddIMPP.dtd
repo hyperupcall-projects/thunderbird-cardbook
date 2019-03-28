@@ -1,4 +1,4 @@
 <!ENTITY wdw_cardbookConfigurationAddIMPPTitle "Συντάκτης πρωτοκόλλου">
-<!ENTITY IMPPCodeLabel "Κώδικας">
-<!ENTITY IMPPLabelLabel "Ετικέτα">
-<!ENTITY IMPPProtocolLabel "Πρωτόκολλο">
+<!ENTITY IMPPCodeLabel "Κώδικας:">
+<!ENTITY IMPPLabelLabel "Ετικέτα:">
+<!ENTITY IMPPProtocolLabel "Πρωτόκολλο:">

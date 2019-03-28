@@ -2,7 +2,6 @@
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <!DOCTYPE window [
 	<!ENTITY % addCustomFieldDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfigurationAddCustomField.dtd"> %addCustomFieldDTD;
-	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
 	<!ENTITY % buttonsDTD SYSTEM "chrome://cardbook/locale/wdw_editionButtons.dtd"> %buttonsDTD;
 ]>
 

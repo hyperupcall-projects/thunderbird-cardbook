@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Új névjegytár mappa létrehozása (fájl)">
 <!ENTITY localPage.openDirectory.label "Meglévő névjegytár mappa megnyitása (könyvtár)">
 <!ENTITY localPage.openFile.label "Meglévő névjegytár mappa megnyitása (fájl)">
-<!ENTITY localPage.uri.label "Könyvtár vagy fájl">
+<!ENTITY localPage.uri.groupbox "Hely">
+<!ENTITY localPage.uri.label "Könyvtár vagy fájl:">
 <!ENTITY localPage.uri.description "Kattintson a „Tallózás…” gombra, választ ki a tárolási hely az Ön új névjegytár mappára. Ha új fájl, mellékel „.vcf”">
 <!ENTITY localPage.uributton.label "Tallózás…">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Kapcsolat">
 <!ENTITY remotePage.url.description "CardDAV-re, írjál be a távoli névjegytár mappa webcímet. Megpróbálja használni részleges webcímet (például http(s)://carddav.például.hu). Google névjegytár: hagyja üresen a mezőt.">
-<!ENTITY remotePage.url.label "Webcím">
+<!ENTITY remotePage.url.label "Webcím:">
 <!ENTITY remotePage.credentials.description "Írja be a hitelesítő adatok hozzáférését a névjegytár. Google névjegytár: Google e-mailcím a felhasználónév.">
-<!ENTITY remotePage.user.label "Felhasználónév">
-<!ENTITY remotePage.password.label "Jelszó">
+<!ENTITY remotePage.user.label "Felhasználónév:">
+<!ENTITY remotePage.password.label "Jelszó:">
 <!ENTITY remotePage.passwordShow.label "Jelszó megjelenítése">
 <!ENTITY remotePage.validatebutton.label "Érvényesít">
 

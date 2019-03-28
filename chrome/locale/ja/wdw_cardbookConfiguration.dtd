@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "デバッグモード">
 <!ENTITY debugModeAccesskey "M">
 <!ENTITY debugModeTooltip "詳細なログ収集のためのデバッグモードを有効にします。">
-<!ENTITY statusInformationLineNumberLabel "ログファイルに保持する行数">
+<!ENTITY statusInformationLineNumberLabel "ログファイルに保持する行数：">
 <!ENTITY statusInformationLineNumberAccesskey "K">
 
-<!ENTITY tabsEditingGroupboxLabel "表示するタブ">
+<!ENTITY tabsEditingGroupboxLabel "表示するタブ：">
 <!ENTITY noteTabLabel "メモ">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "リスト">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "Thunderbird外で開く">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "名前の表示の仕方">
+<!ENTITY showNameAsLabel "名前の表示の仕方：">
 <!ENTITY showNameAsLFLabel "姓名">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "姓、名">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "E">
 <!ENTITY showNameAsDSPLabel "表示名">
 <!ENTITY showNameAsDSPAccesskey "D">
+<!ENTITY adrFormulaCaption "住所">
 <!ENTITY adrLabelExplanation "CardBookがアドレスを表示するときの表示形式をカスタマイズできます。この式は 「()」で囲まれたブロックで構成されます。これらのブロックには、「|」で区切られた2つの部分があります。最初の部分は、{{1}}などのフィールドが空でない場合に適用され、2番目の部分はフィールドが空の場合に適用されます。">
-<!ENTITY adrFormulaLabel "アドレス整形式">
+<!ENTITY adrFormulaLabel "アドレス整形式：">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "デフォルトに戻す">
 <!ENTITY resetAdrFormulaAccesskey "R">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "D">
 <!ENTITY URLPhoneGroupboxLabel "IP電話を開くURL">
 <!ENTITY URLPhoneGroupboxWarn "このセクションは電話用のプロトコルのURLを選択した場合に使われます。URLは電話番号を埋め込む箇所を示すための「$1」を含む必要があります。">
-<!ENTITY URLPhoneURLLabel "URL">
+<!ENTITY URLPhoneURLLabel "URL：">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "ユーザー名">
+<!ENTITY URLPhoneUserLabel "ユーザー名：">
 <!ENTITY URLPhoneUserAccesskey "t">
-<!ENTITY URLPhonePasswordLabel "パスワード">
+<!ENTITY URLPhonePasswordLabel "パスワード：">
 <!ENTITY URLPhonePasswordAccesskey "P">
 <!ENTITY URLPhonePasswordShowLabel "表示">
 <!ENTITY URLPhonePasswordShowAccesskey "S">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "あなたの使用するサーバーが（Google, Apple, Zimbra等のように）カテゴリーをサポートしていない場合、グループ単位でメールを送信するにはリストを使うのがおすすめです。vCard3.0はネイティブでリストをサポートしていませんが、これはカスタムフィールドで実現できるため、vCard3.0でリストを使用する場合は、これらのフィールドを定義する必要があります。">
 <!ENTITY listGroupboxLabel "リスト用のカスタムフィールド">
-<!ENTITY kindCustomLabel "種類">
+<!ENTITY kindCustomLabel "種類：">
 <!ENTITY kindCustomAccesskey "K">
-<!ENTITY memberCustomLabel "メンバー">
+<!ENTITY memberCustomLabel "メンバー：">
 <!ENTITY memberCustomAccesskey "M">
 <!ENTITY resetListLabel "デフォルトに戻す">
 <!ENTITY resetListAccesskey "R">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "同期機能は、手元の変更内容をリモートサーバーへ、サーバーの変更内容を手元のデータに反映します。">
 <!ENTITY initialSyncLabel "Thunderbirdの起動時に同期を実行する">
 <!ENTITY initialSyncAccesskey "R">
-<!ENTITY initialSyncDelayLabel "起動直後の同期処理を遅延させる時間（秒）">
+<!ENTITY initialSyncDelayLabel "起動直後の同期処理を遅延させる時間（秒）：">
 <!ENTITY initialSyncDelayAccesskey "Y">
 <!ENTITY solveConflictsLabel "連絡先がサーバーとローカルの両方で更新された場合：">
 <!ENTITY solveConflictsLocalLabel "ローカル側の更新内容を優先する">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "ユーザーに尋ねる">
 <!ENTITY solveConflictsUserAccesskey "A">
-<!ENTITY maxModifsPushedLabel "同期ごとにプッシュされる変更の最大件数">
+<!ENTITY maxModifsPushedLabel "同期ごとにプッシュされる変更の最大件数：">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "件">
-<!ENTITY requestsTimeoutLabel "タイムアウト（秒）">
+<!ENTITY requestsTimeoutLabel "タイムアウト（秒）：">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "GETリクエストの場合、連絡先を以下の件数ごとにグループ化する">
+<!ENTITY multigetLabel "GETリクエストの場合、連絡先を以下の件数ごとにグループ化する：">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "アドレス帳の自動検出">
 <!ENTITY discoveryWarn "同期のたびに、新規または削除されたアドレス帳を検索するために以下のURLをチェックします。">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "リマインダー">
 <!ENTITY remindViaPopupWindowGroupboxLabel "ポップアップウィンドウを介して通知">
-<!ENTITY numberOfDaysForSearchingLabel "記念日を確認する日数">
+<!ENTITY numberOfDaysForSearchingLabel "記念日を確認する日数：">
 <!ENTITY numberOfDaysForSearchingAccesskey "N">
 <!ENTITY showPopupOnStartupLabel "起動時にポップアップウィンドウを表示する">
 <!ENTITY showPopupOnStartupAccesskey "S">
 <!ENTITY showPeriodicPopupLabel "毎日のポップアップを表示する">
 <!ENTITY showPeriodicPopupAccesskey "D">
-<!ENTITY periodicPopupTimeLabel "表示時間（hh:mm）">
+<!ENTITY periodicPopupTimeLabel "表示時間（hh:mm）：">
 <!ENTITY periodicPopupTimeAccesskey "I">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "記念日のリストが空のときにポップアップウィンドウを表示する">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "H">
 <!ENTITY remindViaLightningGroupboxLabel "Thunderbird Lightningカレンダー拡張機能経由で通知する">
-<!ENTITY numberOfDaysForWritingLabel "以下の日数に迫ったら記念日を記入する">
+<!ENTITY numberOfDaysForWritingLabel "以下の日数に迫ったら記念日を記入する：">
 <!ENTITY numberOfDaysForWritingAccesskey "W">
 <!ENTITY syncWithLightningOnStartupLabel "起動時にLightningと同期する">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "イベントのタイトル">
+<!ENTITY calendarEntryTitleLabel "イベントのタイトル：">
 <!ENTITY calendarEntryTitleTooltip "イベントのテンプレートタイトル。2つのプレースホルダ&#37;Sがそれぞれ名前と年齢に置き換えられます。フィールドが空の場合、標準メッセージが使用されます。">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "デフォルトに戻す">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
-<!ENTITY calendarEntryTimeLabel "イベントの登録時刻（hh:mm）">
+<!ENTITY calendarEntryTimeLabel "イベントの登録時刻（hh:mm）：">
 <!ENTITY calendarEntryTimeAccesskey "M">
 <!ENTITY calendarEntryWholeDayLabel "1日中のイベントとして登録する">
 <!ENTITY calendarEntryWholeDayAccesskey "Y">
 <!ENTITY calendarEntryAlarmLabel "イベントのアラーム設定時刻（例：4,+1 ＝ 4時間前と1時間後）：">
 <!ENTITY calendarEntryAlarmTooltip "何時間前にLightningのアラームで記念日を通知するかを入力します。フィールドが空の場合、アラームは通知されません。複数回通知したい場合は、コンマ区切りのリストを入力して下さい。">
 <!ENTITY calendarEntryAlarmAccesskey "N">
-<!ENTITY calendarEntryCategoriesLabel "イベントのカテゴリー">
+<!ENTITY calendarEntryCategoriesLabel "イベントのカテゴリー：">
 <!ENTITY calendarEntryCategoriesTooltip "カンマ区切りで1つ以上のカテゴリーを設定します。フィールドが空の場合、カテゴリーは設定されません。">
 <!ENTITY calendarEntryCategoriesAccesskey "G">

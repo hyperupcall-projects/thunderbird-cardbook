@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Vytvořit nový adresář (soubor)">
 <!ENTITY localPage.openDirectory.label "Otevřít existující adresář (složka)">
 <!ENTITY localPage.openFile.label "Otevřít existující adresář (soubor)">
-<!ENTITY localPage.uri.label "Adresář nebo soubor">
+<!ENTITY localPage.uri.groupbox "Adresa">
+<!ENTITY localPage.uri.label "Adresář nebo soubor:">
 <!ENTITY localPage.uri.description "S použitím prohlížeče zvolte umístění pro váš nový místní adresář. Pokud vytváříte nový soubor, jako příponu zadejte .vcf.">
 <!ENTITY localPage.uributton.label "Procházet">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Připojení">
 <!ENTITY remotePage.url.description "Pro adresář CardDAV zadejte URL vašeho vzdáleného adresáře. Můžete zkusit částečnou URL (příklad : http(s)://carddav.example.org). Pro Google adresář toto pole nevyplňujte">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Zadejte přihlašovací údaje pro přístup k vašemu vzdálenému adresáři. Pro Google adresář by mělo být uživatelské jméno váš Google e-mail.">
-<!ENTITY remotePage.user.label "Uživatelské jméno">
-<!ENTITY remotePage.password.label "Heslo">
+<!ENTITY remotePage.user.label "Uživatelské jméno:">
+<!ENTITY remotePage.password.label "Heslo:">
 <!ENTITY remotePage.passwordShow.label "Zobrazit">
 <!ENTITY remotePage.validatebutton.label "Ověřit">
 

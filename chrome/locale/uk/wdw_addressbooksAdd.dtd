@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Створити нову адресній книзі (Файл)">
 <!ENTITY localPage.openDirectory.label "Відкрити адресну книгу (каталог)">
 <!ENTITY localPage.openFile.label "Відкрити адресну книгу (Файл)">
-<!ENTITY localPage.uri.label "Каталог або файл">
+<!ENTITY localPage.uri.groupbox "Розташування">
+<!ENTITY localPage.uri.label "Каталог або файл:">
 <!ENTITY localPage.uri.description "Використовуючи браузер, виберіть місце для нової локальної адресної книги. Якщо ви створюєте новий файл, вкажіть файл .vcf як розширення файлу.">
 <!ENTITY localPage.uributton.label "Вибрати">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "З’єднання">
 <!ENTITY remotePage.url.description "Для типу КартаDAV «CardDAV» введіть URL-адресу вашої віддаленої адресної книги. Ви можете спробувати використовувати часткову URL-адресу (Приклад: http(s)://carddav.example.org.uk). Для адресної книги Гугл не вказуйте це поле.">
-<!ENTITY remotePage.url.label "Уніфікований покажчик інформаційного ресурсу «URL»">
+<!ENTITY remotePage.url.label "Уніфікований покажчик інформаційного ресурсу «URL»:">
 <!ENTITY remotePage.credentials.description "Введіть облікові дані для доступу до своєї адресної книги. Для адресної книги Гугл ім'я користувача повинно бути вашим адресою Гугл.">
-<!ENTITY remotePage.user.label "Ім'я користувача">
-<!ENTITY remotePage.password.label "Пароль">
+<!ENTITY remotePage.user.label "Ім'я користувача:">
+<!ENTITY remotePage.password.label "Пароль:">
 <!ENTITY remotePage.passwordShow.label "Показати">
 <!ENTITY remotePage.validatebutton.label "Підтвердження">
 

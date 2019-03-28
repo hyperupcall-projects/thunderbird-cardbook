@@ -1,4 +1,4 @@
-<!ENTITY mailAccountLabel "Cuenta de correo">
-<!ENTITY addressbookLabel "Directorio">
-<!ENTITY categoryLabel "Categoría">
-<!ENTITY typeLabel "Tipo">
+<!ENTITY mailAccountLabel "Cuenta de correo:">
+<!ENTITY addressbookLabel "Directorio:">
+<!ENTITY categoryLabel "Categoría:">
+<!ENTITY typeLabel "Tipo:">

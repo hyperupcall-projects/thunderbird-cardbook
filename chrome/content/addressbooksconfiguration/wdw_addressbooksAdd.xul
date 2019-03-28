@@ -51,7 +51,7 @@
 			next="localPage"
 			label="&wizard.label;"
 			description="&initialPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.checkRequired();"
+			onpageshow="wdw_addressbooksAdd.initialPageShow();"
 			onpageadvanced="wdw_addressbooksAdd.initialPageAdvance();">
 		<description>&initialPage.description;</description>
 		<radiogroup id="addressbookType" class="indent">
@@ -93,7 +93,7 @@
 		</groupbox>
 
 		<groupbox flex="1">
-			<caption label="&localPage.uri.label;"/>
+			<caption label="&localPage.uri.groupbox;"/>
 			<grid flex="1">
 				<columns>
 					<column/>
@@ -287,7 +287,7 @@
 			description="&namesPage.wizard.description;"
 			onpageshow="wdw_addressbooksAdd.loadNames();"
 			onpageadvanced="wdw_addressbooksAdd.namesAdvance();">
-		<vbox>
+		<vbox id="namesPageDescription">
 			<description>&namesPage.name.description;</description>
 		</vbox>
 		<separator class="groove-thin"/>

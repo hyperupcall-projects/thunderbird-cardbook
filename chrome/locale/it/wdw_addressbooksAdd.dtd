@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Crea una nuova rubrica (File)">
 <!ENTITY localPage.openDirectory.label "Apri una rubrica esistente (Cartella)">
 <!ENTITY localPage.openFile.label "Apri una rubrica esistente (File)">
-<!ENTITY localPage.uri.label "Cartella o file">
+<!ENTITY localPage.uri.groupbox "Indirizzo">
+<!ENTITY localPage.uri.label "Cartella o file:">
 <!ENTITY localPage.uri.description "Utilizzando il browser, scegli il percorso per la tua nuova rubrica locale. Se stai creando un nuovo file, utilizza l'estensione .vcf.">
 <!ENTITY localPage.uributton.label "Sfoglia">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Connessione">
 <!ENTITY remotePage.url.description "Per rubriche CardDAV, inserisci l'URL della tua rubrica remota. Puoi provare a utilizzare un URL parziale (esempio: http(s)://carddav.example.org). Per rubriche Google, NON riempire questo campo.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Inserire le credenziali di accesso alla tua rubrica. Per rubriche Google, il nome utente corrisponde alla tua email su Google.">
-<!ENTITY remotePage.user.label "Nome utente">
-<!ENTITY remotePage.password.label "Password">
+<!ENTITY remotePage.user.label "Nome utente:">
+<!ENTITY remotePage.password.label "Password:">
 <!ENTITY remotePage.passwordShow.label "Mostra">
 <!ENTITY remotePage.validatebutton.label "Conferma">
 

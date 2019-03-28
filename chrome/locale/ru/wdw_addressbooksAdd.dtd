@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Создать адресную книгу (Файл)">
 <!ENTITY localPage.openDirectory.label "Открыть существующую адресную книгу (Каталог)">
 <!ENTITY localPage.openFile.label "Открыть существующую адресную книгу (Файл)">
-<!ENTITY localPage.uri.label "Каталог или файл">
+<!ENTITY localPage.uri.groupbox "Адрес">
+<!ENTITY localPage.uri.label "Каталог или файл:">
 <!ENTITY localPage.uri.description "Используя просмотр, укажите расположение для хранения новых адресных книг. При создании нового файла, укажите расширение «.vcf»">
 <!ENTITY localPage.uributton.label "Просмотреть">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Соединиться">
 <!ENTITY remotePage.url.description "Для типа CardDAV введите URL адресной книги. Можно попробовать использовать часть URL (например: http(s)://carddav.example.org). Для адресной книги Google, оставьте поле пустым.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Введите реквизиты доступа для подключения к адресной книге. Для адресной книги Google именем пользователя является адрес email на серверах Google.">
-<!ENTITY remotePage.user.label "Имя пользователя">
-<!ENTITY remotePage.password.label "Пароль">
+<!ENTITY remotePage.user.label "Имя пользователя:">
+<!ENTITY remotePage.password.label "Пароль:">
 <!ENTITY remotePage.passwordShow.label "Показать">
 <!ENTITY remotePage.validatebutton.label "Проверить">
 

@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Debug-Modus">
 <!ENTITY debugModeAccesskey "D">
 <!ENTITY debugModeTooltip "Im Debug-Modus werden mehr Log-Ausgaben erzeugt.">
-<!ENTITY statusInformationLineNumberLabel "Zeilenanzahl der Logdatei">
+<!ENTITY statusInformationLineNumberLabel "Zeilenanzahl der Logdatei:">
 <!ENTITY statusInformationLineNumberAccesskey "Z">
 
-<!ENTITY tabsEditingGroupboxLabel "Anzeige der Tabs">
+<!ENTITY tabsEditingGroupboxLabel "Anzeige der Tabs:">
 <!ENTITY noteTabLabel "Notizen">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Liste">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "Außerhalb Thunderbirds">
 <!ENTITY localizeTargetOutAccesskey "A">
-<!ENTITY showNameAsLabel "Namen anzeigen">
+<!ENTITY showNameAsLabel "Namen anzeigen:">
 <!ENTITY showNameAsLFLabel "Nachname Vorname">
 <!ENTITY showNameAsLFAccesskey "c">
 <!ENTITY showNameAsLFCommaLabel "Nachname, Vorname">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "m">
 <!ENTITY showNameAsDSPLabel "Anzeigename">
 <!ENTITY showNameAsDSPAccesskey "A">
+<!ENTITY adrFormulaCaption "Adresse">
 <!ENTITY adrLabelExplanation "Es ist möglich, die Art und Weise anzupassen, wie CardBook Adressen formatiert. Die Formel besteht aus Blöcken, die in „()” eingeschlossen sind. In diesen Blöcken sind zwei Teile getrennt durch „|”. Der erste Teil wird verwendet, falls der Ausdruck, z.B. {{1}} nicht „null” ist; der zweite Teil wird verwendet, falls der Ausdruck „null” ist.">
-<!ENTITY adrFormulaLabel "Formel für das Format der Adressen">
+<!ENTITY adrFormulaLabel "Formel für das Format der Adressen:">
 <!ENTITY adrFormulaAccesskey "F">
 <!ENTITY resetAdrFormulaLabel "Zurücksetzen auf Standard">
 <!ENTITY resetAdrFormulaAccesskey "Z">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "L">
 <!ENTITY URLPhoneGroupboxLabel "URL zum Öffnen von Softphones">
 <!ENTITY URLPhoneGroupboxWarn "Dieser Abschnitt trifft nur zu, wenn man ein url Protokoll für das Telefon festgelegt hat. Die URL sollte $1 als Platzhalter für die Telefonnummer enthalten.">
-<!ENTITY URLPhoneURLLabel "URL">
+<!ENTITY URLPhoneURLLabel "URL:">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "Benutzername">
+<!ENTITY URLPhoneUserLabel "Benutzername:">
 <!ENTITY URLPhoneUserAccesskey "z">
-<!ENTITY URLPhonePasswordLabel "Passwort">
+<!ENTITY URLPhonePasswordLabel "Passwort:">
 <!ENTITY URLPhonePasswordAccesskey "P">
 <!ENTITY URLPhonePasswordShowLabel "Passwort anzeigen">
 <!ENTITY URLPhonePasswordShowAccesskey "a">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Falls Ihr Server keine Kategorien unterstützt (z.B. Google, Apple, Zimbra, etc.), dann sind Listen eine gute Alternative, um Emails an Gruppen zu senden. vCard 3.0 hat keine native Unterstützung für Listen; stattdessen können Benutzerdefinierte Felder verwendet werden. Wenn Sie Listen in vCard 3.0 benutzen möchten, dann müssen Sie diese Felder definieren.">
 <!ENTITY listGroupboxLabel "Benutzerdefinierte Felder für Listen">
-<!ENTITY kindCustomLabel "Typ">
+<!ENTITY kindCustomLabel "Typ:">
 <!ENTITY kindCustomAccesskey "T">
-<!ENTITY memberCustomLabel "Mitglied">
+<!ENTITY memberCustomLabel "Mitglied:">
 <!ENTITY memberCustomAccesskey "M">
 <!ENTITY resetListLabel "Zurücksetzen auf Standard">
 <!ENTITY resetListAccesskey "Z">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Änderungen können nur durch eine Synchronisation auf den Server übertragen werden.">
 <!ENTITY initialSyncLabel "Initiale Synchronisation beim Start von Thunderbird">
 <!ENTITY initialSyncAccesskey "I">
-<!ENTITY initialSyncDelayLabel "Verzögerung für erste Server-Anfrage (Sekunden)">
+<!ENTITY initialSyncDelayLabel "Verzögerung für erste Server-Anfrage (Sekunden):">
 <!ENTITY initialSyncDelayAccesskey "V">
 <!ENTITY solveConflictsLabel "Falls ein Kontakt sowohl lokal als auch serverseitig geändert worden ist:">
 <!ENTITY solveConflictsLocalLabel "Bevorzuge die lokale Änderung">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "Frage den Benutzer">
 <!ENTITY solveConflictsUserAccesskey "B">
-<!ENTITY maxModifsPushedLabel "Maximale Anzahl an Änderungen, die pro Synchronisation angestoßen werden">
+<!ENTITY maxModifsPushedLabel "Maximale Anzahl an Änderungen, die pro Synchronisation angestoßen werden:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Anfragen">
-<!ENTITY requestsTimeoutLabel "Timeout (Sekunden)">
+<!ENTITY requestsTimeoutLabel "Timeout (Sekunden):">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "Bei GET-Anfragen Karten gruppieren nach">
+<!ENTITY multigetLabel "Bei GET-Anfragen Karten gruppieren nach:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "Adressbücher Erkennung">
 <!ENTITY discoveryWarn "Bei jeder Synchronisierung wird eine Überprüfung der unten aufgeführten URLs durchgeführt, um nach neuen oder gelöschten Adressbüchern zu suchen.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Erinnerungen">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Erinnerung mit Popup-Fenster">
-<!ENTITY numberOfDaysForSearchingLabel "Anzahl der Tage zum Suchen der Geburtstage">
+<!ENTITY numberOfDaysForSearchingLabel "Anzahl der Tage zum Suchen der Geburtstage:">
 <!ENTITY numberOfDaysForSearchingAccesskey "A">
 <!ENTITY showPopupOnStartupLabel "Zeige ein Popup-Fenster beim Starten">
 <!ENTITY showPopupOnStartupAccesskey "S">
 <!ENTITY showPeriodicPopupLabel "Zeige ein Popup-Fenster täglich">
 <!ENTITY showPeriodicPopupAccesskey "t">
-<!ENTITY periodicPopupTimeLabel "Zeit (hh:mm)">
+<!ENTITY periodicPopupTimeLabel "Zeit (hh:mm):">
 <!ENTITY periodicPopupTimeAccesskey "Z">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Zeige ein Popup-Fenster, falls die Liste der Geburtstage leer ist">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "f">
 <!ENTITY remindViaLightningGroupboxLabel "Erinnerung mit Lightning (Erweiterung für Thunderbird)">
-<!ENTITY numberOfDaysForWritingLabel "Anzahl der Tage zum Eintragen der Geburtstage">
+<!ENTITY numberOfDaysForWritingLabel "Anzahl der Tage zum Eintragen der Geburtstage:">
 <!ENTITY numberOfDaysForWritingAccesskey "E">
 <!ENTITY syncWithLightningOnStartupLabel "Synchronisiere mit Lightning beim Starten">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "Titel für Termin">
+<!ENTITY calendarEntryTitleLabel "Titel für Termin:">
 <!ENTITY calendarEntryTitleTooltip "Das Feld sollte zwei Platzhalter &#37;S für Namen und Alter enthalten. Falls leer, wird eine Standard-Nachricht verwendet.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Zurücksetzen auf Standard">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "Z">
-<!ENTITY calendarEntryTimeLabel "Zeit für Termin (hh:mm)">
+<!ENTITY calendarEntryTimeLabel "Zeit für Termin (hh:mm):">
 <!ENTITY calendarEntryTimeAccesskey "r">
 <!ENTITY calendarEntryWholeDayLabel "Ganztägiger Termin">
 <!ENTITY calendarEntryWholeDayAccesskey "G">
-<!ENTITY calendarEntryAlarmLabel "Erinnerung(en) n Stunden (Beispiel: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Erinnerung(en) n Stunden (Beispiel: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Wieviele Stunden vor dem Geburtstag soll die Erinnerung angezeigt werden. Falls leer, keine Erinnerung. Falls Sie mehrere Erinnerungen wünschen, geben Sie diese durch Kommas getrennt ein.">
 <!ENTITY calendarEntryAlarmAccesskey "E">
-<!ENTITY calendarEntryCategoriesLabel "Kategorie(n) für Termin">
+<!ENTITY calendarEntryCategoriesLabel "Kategorie(n) für Termin:">
 <!ENTITY calendarEntryCategoriesTooltip "Eine Kategorie bzw. mehrere durch Komma getrennte Kategorien. Falls leer, keine Kategorie.">
 <!ENTITY calendarEntryCategoriesAccesskey "K">

@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Način Uklanjanja">
 <!ENTITY debugModeAccesskey "m">
 <!ENTITY debugModeTooltip "Omogući način uklanjanja za duži unos.">
-<!ENTITY statusInformationLineNumberLabel "Broj linija čuvanih u dosjeu sa zapisima.">
+<!ENTITY statusInformationLineNumberLabel "Broj linija čuvanih u dosjeu sa zapisima:">
 <!ENTITY statusInformationLineNumberAccesskey "k">
 
-<!ENTITY tabsEditingGroupboxLabel "Pokaži Tabs trake">
+<!ENTITY tabsEditingGroupboxLabel "Pokaži Tabs trake:">
 <!ENTITY noteTabLabel "Bilješke">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Popis">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "Izvan Thunderbird-a">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Pokaži imena kao">
+<!ENTITY showNameAsLabel "Pokaži imena kao:">
 <!ENTITY showNameAsLFLabel "Prezime i ime">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "Prezime, ime">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "e">
 <!ENTITY showNameAsDSPLabel "Pokaži ime">
 <!ENTITY showNameAsDSPAccesskey "D">
+<!ENTITY adrFormulaCaption "Adresa">
 <!ENTITY adrLabelExplanation "Moguće je prilagoditi način na koji Kontakti oblikuje svoje adrese. Formula se satoji od blokova unutar znaka „()”. U ovim blokovima su dva dijela ograničena znakom „|”. Prvi dio se odnosi na uključen naziv, npr. {{1}}, nije poništen, drugi dio se odnosi kad je uključen naziv poništen.">
-<!ENTITY adrFormulaLabel "Formula formata adrese">
+<!ENTITY adrFormulaLabel "Formula formata adrese:">
 <!ENTITY adrFormulaAccesskey "r">
 <!ENTITY resetAdrFormulaLabel "Vrati na uobičajeno">
 <!ENTITY resetAdrFormulaAccesskey "j">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "b">
 <!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
 <!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
-<!ENTITY URLPhoneURLLabel "URL">
+<!ENTITY URLPhoneURLLabel "URL:">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "Korisnik">
+<!ENTITY URLPhoneUserLabel "Korisnik:">
 <!ENTITY URLPhoneUserAccesskey "K">
-<!ENTITY URLPhonePasswordLabel "Lozinka">
+<!ENTITY URLPhonePasswordLabel "Lozinka:">
 <!ENTITY URLPhonePasswordAccesskey "L">
 <!ENTITY URLPhonePasswordShowLabel "Pokaži">
 <!ENTITY URLPhonePasswordShowAccesskey "P">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Ako vaš poslužitelj ne podržava kategorije  (kao Google, Apple, Zimbra, itd…), dobar način za slanje e-pošta skupinama jest putem liste. vCard 3.0 normalno ne podržava liste, no to se može postići pomoću prilagođenih polja, pa ako se želite koristiti popisima u vCard 3.0, morate definirati ta polja.">
 <!ENTITY listGroupboxLabel "Prilagođena polja za popise">
-<!ENTITY kindCustomLabel "Vrsta">
+<!ENTITY kindCustomLabel "Vrsta:">
 <!ENTITY kindCustomAccesskey "K">
-<!ENTITY memberCustomLabel "Član">
+<!ENTITY memberCustomLabel "Član:">
 <!ENTITY memberCustomAccesskey "M">
 <!ENTITY resetListLabel "Vrati na uobičajeno">
 <!ENTITY resetListAccesskey "j">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Sinhroniziranje raznosi vaše preinake udaljenom poslužitelju i poslužiteljeve preinake vama.">
 <!ENTITY initialSyncLabel "Pokreni početnu sinhronizaciju kad počne Thunderbird">
 <!ENTITY initialSyncAccesskey "R">
-<!ENTITY initialSyncDelayLabel "Početno kašnjenje sinkronizacije (sekundi)">
+<!ENTITY initialSyncDelayLabel "Početno kašnjenje sinkronizacije (sekundi):">
 <!ENTITY initialSyncDelayAccesskey "P">
 <!ENTITY solveConflictsLabel "??If a contact was updated both on server and locally:??">
 <!ENTITY solveConflictsLocalLabel "Draža mi je lokalna preinaka">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "??Ask user??">
 <!ENTITY solveConflictsUserAccesskey "A">
-<!ENTITY maxModifsPushedLabel "Maksimalni broj promjena potisnutih po sinkronizaciji">
+<!ENTITY maxModifsPushedLabel "Maksimalni broj promjena potisnutih po sinkronizaciji:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Zahtjevi">
-<!ENTITY requestsTimeoutLabel "Pauza (sekundi)">
+<!ENTITY requestsTimeoutLabel "Pauza (sekundi):">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "Za zahtjeve GET, skupni kontakti preko">
+<!ENTITY multigetLabel "Za zahtjeve GET, skupni kontakti preko:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "Otkriće adresara">
 <!ENTITY discoveryWarn "Na svakoj sinkronizaciji, potraga za URL-ovima u nastavku bit će pokrenuta da biste tražili nove ili obrisane adresare.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Podsjetnici">
 <!ENTITY remindViaPopupWindowGroupboxLabel "??Remind via Popup Window??">
-<!ENTITY numberOfDaysForSearchingLabel "Broj dana do provjere godišnjice za">
+<!ENTITY numberOfDaysForSearchingLabel "Broj dana do provjere godišnjice za:">
 <!ENTITY numberOfDaysForSearchingAccesskey "N">
 <!ENTITY showPopupOnStartupLabel "Pokaži okno popup pri uključenju">
 <!ENTITY showPopupOnStartupAccesskey "S">
 <!ENTITY showPeriodicPopupLabel "Pokaži dnevne popup poruke">
 <!ENTITY showPeriodicPopupAccesskey "d">
-<!ENTITY periodicPopupTimeLabel "Pokaži vrijeme (hh:mm)">
+<!ENTITY periodicPopupTimeLabel "Pokaži vrijeme (hh:mm):">
 <!ENTITY periodicPopupTimeAccesskey "i">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Pokaži okno popup kad je popis godišnjica prazan">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "h">
 <!ENTITY remindViaLightningGroupboxLabel "Podsjeti preko Thunderbird Lightning Calendar Extension">
-<!ENTITY numberOfDaysForWritingLabel "Broj dana do pisanja godišnjica">
+<!ENTITY numberOfDaysForWritingLabel "Broj dana do pisanja godišnjica:">
 <!ENTITY numberOfDaysForWritingAccesskey "w">
 <!ENTITY syncWithLightningOnStartupLabel "Sinhroniziraj s Lightning kod uključenja">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "Naslov za kalendarski događaj">
+<!ENTITY calendarEntryTitleLabel "Naslov za kalendarski događaj:">
 <!ENTITY calendarEntryTitleTooltip "Naslov predloška za kalendarski događaj. Treba sadržavati dva rezervirana mjesta &#37;S zamijenjena imenom i dobi. Ako je polje prazno, koristi se standardna poruka.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Vrati na uobičajeno">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "V">
-<!ENTITY calendarEntryTimeLabel "Vrijeme za kalendarski događaj (ss:mm)">
+<!ENTITY calendarEntryTimeLabel "Vrijeme za kalendarski događaj (ss:mm):">
 <!ENTITY calendarEntryTimeAccesskey "m">
 <!ENTITY calendarEntryWholeDayLabel "Cijeli dan događaj iz kalendara">
 <!ENTITY calendarEntryWholeDayAccesskey "y">
-<!ENTITY calendarEntryAlarmLabel "Alarmi do b sati za kalendarske događaje (Primjer: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Alarmi do b sati za kalendarske događaje (Primjer: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Unesi koliko dana ranije da te Lightning upozori na godišnjicu na koju te treba podsjetiti. Ako je polje prazno, neće biti nikakvih alarma. Ako želite više alarma, unesite alarme u popis odvojene zarezima.">
 <!ENTITY calendarEntryAlarmAccesskey "n">
-<!ENTITY calendarEntryCategoriesLabel "Kategorija(-e) za događaj u kalendaru">
+<!ENTITY calendarEntryCategoriesLabel "Kategorija(-e) za događaj u kalendaru:">
 <!ENTITY calendarEntryCategoriesTooltip "Jedna ili više kategorija, odvojene zarezom. Ako je polje prazno, ne bi bilo kategorije.">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

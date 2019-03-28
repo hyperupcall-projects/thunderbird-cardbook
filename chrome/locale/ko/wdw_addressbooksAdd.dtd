@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "새 주소록 만들기 (파일)">
 <!ENTITY localPage.openDirectory.label "기존 주소록 열기 (디렉토리)">
 <!ENTITY localPage.openFile.label "기존 주소록 열기 (파일)">
-<!ENTITY localPage.uri.label "디렉토리 또는 파일">
+<!ENTITY localPage.uri.groupbox "위치">
+<!ENTITY localPage.uri.label "디렉토리 또는 파일:">
 <!ENTITY localPage.uri.description "브라우저를 사용하여 새 로컬 주소록의 위치를 선택하십시오. 새 파일을 작성하는 경우 .vcf를 파일 확장자로 지정하십시오.">
 <!ENTITY localPage.uributton.label "찾아보기">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "야후!">
 <!ENTITY remotePage.connection.label "연결">
 <!ENTITY remotePage.url.description "카드 암호 및 버전 관리 (CardDAV) 유형의 경우 원격 주소록의 URL을 입력하십시오. 부분 URL (예: http(s)://carddav.example.or.kr)을 사용해보십시오. 구글 주소록의 경우 이 입력란을 지정하지 마십시오.">
-<!ENTITY remotePage.url.label "URL 주소">
+<!ENTITY remotePage.url.label "URL 주소:">
 <!ENTITY remotePage.credentials.description "주소록에 액세스하기위한 자격 증명을 입력하십시오. 구글 주소록의 경우, 사용자 이름은 귀하의 이메일이어야합니다.">
-<!ENTITY remotePage.user.label "사용자 이름">
-<!ENTITY remotePage.password.label "암호">
+<!ENTITY remotePage.user.label "사용자 이름:">
+<!ENTITY remotePage.password.label "암호:">
 <!ENTITY remotePage.passwordShow.label "표시">
 <!ENTITY remotePage.validatebutton.label "유효성을 검사하다">
 

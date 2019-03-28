@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Режим налагодження">
 <!ENTITY debugModeAccesskey "Р">
 <!ENTITY debugModeTooltip "Увімкнути режим налагодження для розширеної реєстрації.">
-<!ENTITY statusInformationLineNumberLabel "Кількість рядків, що зберігаються у файлі журналу">
+<!ENTITY statusInformationLineNumberLabel "Кількість рядків, що зберігаються у файлі журналу:">
 <!ENTITY statusInformationLineNumberAccesskey "К">
 
-<!ENTITY tabsEditingGroupboxLabel "Відобразити вкладки">
+<!ENTITY tabsEditingGroupboxLabel "Відобразити вкладки:">
 <!ENTITY noteTabLabel "Примітки">
 <!ENTITY noteTabAccesskey "П">
 <!ENTITY listTabLabel "Список">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "В">
 <!ENTITY localizeTargetOutLabel "За межами Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "м">
-<!ENTITY showNameAsLabel "Показувати ім’я як">
+<!ENTITY showNameAsLabel "Показувати ім’я як:">
 <!ENTITY showNameAsLFLabel "Прізвище Ім'я">
 <!ENTITY showNameAsLFAccesskey "П">
 <!ENTITY showNameAsLFCommaLabel "Прізвище, Ім'я">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "І">
 <!ENTITY showNameAsDSPLabel "Відображуване ім’я">
 <!ENTITY showNameAsDSPAccesskey "В">
+<!ENTITY adrFormulaCaption "Адреса">
 <!ENTITY adrLabelExplanation "Можна налаштувати спосіб, у який Контакти форматує його адреси. Ця формула складається з блоків, що містяться в «()». У цих блоках є дві частини, розділені «|». Перша частина застосовується, коли термін, який використовується, наприклад {{1}}, не є нульовим, друга частина застосовується, коли термін, який використовується, є нульовим.">
-<!ENTITY adrFormulaLabel "Формат адреси формату">
+<!ENTITY adrFormulaLabel "Формат адреси формату:">
 <!ENTITY adrFormulaAccesskey "Ф">
 <!ENTITY resetAdrFormulaLabel "Відновити типові">
 <!ENTITY resetAdrFormulaAccesskey "т">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "В">
 <!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
 <!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
-<!ENTITY URLPhoneURLLabel "Уніфікований покажчик інформаційного ресурсу «URL»">
+<!ENTITY URLPhoneURLLabel "Уніфікований покажчик інформаційного ресурсу «URL»:">
 <!ENTITY URLPhoneURLAccesskey "У">
-<!ENTITY URLPhoneUserLabel "Ім'я користувача">
+<!ENTITY URLPhoneUserLabel "Ім'я користувача:">
 <!ENTITY URLPhoneUserAccesskey "І">
-<!ENTITY URLPhonePasswordLabel "Пароль">
+<!ENTITY URLPhonePasswordLabel "Пароль:">
 <!ENTITY URLPhonePasswordAccesskey "П">
 <!ENTITY URLPhonePasswordShowLabel "Показати">
 <!ENTITY URLPhonePasswordShowAccesskey "о">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Якщо ваш сервер не підтримує категорії (наприклад, Гугл, Яблучний, Zimbra тощо), списки є хорошим способом надсилання повідомлень електронною поштою до груп. Особиста картка «vCard» 3.0 не підтримує ніякі списки, але це може бути досягнуто за допомогою спеціальних полів, тому, якщо ви хочете використовувати списки у Особиста картка «vCard» 3.0, вам слід визначити ці поля.">
 <!ENTITY listGroupboxLabel "Спеціальні поля для списків">
-<!ENTITY kindCustomLabel "Вид">
+<!ENTITY kindCustomLabel "Вид:">
 <!ENTITY kindCustomAccesskey "В">
-<!ENTITY memberCustomLabel "Член">
+<!ENTITY memberCustomLabel "Член:">
 <!ENTITY memberCustomAccesskey "Ч">
 <!ENTITY resetListLabel "Відновити типові">
 <!ENTITY resetListAccesskey "т">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Синхронізація розповсюджує вашу модифікацію на віддалений сервер та модифікації сервера для вас.">
 <!ENTITY initialSyncLabel "Запустити синхронізацію при запуску Thunderbird">
 <!ENTITY initialSyncAccesskey "З">
-<!ENTITY initialSyncDelayLabel "Початкова затримка синхронізації (секунд)">
+<!ENTITY initialSyncDelayLabel "Початкова затримка синхронізації (секунд):">
 <!ENTITY initialSyncDelayAccesskey "а">
 <!ENTITY solveConflictsLabel "Якщо контакт було оновлено як на сервері, так і локально:">
 <!ENTITY solveConflictsLocalLabel "Переважна локальна модифікація">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "с">
 <!ENTITY solveConflictsUserLabel "Запитайте користувача">
 <!ENTITY solveConflictsUserAccesskey "З">
-<!ENTITY maxModifsPushedLabel "Максимальна кількість модифікацій, що виштовхуються під час синхронізації">
+<!ENTITY maxModifsPushedLabel "Максимальна кількість модифікацій, що виштовхуються під час синхронізації:">
 <!ENTITY maxModifsPushedAccesskey "М">
 <!ENTITY requestsGroupboxLabel "Запити">
-<!ENTITY requestsTimeoutLabel "Час вийшов (секунд)">
+<!ENTITY requestsTimeoutLabel "Час вийшов (секунд):">
 <!ENTITY requestsTimeoutAccesskey "Ч">
-<!ENTITY multigetLabel "Для GET-запитів, групових контактів до">
+<!ENTITY multigetLabel "Для GET-запитів, групових контактів до:">
 <!ENTITY multigetAccesskey "г">
 <!ENTITY discoveryGroupboxLabel "Виявлення адресних книг">
 <!ENTITY discoveryWarn "При кожній синхронізації буде виконана перевірка URL-адрес нижче, щоб шукати нові або вилучені адресні книги.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Сповіщення">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Нагадати через спливаюче вікно">
-<!ENTITY numberOfDaysForSearchingLabel "Кількість днів для перевірки ювілеїв за">
+<!ENTITY numberOfDaysForSearchingLabel "Кількість днів для перевірки ювілеїв за:">
 <!ENTITY numberOfDaysForSearchingAccesskey "К">
 <!ENTITY showPopupOnStartupLabel "Показати спливаюче вікно при запуску">
 <!ENTITY showPopupOnStartupAccesskey "П">
 <!ENTITY showPeriodicPopupLabel "Показувати щодня спливаюче вікно">
 <!ENTITY showPeriodicPopupAccesskey "щ">
-<!ENTITY periodicPopupTimeLabel "Відображення часу (ГГ:ХХ)">
+<!ENTITY periodicPopupTimeLabel "Відображення часу (ГГ:ХХ):">
 <!ENTITY periodicPopupTimeAccesskey "В">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Показати спливаюче вікно, коли список ювілеїв порожній">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "о">
 <!ENTITY remindViaLightningGroupboxLabel "Нагадайте про розширення календаря Thunderbird Lightning">
-<!ENTITY numberOfDaysForWritingLabel "Кількість днів, щоб писати ювілеї">
+<!ENTITY numberOfDaysForWritingLabel "Кількість днів, щоб писати ювілеї:">
 <!ENTITY numberOfDaysForWritingAccesskey "п">
 <!ENTITY syncWithLightningOnStartupLabel "Синхронізувати з Lightning при запуску">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "Назва для календарної події">
+<!ENTITY calendarEntryTitleLabel "Назва для календарної події:">
 <!ENTITY calendarEntryTitleTooltip "Назва шаблону для події календаря. Вона повинна містити два заповнювачі &#37;S, відповідно замінити їх ім'ям та віком. Якщо поле порожнє, використовується стандартне повідомлення.">
 <!ENTITY calendarEntryTitleAccesskey "ш">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Відновити типові">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "т">
-<!ENTITY calendarEntryTimeLabel "Час для календарної події (ГГ:ХХ)">
+<!ENTITY calendarEntryTimeLabel "Час для календарної події (ГГ:ХХ):">
 <!ENTITY calendarEntryTimeAccesskey "а">
 <!ENTITY calendarEntryWholeDayLabel "Календар події на весь день">
 <!ENTITY calendarEntryWholeDayAccesskey "ь">
-<!ENTITY calendarEntryAlarmLabel "Сигнали(сигнали) до кількості годин для подій календаря (приклад: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Сигнали(сигнали) до кількості годин для подій календаря (приклад: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Укажіть, скільки годин до ювілею будильник повинен блимати. Якщо поле порожнє, то не буде тривоги. Якщо ви хочете отримати декілька сигналів будильника, введіть тривогу у списку, розділений комами.">
 <!ENTITY calendarEntryAlarmAccesskey "г">
-<!ENTITY calendarEntryCategoriesLabel "Категорія(и) для події календаря">
+<!ENTITY calendarEntryCategoriesLabel "Категорія(и) для події календаря:">
 <!ENTITY calendarEntryCategoriesTooltip "Одна або кілька категорій, розділених комами. Якщо поле порожнє, категорія не буде.">
 <!ENTITY calendarEntryCategoriesAccesskey "к">

@@ -26,7 +26,7 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 
 		load: function () {
 			document.title = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Title");
-			document.getElementById('typeLabel').value = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].context + "Label");
+			document.getElementById('typeLabel').value = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Label");
 			if ('color' in window.arguments[0]) {
 				if (window.arguments[0].color != null && window.arguments[0].color !== undefined && window.arguments[0].color != "") {
 					document.getElementById('useColorCheck').checked = window.arguments[0].color;

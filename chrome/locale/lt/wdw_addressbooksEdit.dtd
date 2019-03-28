@@ -1,27 +1,27 @@
 <!ENTITY wdw_addressbooksEditTitle "Adreso knygos savybės">
 
-<!ENTITY colorLabel "Spalva">
-<!ENTITY colorAccesskey "S">
-<!ENTITY nameLabel "Vardas">
+<!ENTITY colorLabel "Spalva:">
+<!ENTITY nameLabel "Vardas:">
 <!ENTITY nameAccesskey "V">
-<!ENTITY typeLabel "Tipo">
-<!ENTITY urlLabel "Tinklalapis">
-<!ENTITY usernameLabel "Abonento vardas">
+<!ENTITY typeLabel "Tipo:">
+<!ENTITY urlLabel "Tinklalapis:">
+<!ENTITY usernameLabel "Abonento vardas:">
+<!ENTITY vCardVersionLabel "vCard:">
 <!ENTITY readonlyLabel "Tik skaitymo režimas">
 <!ENTITY readonlyAccesskey "T">
-<!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Naudokite urn:uuid">
 <!ENTITY DBCachedLabel "Atsijungti nuo tinklo">
 
 <!ENTITY autoSyncGroupboxLabel "Periodiškas sinchronizavimas">
 <!ENTITY autoSyncLabel "Įgalinti periodinę sinchronizaciją">
 <!ENTITY autoSyncAccesskey "g">
-<!ENTITY autoSyncIntervalLabel "Periodinio sinchronizavimo intervalas (minutės)">
+<!ENTITY autoSyncIntervalLabel "Periodinio sinchronizavimo intervalas (minutės):">
 <!ENTITY autoSyncIntervalAccesskey "į">
 
 <!ENTITY miscTabLabel "Įvairūs">
+<!ENTITY fnFormulaCaption "Rodomas vardas">
 <!ENTITY fnLabelExplanation "Galima pritaikyti „Kontaktų“ rodomo vardo būdą. Ši formulė susideda iš blokų, kuriuos apima skliausteliai „()“. Šiuose blokuose yra dvi dalys, kurias apibrėžia vertikalus brūkšnys „|“. Pirmoji dalis taikoma tada, kai susijusi sąlyga, pvz., {{1}}, nėra nulinė, antra dalis taikoma tada, kai susijęs terminas yra nulis.">
-<!ENTITY fnFormulaLabel "Sukurti rodomo pavadinimą">
+<!ENTITY fnFormulaLabel "Sukurti rodomo pavadinimą:">
 <!ENTITY fnFormulaAccesskey "ą">
 <!ENTITY resetFnFormulaLabel "Atstatyti numatytąjį">
 <!ENTITY resetFnFormulaAccesskey "A">

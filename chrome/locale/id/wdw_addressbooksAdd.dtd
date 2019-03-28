@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Buat buku alamat baru (Berkas)">
 <!ENTITY localPage.openDirectory.label "Buka buku alamat yang ada (Direktori)">
 <!ENTITY localPage.openFile.label "Buka buku alamat yang ada (Berkas)">
-<!ENTITY localPage.uri.label "Direktori atau berkas">
+<!ENTITY localPage.uri.groupbox "Lokasi">
+<!ENTITY localPage.uri.label "Direktori atau berkas:">
 <!ENTITY localPage.uri.description "Dengan menggunakan browser, pilih lokasi untuk buku alamat lokal baru Anda. Jika Anda membuat file baru, tentukan .vcf sebagai ekstensi file.">
 <!ENTITY localPage.uributton.label "Jelajahi">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Koneksi">
 <!ENTITY remotePage.url.description "Untuk tipe CardDAV, masukkan URL buku alamat jauh Anda. Anda dapat mencoba menggunakan sebagian Alamat URL (sebagai contoh: http(s)://carddav.contoh.or.id). Untuk buku alamat Google, jangan tentukan bidang ini.">
-<!ENTITY remotePage.url.label "Alamat URL">
+<!ENTITY remotePage.url.label "Alamat URL:">
 <!ENTITY remotePage.credentials.description "Masukkan kredensial untuk mengakses buku alamat Anda. Untuk buku alamat Google, nama pengguna seharusnya email Google Anda.">
-<!ENTITY remotePage.user.label "Nama Pengguna">
-<!ENTITY remotePage.password.label "Sandi">
+<!ENTITY remotePage.user.label "Nama Pengguna:">
+<!ENTITY remotePage.password.label "Sandi:">
 <!ENTITY remotePage.passwordShow.label "Menunjukkan">
 <!ENTITY remotePage.validatebutton.label "Mengesahkan">
 

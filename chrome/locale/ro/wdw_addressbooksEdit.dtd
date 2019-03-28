@@ -1,27 +1,27 @@
 <!ENTITY wdw_addressbooksEditTitle "Proprietăți agendă">
 
-<!ENTITY colorLabel "Culoare">
-<!ENTITY colorAccesskey "C">
-<!ENTITY nameLabel "Nume">
+<!ENTITY colorLabel "Culoare:">
+<!ENTITY nameLabel "Nume:">
 <!ENTITY nameAccesskey "N">
-<!ENTITY typeLabel "Tip">
-<!ENTITY urlLabel "Adresă URL">
-<!ENTITY usernameLabel "Utilizator">
+<!ENTITY typeLabel "Tip:">
+<!ENTITY urlLabel "Adresă URL:">
+<!ENTITY usernameLabel "Utilizator:">
+<!ENTITY vCardVersionLabel "vCard:">
 <!ENTITY readonlyLabel "Mod numai citire">
 <!ENTITY readonlyAccesskey "M">
-<!ENTITY vCardVersionLabel "vCard">
 <!ENTITY urnuuidLabel "Utilizează urn:uuid">
 <!ENTITY DBCachedLabel "Lucrează offline">
 
 <!ENTITY autoSyncGroupboxLabel "Sincronizare periodică">
 <!ENTITY autoSyncLabel "Activează sincronizarea periodică">
 <!ENTITY autoSyncAccesskey "A">
-<!ENTITY autoSyncIntervalLabel "Interval între sincronizările periodice (minute)">
+<!ENTITY autoSyncIntervalLabel "Interval între sincronizările periodice (minute):">
 <!ENTITY autoSyncIntervalAccesskey "I">
 
 <!ENTITY miscTabLabel "Diverse">
+<!ENTITY fnFormulaCaption "Numele afișat">
 <!ENTITY fnLabelExplanation "Poți să personalizezi modul în care CardBook generează numele afișat. Această formulă constă în blocuri închise de „()”. În aceste blocuri, există două părți delimitate de „|”. Prima parte se aplică atunci când termenul implicat, de exemplu {{1}}, nu este nul, a doua parte se aplică atunci când termenul implicat este nul.">
-<!ENTITY fnFormulaLabel "Formulă Nume afisat">
+<!ENTITY fnFormulaLabel "Formulă Nume afisat:">
 <!ENTITY fnFormulaAccesskey "F">
 <!ENTITY resetFnFormulaLabel "Resetează">
 <!ENTITY resetFnFormulaAccesskey "R">

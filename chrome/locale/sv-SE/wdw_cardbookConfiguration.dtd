@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Debugläge">
 <!ENTITY debugModeAccesskey "D">
 <!ENTITY debugModeTooltip "Akteviera debug mode för utökad logging.">
-<!ENTITY statusInformationLineNumberLabel "Antal rader i loggfilen">
+<!ENTITY statusInformationLineNumberLabel "Antal rader i loggfilen:">
 <!ENTITY statusInformationLineNumberAccesskey "g">
 
-<!ENTITY tabsEditingGroupboxLabel "Visa flikar">
+<!ENTITY tabsEditingGroupboxLabel "Visa flikar:">
 <!ENTITY noteTabLabel "Antekningar">
 <!ENTITY noteTabAccesskey "A">
 <!ENTITY listTabLabel "Lista">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "Utanför Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Visa namn som">
+<!ENTITY showNameAsLabel "Visa namn som:">
 <!ENTITY showNameAsLFLabel "Efternamn Förnamn">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "Efternamn, Förnamn">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "m">
 <!ENTITY showNameAsDSPLabel "Visningsnamn">
 <!ENTITY showNameAsDSPAccesskey "s">
+<!ENTITY adrFormulaCaption "Adress">
 <!ENTITY adrLabelExplanation "Det är möjligt att anpassa hur Kontakter formaterar adresserna. Detta görs med block som innesluts innom ”()”. Man kan dela upp blocken i delar med ”|”. Den första delen används, t.ex {{1}}, om den inte är tom, den andra delen används då, om den första är tom, logist kan man anta att ”|” är samma som ”eller”">
-<!ENTITY adrFormulaLabel "Adressformatformel">
+<!ENTITY adrFormulaLabel "Adressformatformel:">
 <!ENTITY adrFormulaAccesskey "r">
 <!ENTITY resetAdrFormulaLabel "Återställ till standard">
 <!ENTITY resetAdrFormulaAccesskey "i">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "T">
 <!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
 <!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
-<!ENTITY URLPhoneURLLabel "Webbadress">
+<!ENTITY URLPhoneURLLabel "Webbadress:">
 <!ENTITY URLPhoneURLAccesskey "W">
-<!ENTITY URLPhoneUserLabel "Användarnamn">
+<!ENTITY URLPhoneUserLabel "Användarnamn:">
 <!ENTITY URLPhoneUserAccesskey "A">
-<!ENTITY URLPhonePasswordLabel "Lösenord">
+<!ENTITY URLPhonePasswordLabel "Lösenord:">
 <!ENTITY URLPhonePasswordAccesskey "s">
 <!ENTITY URLPhonePasswordShowLabel "Visa">
 <!ENTITY URLPhonePasswordShowAccesskey "V">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Om din server inte har stöd för grupper (som t.exe Google, Apple, Zimbra, etc…), Så kan listor vara ett bra sätt att skicka mejl till gupper. vCard 3.0 har inte som standard stöd för Listor, men det kan åstadkommas med custom fields, så om du vill använda listor med vCard 3.0, behöver du definiera de gär värdena">
 <!ENTITY listGroupboxLabel "Anpassade fält för listor">
-<!ENTITY kindCustomLabel "Sortera">
+<!ENTITY kindCustomLabel "Sortera:">
 <!ENTITY kindCustomAccesskey "S">
-<!ENTITY memberCustomLabel "Medlem">
+<!ENTITY memberCustomLabel "Medlem:">
 <!ENTITY memberCustomAccesskey "M">
 <!ENTITY resetListLabel "Återställ till standard">
 <!ENTITY resetListAccesskey "t">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Synkronisering överför dina ändringar till servern, och tvärt om">
 <!ENTITY initialSyncLabel "Kör ssynkronisering när Thunderbird startar">
 <!ENTITY initialSyncAccesskey "K">
-<!ENTITY initialSyncDelayLabel "Inledande synkroniseringsfördröjning (andra)">
+<!ENTITY initialSyncDelayLabel "Inledande synkroniseringsfördröjning (andra):">
 <!ENTITY initialSyncDelayAccesskey "y">
 <!ENTITY solveConflictsLabel "Om en kontakt är ändrad både på servern och lokalt:">
 <!ENTITY solveConflictsLocalLabel "Föredra den lokala ändringen">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "s">
 <!ENTITY solveConflictsUserLabel "Fråga användaren">
 <!ENTITY solveConflictsUserAccesskey "a">
-<!ENTITY maxModifsPushedLabel "Maximalt antal ändringar som tryckts per synkronisering">
+<!ENTITY maxModifsPushedLabel "Maximalt antal ändringar som tryckts per synkronisering:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Förfrågningar">
-<!ENTITY requestsTimeoutLabel "Avbrott (sekunder)">
+<!ENTITY requestsTimeoutLabel "Avbrott (sekunder):">
 <!ENTITY requestsTimeoutAccesskey "A">
-<!ENTITY multigetLabel "För GET-förfrågningar, gruppkontakter av">
+<!ENTITY multigetLabel "För GET-förfrågningar, gruppkontakter av:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "Adressböcker upptäckt">
 <!ENTITY discoveryWarn "Vid varje synkronisering körs en kontroll på webbadresserna nedan för att söka efter nya eller borttagna adressböcker.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Påminnelser">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Påminn via popup-fönster">
-<!ENTITY numberOfDaysForSearchingLabel "Siffra dagar för att kontrollera årsdagar för">
+<!ENTITY numberOfDaysForSearchingLabel "Siffra dagar för att kontrollera årsdagar för:">
 <!ENTITY numberOfDaysForSearchingAccesskey "S">
 <!ENTITY showPopupOnStartupLabel "Visa popup-fönster vid uppstart">
 <!ENTITY showPopupOnStartupAccesskey "V">
 <!ENTITY showPeriodicPopupLabel "Visa daglig popup">
 <!ENTITY showPeriodicPopupAccesskey "d">
-<!ENTITY periodicPopupTimeLabel "Visningstid (tt:mm)">
+<!ENTITY periodicPopupTimeLabel "Visningstid (tt:mm):">
 <!ENTITY periodicPopupTimeAccesskey "i">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Visa popup-fönster när födelsedagslistan är tomt">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "a">
 <!ENTITY remindViaLightningGroupboxLabel "Påminn dig via Thunderbird Lightning-kalendertillägget">
-<!ENTITY numberOfDaysForWritingLabel "Antal dagar att skriva årsdagar">
+<!ENTITY numberOfDaysForWritingLabel "Antal dagar att skriva årsdagar:">
 <!ENTITY numberOfDaysForWritingAccesskey "v">
 <!ENTITY syncWithLightningOnStartupLabel "Synkronisera med Lightning vid uppstart">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "Titel för kalenderhändelse">
+<!ENTITY calendarEntryTitleLabel "Titel för kalenderhändelse:">
 <!ENTITY calendarEntryTitleTooltip "Mall titel för kalenderhändelsen. Den ska innehålla två platshållare &#37;S, respektive ersatt med namn och ålder. Om fältet är tomt används ett standardmeddelande.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Återställ till standard">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "t">
-<!ENTITY calendarEntryTimeLabel "Tid för kalenderhändelse (tt:mm)">
+<!ENTITY calendarEntryTimeLabel "Tid för kalenderhändelse (tt:mm):">
 <!ENTITY calendarEntryTimeAccesskey "m">
 <!ENTITY calendarEntryWholeDayLabel "Kalenderhändelse hela dagen">
 <!ENTITY calendarEntryWholeDayAccesskey "y">
-<!ENTITY calendarEntryAlarmLabel "Larm till s dagar före kalenderhändelse">
+<!ENTITY calendarEntryAlarmLabel "Larm till s dagar före kalenderhändelse (till exempel: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Ange hur många dagar före årsdagen Lightning larm ska påminna dig. Utan datum. Om fältet är tomt skulle det inte vara något alarm.">
 <!ENTITY calendarEntryAlarmAccesskey "s">
-<!ENTITY calendarEntryCategoriesLabel "kategori(er) för kalenderhändelse">
+<!ENTITY calendarEntryCategoriesLabel "kategori(er) för kalenderhändelse:">
 <!ENTITY calendarEntryCategoriesTooltip "En eller flera kategorier, kommaseparerade. Om fältet är tomt skulle det inte finnas någon kategori.">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Opret en ny adressebog (Fil)">
 <!ENTITY localPage.openDirectory.label "Åbn en eksisterende adressebog (Katalog)">
 <!ENTITY localPage.openFile.label "Åbn en eksisterende adressebog (Fil)">
-<!ENTITY localPage.uri.label "Katalog eller fil">
+<!ENTITY localPage.uri.groupbox "Adresse">
+<!ENTITY localPage.uri.label "Katalog eller fil:">
 <!ENTITY localPage.uri.description "Vælg, vha. søgeren, stedet til din nye lokale adressebog. Hvis du er ved at oprette en ny fil, specificer .vcf som filendelse.">
 <!ENTITY localPage.uributton.label "Søg">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Forbindelse">
 <!ENTITY remotePage.url.description "For en CardDAV-type, indtast din fjerne adressebogs URL. Du kan prøve at bruge en delvis URL (eksempel : http(s)://carddav.example.org). Specificer ikke dette felt for en Google-adressebog.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Indtast akkreditiverne for adgang til din adressebog. For en Google-adressebog, bør brugernavnet være din Google e-mail.">
-<!ENTITY remotePage.user.label "Brugernavn">
-<!ENTITY remotePage.password.label "Adgangskode">
+<!ENTITY remotePage.user.label "Brugernavn:">
+<!ENTITY remotePage.password.label "Adgangskode:">
 <!ENTITY remotePage.passwordShow.label "Vis">
 <!ENTITY remotePage.validatebutton.label "Valider">
 

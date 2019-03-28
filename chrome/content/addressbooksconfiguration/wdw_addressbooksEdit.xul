@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
-<?xml-stylesheet href="chrome://cardbook/skin/cardbookMain.css" type="text/css"?>
-<?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
 <!DOCTYPE window [
 	<!ENTITY % addressbooksEditDTD SYSTEM "chrome://cardbook/locale/wdw_addressbooksEdit.dtd"> %addressbooksEditDTD;
 	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
@@ -13,7 +11,7 @@
 	onload="wdw_addressbooksEdit.load();" resizable="true"
 	onclose="wdw_addressbooksEdit.cancel();"
 	id="wdw_addressbooksEdit" title="&wdw_addressbooksEditTitle;"
-	persist="screenX screenY width height sizemode" class="cardbookBackgroundColorClass dialog-content-box"
+	persist="screenX screenY width height sizemode"
 	windowtype="CardBook:addressbookEditionWindow"
 	style="max-width:700px;max-height:400px;">
 	
@@ -42,7 +40,6 @@
 				<groupbox>
 					<caption label="&generalTabLabel;" class="header"/>
 					<hbox flex="1">
-						<image id="dummyGeneralGroupbox" class="cardbookNoPrefStarClass"/>
 						<grid align="center" flex="1">
 							<columns>
 								<column/>
@@ -51,67 +48,49 @@
 				
 							<rows>
 								<row align="center">
-									<label value="&colorLabel;" accesskey="&colorAccesskey;" control="colorInput" class="header"/>
+									<label id="nameLabel" value="&nameLabel;" accesskey="&nameAccesskey;" control="nameTextBox"/>
+									<textbox id="nameTextBox"/>
+								</row>
+								<separator class="thin"/>
+								<row align="center">
+									<label value="&colorLabel;" control="colorInput"/>
 									<hbox align="center">
 										<html:input id="colorInput" type="color"/>
 									</hbox>
 								</row>
 								<separator class="thin"/>
 								<row align="center">
-									<label id="nameLabel" value="&nameLabel;" accesskey="&nameAccesskey;" control="nameTextBox" class="header"/>
-									<textbox id="nameTextBox"/>
-								</row>
-								<separator class="thin"/>
-								<row align="center">
-									<label id="readonlyLabel" value="&readonlyLabel;" accesskey="&readonlyAccesskey;" control="readonlyCheckBox" class="header"/>
-									<checkbox id="readonlyCheckBox"/>
-								</row>
-								<separator class="thin"/>
-								<row align="center">
-									<label id="typeLabel" value="&typeLabel;" control="typeTextBox" class="header"/>
+									<label id="typeLabel" value="&typeLabel;" control="typeTextBox"/>
 									<textbox id="typeTextBox" class="plain"/>
 								</row>
 								<separator class="thin"/>
 								<row align="center">
-									<label id="urlLabel" value="&urlLabel;" control="urlTextBox" class="header"/>
+									<label id="urlLabel" value="&urlLabel;" control="urlTextBox"/>
 									<textbox id="urlTextBox" class="plain"/>
 								</row>
 								<separator class="thin"/>
 								<row align="center">
-									<label id="usernameLabel" value="&usernameLabel;" control="usernameTextBox" class="header"/>
+									<label id="usernameLabel" value="&usernameLabel;" control="usernameTextBox"/>
 									<textbox id="usernameTextBox" class="plain"/>
 								</row>
 								<separator class="thin"/>
 								<row align="center">
-									<label value="&vCardVersionLabel;" control="vCardVersionTextBox" class="header"/>
+									<label value="&vCardVersionLabel;" control="vCardVersionTextBox"/>
 									<textbox id="vCardVersionTextBox" class="plain"/>
 									<button id="convertVCardsLabel" label="&convertVCardsLabel;" accesskey="&convertVCardsAccesskey;"
 										tooltiptext="&convertVCardsTooltip;" hidden="true" oncommand="wdw_addressbooksEdit.convertVCards();"/>
 								</row>
-							</rows>
-						</grid>
-					</hbox>
-				</groupbox>
-				<separator class="thin"/>
-				<groupbox>
-					<caption label="&advancedSyncGroupboxLabel;" class="header"/>
-					<hbox flex="1">
-						<image id="dummyAdvancedGroupbox" class="cardbookNoPrefStarClass"/>
-						<grid align="center" flex="1">
-							<columns>
-								<column class="header"/>
-								<column flex="1"/>
-							</columns>
-				
-							<rows>
+								<separator class="thin"/>
 								<row align="center">
-									<label value="&urnuuidLabel;" control="urnuuidCheckBox" class="header"/>
-									<checkbox id="urnuuidCheckBox" disabled="true"/>
+									<checkbox id="readonlyCheckBox" label="&readonlyLabel;" accesskey="&readonlyAccesskey;"/>
 								</row>
 								<separator class="thin"/>
 								<row align="center">
-									<label value="&DBCachedLabel;" control="DBCachedCheckBox" class="header"/>
-									<checkbox id="DBCachedCheckBox" disabled="true"/>
+									<checkbox id="urnuuidCheckBox" label="&urnuuidLabel;" disabled="true"/>
+								</row>
+								<separator class="thin"/>
+								<row align="center">
+									<checkbox id="DBCachedCheckBox" label="&DBCachedLabel;" disabled="true"/>
 								</row>
 							</rows>
 						</grid>
@@ -122,37 +101,24 @@
 			<tabpanel orient="vertical">
 				<groupbox>
 					<caption label="&autoSyncGroupboxLabel;" class="header"/>
-					<hbox flex="1">
-						<image id="dummyAdvancedGroupbox" class="cardbookNoPrefStarClass"/>
-						<grid align="center" flex="1">
-							<columns>
-								<column class="header"/>
-								<column flex="1"/>
-							</columns>
-				
-							<rows>
-								<row align="center">
-									<label value="&autoSyncLabel;" accesskey="&autoSyncAccesskey;" control="autoSyncCheckBox" class="header"/>
-									<checkbox id="autoSyncCheckBox" oncommand="wdw_addressbooksEdit.showAutoSyncInterval();"/>
-								</row>
-								<row align="center">
-									<label value="&autoSyncIntervalLabel;" accesskey="&autoSyncIntervalAccesskey;"
-										control="autoSyncIntervalTextBox" class="header indent"
-										id="autoSyncInterval"/>
-									<textbox id="autoSyncIntervalTextBox"/>
-								</row>
-							</rows>
-						</grid>
+					<hbox align="center">
+						<checkbox id="autoSyncCheckBox" label="&autoSyncLabel;" accesskey="&autoSyncAccesskey;"
+							oncommand="wdw_addressbooksEdit.showAutoSyncInterval();"/>
+					</hbox>
+					<hbox align="center" class="indent">
+						<label value="&autoSyncIntervalLabel;" accesskey="&autoSyncIntervalAccesskey;"
+							control="autoSyncIntervalTextBox"
+							id="autoSyncInterval"/>
+						<textbox id="autoSyncIntervalTextBox"/>
 					</hbox>
 				</groupbox>
 			</tabpanel>
 
 			<tabpanel orient="vertical">
 				<groupbox>
-					<caption label="&fnFormulaLabel;" class="header"/>
+					<caption label="&fnFormulaCaption;" class="header"/>
 					<description>&fnLabelExplanation;</description>
 					<hbox flex="1">
-						<image id="dummyMiscGroupbox" class="cardbookNoPrefStarClass"/>
 						<grid align="center" flex="1">
 							<columns>
 								<column/>
@@ -162,7 +128,7 @@
 			
 							<rows>
 								<row align="center">
-									<label value="&fnFormulaLabel;" accesskey="&fnFormulaAccesskey;" control="fnFormulaTextBox" class="header"/>
+									<label value="&fnFormulaLabel;" accesskey="&fnFormulaAccesskey;" control="fnFormulaTextBox"/>
 									<textbox id="fnFormulaTextBox"/>
 									<button id="resetFnFormulaButton" label="&resetFnFormulaLabel;" accesskey="&resetFnFormulaAccesskey;"
 										oncommand="wdw_addressbooksEdit.resetFnFormula();"/>

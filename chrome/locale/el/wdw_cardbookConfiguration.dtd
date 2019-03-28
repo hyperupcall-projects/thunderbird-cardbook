@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Λειτουργία εντοπισμού σφαλμάτων">
 <!ENTITY debugModeAccesskey "Λ">
 <!ENTITY debugModeTooltip "Ενεργοποιήστε τη λειτουργία εντοπισμού σφαλμάτων για εκτεταμένη καταγραφή.">
-<!ENTITY statusInformationLineNumberLabel "Αριθμός γραμμών που διατηρούνται στο αρχείο καταγραφής">
+<!ENTITY statusInformationLineNumberLabel "Αριθμός γραμμών που διατηρούνται στο αρχείο καταγραφής:">
 <!ENTITY statusInformationLineNumberAccesskey "δ">
 
-<!ENTITY tabsEditingGroupboxLabel "Καρτέλες οθόνης">
+<!ENTITY tabsEditingGroupboxLabel "Καρτέλες οθόνης:">
 <!ENTITY noteTabLabel "Σημειώσεις">
 <!ENTITY noteTabAccesskey "μ">
 <!ENTITY listTabLabel "Λίστας">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "Μ">
 <!ENTITY localizeTargetOutLabel "Έξω από τον Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "α">
-<!ENTITY showNameAsLabel "Εμφάνιση ονόματος ως">
+<!ENTITY showNameAsLabel "Εμφάνιση ονόματος ως:">
 <!ENTITY showNameAsLFLabel "Επίθετο Όνομα">
 <!ENTITY showNameAsLFAccesskey "Ε">
 <!ENTITY showNameAsLFCommaLabel "Επίθετο, Όνομα">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "ν">
 <!ENTITY showNameAsDSPLabel "Εφάνιση">
 <!ENTITY showNameAsDSPAccesskey "Ε">
+<!ENTITY adrFormulaCaption "Διεύθυνση">
 <!ENTITY adrLabelExplanation "Είναι δυνατό να προσαρμόσετε τον τρόπο με τον οποίο οι επαφές διαμορφώνουν τις διευθύνσεις του. Αυτός ο τύπος συνίσταται σε μπλοκ που περικλείονται από το «()». Σε αυτά τα μπλοκ, υπάρχουν δύο τμήματα που οριοθετούνται από το «|». Το πρώτο μέρος ισχύει όταν ο όρος που περιλαμβάνεται, για παράδειγμα {{1}}, δεν είναι άκυρος, το δεύτερο μέρος ισχύει όταν ο όρος είναι null.">
-<!ENTITY adrFormulaLabel "Φόρμουλα διαμόρφωσης">
+<!ENTITY adrFormulaLabel "Φόρμουλα διαμόρφωσης:">
 <!ENTITY adrFormulaAccesskey "Φ">
 <!ENTITY resetAdrFormulaLabel "Επαναφέρετε τις προεπιλογές">
 <!ENTITY resetAdrFormulaAccesskey "ρ">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "φ">
 <!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
 <!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
-<!ENTITY URLPhoneURLLabel "Παγκόσμιους εντοπιστές πόρων">
+<!ENTITY URLPhoneURLLabel "Παγκόσμιους εντοπιστές πόρων:">
 <!ENTITY URLPhoneURLAccesskey "Π">
-<!ENTITY URLPhoneUserLabel "Όνομα χρήστη">
+<!ENTITY URLPhoneUserLabel "Όνομα χρήστη:">
 <!ENTITY URLPhoneUserAccesskey "Ό">
-<!ENTITY URLPhonePasswordLabel "Κωδικός πρόσβασης">
+<!ENTITY URLPhonePasswordLabel "Κωδικός πρόσβασης:">
 <!ENTITY URLPhonePasswordAccesskey "Κ">
 <!ENTITY URLPhonePasswordShowLabel "Προβολή">
 <!ENTITY URLPhonePasswordShowAccesskey "ο">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Αν ο διακομιστής σας δεν υποστηρίζει κατηγορίες (όπως Google, Apple, Zimbra, κ.λπ.), οι λίστες είναι ένας καλός τρόπος για να στείλετε μηνύματα ηλεκτρονικού ταχυδρομείου σε ομάδες. Το εικονική κάρτα (vCard) 3,0 δεν υποστηρίζει εγγενώς λίστες, αλλά αυτό μπορεί να επιτευχθεί με προσαρμοσμένα πεδία, οπότε αν θέλετε να χρησιμοποιήσετε λίστες στο εικονική κάρτα (vCard) 3,0, πρέπει να ορίσετε αυτά τα πεδία.">
 <!ENTITY listGroupboxLabel "Προσαρμοσμένα πεδία για λίστες">
-<!ENTITY kindCustomLabel "Είδος">
+<!ENTITY kindCustomLabel "Είδος:">
 <!ENTITY kindCustomAccesskey "Ε">
-<!ENTITY memberCustomLabel "Μέλος">
+<!ENTITY memberCustomLabel "Μέλος:">
 <!ENTITY memberCustomAccesskey "Μ">
 <!ENTITY resetListLabel "Επαναφέρετε τις προεπιλογές">
 <!ENTITY resetListAccesskey "ρ">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Ο συγχρονισμός προωθεί τις τροποποιήσεις σας σε έναν απομακρυσμένο διακομιστή και τις τροποποιήσεις του διακομιστή σε εσάς.">
 <!ENTITY initialSyncLabel "Εκτελέστε συγχρονισμό κατά την εκκίνηση του Thunderbird">
 <!ENTITY initialSyncAccesskey "Ε">
-<!ENTITY initialSyncDelayLabel "Αρχική καθυστέρηση συγχρονισμού (1 δευτερόλεπτο)">
+<!ENTITY initialSyncDelayLabel "Αρχική καθυστέρηση συγχρονισμού (1 δευτερόλεπτο):">
 <!ENTITY initialSyncDelayAccesskey "Α">
 <!ENTITY solveConflictsLabel "Εάν μια επαφή ενημερώθηκε τόσο σε διακομιστή όσο και σε τοπικό επίπεδο:">
 <!ENTITY solveConflictsLocalLabel "Προτιμήστε την τοπική τροποποίηση">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "δ">
 <!ENTITY solveConflictsUserLabel "Ρωτήστε το χρήστη">
 <!ENTITY solveConflictsUserAccesskey "χ">
-<!ENTITY maxModifsPushedLabel "Μέγιστος αριθμός αλλαγών που προωθούνται ανά συγχρονισμό">
+<!ENTITY maxModifsPushedLabel "Μέγιστος αριθμός αλλαγών που προωθούνται ανά συγχρονισμό:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Αιτήσεων">
-<!ENTITY requestsTimeoutLabel "Τέλος χρόνου (1 δευτερόλεπτο)">
+<!ENTITY requestsTimeoutLabel "Τέλος χρόνου (1 δευτερόλεπτο):">
 <!ENTITY requestsTimeoutAccesskey "Τ">
-<!ENTITY multigetLabel "Για τις αιτήσεις GET, οι επαφές ομάδας πραγματοποιούνται από">
+<!ENTITY multigetLabel "Για τις αιτήσεις GET, οι επαφές ομάδας πραγματοποιούνται από:">
 <!ENTITY multigetAccesskey "Γ">
 <!ENTITY discoveryGroupboxLabel "Ανακάλυψη βιβλίων διευθύνσεων">
 <!ENTITY discoveryWarn "Σε κάθε συγχρονισμό, θα γίνει έλεγχος στις παρακάτω διευθύνσεις URL για να αναζητήσετε νέα ή διαγραμμένα βιβλία διευθύνσεων.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Υπενθυμίσεις">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Υπενθυμίστε μέσω του αναδυόμενου παραθύρου">
-<!ENTITY numberOfDaysForSearchingLabel "Αριθμός ημερών για να ελέγξετε τις επετείους για">
+<!ENTITY numberOfDaysForSearchingLabel "Αριθμός ημερών για να ελέγξετε τις επετείους για:">
 <!ENTITY numberOfDaysForSearchingAccesskey "Α">
 <!ENTITY showPopupOnStartupLabel "Εμφάνιση αναδυόμενου παραθύρου κατά την εκκίνηση">
 <!ENTITY showPopupOnStartupAccesskey "Ε">
 <!ENTITY showPeriodicPopupLabel "Εμφάνιση αναδυόμενου μενού καθημερινά">
 <!ENTITY showPeriodicPopupAccesskey "κ">
-<!ENTITY periodicPopupTimeLabel "Εμφάνιση ώρας (ώώ:λλ)">
+<!ENTITY periodicPopupTimeLabel "Εμφάνιση ώρας (ώώ:λλ):">
 <!ENTITY periodicPopupTimeAccesskey "ρ">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Εμφάνιση αναδυόμενου παραθύρου όταν η λίστα επετείων είναι κενή">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "μ">
 <!ENTITY remindViaLightningGroupboxLabel "Υπενθύμιση μέσω του Thunderbird Lightning Ημερολόγιο Εκτεκτάσεις">
-<!ENTITY numberOfDaysForWritingLabel "Αριθμός ημερών για την εγγραφή επετείων">
+<!ENTITY numberOfDaysForWritingLabel "Αριθμός ημερών για την εγγραφή επετείων:">
 <!ENTITY numberOfDaysForWritingAccesskey "γ">
 <!ENTITY syncWithLightningOnStartupLabel "Συγχρονισμός με Lightning κατά την εκκίνηση">
 <!ENTITY syncWithLightningOnStartupAccesskey "γ">
-<!ENTITY calendarEntryTitleLabel "Τίτλος για συμβάν ημερολογίου">
+<!ENTITY calendarEntryTitleLabel "Τίτλος για συμβάν ημερολογίου:">
 <!ENTITY calendarEntryTitleTooltip "Τίτλος προτύπου για το συμβάν ημερολογίου. Θα πρέπει να περιέχει δύο σύμβολα &#37;S, αντίστοιχα, αντικατασταθέντα από το όνομα και την ηλικία. Αν το πεδίο είναι κενό, χρησιμοποιείται ένα τυπικό μήνυμα.">
 <!ENTITY calendarEntryTitleAccesskey "Τ">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Επαναφέρετε τις προεπιλογές">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "ρ">
-<!ENTITY calendarEntryTimeLabel "Ώρα για συμβάν ημερολογίου (ώώ:λλ)">
+<!ENTITY calendarEntryTimeLabel "Ώρα για συμβάν ημερολογίου (ώώ:λλ):">
 <!ENTITY calendarEntryTimeAccesskey "σ">
 <!ENTITY calendarEntryWholeDayLabel "Γεγονός ημερολογίου για όλη την ημέρα">
 <!ENTITY calendarEntryWholeDayAccesskey "η">
-<!ENTITY calendarEntryAlarmLabel "Συναγερμοί σε α ώρες για συμβάντα ημερολογίου (Παράδειγμα: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Συναγερμοί σε α ώρες για συμβάντα ημερολογίου (Παράδειγμα: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Πληκτρολογήστε πόσες ώρες πριν από την επέτειο θα πρέπει να σας υπενθυμίσουμε τον συναγερμό Lightning. Εάν το πεδίο είναι κενό, δεν θα υπάρχει συναγερμός. Αν θέλετε πολλούς συναγερμούς, εισάγετε τους συναγερμούς σε μια λίστα χωρισμένη με κόμματα.">
 <!ENTITY calendarEntryAlarmAccesskey "ω">
-<!ENTITY calendarEntryCategoriesLabel "Κατηγορία(ες) για συμβάν ημερολογίου">
+<!ENTITY calendarEntryCategoriesLabel "Κατηγορία(ες) για συμβάν ημερολογίου:">
 <!ENTITY calendarEntryCategoriesTooltip "Μία ή περισσότερες κατηγορίες, χωρισμένες με κόμμα. Εάν το πεδίο είναι άδειο, δεν θα υπήρχε κατηγορία.">
 <!ENTITY calendarEntryCategoriesAccesskey "θ">

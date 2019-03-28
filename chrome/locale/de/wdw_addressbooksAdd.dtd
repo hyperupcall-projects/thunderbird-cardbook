@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Neues Adressbuch erstellen (Datei)">
 <!ENTITY localPage.openDirectory.label "Existierendes Adressbuch öffnen (Verzeichnis)">
 <!ENTITY localPage.openFile.label "Existierendes Adressbuch öffnen (Datei)">
-<!ENTITY localPage.uri.label "Verzeichnis oder Datei">
+<!ENTITY localPage.uri.groupbox "Adresse">
+<!ENTITY localPage.uri.label "Verzeichnis oder Datei:">
 <!ENTITY localPage.uri.description "Wählen Sie den Speicherort für das neue lokale Adressbuch. Falls Sie eine neue Datei erstellen, sollten Sie .vcf als Dateiendung verwenden.">
 <!ENTITY localPage.uributton.label "Durchsuchen">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Verbindung">
 <!ENTITY remotePage.url.description "Adresse für das CardDAV-Adressbuch. Sie können versuchen, Teil-URLs anzugeben (z.B. http(s)://carddav.example.org). Für Google-Adressbücher muss keine URL angegeben werden.">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL:">
 <!ENTITY remotePage.credentials.description "Zugangsdaten für das Adressbuch. Für Google-Adressbücher sollte der Benutzername der Email-Adresse entsprechen.">
-<!ENTITY remotePage.user.label "Benutzername">
-<!ENTITY remotePage.password.label "Passwort">
+<!ENTITY remotePage.user.label "Benutzername:">
+<!ENTITY remotePage.password.label "Passwort:">
 <!ENTITY remotePage.passwordShow.label "Passwort anzeigen">
 <!ENTITY remotePage.validatebutton.label "Überprüfen">
 

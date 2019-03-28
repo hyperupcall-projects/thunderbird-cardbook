@@ -20,12 +20,13 @@
 <!ENTITY localPage.createFile.label "新建通讯录(文件)">
 <!ENTITY localPage.openDirectory.label "打开已有的通讯录(目录)">
 <!ENTITY localPage.openFile.label "打开已有的通讯录(文件)">
-<!ENTITY localPage.uri.label "目录或文件">
+<!ENTITY localPage.uri.groupbox "位置">
+<!ENTITY localPage.uri.label "目录或文件:">
 <!ENTITY localPage.uri.description "使用浏览器，选择您的新本地通讯录的路径如果你要创建一个新文件，指定文件名后缀为 .vcf">
 <!ENTITY localPage.uributton.label "浏览">
 
 <!ENTITY remotePage.wizard.description "类型和新远程通讯录的路径">
-<!ENTITY remotePage.description "你的远程通讯录的类型是什么(注意：Google 不遵守 vCard 标准)？">
+<!ENTITY remotePage.description "你的远程通讯录的类型是什么(注意:Google 不遵守 vCard 标准)？">
 <!ENTITY remotePage.type.label "类型">
 <!ENTITY remotePage.carddav.label "CardDAV">
 <!ENTITY remotePage.google.label "Google">
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "连接">
 <!ENTITY remotePage.url.description "针对 CardDAV 类型，输入你的远程通讯录的 URL你可尝试使用不完整的 URL (例如 : http(s)://carddav.example.org)针对 Google 通讯录，不要指定此字段">
-<!ENTITY remotePage.url.label "网址">
+<!ENTITY remotePage.url.label "网址:">
 <!ENTITY remotePage.credentials.description "输入认证信息以访问你的通讯录针对 Google 通讯录，用户名应是 Google 邮件地址">
-<!ENTITY remotePage.user.label "用户名">
-<!ENTITY remotePage.password.label "密码">
+<!ENTITY remotePage.user.label "用户名:">
+<!ENTITY remotePage.password.label "密码:">
 <!ENTITY remotePage.passwordShow.label "显示">
 <!ENTITY remotePage.validatebutton.label "验证">
 
@@ -59,8 +60,8 @@
 
 <!ENTITY findPage.wizard.description "查找远程通讯录">
 <!ENTITY findPage.name1.description "不会添加通讯录">
-<!ENTITY findPage.name2.description "将添加一个通讯录。选择你要添加的通讯录：">
-<!ENTITY findPage.name3.description "将添加多个通讯录。选择你要添加的通讯录：">
+<!ENTITY findPage.name2.description "将添加一个通讯录。选择你要添加的通讯录:">
+<!ENTITY findPage.name3.description "将添加多个通讯录。选择你要添加的通讯录:">
 
 <!ENTITY finishPage.wizard.description "通讯录配置">
 <!ENTITY finishPage.description "已成功配置你的新通讯录">

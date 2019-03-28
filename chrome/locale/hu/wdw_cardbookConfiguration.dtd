@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Hibakeresés mód">
 <!ENTITY debugModeAccesskey "a">
 <!ENTITY debugModeTooltip "Engedélyezze hibakeresés módban hosszabb jelentés.">
-<!ENTITY statusInformationLineNumberLabel "Sorok száma tartják a naplófájl">
+<!ENTITY statusInformationLineNumberLabel "Sorok száma tartják a naplófájl:">
 <!ENTITY statusInformationLineNumberAccesskey "p">
 
-<!ENTITY tabsEditingGroupboxLabel "Kijelző lapok">
+<!ENTITY tabsEditingGroupboxLabel "Kijelző lapok:">
 <!ENTITY noteTabLabel "Jegyzetek">
 <!ENTITY noteTabAccesskey "J">
 <!ENTITY listTabLabel "Lista">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "b">
 <!ENTITY localizeTargetOutLabel "Thunderbird kívül">
 <!ENTITY localizeTargetOutAccesskey "k">
-<!ENTITY showNameAsLabel "Nevek megjelenítése">
+<!ENTITY showNameAsLabel "Nevek megjelenítése:">
 <!ENTITY showNameAsLFLabel "Családnév Keresztnév">
 <!ENTITY showNameAsLFAccesskey "C">
 <!ENTITY showNameAsLFCommaLabel "Családnév, Keresztnév">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "K">
 <!ENTITY showNameAsDSPLabel "Megjelenítendő név">
 <!ENTITY showNameAsDSPAccesskey "M">
+<!ENTITY adrFormulaCaption "Cím">
 <!ENTITY adrLabelExplanation "Lehetőség van arra, hogy személyre szabja a Névjegyzék formátumát a címek formátumában. Ez a képlet áll blokkok által közrezárt „()”. Két része van ezekben a blokkokban által határolt „|”. Az első rész alkalmazandó, ha a kifejezés részt, például a {{1}}, nem nulla, a második része alkalmazandó, ha a kifejezés részt nulla.">
-<!ENTITY adrFormulaLabel "Címformátum-képlet">
+<!ENTITY adrFormulaLabel "Címformátum-képlet:">
 <!ENTITY adrFormulaAccesskey "k">
 <!ENTITY resetAdrFormulaLabel "Alapértelmezés">
 <!ENTITY resetAdrFormulaAccesskey "A">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "T">
 <!ENTITY URLPhoneGroupboxLabel "Szoftver telefon">
 <!ENTITY URLPhoneGroupboxWarn "Telefon URL-protokoll. Az URL-címnek $1-nek kell lennie, hivatkozva a telefonszámra.">
-<!ENTITY URLPhoneURLLabel "Webcím">
+<!ENTITY URLPhoneURLLabel "Webcím:">
 <!ENTITY URLPhoneURLAccesskey "W">
-<!ENTITY URLPhoneUserLabel "Felhasználónév">
+<!ENTITY URLPhoneUserLabel "Felhasználónév:">
 <!ENTITY URLPhoneUserAccesskey "F">
-<!ENTITY URLPhonePasswordLabel "Jelszó">
+<!ENTITY URLPhonePasswordLabel "Jelszó:">
 <!ENTITY URLPhonePasswordAccesskey "e">
 <!ENTITY URLPhonePasswordShowLabel "Jelszó megjelenítése">
 <!ENTITY URLPhonePasswordShowAccesskey "m">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Ha a kiszolgáló nem támogatja a kategóriákat (például: Google, Apple, Zimbra, stb), listák egy jó módja annak, hogy küldjön e-mailt a csoportoknak. vCard 3.0 nem támogatja natívan listákat, de ez lehet elérni egyéni mezőket, így ha a használni kívánt listákat vCard 3.0, meg kell határozni ezeket a mezőket.">
 <!ENTITY listGroupboxLabel "Listák egyéni mezők">
-<!ENTITY kindCustomLabel "Fajta">
+<!ENTITY kindCustomLabel "Fajta:">
 <!ENTITY kindCustomAccesskey "F">
-<!ENTITY memberCustomLabel "Tag">
+<!ENTITY memberCustomLabel "Tag:">
 <!ENTITY memberCustomAccesskey "T">
 <!ENTITY resetListLabel "Alapértelmezés">
 <!ENTITY resetListAccesskey "A">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Összehangolás terjed a módosítások egy távoli kiszolgáló és a kiszolgáló módosításokat az Ön számára.">
 <!ENTITY initialSyncLabel "Thunderbird indításkor összehangolási futtatása">
 <!ENTITY initialSyncAccesskey "f">
-<!ENTITY initialSyncDelayLabel "Késlelteti a kezdeti kérelmeket (másodperc)">
+<!ENTITY initialSyncDelayLabel "Késlelteti a kezdeti kérelmeket (másodperc):">
 <!ENTITY initialSyncDelayAccesskey "K">
 <!ENTITY solveConflictsLabel "Ha ugyanaz névjegy volt helyi és kiszolgáló frissített:">
 <!ENTITY solveConflictsLocalLabel "Inkább a helyi módosítás">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "s">
 <!ENTITY solveConflictsUserLabel "Kérdezze felhasználó">
 <!ENTITY solveConflictsUserAccesskey "K">
-<!ENTITY maxModifsPushedLabel "A maximális módosítások száma per összehangolás">
+<!ENTITY maxModifsPushedLabel "A maximális módosítások száma per összehangolás:">
 <!ENTITY maxModifsPushedAccesskey "m">
 <!ENTITY requestsGroupboxLabel "Kérések">
-<!ENTITY requestsTimeoutLabel "Időkorlát (másodperc)">
+<!ENTITY requestsTimeoutLabel "Időkorlát (másodperc):">
 <!ENTITY requestsTimeoutAccesskey "I">
-<!ENTITY multigetLabel "GET kéréseket, csoport névjegyek">
+<!ENTITY multigetLabel "GET kéréseket, csoport névjegyek:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "Névjegytár mappa felfedezése">
 <!ENTITY discoveryWarn "Minden összehangolására az alábbi webcímeket ellenőrzi, hogy megkeresse az új vagy törölt névjegytár mappák.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Emlékeztetők">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Emlékeztesd keresztül felugró ablakban">
-<!ENTITY numberOfDaysForSearchingLabel "Az évfordulók kereséséhez a következő napok időközében">
+<!ENTITY numberOfDaysForSearchingLabel "Az évfordulók kereséséhez a következő napok időközében:">
 <!ENTITY numberOfDaysForSearchingAccesskey "s">
 <!ENTITY showPopupOnStartupLabel "Indításkor felugró ablakban megjelenítése">
 <!ENTITY showPopupOnStartupAccesskey "f">
 <!ENTITY showPeriodicPopupLabel "Napi felugró ablak megjelenítése">
 <!ENTITY showPeriodicPopupAccesskey "a">
-<!ENTITY periodicPopupTimeLabel "Idő megjelenítése (óó:pp)">
+<!ENTITY periodicPopupTimeLabel "Idő megjelenítése (óó:pp):">
 <!ENTITY periodicPopupTimeAccesskey "I">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "A felugró ablakok megjelenítése amikor az évfordulók listája üres">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "ü">
 <!ENTITY remindViaLightningGroupboxLabel "Thunderbird Lightning naptár kiegészítő keresztül emlékeztetés">
-<!ENTITY numberOfDaysForWritingLabel "Az évfordulók beírása a következő napok időközében">
+<!ENTITY numberOfDaysForWritingLabel "Az évfordulók beírása a következő napok időközében:">
 <!ENTITY numberOfDaysForWritingAccesskey "e">
 <!ENTITY syncWithLightningOnStartupLabel "Naptár összehangolása indításkor">
 <!ENTITY syncWithLightningOnStartupAccesskey "i">
-<!ENTITY calendarEntryTitleLabel "Naptári esemény címe">
+<!ENTITY calendarEntryTitleLabel "Naptári esemény címe:">
 <!ENTITY calendarEntryTitleTooltip "Naptári esemény sablon címét. A bejelentésnek tartalmaznia kell a két helyőrzők &#37;S, illetve helyébe nevét és életkorát.  Ha a mező üres egy szabványos üzenet jelentés.">
 <!ENTITY calendarEntryTitleAccesskey "C">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Alapértelmezés">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "A">
-<!ENTITY calendarEntryTimeLabel "Naptár esemény idő (óó:pp)">
+<!ENTITY calendarEntryTimeLabel "Naptár esemény idő (óó:pp):">
 <!ENTITY calendarEntryTimeAccesskey "i">
 <!ENTITY calendarEntryWholeDayLabel "Naptár esemény egész nap">
 <!ENTITY calendarEntryWholeDayAccesskey "e">
-<!ENTITY calendarEntryAlarmLabel "Riasztás(ok) sz. óráig naptári eseményekhez (Példa: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Riasztás(ok) sz. óráig naptári eseményekhez (Példa: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Évforduló emlékeztető (órákkal korábban). Dátum nélkül. Ha a mező üres, akkor nem lesz emlékeztető. Ha több riasztást szeretne, adja meg a riasztásokat a vesszővel elválasztott listán.">
 <!ENTITY calendarEntryAlarmAccesskey "ó">
-<!ENTITY calendarEntryCategoriesLabel "Naptári események kategória">
+<!ENTITY calendarEntryCategoriesLabel "Naptári események kategória:">
 <!ENTITY calendarEntryCategoriesTooltip "Egy vagy több kategóriát, vesszővel elválasztva. Ha a mező üres, akkor nincs kategória.">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

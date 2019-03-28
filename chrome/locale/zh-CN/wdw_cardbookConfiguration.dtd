@@ -26,7 +26,7 @@
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "E">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "恢复默认">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "D">
-<!ENTITY useColorLabel "使用通讯录颜色: ">
+<!ENTITY useColorLabel "使用通讯录颜色:">
 <!ENTITY useColorBackgroundLabel "背景色">
 <!ENTITY useColorBackgroundAccesskey "B">
 <!ENTITY useColorTextLabel "文本颜色">
@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "调试模式">
 <!ENTITY debugModeAccesskey "m">
 <!ENTITY debugModeTooltip "为扩展的日志启用调试模式">
-<!ENTITY statusInformationLineNumberLabel "在日志文件中保留的行数">
+<!ENTITY statusInformationLineNumberLabel "在日志文件中保留的行数:">
 <!ENTITY statusInformationLineNumberAccesskey "k">
 
-<!ENTITY tabsEditingGroupboxLabel "显示标签页">
+<!ENTITY tabsEditingGroupboxLabel "显示标签页:">
 <!ENTITY noteTabLabel "备注">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "列表">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "在 Thunderbird 外">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "显示名称为">
+<!ENTITY showNameAsLabel "显示名称为:">
 <!ENTITY showNameAsLFLabel "姓名">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "姓, 名">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "e">
 <!ENTITY showNameAsDSPLabel "姓名">
 <!ENTITY showNameAsDSPAccesskey "D">
+<!ENTITY adrFormulaCaption "网址">
 <!ENTITY adrLabelExplanation "可以自定义 CardBook 格式化地址的方式块中的公司包含在 “()”在这些块中，有两部分被 “|” 分隔当术语关联时，第一部分例如 {{1}} 是非空的，第二部分是空的">
-<!ENTITY adrFormulaLabel "地址格式公式">
+<!ENTITY adrFormulaLabel "地址格式公式:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "恢复默认">
 <!ENTITY resetAdrFormulaAccesskey "R">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "D">
 <!ENTITY URLPhoneGroupboxLabel "打开软电话的 URL">
 <!ENTITY URLPhoneGroupboxWarn "若选择电话的 URL 协议，将应用此选择。URL 应包含指向电话号码的 $1。">
-<!ENTITY URLPhoneURLLabel "网址">
+<!ENTITY URLPhoneURLLabel "网址:">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "用户名">
+<!ENTITY URLPhoneUserLabel "用户名:">
 <!ENTITY URLPhoneUserAccesskey "t">
-<!ENTITY URLPhonePasswordLabel "密码">
+<!ENTITY URLPhonePasswordLabel "密码:">
 <!ENTITY URLPhonePasswordAccesskey "P">
 <!ENTITY URLPhonePasswordShowLabel "显示">
 <!ENTITY URLPhonePasswordShowAccesskey "S">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "如果你的服务器不支持类别 (例如 Google, Apple, Zimbra 等), 列表是一个发送邮件给群组的好方式vCard 3.0 不能原生支持列表，但是可通过自定义字段实现，所以如果你要在 vCard 3.0 使用列表，你必须定义这些字段">
 <!ENTITY listGroupboxLabel "用于列表的自定义字段">
-<!ENTITY kindCustomLabel "类别">
+<!ENTITY kindCustomLabel "类别:">
 <!ENTITY kindCustomAccesskey "K">
-<!ENTITY memberCustomLabel "成员">
+<!ENTITY memberCustomLabel "成员:">
 <!ENTITY memberCustomAccesskey "M">
 <!ENTITY resetListLabel "恢复默认">
 <!ENTITY resetListAccesskey "R">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "同步将你的修改传到服务器和将服务器的修改传给你">
 <!ENTITY initialSyncLabel "在 Thunderbird 启动时运行同步">
 <!ENTITY initialSyncAccesskey "R">
-<!ENTITY initialSyncDelayLabel "初次同步延迟（秒）">
+<!ENTITY initialSyncDelayLabel "初次同步延迟（秒）:">
 <!ENTITY initialSyncDelayAccesskey "y">
 <!ENTITY solveConflictsLabel "如果联系人在服务器和本地都更新">
 <!ENTITY solveConflictsLocalLabel "优先本地修改">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "询问用户">
 <!ENTITY solveConflictsUserAccesskey "A">
-<!ENTITY maxModifsPushedLabel "每次同步推送的最大修改数">
+<!ENTITY maxModifsPushedLabel "每次同步推送的最大修改数:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "请求">
-<!ENTITY requestsTimeoutLabel "超时（秒）">
+<!ENTITY requestsTimeoutLabel "超时（秒）:">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "对于 GET 请求，联系人分组以">
+<!ENTITY multigetLabel "对于 GET 请求，联系人分组以:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "通讯录发现">
 <!ENTITY discoveryWarn "每次同步时，将会运行检查以下 URL 以搜索新建的或删除的通讯录">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "提醒">
 <!ENTITY remindViaPopupWindowGroupboxLabel "使用弹窗提醒">
-<!ENTITY numberOfDaysForSearchingLabel "检查周年纪念日的天数">
+<!ENTITY numberOfDaysForSearchingLabel "检查周年纪念日的天数:">
 <!ENTITY numberOfDaysForSearchingAccesskey "N">
 <!ENTITY showPopupOnStartupLabel "启动时显示弹窗">
 <!ENTITY showPopupOnStartupAccesskey "S">
 <!ENTITY showPeriodicPopupLabel "显示每日弹窗">
 <!ENTITY showPeriodicPopupAccesskey "d">
-<!ENTITY periodicPopupTimeLabel "显示时间 (hh:mm)">
+<!ENTITY periodicPopupTimeLabel "显示时间 (hh:mm):">
 <!ENTITY periodicPopupTimeAccesskey "i">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "当周年纪念日列表为空时显示弹窗">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "h">
 <!ENTITY remindViaLightningGroupboxLabel "使用 Thunderbird Lightning 日历扩展提醒">
-<!ENTITY numberOfDaysForWritingLabel "写入周年纪念日的天数">
+<!ENTITY numberOfDaysForWritingLabel "写入周年纪念日的天数:">
 <!ENTITY numberOfDaysForWritingAccesskey "w">
 <!ENTITY syncWithLightningOnStartupLabel "启动时同步 Lightning">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "日历事件的标题">
+<!ENTITY calendarEntryTitleLabel "日历事件的标题:">
 <!ENTITY calendarEntryTitleTooltip "日历事件的模板标题应包含两个占位符 &#37;S, 分别替换为名称和年龄如果字段为空，使用标准消息">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "恢复默认">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
-<!ENTITY calendarEntryTimeLabel "日历事件的事件 (hh:mm)">
+<!ENTITY calendarEntryTimeLabel "日历事件的事件 (hh:mm):">
 <!ENTITY calendarEntryTimeAccesskey "m">
 <!ENTITY calendarEntryWholeDayLabel "全天的日历事件">
 <!ENTITY calendarEntryWholeDayAccesskey "y">
-<!ENTITY calendarEntryAlarmLabel "日历事件的闹钟小时（例如：4,+1）">
+<!ENTITY calendarEntryAlarmLabel "日历事件的闹钟小时（例如:4,+1）:">
 <!ENTITY calendarEntryAlarmTooltip "输入在周年纪念日多少小时前，Lightning 的闹钟应该提醒你如果字段为空，将没有闹钟如果你想要有多个闹钟，输入闹钟于逗号分隔的列表">
 <!ENTITY calendarEntryAlarmAccesskey "n">
-<!ENTITY calendarEntryCategoriesLabel "日历事件的类别">
+<!ENTITY calendarEntryCategoriesLabel "日历事件的类别:">
 <!ENTITY calendarEntryCategoriesTooltip "一个或多个类别，以逗号分隔如果字段为空，将没有列表">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

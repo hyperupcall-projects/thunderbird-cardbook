@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "디버그 모드">
 <!ENTITY debugModeAccesskey "m">
 <!ENTITY debugModeTooltip "확장 로깅을위한 디버그 모드를 사용합니다.">
-<!ENTITY statusInformationLineNumberLabel "로그 파일에 보관 된 라인 수">
+<!ENTITY statusInformationLineNumberLabel "로그 파일에 보관 된 라인 수:">
 <!ENTITY statusInformationLineNumberAccesskey "k">
 
-<!ENTITY tabsEditingGroupboxLabel "탭 표시">
+<!ENTITY tabsEditingGroupboxLabel "탭 표시:">
 <!ENTITY noteTabLabel "메모">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "목록">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "썬더 버드 외부">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "이름으로 표시">
+<!ENTITY showNameAsLabel "이름으로 표시:">
 <!ENTITY showNameAsLFLabel "성 이름">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "성, 이름">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "e">
 <!ENTITY showNameAsDSPLabel "표시 이름">
 <!ENTITY showNameAsDSPAccesskey "D">
+<!ENTITY adrFormulaCaption "주소">
 <!ENTITY adrLabelExplanation "주소 형식의 주소 형식을 사용자 정의 할 수 있습니다. 이 수식은 『()』로 묶인 블록으로 구성됩니다. 이 블록에는 『|』로 구분 된 두 부분이 있습니다. 첫 번째 부분은 관련된 용어 (예: {{1}})가 없는이 아닐 때 적용되며 두 번째 부분은 관련된 용어가 없는 일 때 적용됩니다.">
-<!ENTITY adrFormulaLabel "주소 형식 수식">
+<!ENTITY adrFormulaLabel "주소 형식 수식:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "초기 설정">
 <!ENTITY resetAdrFormulaAccesskey "R">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "D">
 <!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
 <!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
-<!ENTITY URLPhoneURLLabel "URL 주소">
+<!ENTITY URLPhoneURLLabel "URL 주소:">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "사용자 이름">
+<!ENTITY URLPhoneUserLabel "사용자 이름:">
 <!ENTITY URLPhoneUserAccesskey "t">
-<!ENTITY URLPhonePasswordLabel "암호">
+<!ENTITY URLPhonePasswordLabel "암호:">
 <!ENTITY URLPhonePasswordAccesskey "P">
 <!ENTITY URLPhonePasswordShowLabel "표시">
 <!ENTITY URLPhonePasswordShowAccesskey "S">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "서버가 카테고리를 지원하지 않는 경우 (구글, 애플 , 짐브라 등), 그룹에 이메일을 보내는 좋은 방법은 목록입니다. 가상 카드 3.0은 기본적으로리스트를 지원하지 않습니다, 그러나 이것은 사용자 정의 필드를 사용하여 수행 할 수 있습니다, 그래서 만약 당신이 가상 카드에서 목록을 사용하고 싶다면 3.0 필드를 정의해야합니다.">
 <!ENTITY listGroupboxLabel "목록의 사용자 정의 필드">
-<!ENTITY kindCustomLabel "종류">
+<!ENTITY kindCustomLabel "종류:">
 <!ENTITY kindCustomAccesskey "K">
-<!ENTITY memberCustomLabel "회원">
+<!ENTITY memberCustomLabel "회원:">
 <!ENTITY memberCustomAccesskey "M">
 <!ENTITY resetListLabel "초기 설정">
 <!ENTITY resetListAccesskey "R">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "동기화는 수정 내용을 원격 서버에 전달하고 서버가 수정 한 내용을 사용자에게 전파합니다.">
 <!ENTITY initialSyncLabel "썬더버드 시작시 동기화 실행">
 <!ENTITY initialSyncAccesskey "R">
-<!ENTITY initialSyncDelayLabel "초기 동기화 지연 (초)">
+<!ENTITY initialSyncDelayLabel "초기 동기화 지연 (초):">
 <!ENTITY initialSyncDelayAccesskey "y">
 <!ENTITY solveConflictsLabel "연락처가 서버와 로컬에서 모두 업데이트 된 경우:">
 <!ENTITY solveConflictsLocalLabel "로컬 수정 선호하기">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "사용자에게 묻기">
 <!ENTITY solveConflictsUserAccesskey "A">
-<!ENTITY maxModifsPushedLabel "동기화 당 푸시 된 최대 수정 수">
+<!ENTITY maxModifsPushedLabel "동기화 당 푸시 된 최대 수정 수:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "요청">
-<!ENTITY requestsTimeoutLabel "제한 시간 (초)">
+<!ENTITY requestsTimeoutLabel "제한 시간 (초):">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "GET요청을 위해 그룹별로 연락처를 만드십시오.">
+<!ENTITY multigetLabel "GET요청을 위해 그룹별로 연락처를 만드십시오.:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "주소록 발견">
 <!ENTITY discoveryWarn "매 동기화마다 아래의 URL을 확인하여 새 주소록이나 삭제 된 주소록을 검색합니다.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "알림">
 <!ENTITY remindViaPopupWindowGroupboxLabel "팝업 창을 통해 알림">
-<!ENTITY numberOfDaysForSearchingLabel "기념일 확인 일 수">
+<!ENTITY numberOfDaysForSearchingLabel "기념일 확인 일 수:">
 <!ENTITY numberOfDaysForSearchingAccesskey "N">
 <!ENTITY showPopupOnStartupLabel "시작시 팝업 창 표시">
 <!ENTITY showPopupOnStartupAccesskey "S">
 <!ENTITY showPeriodicPopupLabel "일일 팝업 표시">
 <!ENTITY showPeriodicPopupAccesskey "d">
-<!ENTITY periodicPopupTimeLabel "시간 표시 (시간:분)">
+<!ENTITY periodicPopupTimeLabel "시간 표시 (시간:분):">
 <!ENTITY periodicPopupTimeAccesskey "i">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "기념일 목록이 비어 있으면 팝업 창 표시">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "h">
 <!ENTITY remindViaLightningGroupboxLabel "썬더버드 번개 달력을 통해 상기시키기">
-<!ENTITY numberOfDaysForWritingLabel "기념일 작성 일수">
+<!ENTITY numberOfDaysForWritingLabel "기념일 작성 일수:">
 <!ENTITY numberOfDaysForWritingAccesskey "w">
 <!ENTITY syncWithLightningOnStartupLabel "시작시 번개와 동기화">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
-<!ENTITY calendarEntryTitleLabel "캘린더 일정 제목">
+<!ENTITY calendarEntryTitleLabel "캘린더 일정 제목:">
 <!ENTITY calendarEntryTitleTooltip "캘린더 이벤트의 템플릿 제목. &#37;S라는 두 개의 플레이스홀더를 포함해야하며 이름과 나이로 각각 바꿉니다. 필드가 비어 있으면 표준 메시지가 사용됩니다.">
 <!ENTITY calendarEntryTitleAccesskey "T">
 <!ENTITY resetCalendarEntryTitleButtonLabel "초기 설정">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
-<!ENTITY calendarEntryTimeLabel "일정 이벤트 시간 (시간:분)">
+<!ENTITY calendarEntryTimeLabel "일정 이벤트 시간 (시간:분):">
 <!ENTITY calendarEntryTimeAccesskey "m">
 <!ENTITY calendarEntryWholeDayLabel "하루 종일 일정 이벤트">
 <!ENTITY calendarEntryWholeDayAccesskey "y">
-<!ENTITY calendarEntryAlarmLabel "캘린더 이벤트의 시간 수를 나타내는 알람 (예: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "캘린더 이벤트의 시간 수를 나타내는 알람 (예: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "번개 알람이 몇 시간 전에 상기시켜야 하는지 입력하십시오. 필드가 비어 있으면 경보가 발생하지 않습니다. 여러 개의 알람을 원할 경우 쉼표로 구분 된 목록에 알람을 입력하십시오.">
 <!ENTITY calendarEntryAlarmAccesskey "n">
-<!ENTITY calendarEntryCategoriesLabel "캘린더 일정 카테고리">
+<!ENTITY calendarEntryCategoriesLabel "캘린더 일정 카테고리:">
 <!ENTITY calendarEntryCategoriesTooltip "하나 이상의 카테고리 (쉼표로 구분). 필드가 비어 있으면 카테고리도 없습니다.">
 <!ENTITY calendarEntryCategoriesAccesskey "g">

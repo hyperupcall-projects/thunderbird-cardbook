@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Δημιουργήστε ένα νέο βιβλίο διευθύνσεων (Αρχείο)">
 <!ENTITY localPage.openDirectory.label "Ανοίξτε ένα υπάρχον βιβλίο διευθύνσεων (Κατάλογο)">
 <!ENTITY localPage.openFile.label "Ανοίξτε ένα υπάρχον βιβλίο διευθύνσεων (Αρχείο)">
-<!ENTITY localPage.uri.label "Κατάλογο ή αρχείο">
+<!ENTITY localPage.uri.groupbox "Τοποθεσία">
+<!ENTITY localPage.uri.label "Κατάλογο ή αρχείο:">
 <!ENTITY localPage.uri.description "Χρησιμοποιώντας το πρόγραμμα περιήγησης, επιλέξτε τη θέση για το νέο τοπικό βιβλίο διευθύνσεών σας. Εάν δημιουργείτε ένα νέο αρχείο, καθορίστε την .vcf ως επέκταση αρχείου.">
 <!ENTITY localPage.uributton.label "Εξερεύνηση">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Σύνδεση">
 <!ENTITY remotePage.url.description "Για τύπο CardDAV, πληκτρολογήστε τη διεύθυνση URL του απομακρυσμένου βιβλίου διευθύνσεών σας. Μπορεί να προσπαθήσετε να χρησιμοποιήσετε ένα μερικό παγκόσμιο εντοπισμό πόρων (URL) (παράδειγμα: http(s)://carddav.παράδειγμα.org.gr). Για ένα βιβλίο διευθύνσεων Google, δεν καθορίζετε αυτό το πεδίο.">
-<!ENTITY remotePage.url.label "Παγκόσμιο εντοπισμό πόρων">
+<!ENTITY remotePage.url.label "Παγκόσμιο εντοπισμό πόρων:">
 <!ENTITY remotePage.credentials.description "Καταχωρίστε τα διαπιστευτήρια για την πρόσβαση στο βιβλίο διευθύνσεών σας. Για ένα βιβλίο διευθύνσεων Google, το όνομα χρήστη πρέπει να είναι το ηλεκτρονικό ταχυδρομείο σας Google.">
-<!ENTITY remotePage.user.label "Όνομα χρήστη">
-<!ENTITY remotePage.password.label "Κωδικός πρόσβασης">
+<!ENTITY remotePage.user.label "Όνομα χρήστη:">
+<!ENTITY remotePage.password.label "Κωδικός πρόσβασης:">
 <!ENTITY remotePage.passwordShow.label "Προβολή">
 <!ENTITY remotePage.validatebutton.label "Επικυρώνω">
 

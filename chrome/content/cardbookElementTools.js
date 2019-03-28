@@ -44,11 +44,13 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				aBox.appendChild(aLabel);
 				aLabel.setAttribute('id', category + 'Label');
 				aLabel.setAttribute('value', category);
-				aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
+				if (category in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
+					aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
+				}
 				aLabel.setAttribute('type', 'category_' + cardbookUtils.formatCategoryForCss(category));
-				var aSpacer = document.createElement('spacer');
-				aBox.appendChild(aSpacer);
-				aSpacer.setAttribute('flex', '1');
+				// test var aSpacer = document.createElement('spacer');
+				// test aBox.appendChild(aSpacer);
+				// test aSpacer.setAttribute('flex', '1');
 			}
 		},
 

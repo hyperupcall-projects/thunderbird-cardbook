@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "新しいアドレス帳を作成する（ファイル）">
 <!ENTITY localPage.openDirectory.label "既存のアドレス帳を開く（ディレクトリ）">
 <!ENTITY localPage.openFile.label "既存のアドレス帳を開く（ファイル）">
-<!ENTITY localPage.uri.label "ディレクトリまたはファイル">
+<!ENTITY localPage.uri.groupbox "アドレス">
+<!ENTITY localPage.uri.label "ディレクトリまたはファイル：">
 <!ENTITY localPage.uri.description "ブラウザを使用して、新しいローカルアドレス帳の場所を選択します。新しいファイルを作成する場合は、ファイル拡張子として.vcfを指定します。">
 <!ENTITY localPage.uributton.label "参照">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "接続">
 <!ENTITY remotePage.url.description "CardDAV形式の場合は、リモートアドレス帳のURLを入力します（例：http(s)://carddav.example.org）。Googleアドレス帳の場合は、この欄を指定しないでください。">
-<!ENTITY remotePage.url.label "URL">
+<!ENTITY remotePage.url.label "URL：">
 <!ENTITY remotePage.credentials.description "アドレス帳にアクセスするための認証情報を入力します。Googleアドレス帳の場合、ユーザー名はGoogleのメールアドレスにする必要があります。">
-<!ENTITY remotePage.user.label "ユーザー名">
-<!ENTITY remotePage.password.label "パスワード">
+<!ENTITY remotePage.user.label "ユーザー名：">
+<!ENTITY remotePage.password.label "パスワード：">
 <!ENTITY remotePage.passwordShow.label "表示">
 <!ENTITY remotePage.validatebutton.label "検証">
 

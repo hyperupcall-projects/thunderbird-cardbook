@@ -64,10 +64,10 @@
 <!ENTITY debugModeLabel "Debug modus">
 <!ENTITY debugModeAccesskey "D">
 <!ENTITY debugModeTooltip "Debug modus inschakelen voor uitgebreide logging.">
-<!ENTITY statusInformationLineNumberLabel "Aantal regels in log-bestand">
+<!ENTITY statusInformationLineNumberLabel "Aantal regels in log-bestand:">
 <!ENTITY statusInformationLineNumberAccesskey "r">
 
-<!ENTITY tabsEditingGroupboxLabel "Toon tabbladen">
+<!ENTITY tabsEditingGroupboxLabel "Toon tabbladen:">
 <!ENTITY noteTabLabel "Notities">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Lijst">
@@ -92,7 +92,7 @@
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "Buiten Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Naam tonen als">
+<!ENTITY showNameAsLabel "Naam tonen als:">
 <!ENTITY showNameAsLFLabel "Achternaam Roepnaam">
 <!ENTITY showNameAsLFAccesskey "A">
 <!ENTITY showNameAsLFCommaLabel "Achternaam, Roepnaam">
@@ -101,8 +101,9 @@
 <!ENTITY showNameAsFLAccesskey "R">
 <!ENTITY showNameAsDSPLabel "Getoonde naam">
 <!ENTITY showNameAsDSPAccesskey "G">
+<!ENTITY adrFormulaCaption "Adres">
 <!ENTITY adrLabelExplanation "Het is mogelijk om in te stellen hoe CardBook de adressen formatteert. De formule bestaat uit blokken, omsloten door haakjes, „()”. In die blokken zitten twee delen, gescheiden door een verticaal streepje, „|”. Het eerste deel is van toepassing als het betreffende deel {{1}} ingevuld is, het tweede deel als het niet ingevuld is.">
-<!ENTITY adrFormulaLabel "Adresformaat samenstellen">
+<!ENTITY adrFormulaLabel "Adresformaat samenstellen:">
 <!ENTITY adrFormulaAccesskey "F">
 <!ENTITY resetAdrFormulaLabel "Herstellen naar standaardwaarde">
 <!ENTITY resetAdrFormulaAccesskey "H">
@@ -166,11 +167,11 @@
 <!ENTITY deleteIMPPAccesskey "V">
 <!ENTITY URLPhoneGroupboxLabel "URL voor telefoneren">
 <!ENTITY URLPhoneGroupboxWarn "Dit gedeelte is van toepassing op het internet-telefoneren. De URL moet $1 bevatten, om te refereren aan het telefoonnummer.">
-<!ENTITY URLPhoneURLLabel "URL">
+<!ENTITY URLPhoneURLLabel "URL:">
 <!ENTITY URLPhoneURLAccesskey "U">
-<!ENTITY URLPhoneUserLabel "Gebruikersnaam">
+<!ENTITY URLPhoneUserLabel "Gebruikersnaam:">
 <!ENTITY URLPhoneUserAccesskey "G">
-<!ENTITY URLPhonePasswordLabel "Wachtwoord">
+<!ENTITY URLPhonePasswordLabel "Wachtwoord:">
 <!ENTITY URLPhonePasswordAccesskey "W">
 <!ENTITY URLPhonePasswordShowLabel "Toon">
 <!ENTITY URLPhonePasswordShowAccesskey "o">
@@ -201,9 +202,9 @@
 
 <!ENTITY listPanelLabel "Als de server geen categorieën ondersteunt (zoals Google, Apple, Zimbra, etc…), dan zijn lijsten een goede manier om emails aan groepen contactpersonen te versturen. (In geval van vCard 3.0 werkt dit alleen met eigen rubrieken.)">
 <!ENTITY listGroupboxLabel "Eigen rubrieken voor lijsten">
-<!ENTITY kindCustomLabel "Soort">
+<!ENTITY kindCustomLabel "Soort:">
 <!ENTITY kindCustomAccesskey "S">
-<!ENTITY memberCustomLabel "Lid">
+<!ENTITY memberCustomLabel "Lid:">
 <!ENTITY memberCustomAccesskey "L">
 <!ENTITY resetListLabel "Herstellen naar standaardwaarde">
 <!ENTITY resetListAccesskey "H">
@@ -212,7 +213,7 @@
 <!ENTITY syncWarn "Synchroniseren werkt de wijzigingen in CardBook bij naar de server en de wijzigingen op de server naar CardBook.">
 <!ENTITY initialSyncLabel "Automatische synchronisatie bij iedere start van Thunderbird">
 <!ENTITY initialSyncAccesskey "A">
-<!ENTITY initialSyncDelayLabel "Wachttijd voor eerste communicatie met server (in seconden)">
+<!ENTITY initialSyncDelayLabel "Wachttijd voor eerste communicatie met server (in seconden):">
 <!ENTITY initialSyncDelayAccesskey "W">
 <!ENTITY solveConflictsLabel "Als een contactpersoon zowel op de server als lokaal gewijzigd is:">
 <!ENTITY solveConflictsLocalLabel "Prevaleer de lokale wijziging">
@@ -221,12 +222,12 @@
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "Vraag mij">
 <!ENTITY solveConflictsUserAccesskey "V">
-<!ENTITY maxModifsPushedLabel "Maximaal aantal wijzigingen per synchronisatie">
+<!ENTITY maxModifsPushedLabel "Maximaal aantal wijzigingen per synchronisatie:">
 <!ENTITY maxModifsPushedAccesskey "M">
 <!ENTITY requestsGroupboxLabel "Verzoeken">
-<!ENTITY requestsTimeoutLabel "Timeout (in seconden)">
+<!ENTITY requestsTimeoutLabel "Timeout (in seconden):">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "Bij het ophalen van gegevens, groeperen op">
+<!ENTITY multigetLabel "Bij het ophalen van gegevens, groeperen op:">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "Automatische adresboeken-controle op server">
 <!ENTITY discoveryWarn "Bij elke synchronisatie wordt op onderstaande URL's gecontroleerd op nieuwe of verwijderde adresboeken.">
@@ -263,33 +264,33 @@
 
 <!ENTITY remindersTabLabel "Verjaardagsherinneringen">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Verjaardagsherinneringen via popup-scherm">
-<!ENTITY numberOfDaysForSearchingLabel "Aantal dagen vooruit kijken bij het zoeken naar verjaardagen">
+<!ENTITY numberOfDaysForSearchingLabel "Aantal dagen vooruit kijken bij het zoeken naar verjaardagen:">
 <!ENTITY numberOfDaysForSearchingAccesskey "A">
 <!ENTITY showPopupOnStartupLabel "Toon popup-scherm bij opstarten">
 <!ENTITY showPopupOnStartupAccesskey "T">
 <!ENTITY showPeriodicPopupLabel "Toon dagelijks popup-scherm">
 <!ENTITY showPeriodicPopupAccesskey "d">
-<!ENTITY periodicPopupTimeLabel "Toon de tijd (hh:mm)">
+<!ENTITY periodicPopupTimeLabel "Toon de tijd (hh:mm):">
 <!ENTITY periodicPopupTimeAccesskey "o">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "Toon popup-scherm als verjaardagenlijst leeg is">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "l">
 <!ENTITY remindViaLightningGroupboxLabel "Verjaardagsherinneringen via de kalender van Thunderbird's add on Lightning">
-<!ENTITY numberOfDaysForWritingLabel "Aantal dagen voor het vastleggen van verjaardagen">
+<!ENTITY numberOfDaysForWritingLabel "Aantal dagen voor het vastleggen van verjaardagen:">
 <!ENTITY numberOfDaysForWritingAccesskey "n">
 <!ENTITY syncWithLightningOnStartupLabel "Synchroniseren met Lightning bij opstarten">
 <!ENTITY syncWithLightningOnStartupAccesskey "S">
-<!ENTITY calendarEntryTitleLabel "Titel voor herinnering in agenda">
+<!ENTITY calendarEntryTitleLabel "Titel voor herinnering in agenda:">
 <!ENTITY calendarEntryTitleTooltip "Standaard-titel voor herinnering. Deze moet twee onderdelen &#37;S bevatten, voor naam en leeftijd. Indien leeg, dan wordt een standaardherinnering gebruikt.">
 <!ENTITY calendarEntryTitleAccesskey "v">
 <!ENTITY resetCalendarEntryTitleButtonLabel "Herstellen naar standaardwaarde">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "H">
-<!ENTITY calendarEntryTimeLabel "Tijd voor herinnering (hh:mm)">
+<!ENTITY calendarEntryTimeLabel "Tijd voor herinnering (hh:mm):">
 <!ENTITY calendarEntryTimeAccesskey "i">
 <!ENTITY calendarEntryWholeDayLabel "Herinnering voor de hele dag">
 <!ENTITY calendarEntryWholeDayAccesskey "h">
-<!ENTITY calendarEntryAlarmLabel "Herinnering(en) tot x uren voor gebeurtenis (Voorbeeld: 4,+1)">
+<!ENTITY calendarEntryAlarmLabel "Herinnering(en) tot x uren voor gebeurtenis (Voorbeeld: 4,+1):">
 <!ENTITY calendarEntryAlarmTooltip "Stel het aantal uren in vóór de verjaardag waarop Lightning een herinnering moet geven. Indien leeg, dan wordt er geen herinnering gegeven. Als er meerdere alarmeringen gewenst zijn, dan kunnen ze worden gescheiden door komma's.">
 <!ENTITY calendarEntryAlarmAccesskey "H">
-<!ENTITY calendarEntryCategoriesLabel "Categorie(ën) voor herinnering">
+<!ENTITY calendarEntryCategoriesLabel "Categorie(ën) voor herinnering:">
 <!ENTITY calendarEntryCategoriesTooltip "Eén of meer categorieën, gescheiden door komma's. Indien leeg, dan is er geen categorie.">
 <!ENTITY calendarEntryCategoriesAccesskey "C">

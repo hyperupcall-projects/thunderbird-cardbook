@@ -20,7 +20,8 @@
 <!ENTITY localPage.createFile.label "Creează o agendă nouă (fişier)">
 <!ENTITY localPage.openDirectory.label "Deschide o agendă existentă (director)">
 <!ENTITY localPage.openFile.label "Deschide o agendă existentă (fişier)">
-<!ENTITY localPage.uri.label "Director sau fișier">
+<!ENTITY localPage.uri.groupbox "Locație">
+<!ENTITY localPage.uri.label "Director sau fișier:">
 <!ENTITY localPage.uri.description "Alege locația pentru noua agendă locală. Dacă creezi un fișier nou, specifică .vcf ca extensie de fișier.">
 <!ENTITY localPage.uributton.label "Răsfoiește">
 
@@ -33,10 +34,10 @@
 <!ENTITY remotePage.yahoo.label "Yahoo!">
 <!ENTITY remotePage.connection.label "Conexiune">
 <!ENTITY remotePage.url.description "Pentru agenda de tip CardDAV, introdu adresa URL a agendei la distanță. Poți încerca să utilizezi o adresă URL parțială (de exemplu : http(s)://carddav.exemplu.org). Pentru o agendă Google, nu introduce acest câmp.">
-<!ENTITY remotePage.url.label "Adresa URL">
+<!ENTITY remotePage.url.label "Adresa URL:">
 <!ENTITY remotePage.credentials.description "Introdu acreditările pentru accesarea agendei tale. Pentru o agendă Google, numele de utilizator ar trebui să fie adresa de email Google.">
-<!ENTITY remotePage.user.label "Utilizator">
-<!ENTITY remotePage.password.label "Parolă">
+<!ENTITY remotePage.user.label "Utilizator:">
+<!ENTITY remotePage.password.label "Parolă:">
 <!ENTITY remotePage.passwordShow.label "Arată">
 <!ENTITY remotePage.validatebutton.label "Validează">
 
