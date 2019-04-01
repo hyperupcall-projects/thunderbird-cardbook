@@ -205,7 +205,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			aEvent.preventDefault();
 
 			let itemList = myMenupopup.querySelectorAll("menuitem.cardbook-item");
-			let items = Array.from(itemList, item => item.getAttribute("value"));
+			let items = Array.from(itemList, item => item.getAttribute("label"));
 			
 			let newIndex = items.indexOf(itemValue);
 			if (newIndex > -1) {

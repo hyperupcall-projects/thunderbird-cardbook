@@ -32,7 +32,6 @@ if ("undefined" == typeof(cardbookElementTools)) {
 		},
 
 		addCategoriesRow: function (aCategories) {
-			var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
 			var aParent = document.getElementById('categories' + panesView + 'Row');
 
@@ -44,9 +43,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				aBox.appendChild(aLabel);
 				aLabel.setAttribute('id', category + 'Label');
 				aLabel.setAttribute('value', category);
-				if (category in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
-					aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
-				}
+				aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
 				aLabel.setAttribute('type', 'category_' + cardbookUtils.formatCategoryForCss(category));
 			}
 		},
@@ -633,7 +630,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aMenupopup.appendChild(aMenuseparator);
 			
 			var sourceList = cardbookTypes.getTypesFromDirPrefId(aType, myDirPrefId);
-			var checkedCode = cardbookTypes.whichCodeTypeShouldBeChecked(aType, myDirPrefId, aCheckedArray);
+			var checkedCode = cardbookTypes.whichCodeTypeShouldBeChecked(aType, myDirPrefId, aCheckedArray, sourceList);
 			if (checkedCode.isAPg && !checkedCode.isAlreadyThere) {
 				sourceList.push([checkedCode.result, checkedCode.result]);
 				sourceList = cardbookUtils.sortMultipleArrayByString(sourceList,0,1);

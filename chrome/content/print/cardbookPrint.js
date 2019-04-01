@@ -265,6 +265,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 				cardbookPrint.closeTag("table", true);
 				cardbookPrint.closeTag("div", true);
 			}
+
 			return cardbookPrint.result;
 		}
 	};

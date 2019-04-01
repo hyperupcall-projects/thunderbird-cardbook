@@ -47,7 +47,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			return myPgNumber;
 		},
 
-		whichCodeTypeShouldBeChecked: function (aType, aDirPrefId, aSourceArray) {
+		whichCodeTypeShouldBeChecked: function (aType, aDirPrefId, aSourceArray, aSourceList) {
 			if (aSourceArray.length == 0) {
 				return {result: "", isAPg: false, isAlreadyThere: false};
 			} else {
@@ -77,7 +77,15 @@ if ("undefined" == typeof(cardbookTypes)) {
 						}
 					}
 				}
-				return {result: aSourceArray[0], isAPg: true, isAlreadyThere: true};
+				// the strange string may already be in the basic translated strings
+				for (var i = 0; i < aSourceList.length; i++) {
+					for (var j = 0; j < aSourceArray.length; j++) {
+						if (aSourceArray[j].toUpperCase() == aSourceList[i][0].toUpperCase()) {
+							return {result: aSourceList[i][1], isAPg: false};
+						}
+					}
+				}
+				return {result: aSourceArray[0], isAPg: true, isAlreadyThere: false};
 			}
 		},
 
