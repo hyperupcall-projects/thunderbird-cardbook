@@ -14,7 +14,7 @@
 * Unlimited number of custom fields
 * Show address on map
 * Unlimited categories, email addresses, phone numbers, addresses, chat programs, URLs, calendar events per contact
-* Supports coloured categories
+* Supports colored categories
 * Phone number validation
 * Call phone numbers using softphone, like [TBDialOut](https://addons.thunderbird.net/addon/tbdialout/)
 * Connect directly to softphone ([Jami](https://jami.net/), [Linphone](https://www.linphone.org/)) to make phone calls using [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
