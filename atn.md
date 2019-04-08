@@ -56,7 +56,7 @@ zh-CN: 一个新的基于CardDAV和vCard标准的Thunderbird通讯录。<br>
 
 ### 3. Image Captions
 
-#### a) https://addons.thunderbird.net/user-media/previews/full/205/205504.png?modified=1542792537<br>
+#### a) https://addons.thunderbird.net/user-media/previews/full/205/205504.png?modified=1554277935<br>
 https://transvision.mozfr.org/?recherche=Classic+View&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 cs: Klasický pohled<br>
 da: Klassisk udseende<br>
@@ -73,6 +73,7 @@ ja: クラシック表示<br>
 ko: 기본 보기<br>
 lt: Numatytasis<br>
 nl: Klassiek beeld<br>
+pl: <br>
 pt-BR: Clássico<br>
 pt-PT: Clássico<br>
 ro: Vedere clasică<br>
@@ -83,7 +84,7 @@ uk: Класичне<br>
 vi: Hiển thị Cổ điển<br>
 zh-CN: 经典视图<br>
 
-#### b) https://addons.thunderbird.net/user-media/previews/full/205/205505.png?modified=1542792537<br>
+#### b) https://addons.thunderbird.net/user-media/previews/full/205/205505.png?modified=1554277935<br>
 https://transvision.mozfr.org/?recherche=Vertical+View&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 cs: Svislý pohled<br>
 da: Lodret udseende<br>
@@ -111,7 +112,7 @@ uk: Вертикальне<br>
 vi: Hiển thị Dọc<br>
 zh-CN: 直视图<br>
 
-#### c) https://addons.thunderbird.net/user-media/previews/full/205/205506.png?modified=1542792537<br>
+#### c) https://addons.thunderbird.net/user-media/previews/full/205/205635.png?modified=1554277935
 https://transvision.mozfr.org/?recherche=autocompletion&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 https://transvision.mozfr.org/?recherche=and&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings&entire_string=entire_string<br>
 https://transvision.mozfr.org/?recherche=Contacts+Sidebar&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
@@ -141,7 +142,7 @@ uk: Автозавершення адреси та Панель контакті
 vi: Tự động điền Địa chỉ và Thanh Lề Danh Bạ<br>
 zh-CN: 地址自动完成 并且 联系人侧栏<br>
 
-#### d) https://addons.thunderbird.net/user-media/previews/full/205/205507.png?modified=1542792537
+#### d) https://addons.thunderbird.net/user-media/previews/full/205/205636.png?modified=1554277935
 https://transvision.mozfr.org/?recherche=Address+Autocompletion&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 cs: <br>
 da: <br>
@@ -169,7 +170,7 @@ uk: <br>
 vi: <br>
 zh-CN: <br>
 
-#### e) https://addons.thunderbird.net/user-media/previews/full/205/205508.png?modified=1542792537
+#### e) https://addons.thunderbird.net/user-media/previews/full/205/205508.png?modified=1554277935
 cs: <br>
 da: <br>
 de: <br>
@@ -196,7 +197,7 @@ uk: <br>
 vi: <br>
 zh-CN: <br>
 
-#### f) https://addons.thunderbird.net/user-media/previews/full/205/205509.png?modified=1542792537
+#### f) https://addons.thunderbird.net/user-media/previews/full/205/205509.png?modified=1554277935
 cs: <br>
 da: <br>
 de: <br>
@@ -223,7 +224,7 @@ uk: <br>
 vi: <br>
 zh-CN: <br>
 
-#### g) https://addons.thunderbird.net/user-media/previews/full/205/205510.png?modified=1542792537
+#### g) https://addons.thunderbird.net/user-media/previews/full/205/205637.png?modified=1554277935
 https://transvision.mozfr.org/?recherche=Message+Header&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 cs: <br>
 da: <br>
@@ -251,7 +252,7 @@ uk: <br>
 vi: <br>
 zh-CN: <br>
 
-#### h) https://addons.thunderbird.net/user-media/previews/full/205/205511.png?modified=1542792537
+#### h) https://addons.thunderbird.net/user-media/previews/full/205/205511.png?modified=1554277935
 https://transvision.mozfr.org/?recherche=Filters&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings&entire_string=entire_string<br>
 cs: Filtry<br>
 da: Filtre<br>
@@ -279,7 +280,7 @@ uk: Фільтри<br>
 vi: Bộ lọc<br>
 zh-CN: 过滤器<br>
 
-#### i) https://addons.thunderbird.net/user-media/previews/full/205/205512.png?modified=1542792537
+#### i) https://addons.thunderbird.net/user-media/previews/full/205/205512.png?modified=1554277935
 https://transvision.mozfr.org/?recherche=Anniversary&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 https://transvision.mozfr.org/?recherche=Default+Reminder&repo=gecko_strings&sourcelocale=en-US&locale=hu&search_type=strings<br>
 cs: <br>
@@ -308,7 +309,7 @@ uk: <br>
 vi: <br>
 zh-CN: <br>
 
-#### j) https://addons.thunderbird.net/user-media/previews/full/205/205513.png?modified=1542792537
+#### j) https://addons.thunderbird.net/user-media/previews/full/205/205513.png?modified=1554277935
 cs: <br>
 da: <br>
 de: <br>
@@ -335,7 +336,7 @@ uk: <br>
 vi: <br>
 zh-CN: <br>
 
-#### k) https://addons.thunderbird.net/user-media/previews/full/205/205514.png?modified=1542792537
+#### k) https://addons.thunderbird.net/user-media/previews/full/205/205514.png?modified=1554277935
 cs: <br>
 da: <br>
 de: <br>
@@ -362,7 +363,7 @@ uk: <br>
 vi: <br>
 zh-CN: <br>
 
-#### l) https://addons.thunderbird.net/user-media/previews/full/205/205515.png?modified=1542792537
+#### l) https://addons.thunderbird.net/user-media/previews/full/205/205515.png?modified=1554277935
 cs: <br>
 da: <br>
 de: <br>
