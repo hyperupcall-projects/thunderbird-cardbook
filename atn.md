@@ -124,7 +124,7 @@ en-US: **Address Autocompletion and Contacts Sidebar**<br>
 es-ES: Autocompletado de direcciones y Panel lateral de contactos<br>
 fr: Suggestion des emails et barre de contacts latérale<br>
 hr: Automatsko dovršavanje adrese i Bočna traka kontakata<br>
-hu: Automatikus címkiegészítés és Kapcsolatok oldalsáv<br>
+hu: Önműködő címkiegészítés és Kapcsolatok oldalsáv<br>
 id: Otomatis Melengkapi Alamat dan Bilah Samping Daftar Kenalan<br>
 it: Completamento automatico indirizzi e Barra contatti<br>
 ja: アドレスの自動補完 と アドレスサイドバー<br>
@@ -152,7 +152,7 @@ en-US: **Address Autocompletion in Lightning**<br>
 es-ES: <br>
 fr: Suggestion des contacts pour Lightning<br>
 hr: <br>
-hu: Automatikus címkiegészítés Lightningban<br>
+hu: Önműködő címkiegészítés Lightningban<br>
 id: <br>
 it: <br>
 ja: <br>
@@ -391,28 +391,215 @@ vi: <br>
 zh-CN: <br>
 
 ### 4. About this Add-on
-cs: <br>
-da: <br>
-de: <br>
-el: <br>
-en-US: <br>
-es-ES: <br>
-fr: <br>
-hr: <br>
-hu: <br>
-id: <br>
-it: <br>
-ja: <br>
-ko: <br>
-lt: <br>
-nl: <br>
-pl: <br>
-pt-BR: <br>
-pt-PT: <br>
-ro: <br>
-ru: <br>
-sl: <br>
-sv-SE: <br>
-uk: <br>
-vi: <br>
-zh-CN: <br>
+#### cs:
+Tento doplněk vám umožní spravovat všechny vaše kontakty pomocí standardu vCard.
+
+Pokud si přejete zobrazit protokol změn, naleznete ho na této adrese:<br>
+https://addons.thunderbird.net/cs/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Nahlásit problém: support@cardbook.icu
+#### da:
+Denne tilføjelse tillader dig at håndtere alle dine kontakter under vCard-standarden.
+
+Versionshistorik: https://addons.thunderbird.net/da/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Rapportér et problem: support@cardbook.icu
+#### de:
+Dieses Plugin ermöglicht es ihre Kontakte nach dem VCARD Standard zu verwalten.
+
+Changelog unter dieser URL: https://addons.thunderbird.net/de/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Problem melden: support@cardbook.icu
+#### el:
+Αυτό το πρόσθετο σάς επιτρέπει να διαχειρίζεστε όλες τις επαφές σας σύμφωνα με το πρότυπο εικονική κάρτα (vCard).
+
+Ιστορικό εκδόσεων: https://addons.thunderbird.net/el/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Αναφορά προβλήματος: support@cardbook.icu
+#### en-US:
+<b>This add-on allows you to manage all your contacts under the vCard standard.</b>
+
+<b>Version History: https://addons.thunderbird.net/en-US/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/</b>
+
+<b>Report a problem: support@cardbook.icu</b>
+#### es-ES:
+Esta extensión te permite manejar todos tus contactos usando el estándar vCard.
+
+Historial de versiones: https://addons.thunderbird.net/es-ES/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Informar de un problema: support@cardbook.icu
+#### fr:
+Ce plugin vous permet de gérer tous vos contacts avec le standard vCard.
+
+Pour voir le journal des modifications, veuillez consulter cette URL : https://addons.thunderbird.net/fr/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab : CardBook<br>
+Forum : https://cardbook.icu/forum/
+
+Signaler un problème : support@cardbook.icu
+#### hr: <br>
+#### hu:
+A Névjegyzék (CardBook) kiegészítő kezelheti az összes névjegyeket, a vCard szabvány alatt.
+
+Verziótörténete : https://addons.thunderbird.net/hu/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Fórum: https://cardbook.icu/forum/
+
+Probléma bejelentése: support@cardbook.icu
+#### id:
+Ekstensi ini memungkinkan Anda mengatur semua kontak Anda berdasarkan standar vKartu.
+
+Informasi Versi: https://addons.thunderbird.net/id/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Laporkan masalah: support@cardbook.icu
+#### it:
+Questo componente permette di gestire tutti i tuoi contatti con lo
+standard VCARD.
+
+Clicca su questo link per visualizzare il registro delle modifiche:<br>
+https://addons.thunderbird.net/it/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Segnala un problema: support@cardbook.icu
+#### ja:
+このアドオンでは、仮想カード「vCard」標準のすべての連絡先を管理できます。
+
+バージョン情報: https://addons.thunderbird.net/ja/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+問題を報告: support@cardbook.icu
+#### ko:
+이 부가 기능을 사용하면 가상 카드(vCard) 표준에 따라 모든 연락처를 관리 할 수 있습니다.
+
+버전 정보: https://addons.thunderbird.net/ko/thunderbird/addon/cardbook/versions<br>
+Twitter: @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+오류 보고: support@cardbook.icu
+#### lt: <br>
+#### nl:
+Deze plugin beheert uw contactpersonen, door gebruik te maken van de internationale vCard-standaard.
+
+Voor een overzicht van de versies en wijzigingen, klik op deze URL: https://addons.thunderbird.net/nl/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Een probleem rapporteren: support@cardbook.icu
+#### pl:
+Ten dodatek pozwala zarządzać kontaktami w standardzie vCard.
+
+Historia wersji: https://addons.thunderbird.net/pl/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Zgłoś problem: support@cardbook.icu
+#### pt-BR:
+Esse add-on permitirá organizar todos os seus contatos no padrão vCard.
+
+Histórico de versões: https://addons.thunderbird.net/pt-BR/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Reportar um problema: support@cardbook.icu
+#### pt-PT:
+Esta extensão permite gerir todos os contactos através do standard VCARD.
+
+Para verificar as diferenças de versões, consulte este URL: https://addons.thunderbird.net/pt-PT/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Fórum: https://cardbook.icu/forum/
+
+Reportar um problema: support@cardbook.icu
+#### ro:
+Acest supliment vă permite să gestionați toate contactele vCard.
+
+Informații privind versiunea: https://addons.thunderbird.net/ro/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Raportează o problemă: support@cardbook.icu
+#### ru:
+Это дополнение служит для управления контактами в соответствии со
+стандартом vCard.
+
+История версий: https://addons.thunderbird.net/ru/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Форум: https://cardbook.icu/forum/
+
+Сообщить о проблеме: support@cardbook.icu
+#### sl:
+Dodatek omogoča upravljanje stikov v standardu vCard.
+
+Zgodovina različic: https://addons.thunderbird.net/sl/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Prijavi težavo: support@cardbook.icu
+#### sv-SE:
+Med denna tillägg kan du hantera alla dina kontakter enligt vCard-standarden.
+
+Versionsinformation: https://addons.thunderbird.net/sv-SE/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Rapportera ett problem: support@cardbook.icu
+#### uk:
+Цей надбудову дозволяє керувати всіма вашими контактами під стандартом vCard.
+
+Історія версій: https://addons.thunderbird.net/uk/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Звіт про проблему: support@cardbook.icu
+#### vi:
+Tiện ích này cho phép bạn quản lý tất cả các địa chỉ liên lạc theo tiêu chuẩn Thẻ Ảo (vCard).
+
+Thông tin về Phiên bản: https://addons.thunderbird.net/vi/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+Báo cáo một lỗi: support@cardbook.icu
+#### zh-CN:此附件组件允许你管理你vCard标准下的全部联系人
+
+版本历史: https://addons.thunderbird.net/zh-CN/thunderbird/addon/cardbook/versions<br>
+Twitter : @CardBookAddon<br>
+GitLab: CardBook<br>
+Forum: https://cardbook.icu/forum/
+
+反馈故障: support@cardbook.icu
