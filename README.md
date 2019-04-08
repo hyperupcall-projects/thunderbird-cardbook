@@ -12,18 +12,19 @@
 * Supports [vCard 3.0](https://en.wikipedia.org/wiki/VCard#vCard_3.0) and [vCard 4.0](https://en.wikipedia.org/wiki/VCard#vCard_4.0) (default)
 * **Customizable** data fields
 * Unlimited number of custom fields
-* Address panel
 * Show address on map
+* Unlimited categories, email addresses, phone numbers, addresses, chat programs, URLs, calendar events per contact
+* Supports coloured categories
 * Phone number validation
-* Unlimited phone, addresses, etc per contact
 * Call phone numbers using softphone, like [TBDialOut](https://addons.thunderbird.net/addon/tbdialout/)
+* Connect directly to softphone ([Jami](https://jami.net/), [Linphone](https://www.linphone.org/)) to make phone calls using [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
+* Address panel
 * Connect directly to chat programs 
 (Google, 
 [Jabber](https://www.jabber.org/), 
 [Skype](https://www.skype.com/), 
 [QQ](http://www.imqq.com/)) 
 to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presence_Protocol)
-* Connect directly to softphone ([Jami](https://jami.net/), [Linphone](https://www.linphone.org/)) to make phone calls using [SIP](https://en.wikipedia.org/wiki/Session_Initiation_Protocol)
 * Local cache [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)-[CTR](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation#Counter_(CTR)) encryption support (disabled by default)
 * [Digest access authentication](https://en.wikipedia.org/wiki/Digest_access_authentication)
 * [Drag and drop](https://en.wikipedia.org/wiki/Drag_and_drop) support
