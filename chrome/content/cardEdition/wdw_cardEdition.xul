@@ -102,7 +102,7 @@
 							<vbox flex="1">
 								<groupbox id="addressbookMenulistReadOnlyGroupbox">
 									<caption id="addressbookLabel" class="header"/>
-									<textbox id="addressbookTextBox" flex="1" style="min-height:36px;" readonly="true"/>
+									<textbox id="addressbookTextBox" flex="1" style="min-height:36px;" readonly="true" class="indent"/>
 								</groupbox>
 								<groupbox id="addressbookMenulistReadWriteGroupbox" flex="1">
 									<caption id="addressbookMenulistLabel" class="header"/>
@@ -114,7 +114,7 @@
 								</groupbox>
 								<groupbox id="categoriesReadOnlyGroupbox">
 									<caption id="categoriesLabel" label="&categoriesGroupboxLabel;" class="header"/>
-									<textbox id="categoriesTextBox" flex="1" style="min-height:36px;" readonly="true"/>
+									<textbox id="categoriesTextBox" flex="1" style="min-height:36px;" readonly="true" class="indent"/>
 								</groupbox>
 								<groupbox id="categoriesReadWriteGroupbox" flex="1">
 									<caption label="&categoriesGroupboxLabel;" class="header"/>

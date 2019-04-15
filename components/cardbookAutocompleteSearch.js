@@ -386,7 +386,7 @@ cardbookAutocompleteSearch.prototype = {
 									}
 								}
 
-								var myStyle = "";
+								var myStyle = myType + "_";
 								if (this.autocompleteWithColor && this.useColor != "nothing") {
 									if (myCard.categories.length > 0) {
 										myStyle = myType + "_color_" + myDirPrefId;

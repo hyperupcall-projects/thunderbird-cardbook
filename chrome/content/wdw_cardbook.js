@@ -186,7 +186,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		displayAccountOrCat: function (aCardList) {
-			var autocompleteWithColor = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteWithColor");
 			var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 			var accountsOrCatsTreeView = {
 				get rowCount() { return aCardList.length; },
@@ -195,7 +194,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				getRowProperties: function(row) {
 					if (cardbookRepository.cardbookSearchMode === "SEARCH" || cardbookRepository.cardbookComplexSearchMode === "SEARCH") {
 						var myStyle = "";
-						if (autocompleteWithColor && useColor != "nothing") {
+						if (useColor != "nothing") {
 							if (aCardList[row].categories.length > 0) {
 								myStyle = "color_" + aCardList[row].dirPrefId;
 								for (var category in cardbookRepository.cardbookCategoryColors) {

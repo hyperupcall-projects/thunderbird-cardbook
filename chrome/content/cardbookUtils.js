@@ -1221,17 +1221,21 @@ if ("undefined" == typeof(cardbookUtils)) {
 				}
 			}
 			
-			var groupbox = document.getElementById('categoriesclassicalGroupbox');
-			if (document.getElementById('categoriesclassicalRow').childElementCount != "0") {
-				groupbox.removeAttribute('hidden');
-			} else {
-				groupbox.setAttribute('hidden', 'true');
+			if (document.getElementById('categoriesclassicalRow')) {
+				var groupbox = document.getElementById('categoriesclassicalGroupbox');
+				if (document.getElementById('categoriesclassicalRow').childElementCount != "0") {
+					groupbox.removeAttribute('hidden');
+				} else {
+					groupbox.setAttribute('hidden', 'true');
+				}
 			}
-			var groupbox = document.getElementById('categoriesmodernGroupbox');
-			if (document.getElementById('categoriesmodernRow').childElementCount != "0") {
-				groupbox.removeAttribute('hidden');
-			} else {
-				groupbox.setAttribute('hidden', 'true');
+			if (document.getElementById('categoriesmodernGroupbox')) {
+				var groupbox = document.getElementById('categoriesmodernGroupbox');
+				if (document.getElementById('categoriesmodernRow').childElementCount != "0") {
+					groupbox.removeAttribute('hidden');
+				} else {
+					groupbox.setAttribute('hidden', 'true');
+				}
 			}
 			var groupbox = document.getElementById('orgGroupbox');
 			if (document.getElementById('orgRows').childElementCount != "0") {
@@ -1700,33 +1704,16 @@ if ("undefined" == typeof(cardbookUtils)) {
 
 		addEventstoCard: function(aCard, aEventsArray, aABType, aPGNextNumber) {
 			var myEventsArray = [];
-			if (aABType == "GOOGLE" || aABType == "APPLE") {
-				for (var i = 0; i < aEventsArray.length; i++) {
-					if (aEventsArray[i][2]) {
-						myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE;TYPE=PREF:" + aEventsArray[i][0]);
-					} else {
-						myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE:" + aEventsArray[i][0]);
-					}
-					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABLABEL:" + aEventsArray[i][1]);
-					aPGNextNumber++;
+			for (var i = 0; i < aEventsArray.length; i++) {
+				if (aEventsArray[i][2]) {
+					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE;TYPE=PREF:" + aEventsArray[i][0]);
+				} else {
+					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE:" + aEventsArray[i][0]);
 				}
-				aCard.others = myEventsArray.concat(aCard.others);
-			} else {
-				var myNoteArray = aCard.note.split("\n");
-				while (myNoteArray[0] == "") {
-					myNoteArray.shift();
-				}
-				var eventInNoteEventPrefix = cardbookRepository.strBundle.GetStringFromName("eventInNoteEventPrefix");
-				for (var i = 0; i < aEventsArray.length; i++) {
-					if (aEventsArray[i][2]) {
-						myEventsArray.push(eventInNoteEventPrefix + ":" + aEventsArray[i][1] + ":" + aEventsArray[i][0] + ":PREF");
-					} else {
-						myEventsArray.push(eventInNoteEventPrefix + ":" + aEventsArray[i][1] + ":" + aEventsArray[i][0]);
-					}
-				}
-				myEventsArray.push("");
-				aCard.note = myEventsArray.concat(myNoteArray).join("\n");
+				myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABLABEL:" + aEventsArray[i][1]);
+				aPGNextNumber++;
 			}
+			aCard.others = myEventsArray.concat(aCard.others);
 		},
 
 		getCardEvents: function(aCardNoteArray, aCardOthers) {

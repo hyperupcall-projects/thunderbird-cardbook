@@ -509,6 +509,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('existingDataGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('contactMenulist').setAttribute('hidden', 'true');
 				document.getElementById('categoriesReadOnlyGroupbox').removeAttribute('hidden');
+				document.getElementById('fnTextBox').setAttribute('class', 'indent');
 				document.getElementById('listReadOnlyGroupbox').removeAttribute('hidden');
 				document.getElementById('categoriesReadWriteGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('listReadWriteGroupbox').setAttribute('hidden', 'true');
