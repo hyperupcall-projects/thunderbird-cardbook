@@ -122,6 +122,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 						}
 					} else if (j == "categories" && aColumnChoice["categories"]) {
 						var myField = cardbookRepository.allColumns[j][0];
+						var categories = cardbookUtils.sortArrayByString(aListOfCards[i][myField], 1).map(category => '<span class="print_preview_category print_preview_category_' + cardbookUtils.formatCategoryForCss(category) + '">' + category.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span>').join(' ');
 						if (aListOfCards[i][myField] != "") {
 							if (aColumnChoice.headers) {
 								cardbookPrint.openTag("tr", '', "");
@@ -139,7 +140,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 								cardbookPrint.closeTag("td", false);
 								cardbookPrint.openTag("td", '', "");
 								cardbookPrint.closeTag("td", false);
-								cardbookPrint.openTag("td", 'class="datavalue"', cardbookUtils.formatCategories(aListOfCards[i][myField]));
+								cardbookPrint.openTag("td", 'class="datavalue"', categories);
 								cardbookPrint.closeTag("td", false);
 								cardbookPrint.closeTag("tr", true);
 							} else {
@@ -154,7 +155,7 @@ if ("undefined" == typeof(cardbookPrint)) {
 								cardbookPrint.closeTag("td", false);
 								cardbookPrint.openTag("td", '', "");
 								cardbookPrint.closeTag("td", false);
-								cardbookPrint.openTag("td", 'class="datavalue"', cardbookUtils.formatCategories(aListOfCards[i][myField]));
+								cardbookPrint.openTag("td", 'class="datavalue"', categories);
 								cardbookPrint.closeTag("td", false);
 								cardbookPrint.closeTag("tr", true);
 							}

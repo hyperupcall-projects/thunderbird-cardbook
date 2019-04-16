@@ -11,6 +11,10 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 		refreshHTML: function () {
 			var iframeDoc = document.getElementById("wdw_cardbookContent").contentDocument;
 			cardbookRepository.reloadCss("chrome://cardbook/skin/cardbookDataPrint.css");
+			if (this.lastCategoriesStyleSheetUri) {
+				cardbookRepository.unregisterCss(this.lastCategoriesStyleSheetUri);
+				delete this.lastCategoriesStyleSheetUri;
+			}
 			var myHTML = cardbookPrint.buildHTML(window.arguments[0].listOfCards, document.getElementById("titleTextBox").value,
 																		{ display: document.getElementById("displayCheckBox").checked,
 																			headers: document.getElementById("displayHeadersCheckBox").checked,
@@ -34,6 +38,19 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 				iframeDoc.title = document.getElementById("titleTextBox").value;
 			} else {
 				iframeDoc.title = "CardBook";
+			}
+			if (PrintUtils.getPrintSettings().printBGColors) {
+				var styles = [];
+				for (category in cardbookRepository.cardbookCategoryColors) {
+					var categoryCleanName = cardbookUtils.formatCategoryForCss(category);
+					var color = cardbookRepository.cardbookCategoryColors[category];
+					if (!color)
+						continue;
+					var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(color);
+					styles.push(".print_preview_category_" + categoryCleanName + "{ color: " + oppositeColor + "; background-color: " + color + "}");
+				}
+				this.lastCategoriesStyleSheetUri = 'data:text/css,' + encodeURIComponent(styles.join('\n'));
+				cardbookRepository.reloadCss(this.lastCategoriesStyleSheetUri);
 			}
 			window.setTimeout(function() { PrintUtils.printPreview(); }, 500);
 		},
@@ -68,6 +85,12 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 			wdw_cardbookPrint.loadCheckboxes();
 			wdw_cardbookPrint.PrintEngineCreateGlobals();
 			wdw_cardbookPrint.InitPrintEngineWindow();
+		},
+		
+		unload: function() {
+			if (this.lastCategoriesStyleSheetUri) {
+				cardbookRepository.unregisterCss(this.lastCategoriesStyleSheetUri);
+			}
 		},
 		
 		PrintEngineCreateGlobals: function() {
