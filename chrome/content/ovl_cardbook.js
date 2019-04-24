@@ -261,6 +261,8 @@ window.addEventListener("load", function(e) {
 				document.persist(toolbar.id, "currentset");
 			}
 		}
+
+		wdw_cardbook.addAddressbook("first");
 		cardbookPreferences.setBoolPref("extensions.cardbook.firstRun", false);
 	}
 

@@ -55,7 +55,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				document.persist("cardbook-folderPane-toolbar", "currentset");
 				document.persist("cardbook-toolbar", "currentset");
 
-				wdw_cardbook.addAddressbook("first");
 				cardbookPreferences.setBoolPref("extensions.cardbook.firstOpen", false);
 				cardbookPreferences.setBoolPref("extensions.cardbook.mailPopularityTabView", false);
 				cardbookPreferences.setBoolPref("extensions.cardbook.technicalTabView", false);

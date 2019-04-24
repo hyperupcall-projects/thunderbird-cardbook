@@ -1342,7 +1342,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			cardbookUtils.setCalculatedFields(aCard);
 			return converted;
 		},
-		
+
 		cloneCard: function(sourceCard, targetCard) {
 			targetCard.dirPrefId = sourceCard.dirPrefId;
 			targetCard.cardurl = sourceCard.cardurl;

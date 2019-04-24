@@ -48,8 +48,12 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			cardbookPreferences.setBoolPref("network.cookie.same-site.enabled", false);
 			
 			if (window.arguments[0].action == "first") {
-				wdw_addressbooksAdd.loadStandardAddressBooks();
-				document.getElementById('addressbook-wizard').goTo("welcomePage");
+				if (!cardbookPreferences.getBoolPref("extensions.cardbook.exclusive")) {
+					wdw_addressbooksAdd.loadStandardAddressBooks();
+					document.getElementById('addressbook-wizard').goTo("welcomePage");
+				} else {
+					document.getElementById('addressbook-wizard').goTo("findPage");
+				}
 			} else if (window.arguments[0].action == "search") {
 				wdw_addressbooksAdd.initSearchDefinition();
 				document.getElementById('addressbook-wizard').goTo("searchPage");
@@ -794,7 +798,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			request.open('GET', wdw_addressbooksAdd.gAutoconfigURL + aDomain, true);
 			request.onreadystatechange = function() {
 				if (request.readyState == 4) {
-					// Services.console.logStringMessage(wdw_cardbooklog.getTime() + " : " + aLogLine.toSource());
 					if (request.status > 199 && request.status < 400) {
 						try {
 							let xmlParser = Components.classes["@mozilla.org/xmlextras/domparser;1"].createInstance(Components.interfaces.nsIDOMParser);
@@ -925,6 +928,18 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			if (window.arguments[0].action == "first") {
 				wdw_addressbooksAdd.setCanRewindFalse();
 			}
+
+			// possibility at first use to set carddav accounts from the preferences
+			var setupCardDAVAccounts = cardbookPreferences.getStringPref("extensions.cardbook.setupCardDAVAccounts");
+			if (setupCardDAVAccounts != "") {
+				var setupCardDAVAccountsArray = setupCardDAVAccounts.split(',');
+				for (account of setupCardDAVAccountsArray) {
+					var accountValue = account.split('::');
+					var vCardVersion = accountValue[2] ? accountValue[2] : "";
+					wdw_addressbooksAdd.createBoxesForFinds("CARDDAV", accountValue[0], "", vCardVersion, accountValue[1], "");
+				}
+			}
+
 			var sortedEmailAccounts = [];
 			var accounts = MailServices.accounts.accounts;
 			var accountsLength = (typeof accounts.Count === 'undefined') ? accounts.length : accounts.Count();

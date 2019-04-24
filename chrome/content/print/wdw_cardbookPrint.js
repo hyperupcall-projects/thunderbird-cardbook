@@ -44,8 +44,9 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 				for (category in cardbookRepository.cardbookCategoryColors) {
 					var categoryCleanName = cardbookUtils.formatCategoryForCss(category);
 					var color = cardbookRepository.cardbookCategoryColors[category];
-					if (!color)
+					if (!color) {
 						continue;
+					}
 					var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(color);
 					styles.push(".print_preview_category_" + categoryCleanName + "{ color: " + oppositeColor + "; background-color: " + color + "}");
 				}
