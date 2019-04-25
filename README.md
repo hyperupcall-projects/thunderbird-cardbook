@@ -211,7 +211,7 @@ You are welcomed to contribute to this project by:
 * creating [issues](https://gitlab.com/CardBook/CardBook/issues) about possible improvements
 * helping people who have problems or questions
 * improving the documentation
-* working on the code ([Mozilla Coding Style Guide](https://developer.mozilla.org/docs/Mozilla_Coding_Style_Guide))
+* working on the code ([Thunderbird Style Guide](https://style.thunderbird.net/), [Mozilla Coding Style Guide](https://developer.mozilla.org/docs/Mozilla_Coding_Style_Guide))
 * emailing [cardbook.thunderbird@gmail.com](mailto:cardbook.thunderbird@gmail.com) news and media article links about CardBook which can be shared [@CardBook](https://twitter.com/CardBookAddon)
 * spreading the word about this great add-on
 * improving the [CardBook Manual](https://gitlab.com/CardBook/CardBook/wikis/home)
