@@ -656,11 +656,9 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			// convertion if AB changed
 			var myTargetName = cardbookPreferences.getName(myOutCard.dirPrefId);
 			var myTargetVersion = cardbookPreferences.getVCardVersion(myOutCard.dirPrefId);
-			var mySourceDateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId);
-			var myTargetDateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId);
-			var mySourceABType = cardbookPreferences.getType(wdw_cardEdition.workingCard.dirPrefId);
-			var myTargetABType = cardbookPreferences.getType(myOutCard.dirPrefId);
-			if (cardbookUtils.convertVCard(myOutCard, myTargetName, myTargetVersion, mySourceDateFormat, myTargetDateFormat, mySourceABType, myTargetABType)) {
+			var mySourceDateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId, cardbookPreferences.getVCardVersion(wdw_cardEdition.workingCard.dirPrefId));
+			var myTargetDateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId, myTargetVersion);
+			if (cardbookUtils.convertVCard(myOutCard, myTargetName, myTargetVersion, mySourceDateFormat, myTargetDateFormat)) {
 				cardbookRepository.writePossibleCustomFields();
 			}
 			
@@ -727,7 +725,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		validateCalendarPanel: function (aValue, aType) {
-			var dateFormat = cardbookRepository.getDateFormat(document.getElementById('dirPrefIdTextBox').value);
+			var dateFormat = cardbookRepository.getDateFormat(document.getElementById('dirPrefIdTextBox').value, document.getElementById('versionTextBox').value);
 			if (wdw_cardEdition.panel === 1) {
 				var myValue = cardbookDates.convertDateToDateString(aValue, dateFormat);
 				document.getElementById('CardBookLightningPanel').hidePopup();
@@ -869,10 +867,9 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		validateDateFields: function () {
-			var dateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId);
-			var myFieldList = ['bday' , 'anniversary', 'deathdate'];
-			for (var i = 0; i < myFieldList.length; i++) {
-				var myValue = document.getElementById(myFieldList[i] + 'TextBox').value.trim();
+			var dateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId, wdw_cardEdition.workingCard.version);
+			for (var field of cardbookRepository.dateFields) {
+				var myValue = document.getElementById(field + 'TextBox').value.trim();
 				if (myValue.length > 0) {
 					var isDate = cardbookDates.convertDateStringToDate(myValue, dateFormat);
 					if (isDate == "WRONGDATE") {
@@ -1093,14 +1090,13 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		loadDateFormatLabels: function () {
-			var dateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId);
+			var dateFormat = cardbookDates.getDateFormatLabel(wdw_cardEdition.workingCard.dirPrefId, wdw_cardEdition.workingCard.version);
 			myD = cardbookRepository.strBundle.GetStringFromName("dateFormatsDLabel");
 			myM = cardbookRepository.strBundle.GetStringFromName("dateFormatsMLabel");
 			myY = cardbookRepository.strBundle.GetStringFromName("dateFormatsYLabel");
-			var fieldArray = [ "bday", "anniversary", "deathdate" ];
-			for (var i = 0; i < fieldArray.length; i++) {
-				if (document.getElementById(fieldArray[i] + 'Label')) {
-					document.getElementById(fieldArray[i] + 'Label').value = cardbookRepository.strBundle.GetStringFromName(fieldArray[i] + "Label") + " (" + dateFormat.replace(/D/g, myD).replace(/M/g, myM).replace(/Y/g, myY) + ")";
+			for (var field of cardbookRepository.dateFields) {
+				if (document.getElementById(field + 'Label')) {
+					document.getElementById(field + 'Label').value = cardbookRepository.strBundle.GetStringFromName(field + "Label") + " (" + dateFormat.replace(/D/g, myD).replace(/M/g, myM).replace(/Y/g, myY) + ")";
 				}
 			}
 		},
@@ -1319,15 +1315,18 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			aCard.suffixname = document.getElementById('suffixnameTextBox').value.trim();
 			aCard.prefixname = document.getElementById('prefixnameTextBox').value.trim();
 			aCard.nickname = document.getElementById('nicknameTextBox').value.trim();
-			aCard.bday = document.getElementById('bdayTextBox').value.trim();
 			if (document.getElementById('genderMenulist') && document.getElementById('genderMenulist').selectedItem && document.getElementById('genderMenulist').selectedItem.value) {
 				aCard.gender = document.getElementById('genderMenulist').selectedItem.value.trim();
 			} else {
 				aCard.gender = "";
 			}
+
+			var dateFormat = cardbookRepository.getDateFormat(document.getElementById('dirPrefIdTextBox').value, document.getElementById('versionTextBox').value);
+			for (var field of cardbookRepository.dateFields) {
+				aCard[field] = cardbookDates.getVCardDateFromDateString(document.getElementById(field + 'TextBox').value.trim(), dateFormat);
+			}
+
 			aCard.birthplace = document.getElementById('birthplaceTextBox').value.trim();
-			aCard.anniversary = document.getElementById('anniversaryTextBox').value.trim();
-			aCard.deathdate = document.getElementById('deathdateTextBox').value.trim();
 			aCard.deathplace = document.getElementById('deathplaceTextBox').value.trim();
 			
 			aCard.note = document.getElementById('noteTextBox').value.trim();
@@ -1366,8 +1365,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 			var myPGNextNumber = cardbookTypes.rebuildAllPGs(aCard);
 			var myEvents = cardbookTypes.getAllEvents(true);
-			var myABType = cardbookPreferences.getType(aCard.dirPrefId);
-			cardbookUtils.addEventstoCard(aCard, myEvents, myABType, myPGNextNumber);
+			cardbookUtils.addEventstoCard(aCard, myEvents, myPGNextNumber, dateFormat);
 
 			// trying desesperately to find a Fn
 			if (aCard.fn == "") {

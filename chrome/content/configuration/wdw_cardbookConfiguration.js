@@ -2023,9 +2023,9 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			var labelLong = cardbookRepository.strBundle.GetStringFromName("dateDisplayedFormatLong");
 			var labelShort = cardbookRepository.strBundle.GetStringFromName("dateDisplayedFormatShort");
 			var myDate = new Date();
-			var myDateString = cardbookDates.convertDateToDateString(myDate, "YYYYMMDD");
-			var myDateFormattedLong = cardbookDates.getFormattedDateForDateString(myDateString, "YYYYMMDD", "0");
-			var myDateFormattedShort = cardbookDates.getFormattedDateForDateString(myDateString, "YYYYMMDD", "1");
+			var myDateString = cardbookDates.convertDateToDateString(myDate, "4.0");
+			var myDateFormattedLong = cardbookDates.getFormattedDateForDateString(myDateString, "4.0", "0");
+			var myDateFormattedShort = cardbookDates.getFormattedDateForDateString(myDateString, "4.0", "1");
 			document.getElementById('dateDisplayedFormatLong').setAttribute("label", labelLong.replace("%1", myDateFormattedLong));
 			document.getElementById('dateDisplayedFormatShort').setAttribute("label", labelShort.replace("%1", myDateFormattedShort));
 		},

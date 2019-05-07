@@ -2447,7 +2447,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			params["aPrefIdName"] = cardbookPreferences.getName(myDirPrefId);
 			params["aPrefIdUrl"] = cardbookPreferences.getUrl(myDirPrefId);
 			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(myDirPrefId);
-			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId);
+			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId, cardbookPreferences.getVCardVersion(myDirPrefId));
 			if (aActionId != null && aActionId !== undefined && aActionId != "") {
 				params["aActionId"] = aActionId;
 				cardbookRepository.currentAction[aActionId].total++;
@@ -2502,7 +2502,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 										} else {
 											var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
 											cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
-																					"", aParams.aPrefIdType, aParams.aActionId);
+																					aParams.aActionId);
 										}
 										cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;
 									}
@@ -2560,7 +2560,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			params["aPrefIdName"] = cardbookPreferences.getName(myDirPrefId);
 			params["aPrefIdUrl"] = cardbookPreferences.getUrl(myDirPrefId);
 			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(myDirPrefId);
-			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId);
+			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId, cardbookPreferences.getVCardVersion(myDirPrefId));
 			if (aActionId != null && aActionId !== undefined && aActionId != "") {
 				params["aActionId"] = aActionId;
 				cardbookRepository.currentAction[aActionId].total++;
@@ -2624,7 +2624,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							}
 							var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
 							cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
-																	"", aParams.aPrefIdType, aParams.aActionId);
+																	aParams.aActionId);
 							myCard = null;
 							cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;
 						}
@@ -2646,7 +2646,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
-		importCard: function (aCard, aTarget, aAskUser, aTargetVersion, aDateFormatSource, aDateFormatTarget, aABTypeSource, aABTypeTarget, aActionId) {
+		importCard: function (aCard, aTarget, aAskUser, aTargetVersion, aDateFormatSource, aDateFormatTarget, aActionId) {
 			try {
 				var myTargetPrefId = cardbookUtils.getAccountId(aTarget);
 				var myTargetPrefIdName = cardbookPreferences.getName(myTargetPrefId);
@@ -2656,7 +2656,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				aNewCard.dirPrefId = myTargetPrefId;
 
 				// conversion ?
-				if (cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, aTargetVersion, aDateFormatSource, aDateFormatTarget, aABTypeSource, aABTypeTarget)) {
+				if (cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, aTargetVersion, aDateFormatSource, aDateFormatTarget)) {
 					cardbookRepository.writePossibleCustomFields();
 				}
 

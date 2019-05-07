@@ -983,7 +983,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getFormattedDateForCard(aCard, fieldArray[i]);
 						document.getElementById(fieldArray[i] + 'TextBox').setAttribute('readonly', 'true');
 					} else {
-						document.getElementById(fieldArray[i] + 'TextBox').value = aCard[fieldArray[i]];
+						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getDateStringFromVCardDate(aCard[fieldArray[i]]);
 						document.getElementById(fieldArray[i] + 'TextBox').removeAttribute('readonly');
 					}
 				}
@@ -1263,7 +1263,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			cardbookUtils.updateRev(aCard);
 		},
 
-		convertVCard: function (aCard, aTargetName, aTargetVersion, aDateFormatSource, aDateFormatTarget, aABTypeSource, aABTypeTarget) {
+		convertVCard: function (aCard, aTargetName, aTargetVersion, aDateFormatSource, aDateFormatTarget) {
 			var converted = false;
 			// basic fields
 			if (aCard.version != aTargetVersion) {
@@ -1327,17 +1327,6 @@ if ("undefined" == typeof(cardbookUtils)) {
 				if (cardbookDates.convertCardDate(aCard, aTargetName, aDateFormatSource, aDateFormatTarget)) {
 					converted = true;
 				}
-			}
-			// events fields
-			if (((aABTypeSource == "GOOGLE" || aABTypeSource == "APPLE") && (aABTypeTarget != "GOOGLE" && aABTypeTarget != "APPLE")) ||
-				((aABTypeSource != "GOOGLE" && aABTypeSource != "APPLE") && (aABTypeTarget == "GOOGLE" || aABTypeTarget == "APPLE"))) {
-				var myNoteArray = aCard.note.split("\n");
-				var myEvents = cardbookUtils.getCardEvents(myNoteArray, aCard.others);
-				aCard.others = myEvents.remainingOthers;
-				aCard.note = myEvents.remainingNote.join("\n");
-				var myPGNextNumber = cardbookTypes.rebuildAllPGs(aCard);
-				cardbookUtils.addEventstoCard(aCard, myEvents.result, aABTypeTarget, myPGNextNumber);
-				converted = true;
 			}
 			cardbookUtils.setCalculatedFields(aCard);
 			return converted;
@@ -1702,13 +1691,14 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return result.join(",");
 		},
 
-		addEventstoCard: function(aCard, aEventsArray, aABType, aPGNextNumber) {
+		addEventstoCard: function(aCard, aEventsArray, aPGNextNumber, aDateFormat) {
 			var myEventsArray = [];
 			for (var i = 0; i < aEventsArray.length; i++) {
+				var myValue = cardbookDates.getVCardDateFromDateString(aEventsArray[i][0], aDateFormat);
 				if (aEventsArray[i][2]) {
-					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE;TYPE=PREF:" + aEventsArray[i][0]);
+					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE;TYPE=PREF:" + myValue);
 				} else {
-					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE:" + aEventsArray[i][0]);
+					myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABDATE:" + myValue);
 				}
 				myEventsArray.push("ITEM" + aPGNextNumber + ".X-ABLABEL:" + aEventsArray[i][1]);
 				aPGNextNumber++;

@@ -300,7 +300,7 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 			endDate.setUTCDate(date_of_today.getUTCDate()+parseInt(lNumberOfDays2));
 			while (dateRef < endDate) {
 				lnextBirthday = this.calcDateOfNextBirthday(dateRef,lDateOfBirth);
-				if (lDateOfBirth.getFullYear() == "666") {
+				if (lDateOfBirth.getFullYear() == cardbookDates.defaultYear) {
 					lAge = "?";
 					lDateOfBirthOld = "?";
 				} else {
@@ -332,16 +332,15 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				var myCard = cardbookRepository.cardbookCards[i];
 				var myDirPrefId = myCard.dirPrefId;
 				if (myContact.includes(myDirPrefId) || myContact === "allAddressBooks") {
-					var dateFormat = cardbookRepository.getDateFormat(myDirPrefId);
+					var dateFormat = cardbookRepository.getDateFormat(myDirPrefId, cardbookPreferences.getVCardVersion(myDirPrefId));
 					var myDirPrefName = cardbookUtils.getPrefNameFromPrefId(myDirPrefId);
-					var myFieldList = ['bday' , 'anniversary', 'deathdate'];
-					for (var k = 0; k < myFieldList.length; k++) {
-						if (myCard[myFieldList[k]] && myCard[myFieldList[k]] != "") {
-							var myFieldValue = myCard[myFieldList[k]];
+					for (var field of cardbookRepository.dateFields) {
+						if (myCard[field] && myCard[field] != "") {
+							var myFieldValue = myCard[field];
 							var isDate = cardbookDates.convertDateStringToDate(myFieldValue, dateFormat);
 							if (isDate != "WRONGDATE") {
 								listOfEmail = cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
-								if (myFieldList[k] == "deathdate") {
+								if (field == "deathdate") {
 									cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myFieldValue, myCard.fn + ' ' + deathSuffix, lnumberOfDays, myFieldValue, listOfEmail, myDirPrefId);
 								} else {
 									cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myFieldValue, myCard.fn, lnumberOfDays, myFieldValue, listOfEmail, myDirPrefId);

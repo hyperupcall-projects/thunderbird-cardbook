@@ -42,8 +42,7 @@ var cardbookRepository = {
 					"technicalForTree": ["cardIcon", "name", "dirPrefId", "uid", "cbid", "class1", "etag", "geo", "mailer",
 											"prodid", "tz", "sortstring", "kind"] },
 
-	dateFormats : ["YYYY-MM-DD", "YYYY.MM.DD", "YYYY/MM/DD", "YYYYMMDD", "DD-MM-YYYY", "DD.MM.YYYY", "DD/MM/YYYY", "DDMMYYYY", "MM-DD-YYYY", "MM.DD.YYYY", "MM/DD/YYYY", "MMDDYYYY"],
-
+	dateFields : [ 'bday', 'anniversary', 'deathdate' ],
 	multilineFields : [ 'email', 'tel', 'adr', 'impp', 'url' ],
 	prefCSVPrefix : "*:",
 	
@@ -1781,19 +1780,12 @@ var cardbookRepository = {
 		sss.loadAndRegisterSheet(uri, sss.AUTHOR_SHEET);
 	},
 
-	getDateFormat: function (aDirPrefId) {
-		if (cardbookPreferences.getType(aDirPrefId) == 'YAHOO') {
-			return "YYYYMMDD";
-		} else {
-			return cardbookRepository.getDateFormatFromVersion(cardbookPreferences.getVCardVersion(aDirPrefId));
-		}
-	},
-
-	getDateFormatFromVersion: function (aVersion) {
-		if (aVersion == "3.0") {
+	getDateFormat: function (aDirPrefId, aVersion) {
+		var myType = cardbookPreferences.getType(aDirPrefId);
+		if ( myType == 'GOOGLE' || myType == 'APPLE') {
 			return "YYYY-MM-DD";
 		} else {
-			return "YYYYMMDD";
+			return aVersion;
 		}
 	},
 

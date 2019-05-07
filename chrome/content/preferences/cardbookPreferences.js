@@ -569,12 +569,12 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		},
 
 		// deprecated (here for cards migration)
-		getDateFormat: function (aDirPrefId) {
+		getDateFormat: function (aDirPrefId, aVersion) {
 			let dateFormat = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "dateFormat");
 			if (dateFormat != null && dateFormat !== undefined && dateFormat != "") {
 				return dateFormat;
 			} else {
-				return cardbookRepository.getDateFormat(aDirPrefId);
+				return cardbookRepository.getDateFormat(aDirPrefId, aVersion);
 			}
 		},
 

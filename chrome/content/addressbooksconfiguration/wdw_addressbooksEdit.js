@@ -8,6 +8,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 
 	var wdw_addressbooksEdit = {
 		
+		initialVCardVersion: "",
 		initialDateFormat: "",
 
 		convertVCards: function () {
@@ -16,16 +17,15 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			let myCardList = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards));
 			let myTargetVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
 			let myTargetName = cardbookPreferences.getName(window.arguments[0].dirPrefId);
-			let myTargetABType = cardbookPreferences.getType(window.arguments[0].dirPrefId);
 			// the date format is no longer stored
-			let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId);
+			let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId, wdw_addressbooksEdit.initialVCardVersion);
 			let counter = 0;
 			for (let i = 0; i < myCardList.length; i++) {
 				let myCard = myCardList[i];
 				
 				let myTempCard = new cardbookCardParser();
 				cardbookUtils.cloneCard(myCard, myTempCard);
-				if (cardbookUtils.convertVCard(myTempCard, myTargetName, myTargetVersion, wdw_addressbooksEdit.initialDateFormat, myNewDateFormat, myTargetABType, myTargetABType)) {
+				if (cardbookUtils.convertVCard(myTempCard, myTargetName, myTargetVersion, wdw_addressbooksEdit.initialDateFormat, myNewDateFormat)) {
 					cardbookRepository.saveCard(myCard, myTempCard, myActionId, false);
 					counter++;
 				}
@@ -106,7 +106,8 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 		},
 
 		load: function () {
-			wdw_addressbooksEdit.initialDateFormat = cardbookPreferences.getDateFormat(window.arguments[0].dirPrefId);
+			wdw_addressbooksEdit.initialVCardVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId)
+			wdw_addressbooksEdit.initialDateFormat = cardbookPreferences.getDateFormat(window.arguments[0].dirPrefId, wdw_addressbooksEdit.initialVCardVersion);
 
 			document.getElementById("colorInput").value = cardbookPreferences.getColor(window.arguments[0].dirPrefId);
 			document.getElementById("nameTextBox").value = cardbookPreferences.getName(window.arguments[0].dirPrefId);
@@ -115,7 +116,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			document.getElementById("urlTextBox").value = cardbookPreferences.getUrl(window.arguments[0].dirPrefId);
 			document.getElementById("usernameTextBox").value = cardbookPreferences.getUser(window.arguments[0].dirPrefId);
 			document.getElementById("readonlyCheckBox").setAttribute('checked', cardbookPreferences.getReadOnly(window.arguments[0].dirPrefId));
-			document.getElementById("vCardVersionTextBox").value = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
+			document.getElementById("vCardVersionTextBox").value = wdw_addressbooksEdit.initialVCardVersion;
 
 			document.getElementById("urnuuidCheckBox").setAttribute('checked', cardbookPreferences.getUrnuuid(window.arguments[0].dirPrefId));
 			document.getElementById("DBCachedCheckBox").setAttribute('checked', cardbookPreferences.getDBCached(window.arguments[0].dirPrefId));
@@ -144,7 +145,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 		searchForWrongCards: function () {
 			Services.tm.currentThread.dispatch({ run: function() {
 				// the date format is no longer stored
-				let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId);
+				let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId, wdw_addressbooksEdit.initialVCardVersion);
 				if (wdw_addressbooksEdit.initialDateFormat != myNewDateFormat) {
 					document.getElementById("convertVCardsLabel").removeAttribute('hidden');
 				} else {

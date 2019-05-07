@@ -903,7 +903,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			aCalendarButton.addEventListener("click", fireOpenCalendarButton, false);
 			aCalendarButton.addEventListener("command", fireOpenCalendarButton, false);
 
-			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_valueDateBox', aEventType[0], {}, aIndex);
+			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_valueDateBox', cardbookDates.getDateStringFromVCardDate(aEventType[0]), {}, aIndex);
 			cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', aEventType[1], {flex: "1"}, aIndex);
 
 			function fireUpButton(event) {
@@ -1136,7 +1136,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').setAttribute('hidden', 'true');
 			}
 			
-			var dateFormat = cardbookPreferences.getDateFormat(aDirPrefId);
+			var dateFormat = cardbookPreferences.getDateFormat(aDirPrefId, aVersion);
 			var myDate = cardbookDates.getFormattedDateForDateString(aEventType[0], dateFormat, cardbookRepository.dateDisplayedFormat);
 			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_typeBox', myDate, {readonly: 'true'});
 	

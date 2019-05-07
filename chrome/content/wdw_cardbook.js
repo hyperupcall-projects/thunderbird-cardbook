@@ -955,7 +955,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
                     	var myDirPrefIdEnabled = cardbookPreferences.getEnabled(myDirPrefId);
                     	var myDirPrefIdReadOnly = cardbookPreferences.getReadOnly(myDirPrefId);
 	var myDirPrefIdVCardVersion = cardbookPreferences.getVCardVersion(myDirPrefId);
-	var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId);
+	var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId, myDirPrefIdVCardVersion);
 
                     	if (myDirPrefIdType !== "SEARCH") {
                     		if (myDirPrefIdEnabled) {
@@ -988,11 +988,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
                     							} else {
                     								var askUser = true;
                     							}
-							var mySourceType = cardbookPreferences.getType(myCard.dirPrefId);
-							var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId);
+							var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId, myCard.version);
                     							Services.tm.currentThread.dispatch({ run: function() {
                     								cardbookSynchronization.importCard(myCard, myTarget, askUser, myDirPrefIdVCardVersion, mySourceDateFormat, myDirPrefIdDateFormat,
-																	mySourceType, myDirPrefIdType, myActionId);
+																	myActionId);
                     								if (myDirPrefId != myCard.dirPrefId) {
                     									if (wdw_cardbook.cutAndPaste != "") {
                     										cardbookRepository.currentAction[myActionId].total++;
@@ -1621,9 +1620,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 
 			var myDirPrefId = cardbookUtils.getAccountId(myTarget);
-			var myDirPrefIdType = cardbookPreferences.getType(myDirPrefId);
 			var myDirPrefIdVCardVersion = cardbookPreferences.getVCardVersion(myDirPrefId);
-			var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId);
+			var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId, myDirPrefIdVCardVersion);
 			cardbookRepository.importConflictChoicePersist = false;
 			cardbookRepository.importConflictChoice = "overwrite";
 			aEvent.preventDefault();
@@ -1647,11 +1645,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						} else {
 							var askUser = true;
 						}
-						var mySourceType = cardbookPreferences.getType(myCard.dirPrefId);
-						var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId);
+						var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId, myCard.version);
 						Services.tm.currentThread.dispatch({ run: function() {
 							cardbookSynchronization.importCard(myCard, myTarget, askUser, myDirPrefIdVCardVersion, mySourceDateFormat, myDirPrefIdDateFormat,
-																mySourceType, myDirPrefIdType, myActionId);
+																myActionId);
 							if (myDirPrefId != myCard.dirPrefId) {
 								if (!aEvent.ctrlKey) {
 									cardbookRepository.currentAction[myActionId].total++;
