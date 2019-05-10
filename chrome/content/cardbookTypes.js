@@ -490,16 +490,15 @@ if ("undefined" == typeof(cardbookTypes)) {
 			}
 		},
 
-		constructDynamicEventsRows: function (aType, aEventType, aVersion) {
+		constructDynamicEventsRows: function (aDirPrefId, aType, aEventType, aVersion) {
 			var start = cardbookTypes.findNextLine(aType);
 			for (var i = 0; i < aEventType.length; i++) {
-				cardbookTypes.loadDynamicEventsTypes(aType, i+start, aEventType[i], aVersion);
+				cardbookTypes.loadDynamicEventsTypes(aDirPrefId, aType, i+start, aEventType[i], aVersion);
 			}
 			if (aEventType.length == 0) {
-				cardbookTypes.loadDynamicEventsTypes(aType, start, ["", ""], aVersion);
+				cardbookTypes.loadDynamicEventsTypes(aDirPrefId, aType, start, ["", ""], aVersion);
 			}
 		},
-
 
 		constructStaticRows: function (aDirPrefId, aType, aArray, aVersion, aFollowLink) {
 			for (var i = 0; i < aArray.length; i++) {
@@ -882,7 +881,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 			cardbookTypes.disableButtons(aType, aIndex);
 		},
 
-		loadDynamicEventsTypes: function (aType, aIndex, aEventType, aVersion) {
+		loadDynamicEventsTypes: function (aDirPrefId, aType, aIndex, aEventType, aVersion) {
 			var aOrigBox = document.getElementById(aType + 'Groupbox');
 			
 			if (aIndex == 0) {
@@ -903,7 +902,8 @@ if ("undefined" == typeof(cardbookTypes)) {
 			aCalendarButton.addEventListener("click", fireOpenCalendarButton, false);
 			aCalendarButton.addEventListener("command", fireOpenCalendarButton, false);
 
-			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_valueDateBox', cardbookDates.getDateStringFromVCardDate(aEventType[0]), {}, aIndex);
+			let myDateFormat = cardbookRepository.getDateFormat(aDirPrefId, aVersion);
+			cardbookElementTools.addTextbox(aHBox, aType + '_' + aIndex + '_valueDateBox', cardbookDates.getDateStringFromVCardDate(aEventType[0], myDateFormat), {}, aIndex);
 			cardbookElementTools.addKeyTextbox(aHBox, aType + '_' + aIndex + '_valueBox', aEventType[1], {flex: "1"}, aIndex);
 
 			function fireUpButton(event) {
@@ -918,7 +918,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				myAllValuesArray[aIndex*1-1] = myAllValuesArray[aIndex];
 				myAllValuesArray[aIndex] = temp;
 				cardbookElementTools.deleteRowsType(aType);
-				cardbookTypes.constructDynamicEventsRows(aType, myAllValuesArray, aVersion);
+				cardbookTypes.constructDynamicEventsRows(aDirPrefId, aType, myAllValuesArray, aVersion);
 			};
 			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'up', 'up', fireUpButton);
 			
@@ -934,7 +934,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				myAllValuesArray[aIndex*1+1] = myAllValuesArray[aIndex];
 				myAllValuesArray[aIndex] = temp;
 				cardbookElementTools.deleteRowsType(aType);
-				cardbookTypes.constructDynamicEventsRows(aType, myAllValuesArray, aVersion);
+				cardbookTypes.constructDynamicEventsRows(aDirPrefId, aType, myAllValuesArray, aVersion);
 			};
 			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'down', 'down', fireDownButton);
 
@@ -945,10 +945,10 @@ if ("undefined" == typeof(cardbookTypes)) {
 				var myAllValuesArray = cardbookTypes.getAllEvents(false);
 				cardbookElementTools.deleteRowsType(aType);
 				if (myAllValuesArray.length == 0) {
-					cardbookTypes.constructDynamicEventsRows(aType, myAllValuesArray, aVersion);
+					cardbookTypes.constructDynamicEventsRows(aDirPrefId, aType, myAllValuesArray, aVersion);
 				} else {
 					var removed = myAllValuesArray.splice(aIndex, 1);
-					cardbookTypes.constructDynamicEventsRows(aType, myAllValuesArray, aVersion);
+					cardbookTypes.constructDynamicEventsRows(aDirPrefId, aType, myAllValuesArray, aVersion);
 				}
 			};
 			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'remove', 'remove', fireRemoveButton);
@@ -962,7 +962,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 					return;
 				}
 				var myNextIndex = 1+ 1*aIndex;
-				cardbookTypes.loadDynamicEventsTypes(aType, myNextIndex, ["", ""], aVersion);
+				cardbookTypes.loadDynamicEventsTypes(aDirPrefId, aType, myNextIndex, ["", ""], aVersion);
 			};
 			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'add', 'add', fireAddButton);
 

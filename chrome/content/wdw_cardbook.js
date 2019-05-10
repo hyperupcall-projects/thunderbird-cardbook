@@ -1102,30 +1102,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		openTelFromTree: function () {
 			if (document.getElementById('tel_' + wdw_cardbook.currentIndex + '_valueBox').getAttribute('link') == "true") {
-				var telProtocolLine = cardbookPreferences.getStringPref("extensions.cardbook.tels.0");
-				var telProtocolLineArray = telProtocolLine.split(':');
-				if (telProtocolLineArray[2]) {
-					var telProtocol = telProtocolLineArray[2];
-				} else {
-					var telProtocol = "callto";
-				}
-				var myValue = cardbookUtils.formatTelForOpenning(wdw_cardbook.currentValue);
-				if (telProtocol != "url") {
-					var myResult = telProtocol + ":" + myValue;
-					cardbookUtils.openExternalURL(myResult);
-				} else {
-					var myUrl = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneURL").replace("$1", myValue);
-					var myBackground = cardbookPreferences.getBoolPref("extensions.cardbook.URLPhoneBackground");
-					if (myBackground) {
-						var myUser = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneUser");
-						var myPassword = cardbookPasswordManager.getPassword(myUser, myUrl);
-						var req = new XMLHttpRequest();
-						req.open('GET', myUrl, true, myUser, myPassword);
-						req.send(null);
-					} else {
-						cardbookUtils.openExternalURL(myUrl);
-					}
-				}
+				cardbookUtils.openTel(wdw_cardbook.currentValue);
 			}
 		},
 

@@ -2500,8 +2500,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 												cardbookRepository.addCardToRepository(myCard, aParams.aMode);
 											}
 										} else {
-											var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
-											cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+											cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
 																					aParams.aActionId);
 										}
 										cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;
@@ -2622,8 +2621,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								}
 								continue;
 							}
-							var mySourceDateFormat = cardbookRepository.getDateFormatFromVersion(myCard.version);
-							cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, mySourceDateFormat, aParams.aPrefIdDateFormat,
+							cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
 																	aParams.aActionId);
 							myCard = null;
 							cardbookRepository.cardbookServerSyncDone[aParams.aPrefId]++;

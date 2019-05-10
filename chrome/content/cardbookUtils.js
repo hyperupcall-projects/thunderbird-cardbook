@@ -983,7 +983,8 @@ if ("undefined" == typeof(cardbookUtils)) {
 						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getFormattedDateForCard(aCard, fieldArray[i]);
 						document.getElementById(fieldArray[i] + 'TextBox').setAttribute('readonly', 'true');
 					} else {
-						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getDateStringFromVCardDate(aCard[fieldArray[i]]);
+						var myDateFormat = cardbookRepository.getDateFormat(aCard.dirPrefId, aCard.version);
+						document.getElementById(fieldArray[i] + 'TextBox').value = cardbookDates.getDateStringFromVCardDate(aCard[fieldArray[i]], myDateFormat);
 						document.getElementById(fieldArray[i] + 'TextBox').removeAttribute('readonly');
 					}
 				}
@@ -1039,7 +1040,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 				if (aReadOnly) {
 					cardbookTypes.constructStaticEventsRows(aCard.dirPrefId, myEvents.result, aCard.version);
 				} else {
-					cardbookTypes.constructDynamicEventsRows("event", myEvents.result, aCard.version);
+					cardbookTypes.constructDynamicEventsRows(aCard.dirPrefId, "event", myEvents.result, aCard.version);
 				}
 			}
 			
@@ -2645,6 +2646,33 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 		},
 
+		openTel: function (aValue) {
+			var telProtocolLine = cardbookPreferences.getStringPref("extensions.cardbook.tels.0");
+			var telProtocolLineArray = telProtocolLine.split(':');
+			if (telProtocolLineArray[2]) {
+				var telProtocol = telProtocolLineArray[2];
+			} else {
+				var telProtocol = "callto";
+			}
+			var myValue = cardbookUtils.formatTelForOpenning(aValue);
+			if (telProtocol != "url") {
+				var myResult = telProtocol + ":" + myValue;
+				cardbookUtils.openExternalURL(myResult);
+			} else {
+				var myUrl = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneURL").replace("$1", myValue);
+				var myBackground = cardbookPreferences.getBoolPref("extensions.cardbook.URLPhoneBackground");
+				if (myBackground) {
+					var myUser = cardbookPreferences.getStringPref("extensions.cardbook.URLPhoneUser");
+					var myPassword = cardbookPasswordManager.getPassword(myUser, myUrl);
+					var req = new XMLHttpRequest();
+					req.open('GET', myUrl, true, myUser, myPassword);
+					req.send(null);
+				} else {
+					cardbookUtils.openExternalURL(myUrl);
+				}
+			}
+		},
+
 		openExternalURL: function (aUrl) {
 			var uri = Services.io.newURI(aUrl, null, null);
 			var externalProtocolService = Components.classes["@mozilla.org/uriloader/external-protocol-service;1"].getService(Components.interfaces.nsIExternalProtocolService);
@@ -2875,6 +2903,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 					}
 					catch(e) {
 					}
+					var rowNumber = 0;
 					if (telProtocolLine != "") {
 						var telProtocolLineArray = telProtocolLine.split(':');
 						var telLabel = telProtocolLineArray[1];
@@ -2884,13 +2913,15 @@ if ("undefined" == typeof(cardbookUtils)) {
 							var menuItem = document.createElement("menuitem");
 							var myRegexp = new RegExp("^" + telProtocol + ":");
 							var myAddress = myTels[i].replace(myRegexp, "");
-							menuItem.setAttribute("id", telProtocol + ":" + myAddress);
+							menuItem.setAttribute("id", rowNumber);
 							menuItem.addEventListener("command", function(aEvent) {
-									cardbookUtils.openExternalURL(cardbookUtils.formatTelForOpenning(this.id));
+									cardbookUtils.openTel(this.value);
 									aEvent.stopPropagation();
 								}, false);
 							menuItem.setAttribute("label", telLabel + ": " + myAddress);
+							menuItem.setAttribute("value", myAddress);
 							myPopup.appendChild(menuItem);
+							rowNumber++;
 							myMenu.disabled = false;
 						}
 					}
@@ -2903,13 +2934,15 @@ if ("undefined" == typeof(cardbookUtils)) {
 							var menuItem = document.createElement("menuitem");
 							var myRegexp = new RegExp("^" + serviceLine[2] + ":");
 							var myAddress = myIMPPs[i].replace(myRegexp, "");
-							menuItem.setAttribute("id", serviceLine[2] + ":" + myAddress);
+							menuItem.setAttribute("id", rowNumber);
 							menuItem.addEventListener("command", function(aEvent) {
-									cardbookUtils.openExternalURL(cardbookUtils.formatIMPPForOpenning(this.id));
+									cardbookUtils.openExternalURL(cardbookUtils.formatIMPPForOpenning(this.value));
 									aEvent.stopPropagation();
 								}, false);
 							menuItem.setAttribute("label", serviceLine[1] + ": " + myAddress);
+							menuItem.setAttribute("value", serviceLine[2] + ":" + myAddress);
 							myPopup.appendChild(menuItem);
+							rowNumber++;
 							myMenu.disabled = false;
 						}
 					}

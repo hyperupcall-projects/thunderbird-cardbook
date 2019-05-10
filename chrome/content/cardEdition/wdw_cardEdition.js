@@ -709,6 +709,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		openCalendarPanel: function (aButton) {
+			var myDateFormat = cardbookRepository.getDateFormat(document.getElementById('dirPrefIdTextBox').value, document.getElementById('versionTextBox').value);
 			var myType = aButton.id.replace("CardbookCalendar", "");
 			if (document.getElementById(myType + 'TextBox')) {
 				var myStartField = document.getElementById(myType + 'TextBox');
@@ -716,9 +717,23 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				var myStartField = document.getElementById(myType + '_valueDateBox');
 			}
 			if (wdw_cardEdition.panel === 1) {
-				document.getElementById('CardBookLightningPanel').openPopup(myStartField, 'after_start', 0, 0, false, false);
+				if (myStartField.value != "") {
+					var myDefaultDate = cardbookDates.convertDateStringToDate(myStartField.value, myDateFormat);
+				} else {
+					var myDefaultDate = new Date();
+				}
+				document.getElementById('CardBookMinimonth').selectDate(myDefaultDate, myDefaultDate);
 				document.getElementById('CardBookMinimonth').setAttribute('fieldType', myType);
+				document.getElementById('CardBookLightningPanel').openPopup(myStartField, 'after_start', 0, 0, false, false);
 			} else {
+				if (myStartField.value != "") {
+					var myDate = cardbookDates.convertDateStringToDate(myStartField.value, myDateFormat);
+					var myDefaultValue = cardbookDates.convertDateToDateString(myDate, "YYYY-MM-DD");
+				} else {
+					var myDate = new Date();
+					var myDefaultValue = cardbookDates.convertDateToDateString(myDate, "YYYY-MM-DD");
+				}
+				document.getElementById('CardBookDatepicker').value = myDefaultValue;
 				document.getElementById('CardBookBasePanel').openPopup(myStartField, 'after_start', 0, 0, false, false);
 				document.getElementById('CardBookDatepicker').setAttribute('fieldType', myType);
 			}

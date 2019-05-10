@@ -105,7 +105,7 @@ if ("undefined" == typeof(cardbookDates)) {
 							return formatter.format(myDate);
 						}
 					} else {
-						return cardbookDates.getDateStringFromVCardDate(aDateString);
+						return cardbookDates.getDateStringFromVCardDate(aDateString, aSourceDateFormat);
 					}
 				} else {
 					if (Services.vc.compare(Services.appinfo.version, "57") >= 0) {
@@ -290,24 +290,42 @@ if ("undefined" == typeof(cardbookDates)) {
 							return myDate;
 						}
 					} else if (aDateFormat == "3.0") {
-						var myYear = aDateString.replace(/^(\d{4})\-?(\d{2})\-?(\d{2})(T(\d{2})\:?(\d{2})\:?(\d{2})(,\d+)?(Z|[+\-](\d{2})\:?(\d{2}))?)?$/, "$1");
-						var myMonth = aDateString.replace(/^(\d{4})\-?(\d{2})\-?(\d{2})(T(\d{2})\:?(\d{2})\:?(\d{2})(,\d+)?(Z|[+\-](\d{2})\:?(\d{2}))?)?$/, "$2");
-						var myDay = aDateString.replace(/^(\d{4})\-?(\d{2})\-?(\d{2})(T(\d{2})\:?(\d{2})\:?(\d{2})(,\d+)?(Z|[+\-](\d{2})\:?(\d{2}))?)?$/, "$3");
-						var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
-						if (isNaN(myDate)) {
-							return "WRONGDATE";
+						if (aDateString.length == 10) {
+							var myYear = aDateString.slice(0, 4);
+							var myMonth = aDateString.slice(5, 7);
+							var myDay = aDateString.slice(8, 10);
+							var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
+							if (isNaN(myDate)) {
+								return "WRONGDATE";
+							} else {
+								return myDate;
+							}
+						} else if (aDateString.length == 8) {
+							var myYear = aDateString.slice(0, 4);
+							var myMonth = aDateString.slice(4, 6);
+							var myDay = aDateString.slice(6, 8);
+							var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
+							if (isNaN(myDate)) {
+								return "WRONGDATE";
+							} else {
+								return myDate;
+							}
 						} else {
-							return myDate;
+							return "WRONGDATE";
 						}
 					} else if (aDateFormat == "4.0") {
-						var myYear = aDateString.replace(/^((\d{4})(\d{2})(\d{2})|((\d{4})(\-(\d{2}))?)|((\-\-)(\d{2}|\-)(\d{2}|)?))?(T((\d{2})((\d{2})(\d{2})?)?|(\-)(\d{2}|\-)(\d{2}))(Z|[+\-](\d{2})(\d{2})?)?)?$/, "$2");
-						var myMonth = aDateString.replace(/^((\d{4})(\d{2})(\d{2})|((\d{4})(\-(\d{2}))?)|((\-\-)(\d{2}|\-)(\d{2}|)?))?(T((\d{2})((\d{2})(\d{2})?)?|(\-)(\d{2}|\-)(\d{2}))(Z|[+\-](\d{2})(\d{2})?)?)?$/, "$3");
-						var myDay = aDateString.replace(/^((\d{4})(\d{2})(\d{2})|((\d{4})(\-(\d{2}))?)|((\-\-)(\d{2}|\-)(\d{2}|)?))?(T((\d{2})((\d{2})(\d{2})?)?|(\-)(\d{2}|\-)(\d{2}))(Z|[+\-](\d{2})(\d{2})?)?)?$/, "$4");
-						var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
-						if (isNaN(myDate)) {
-							return "WRONGDATE";
+						if (aDateString.length == 8) {
+							var myYear = aDateString.slice(0, 4);
+							var myMonth = aDateString.slice(4, 6);
+							var myDay = aDateString.slice(6, 8);
+							var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
+							if (isNaN(myDate)) {
+								return "WRONGDATE";
+							} else {
+								return myDate;
+							}
 						} else {
-							return myDate;
+							return "WRONGDATE";
 						}
 					} else {
 						return "WRONGDATE";
@@ -405,9 +423,13 @@ if ("undefined" == typeof(cardbookDates)) {
 			return aValue;
 		},
 
-		getDateStringFromVCardDate: function (aValue) {
-			var myRegexp = new RegExp("^" + cardbookDates.defaultYear + "-?");
-			return aValue.replace(myRegexp, "").replace(/^--/, "");
+		getDateStringFromVCardDate: function (aValue, aDateFormat) {
+			if (aDateFormat == "4.0") {
+				return aValue.replace(/^--/, "");
+			} else {
+				var myRegexp = new RegExp("^" + cardbookDates.defaultYear + "-?");
+				return aValue.replace(myRegexp, "");
+			}
 		},
 
 		convertCardDate: function (aCard, aDirPrefName, aSourceDateFormat, aTargetDateFormat) {
