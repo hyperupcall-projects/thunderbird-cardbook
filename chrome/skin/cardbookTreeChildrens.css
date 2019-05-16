@@ -5,3 +5,7 @@
 	min-width: 150px !important;
 	min-height: 150px !important;
 }
+
+.cardbookCardsTreeClass treechildren::-moz-tree-cell-text(Changed) {
+	font-weight: bold;
+}

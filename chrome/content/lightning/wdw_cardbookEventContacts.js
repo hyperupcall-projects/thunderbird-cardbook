@@ -48,13 +48,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 				columnName = myTree.getAttribute("sortResource");
 				var myColumn = document.getElementById(columnName);
 			}
-			var sortKey = myColumn.getAttribute("itemproperty");
-			var sortType = cal.getSortTypeForSortKey(sortKey);
-			cal.sortEntry.mSortKey = sortKey;
-			cal.sortEntry.mSortStartedDate = cal.now();
-			var entries = wdw_cardbookEventContacts.allEvents.map(cal.sortEntry, cal.sortEntry);
-			entries.sort(cal.sortEntryComparer(sortType, order));
-			wdw_cardbookEventContacts.allEvents = entries.map(cal.sortEntryItem);
+			cal.unifinder.sortItems(wdw_cardbookEventContacts.allEvents, columnName, order);
 
 			//setting these will make the sort option persist
 			myTree.setAttribute("sortDirection", order == 1 ? "ascending" : "descending");
@@ -89,6 +83,8 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 				myTree.treeBoxObject.getCellAt(aEvent.clientX, aEvent.clientY, row, col, child);
 				if (row.value != -1) {
 					wdw_cardbookEventContacts.editEvent();
+				} else {
+					wdw_cardbookEventContacts.createEvent();
 				}
 			}
 		},
@@ -120,7 +116,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		},
 
 		formatEventDateTime: function (aDatetime) {
-			return cal.getDateFormatter().formatDateTime(aDatetime.getInTimezone(cal.calendarDefaultTimezone()));
+			return cal.getDateFormatter().formatDateTime(aDatetime.getInTimezone(cal.dtz.defaultTimezone));
 		},
 		
 		getItemFromEvent: function (event) {
@@ -143,7 +139,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		eventsTreeContextShowingNext: function () {
 			var menuEdit = document.getElementById("editEvent");
 			var myTree = document.getElementById("eventsTree");
-			if (myTree.view.selection.getRangeCount() > 0) {
+			if (myTree.currentIndex != -1) {
 				menuEdit.disabled = false;
 			} else {
 				menuEdit.disabled = true;
@@ -153,59 +149,75 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		buttonShowing: function () {
 			var btnEdit = document.getElementById("editEventLabel");
 			var myTree = document.getElementById("eventsTree");
-			if (myTree.view.selection.getRangeCount() > 0) {
+			if (myTree.currentIndex != -1) {
 				btnEdit.disabled = false;
 			} else {
 				btnEdit.disabled = true;
 			}
 		},
 
+		// code taken from modifyEventWithDialog
 		editEvent: function() {
 			var myTree = document.getElementById('eventsTree');
 			if (myTree.currentIndex == -1) {
 				return;
 			} else {
 				var myItem = wdw_cardbookEventContacts.allEvents[myTree.currentIndex];
-				let dlg = cal.findItemWindow(myItem);
+				let dlg = cal.item.findWindow(myItem);
 				if (dlg) {
 					dlg.focus();
 					disposeJob(null);
 					return;
 				}
-				
-				let onModifyItem = function(item, calendar, originalItem, listener) {
-					doTransaction('modify', item, calendar, originalItem, listener);
+
+				var editListener = {
+					onOperationComplete: function(aCalendar, aStatus, aOperationType, aId, aDetail) {
+						wdw_cardbookEventContacts.loadEvents();
+					}
+				};
+
+				var onModifyItem = function(item, calendar, originalItem, listener, extresponse=null) {
+					doTransaction('modify', item, calendar, originalItem, editListener, extresponse);
+					// as the editlistener does not work
 					wdw_cardbookEventContacts.loadEvents();
 				};
-				
+
 				let item = myItem;
-				let futureItem, response;
-				[item, futureItem, response] = promptOccurrenceModification(myItem, true, "edit");
+				let response;
+				[item, , response] = promptOccurrenceModification(item, true, "edit");
 				
 				if (item && (response || response === undefined)) {
-					openEventDialog(item, item.calendar, "modify", onModifyItem, null, null);
+					openEventDialog(item, item.calendar, "modify", onModifyItem, null, null, null);
 				} else {
 					disposeJob(null);
 				}
 			}
 		},
 
+		// code taken from createEventWithDialog
 		createEvent: function() {
+			var createListener = {
+				onOperationComplete: function(aCalendar, aStatus, aOperationType, aId, aDetail) {
+					wdw_cardbookEventContacts.loadEvents();
+				}
+			};
+
 			var onNewEvent = function(item, calendar, originalItem, listener) {
 				if (item.id) {
 					// If the item already has an id, then this is the result of
 					// saving the item without closing, and then saving again.
-					doTransaction('modify', item, calendar, originalItem, listener);
+					doTransaction('modify', item, calendar, originalItem, createListener);
 				} else {
 					// Otherwise, this is an addition
-					doTransaction('add', item, calendar, null, listener);
+					doTransaction('add', item, calendar, null, createListener);
 				}
+				// as the createListener does not work
 				wdw_cardbookEventContacts.loadEvents();
 			};
 		
 			event = cal.createEvent();
-			var calendar = cal.getCompositeCalendar().defaultCalendar;
-			var refDate = cal.now();
+			var calendar = cal.view.getCompositeCalendar(window).defaultCalendar;
+			var refDate = cal.dtz.now();
 			
 			var attendee = cal.createAttendee();
 			attendee.id = wdw_cardbookEventContacts.attendeeId;
@@ -254,7 +266,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 			// filter does not work
 			for (var i = 0; i < wdw_cardbookEventContacts.allEvents.length; i++) {
 				let found = false;
-				let attendeesArray = cal.getRecipientList(wdw_cardbookEventContacts.allEvents[i].getAttendees({})).split(', ');
+				let attendeesArray = cal.email.createRecipientList(wdw_cardbookEventContacts.allEvents[i].getAttendees({})).split(', ');
 				for (let j = 0; !found && j < attendeesArray.length; j++) {
 					for (let k = 0; !found && k < wdw_cardbookEventContacts.emailArray.length; k++) {
 						if (attendeesArray[j].indexOf(wdw_cardbookEventContacts.emailArray[k].toLowerCase()) >= 0) {

@@ -216,10 +216,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							return "SEARCH " + myStyle;
 						}
 					} else {
-						if (aCardList[row].isAList) {
-							return "MailList";
-						} else {
-							return "";
+						if (aCardList[row].updated || aCardList[row].created) {
+							if (aCardList[row].isAList) {
+								return "Changed MailList";
+							} else {
+								return "Changed";
+							}
 						}
 					}
 				},

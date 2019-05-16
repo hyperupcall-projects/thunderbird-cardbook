@@ -94,14 +94,7 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 								}
 							}
 							// add accounts
-							for (var url in cardbookRepository.cardbookServerValidation[dirPrefId]) {
-								if (url == "length" || url == "user") {
-									continue;
-								}
-								if (!cardbookRepository.cardbookServerValidation[dirPrefId][url].forget) {
-									myAccountsToAdd.push(cardbookUtils.fromValidationToArray(dirPrefId, "CARDDAV"));
-								}
-							}
+							myAccountsToAdd.push(cardbookUtils.fromValidationToArray(dirPrefId, "CARDDAV"));
 						}
 					}
 					// remove accounts
