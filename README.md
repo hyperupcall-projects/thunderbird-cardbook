@@ -98,6 +98,7 @@ and more
 [atmail](https://www.atmail.com/), 
 [Baïkal Server](http://sabre.io/baikal/), 
 [Cozy](https://cozy.io/), 
+[Cyrus IMAP](https://www.cyrusimap.org/), 
 [DAVdroid](https://www.davdroid.com/), 
 [DAViCal](https://www.davical.org/), 
 [Deepen Dhulla OpenSync App for Android](https://deependhulla.com/android-apps/opensync-app), 
