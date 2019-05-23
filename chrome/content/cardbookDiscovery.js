@@ -135,7 +135,7 @@ if ("undefined" == typeof(cardbookDiscovery)) {
 		addAddressbook: function (aAccountsToAdd) {
 			// this function is luckily not always available
 			// especially after having added an address book, a new discovery does not reask for adding 
-			if (openDialog) {
+			if (openDialog && aAccountsToAdd.length != 0) {
 				var myArgs = {action: "discovery", accountsToAdd: aAccountsToAdd};
 				openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_addressbooksAdd.xul", "", cardbookRepository.windowParams, myArgs);
 			}
