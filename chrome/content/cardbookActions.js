@@ -54,6 +54,7 @@ if ("undefined" == typeof(cardbookActions)) {
 		finishProcess: function(aProcess) {
 			var gActivityManager = Components.classes["@mozilla.org/activity-manager;1"].getService(Components.interfaces.nsIActivityManager);
 			if (gActivityManager.containsActivity(aProcess.id)) {
+				aProcess.state = Components.interfaces.nsIActivityProcess.STATE_COMPLETED;
 				gActivityManager.removeActivity(aProcess.id);
 			}
 		},
