@@ -73,6 +73,17 @@ stars, possibility to edit|remove|add standard and CardBook contacts)
 2. [Installing an Add-on in Thunderbird](https://support.mozilla.org/en-US/kb/installing-addon-thunderbird)
 
 
+### Installation for Thunderbird Alpha (aka Daily/Nightly) and Beta
+
+The CardBook add-on is also available for:
+* [Thunderbird Daily](https://archive.mozilla.org/pub/thunderbird/nightly/latest-comm-central/)
+* [Thunderbird Beta](https://www.thunderbird.net/channel/)
+
+[Click here to download the CardBook add-on](https://gitlab.com/CardBook/CardBook/branches) for these Thunderbird versions and be one of the first to try the CardBook add-on in the next version of Thunderbird!
+By giving the CardBook add-on developers your feedback, you’ll help make the CardBook add-on better for you and your fellow users.
+Thanking you in advance.
+
+
 ### Standalone
 
 Once installed, CardBook can also run as a standalone program:<br>
