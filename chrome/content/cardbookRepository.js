@@ -1711,9 +1711,13 @@ var cardbookRepository = {
 	},
 
 	deleteCssAllRules: function (aStyleSheet) {
-		while(aStyleSheet.cssRules.length > 0) {
-			aStyleSheet.deleteRule(0);
-		}
+		// aStyleSheet.cssRules may not be available
+		try {
+			while(aStyleSheet.cssRules.length > 0) {
+				aStyleSheet.deleteRule(0);
+			}
+		} catch(e) {}
+
 	},
 
 	createCssAccountRules: function (aStyleSheet, aDirPrefId, aColor) {

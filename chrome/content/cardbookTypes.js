@@ -304,7 +304,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 					if (aPrefWeightBoxValue != null && aPrefWeightBoxValue !== undefined && aPrefWeightBoxValue != "") {
 						myLineTypeResult.push("PREF=" + aPrefWeightBoxValue);
 					} else {
-						myLineTypeResult.push("PREF");
+						myLineTypeResult.push("PREF=1");
 					}
 				}
 			} else {

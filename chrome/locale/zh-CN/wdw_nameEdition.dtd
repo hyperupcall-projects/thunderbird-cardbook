@@ -1,7 +1,7 @@
 <!ENTITY persTitleLabel "个人信息">
 <!ENTITY nameLabel "姓名">
 <!ENTITY fnLabel "姓名">
-<!ENTITY lastnameLabel "性">
+<!ENTITY lastnameLabel "姓">
 <!ENTITY firstnameLabel "名">
 <!ENTITY othernameLabel "其他名">
 <!ENTITY suffixnameLabel "后缀">

@@ -426,7 +426,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 							if (myPrefValue != "") {
 								var lString = "PREF=" + myPrefValue + ":";
 							} else {
-								var lString = "PREF:";
+								var lString = "PREF=1:";
 							}
 						} else {
 							var lString = "TYPE=PREF:";
@@ -443,7 +443,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 					var lString = "";
 					if (cardbookUtils.getPrefBooleanFromTypes(aArray[i][1])) {
 						if (aVersion == "4.0") {
-							lString = "PREF;";
+							lString = "PREF=1;";
 						} else {
 							lString = "TYPE=PREF;";
 						}

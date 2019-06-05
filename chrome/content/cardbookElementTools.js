@@ -387,6 +387,29 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aMenu.selectedIndex = defaultIndex;
 		},
 
+		loadSyncAddressBooks: function (aPopup) {
+			cardbookElementTools.deleteRows(aPopup.id);
+			var sortedAddressBooks = [];
+			for (var account of cardbookRepository.cardbookAccounts) {
+				if (account[1] && account[5] && cardbookUtils.isMyAccountRemote(account[6])) {
+					sortedAddressBooks.push([account[0], account[4], cardbookRepository.getABIconType(account[6])]);
+				}
+			}
+			sortedAddressBooks = cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
+			for (var i = 0; i < sortedAddressBooks.length; i++) {
+				var menuItem = document.createElement("menuitem");
+				menuItem.setAttribute("label", sortedAddressBooks[i][0]);
+				menuItem.setAttribute("value", sortedAddressBooks[i][1]);
+				menuItem.setAttribute("ABtype", sortedAddressBooks[i][2]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				menuItem.addEventListener("command", function(aEvent) {
+					cardbookSynchronization.syncAccount(this.value);
+					aEvent.stopPropagation();
+				}, false);
+				aPopup.appendChild(menuItem);
+			}
+		},
+
 		loadCategories: function (aPopupName, aMenuName, aDefaultPrefId, aDefaultCatId, aAddAllCats, aAddOnlyCats, aAddNoCats, aAddEmptyCats, aInclRestrictionList, aExclRestrictionList) {
 			var myPopup = document.getElementById(aPopupName);
 			cardbookElementTools.deleteRows(aPopupName);

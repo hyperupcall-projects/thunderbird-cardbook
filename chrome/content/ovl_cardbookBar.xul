@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
 <!-- for the button-appmenu class -->
 <?xml-stylesheet href="chrome://messenger/skin/primaryToolbar.css" type="text/css"?>
 <!-- for the search field -->
@@ -57,7 +58,10 @@
 				label="&cardbookToolbarSyncButtonLabel;"
 				tooltiptext="&cardbookToolbarSyncButtonTooltip;"
 				oncommand="cardbookSynchronization.syncAccounts();"
-				class="toolbarbutton-1"/>
+				class="toolbarbutton-1"
+				type="menu-button">
+				<menupopup id="cardbookToolbarSyncMenupopup" onpopupshowing="cardbookElementTools.loadSyncAddressBooks(this);"/>
+			</toolbarbutton>
 			<toolbarbutton id="cardbookToolbarWriteButton"
 				label="&cardbookToolbarWriteButtonLabel;"
 				tooltiptext="&cardbookToolbarWriteButtonTooltip;"

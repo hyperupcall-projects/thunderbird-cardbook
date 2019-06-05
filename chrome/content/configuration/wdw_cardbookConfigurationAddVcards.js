@@ -29,7 +29,9 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddVcards)) {
 			wdw_cardbookConfigurationAddVcards.loadMailAccounts();
 			wdw_cardbookConfigurationAddVcards.loadAB();
 			wdw_cardbookConfigurationAddVcards.loadContacts();
-			document.getElementById('filenameTextbox').value = window.arguments[0].fileName;
+			if (window.arguments[0].fileName != "") {
+				document.getElementById('filenameTextbox').value = window.arguments[0].fileName;
+			}
 		},
 
 		save: function () {
