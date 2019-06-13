@@ -14,7 +14,7 @@
 	id="wdw_findDuplicates" title="&wdw_findDuplicatesTitle;"
 	persist="screenX screenY width height sizemode" class="cardbookFindDuplicatesClass"
 	style="min-width:400px;min-height:100px;">
-	
+
 	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
 	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
@@ -23,6 +23,7 @@
 	<script src="chrome://cardbook/content/cardbookActions.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
+	<script src="chrome://cardbook/content/wdw_cardbook.js"/>
 	<script src="chrome://cardbook/content/findDuplicates/cardbookDuplicate.js"/>
 	<script src="chrome://cardbook/content/findDuplicates/wdw_findDuplicates.js"/>
 

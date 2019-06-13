@@ -254,6 +254,28 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 			wdw_findDuplicates.finishAction();
 		},
 
+		createDeleteButton: function (aRow, aName, aLabel) {
+			var aButton = document.createElement('button');
+			aRow.appendChild(aButton);
+			aButton.setAttribute('id', aName + 'Delete');
+			aButton.setAttribute('label', aLabel);
+			aButton.setAttribute('flex', '1');
+			function fireButton(event) {
+				var myId = this.id.replace(/Delete$/, "");
+				wdw_cardbook.deleteCardsAndValidate(wdw_findDuplicates.gResults[myId]);
+				wdw_findDuplicates.finishDeleteAction(myId);
+			};
+			aButton.addEventListener("click", fireButton, false);
+			aButton.addEventListener("input", fireButton, false);
+		},
+
+		finishDeleteAction: function (aId) {
+			// wdw_findDuplicates.gResults.splice(aId, 1);
+			document.getElementById(aId + 'Row').hidden = true;
+			document.getElementById(aId + 'Row').setAttribute('delete', 'true');
+			wdw_findDuplicates.finishAction();
+		},
+
 		finishAction: function () {
 			var i = 0;
 			var myShownCount = 0;
@@ -278,6 +300,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 			var aListRows = document.getElementById('fieldsVbox');
 			var buttonMergeLabel = cardbookRepository.strBundle.GetStringFromName("mergeCardsLabel");
 			var buttonForgetLabel = cardbookRepository.strBundle.GetStringFromName("forgetCardsLabel");
+			var buttonDeleteLabel = cardbookRepository.strBundle.GetStringFromName("deleteCardsLabel");
 
 			var myShownCount = 0;
 			for (var i = 0; i < wdw_findDuplicates.gResults.length; i++) {
@@ -306,6 +329,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 					wdw_findDuplicates.createForgetButton(aRow, i, buttonForgetLabel);
 					myShownCount++;
 				}
+				wdw_findDuplicates.createDeleteButton(aRow, i, buttonDeleteLabel);
 			}
 			wdw_findDuplicates.showLabels(myShownCount);
 		},

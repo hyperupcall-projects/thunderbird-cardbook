@@ -34,10 +34,8 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 				} else {
 					return {found: found, result: aEmail};
 				}
-			} else if (aDefaultDisplay != null && aDefaultDisplay !== undefined && aDefaultDisplay != "") {
-				return {found: found, result: aDefaultDisplay};
 			} else {
-				return {found: found, result: aEmail};
+				return {found: found, result: MailServices.headerParser.makeMailboxObject(aDefaultDisplay, aEmail).toString()};
 			}
 		},
 
@@ -51,9 +49,18 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 				var myCardBookResult = {};
 				if (showCondensedAddresses) {
 					if (names.value[i] != null && names.value[i] !== undefined && names.value[i] != "") {
-						results.push(FormatDisplayName(addresses.value[i], names.value[i], aContext));
+						var name = FormatDisplayName(addresses.value[i], names.value[i], aContext);
 					} else {
-						results.push(FormatDisplayName(addresses.value[i], "", aContext));
+						var name = FormatDisplayName(addresses.value[i], "", aContext);
+					}
+					if (!(name != null && name !== undefined && name != "")) {
+						if (names.value[i] != null && names.value[i] !== undefined && names.value[i] != "") {
+							results.push(names.value[i]);
+						} else {
+							results.push(addresses.value[i]);
+						}
+					} else {
+						results.push(name);
 					}
 				} else {
 					if (names.value[i] != null && names.value[i] !== undefined && names.value[i] != "") {
@@ -187,8 +194,6 @@ window.addEventListener("load", function(e) {
 	window.removeEventListener('load', arguments.callee, true);
 }, false);
 
-
-
 // for the displayed name of emails
 // FormatDisplayName
 (function() {
@@ -205,32 +210,18 @@ window.addEventListener("load", function(e) {
 		if (exclusive) {
 			if (showCondensedAddresses) {
 				var myCardBookResult = {};
-				myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0],arguments[1])
+				myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0],arguments[1]);
 				rv = myCardBookResult.result;
 			} else {
 				// Execute original function.
 				rv = _original.apply(null, arguments);
-				if (!(rv != null && rv !== undefined && rv != "")) {
-					if (arguments[1] != null && arguments[1] !== undefined && arguments[1] != "") {
-						rv = arguments[1];
-					} else {
-						rv = arguments[0];
-					}
-				}
 			}
 		} else {
 			var myCardBookResult = {};
-			myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0], arguments[1])
+			myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0], arguments[1]);
 			if (!myCardBookResult.found) {
 				// Execute original function.
 				rv = _original.apply(null, arguments);
-				if (!(rv != null && rv !== undefined && rv != "")) {
-					if (arguments[1] != null && arguments[1] !== undefined && arguments[1] != "") {
-						rv = arguments[1];
-					} else {
-						rv = arguments[0];
-					}
-				}
 			} else {
 				rv = myCardBookResult.result;
 			}
