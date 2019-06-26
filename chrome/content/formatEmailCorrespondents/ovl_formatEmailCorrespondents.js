@@ -9,11 +9,23 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 	}
 
 	var ovl_formatEmailCorrespondents = {
-
+		getIdentityForEmail: function(aEmail) {
+			let emailAddress = aEmail.toLowerCase();
+			for (let identity of fixIterator(MailServices.accounts.allIdentities, Components.interfaces.nsIMsgIdentity)) {
+				if (!identity.email) {
+					continue;
+				}
+				if (emailAddress == identity.email.toLowerCase()) {
+					return identity;
+				}
+			}
+			return null;
+		},
+		
 		getCardBookDisplayNameFromEmail: function(aEmail, aDefaultDisplay) {
 			var found = false;
 			var myResult = "";
-			if (aEmail != null && aEmail !== undefined && aEmail != "") {
+			if (aEmail) {
 				var myTestString = aEmail.toLowerCase();
 				for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
 					if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
@@ -29,13 +41,17 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 				}
 			}
 			if (found) {
-				if (myResult != null && myResult !== undefined && myResult != "") {
+				if (myResult) {
 					return {found: found, result: myResult};
 				} else {
 					return {found: found, result: aEmail};
 				}
 			} else {
-				return {found: found, result: MailServices.headerParser.makeMailboxObject(aDefaultDisplay, aEmail).toString()};
+				if (aDefaultDisplay) {
+					return {found: found, result: aDefaultDisplay};
+				} else {
+					return {found: found, result: aEmail};
+				}
 			}
 		},
 
@@ -46,24 +62,37 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 			var addresses = {}, names = {}, fullAddresses = {};
 			MailServices.headerParser.parseHeadersWithArray(aEmails, addresses, names, fullAddresses);
 			for (var i = 0; i < addresses.value.length; i++) {
-				var myCardBookResult = {};
-				if (showCondensedAddresses) {
-					if (names.value[i] != null && names.value[i] !== undefined && names.value[i] != "") {
-						var name = FormatDisplayName(addresses.value[i], names.value[i], aContext);
+				var identity = ovl_formatEmailCorrespondents.getIdentityForEmail(addresses.value[i]);
+				if (identity) {
+					results.push(identity.fullName);
+				} else if (showCondensedAddresses) {
+					var myCardBookResult = {};
+					myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(addresses.value[i], names.value[i]);
+					if (exclusive) {
+						results.push(myCardBookResult.result);
 					} else {
-						var name = FormatDisplayName(addresses.value[i], "", aContext);
-					}
-					if (!(name != null && name !== undefined && name != "")) {
-						if (names.value[i] != null && names.value[i] !== undefined && names.value[i] != "") {
-							results.push(names.value[i]);
+						if (!myCardBookResult.found) {
+							var card = getCardForEmail(addresses.value[i]).card;
+							if (card) {
+								if (card.getProperty("PreferDisplayName", "1") == "1") {
+									var displayName = card.displayName || null;
+								}
+							}
+							if (displayName) {
+								results.push(displayName);
+							} else {
+								if (names.value[i]) {
+									results.push(names.value[i]);
+								} else {
+									results.push(addresses.value[i]);
+								}
+							}
 						} else {
-							results.push(addresses.value[i]);
+							results.push(myCardBookResult.result);
 						}
-					} else {
-						results.push(name);
 					}
 				} else {
-					if (names.value[i] != null && names.value[i] !== undefined && names.value[i] != "") {
+					if (names.value[i]) {
 						results.push(names.value[i]);
 					} else {
 						results.push(addresses.value[i]);
@@ -203,32 +232,27 @@ window.addEventListener("load", function(e) {
 	// Override a function.
 	FormatDisplayName = function() {
 		
-		// Execute some action afterwards.
-		var exclusive = cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
 		var showCondensedAddresses = cardbookPreferences.getBoolPref("mail.showCondensedAddresses");
-		var rv = "";
-		if (exclusive) {
-			if (showCondensedAddresses) {
-				var myCardBookResult = {};
-				myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0],arguments[1]);
-				rv = myCardBookResult.result;
-			} else {
-				// Execute original function.
-				rv = _original.apply(null, arguments);
-			}
-		} else {
+		var exclusive = cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
+		var identity = ovl_formatEmailCorrespondents.getIdentityForEmail(arguments[0]);
+		if (identity) {
+			return _original.apply(null, arguments);
+		} else if (showCondensedAddresses) {
 			var myCardBookResult = {};
 			myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0], arguments[1]);
-			if (!myCardBookResult.found) {
-				// Execute original function.
-				rv = _original.apply(null, arguments);
+			if (exclusive) {
+				if (myCardBookResult.found) {
+					return myCardBookResult.result;
+				} else {
+					return MailServices.headerParser.makeMailboxObject(arguments[1], arguments[0]).toString();
+				}
 			} else {
-				rv = myCardBookResult.result;
+				if (!myCardBookResult.found) {
+					return _original.apply(null, arguments);
+				} else {
+					return myCardBookResult.result;
+				}
 			}
 		}
-		
-		// return the original result
-		return rv;
 	};
-
 })();

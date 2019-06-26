@@ -991,6 +991,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 			if (aCard.gender != "") {
 				document.getElementById('genderTextBox').value = cardbookRepository.cardbookGenderLookup[aCard.gender];
+				if (aReadOnly) {
+					document.getElementById('genderTextBox').setAttribute('readonly', 'true');
+				} else {
+					document.getElementById('genderTextBox').removeAttribute('readonly');
+				}
+			}
+
+			if (aReadOnly) {
+				var contextualGroupboxes = [ "fnGroupbox", "persBox", "orgBox" ];
+				for (contextualGroupbox of contextualGroupboxes) {
+					document.getElementById(contextualGroupbox).addEventListener("popupshowing", cardbookRichContext.loadCopyContext, true);
+				}
 			}
             
 			var myRemainingOthers = [];
@@ -1270,24 +1282,21 @@ if ("undefined" == typeof(cardbookUtils)) {
 			if (aCard.version != aTargetVersion) {
 				converted = true;
 				aCard.version = aTargetVersion;
-				let listOfChangedFields = [ [ 'birthplace', 'X-BIRTHPLACE' ], [ 'anniversary', 'X-ANNIVERSARY' ], [ 'deathdate', 'X-DEATHDATE' ], [ 'deathplace', 'X-DEATHPLACE' ],
-											[ 'gender', 'X-GENDER' ] ];
-				for (let j = 0; j < listOfChangedFields.length; j++) {
-					let myField = listOfChangedFields[j][0];
-					let myNewField = listOfChangedFields[j][1];
+				for (let newField of cardbookRepository.newFields) {
+					let oldField = 'X-' + newField.toUpperCase();
 					if (aTargetVersion == "3.0") {
-						if (aCard[myField] != "") {
-							aCard.others.push(myNewField + ":" + aCard[myField]);
-							if (!cardbookRepository.possibleCustomFields[myNewField].add && !cardbookRepository.possibleCustomFields[myNewField].added) {
-								cardbookRepository.possibleCustomFields[myNewField].add = true;
+						if (aCard[newField] != "") {
+							aCard.others.push(oldField + ":" + aCard[newField]);
+							if (!cardbookRepository.possibleCustomFields[oldField].add && !cardbookRepository.possibleCustomFields[oldField].added) {
+								cardbookRepository.possibleCustomFields[oldField].add = true;
 							}
-							aCard[myField] = "";
+							aCard[newField] = "";
 						}
 					} else if (aTargetVersion == "4.0") {
 						for (let k = 0; k < aCard.others.length; k++) {
-							if (aCard.others[k].startsWith(myNewField + ":")) {
-								let myFieldRegExp = new RegExp("^" + myNewField + ":");
-								aCard[myField] = aCard.others[k].replace(myFieldRegExp, "");
+							if (aCard.others[k].startsWith(oldField + ":")) {
+								let newFieldRegExp = new RegExp("^" + oldField + ":");
+								aCard[newField] = aCard.others[k].replace(newFieldRegExp, "");
 								aCard.others.splice(k,1);
 								break;
 							}

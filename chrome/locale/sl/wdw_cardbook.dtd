@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Poišči dogodke koledarja, povezane s tem e-poštnim naslovom">
 <!ENTITY openURLTreeLabel "Odpri URL">
 
-<!ENTITY copyCardTreeLabel "Kopiraj vnos">
-<!ENTITY pasteCardTreeLabel "??Paste entry??">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Sestavi novo sporočilo">
 <!ENTITY toEmailCardFromCardsLabel "Sestavi novo sporočilo">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Sestavi novo sporočilo (kopija/kp)">

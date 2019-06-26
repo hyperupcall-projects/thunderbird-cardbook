@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "このメールアドレスに関連するカレンダーイベントを検索">
 <!ENTITY openURLTreeLabel "URLを開く">
 
-<!ENTITY copyCardTreeLabel "項目をコピー">
-<!ENTITY pasteCardTreeLabel "項目を貼り付け">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "新しいメッセージを作成">
 <!ENTITY toEmailCardFromCardsLabel "新しいメッセージを作成">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "新しいメッセージを作成（Cc）">

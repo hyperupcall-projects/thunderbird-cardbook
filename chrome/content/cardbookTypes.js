@@ -559,7 +559,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 						if (myValue != "") {
 							currentRow = cardbookElementTools.addGridRow(aOrigBox, 'orgRow_' + i, {align: 'center'});
 							cardbookElementTools.addLabel(currentRow, 'orgLabel_' + i, myOrgStructure[i], 'orgTextBox_' + i, {class: 'header'});
-							cardbookElementTools.addTextbox(currentRow, 'orgTextBox_' + i, myValue, {flex: '1', readonly: 'true'});
+							cardbookElementTools.addTextbox(currentRow, 'orgTextBox_' + i, myValue, {flex: '1', readonly: 'true', fieldName: 'org.' + i, fieldLabel: myOrgStructure[i]});
 						}
 					} else {
 						currentRow = cardbookElementTools.addGridRow(aOrigBox, 'orgRow_' + i, {align: 'center'});
@@ -573,8 +573,9 @@ if ("undefined" == typeof(cardbookTypes)) {
 				if (aReadOnly) {
 					if (myOrgValue != "") {
 						currentRow = cardbookElementTools.addGridRow(aOrigBox, 'orgRow_0', {align: 'center'});
-						cardbookElementTools.addLabel(currentRow, 'orgLabel', cardbookRepository.strBundle.GetStringFromName("orgLabel"), 'orgTextBox_0', {class: 'header'});
-						cardbookElementTools.addTextbox(currentRow, 'orgTextBox_0', myOrgValue, {flex: '1', readonly: 'true'});
+						var myLabel = cardbookRepository.strBundle.GetStringFromName("orgLabel");
+						cardbookElementTools.addLabel(currentRow, 'orgLabel', myLabel, 'orgTextBox_0', {class: 'header'});
+						cardbookElementTools.addTextbox(currentRow, 'orgTextBox_0', myOrgValue, {flex: '1', readonly: 'true', fieldName: 'org', fieldLabel: myLabel});
 					}
 				} else {
 					currentRow = cardbookElementTools.addGridRow(aOrigBox, 'orgRow_0', {align: 'center'});
@@ -631,7 +632,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 					if (myValue != "") {
 						currentRow = cardbookElementTools.addGridRow(aOrigBox, myField + 'Row', {align: 'center'});
 						cardbookElementTools.addLabel(currentRow, myField + 'Label', myLabel, myField + 'TextBox', {class: 'header'});
-						cardbookElementTools.addTextbox(currentRow, myField + 'TextBox', myValue, {flex: '1', readonly: 'true'});
+						cardbookElementTools.addTextbox(currentRow, myField + 'TextBox', myValue, {flex: '1', readonly: 'true', fieldName: myCode, fieldLabel: myLabel});
 					}
 				} else {
 					currentRow = cardbookElementTools.addGridRow(aOrigBox, myField + 'Row', {align: 'center'});
@@ -1136,11 +1137,17 @@ if ("undefined" == typeof(cardbookTypes)) {
 				document.getElementById(aType + '_' + aIndex + '_prefWeightBox').setAttribute('hidden', 'true');
 			}
 			
+			var myContextMenu  = aType + 'TreeContextMenu';
 			var dateFormat = cardbookPreferences.getDateFormat(aDirPrefId, aVersion);
-			var myDate = cardbookDates.getFormattedDateForDateString(aEventType[0], dateFormat, cardbookRepository.dateDisplayedFormat);
-			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_typeBox', myDate, {readonly: 'true'});
+			var myFormattedDate = cardbookDates.getFormattedDateForDateString(aEventType[0], dateFormat, cardbookRepository.dateDisplayedFormat);
+			var myDate = cardbookDates.convertDateStringToDate(aEventType[0], dateFormat);
+			var myDateString = cardbookDates.convertDateToDateString(myDate, "4.0");
+			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_typeBox', myFormattedDate, {context: myContextMenu, readonly: 'true',
+												fieldName: aType, fieldValue: myDateString + "::" + aEventType[1] + "::" + aEventType[2]});
 	
-			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_valueBox', aEventType[1], {readonly: 'true', flex: '1'});
+			cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_valueBox', aEventType[1],
+											{context: myContextMenu, readonly: 'true', flex: '1', fieldName: aType,
+												fieldValue: myDateString + "::" + aEventType[1] + "::" + aEventType[2]});
 		},
 
 		loadMailPopularity: function (aCard, aReadOnly) {

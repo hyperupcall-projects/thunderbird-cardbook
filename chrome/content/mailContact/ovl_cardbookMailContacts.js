@@ -242,10 +242,8 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 		if (showCondensedAddresses) {
 			if (exclusive) {
 				arguments[1].setAttribute("hascard", myCardBookResult.found.toString());
-				arguments[1].setAttribute("label", myCardBookResult.result);
 			} else if (myCardBookResult.found) {
 				arguments[1].setAttribute("hascard", myCardBookResult.found.toString());
-				arguments[1].setAttribute("label", myCardBookResult.result);
 			}
 		} else {
 			if (exclusive) {

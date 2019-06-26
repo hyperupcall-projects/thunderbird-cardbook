@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Encontrar los eventos de esta dirección de correo">
 <!ENTITY openURLTreeLabel "Abrir la URL">
 
-<!ENTITY copyCardTreeLabel "Copiar esta línea">
-<!ENTITY pasteCardTreeLabel "Pegar la línea">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Escribir un nuevo mensaje">
 <!ENTITY toEmailCardFromCardsLabel "Escribir un nuevo mensaje">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Escribir un nuevo mensaje (copia / cc)">

@@ -450,16 +450,6 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			catch(e) {
 				var prompts = Services.prompt;
 				var errorTitle = "sendHTTPRequest error";
-				if (this.url) {
-					Services.console.logStringMessage("test this.url : " + this.url.toSource());
-				} else {
-					Services.console.logStringMessage("test no this.url");
-				}
-				if (this.user) {
-					Services.console.logStringMessage("test this.user : " + this.user.toSource());
-				} else {
-					Services.console.logStringMessage("test no this.user");
-				}
 				prompts.alert(null, errorTitle, e);
 				if (this.target && this.target.onDAVQueryComplete) {
 					this.target.onDAVQueryComplete(666, "", this.askCertificate, "", 0);

@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Hitta kalenderhändelser relaterade till den här mejladressen">
 <!ENTITY openURLTreeLabel "Öppna URL">
 
-<!ENTITY copyCardTreeLabel "Kopiera vald">
-<!ENTITY pasteCardTreeLabel "Klistra in fältet">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Mejla kontakter">
 <!ENTITY toEmailCardFromCardsLabel "Mejla kontakter">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Mejla kontakter (Kopia / cc)">

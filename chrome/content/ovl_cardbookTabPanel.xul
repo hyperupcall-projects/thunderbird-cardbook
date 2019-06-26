@@ -35,6 +35,7 @@
 		<menupopup id="emailTreeContextMenu"/>
 		<menupopup id="imppTreeContextMenu"/>
 		<menupopup id="urlTreeContextMenu"/>
+		<menupopup id="eventTreeContextMenu"/>
 		<menupopup id="accountsOrCatsTreeContextMenu"/>
 		<menupopup id="cardsTreeContextMenu"/>
 		<menupopup id="imageCardContextMenu"/>
@@ -114,7 +115,7 @@
 													<groupbox id="fnGroupbox">
 														<caption id="fnLabel" label="&fnLabel;" class="header"/>
 														<hbox flex="1" class="indent">
-															<textbox id="fnTextBox" flex="1"/>
+															<textbox id="fnTextBox" flex="1" fieldName="fn"/>
 														</hbox>
 													</groupbox>
 												</vbox>
@@ -132,51 +133,51 @@
 															<rows id="persRows">
 																<row id="lastnameRow" align="center">
 																	<label id="lastnameLabel" value="&lastnameLabel;" control="lastnameTextBox" class="header"/>
-																	<textbox id="lastnameTextBox"/>
+																	<textbox id="lastnameTextBox" fieldName="lastname"/>
 																</row>
 																<row id="firstnameRow" align="center">
 																	<label id="firstnameLabel" value="&firstnameLabel;" control="firstnameTextBox" class="header"/>
-																	<textbox id="firstnameTextBox"/>
+																	<textbox id="firstnameTextBox" fieldName="firstname"/>
 																</row>
 																<row id="othernameRow" align="center">
 																	<label id="othernameLabel" value="&othernameLabel;" control="othernameTextBox" class="header"/>
-																	<textbox id="othernameTextBox"/>
+																	<textbox id="othernameTextBox" fieldName="othername"/>
 																</row>
 																<row id="prefixnameRow" align="center">
 																	<label id="prefixnameLabel" value="&prefixnameLabel;" control="prefixnameTextBox" class="header"/>
-																	<textbox id="prefixnameTextBox"/>
+																	<textbox id="prefixnameTextBox" fieldName="prefixname"/>
 																</row>
 																<row id="suffixnameRow" align="center">
 																	<label id="suffixnameLabel" value="&suffixnameLabel;" control="suffixnameTextBox" class="header"/>
-																	<textbox id="suffixnameTextBox"/>
+																	<textbox id="suffixnameTextBox" fieldName="suffixname"/>
 																</row>
 																<row id="nicknameRow" align="center">
 																	<label id="nicknameLabel" value="&nicknameLabel;" control="nicknameTextBox" class="header"/>
-																	<textbox id="nicknameTextBox"/>
+																	<textbox id="nicknameTextBox" fieldName="nickname"/>
 																</row>
 																<row id="genderRow" align="center">
 																	<label id="genderLabel" value="&genderLabel;" control="genderTextBox" class="header"/>
-																	<textbox id="genderTextBox"/>
+																	<textbox id="genderTextBox" fieldName="gender"/>
 																</row>
 																<row id="bdayRow" align="center">
 																	<label id="bdayLabel" value="&bdayLabel;" control="bdayTextBox" class="header"/>
-																	<textbox id="bdayTextBox"/>
+																	<textbox id="bdayTextBox" fieldName="bday"/>
 																</row>
 																<row id="birthplaceRow" align="center">
 																	<label id="birthplaceLabel" value="&birthplaceLabel;" control="birthplaceTextBox" class="header"/>
-																	<textbox id="birthplaceTextBox"/>
+																	<textbox id="birthplaceTextBox" fieldName="birthplace"/>
 																</row>
 																<row id="deathdateRow" align="center">
 																	<label id="deathdateLabel" value="&deathdateLabel;" control="deathdateTextBox" class="header"/>
-																	<textbox id="deathdateTextBox"/>
+																	<textbox id="deathdateTextBox" fieldName="deathdate"/>
 																</row>
 																<row id="deathplaceRow" align="center">
 																	<label id="deathplaceLabel" value="&deathplaceLabel;" control="deathplaceTextBox" class="header"/>
-																	<textbox id="deathplaceTextBox"/>
+																	<textbox id="deathplaceTextBox" fieldName="deathplace"/>
 																</row>
 																<row id="anniversaryRow" align="center">
 																	<label id="anniversaryLabel" value="&anniversaryLabel;" control="anniversaryTextBox" class="header"/>
-																	<textbox id="anniversaryTextBox"/>
+																	<textbox id="anniversaryTextBox" fieldName="anniversary"/>
 																</row>
 															</rows>
 														</grid>

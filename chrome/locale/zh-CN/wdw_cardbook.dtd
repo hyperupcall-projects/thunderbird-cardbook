@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "查找关联此邮件地址的日历事件">
 <!ENTITY openURLTreeLabel "打开 URL">
 
-<!ENTITY copyCardTreeLabel "复制项">
-<!ENTITY pasteCardTreeLabel "粘贴项">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "编写新消息">
 <!ENTITY toEmailCardFromCardsLabel "编写新消息">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "编写新消息 (复制 / 抄送)">

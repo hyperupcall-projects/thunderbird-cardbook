@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Zoek agenda-gebeurtenissen gerelateerd aan dit e-mail adres">
 <!ENTITY openURLTreeLabel "Open URL">
 
-<!ENTITY copyCardTreeLabel "Kopieëren entry">
-<!ENTITY pasteCardTreeLabel "Overnemen entry">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Nieuw bericht aanmaken">
 <!ENTITY toEmailCardFromCardsLabel "Nieuw bericht aanmaken">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Nieuw bericht aanmaken (copy / cc)">

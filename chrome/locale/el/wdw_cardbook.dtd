@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Εύρεση συμβάντων ημερολογίου που σχετίζονται με αυτήν τη διεύθυνση ηλεκτρονικού ταχυδρομείου">
 <!ENTITY openURLTreeLabel "Άνοιγμα παγκόσμιο εντοπισμό πόρων">
 
-<!ENTITY copyCardTreeLabel "Αντιγράψτε πεδίο">
-<!ENTITY pasteCardTreeLabel "Επικόλληση πεδίο">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Γράψτε ένα νέο μήνυμα">
 <!ENTITY toEmailCardFromCardsLabel "Γράψτε ένα νέο μήνυμα">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Γράψτε ένα νέο μήνυμα (Κοιν)">

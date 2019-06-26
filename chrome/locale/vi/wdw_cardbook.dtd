@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Tìm sự kiện lịch có liên quan đến địa chỉ email này">
 <!ENTITY openURLTreeLabel "Địa chỉ URL mở">
 
-<!ENTITY copyCardTreeLabel "Chép nhập">
-<!ENTITY pasteCardTreeLabel "Dán nhập">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Viết một thư mới">
 <!ENTITY toEmailCardFromCardsLabel "Viết một thư mới">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Viết một thư mới (Bản / Cc)">

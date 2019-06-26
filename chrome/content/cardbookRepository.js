@@ -42,6 +42,7 @@ var cardbookRepository = {
 					"technicalForTree": ["cardIcon", "name", "dirPrefId", "uid", "cbid", "class1", "etag", "geo", "mailer",
 											"prodid", "tz", "sortstring", "kind"] },
 
+	newFields : [ 'gender', 'birthplace', 'anniversary', 'deathdate', 'deathplace' ],
 	dateFields : [ 'bday', 'anniversary', 'deathdate' ],
 	multilineFields : [ 'email', 'tel', 'adr', 'impp', 'url' ],
 	prefCSVPrefix : "*:",
@@ -197,6 +198,9 @@ var cardbookRepository = {
 	cardbookComplexSearchPrefId : "",
 	// used to copy and paste 
 	currentCopiedEntry : [],
+	currentCopiedEntryValue : "",
+	currentCopiedEntryName : "",
+	currentCopiedEntryLabel : "",
 
 	autoSync : {},
 	autoSyncInterval : {},

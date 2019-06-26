@@ -33,6 +33,7 @@
         persist="screenX screenY width height sizemode"
         height="550" width="710">
 
+	<script src="chrome://cardbook/content/cardbookRichContext.js"/>
 	<script src="chrome://cardbook/content/layout/ovl_cardbookLayout.js"/>
 	<script src="chrome://cardbook/content/cardbookActions.js"/>
 	<script src="chrome://cardbook/content/wdw_cardbook.js"/>

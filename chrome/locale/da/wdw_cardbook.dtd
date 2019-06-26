@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Find kalenderbegivenheder relateret til denne e-mailadresse">
 <!ENTITY openURLTreeLabel "Åbn URL">
 
-<!ENTITY copyCardTreeLabel "Kopier indgang">
-<!ENTITY pasteCardTreeLabel "Indsæt indgang">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Skriv en ny meddelelse">
 <!ENTITY toEmailCardFromCardsLabel "Skriv en ny meddelelse">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Skriv en ny meddelelse (kopi / cc)">

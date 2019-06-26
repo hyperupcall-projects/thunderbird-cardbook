@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Suche Termine in Bezug auf diese Email-Adresse">
 <!ENTITY openURLTreeLabel "URL öffnen">
 
-<!ENTITY copyCardTreeLabel "Eintrag kopieren">
-<!ENTITY pasteCardTreeLabel "Eintrag einfügen">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Neue Nachricht verfassen (An / To)">
 <!ENTITY toEmailCardFromCardsLabel "Neue Nachricht verfassen (An / To)">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Neue Nachricht verfassen (Kopie / Cc)">

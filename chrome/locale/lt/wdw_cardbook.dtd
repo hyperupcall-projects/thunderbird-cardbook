@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Rasti kalendoriaus įvykius, susijusius su šiuo elektroninio pašto adresu">
 <!ENTITY openURLTreeLabel "Atidaryti tinklalapį">
 
-<!ENTITY copyCardTreeLabel "Kopijuoti lauką">
-<!ENTITY pasteCardTreeLabel "Įdėti lauką">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Rašyti naują laišką">
 <!ENTITY toEmailCardFromCardsLabel "Rašyti naują laišką">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Rašyti naują laišką (Kopija)">

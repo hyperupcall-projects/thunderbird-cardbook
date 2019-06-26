@@ -12,8 +12,8 @@
 	persist="screenX screenY width height"
 	style="min-width:200px;min-height:50px;">
 	
+	<script src="chrome://cardbook/content/cardbookRichContext.js"/>
 	<script src="chrome://cardbook/content/cardbookNotifications.js"/>
-	<script src="chrome://cardbook/content/cardEdition/wdw_cardEdition.js"/>
 	<script src="chrome://cardbook/content/configuration/wdw_cardbookConfiguration.js"/>
 	<script src="chrome://cardbook/content/configuration/wdw_cardbookConfigurationAddCustomField.js"/>
 

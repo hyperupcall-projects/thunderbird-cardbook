@@ -1024,86 +1024,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			wdw_cardEdition.workingCard.fn = myNewFn;
 		},
 
-		loadRichContext: function(aEvent)
-		{
-			if (aEvent.target.inputField) {
-				var myMenu = document.getAnonymousElementByAttribute(aEvent.target.inputField.parentNode, "anonid", "input-box-contextmenu");
-				if (document.getElementById('cardbookSeparator::' + aEvent.target.id)) {
-					myMenu.removeChild(document.getElementById('cardbookSeparator::' + aEvent.target.id));
-				}
-				if (document.getElementById('cardbookToUpperCase::' + aEvent.target.id)) {
-					myMenu.removeChild(document.getElementById('cardbookToUpperCase::' + aEvent.target.id));
-				}
-				if (document.getElementById('cardbookToLowerCase::' + aEvent.target.id)) {
-					myMenu.removeChild(document.getElementById('cardbookToLowerCase::' + aEvent.target.id));
-				}
-	
-				var myMenuSeparator = document.createElement("menuseparator");
-				myMenuSeparator.setAttribute("id", 'cardbookSeparator::' + aEvent.target.id);
-				myMenu.appendChild(myMenuSeparator);
-	
-				var myMenuItem = document.createElement("menuitem");
-				myMenuItem.setAttribute("id", 'cardbookToUpperCase::' + aEvent.target.id);
-				myMenuItem.addEventListener("command", function(aEvent)
-					{
-						var tmpArray = this.id.split('::');
-						var myTextbox = document.getElementById(tmpArray[1]);
-						var myTextboxValue = myTextbox.value;
-						var result = "";
-						for (var i = 0; i < myTextboxValue.length; i++) {
-							if (i >= myTextbox.selectionStart && i < myTextbox.selectionEnd) {
-								result = result + myTextboxValue[i].toUpperCase();
-							} else {
-								result = result + myTextboxValue[i];
-							}
-						}
-						myTextbox.value = result;
-						if (myTextbox.oninput) {
-							myTextbox.oninput();
-						}
-					}, false);
-				myMenuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("toUpperCase"));
-				myMenu.appendChild(myMenuItem);
-				if (aEvent.target.getAttribute("readonly") == "true") {
-					myMenuItem.disabled = true;
-				} else if (aEvent.target.selectionStart == aEvent.target.selectionEnd) {
-					myMenuItem.disabled = true;
-				} else {
-					myMenuItem.disabled = false;
-				}
-				
-				var myMenuItem = document.createElement("menuitem");
-				myMenuItem.setAttribute("id", 'cardbookToLowerCase::' + aEvent.target.id);
-				myMenuItem.addEventListener("command", function(aEvent)
-					{
-						var tmpArray = this.id.split('::');
-						var myTextbox = document.getElementById(tmpArray[1]);
-						var myTextboxValue = myTextbox.value;
-						var result = "";
-						for (var i = 0; i < myTextboxValue.length; i++) {
-							if (i >= myTextbox.selectionStart && i < myTextbox.selectionEnd) {
-								result = result + myTextboxValue[i].toLowerCase();
-							} else {
-								result = result + myTextboxValue[i];
-							}
-						}
-						myTextbox.value = result;
-						if (myTextbox.oninput) {
-							myTextbox.oninput();
-						}
-					}, false);
-				myMenuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("toLowerCase"));
-				myMenu.appendChild(myMenuItem);
-				if (aEvent.target.getAttribute("readonly") == "true") {
-					myMenuItem.disabled = true;
-				} else if (aEvent.target.selectionStart == aEvent.target.selectionEnd) {
-					myMenuItem.disabled = true;
-				} else {
-					myMenuItem.disabled = false;
-				}
-			}
-		},
-
 		loadDateFormatLabels: function () {
 			var dateFormat = cardbookDates.getDateFormatLabel(wdw_cardEdition.workingCard.dirPrefId, wdw_cardEdition.workingCard.version);
 			myD = cardbookRepository.strBundle.GetStringFromName("dateFormatsDLabel");
@@ -1233,7 +1153,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				}
 			};
 			document.getElementById('adrPanel').addEventListener("popupshown", firePopupShownAdr, false);
-			// save the information in case of a hiding (especially when another window opens up
+			// save the information in case of a hiding (especially when another window opens up)
 			function firePopupHidingAdr() {
 				wdw_cardEdition.validateAdrPanel();
 				wdw_cardEdition.cancelAdrPanel();
@@ -1482,5 +1402,3 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 	};
 
 };
-
-window.addEventListener("popupshowing", wdw_cardEdition.loadRichContext, true);

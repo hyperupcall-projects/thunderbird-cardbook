@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Găsește evenimente din calendar în legătură cu această adresă">
 <!ENTITY openURLTreeLabel "Deschide adresa URL">
 
-<!ENTITY copyCardTreeLabel "Copiază înregistrarea">
-<!ENTITY pasteCardTreeLabel "Lipeşte înregistrarea">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Scrie un mesaj nou">
 <!ENTITY toEmailCardFromCardsLabel "Scrie un mesaj nou">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Scrie un mesaj nou (copie / cc)">

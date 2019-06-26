@@ -13,9 +13,9 @@
 	persist="screenX screenY width height"
 	style="min-width:200px;min-height:50px;">
 	
+	<script src="chrome://cardbook/content/cardbookRichContext.js"/>
 	<script src="chrome://cardbook/content/cardbookNotifications.js"/>
-	<script src="chrome://cardbook/content/cardEdition/wdw_cardEdition.js"/>
-	<script src="wdw_cardbookRenameField.js"/>
+	<script src="chrome://cardbook/content/wdw_cardbookRenameField.js"/>
 
 	<keyset id="wdw_cardbookRenameField-keys">
 		<key keycode="VK_ESCAPE" oncommand="wdw_cardbookRenameField.cancel();"/>

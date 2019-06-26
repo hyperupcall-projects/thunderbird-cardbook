@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Temukan acara kalender yang terkait dengan alamat email ini">
 <!ENTITY openURLTreeLabel "Buka Alamat URL">
 
-<!ENTITY copyCardTreeLabel "Salin Data">
-<!ENTITY pasteCardTreeLabel "Tempel Data">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Tulis pesan baru">
 <!ENTITY toEmailCardFromCardsLabel "Tulis pesan baru">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Tulis pesan baru (Salinan / Cc)">

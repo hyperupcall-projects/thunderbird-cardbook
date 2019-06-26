@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Искать события календаря, связанные с этим адресом">
 <!ENTITY openURLTreeLabel "Открыть URL">
 
-<!ENTITY copyCardTreeLabel "Копировать значение">
-<!ENTITY pasteCardTreeLabel "Вставить значение">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Создать сообщение">
 <!ENTITY toEmailCardFromCardsLabel "Создать сообщение">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Создать сообщение (копию)">

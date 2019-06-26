@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "이 이메일 주소와 관련된 캘린더 일정 찾기">
 <!ENTITY openURLTreeLabel "열린 URL">
 
-<!ENTITY copyCardTreeLabel "항목 복사">
-<!ENTITY pasteCardTreeLabel "항목 붙여 넣기">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "새 메시지 쓰기">
 <!ENTITY toEmailCardFromCardsLabel "새 메시지 쓰기">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "새 메시지 쓰기(참조)">

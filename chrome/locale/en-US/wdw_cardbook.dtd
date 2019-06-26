@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Find Calendar Events Related to this Email Address">
 <!ENTITY openURLTreeLabel "Open URL">
 
-<!ENTITY copyCardTreeLabel "Copy Entry">
-<!ENTITY pasteCardTreeLabel "Paste Entry">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Write a New Message">
 <!ENTITY toEmailCardFromCardsLabel "Write a New Message">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Write a New Message (copy / cc)">

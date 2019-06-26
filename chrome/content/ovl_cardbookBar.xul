@@ -224,7 +224,7 @@
 			<menuitem id="cardbookContactsMenuCutCards" label="&cutCardFromCardsLabel;" oncommand="wdw_cardbook.cutCardsFromCards();"/>
 			<menuitem id="cardbookContactsMenuCopyCards" label="&copyCardFromCardsLabel;" oncommand="wdw_cardbook.copyCardsFromCards();"/>
 			<menuitem id="cardbookContactsMenuPasteCards" label="&pasteCardFromCardsLabel;" oncommand="wdw_cardbook.pasteCards();"/>
-			<menuitem id="cardbookContactsMenuPasteEntry" label="&pasteCardTreeLabel;" oncommand="wdw_cardbook.pasteEntryFromTree();"/>
+			<menuitem id="cardbookContactsMenuPasteEntry" oncommand="wdw_cardbook.pasteFieldValue();"/>
 			<menuseparator/>
 			<menuitem id="cardbookContactsMenuPrint" label="&cardbookToolbarPrintButtonLabel;" oncommand="wdw_cardbook.printFromCards();"/>
 			<menuseparator/>
@@ -249,16 +249,16 @@
 		</menupopup>
 	</menu>
 
-	<menupopup id="adrTreeContextMenu">
+	<menupopup id="adrTreeContextMenu" onpopupshowing="wdw_cardbook.adrTreeContextShowing(event);">
 		<menuitem id="localizeadrTree" label="&localizeadrTreeLabel;" oncommand="wdw_cardbook.localizeCardFromTree();"/>
 		<menuseparator/>
-		<menuitem id="copyadrTree" label="&copyCardTreeLabel;" oncommand="wdw_cardbook.copyEntryFromTree();"/>
+		<menuitem id="copyadrTree" oncommand="wdw_cardbook.copyEntryFromTree();"/>
 	</menupopup>
 
 	<menupopup id="telTreeContextMenu" onpopupshowing="wdw_cardbook.telTreeContextShowing();">
 		<menuitem id="connecttelTree" label="&IMPPMenuLabel;" oncommand="wdw_cardbook.openTelFromTree();"/>
 		<menuseparator/>
-		<menuitem id="copytelTree" label="&copyCardTreeLabel;" oncommand="wdw_cardbook.copyEntryFromTree();"/>
+		<menuitem id="copytelTree" oncommand="wdw_cardbook.copyEntryFromTree();"/>
 	</menupopup>
 
 	<menupopup id="emailTreeContextMenu" onpopupshowing="wdw_cardbook.emailTreeContextShowing();">
@@ -269,19 +269,23 @@
 		<menuitem id="findemailemailTree" label="&findemailemailTreeLabel;" oncommand="wdw_cardbook.findEmailsFromTree();"/>
 		<menuitem id="findeventemailTree" label="&findeventemailTreeLabel;" oncommand="wdw_cardbook.findEventsFromTree();"/>
 		<menuseparator/>
-		<menuitem id="copyemailTree" label="&copyCardTreeLabel;" oncommand="wdw_cardbook.copyEntryFromTree();"/>
+		<menuitem id="copyemailTree" oncommand="wdw_cardbook.copyEntryFromTree();"/>
 	</menupopup>
 
 	<menupopup id="imppTreeContextMenu" onpopupshowing="wdw_cardbook.imppTreeContextShowing();">
 		<menuitem id="connectimppTree" label="&IMPPMenuLabel;" oncommand="wdw_cardbook.openIMPPFromTree();"/>
 		<menuseparator/>
-		<menuitem id="copyimppTree" label="&copyCardTreeLabel;" oncommand="wdw_cardbook.copyEntryFromTree();"/>
+		<menuitem id="copyimppTree" oncommand="wdw_cardbook.copyEntryFromTree();"/>
 	</menupopup>
 
-	<menupopup id="urlTreeContextMenu">
+	<menupopup id="urlTreeContextMenu" onpopupshowing="wdw_cardbook.urlTreeContextShowing();">
 		<menuitem id="openURLTree" label="&openURLTreeLabel;" oncommand="wdw_cardbook.openURLFromTree();"/>
 		<menuseparator/>
-		<menuitem id="copyurlTree" label="&copyCardTreeLabel;" oncommand="wdw_cardbook.copyEntryFromTree();"/>
+		<menuitem id="copyurlTree" oncommand="wdw_cardbook.copyEntryFromTree();"/>
+	</menupopup>
+
+	<menupopup id="eventTreeContextMenu" onpopupshowing="wdw_cardbook.eventTreeContextShowing();">
+		<menuitem id="copyeventTree" oncommand="wdw_cardbook.copyEntryFromEvent();"/>
 	</menupopup>
 
 	<menupopup id="accountsOrCatsTreeContextMenu" onpopupshowing="wdw_cardbook.accountsOrCatsTreeContextShowing();">
@@ -355,7 +359,7 @@
 		<menuitem id="cutCardsFromCards" label="&cutCardFromCardsLabel;" oncommand="wdw_cardbook.cutCardsFromCards();"/>
 		<menuitem id="copyCardsFromCards" label="&copyCardFromCardsLabel;" oncommand="wdw_cardbook.copyCardsFromCards();"/>
 		<menuitem id="pasteCardsFromCards" label="&pasteCardFromCardsLabel;" oncommand="wdw_cardbook.pasteCards();"/>
-		<menuitem id="pasteEntryFromCards" label="&pasteCardTreeLabel;" oncommand="wdw_cardbook.pasteEntryFromTree();"/>
+		<menuitem id="pasteEntryFromCards" oncommand="wdw_cardbook.pasteFieldValue();"/>
 		<menuseparator/>
 		<menuitem id="duplicateCardsFromCards" label="&duplicateCardFromCardsLabel;" oncommand="wdw_cardbook.duplicateCards();"/>
 		<menuitem id="mergeCardsFromCards" label="&mergeCardsFromCardsLabel;" oncommand="wdw_cardbook.mergeCards();"/>

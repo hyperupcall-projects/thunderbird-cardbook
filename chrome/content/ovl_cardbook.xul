@@ -8,6 +8,7 @@
 <overlay id="ovl_cardbook"
 	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
 	
+	<script src="chrome://cardbook/content/cardbookRichContext.js"/>
 	<script src="wdw_log.js"/>
 	<script src="cardbookEncryptor.js"/>
 	<script src="cardbookIndexedDB.js"/>

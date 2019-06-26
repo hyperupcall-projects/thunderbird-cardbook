@@ -34,6 +34,6 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddIMPP)) {
 
 };
 
-window.addEventListener("popupshowing", wdw_cardEdition.loadRichContext, true);
+window.addEventListener("popupshowing", cardbookRichContext.loadRichContext, true);
 window.addEventListener("input", wdw_cardbookConfigurationAddIMPP.checkRequired, true);
 window.addEventListener("command", wdw_cardbookConfigurationAddIMPP.checkRequired, true);

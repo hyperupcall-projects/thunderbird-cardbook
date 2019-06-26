@@ -2482,28 +2482,67 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		copyEntryFromTree: function () {
-			var myCard = cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+document.getElementById('uidTextBox').value];
-			if (wdw_cardbook.currentType == "adr") {
-				var myResult = cardbookUtils.formatAddress(myCard[wdw_cardbook.currentType][wdw_cardbook.currentIndex][0]);
-				myResult = document.getElementById('fnTextBox').value + "\n" + myResult;
-			} else {
-				var myResult = myCard[wdw_cardbook.currentType][wdw_cardbook.currentIndex][0][0];
-			}
-			cardbookRepository.currentCopiedEntry = [];
-			cardbookRepository.currentCopiedEntry.push([wdw_cardbook.currentType, myCard[wdw_cardbook.currentType][wdw_cardbook.currentIndex]]);
-			var myMessage = cardbookRepository.strBundle.GetStringFromName("lineCopied");
-			cardbookClipboard.clipboardSetText('text/unicode', myResult, myMessage);
+			var textbox = document.popupNode.parentNode.parentNode;
+			var tmpArray = textbox.id.split('_');
+			var label = cardbookRepository.strBundle.GetStringFromName(tmpArray[0] + "Label");
+			wdw_cardbook.copyFieldValue(tmpArray[0], label, tmpArray[1], "");
 		},
 
-		pasteEntryFromTree: function () {
+		copyEntryFromEvent: function () {
+			var textbox = document.popupNode.parentNode.parentNode;
+			var fieldName = textbox.getAttribute('fieldName');
+			var fieldValue = textbox.getAttribute('fieldValue');
+			var label = cardbookRepository.strBundle.GetStringFromName(fieldName + "Label");
+			wdw_cardbook.copyFieldValue(fieldName, label, "", fieldValue);
+		},
+
+		copyFieldValue: function (aFieldName, aFieldLabel, aFieldIndex, aFieldValue) {
+			var card = cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+document.getElementById('uidTextBox').value];
+			var dateFormat = cardbookPreferences.getDateFormat(card.dirPrefId, card.version);
+			cardbookRepository.currentCopiedEntryName = aFieldName;
+			cardbookRepository.currentCopiedEntryLabel = aFieldLabel;
+			// multilines fields
+			if (aFieldIndex != "") {
+				cardbookRepository.currentCopiedEntryValue = JSON.stringify(card[aFieldName][aFieldIndex]);
+			// date fields
+			} else if (cardbookRepository.dateFields.includes(aFieldName)) {
+				var newDate = cardbookDates.convertDateStringToDate(card[aFieldName], dateFormat);
+				cardbookRepository.currentCopiedEntryValue = cardbookDates.convertDateToDateString(newDate, "4.0");
+			// events 
+			} else if (aFieldName == "event") {
+				cardbookRepository.currentCopiedEntryValue = aFieldValue;
+			// custom fields and org
+			} else if (aFieldValue != "") {
+				cardbookRepository.currentCopiedEntryValue = JSON.stringify(aFieldValue.trim());
+			// others
+			} else {
+				cardbookRepository.currentCopiedEntryValue = JSON.stringify(card[aFieldName].trim());
+			}
+
+			if (aFieldName == "adr") {
+				var result = cardbookUtils.formatAddress(aFieldValue);
+				result = card.fn + "\n" + result;
+			} else if (aFieldName == "event") {
+				var event = aFieldValue.split("::");
+				var formattedDate = cardbookDates.getFormattedDateForDateString(event[0], dateFormat, cardbookRepository.dateDisplayedFormat);
+				result = formattedDate + " " + event[1];
+			} else {
+				var result = aFieldValue;
+			}
+			var message = cardbookRepository.strBundle.GetStringFromName("lineCopied");
+			cardbookClipboard.clipboardSetText('text/unicode', result, message);
+		},
+
+		pasteFieldValue: function () {
 			var myTopic = "linePasted";
 			var myActionId = cardbookActions.startAction(myTopic);
 			var listOfSelectedCard = [];
 			listOfSelectedCard = cardbookUtils.getCardsFromCards();
-			if (cardbookRepository.currentCopiedEntry.length == 0) {
+			if (cardbookRepository.currentCopiedEntryName == "" || cardbookRepository.currentCopiedEntryValue == "") {
 				cardbookUtils.formatStringForOutput("clipboardEmpty");
 				return;
 			}
+
 			for (var i = 0; i < listOfSelectedCard.length; i++) {
 				var myCard = listOfSelectedCard[i];
 				if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
@@ -2511,7 +2550,50 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 				var myOutCard = new cardbookCardParser();
 				cardbookUtils.cloneCard(myCard, myOutCard);
-				myOutCard[cardbookRepository.currentCopiedEntry[0][0]].push(cardbookRepository.currentCopiedEntry[0][1]);
+				if (cardbookRepository.multilineFields.includes(cardbookRepository.currentCopiedEntryName)) {
+					myOutCard[cardbookRepository.currentCopiedEntryName].push(JSON.parse(cardbookRepository.currentCopiedEntryValue));
+				} else if (cardbookRepository.dateFields.includes(cardbookRepository.currentCopiedEntryName)) {
+					var newDate = cardbookDates.convertDateStringToDate(cardbookRepository.currentCopiedEntryValue, "4.0");
+					var dateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId, myOutCard.version);
+					myOutCard[cardbookRepository.currentCopiedEntryName] = cardbookDates.convertDateToDateString(newDate, dateFormat);
+				} else if (cardbookRepository.newFields.includes(cardbookRepository.currentCopiedEntryName)) {
+					if (myOutCard.version == "4.0") {
+						myOutCard[cardbookRepository.currentCopiedEntryName] = JSON.parse(cardbookRepository.currentCopiedEntryValue);
+					} else {
+						continue;
+					}
+				} else if (cardbookRepository.currentCopiedEntryName.startsWith("X-")) {
+					var migratedItems = Array.from(cardbookRepository.newFields, item => 'X-' + item.toUpperCase());
+					if (migratedItems.includes(cardbookRepository.currentCopiedEntryName)) {
+						if (myOutCard.version == "3.0") {
+							myOutCard.others.push(cardbookRepository.currentCopiedEntryName + ":" + JSON.parse(cardbookRepository.currentCopiedEntryValue));
+						} else {
+							var field = cardbookRepository.currentCopiedEntryName.replace(/^X\-/, "").toLowerCase();
+							myOutCard[field] = JSON.parse(cardbookRepository.currentCopiedEntryValue);
+						}
+					} else {
+						myOutCard.others.push(cardbookRepository.currentCopiedEntryName + ":" + JSON.parse(cardbookRepository.currentCopiedEntryValue));
+					}
+				} else if (cardbookRepository.currentCopiedEntryName == 'org') {
+					myOutCard[cardbookRepository.currentCopiedEntryName] = JSON.parse(cardbookRepository.currentCopiedEntryValue);
+				} else if (cardbookRepository.currentCopiedEntryName == 'event') {
+					var tmpArray = cardbookRepository.currentCopiedEntryValue.split("::");
+					var newDate = cardbookDates.convertDateStringToDate(tmpArray[0], "4.0");
+					var dateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId, myOutCard.version);
+					var dateString = cardbookDates.convertDateToDateString(newDate, dateFormat);
+					var dateLabel = tmpArray[1];
+					var datePref = (tmpArray[2] == "true");
+					var myPGNextNumber = cardbookTypes.rebuildAllPGs(myOutCard);
+					cardbookUtils.addEventstoCard(myOutCard, [ [ dateString, dateLabel, datePref ] ], myPGNextNumber, dateFormat);
+				} else if (cardbookRepository.currentCopiedEntryName.startsWith("org.")) {
+					var orgArray = cardbookUtils.escapeString(myOutCard.org).split(";");
+					var index = Number(cardbookRepository.currentCopiedEntryName.replace(/^org\./, ""));
+					orgArray[index] = cardbookUtils.escapeStringSemiColon(JSON.parse(cardbookRepository.currentCopiedEntryValue));
+					myOutCard.org = cardbookUtils.unescapeStringSemiColon(orgArray.join(";"));
+				} else {
+					myOutCard[cardbookRepository.currentCopiedEntryName] = JSON.parse(cardbookRepository.currentCopiedEntryValue);
+				}
+				
 				cardbookTypes.rebuildAllPGs(myOutCard);
 				cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
 				wdw_cardbooklog.updateStatusProgressInformation(cardbookRepository.strBundle.formatStringFromName("linePastedToCard", [myOutCard.fn], 1));
@@ -2549,6 +2631,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					document.getElementById(aArray[i]).disabled=aValue;
 				}
 			}
+		},
+
+		setElementIdLabelWithBundleArray: function (aElementId, aValue, aArray) {
+			wdw_cardbook.setElementLabel(aElementId, cardbookRepository.strBundle.formatStringFromName(aValue, aArray, aArray.length));
 		},
 
 		setElementLabelWithBundle: function (aElementId, aValue) {
@@ -2637,6 +2723,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 	
 		cardbookContactsMenuContextShowing: function () {
+			wdw_cardbook.setElementIdLabelWithBundleArray('cardbookContactsMenuPasteEntry', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
 			cardbookUtils.addCardsToCategoryMenuSubMenu('cardbookContactsMenuCategoriesMenuPopup');
 			wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuFindEvents'], true);
 			if (cardbookDirTree.visibleData.length == 0) {
@@ -2814,6 +2901,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		cardsTreeContextShowingNext: function () {
+			wdw_cardbook.setElementIdLabelWithBundleArray('pasteEntryFromCards', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
 			if (cardbookDirTree.visibleData.length == 0) {
 				wdw_cardbook.enableOrDisableElement(['toEmailCardsFromCards', 'ccEmailCardsFromCards', 'bccEmailCardsFromCards', 'shareCardsByEmailFromCards', 'findEmailsFromCards', 'findEventsFromCards',
 													'localizeCardsFromCards', 'openURLFromCards', 'cutCardsFromCards', 'copyCardsFromCards', 'pasteCardsFromCards', 'pasteEntryFromCards', 'exportCardsToFileFromCards',
@@ -2876,7 +2964,26 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 		},
 
+		setCopyLabel: function (type) {
+			var label = cardbookRepository.strBundle.GetStringFromName(type + 'Label');
+			wdw_cardbook.setElementIdLabelWithBundleArray('copy' + type + 'Tree', 'copyFieldValue', [ label ] );
+		},
+
+		adrTreeContextShowing: function (aEvent) {
+			wdw_cardbook.setCopyLabel('adr');
+		},
+
+		telTreeContextShowing: function () {
+			wdw_cardbook.setCopyLabel('tel');
+			if (document.getElementById('tel_' + wdw_cardbook.currentIndex + '_valueBox').getAttribute('link') == "true") {
+				wdw_cardbook.enableOrDisableElement(['connecttelTree'], false);
+			} else {
+				wdw_cardbook.enableOrDisableElement(['connecttelTree'], true);
+			}
+		},
+
 		emailTreeContextShowing: function () {
+			wdw_cardbook.setCopyLabel('email');
 			wdw_cardbook.enableOrDisableElement(['findemailemailTree'], !cardbookPreferences.getBoolPref("mailnews.database.global.indexer.enabled"));
 			document.getElementById("findeventemailTree").setAttribute("hidden", true);
 			AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, wdw_cardbook.emailTreeLightningContextShowing);
@@ -2889,6 +2996,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		imppTreeContextShowing: function () {
+			wdw_cardbook.setCopyLabel('impp');
 			if (document.getElementById('impp_' + wdw_cardbook.currentIndex + '_valueBox').getAttribute('link') == "true") {
 				wdw_cardbook.enableOrDisableElement(['connectimppTree'], false);
 			} else {
@@ -2896,12 +3004,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 		},
 
-		telTreeContextShowing: function () {
-			if (document.getElementById('tel_' + wdw_cardbook.currentIndex + '_valueBox').getAttribute('link') == "true") {
-				wdw_cardbook.enableOrDisableElement(['connecttelTree'], false);
-			} else {
-				wdw_cardbook.enableOrDisableElement(['connecttelTree'], true);
-			}
+		urlTreeContextShowing: function () {
+			wdw_cardbook.setCopyLabel('url');
+		},
+
+		eventTreeContextShowing: function () {
+			wdw_cardbook.setCopyLabel('event');
 		},
 
 		enableCardIM: function () {

@@ -107,9 +107,6 @@
 <!ENTITY findeventemailTreeLabel "Najít v kalendáři události vztahující se k této e-mailové adrese">
 <!ENTITY openURLTreeLabel "Otevřít URL">
 
-<!ENTITY copyCardTreeLabel "Kopírovat záznam">
-<!ENTITY pasteCardTreeLabel "Vložit záznam">
-
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Vytvořit novou zprávu">
 <!ENTITY toEmailCardFromCardsLabel "Vytvořit novou zprávu">
 <!ENTITY ccEmailCardFromAccountsOrCatsLabel "Vytvořit novou zprávu (kopie / cc)">

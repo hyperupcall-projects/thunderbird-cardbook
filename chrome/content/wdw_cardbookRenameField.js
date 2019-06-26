@@ -62,4 +62,4 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 
 };
 
-window.addEventListener("popupshowing", wdw_cardEdition.loadRichContext, true);
+window.addEventListener("popupshowing", cardbookRichContext.loadRichContext, true);
