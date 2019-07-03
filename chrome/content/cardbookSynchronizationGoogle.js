@@ -64,13 +64,14 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 						catch(e) {
 							cardbookRepository.cardbookRefreshTokenError[aConnection.connPrefId]++;
 							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronizationGoogle.getNewRefreshTokenForGoogle error : " + e, "Error");
+							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
 					} else {
 						cardbookRepository.cardbookRefreshTokenError[aConnection.connPrefId]++;
 						cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "getNewRefreshTokenForGoogle", aConnection.connUrl, status], "Error");
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
-					cardbookRepository.lTimerSyncAll[aConnection.connPrefId].cancel();
+					cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId].cancel();
 					cardbookRepository.cardbookRefreshTokenResponse[aConnection.connPrefId]++;
 				}
 			};
@@ -91,8 +92,8 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 				var browser = wizard.document.getElementById("browser");
 				var url = cardbookSynchronizationGoogle.getGoogleOAuthURL(aConnection.connUser);
 				browser.loadURI(url);
-				cardbookRepository.lTimerSyncAll[aConnection.connPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
-				var lTimerCheckTitle = cardbookRepository.lTimerSyncAll[aConnection.connPrefId];
+				cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
+				var lTimerCheckTitle = cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId];
 				lTimerCheckTitle.initWithCallback({ notify: function(lTimerCheckTitle) {
 							var title = browser.contentTitle;
 							if (title && title.indexOf(cardbookRepository.cardbookOAuthData.GOOGLE.REDIRECT_TITLE) === 0) {
@@ -102,8 +103,7 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 								var connection = {connUser: "", connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.TOKEN_REQUEST_URL, connPrefId: aConnection.connPrefId, connDescription: aConnection.connDescription};
 								cardbookSynchronizationGoogle.getNewRefreshTokenForGoogle(connection, myCode, function callback(aResponse) {
 																										wizard.close();
-																										cardbookPasswordManager.removeAccount(aConnection.connUser);
-																										cardbookPasswordManager.addAccount(aConnection.connUser, "", aResponse.refresh_token);
+																										cardbookPasswordManager.rememberPassword(aConnection.connUser, "", aResponse.refresh_token, true);
 																										if (aCallback != null && aCallback !== undefined && aCallback != "") {
 																											aCallback(aConnection, aResponse.refresh_token, aOperationType, aParams);
 																										}

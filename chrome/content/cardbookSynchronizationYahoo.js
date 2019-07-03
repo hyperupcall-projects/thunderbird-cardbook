@@ -64,13 +64,14 @@ if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
 						catch(e) {
 							cardbookRepository.cardbookRefreshTokenError[aConnection.connPrefId]++;
 							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronizationYahoo.getNewRefreshTokenForYahoo error : " + e, "Error");
+							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
 					} else {
 						cardbookRepository.cardbookRefreshTokenError[aConnection.connPrefId]++;
 						cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "getNewRefreshTokenForYahoo", aConnection.connUrl, status], "Error");
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
-					cardbookRepository.lTimerSyncAll[aConnection.connPrefId].cancel();
+					cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId].cancel();
 					cardbookRepository.cardbookRefreshTokenResponse[aConnection.connPrefId]++;
 				}
 			};
@@ -91,8 +92,8 @@ if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
 				var browser = wizard.document.getElementById("browser");
 				var url = cardbookSynchronizationYahoo.getYahooOAuthURL(aConnection.connUser);
 				browser.loadURI(url);
-				cardbookRepository.lTimerSyncAll[aConnection.connPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
-				var lTimerCheckTitle = cardbookRepository.lTimerSyncAll[aConnection.connPrefId];
+				cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
+				var lTimerCheckTitle = cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId];
 				lTimerCheckTitle.initWithCallback({ notify: function(lTimerCheckTitle) {
 							if (browser.contentDocument) {
 								var codes = browser.contentDocument.getElementsByTagName("code");
@@ -105,8 +106,7 @@ if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
 										var connection = {connUser: "", connUrl: cardbookRepository.cardbookOAuthData.YAHOO.TOKEN_REQUEST_URL, connPrefId: aConnection.connPrefId, connDescription: aConnection.connDescription};
 										cardbookSynchronizationYahoo.getNewRefreshTokenForYahoo(connection, myCode, function callback(aResponse) {
 																												wizard.close();
-																												cardbookPasswordManager.removeAccount(aConnection.connUser);
-																												cardbookPasswordManager.addAccount(aConnection.connUser, "", aResponse.refresh_token);
+																												cardbookPasswordManager.rememberPassword(aConnection.connUser, "", aResponse.refresh_token, true);
 																												if (aCallback != null && aCallback !== undefined && aCallback != "") {
 																													aCallback(aConnection, aResponse.refresh_token, aOperationType, aParams);
 																												}

@@ -19,7 +19,7 @@ if ("undefined" == typeof(wdw_newToken)) {
 			cardbookRepository.cardbookRefreshTokenError[window.arguments[0].dirPrefId]++;
 			cardbookRepository.cardbookRefreshTokenResponse[window.arguments[0].dirPrefId]++;
 			cardbookRepository.cardbookServerSyncResponse[window.arguments[0].dirPrefId]++;
-			cardbookRepository.lTimerSyncAll[window.arguments[0].dirPrefId].cancel();
+			cardbookRepository.lTimerNewRefreshTokenAll[window.arguments[0].dirPrefId].cancel();
 			close();
 		}
 	};

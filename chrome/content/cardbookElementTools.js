@@ -529,10 +529,10 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			} else {
 				var versions = cardbookRepository.supportedVersion;
 			}
-			if (versions.includes("4.0")) {
-				var defaultValue = "4.0";
-			} else {
+			if (versions.includes("3.0")) {
 				var defaultValue = "3.0";
+			} else {
+				var defaultValue = "4.0";
 			}
 
 			var defaultIndex = 0;

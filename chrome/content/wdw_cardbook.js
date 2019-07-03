@@ -2519,15 +2519,27 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				cardbookRepository.currentCopiedEntryValue = JSON.stringify(card[aFieldName].trim());
 			}
 
+			var result = "";
+			// addresses
 			if (aFieldName == "adr") {
-				var result = cardbookUtils.formatAddress(aFieldValue);
-				result = card.fn + "\n" + result;
+				result = card.fn + "\n" + cardbookUtils.formatAddress(card[aFieldName][aFieldIndex]);
+			// others multilines fields
+			} else if (aFieldIndex != "") {
+				result = card[aFieldName][aFieldIndex][0][0];
+			// date fields
+			} else if (cardbookRepository.dateFields.includes(aFieldName)) {
+				result = cardbookDates.getFormattedDateForDateString(card[aFieldName], dateFormat, cardbookRepository.dateDisplayedFormat);
+			// events 
 			} else if (aFieldName == "event") {
 				var event = aFieldValue.split("::");
 				var formattedDate = cardbookDates.getFormattedDateForDateString(event[0], dateFormat, cardbookRepository.dateDisplayedFormat);
 				result = formattedDate + " " + event[1];
+			// custom fields and org
+			} else if (aFieldValue != "") {
+				result = aFieldValue.trim();
+			// others
 			} else {
-				var result = aFieldValue;
+				result = card[aFieldName].trim();
 			}
 			var message = cardbookRepository.strBundle.GetStringFromName("lineCopied");
 			cardbookClipboard.clipboardSetText('text/unicode', result, message);

@@ -1474,9 +1474,8 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			var myURL = document.getElementById('URLPhoneURLTextBox').value;
 			var myUser = document.getElementById('URLPhoneUserTextBox').value;
 			var myPassword = document.getElementById('URLPhonePasswordTextBox').value;
-			cardbookPasswordManager.removeAccount(myUser, myURL);
 			if (myPassword != null && myPassword !== undefined && myPassword != "") {
-				cardbookPasswordManager.addAccount(myUser, myURL, myPassword);
+				cardbookPasswordManager.rememberPassword(myUser, myURL, myPassword, true);
 			}
 		},
 

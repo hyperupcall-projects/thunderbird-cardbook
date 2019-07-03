@@ -121,7 +121,7 @@
 			next="namesPage"
 			label="&wizard.label;"
 			description="&remotePage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.checklocationNetwork();"
+			onpageshow="wdw_addressbooksAdd.remotePageShow();"
 			onpageadvanced="wdw_addressbooksAdd.remotePageAdvance();">
 
 		<groupbox flex="1">
@@ -176,6 +176,10 @@
 							required="true"
 							oninput="wdw_addressbooksAdd.remotePageTextboxInput();"/>
 						<checkbox id="remotePagePasswordCheckbox" label="&remotePage.passwordShow.label;" oncommand="wdw_addressbooksAdd.showPassword(this);" disabled="false"/>
+					</row>
+					<row align="center">
+						<label id="rememberPasswordLabel" control="rememberPasswordCheckbox"/>
+						<checkbox id="rememberPasswordCheckbox" disabled="false" checked="true"/>
 					</row>
 				</rows>
 			</grid>

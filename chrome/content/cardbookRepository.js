@@ -92,6 +92,8 @@ var cardbookRepository = {
 									"addnew" : true } },
 
 	supportedVersion : ["3.0", "4.0"],
+	
+	logins: {},
 
 	preferEmailPref : true,
 	preferIMPPPref : true,
@@ -212,6 +214,7 @@ var cardbookRepository = {
 	lTimerImportAll : {},
 	lComplexSearchAll : {},
 	lTimerNoSyncModeAll : {},
+	lTimerNewRefreshTokenAll : {},
 	
 	// used to ensure that the initial load is done only once
 	firstLoad : false,

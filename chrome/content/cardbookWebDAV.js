@@ -212,7 +212,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 					}
 				}
 				if (this.username != null && this.username !== undefined && this.username != "") {
-					this.password = cardbookPasswordManager.getNotNullPassword(this.username, this.prefId);
+					this.password = cardbookPasswordManager.getNotNullPassword(this.username, this.prefId, this.url);
 				}
 				aHeader["Authorization"] = "Basic " + this.b64EncodeUnicode(this.username + ':' + this.password);
 			}

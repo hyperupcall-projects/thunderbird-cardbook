@@ -301,6 +301,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('remotePagePassword').disabled=true;
 				document.getElementById('remotePagePassword').setAttribute('required', 'false');
 				document.getElementById('remotePagePasswordCheckbox').disabled=true;
+				document.getElementById('rememberPasswordCheckbox').disabled=true;
 			} else if (type == 'APPLE') {
 				document.getElementById('remotePageUriLabel').disabled=true;
 				document.getElementById('remotePageURI').disabled=true;
@@ -309,6 +310,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('remotePagePassword').disabled=false;
 				document.getElementById('remotePagePassword').setAttribute('required', 'true');
 				document.getElementById('remotePagePasswordCheckbox').disabled=false;
+				document.getElementById('rememberPasswordCheckbox').disabled=false;
 			} else {
 				document.getElementById('remotePageUriLabel').disabled=false;
 				document.getElementById('remotePageURI').disabled=false;
@@ -317,6 +319,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('remotePagePassword').disabled=false;
 				document.getElementById('remotePagePassword').setAttribute('required', 'true');
 				document.getElementById('remotePagePasswordCheckbox').disabled=false;
+				document.getElementById('rememberPasswordCheckbox').disabled=false;
 			}
 			wdw_addressbooksAdd.checklocationNetwork();
 			cardbookNotifications.setNotification("resultNotifications", "OK");
@@ -326,6 +329,12 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			wdw_addressbooksAdd.gValidateURL = false;
 			wdw_addressbooksAdd.checklocationNetwork();
 			cardbookNotifications.setNotification("resultNotifications", "OK");
+		},
+
+		remotePageShow: function () {
+			var pwdMgrBundle = Services.strings.createBundle("chrome://passwordmgr/locale/passwordmgr.properties");
+			document.getElementById('rememberPasswordCheckbox').setAttribute('label', pwdMgrBundle.GetStringFromName("rememberPassword"));
+			wdw_addressbooksAdd.checklocationNetwork();
 		},
 
 		remotePageAdvance: function () {
@@ -450,8 +459,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			cardbookPreferences.setId(aDirPrefId, aDirPrefId);
 			cardbookPreferences.setUrl(aDirPrefId, wdw_addressbooksAdd.gCardDAVURLs[0][0]);
 			wdw_addressbooksAdd.gRunningDirPrefId.push(aDirPrefId);
-			cardbookPasswordManager.removeAccount(aUsername, wdw_addressbooksAdd.gCardDAVURLs[0][0]);
-			cardbookPasswordManager.addAccount(aUsername, wdw_addressbooksAdd.gCardDAVURLs[0][0], aPassword);
+			cardbookPasswordManager.rememberPassword(aUsername, wdw_addressbooksAdd.gCardDAVURLs[0][0], aPassword, document.getElementById("rememberPasswordCheckbox").checked);
 			
 			if (wdw_addressbooksAdd.gCardDAVURLs.length > 0) {
 				cardbookNotifications.setNotification("resultNotifications", "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
@@ -498,8 +506,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				cardbookPreferences.setId(dirPrefId, dirPrefId);
 				cardbookPreferences.setUrl(dirPrefId, myURL);
 				wdw_addressbooksAdd.gRunningDirPrefId.push(dirPrefId);
-				cardbookPasswordManager.removeAccount(myUsername, myURL);
-				cardbookPasswordManager.addAccount(myUsername, myURL, myPassword);
+				cardbookPasswordManager.rememberPassword(myUsername, myURL, myPassword, document.getElementById("rememberPasswordCheckbox").checked);
 				
 				cardbookSynchronization.initMultipleOperations(dirPrefId);
 				cardbookRepository.cardbookServerValidation[dirPrefId] = {length: 0, user: myUsername};
@@ -652,8 +659,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 		onSuccessfulAuthentication: function (aResponse) {
 			var username = document.getElementById('remotePageUsername').value;
-			cardbookPasswordManager.removeAccount(username);
-			cardbookPasswordManager.addAccount(username, "", aResponse.refresh_token);
+			cardbookPasswordManager.rememberPassword(username, "", aResponse.refresh_token, document.getElementById("rememberPasswordCheckbox").checked);
 			var wizard = document.getElementById("addressbook-wizard");
 			wizard.canAdvance = true;
 			wizard.advance();
