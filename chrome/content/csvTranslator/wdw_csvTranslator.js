@@ -458,7 +458,7 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 		getDefaultTemplateName: function () {
 			if (window.arguments[0].filename.endsWith(".csv")) {
 				var defaultTemplateName = window.arguments[0].filename.replace(/\.csv$/, ".tpl");
-			} else if (window.arguments[0].filename.contains(".")) {
+			} else if (window.arguments[0].filename.includes(".")) {
 				var tmpArray = window.arguments[0].filename.split(".");
 				tmpArray.pop();
 				var defaultTemplateName = tmpArray.join(".") + ".tpl";

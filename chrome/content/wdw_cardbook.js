@@ -2522,7 +2522,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			var result = "";
 			// addresses
 			if (aFieldName == "adr") {
-				result = card.fn + "\n" + cardbookUtils.formatAddress(card[aFieldName][aFieldIndex]);
+				result = card.fn + "\n" + cardbookUtils.formatAddress(card[aFieldName][aFieldIndex][0]);
 			// others multilines fields
 			} else if (aFieldIndex != "") {
 				result = card[aFieldName][aFieldIndex][0][0];

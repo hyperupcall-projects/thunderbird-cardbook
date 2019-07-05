@@ -113,7 +113,7 @@ function cardbookSenderHandler() {
 cardbookSenderHandler.prototype = {
 	getCellText: function(row, col) {
 		//get the message's header so that we can extract the date field
-		if (gDBView.isContainer(row) && gDBView.viewFlags & nsMsgViewFlagsType.kGroupBySort) {
+		if (gDBView.isContainer(row) && gDBView.viewFlags & Components.interfaces.nsMsgViewFlagsType.kGroupBySort) {
 			return "";
 		} else {
 			var hdr = gDBView.getMsgHdrAt(row);
@@ -134,7 +134,7 @@ function cardbookRecipientsHandler() {
 cardbookRecipientsHandler.prototype = {
 	getCellText: function(row, col) {
 		//get the message's header so that we can extract the date field
-		if (gDBView.isContainer(row) && gDBView.viewFlags & nsMsgViewFlagsType.kGroupBySort) {
+		if (gDBView.isContainer(row) && gDBView.viewFlags & Components.interfaces.nsMsgViewFlagsType.kGroupBySort) {
 			return "";
 		} else {
 			var hdr = gDBView.getMsgHdrAt(row);
@@ -155,7 +155,7 @@ function cardbookCorrespondentHandler() {
 cardbookCorrespondentHandler.prototype = {
 	getCellText: function(row, col) {
 		//get the message's header so that we can extract the date field
-		if (gDBView.isContainer(row) && gDBView.viewFlags & nsMsgViewFlagsType.kGroupBySort) {
+		if (gDBView.isContainer(row) && gDBView.viewFlags & Components.interfaces.nsMsgViewFlagsType.kGroupBySort) {
 			return "";
 		} else {
 			var hdr = gDBView.getMsgHdrAt(row);
