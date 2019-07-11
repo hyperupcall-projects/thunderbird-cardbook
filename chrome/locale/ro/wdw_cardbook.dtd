@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Copiază">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Lipeşte">
 <!ENTITY pasteCardFromCardsLabel "Lipeşte">
+<!ENTITY pasteEntryLabel "Lipeşte înregistrarea">
 <!ENTITY exportCardToFileLabel "Exportă agenda într-un fișier">
 <!ENTITY exportCardToDirLabel "Exportă agenda într-un director">
 <!ENTITY importCardFromFileLabel "Importă contacte dintr-un fișier">

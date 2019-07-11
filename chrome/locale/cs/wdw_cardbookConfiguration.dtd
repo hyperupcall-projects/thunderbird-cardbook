@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Zobrazované jméno">
 <!ENTITY showNameAsDSPAccesskey "Z">
 <!ENTITY adrFormulaCaption "Adresa">
-<!ENTITY adrLabelExplanation "Formátování adres CardBooku lze přizpůsobit. Tento vzorec se skládá z bloků uzavřených v „()”. V těchto blocích jsou dvě části oddělené „|”. První část se použije, když je zmíněný termín, například {{1}} nenulový, druhá se použije, když je zmíněný termín nulový.">
 <!ENTITY adrFormulaLabel "Vzorec pro formátování adresy:">
 <!ENTITY adrFormulaAccesskey "V">
 <!ENTITY resetAdrFormulaLabel "Obnovit na výchozí hodnotu">

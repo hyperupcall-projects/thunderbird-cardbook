@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
 <!DOCTYPE window [
 	<!ENTITY % addressbooksEditDTD SYSTEM "chrome://cardbook/locale/wdw_addressbooksEdit.dtd"> %addressbooksEditDTD;
 	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
+	<!ENTITY % formulaDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookFormulas.dtd"> %formulaDTD;
 	<!ENTITY % buttonsDTD SYSTEM "chrome://cardbook/locale/wdw_editionButtons.dtd"> %buttonsDTD;
 ]>
 
@@ -13,7 +15,7 @@
 	id="wdw_addressbooksEdit" title="&wdw_addressbooksEditTitle;"
 	persist="screenX screenY width height sizemode"
 	windowtype="CardBook:addressbookEditionWindow"
-	style="max-width:700px;max-height:400px;">
+	style="max-width:800px;max-height:600px;">
 	
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
@@ -36,7 +38,7 @@
 		</tabs>
 
 		<tabpanels>
-			<tabpanel orient="vertical">
+			<tabpanel orient="vertical" style="overflow:auto">
 				<groupbox>
 					<caption label="&generalTabLabel;" class="header"/>
 					<hbox flex="1">
@@ -98,7 +100,7 @@
 				</groupbox>
 			</tabpanel>
 
-			<tabpanel orient="vertical">
+			<tabpanel orient="vertical" style="overflow:auto">
 				<groupbox>
 					<caption label="&autoSyncGroupboxLabel;" class="header"/>
 					<hbox align="center">
@@ -114,10 +116,18 @@
 				</groupbox>
 			</tabpanel>
 
-			<tabpanel orient="vertical">
-				<groupbox>
+			<tabpanel orient="vertical" style="overflow:auto">
+				<groupbox flex="1">
 					<caption label="&fnFormulaCaption;" class="header"/>
-					<description>&fnLabelExplanation;</description>
+					<description>&fnFormulaExplanation;</description>
+					<description class="indent">&formulaExplanation1;</description>
+					<description class="indent">&formulaExplanation2;</description>
+					<description class="indent">&formulaExplanation3;</description>
+					<description class="indent">&formulaExplanation4;</description>
+					<description class="indent">&formulaExplanation5;</description>
+					<description class="indent">&formulaExplanation6;</description>
+					<description id="fnFormula7" class="indent"/>
+					<description id="fnFormula8" class="indent"/>
 					<hbox flex="1">
 						<grid align="center" flex="1">
 							<columns>
@@ -140,21 +150,6 @@
 												sizetopopup="none" crop="center" flex="1" oncommand="wdw_addressbooksEdit.applyApplyToAB(event);">
 										<menupopup id="applyToABMenupopup"/>
 									</button>
-								</row>
-								<row align="center">
-									<label value=""/>
-									<label id="fnFormulaDescriptionLabel1"/>
-									<label value=""/>
-								</row>
-								<row align="center">
-									<label value=""/>
-									<label id="fnFormulaDescriptionLabel2"/>
-									<label value=""/>
-								</row>
-								<row align="center">
-									<label value=""/>
-									<label id="fnFormulaDescriptionLabel3"/>
-									<label value=""/>
 								</row>
 							</rows>
 						</grid>

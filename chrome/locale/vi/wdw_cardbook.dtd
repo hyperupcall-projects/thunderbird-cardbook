@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Chép">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Dán">
 <!ENTITY pasteCardFromCardsLabel "Dán">
+<!ENTITY pasteEntryLabel "Dán nhập">
 <!ENTITY exportCardToFileLabel "Xuất sang tệp tin">
 <!ENTITY exportCardToDirLabel "Xuất khẩu vào một thư mục">
 <!ENTITY importCardFromFileLabel "Nhập địa chỉ liên hệ từ tệp">

@@ -825,66 +825,56 @@ if ("undefined" == typeof(cardbookUtils)) {
 
 		getStringFromFormula: function(aFormula, aArray) {
 			var finalResult = "";
-			var myFormulaArray = cardbookUtils.escapeString1(aFormula).split(')');
+			var myEscapedFormula = cardbookUtils.escapeString1(aFormula);
+			for (var i = 1; i < aArray.length+1; i++) {
+				if (myEscapedFormula.indexOf("{{" + i + "}}") >= 0) {
+					var myRegExp = new RegExp("\\{\\{" + i + "\\}\\}", "g");
+					myEscapedFormula = myEscapedFormula.replace(myRegExp, aArray[i-1]);
+				}
+			}
+			var myFormulaArray = myEscapedFormula.split(')');
 			for (var i = 0; i < myFormulaArray.length; i++) {
-				var tmpString = myFormulaArray[i].replace(/^\(/, "");
-				var tmpStringArray = tmpString.split('|');
-				var changed = false;
-				var replaced = false;
-				var result = "";
-				for (var j = 1; j < aArray.length+1; j++) {
-					if (tmpStringArray[0].indexOf("{{" + j + "}}") >= 0) {
-						if (aArray[j-1] != "") {
-							var myRegExp = new RegExp("\\{\\{" + j + "\\}\\}", "g");
-							if (!changed) {
-								result = tmpStringArray[0].replace(myRegExp, aArray[j-1]);
-							} else {
-								result = result.replace(myRegExp, aArray[j-1]);
-							}
-							replaced = true;
-						} else {
-							var myRegExp = new RegExp("\\{\\{" + j + "\\}\\}", "g");
-							if (!changed) {
-								result = tmpStringArray[0].replace(myRegExp, "");
-							} else {
-								result = result.replace(myRegExp, "");
-							}
-						}
-						changed = true;
-					}
-				}
-				if (!replaced && tmpStringArray[1]) {
-					var changed = false;
-					for (var j = 1; j < aArray.length+1; j++) {
-						if (tmpStringArray[1].indexOf("{{" + j + "}}") >= 0) {
-							if (aArray[j-1] != "") {
-								var myRegExp = new RegExp("\\{\\{" + j + "\\}\\}", "g");
-								if (!changed) {
-									result = tmpStringArray[1].replace(myRegExp, aArray[j-1]);
-								} else {
-									result = result.replace(myRegExp, aArray[j-1]);
-								}
-							} else {
-								var myRegExp = new RegExp("\\{\\{" + j + "\\}\\}", "g");
-								if (!changed) {
-									result = tmpStringArray[1].replace(myRegExp, "");
-								} else {
-									result = result.replace(myRegExp, "");
-								}
-							}
-							changed = true;
-							replaced = true;
-						}
-					}
-				}
-				if (!replaced) {
-					if (tmpStringArray[1] || tmpStringArray[1] == "") {
-						result = tmpStringArray[1];
+				var block = myFormulaArray[i].replace(/^\(/, "");
+				var blockArray = block.split('|');
+				if (blockArray.length == 1) {
+					finalResult = finalResult + blockArray[0];
+				} else if (blockArray.length == 2) {
+					if (blockArray[0].trim()) {
+						finalResult = finalResult + blockArray[0];
 					} else {
-						result = tmpStringArray[0];
+						finalResult = finalResult + blockArray[1];
+					}
+				} else if (blockArray.length == 3) {
+					if (blockArray[0].toUpperCase() == blockArray[1].toUpperCase()) {
+						finalResult = finalResult + blockArray[2];
+					}
+				} else {
+					if ("*" == blockArray[1]) {
+						if (blockArray[0].toUpperCase().includes(blockArray[2].toUpperCase())) {
+							finalResult = finalResult + blockArray[3];
+						} else if (blockArray[4]) {
+							finalResult = finalResult + blockArray[4];
+						}
+					} else if ("^" == blockArray[1]) {
+						if (blockArray[0].toUpperCase().startsWith(blockArray[2].toUpperCase())) {
+							finalResult = finalResult + blockArray[3];
+						} else if (blockArray[4]) {
+							finalResult = finalResult + blockArray[4];
+						}
+					} else if ("$" == blockArray[1]) {
+						if (blockArray[0].toUpperCase().endsWith(blockArray[2].toUpperCase())) {
+							finalResult = finalResult + blockArray[3];
+						} else if (blockArray[4]) {
+							finalResult = finalResult + blockArray[4];
+						}
+					} else  {
+						if (blockArray[0].toUpperCase() == blockArray[1].toUpperCase()) {
+							finalResult = finalResult + blockArray[2];
+						} else {
+							finalResult = finalResult + blockArray[3];
+						}
 					}
 				}
-				finalResult = finalResult + result;
 			}
 			return cardbookUtils.unescapeString1(finalResult);
 		},

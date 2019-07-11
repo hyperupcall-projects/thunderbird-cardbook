@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "复制">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "粘贴">
 <!ENTITY pasteCardFromCardsLabel "粘贴">
+<!ENTITY pasteEntryLabel "粘贴项">
 <!ENTITY exportCardToFileLabel "导出到文件">
 <!ENTITY exportCardToDirLabel "导出到目录">
 <!ENTITY importCardFromFileLabel "从文件导入联系人">

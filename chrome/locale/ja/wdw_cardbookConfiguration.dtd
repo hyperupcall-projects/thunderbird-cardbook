@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "表示名">
 <!ENTITY showNameAsDSPAccesskey "D">
 <!ENTITY adrFormulaCaption "住所">
-<!ENTITY adrLabelExplanation "CardBookがアドレスを表示するときの表示形式をカスタマイズできます。この式は 「()」で囲まれたブロックで構成されます。これらのブロックには、「|」で区切られた2つの部分があります。最初の部分は、{{1}}などのフィールドが空でない場合に適用され、2番目の部分はフィールドが空の場合に適用されます。">
 <!ENTITY adrFormulaLabel "アドレス整形式：">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "デフォルトに戻す">

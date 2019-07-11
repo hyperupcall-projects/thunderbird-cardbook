@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Nama Tampilan">
 <!ENTITY showNameAsDSPAccesskey "T">
 <!ENTITY adrFormulaCaption "Alamat">
-<!ENTITY adrLabelExplanation "Hal ini dimungkinkan untuk menyesuaikan cara format Kontak alamatnya. Formula ini terdiri dari blok yang dilingkupi “()”. Di blok ini, ada dua bagian yang dibatasi oleh “|”. Bagian pertama berlaku bila istilah yang terlibat, misalnya {{1}}, bukan batal, bagian kedua berlaku bila istilah yang terlibat adalah batal.">
 <!ENTITY adrFormulaLabel "Rumus Pola Alamat:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "Kembalikan Nilai Default">

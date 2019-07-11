@@ -82,18 +82,24 @@
 			</method>
 			<method name="resetColumns">
 				<body><![CDATA[
+					Services.console.logStringMessage("test0 resetColumns");
 					cardbookUtils.setColumnsState(cardbookRepository.defaultDisplayedColumns.split(','));
 					]]>
 				</body>
 			</method>
 			<method name="buildApplyMenu">
 				<body><![CDATA[
+					Services.console.logStringMessage("test0 buildApplyMenu");
 					let applyToABMenupopup = document.getAnonymousElementByAttribute(this, "anonid", "applyToABMenupopup");
+					Services.console.logStringMessage("test1 buildApplyMenu");
 					let applyToABMenulist = document.getAnonymousElementByAttribute(this, "anonid", "applyToABMenulist");
+					Services.console.logStringMessage("test2 buildApplyMenu");
 					while (applyToABMenupopup.firstChild) {
 						applyToABMenupopup.firstChild.remove();
 					}
+					Services.console.logStringMessage("test3 buildApplyMenu");
 					cardbookElementTools.loadAddressBooks(applyToABMenupopup, applyToABMenulist, "", true, true, true, true, true);
+					Services.console.logStringMessage("test4 buildApplyMenu");
 					]]>
 				</body>
 			</method>
@@ -115,10 +121,12 @@
 
 		<handlers>
 			<handler event="command"><![CDATA[
+				Services.console.logStringMessage("test3 command event.originalTarget.tagName : " + event.originalTarget.tagName.toSource());
+				Services.console.logStringMessage("test3 command event.explicitOriginalTarget.tagName : " + event.explicitOriginalTarget.tagName.toSource());
 				// Are they clicking on our header to get us to show the column list?
 				if (event.originalTarget == this) {
-					this.showPopup();
 					this.buildApplyMenu();
+					this.showPopup();
 					return;
 				}
 				// Are they clicking on one of the columns in the list?

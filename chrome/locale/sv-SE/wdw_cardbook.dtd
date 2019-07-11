@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Kopiera">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Klistra in">
 <!ENTITY pasteCardFromCardsLabel "Klistra in">
+<!ENTITY pasteEntryLabel "Klistra in fältet">
 <!ENTITY exportCardToFileLabel "Exportera kontakter till fil">
 <!ENTITY exportCardToDirLabel "Exportera kontakter till katalog">
 <!ENTITY importCardFromFileLabel "Importera kontakter från fil">

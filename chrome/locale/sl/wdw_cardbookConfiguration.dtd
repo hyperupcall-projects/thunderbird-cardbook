@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Prikazano ime">
 <!ENTITY showNameAsDSPAccesskey "k">
 <!ENTITY adrFormulaCaption "Naslov">
-<!ENTITY adrLabelExplanation "??It is possible to customize the way CardBook formats its addresses??. Ta formula vsebuje bloke, ki so obdani z „()”. V teh blokih sta dva dela, ki sta ločena z „|”. Prvi del se uporabi, kadar vrednost vpletenega izraza, npr. {{1}}, ni prazna, drugi del pa, kadar je vrednost vpletenega izraza prazna.">
 <!ENTITY adrFormulaLabel "??Address Format Formula:??">
 <!ENTITY adrFormulaAccesskey "??R??">
 <!ENTITY resetAdrFormulaLabel "Obnovi na privzeto">

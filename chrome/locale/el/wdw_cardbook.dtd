@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Αντιγραφή">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Επικόλληση">
 <!ENTITY pasteCardFromCardsLabel "Επικόλληση">
+<!ENTITY pasteEntryLabel "Επικόλληση πεδίο">
 <!ENTITY exportCardToFileLabel "Εξαγωγή σε αρχείο">
 <!ENTITY exportCardToDirLabel "Εξαγωγή σε έναν κατάλογο">
 <!ENTITY importCardFromFileLabel "Εισαγωγή επαφών από ένα αρχείο">

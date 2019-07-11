@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Nome de apresentação">
 <!ENTITY showNameAsDSPAccesskey "D">
 <!ENTITY adrFormulaCaption "Endereço">
-<!ENTITY adrLabelExplanation "É possivel alterar a maneira como o CardBook formata os endereços. A formula consiste num bloco dentro de «()». Nesse bloco existem 2 partes delimitadas por «|». A primeira é aplicada quando o termo envolvido (ex: {{1}}), não é nulo e a segunda parte é aplicada quando o termo é nulo">
 <!ENTITY adrFormulaLabel "Fórmula do endereço:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "Restaurar original">

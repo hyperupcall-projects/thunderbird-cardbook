@@ -126,18 +126,19 @@
 <!ENTITY copyCardFromCardsLabel "Copia">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Incolla">
 <!ENTITY pasteCardFromCardsLabel "Incolla">
+<!ENTITY pasteEntryLabel "Incolla voce">
 <!ENTITY exportCardToFileLabel "Esporta su file">
 <!ENTITY exportCardToDirLabel "Esporta in cartella">
 <!ENTITY importCardFromFileLabel "Importa contatti da file">
 <!ENTITY importCardFromDirLabel "Importa contatti da cartella">
 <!ENTITY editCatFromAccountsOrCatsLabel "Modifica categoria">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Convertire categoria da elencare">
+<!ENTITY convertCatFromAccountsOrCatsLabel "Converti categoria in lista">
 <!ENTITY removeCatFromAccountsOrCatsLabel "Elimina categoria">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Trova i contatti duplicati nella rubrica corrente">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Generare nome del display">
 <!ENTITY mergeCardsFromCardsLabel "Unisci contatti">
 <!ENTITY duplicateCardFromCardsLabel "Duplica contatto">
-<!ENTITY convertListToCategoryFromCardsLabel "Trasforma lista in categoria">
+<!ENTITY convertListToCategoryFromCardsLabel "Converti lista in categoria">
 <!ENTITY editAccountFromAccountsOrCatsLabel "Modifica rubrica">
 <!ENTITY syncAccountFromAccountsOrCatsLabel "Sincronizza rubrica">
 <!ENTITY removeAccountFromAccountsOrCatsLabel "Elimina rubrica">

@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Salin">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Tempel">
 <!ENTITY pasteCardFromCardsLabel "Tempel">
+<!ENTITY pasteEntryLabel "Tempel Data">
 <!ENTITY exportCardToFileLabel "Ekspor ke file">
 <!ENTITY exportCardToDirLabel "Ekspor ke direktori">
 <!ENTITY importCardFromFileLabel "mpor kontak dari sebuah file">

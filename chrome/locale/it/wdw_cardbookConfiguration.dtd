@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Mostra nome">
 <!ENTITY showNameAsDSPAccesskey "M">
 <!ENTITY adrFormulaCaption "Indirizzo">
-<!ENTITY adrLabelExplanation "È possibile personalizzare il modo in cui CardBook formatta i suoi indirizzi. Questa formula consiste in blocchi racchiusi da «()». In questi blocchi, ci sono due parti delimitate da «|». La prima parte è applicata quando la parola usata, per esempio {{1}}, non è nulla, la seconda parte è applicata quando la parola usata è nulla.">
 <!ENTITY adrFormulaLabel "Formula formato indirizzo:">
 <!ENTITY adrFormulaAccesskey "F">
 <!ENTITY resetAdrFormulaLabel "Ripristina al Default">

@@ -357,17 +357,17 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		loadAdrFormula: function () {
 			var adrFormula = cardbookPreferences.getStringPref("extensions.cardbook.adrFormula");
 			document.getElementById('adrFormulaTextBox').value = adrFormula.replace(/\n/g, "\\n").trim();
-			var myLabel = "";
-			myLabel = myLabel + "{{1}} : " + cardbookRepository.strBundle.GetStringFromName("postOfficeLabel") + "    ";
-			myLabel = myLabel + "{{2}} : " + cardbookRepository.strBundle.GetStringFromName("extendedAddrLabel") + "    ";
-			myLabel = myLabel + "{{3}} : " + cardbookRepository.strBundle.GetStringFromName("streetLabel") + "    ";
-			myLabel = myLabel + "{{4}} : " + cardbookRepository.strBundle.GetStringFromName("localityLabel");
-			document.getElementById('adrFormulaDescriptionLabel1').value = myLabel.trim();
-			myLabel = "";
-			myLabel = myLabel + "{{5}} : " + cardbookRepository.strBundle.GetStringFromName("regionLabel") + "    ";
-			myLabel = myLabel + "{{6}} : " + cardbookRepository.strBundle.GetStringFromName("postalCodeLabel") + "    ";
-			myLabel = myLabel + "{{7}} : " + cardbookRepository.strBundle.GetStringFromName("countryLabel") + "    ";
-			document.getElementById('adrFormulaDescriptionLabel2').value = myLabel.trim();
+			var myLabel = [];
+			myLabel.push("{{1}} : " + cardbookRepository.strBundle.GetStringFromName("postOfficeLabel"));
+			myLabel.push("{{2}} : " + cardbookRepository.strBundle.GetStringFromName("extendedAddrLabel"));
+			myLabel.push("{{3}} : " + cardbookRepository.strBundle.GetStringFromName("streetLabel"));
+			myLabel.push("{{4}} : " + cardbookRepository.strBundle.GetStringFromName("localityLabel"));
+			document.getElementById('adrFormula7').value = myLabel.join("    ");
+			myLabel = [];
+			myLabel.push("{{5}} : " + cardbookRepository.strBundle.GetStringFromName("regionLabel"));
+			myLabel.push("{{6}} : " + cardbookRepository.strBundle.GetStringFromName("postalCodeLabel"));
+			myLabel.push("{{7}} : " + cardbookRepository.strBundle.GetStringFromName("countryLabel"));
+			document.getElementById('adrFormula8').value = myLabel.join("    ");
 		},
 
 		resetAdrFormula: function () {

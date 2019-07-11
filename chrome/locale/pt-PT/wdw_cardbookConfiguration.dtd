@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Nome de apresentação">
 <!ENTITY showNameAsDSPAccesskey "d">
 <!ENTITY adrFormulaCaption "Morada">
-<!ENTITY adrLabelExplanation "É possivel alterar a maneira como o CardBook formata as suas moradas. A formula consiste num bloco dentro de «()». Nesse bloco existem 2 partes delimitadas por «|». A primeira é aplicada quando o termo envolvido (ex: {{1}}), não é nulo e a segunda parte é aplicada quando o termo é nulo">
 <!ENTITY adrFormulaLabel "Formola para formato da Morada:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "Restaurar para origem">

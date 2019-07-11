@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Kopier">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Indsæt">
 <!ENTITY pasteCardFromCardsLabel "Indsæt">
+<!ENTITY pasteEntryLabel "Indsæt indgang">
 <!ENTITY exportCardToFileLabel "Eksporter til en fil">
 <!ENTITY exportCardToDirLabel "Eksporter til et katalog">
 <!ENTITY importCardFromFileLabel "Importer kontakter fra en fil">

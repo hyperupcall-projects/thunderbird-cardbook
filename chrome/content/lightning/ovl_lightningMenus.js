@@ -1,4 +1,4 @@
-// with Ligthning 4.7
+// with Lightning 4.7
 // onToolbarsPopupShowingWithMode
 (function() {
 	if (!("undefined" == typeof(onToolbarsPopupShowingWithMode))) {
@@ -22,7 +22,7 @@
 
 })();
 
-// with Ligthning 5.4
+// with Lightning 5.4
 // onToolbarsPopupShowingForTabType
 (function() {
 	if (!("undefined" == typeof(onToolbarsPopupShowingForTabType))) {

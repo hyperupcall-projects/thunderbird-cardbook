@@ -20,7 +20,6 @@
 
 <!ENTITY miscTabLabel "Diversos">
 <!ENTITY fnFormulaCaption "Nome de apresentação">
-<!ENTITY fnLabelExplanation "É possivel determinar como o CardBook gera o nome. A formula consiste num bloco dentro de «()». Nesse bloco existem 2 partes delimitadas por «|». A primeira é aplicada quando o termo envolvido (ex: {{1}}), não é nulo e a segunda parte é aplicada quando o termo é nulo">
 <!ENTITY fnFormulaLabel "Gerar fórmula para nome de apresentação:">
 <!ENTITY fnFormulaAccesskey "y">
 <!ENTITY resetFnFormulaLabel "Restaurar original">

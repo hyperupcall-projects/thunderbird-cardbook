@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Kopijuoti">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Įdėti">
 <!ENTITY pasteCardFromCardsLabel "Įdėti">
+<!ENTITY pasteEntryLabel "Įdėti lauką">
 <!ENTITY exportCardToFileLabel "Eksportuoti į failą">
 <!ENTITY exportCardToDirLabel "Eksportuoti į katalogą">
 <!ENTITY importCardFromFileLabel "Importuoti kontaktus iš failo">

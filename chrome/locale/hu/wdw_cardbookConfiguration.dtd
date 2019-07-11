@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Megjelenítendő név">
 <!ENTITY showNameAsDSPAccesskey "M">
 <!ENTITY adrFormulaCaption "Cím">
-<!ENTITY adrLabelExplanation "Lehetőség van arra, hogy személyre szabja a Névjegyzék formátumát a címek formátumában. Ez a képlet áll blokkok által közrezárt „()”. Két része van ezekben a blokkokban által határolt „|”. Az első rész alkalmazandó, ha a kifejezés részt, például a {{1}}, nem nulla, a második része alkalmazandó, ha a kifejezés részt nulla.">
 <!ENTITY adrFormulaLabel "Címformátum-képlet:">
 <!ENTITY adrFormulaAccesskey "k">
 <!ENTITY resetAdrFormulaLabel "Alapértelmezés">

@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Wyświetlana nazwa">
 <!ENTITY showNameAsDSPAccesskey "W">
 <!ENTITY adrFormulaCaption "Adres">
-<!ENTITY adrLabelExplanation "Można dostosować sposób, w który CardBook wyświetla adresy. Formuła zawiera bloki otoczone „()”. Bloki zawierają dwa elementy oddzielone „|”. Pierwszy element jest używany, gdy wybrane pole, na przykład {{1}}, nie jest puste, drugi element jest używany, gdy wybrane pole jest puste.">
 <!ENTITY adrFormulaLabel "Sposób wyświetlania adresów:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "Przywróć domyślne">

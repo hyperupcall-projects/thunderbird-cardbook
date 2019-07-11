@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Copiar">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Colar">
 <!ENTITY pasteCardFromCardsLabel "Colar">
+<!ENTITY pasteEntryLabel "Colar entrada">
 <!ENTITY exportCardToFileLabel "Exportar para ficheiro">
 <!ENTITY exportCardToDirLabel "Exportar para diretoria">
 <!ENTITY importCardFromFileLabel "Importar cartões de ficheiro">

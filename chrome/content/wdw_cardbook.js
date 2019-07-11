@@ -2735,7 +2735,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 	
 		cardbookContactsMenuContextShowing: function () {
-			wdw_cardbook.setElementIdLabelWithBundleArray('cardbookContactsMenuPasteEntry', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
 			cardbookUtils.addCardsToCategoryMenuSubMenu('cardbookContactsMenuCategoriesMenuPopup');
 			wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuFindEvents'], true);
 			if (cardbookDirTree.visibleData.length == 0) {
@@ -2752,16 +2751,28 @@ if ("undefined" == typeof(wdw_cardbook)) {
 														'cardbookContactsMenuExportCardsToDir', 'cardbookContactsMenuMergeCards', 'cardbookContactsMenuDuplicateCards', 'cardbookContactsMenuCategories'], true);
 				} else if (cardbookUtils.getSelectedCardsCount() == 1) {
 					wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuToEmailCards', 'cardbookContactsMenuCcEmailCards', 'cardbookContactsMenuBccEmailCards', 'cardbookContactsMenuFindEmails', 'cardbookContactsMenuLocalizeCards',
-														'cardbookContactsMenuOpenURL', 'cardbookContactsMenuCutCards', 'cardbookContactsMenuCopyCards', 'cardbookContactsMenuPasteCards', 'cardbookContactsMenuPasteEntry',
+														'cardbookContactsMenuOpenURL', 'cardbookContactsMenuCutCards', 'cardbookContactsMenuCopyCards', 'cardbookContactsMenuPasteCards',
 														'cardbookContactsMenuPrint', 'cardbookContactsMenuExportCardsToFile',
 														'cardbookContactsMenuExportCardsToDir', 'cardbookContactsMenuDuplicateCards', 'cardbookContactsMenuCategories'], false);
+					if (cardbookRepository.currentCopiedEntryLabel) {
+						wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteEntry'], false);
+						wdw_cardbook.setElementIdLabelWithBundleArray('cardbookContactsMenuPasteEntry', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
+					} else {
+						wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteEntry'], true);
+					}
 					wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuMergeCards'], true);
 					AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, wdw_cardbook.cardbookContactsMenuLightningContextShowing);
 				} else {
 					wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuToEmailCards', 'cardbookContactsMenuCcEmailCards', 'cardbookContactsMenuBccEmailCards', 'cardbookContactsMenuLocalizeCards',
-														'cardbookContactsMenuOpenURL', 'cardbookContactsMenuCutCards', 'cardbookContactsMenuCopyCards', 'cardbookContactsMenuPasteCards', 'cardbookContactsMenuPasteEntry',
+														'cardbookContactsMenuOpenURL', 'cardbookContactsMenuCutCards', 'cardbookContactsMenuCopyCards', 'cardbookContactsMenuPasteCards',
 														'cardbookContactsMenuPrint', 'cardbookContactsMenuExportCardsToFile',
 														'cardbookContactsMenuExportCardsToDir', 'cardbookContactsMenuMergeCards', 'cardbookContactsMenuDuplicateCards', 'cardbookContactsMenuCategories'], false);
+					if (cardbookRepository.currentCopiedEntryLabel) {
+						wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteEntry'], false);
+						wdw_cardbook.setElementIdLabelWithBundleArray('cardbookContactsMenuPasteEntry', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
+					} else {
+						wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteEntry'], true);
+					}
 					wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuFindEmails'], true);
 				}
 				if (cardbookRepository.cardbookSearchMode === "SEARCH" || cardbookRepository.cardbookComplexSearchMode === "SEARCH") {
@@ -2773,7 +2784,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							if (cardbookPreferences.getReadOnly(myPrefId)) {
 								wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteCards', 'cardbookContactsMenuPasteEntry', 'cardbookContactsMenuCategories'], true);
 							} else {
-								wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteCards', 'cardbookContactsMenuPasteEntry', 'cardbookContactsMenuCategories'], false);
+								wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteCards', 'cardbookContactsMenuCategories'], false);
+								if (cardbookRepository.currentCopiedEntryLabel) {
+									wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteEntry'], false);
+									wdw_cardbook.setElementIdLabelWithBundleArray('cardbookContactsMenuPasteEntry', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
+								} else {
+									wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteEntry'], true);
+								}
 							}
 						} else {
 							wdw_cardbook.enableOrDisableElement(['cardbookContactsMenuPasteCards', 'cardbookContactsMenuPasteEntry', 'cardbookContactsMenuCategories'], true);
@@ -2913,7 +2930,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		cardsTreeContextShowingNext: function () {
-			wdw_cardbook.setElementIdLabelWithBundleArray('pasteEntryFromCards', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
 			if (cardbookDirTree.visibleData.length == 0) {
 				wdw_cardbook.enableOrDisableElement(['toEmailCardsFromCards', 'ccEmailCardsFromCards', 'bccEmailCardsFromCards', 'shareCardsByEmailFromCards', 'findEmailsFromCards', 'findEventsFromCards',
 													'localizeCardsFromCards', 'openURLFromCards', 'cutCardsFromCards', 'copyCardsFromCards', 'pasteCardsFromCards', 'pasteEntryFromCards', 'exportCardsToFileFromCards',
@@ -2928,8 +2944,14 @@ if ("undefined" == typeof(wdw_cardbook)) {
 														'categoriesFromCards', 'printFromCards'], true);
 				} else if (cardbookUtils.getSelectedCardsCount() == 1) {
 					wdw_cardbook.enableOrDisableElement(['toEmailCardsFromCards', 'ccEmailCardsFromCards', 'bccEmailCardsFromCards', 'shareCardsByEmailFromCards', 'findEmailsFromCards', 'findEventsFromCards',
-														'localizeCardsFromCards', 'openURLFromCards', 'cutCardsFromCards', 'copyCardsFromCards', 'pasteCardsFromCards', 'pasteEntryFromCards', 'exportCardsToFileFromCards',
+														'localizeCardsFromCards', 'openURLFromCards', 'cutCardsFromCards', 'copyCardsFromCards', 'pasteCardsFromCards', 'exportCardsToFileFromCards',
 														'exportCardsToDirFromCards', 'duplicateCardsFromCards', 'categoriesFromCards', 'printFromCards'], false);
+					if (cardbookRepository.currentCopiedEntryLabel) {
+						wdw_cardbook.enableOrDisableElement(['pasteEntryFromCards'], false);
+						wdw_cardbook.setElementIdLabelWithBundleArray('pasteEntryFromCards', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
+					} else {
+						wdw_cardbook.enableOrDisableElement(['pasteEntryFromCards'], true);
+					}
 					wdw_cardbook.enableOrDisableElement(['mergeCardsFromCards'], true);
 					var myDirPrefId = document.getElementById('dirPrefIdTextBox').value;
 					var myCard = cardbookRepository.cardbookCards[myDirPrefId+"::"+document.getElementById('uidTextBox').value];
@@ -2945,9 +2967,15 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, wdw_cardbook.cardsTreeLightningContextShowing);
 				} else {
 					wdw_cardbook.enableOrDisableElement(['toEmailCardsFromCards', 'ccEmailCardsFromCards', 'bccEmailCardsFromCards', 'shareCardsByEmailFromCards', 'localizeCardsFromCards',
-														'openURLFromCards', 'cutCardsFromCards', 'copyCardsFromCards', 'pasteCardsFromCards', 'pasteEntryFromCards', 'exportCardsToFileFromCards',
+														'openURLFromCards', 'cutCardsFromCards', 'copyCardsFromCards', 'pasteCardsFromCards', 'exportCardsToFileFromCards',
 														'exportCardsToDirFromCards', 'mergeCardsFromCards', 'duplicateCardsFromCards', 'printFromCards'], false);
 					wdw_cardbook.enableOrDisableElement(['convertListToCategoryFromCards', 'findEmailsFromCards', 'findEventsFromCards'], true);
+					if (cardbookRepository.currentCopiedEntryLabel) {
+						wdw_cardbook.enableOrDisableElement(['pasteEntryFromCards'], false);
+						wdw_cardbook.setElementIdLabelWithBundleArray('pasteEntryFromCards', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
+					} else {
+						wdw_cardbook.enableOrDisableElement(['pasteEntryFromCards'], true);
+					}
 				}
 				var myTree = document.getElementById('accountsOrCatsTree');
 				if (myTree.currentIndex != -1) {
@@ -2956,7 +2984,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						if (cardbookPreferences.getReadOnly(myPrefId)) {
 							wdw_cardbook.enableOrDisableElement(['pasteCardsFromCards', 'pasteEntryFromCards', 'categoriesFromCards'], true);
 						} else {
-							wdw_cardbook.enableOrDisableElement(['pasteCardsFromCards', 'pasteEntryFromCards', 'categoriesFromCards'], false);
+							wdw_cardbook.enableOrDisableElement(['pasteCardsFromCards', 'categoriesFromCards'], false);
+							if (cardbookRepository.currentCopiedEntryLabel) {
+								wdw_cardbook.enableOrDisableElement(['pasteEntryFromCards'], false);
+								wdw_cardbook.setElementIdLabelWithBundleArray('pasteEntryFromCards', 'pasteFieldValue', [ cardbookRepository.currentCopiedEntryLabel ] );
+							} else {
+								wdw_cardbook.enableOrDisableElement(['pasteEntryFromCards'], true);
+							}
 						}
 					} else {
 						wdw_cardbook.enableOrDisableElement(['pasteCardsFromCards', 'pasteEntryFromCards', 'categoriesFromCards'], true);

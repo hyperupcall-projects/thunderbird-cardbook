@@ -8,7 +8,7 @@
 <!ENTITY saveEditionAccesskey "S">
 <!ENTITY validateEditionLabel "Convalida">
 <!ENTITY validateEditionAccesskey "V">
-<!ENTITY cancelEditionLabel "Cancella">
+<!ENTITY cancelEditionLabel "Annulla">
 <!ENTITY cancelEditionAccesskey "C">
 <!ENTITY closeEditionLabel "Chiudi">
 <!ENTITY closeEditionAccesskey "C">
@@ -23,5 +23,5 @@
 <!ENTITY saveTemplateLabel "Salva modello">
 <!ENTITY saveTemplateAccesskey "o">
 <!ENTITY convertVCardsLabel "Converti vCard">
-<!ENTITY convertVCardsTooltip "La versione della vCard di alcuni contatti è diversa dalla versione vCard della tua rubrica, questo pulsante può convertire queste vCard.">
+<!ENTITY convertVCardsTooltip "La versione vCard di alcuni contatti è diversa dalla versione vCard della tua rubrica, questo pulsante può convertire queste vCard.">
 <!ENTITY convertVCardsAccesskey "C">

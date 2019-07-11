@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Kopieren">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Einfügen">
 <!ENTITY pasteCardFromCardsLabel "Einfügen">
+<!ENTITY pasteEntryLabel "Eintrag einfügen">
 <!ENTITY exportCardToFileLabel "Exportieren in eine Datei">
 <!ENTITY exportCardToDirLabel "Exportieren in ein Verzeichnis">
 <!ENTITY importCardFromFileLabel "Importieren aus einer Datei">

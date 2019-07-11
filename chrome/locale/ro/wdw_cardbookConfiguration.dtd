@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Numele afișat">
 <!ENTITY showNameAsDSPAccesskey "N">
 <!ENTITY adrFormulaCaption "Adresă">
-<!ENTITY adrLabelExplanation "Este posibil să personalizați modul în care CardBook formatează adresele sale. Această formulă constă în blocuri închise de „()”. În aceste blocuri, există două părți delimitate de „|”. Prima parte se aplică atunci când termenul implicat, de exemplu {{1}}, nu este nul, a doua parte se aplică atunci când termenul implicat este nul.">
 <!ENTITY adrFormulaLabel "Formula pentru formatul adresei:">
 <!ENTITY adrFormulaAccesskey "r">
 <!ENTITY resetAdrFormulaLabel "Resetează">

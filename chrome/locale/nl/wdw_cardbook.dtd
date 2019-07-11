@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Kopieer naar prikbord">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Plak van prikbord">
 <!ENTITY pasteCardFromCardsLabel "Plak van prikbord">
+<!ENTITY pasteEntryLabel "Overnemen entry">
 <!ENTITY exportCardToFileLabel "Exporteer naar een bestand">
 <!ENTITY exportCardToDirLabel "Exporteer naar een map">
 <!ENTITY importCardFromFileLabel "Importeer contactpersoon van een bestand">

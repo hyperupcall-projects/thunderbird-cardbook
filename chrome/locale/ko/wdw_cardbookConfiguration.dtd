@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "표시 이름">
 <!ENTITY showNameAsDSPAccesskey "D">
 <!ENTITY adrFormulaCaption "주소">
-<!ENTITY adrLabelExplanation "주소 형식의 주소 형식을 사용자 정의 할 수 있습니다. 이 수식은 『()』로 묶인 블록으로 구성됩니다. 이 블록에는 『|』로 구분 된 두 부분이 있습니다. 첫 번째 부분은 관련된 용어 (예: {{1}})가 없는이 아닐 때 적용되며 두 번째 부분은 관련된 용어가 없는 일 때 적용됩니다.">
 <!ENTITY adrFormulaLabel "주소 형식 수식:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "초기 설정">

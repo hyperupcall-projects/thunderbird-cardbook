@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Kopiraj">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Dodaj">
 <!ENTITY pasteCardFromCardsLabel "Dodaj">
+<!ENTITY pasteEntryLabel "Zalijepi unos">
 <!ENTITY exportCardToFileLabel "Izvezi u dosje">
 <!ENTITY exportCardToDirLabel "Prebaci u imenik">
 <!ENTITY importCardFromFileLabel "Unesi kontakte iz dosjea">

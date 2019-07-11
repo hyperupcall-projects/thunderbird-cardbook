@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "복사">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "넣기">
 <!ENTITY pasteCardFromCardsLabel "넣기">
+<!ENTITY pasteEntryLabel "항목 붙여 넣기">
 <!ENTITY exportCardToFileLabel "파일로 내보내기">
 <!ENTITY exportCardToDirLabel "디렉토리로 내보내기">
 <!ENTITY importCardFromFileLabel "파일에서 연락처 가져 오기">

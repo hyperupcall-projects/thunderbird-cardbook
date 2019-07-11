@@ -224,7 +224,7 @@
 			<menuitem id="cardbookContactsMenuCutCards" label="&cutCardFromCardsLabel;" oncommand="wdw_cardbook.cutCardsFromCards();"/>
 			<menuitem id="cardbookContactsMenuCopyCards" label="&copyCardFromCardsLabel;" oncommand="wdw_cardbook.copyCardsFromCards();"/>
 			<menuitem id="cardbookContactsMenuPasteCards" label="&pasteCardFromCardsLabel;" oncommand="wdw_cardbook.pasteCards();"/>
-			<menuitem id="cardbookContactsMenuPasteEntry" oncommand="wdw_cardbook.pasteFieldValue();"/>
+			<menuitem id="cardbookContactsMenuPasteEntry" label="&pasteEntryLabel;" oncommand="wdw_cardbook.pasteFieldValue();"/>
 			<menuseparator/>
 			<menuitem id="cardbookContactsMenuPrint" label="&cardbookToolbarPrintButtonLabel;" oncommand="wdw_cardbook.printFromCards();"/>
 			<menuseparator/>
@@ -359,7 +359,7 @@
 		<menuitem id="cutCardsFromCards" label="&cutCardFromCardsLabel;" oncommand="wdw_cardbook.cutCardsFromCards();"/>
 		<menuitem id="copyCardsFromCards" label="&copyCardFromCardsLabel;" oncommand="wdw_cardbook.copyCardsFromCards();"/>
 		<menuitem id="pasteCardsFromCards" label="&pasteCardFromCardsLabel;" oncommand="wdw_cardbook.pasteCards();"/>
-		<menuitem id="pasteEntryFromCards" oncommand="wdw_cardbook.pasteFieldValue();"/>
+		<menuitem id="pasteEntryFromCards" label="&pasteEntryLabel;" oncommand="wdw_cardbook.pasteFieldValue();"/>
 		<menuseparator/>
 		<menuitem id="duplicateCardsFromCards" label="&duplicateCardFromCardsLabel;" oncommand="wdw_cardbook.duplicateCards();"/>
 		<menuitem id="mergeCardsFromCards" label="&mergeCardsFromCardsLabel;" oncommand="wdw_cardbook.mergeCards();"/>

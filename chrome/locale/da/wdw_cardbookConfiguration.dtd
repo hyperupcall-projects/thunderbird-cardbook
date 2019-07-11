@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Vist navn">
 <!ENTITY showNameAsDSPAccesskey "i">
 <!ENTITY adrFormulaCaption "Adresse">
-<!ENTITY adrLabelExplanation "Det er muligt at indstille den måde CardBook formaterer sine adresser. Denne formel består af blokke omgivet af „()”. I disse blokke er der to dele adskilt af „|”. Den første del anvendes når det involverede led, for eksempel {{1}}, ikke er nul, den anden del anvendes når det involverede led er nul.">
 <!ENTITY adrFormulaLabel "Adresseformatformel:">
 <!ENTITY adrFormulaAccesskey "r">
 <!ENTITY resetAdrFormulaLabel "Gendan standardvalg">

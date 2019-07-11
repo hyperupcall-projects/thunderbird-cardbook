@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Másolása">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Beillesztése">
 <!ENTITY pasteCardFromCardsLabel "Beillesztése">
+<!ENTITY pasteEntryLabel "Mező beillesztése">
 <!ENTITY exportCardToFileLabel "Fájl mentése">
 <!ENTITY exportCardToDirLabel "Mappa mentése">
 <!ENTITY importCardFromFileLabel "Megnyitás és mentés fájlból">

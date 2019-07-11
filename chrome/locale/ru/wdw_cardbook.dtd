@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Копировать">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Вставить">
 <!ENTITY pasteCardFromCardsLabel "Вставить">
+<!ENTITY pasteEntryLabel "Вставить значение">
 <!ENTITY exportCardToFileLabel "Экспортировать в файл">
 <!ENTITY exportCardToDirLabel "Экспортировать в каталог">
 <!ENTITY importCardFromFileLabel "Импортировать контакт из файла">

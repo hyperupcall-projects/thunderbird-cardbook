@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Hiển thị">
 <!ENTITY showNameAsDSPAccesskey "i">
 <!ENTITY adrFormulaCaption "Địa chỉ">
-<!ENTITY adrLabelExplanation "Có thể tùy chỉnh cách thức Danh bạ định dạng Địa chỉ của nó. Công thức này bao gồm các khối kèm theo “()”. Trong các khối này, có hai phần được phân cách bởi “|”. Phần thứ nhất áp dụng khi thuật ngữ có liên quan, ví dụ {{1}}, không phải là không, phần thứ hai áp dụng khi thuật ngữ có liên quan là vô giá trị.">
 <!ENTITY adrFormulaLabel "Địa chỉ Định dạng Công thức:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "Khôi phục về Mặc định">

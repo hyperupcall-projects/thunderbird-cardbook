@@ -12,6 +12,7 @@
 	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
 	<!ENTITY % namesDTD SYSTEM "chrome://cardbook/locale/wdw_nameEdition.dtd"> %namesDTD;
 	<!ENTITY % orgDTD SYSTEM "chrome://cardbook/locale/wdw_orgEdition.dtd"> %orgDTD;
+	<!ENTITY % formulaDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookFormulas.dtd"> %formulaDTD;
 ]>
 
 <prefwindow xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
@@ -20,6 +21,7 @@
 	ondialogaccept="wdw_cardbookConfiguration.accept();"
 	ondialogdisclosure="wdw_cardbookConfiguration.cancel();"
 	windowtype="CardBook:configurationWindow"
+	persist="screenX screenY width height sizemode"
 	id="wdw_cardbookConfigurationWindow" flex="1">
 
 	<script src="chrome://cardbook/content/configuration/wdw_cardbookConfiguration.js"/>
@@ -240,7 +242,15 @@
 		<groupbox>
 			<caption label="&adrFormulaCaption;"/>
 			<separator class="thin"/>
-			<description flex="1">&adrLabelExplanation;</description>
+			<description>&adrFormulaExplanation;</description>
+			<description class="indent">&formulaExplanation1;</description>
+			<description class="indent">&formulaExplanation2;</description>
+			<description class="indent">&formulaExplanation3;</description>
+			<description class="indent">&formulaExplanation4;</description>
+			<description class="indent">&formulaExplanation5;</description>
+			<description class="indent">&formulaExplanation6;</description>
+			<description id="adrFormula7" class="indent"/>
+			<description id="adrFormula8" class="indent"/>
 			<separator class="thin"/>
 			<grid align="center" flex="1">
 				<columns>
@@ -258,16 +268,6 @@
 						<textbox id="adrFormulaTextBox"/>
 						<button id="resetAdrFormulaButton" label="&resetAdrFormulaLabel;" accesskey="&resetAdrFormulaAccesskey;"
 							oncommand="wdw_cardbookConfiguration.resetAdrFormula();"/>
-					</row>
-					<row align="center">
-						<label value=""/>
-						<label id="adrFormulaDescriptionLabel1"/>
-						<label value=""/>
-					</row>
-					<row align="center">
-						<label value=""/>
-						<label id="adrFormulaDescriptionLabel2"/>
-						<label value=""/>
 					</row>
 				</rows>
 			</grid>

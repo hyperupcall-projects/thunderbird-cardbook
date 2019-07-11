@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Copier">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Coller">
 <!ENTITY pasteCardFromCardsLabel "Coller">
+<!ENTITY pasteEntryLabel "Coller l'élément">
 <!ENTITY exportCardToFileLabel "Exporter vers un fichier">
 <!ENTITY exportCardToDirLabel "Exporter vers un répertoire">
 <!ENTITY importCardFromFileLabel "Importer des contacts depuis un fichier">

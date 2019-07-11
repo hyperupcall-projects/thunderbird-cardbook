@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "コピー">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "貼り付け">
 <!ENTITY pasteCardFromCardsLabel "貼り付け">
+<!ENTITY pasteEntryLabel "項目を貼り付け">
 <!ENTITY exportCardToFileLabel "ファイルにエクスポート">
 <!ENTITY exportCardToDirLabel "ディレクトリにエクスポート">
 <!ENTITY importCardFromFileLabel "ファイルから連絡先をインポート">

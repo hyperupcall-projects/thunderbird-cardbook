@@ -20,7 +20,6 @@
 
 <!ENTITY miscTabLabel "その他">
 <!ENTITY fnFormulaCaption "表示名">
-<!ENTITY fnLabelExplanation "CardBookが表示名を生成する方法をカスタマイズすることができます。この式は 「()」で囲まれたブロックで構成されています。これらのブロックには、「|」で区切られた2つの部分があります。最初の部分は、{{1}}などのフィールドが空でない場合に適用され、2番目の部分はフィールドが空の場合に適用されます。">
 <!ENTITY fnFormulaLabel "表示名式：">
 <!ENTITY fnFormulaAccesskey "Y">
 <!ENTITY resetFnFormulaLabel "デフォルトに戻す">

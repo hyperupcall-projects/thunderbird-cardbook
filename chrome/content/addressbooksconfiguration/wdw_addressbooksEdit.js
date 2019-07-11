@@ -45,31 +45,29 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			} else {
 				var allOrg = [];
 			}
-			var myLabel = "";
-			myLabel = myLabel + "{{1}} : " + cardbookRepository.strBundle.GetStringFromName("prefixnameLabel") + "    ";
-			myLabel = myLabel + "{{2}} : " + cardbookRepository.strBundle.GetStringFromName("firstnameLabel") + "    ";
-			myLabel = myLabel + "{{3}} : " + cardbookRepository.strBundle.GetStringFromName("othernameLabel") + "    ";
-			myLabel = myLabel + "{{4}} : " + cardbookRepository.strBundle.GetStringFromName("lastnameLabel");
-			document.getElementById('fnFormulaDescriptionLabel1').value = myLabel.trim();
-			myLabel = "";
-			myLabel = myLabel + "{{5}} : " + cardbookRepository.strBundle.GetStringFromName("suffixnameLabel") + "    ";
-			myLabel = myLabel + "{{6}} : " + cardbookRepository.strBundle.GetStringFromName("nicknameLabel") + "    ";
+			var myLabel = [];
+			myLabel.push("{{1}} : " + cardbookRepository.strBundle.GetStringFromName("prefixnameLabel"));
+			myLabel.push("{{2}} : " + cardbookRepository.strBundle.GetStringFromName("firstnameLabel"));
+			myLabel.push("{{3}} : " + cardbookRepository.strBundle.GetStringFromName("othernameLabel"));
+			myLabel.push("{{4}} : " + cardbookRepository.strBundle.GetStringFromName("lastnameLabel"));
+			myLabel.push("{{5}} : " + cardbookRepository.strBundle.GetStringFromName("suffixnameLabel"));
+			myLabel.push("{{6}} : " + cardbookRepository.strBundle.GetStringFromName("nicknameLabel"));
+			document.getElementById('fnFormula7').value = myLabel.join("    ");
+			myLabel = [];
 			var count = 7;
 			if (allOrg.length === 0) {
-				myLabel = myLabel + "{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("orgLabel");
+				myLabel.push("{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("orgLabel"));
 				count++;
 			} else {
 				for (var i = 0; i < allOrg.length; i++) {
-					myLabel = myLabel + "{{" + count + "}} : " + allOrg[i] + "    ";
+					myLabel.push("{{" + count + "}} : " + allOrg[i]);
 					count++;
 				}
 			}
-			document.getElementById('fnFormulaDescriptionLabel2').value = myLabel.trim();
-			myLabel = "";
-			myLabel = myLabel + "{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("titleLabel") + "    ";
+			myLabel.push("{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("titleLabel"));
 			count++;
-			myLabel = myLabel + "{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("roleLabel") + "    ";
-			document.getElementById('fnFormulaDescriptionLabel3').value = myLabel.trim();
+			myLabel.push("{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("roleLabel"));
+			document.getElementById('fnFormula8').value = myLabel.join("    ");
 		},
 
 		populateApplyToAB: function () {

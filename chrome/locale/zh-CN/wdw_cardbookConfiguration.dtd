@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "姓名">
 <!ENTITY showNameAsDSPAccesskey "D">
 <!ENTITY adrFormulaCaption "网址">
-<!ENTITY adrLabelExplanation "可以自定义 CardBook 格式化地址的方式块中的公司包含在 “()”在这些块中，有两部分被 “|” 分隔当术语关联时，第一部分例如 {{1}} 是非空的，第二部分是空的">
 <!ENTITY adrFormulaLabel "地址格式公式:">
 <!ENTITY adrFormulaAccesskey "R">
 <!ENTITY resetAdrFormulaLabel "恢复默认">

@@ -20,7 +20,6 @@
 
 <!ENTITY miscTabLabel "Miscellaneous">
 <!ENTITY fnFormulaCaption "Display Name">
-<!ENTITY fnLabelExplanation "It is possible to customize the way CardBook generates its Display Name. This formula consists in blocks enclosed by “()”. In these blocks, there are two parts delimited by “|”. The first part applies when the term involved, for example {{1}}, is not null, the second part applies when the term involved is null.">
 <!ENTITY fnFormulaLabel "Display Name Formula:">
 <!ENTITY fnFormulaAccesskey "y">
 <!ENTITY resetFnFormulaLabel "Restore to Default">

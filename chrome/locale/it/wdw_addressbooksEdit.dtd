@@ -20,7 +20,6 @@
 
 <!ENTITY miscTabLabel "Varie">
 <!ENTITY fnFormulaCaption "Mostra nome">
-<!ENTITY fnLabelExplanation "E’ possibile modificare le modalita’ in cui CardBook genera il nome in mostra. Questa formula consiste in blocchi racchiusi da «()». In questi blocchi, ci sono due parti delimitate da «|». La prima parte è applicata quando la parola usata, per esempio {{1}}, non è nulla, la seconda parte è applicata quando la parola usata è nulla.">
 <!ENTITY fnFormulaLabel "Genera mostra nome:">
 <!ENTITY fnFormulaAccesskey "p">
 <!ENTITY resetFnFormulaLabel "Ripristina al Default">

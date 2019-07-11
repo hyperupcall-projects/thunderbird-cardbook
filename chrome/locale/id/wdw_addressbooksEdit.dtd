@@ -20,7 +20,6 @@
 
 <!ENTITY miscTabLabel "Serba Aneka">
 <!ENTITY fnFormulaCaption "Nama Tampilan">
-<!ENTITY fnLabelExplanation "Hal ini dimungkinkan untuk menyesuaikan cara Kontak menghasilkan Nama Tampilannya. Formula ini terdiri dari blok yang dilingkupi “()”. Di blok ini, ada dua bagian yang dibatasi oleh “|”. Bagian pertama berlaku bila istilah yang terlibat, misalnya {{1}}, bukan null, bagian kedua berlaku bila istilah yang terlibat adalah null.">
 <!ENTITY fnFormulaLabel "Menghasilkan Nama Tampilan:">
 <!ENTITY fnFormulaAccesskey "M">
 <!ENTITY resetFnFormulaLabel "Kembalikan Nilai Default">

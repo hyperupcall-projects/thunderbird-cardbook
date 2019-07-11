@@ -20,7 +20,6 @@
 
 <!ENTITY miscTabLabel "Diversos">
 <!ENTITY fnFormulaCaption "Nombre mostrado">
-<!ENTITY fnLabelExplanation "Es posible elegir cómo CardBook genera los Nombres mostrados. Esta formula es una sucesión de bloques delimitados por « () ». En estos bloques, hay dos partes delimitadas por « | ». La primera parte se aplica cuando el término implicado, por ejemplo {{1}}, no es nulo, la segunda parte se aplica cuando el término implicado es nulo.">
 <!ENTITY fnFormulaLabel "Generación del nombre mostrado:">
 <!ENTITY fnFormulaAccesskey "m">
 <!ENTITY resetFnFormulaLabel "Inicializar de nuevo">

@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Nombre mostrado">
 <!ENTITY showNameAsDSPAccesskey "f">
 <!ENTITY adrFormulaCaption "Dirección">
-<!ENTITY adrLabelExplanation "Es posible elegir cómo CardBook formatea las direcciones. Esta formula es una sucesión de bloques delimitados por « () ». En estos bloques, hay dos partes delimitadas por « | ». La primera parte aplica cuando el término implicado, por ejemplo {{1}}, no es nulo, la segunda parte aplica cuando el término implicado es nulo.">
 <!ENTITY adrFormulaLabel "Formato de las direcciones:">
 <!ENTITY adrFormulaAccesskey "F">
 <!ENTITY resetAdrFormulaLabel "Vaciar">

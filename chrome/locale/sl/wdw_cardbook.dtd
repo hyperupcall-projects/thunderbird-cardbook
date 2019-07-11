@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Kopiraj">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Prilepi">
 <!ENTITY pasteCardFromCardsLabel "Prilepi">
+<!ENTITY pasteEntryLabel "??Paste entry??">
 <!ENTITY exportCardToFileLabel "Izvozi v datoteko">
 <!ENTITY exportCardToDirLabel "Izvozi v mapo">
 <!ENTITY importCardFromFileLabel "Uvozi stike iz datoteke">

@@ -102,7 +102,6 @@
 <!ENTITY showNameAsDSPLabel "Rodomas vardas">
 <!ENTITY showNameAsDSPAccesskey "R">
 <!ENTITY adrFormulaCaption "Adresas">
-<!ENTITY adrLabelExplanation "Galima pritaikyti, kaip „Kontaktai“ formato savo adresus. Ši formulė susideda iš blokų, kuriuos apima skliausteliai „()“. Šiuose blokuose yra dvi dalys, kurias apibrėžia vertikalus brūkšnys „|“. Pirmoji dalis taikoma tada, kai susijusi sąlyga, pvz., {{1}}, nėra nulinė, antra dalis taikoma tada, kai susijęs terminas yra nulis.">
 <!ENTITY adrFormulaLabel "Formatas adreso formatas:">
 <!ENTITY adrFormulaAccesskey "r">
 <!ENTITY resetAdrFormulaLabel "Atstatyti numatytąjį">

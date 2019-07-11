@@ -126,6 +126,7 @@
 <!ENTITY copyCardFromCardsLabel "Kopírovat">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Vložit">
 <!ENTITY pasteCardFromCardsLabel "Vložit">
+<!ENTITY pasteEntryLabel "Vložit záznam">
 <!ENTITY exportCardToFileLabel "Exportovat do souboru">
 <!ENTITY exportCardToDirLabel "Exportovat do adresáře">
 <!ENTITY importCardFromFileLabel "Importovat kontakty ze souboru">
