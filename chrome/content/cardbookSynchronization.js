@@ -475,7 +475,15 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							data = "";
 						}
 					}
-					aCallback(data, aParams);
+					try {
+						// for UT8 files
+						var utf8Converter = Components.classes["@mozilla.org/intl/utf8converterservice;1"].getService(Components.interfaces.nsIUTF8ConverterService);
+						var dataConverted = utf8Converter.convertStringToUTF8(data, "UTF-8", false);
+					} catch (e) {
+						// for non UTF8 files
+						var dataConverted = data;
+					}
+					aCallback(dataConverted, aParams);
 				});
 			}
 			var myFileURISpec = "file:///" + aFilePath;
