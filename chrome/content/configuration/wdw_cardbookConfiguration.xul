@@ -329,7 +329,7 @@
 		<!-- </groupbox> -->
 	</prefpane>
 
-	<prefpane id="advancedTab" label="&advancedTabLabel;" index="types">
+	<prefpane id="advancedTab" label="&advancedTab1Label;" index="types">
 		<preferences id="cardbookSyncPreferences">
 			<preference id="extensions.cardbook.localDataEncryption" name="extensions.cardbook.localDataEncryption" type="bool"/>
 		</preferences>
@@ -834,18 +834,18 @@
 	<prefpane id="birthdaylistTab" label="&birthdaylistTabLabel;" index="birthdaylist">
 		<preferences id="cardbookBirthdaylistPreferences">
 			<preference id="extensions.cardbook.addressBooksNameList" name="extensions.cardbook.addressBooksNameList" type="string"/>
+			<preference id="extensions.cardbook.birthday.bday" name="extensions.cardbook.birthday.bday" type="bool"/>
+			<preference id="extensions.cardbook.birthday.anniversary" name="extensions.cardbook.birthday.anniversary" type="bool"/>
+			<preference id="extensions.cardbook.birthday.deathdate" name="extensions.cardbook.birthday.deathdate" type="bool"/>
+			<preference id="extensions.cardbook.birthday.events" name="extensions.cardbook.birthday.events" type="bool"/>
 			<preference id="extensions.cardbook.calendarsNameList" name="extensions.cardbook.calendarsNameList" type="string"/>
 		</preferences>
 
-		<hbox>
-			<description flex="1">&birthdayListWarn;</description>
-		</hbox>
-		<separator class="thin"/>
 		<groupbox>
-			<caption>
-				<checkbox id="addressbooksCheckbox" oncommand="wdw_cardbookConfiguration.changedAddressbooksMainCheckbox();" label="&addressbooksGroupboxLabel;"/>
-			</caption>
+			<caption label="&addressbooksGroupboxLabel;"/>
+			<description flex="1">&birthdayListWarn;</description>
 			<vbox flex="1">
+				<checkbox id="addressbooksCheckbox" oncommand="wdw_cardbookConfiguration.changedAddressbooksMainCheckbox();" label="&selectAllABsLabel;"/>
 				<hbox flex="1">
 					<tree id="addressbooksTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" rows="4" seltype="single" enableColumnDrag="false" editable="true" sortDirection="ascending" sortResource="addressbooksName"
 						onkeyup="wdw_cardbookConfiguration.addressbooksKeyup(event);">
@@ -858,13 +858,24 @@
 					</tree>
 				</hbox>
 			</vbox>
+			<separator class="thin"/>
+			<label value="&searchForLabel;"/>
+			<hbox align="center" class="indent">
+				<checkbox id="bdayCheckBox" label="&bdayLabel;" accesskey="&bdayAccesskey;"
+					preference="extensions.cardbook.birthday.bday"/>
+				<checkbox id="anniversaryCheckBox" label="&anniversaryLabel;" accesskey="&anniversaryAccesskey;"
+					preference="extensions.cardbook.birthday.anniversary"/>
+				<checkbox id="deathdateCheckBox" label="&deathdateLabel;" accesskey="&deathdateAccesskey;"
+					preference="extensions.cardbook.birthday.deathdate"/>
+				<checkbox id="eventsCheckBox" label="&eventsLabel;" accesskey="&eventsAccesskey;"
+					preference="extensions.cardbook.birthday.events"/>
+			</hbox>
 		</groupbox>
 		<separator class="thin"/>
 		<groupbox id="calendarsGoupbox">
-			<caption>
-				<checkbox id="calendarsCheckbox" oncommand="wdw_cardbookConfiguration.changedCalendarsMainCheckbox();" label="&calendarsGroupboxLabel;"/>
-			</caption>
+			<caption label="&calendarsGroupboxLabel;"/>
 			<vbox flex="1">
+				<checkbox id="calendarsCheckbox" oncommand="wdw_cardbookConfiguration.changedCalendarsMainCheckbox();" label="&selectAllCalendarsLabel;"/>
 				<hbox flex="1">
 					<tree id="calendarsTree" class="cardbookTreeChildrenConfigClass" hidecolumnpicker="true" flex="1" rows="4" seltype="single" enableColumnDrag="false" editable="true" sortDirection="ascending" sortResource="calendarsName"
 						onkeyup="wdw_cardbookConfiguration.calendarsKeyup(event);">

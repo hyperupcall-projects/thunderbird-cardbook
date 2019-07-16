@@ -670,13 +670,18 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 		},
 		
 		validateAddressbooks: function () {
-			var tmpArray = [];
-			for (var i = 0; i < wdw_cardbookConfiguration.allAddressbooks.length; i++) {
-				if (wdw_cardbookConfiguration.allAddressbooks[i][0]) {
-					tmpArray.push(wdw_cardbookConfiguration.allAddressbooks[i][2]);
+			var myCheckBox = document.getElementById('addressbooksCheckbox');
+			if (myCheckBox.getAttribute('checked') == "true") {
+				cardbookPreferences.setStringPref("extensions.cardbook.addressBooksNameList", "allAddressBooks");
+			} else {
+				var tmpArray = [];
+				for (var i = 0; i < wdw_cardbookConfiguration.allAddressbooks.length; i++) {
+					if (wdw_cardbookConfiguration.allAddressbooks[i][0]) {
+						tmpArray.push(wdw_cardbookConfiguration.allAddressbooks[i][2]);
+					}
 				}
+				cardbookPreferences.setStringPref("extensions.cardbook.addressBooksNameList", tmpArray.join(','));
 			}
-			cardbookPreferences.setStringPref("extensions.cardbook.addressBooksNameList", tmpArray.join(','));
 		},
 		
 		loadCalendars: function (addon) {

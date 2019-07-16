@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Jumlah baris yang tersimpan dalam file log:">
 <!ENTITY statusInformationLineNumberAccesskey "t">
 
-<!ENTITY tabsEditingGroupboxLabel "Tab Tampilan:">
+<!ENTITY tabsEditingGroupboxLabel "Tab Tampilan">
 <!ENTITY noteTabLabel "Catatan">
 <!ENTITY noteTabAccesskey "C">
 <!ENTITY listTabLabel "Daftar">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vKartu">
 <!ENTITY vCardTabAccesskey "v">
-<!ENTITY advancedTabLabel "Canggih">
+<!ENTITY advancedTab1Label "Canggih">
+<!ENTITY advancedTabLabel "Canggih (hanya untuk vKartu 4.0)">
 <!ENTITY advancedTabAccesskey "C">
-<!ENTITY localizeEditingGroupboxLabel "Cari dengan:">
+<!ENTITY localizeEditingGroupboxLabel "Cari dengan">
 <!ENTITY localizeEngineOpenStreetMapLabel "Buka Jalan Peta">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "J">
 <!ENTITY localizeEngineGoogleMapsLabel "Peta Google">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Peta Binga">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Buka tautan eksternal:">
+<!ENTITY localizeTargetLabel "Buka tautan eksternal">
 <!ENTITY localizeTargetInLabel "Di dalam Thunderbird">
 <!ENTITY localizeTargetInAccesskey "d">
 <!ENTITY localizeTargetOutLabel "Di luar Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "l">
-<!ENTITY showNameAsLabel "Tampilkan Nama Sebagai:">
+<!ENTITY showNameAsLabel "Tampilkan Nama Sebagai">
 <!ENTITY showNameAsLFLabel "Nama Belakang Nama Depan">
 <!ENTITY showNameAsLFAccesskey "B">
 <!ENTITY showNameAsLFCommaLabel "Nama Belakang, Nama Depan">
@@ -115,7 +116,7 @@
 <!ENTITY defaultRegionAccesskey "D">
 <!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Lapangan PREFERENSI">
-<!ENTITY usePreferenceValueLabel "Gunakan nilai preferensi (hanya untuk vKartu 4,0)">
+<!ENTITY usePreferenceValueLabel "Gunakan nilai preferensi (hanya untuk vKartu 4.0)">
 <!ENTITY usePreferenceValueAccesskey "p">
 <!ENTITY preferenceValueLabel "Beri label pada bidang nilai PREFERENSI">
 <!ENTITY preferenceValueAccesskey "n">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Hapus">
 <!ENTITY deleteVCardAccesskey "H">
 
-<!ENTITY birthdayListWarn "Peringatan hanya dicari di dalam buku alamat kontak. Format tanggal ulang tahun ditetapkan di properti buku alamat.">
+<!ENTITY birthdayListWarn "Peringatan hanya dicari di dalam buku alamat kontak.">
 <!ENTITY addressbooksGroupboxLabel "Buku Alamat">
+<!ENTITY selectAllABsLabel "Pilih Semua">
+<!ENTITY searchForLabel "Cari:">
+<!ENTITY bdayLabel "Ulang Tahun">
+<!ENTITY bdayAccesskey "U">
+<!ENTITY anniversaryLabel "Ulang Tahu (hanya untuk vKartu 4.0)">
+<!ENTITY anniversaryAccesskey "l">
+<!ENTITY deathdateLabel "Tanggal Kematian (hanya untuk vKartu 4.0)">
+<!ENTITY deathdateAccesskey "g">
+<!ENTITY eventsLabel "Acara">
+<!ENTITY eventsAccesskey "A">
 <!ENTITY calendarsGroupboxLabel "Kalender">
+<!ENTITY selectAllCalendarsLabel "Pilih Semua">
 
 <!ENTITY remindersTabLabel "Pengingat">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Ingatkan via Jendela Popup">

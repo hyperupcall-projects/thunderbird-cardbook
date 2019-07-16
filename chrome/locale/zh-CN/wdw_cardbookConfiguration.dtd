@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "在日志文件中保留的行数:">
 <!ENTITY statusInformationLineNumberAccesskey "k">
 
-<!ENTITY tabsEditingGroupboxLabel "显示标签页:">
+<!ENTITY tabsEditingGroupboxLabel "显示标签页">
 <!ENTITY noteTabLabel "备注">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "列表">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "高级">
+<!ENTITY advancedTab1Label "高级">
+<!ENTITY advancedTabLabel "高级 (仅适用于 vCard 4.0)">
 <!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "在地图显示:">
+<!ENTITY localizeEditingGroupboxLabel "在地图显示">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Google 地图">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "必应地图">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "打开外部链接:">
+<!ENTITY localizeTargetLabel "打开外部链接">
 <!ENTITY localizeTargetInLabel "在 Thunderbird 内">
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "在 Thunderbird 外">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "显示名称为:">
+<!ENTITY showNameAsLabel "显示名称为">
 <!ENTITY showNameAsLFLabel "姓名">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "姓, 名">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "删除">
 <!ENTITY deleteVCardAccesskey "D">
 
-<!ENTITY birthdayListWarn "周年纪念日仅在 CardBook 通讯录中搜索周年纪念日期格式在通讯录属性中设置">
+<!ENTITY birthdayListWarn "周年纪念日仅在 CardBook 通讯录中">
 <!ENTITY addressbooksGroupboxLabel "通讯录">
+<!ENTITY selectAllABsLabel "全选">
+<!ENTITY searchForLabel "搜索：">
+<!ENTITY bdayLabel "生日">
+<!ENTITY bdayAccesskey "B">
+<!ENTITY anniversaryLabel "周年纪念日 (仅适用于 vCard 4.0)">
+<!ENTITY anniversaryAccesskey "A">
+<!ENTITY deathdateLabel "忌日 (仅适用于 vCard 4.0)">
+<!ENTITY deathdateAccesskey "D">
+<!ENTITY eventsLabel "事件">
+<!ENTITY eventsAccesskey "E">
 <!ENTITY calendarsGroupboxLabel "日历">
+<!ENTITY selectAllCalendarsLabel "全选">
 
 <!ENTITY remindersTabLabel "提醒">
 <!ENTITY remindViaPopupWindowGroupboxLabel "使用弹窗提醒">

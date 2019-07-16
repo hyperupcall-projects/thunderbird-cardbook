@@ -324,6 +324,11 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 		loadBirthdays: function (lnumberOfDays) {
 			var myContact = cardbookPreferences.getStringPref("extensions.cardbook.addressBooksNameList");
 			var useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
+			var search = {};
+			for (var field of cardbookRepository.dateFields) {
+				search[field] = cardbookPreferences.getBoolPref("extensions.cardbook.birthday." + field, true);
+			}
+			search.events = cardbookPreferences.getBoolPref("extensions.cardbook.birthday.events", true);
 			var eventInNoteEventPrefix = cardbookRepository.strBundle.GetStringFromName("eventInNoteEventPrefix");
 			var deathSuffix = cardbookRepository.strBundle.GetStringFromName("deathSuffix");
 			cardbookBirthdaysUtils.lBirthdayList = [];
@@ -335,7 +340,7 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 					var dateFormat = cardbookRepository.getDateFormat(myDirPrefId, cardbookPreferences.getVCardVersion(myDirPrefId));
 					var myDirPrefName = cardbookUtils.getPrefNameFromPrefId(myDirPrefId);
 					for (var field of cardbookRepository.dateFields) {
-						if (myCard[field] && myCard[field] != "") {
+						if (myCard[field] && myCard[field] != "" && search[field]) {
 							var myFieldValue = myCard[field];
 							var isDate = cardbookDates.convertDateStringToDate(myFieldValue, dateFormat);
 							if (isDate != "WRONGDATE") {
@@ -350,14 +355,16 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 							}
 						}
 					}
-					var myEvents = cardbookUtils.getCardEvents(myCard.note.split("\n"), myCard.others);
-					for (var i = 0; i < myEvents.result.length; i++) {
-						var isDate = cardbookDates.convertDateStringToDate(myEvents.result[i][0], dateFormat);
-						if (isDate != "WRONGDATE") {
-							listOfEmail = cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
-							cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myEvents.result[i][0], myEvents.result[i][1], lnumberOfDays, myEvents.result[i][0], listOfEmail, myDirPrefId);
-						} else {
-							cardbookUtils.formatStringForOutput("dateEntry1Wrong", [myDirPrefName, myCard.fn, myEvents.result[i][0], dateFormat], "Warning");
+					if (search.events) {
+						var myEvents = cardbookUtils.getCardEvents(myCard.note.split("\n"), myCard.others);
+						for (var i = 0; i < myEvents.result.length; i++) {
+							var isDate = cardbookDates.convertDateStringToDate(myEvents.result[i][0], dateFormat);
+							if (isDate != "WRONGDATE") {
+								listOfEmail = cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
+								cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myEvents.result[i][0], myEvents.result[i][1], lnumberOfDays, myEvents.result[i][0], listOfEmail, myDirPrefId);
+							} else {
+								cardbookUtils.formatStringForOutput("dateEntry1Wrong", [myDirPrefName, myCard.fn, myEvents.result[i][0], dateFormat], "Warning");
+							}
 						}
 					}
 				}

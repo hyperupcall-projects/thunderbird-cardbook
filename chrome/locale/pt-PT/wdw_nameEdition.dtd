@@ -8,9 +8,9 @@
 <!ENTITY prefixnameLabel "Prefixo">
 <!ENTITY nicknameLabel "Alcunha">
 <!ENTITY genderLabel "Género">
-<!ENTITY bdayLabel "Aniversário">
+<!ENTITY bdayLabel "Nascimento">
 <!ENTITY birthplaceLabel "Sitio de nascimento">
-<!ENTITY anniversaryLabel "Aniverásario">
+<!ENTITY anniversaryLabel "Aniversário">
 <!ENTITY deathdateLabel "Dia de falecimento">
 <!ENTITY deathplaceLabel "Local de falecimento">
 <!ENTITY uidLabel "Uid">

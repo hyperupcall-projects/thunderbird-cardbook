@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Največje število vrstic datoteke dnevnika:">
 <!ENTITY statusInformationLineNumberAccesskey "a">
 
-<!ENTITY tabsEditingGroupboxLabel "Prikaži zavihke:">
+<!ENTITY tabsEditingGroupboxLabel "Prikaži zavihke">
 <!ENTITY noteTabLabel "Opombe">
 <!ENTITY noteTabAccesskey "O">
 <!ENTITY listTabLabel "Seznami">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "C">
-<!ENTITY advancedTabLabel "Napredno">
+<!ENTITY advancedTab1Label "Napredno">
+<!ENTITY advancedTabLabel "Napredno (samo za vCard 4.0)">
 <!ENTITY advancedTabAccesskey "N">
-<!ENTITY localizeEditingGroupboxLabel "Za iskanje uporabi:">
+<!ENTITY localizeEditingGroupboxLabel "Za iskanje uporabi">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Google Zemljevide">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bing Zemljevide">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Zunanje povezave odpri:">
+<!ENTITY localizeTargetLabel "Zunanje povezave odpri">
 <!ENTITY localizeTargetInLabel "V Thunderbirdu">
 <!ENTITY localizeTargetInAccesskey "V">
 <!ENTITY localizeTargetOutLabel "Zunaj Thunderbirda">
 <!ENTITY localizeTargetOutAccesskey "Z">
-<!ENTITY showNameAsLabel "Prikaži ime kot:">
+<!ENTITY showNameAsLabel "Prikaži ime kot">
 <!ENTITY showNameAsLFLabel "Priimek Ime">
 <!ENTITY showNameAsLFAccesskey "P">
 <!ENTITY showNameAsLFCommaLabel "Priimek, Ime">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Izbriši">
 <!ENTITY deleteVCardAccesskey "b">
 
-<!ENTITY birthdayListWarn "Obletnice se išče samo v imenikih CardBook. Oblike datuma obletnic so nastavljene v lastnostih imenika.">
+<!ENTITY birthdayListWarn "Obletnice se išče samo v imenikih CardBook.">
 <!ENTITY addressbooksGroupboxLabel "Imeniki">
+<!ENTITY selectAllABsLabel "Izberi vse">
+<!ENTITY searchForLabel "Išči:">
+<!ENTITY bdayLabel "Rojstni dan">
+<!ENTITY bdayAccesskey "R">
+<!ENTITY anniversaryLabel "Obletnica (samo za vCard 4.0)">
+<!ENTITY anniversaryAccesskey "O">
+<!ENTITY deathdateLabel "Dan smrti (samo za vCard 4.0)">
+<!ENTITY deathdateAccesskey "D">
+<!ENTITY eventsLabel "Dogodki">
+<!ENTITY eventsAccesskey "g">
 <!ENTITY calendarsGroupboxLabel "Koledarji">
+<!ENTITY selectAllCalendarsLabel "Izberi vse">
 
 <!ENTITY remindersTabLabel "Opomniki">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Opomni s pojavnim oknom">

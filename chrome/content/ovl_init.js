@@ -78,6 +78,10 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("dateDisplayedFormat", "0");
 			
 			prefs.setCharPref("addressBooksNameList", "allAddressBooks");
+			prefs.setBoolPref("birthday.bday", true);
+			prefs.setBoolPref("birthday.anniversary", true);
+			prefs.setBoolPref("birthday.deathdate", true);
+			prefs.setBoolPref("birthday.events", true);
 			prefs.setCharPref("calendarsNameList", "");
 			prefs.setCharPref("numberOfDaysForSearching", "30");
 			prefs.setBoolPref("showPopupOnStartup", false);
@@ -102,7 +106,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
 			prefs.setCharPref("categoryColors", "");
-			prefs.setCharPref("addonVersion", "37.1");
+			prefs.setCharPref("addonVersion", "37.2");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			prefs.setBoolPref("localDataEncryption", false);

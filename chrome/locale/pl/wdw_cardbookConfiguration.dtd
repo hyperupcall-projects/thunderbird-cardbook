@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Ilość linii przechowywanych w logu:">
 <!ENTITY statusInformationLineNumberAccesskey "I">
 
-<!ENTITY tabsEditingGroupboxLabel "Pokaż zakładki:">
+<!ENTITY tabsEditingGroupboxLabel "Pokaż zakładki">
 <!ENTITY noteTabLabel "Notatki">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Lista">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "C">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "Zaawansowane">
+<!ENTITY advancedTab1Label "Zaawansowane">
+<!ENTITY advancedTabLabel "Zaawansowane (tylko vCard 4.0)">
 <!ENTITY advancedTabAccesskey "Z">
-<!ENTITY localizeEditingGroupboxLabel "Lokalizuj przy pomocy:">
+<!ENTITY localizeEditingGroupboxLabel "Lokalizuj przy pomocy">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Mapy Google">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Mapy Bing">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Otwieraj zewnętrzne linki:">
+<!ENTITY localizeTargetLabel "Otwieraj zewnętrzne linki">
 <!ENTITY localizeTargetInLabel "W Thunderbirdzie">
 <!ENTITY localizeTargetInAccesskey "T">
 <!ENTITY localizeTargetOutLabel "Poza Thunderbirdem">
 <!ENTITY localizeTargetOutAccesskey "H">
-<!ENTITY showNameAsLabel "Pokazuj nazwę jako:">
+<!ENTITY showNameAsLabel "Pokazuj nazwę jako">
 <!ENTITY showNameAsLFLabel "Nazwisko Imię">
 <!ENTITY showNameAsLFAccesskey "N">
 <!ENTITY showNameAsLFCommaLabel "Nazwisko, Imię">
@@ -259,7 +260,18 @@
 
 <!ENTITY birthdayListWarn "Format dat urodzin jest ustawiany we właściwościach książki adresowej">
 <!ENTITY addressbooksGroupboxLabel "Książki adresowe">
+<!ENTITY selectAllABsLabel "Zaznacz wszystko">
+<!ENTITY searchForLabel "Szukaj:">
+<!ENTITY bdayLabel "Urodziny">
+<!ENTITY bdayAccesskey "U">
+<!ENTITY anniversaryLabel "Rocznica (tylko vCard 4.0)">
+<!ENTITY anniversaryAccesskey "R">
+<!ENTITY deathdateLabel "Data śmierci (tylko vCard 4.0)">
+<!ENTITY deathdateAccesskey "D">
+<!ENTITY eventsLabel "Wydarzenia">
+<!ENTITY eventsAccesskey "W">
 <!ENTITY calendarsGroupboxLabel "Kalendarze">
+<!ENTITY selectAllCalendarsLabel "Zaznacz wszystko">
 
 <!ENTITY remindersTabLabel "Przypomnienia">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Przypomnij w wyskakującym okienku">

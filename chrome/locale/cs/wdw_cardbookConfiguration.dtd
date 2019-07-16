@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Počet řádků uchovávaných v souboru protokolu:">
 <!ENTITY statusInformationLineNumberAccesskey "v">
 
-<!ENTITY tabsEditingGroupboxLabel "Zobrazit záložky:">
+<!ENTITY tabsEditingGroupboxLabel "Zobrazit záložky">
 <!ENTITY noteTabLabel "Poznámky">
 <!ENTITY noteTabAccesskey "P">
 <!ENTITY listTabLabel "Seznam">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "C">
-<!ENTITY advancedTabLabel "Rozšířené">
+<!ENTITY advancedTab1Label "Rozšířené">
+<!ENTITY advancedTabLabel "Rozšířené (pouze pro vCard 4.0)">
 <!ENTITY advancedTabAccesskey "R">
-<!ENTITY localizeEditingGroupboxLabel "Vyhledat:">
+<!ENTITY localizeEditingGroupboxLabel "Vyhledat">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Mapy Google">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Mapy Bing">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Otevřít externí odkazy:">
+<!ENTITY localizeTargetLabel "Otevřít externí odkazy">
 <!ENTITY localizeTargetInLabel "v Thunderbirdu">
 <!ENTITY localizeTargetInAccesskey "V">
 <!ENTITY localizeTargetOutLabel "mimo Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "M">
-<!ENTITY showNameAsLabel "Zobrazit jméno jako:">
+<!ENTITY showNameAsLabel "Zobrazit jméno jako">
 <!ENTITY showNameAsLFLabel "Příjmení Křestní jméno">
 <!ENTITY showNameAsLFAccesskey "P">
 <!ENTITY showNameAsLFCommaLabel "Příjmení, Křestní jméno">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Smazat">
 <!ENTITY deleteVCardAccesskey "S">
 
-<!ENTITY birthdayListWarn "Narozeniny jsou hledány pouze v adresářích CardBooku. Formáty data narozenin se nastavují ve vlastnostech adresáře.">
+<!ENTITY birthdayListWarn "Narozeniny jsou hledány pouze v adresářích CardBooku.">
 <!ENTITY addressbooksGroupboxLabel "Adresáře">
+<!ENTITY selectAllABsLabel "Vybrat vše">
+<!ENTITY searchForLabel "Hledat:">
+<!ENTITY bdayLabel "Narozeniny">
+<!ENTITY bdayAccesskey "N">
+<!ENTITY anniversaryLabel "Výroèí (pouze pro vCard 4.0)">
+<!ENTITY anniversaryAccesskey "V">
+<!ENTITY deathdateLabel "Den úmrtí (pouze pro vCard 4.0)">
+<!ENTITY deathdateAccesskey "D">
+<!ENTITY eventsLabel "Události">
+<!ENTITY eventsAccesskey "U">
 <!ENTITY calendarsGroupboxLabel "Kalendáře">
+<!ENTITY selectAllCalendarsLabel "Vybrat vše">
 
 <!ENTITY remindersTabLabel "Připomínky">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Připomenout pomocí vyskakovacího okna">

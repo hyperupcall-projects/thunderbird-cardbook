@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "로그 파일에 보관 된 라인 수:">
 <!ENTITY statusInformationLineNumberAccesskey "k">
 
-<!ENTITY tabsEditingGroupboxLabel "탭 표시:">
+<!ENTITY tabsEditingGroupboxLabel "탭 표시">
 <!ENTITY noteTabLabel "메모">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "목록">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "v카드(가상카드)">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "고급">
+<!ENTITY advancedTab1Label "고급">
+<!ENTITY advancedTabLabel "고급 (가상 카드 전용 4점0)">
 <!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "지도에 표시:">
+<!ENTITY localizeEditingGroupboxLabel "지도에 표시">
 <!ENTITY localizeEngineOpenStreetMapLabel "열다거리지도">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "구글지도">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "빙지도">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "외부 링크 열기:">
+<!ENTITY localizeTargetLabel "외부 링크 열기">
 <!ENTITY localizeTargetInLabel "썬더 버드 내부">
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "썬더 버드 외부">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "이름으로 표시:">
+<!ENTITY showNameAsLabel "이름으로 표시">
 <!ENTITY showNameAsLFLabel "성 이름">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "성, 이름">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "삭제">
 <!ENTITY deleteVCardAccesskey "D">
 
-<!ENTITY birthdayListWarn "기념일은 연락처 주소록에서만 검색됩니다. 기념일 날짜 형식은 주소록 속성에 설정됩니다.">
+<!ENTITY birthdayListWarn "기념일은 연락처 주소록에서만 검색됩니다.">
 <!ENTITY addressbooksGroupboxLabel "주소록">
+<!ENTITY selectAllABsLabel "모두 선택">
+<!ENTITY searchForLabel "검색:">
+<!ENTITY bdayLabel "생일">
+<!ENTITY bdayAccesskey "B">
+<!ENTITY anniversaryLabel "기념일 (가상 카드 전용 4점0)">
+<!ENTITY anniversaryAccesskey "A">
+<!ENTITY deathdateLabel "사망일 (가상 카드 전용 4점0)">
+<!ENTITY deathdateAccesskey "D">
+<!ENTITY eventsLabel "이벤트">
+<!ENTITY eventsAccesskey "E">
 <!ENTITY calendarsGroupboxLabel "달력">
+<!ENTITY selectAllCalendarsLabel "모두 선택">
 
 <!ENTITY remindersTabLabel "알림">
 <!ENTITY remindViaPopupWindowGroupboxLabel "팝업 창을 통해 알림">

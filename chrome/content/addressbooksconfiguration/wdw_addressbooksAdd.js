@@ -783,7 +783,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 													myAccountFound[4], myAccountFound[2], myAccountFound[5], myAccountFound[6], myAccountFound[7]);
 				} else {
 					wdw_addressbooksAdd.createBoxesForNames(myAccountFound[0], myAccountFound[1], myAccountFound[3],
-													[ "3.0" ], myAccountFound[2], myAccountFound[5], myAccountFound[6], myAccountFound[7]);
+													[ "3.0", "4.0" ], myAccountFound[2], myAccountFound[5], myAccountFound[6], myAccountFound[7]);
 				}
 			}
 			wdw_addressbooksAdd.checkNamesLinesRequired();
@@ -822,7 +822,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 								if (foundLogins.length > 0) {
 									password = foundLogins[0].password;
 								}
-								let vCardVersion = infos.vCardVersion[0] ? infos.vCardVersion[0] : "";
+								let vCardVersion = "";
+								if (infos.vCardVersion && infos.vCardVersion[0]) {
+									vCardVersion = infos.vCardVersion[0];
+								}
 								wdw_addressbooksAdd.createBoxesForFinds("CARDDAV", aEmail, password, vCardVersion, url, aEmail);
 							}
 						} catch(e) {}
@@ -945,7 +948,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 					wdw_addressbooksAdd.createBoxesForFinds("CARDDAV", accountValue[0], "", vCardVersion, accountValue[1], "");
 				}
 			}
-
 			var sortedEmailAccounts = [];
 			var accounts = MailServices.accounts.accounts;
 			var accountsLength = (typeof accounts.Count === 'undefined') ? accounts.length : accounts.Count();

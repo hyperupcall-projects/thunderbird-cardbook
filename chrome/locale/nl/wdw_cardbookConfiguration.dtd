@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Aantal regels in log-bestand:">
 <!ENTITY statusInformationLineNumberAccesskey "r">
 
-<!ENTITY tabsEditingGroupboxLabel "Toon tabbladen:">
+<!ENTITY tabsEditingGroupboxLabel "Toon tabbladen">
 <!ENTITY noteTabLabel "Notities">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Lijst">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "Geavanceerd">
+<!ENTITY advancedTab1Label "Geavanceerd">
+<!ENTITY advancedTabLabel "Geavanceerd (uitsluitend voor vCard 4.0)">
 <!ENTITY advancedTabAccesskey "G">
-<!ENTITY localizeEditingGroupboxLabel "Locatie bepalen:">
+<!ENTITY localizeEditingGroupboxLabel "Locatie bepalen">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Google Maps">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bing Maps">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Open externe links:">
+<!ENTITY localizeTargetLabel "Open externe links">
 <!ENTITY localizeTargetInLabel "In Thunderbird">
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "Buiten Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Naam tonen als:">
+<!ENTITY showNameAsLabel "Naam tonen als">
 <!ENTITY showNameAsLFLabel "Achternaam Roepnaam">
 <!ENTITY showNameAsLFAccesskey "A">
 <!ENTITY showNameAsLFCommaLabel "Achternaam, Roepnaam">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Verwijderen">
 <!ENTITY deleteVCardAccesskey "V">
 
-<!ENTITY birthdayListWarn "Let op: geboortedata worden uitsluitend in CardBook adresboeken gezocht. Datumformaten zijn instelbaar per adresboek.">
+<!ENTITY birthdayListWarn "Let op: geboortedata worden uitsluitend in CardBook adresboeken gezocht.">
 <!ENTITY addressbooksGroupboxLabel "Adresboeken">
+<!ENTITY selectAllABsLabel "Alles selecteren">
+<!ENTITY searchForLabel "Zoeken naar:">
+<!ENTITY bdayLabel "Geboortedatum">
+<!ENTITY bdayAccesskey "G">
+<!ENTITY anniversaryLabel "Verjaardag (uitsluitend voor vCard 4.0)">
+<!ENTITY anniversaryAccesskey "V">
+<!ENTITY deathdateLabel "Overlijdensdatum (uitsluitend voor vCard 4.0)">
+<!ENTITY deathdateAccesskey "O">
+<!ENTITY eventsLabel "Gebeurtenissen">
+<!ENTITY eventsAccesskey "n">
 <!ENTITY calendarsGroupboxLabel "Agenda's">
+<!ENTITY selectAllCalendarsLabel "Alles selecteren">
 
 <!ENTITY remindersTabLabel "Verjaardagsherinneringen">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Verjaardagsherinneringen via popup-scherm">

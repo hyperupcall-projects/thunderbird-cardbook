@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Número de líneas del archivo de diario:">
 <!ENTITY statusInformationLineNumberAccesskey "N">
 
-<!ENTITY tabsEditingGroupboxLabel "Mostrar las pestañas:">
+<!ENTITY tabsEditingGroupboxLabel "Mostrar las pestañas">
 <!ENTITY noteTabLabel "Notas">
 <!ENTITY noteTabAccesskey "e">
 <!ENTITY listTabLabel "Lista">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "Avanzado">
+<!ENTITY advancedTab1Label "Avanzado">
+<!ENTITY advancedTabLabel "Avanzado (solamente para vCard 4.0)">
 <!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "Ubicar con:">
+<!ENTITY localizeEditingGroupboxLabel "Ubicar con">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "S">
 <!ENTITY localizeEngineGoogleMapsLabel "Google Maps">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bing Maps">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Abrir los vínculos externos:">
+<!ENTITY localizeTargetLabel "Abrir los vínculos externos">
 <!ENTITY localizeTargetInLabel "En Thunderbird">
 <!ENTITY localizeTargetInAccesskey "D">
 <!ENTITY localizeTargetOutLabel "Fuera de Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "H">
-<!ENTITY showNameAsLabel "Mostrar el nombre como:">
+<!ENTITY showNameAsLabel "Mostrar el nombre como">
 <!ENTITY showNameAsLFLabel "Apellidos Nombre">
 <!ENTITY showNameAsLFAccesskey "o">
 <!ENTITY showNameAsLFCommaLabel "Apellidos, Nombre">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Eliminar">
 <!ENTITY deleteVCardAccesskey "S">
 
-<!ENTITY birthdayListWarn "Los cumpleaños están buscados unicamente en los directorios de CardBook. El formato de la fecha está definido en las propiedades del directorio.">
+<!ENTITY birthdayListWarn "Los cumpleaños están buscados unicamente en los directorios de CardBook.">
 <!ENTITY addressbooksGroupboxLabel "Directorios">
+<!ENTITY selectAllABsLabel "Seleccionar todo">
+<!ENTITY searchForLabel "Buscar:">
+<!ENTITY bdayLabel "Fecha de nacimiento">
+<!ENTITY bdayAccesskey "n">
+<!ENTITY anniversaryLabel "Cumpleaños (solamente para vCard 4.0)">
+<!ENTITY anniversaryAccesskey "C">
+<!ENTITY deathdateLabel "Fecha de deceso (solamente para vCard 4.0)">
+<!ENTITY deathdateAccesskey "d">
+<!ENTITY eventsLabel "Eventos">
+<!ENTITY eventsAccesskey "E">
 <!ENTITY calendarsGroupboxLabel "Calendarios">
+<!ENTITY selectAllCalendarsLabel "Seleccionar todo">
 
 <!ENTITY remindersTabLabel "Recodatorios">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Recordatorio por ventana emergente">

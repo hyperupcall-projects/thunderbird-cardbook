@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Žurnalo faile laikomų eilučių skaičius:">
 <!ENTITY statusInformationLineNumberAccesskey "Ž">
 
-<!ENTITY tabsEditingGroupboxLabel "Rodyti korteles:">
+<!ENTITY tabsEditingGroupboxLabel "Rodyti korteles">
 <!ENTITY noteTabLabel "Pastabos">
 <!ENTITY noteTabAccesskey "a">
 <!ENTITY listTabLabel "Sąrašas">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "v">
-<!ENTITY advancedTabLabel "Išplėstinė">
+<!ENTITY advancedTab1Label "Išplėstinė">
+<!ENTITY advancedTabLabel "Išplėstinė (tik „vCard 4.0“)">
 <!ENTITY advancedTabAccesskey "š">
-<!ENTITY localizeEditingGroupboxLabel "Rasti naudojant:">
+<!ENTITY localizeEditingGroupboxLabel "Rasti naudojant">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "A">
 <!ENTITY localizeEngineGoogleMapsLabel "„Google“ žemėlapiai">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "„Bing“ žemėlapiai">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Atidaryti išorines sąsajas:">
+<!ENTITY localizeTargetLabel "Atidaryti išorines sąsajas">
 <!ENTITY localizeTargetInLabel " „Thunderbird“ programoje">
 <!ENTITY localizeTargetInAccesskey "T">
 <!ENTITY localizeTargetOutLabel "Naudojant kitą programą">
 <!ENTITY localizeTargetOutAccesskey "k">
-<!ENTITY showNameAsLabel "Vardo ir pavardės rodymo būdas:">
+<!ENTITY showNameAsLabel "Vardo ir pavardės rodymo būdas">
 <!ENTITY showNameAsLFLabel "Pavardė Vardas">
 <!ENTITY showNameAsLFAccesskey "P">
 <!ENTITY showNameAsLFCommaLabel "Pavardė, Vardas">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Pašalinti">
 <!ENTITY deleteVCardAccesskey "š">
 
-<!ENTITY birthdayListWarn "Jubiliejai ieškom tik „Kontaktų“ adresų knygose. Jubiliejaus datos formos yra nustatytos adresų knygos parinktyse.">
+<!ENTITY birthdayListWarn "Jubiliejai ieškom tik „Kontaktų“ adresų knygose.">
 <!ENTITY addressbooksGroupboxLabel "Adresų knygos">
+<!ENTITY selectAllABsLabel "Pažymėti viską">
+<!ENTITY searchForLabel "Ieškoti:">
+<!ENTITY bdayLabel "Gimimo diena">
+<!ENTITY bdayAccesskey "G">
+<!ENTITY anniversaryLabel "Jubiliejus (tik „vCard 4.0“)">
+<!ENTITY anniversaryAccesskey "J">
+<!ENTITY deathdateLabel "Mirties data (tik „vCard 4.0“)">
+<!ENTITY deathdateAccesskey "M">
+<!ENTITY eventsLabel "Įvykius">
+<!ENTITY eventsAccesskey "Į">
 <!ENTITY calendarsGroupboxLabel "Kalendoriai">
+<!ENTITY selectAllCalendarsLabel "Pažymėti viską">
 
 <!ENTITY remindersTabLabel "Priminimai">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Priminti per iššokantį langelį">

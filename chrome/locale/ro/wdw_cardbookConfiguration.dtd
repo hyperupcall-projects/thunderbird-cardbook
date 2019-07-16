@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Numărul de linii păstrate în fișierul registru:">
 <!ENTITY statusInformationLineNumberAccesskey "p">
 
-<!ENTITY tabsEditingGroupboxLabel "File afișate:">
+<!ENTITY tabsEditingGroupboxLabel "File afișate">
 <!ENTITY noteTabLabel "Notițe">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "Listă">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "v">
-<!ENTITY advancedTabLabel "Avansat">
+<!ENTITY advancedTab1Label "Avansat">
+<!ENTITY advancedTabLabel "Avansat (numai pentru vCard 4.0)">
 <!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "Afișează pe harta cu:">
+<!ENTITY localizeEditingGroupboxLabel "Afișează pe harta cu">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Hărți Google">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Hărți Bing">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Deschide legăturile externe:">
+<!ENTITY localizeTargetLabel "Deschide legăturile externe">
 <!ENTITY localizeTargetInLabel "În interiorul Thunderbird-lui">
 <!ENTITY localizeTargetInAccesskey "i">
 <!ENTITY localizeTargetOutLabel "În exteriorul Thunderbird-lui">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Afișează numele ca:">
+<!ENTITY showNameAsLabel "Afișează numele ca">
 <!ENTITY showNameAsLFLabel "Nume de familie Prenume">
 <!ENTITY showNameAsLFAccesskey "f">
 <!ENTITY showNameAsLFCommaLabel "Nume de familie, Prenume">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Şterge">
 <!ENTITY deleteVCardAccesskey "g">
 
-<!ENTITY birthdayListWarn "Aniversările sunt căutate doar în agendele CardBook. Formatele pentru datele aniversare sunt configurate în proprietățile agendei.">
+<!ENTITY birthdayListWarn "Aniversările sunt căutate doar în agendele CardBook.">
 <!ENTITY addressbooksGroupboxLabel "Agende">
+<!ENTITY selectAllABsLabel "Selectează tot">
+<!ENTITY searchForLabel "Caută:">
+<!ENTITY bdayLabel "Dată naștere">
+<!ENTITY bdayAccesskey "n">
+<!ENTITY anniversaryLabel "Aniversare (numai pentru vCard 4.0)">
+<!ENTITY anniversaryAccesskey "A">
+<!ENTITY deathdateLabel "Dată deces (numai pentru vCard 4.0)">
+<!ENTITY deathdateAccesskey "d">
+<!ENTITY eventsLabel "Evenimente">
+<!ENTITY eventsAccesskey "E">
 <!ENTITY calendarsGroupboxLabel "Calendare">
+<!ENTITY selectAllCalendarsLabel "Selectează tot">
 
 <!ENTITY remindersTabLabel "Mementouri">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Reamintire prin fereastră pop-up">

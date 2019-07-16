@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Sorok száma tartják a naplófájl:">
 <!ENTITY statusInformationLineNumberAccesskey "p">
 
-<!ENTITY tabsEditingGroupboxLabel "Kijelző lapok:">
+<!ENTITY tabsEditingGroupboxLabel "Kijelző lapok">
 <!ENTITY noteTabLabel "Jegyzetek">
 <!ENTITY noteTabAccesskey "J">
 <!ENTITY listTabLabel "Lista">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "M">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "v">
-<!ENTITY advancedTabLabel "Speciális">
+<!ENTITY advancedTab1Label "Speciális">
+<!ENTITY advancedTabLabel "Speciális (csak vCard 4.0)">
 <!ENTITY advancedTabAccesskey "S">
-<!ENTITY localizeEditingGroupboxLabel "Térkép:">
+<!ENTITY localizeEditingGroupboxLabel "Térkép">
 <!ENTITY localizeEngineOpenStreetMapLabel "Nyitott utcai térkép">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "o">
 <!ENTITY localizeEngineGoogleMapsLabel "Google térkép">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bing térkép">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Nyitott külső linkek:">
+<!ENTITY localizeTargetLabel "Nyitott külső linkek">
 <!ENTITY localizeTargetInLabel "Thunderbird belül">
 <!ENTITY localizeTargetInAccesskey "b">
 <!ENTITY localizeTargetOutLabel "Thunderbird kívül">
 <!ENTITY localizeTargetOutAccesskey "k">
-<!ENTITY showNameAsLabel "Nevek megjelenítése:">
+<!ENTITY showNameAsLabel "Nevek megjelenítése">
 <!ENTITY showNameAsLFLabel "Családnév Keresztnév">
 <!ENTITY showNameAsLFAccesskey "C">
 <!ENTITY showNameAsLFCommaLabel "Családnév, Keresztnév">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Törlés…">
 <!ENTITY deleteVCardAccesskey "T">
 
-<!ENTITY birthdayListWarn "Az évfordulókat csak a névjegyzék kiegészítő program névjegytárában keresi. Az évfordulók dátumformátumait a névjegytár beállításai tartalmazzák.">
+<!ENTITY birthdayListWarn "Az évfordulókat csak a névjegyzék kiegészítő program névjegytárában keresi.">
 <!ENTITY addressbooksGroupboxLabel "Minden mappa">
+<!ENTITY selectAllABsLabel "Minden kijelölése">
+<!ENTITY searchForLabel "Keresés:">
+<!ENTITY bdayLabel "Születésnap">
+<!ENTITY bdayAccesskey "S">
+<!ENTITY anniversaryLabel "Évforduló (csak vCard 4.0)">
+<!ENTITY anniversaryAccesskey "v">
+<!ENTITY deathdateLabel "Haláleset ideje (csak vCard 4.0)">
+<!ENTITY deathdateAccesskey "H">
+<!ENTITY eventsLabel "Események">
+<!ENTITY eventsAccesskey "E">
 <!ENTITY calendarsGroupboxLabel "Naptár">
+<!ENTITY selectAllCalendarsLabel "Minden kijelölése">
 
 <!ENTITY remindersTabLabel "Emlékeztetők">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Emlékeztesd keresztül felugró ablakban">

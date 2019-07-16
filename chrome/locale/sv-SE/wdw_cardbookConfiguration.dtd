@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Antal rader i loggfilen:">
 <!ENTITY statusInformationLineNumberAccesskey "g">
 
-<!ENTITY tabsEditingGroupboxLabel "Visa flikar:">
+<!ENTITY tabsEditingGroupboxLabel "Visa flikar">
 <!ENTITY noteTabLabel "Antekningar">
 <!ENTITY noteTabAccesskey "A">
 <!ENTITY listTabLabel "Lista">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "Avancerad">
+<!ENTITY advancedTab1Label "Avancerad">
+<!ENTITY advancedTabLabel "Avancerad (endast för vCard 4.0)">
 <!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "Hitta med:">
+<!ENTITY localizeEditingGroupboxLabel "Hitta med">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Google Maps">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bing Maps">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Öppna externa länkar:">
+<!ENTITY localizeTargetLabel "Öppna externa länkar">
 <!ENTITY localizeTargetInLabel "I Thunderbird">
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "Utanför Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Visa namn som:">
+<!ENTITY showNameAsLabel "Visa namn som">
 <!ENTITY showNameAsLFLabel "Efternamn Förnamn">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "Efternamn, Förnamn">
@@ -115,7 +116,7 @@
 <!ENTITY defaultRegionAccesskey "D">
 <!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Fält PREF">
-<!ENTITY usePreferenceValueLabel "Använd ett preferensvärde (endast för vCard 4,0)">
+<!ENTITY usePreferenceValueLabel "Använd ett preferensvärde (endast för vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "v">
 <!ENTITY preferenceValueLabel "Namn på värdet för preferensvärdesfält">
 <!ENTITY preferenceValueAccesskey "N">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Ta bort">
 <!ENTITY deleteVCardAccesskey "T">
 
-<!ENTITY birthdayListWarn "Årsdagen söks endast i Kontakter adressböcker. Årsdagformat upprättas i adressbokens egenskaper.">
+<!ENTITY birthdayListWarn "Årsdagen söks endast i Kontakter adressböcker.">
 <!ENTITY addressbooksGroupboxLabel "Adressböcker">
+<!ENTITY selectAllABsLabel "Markera allt">
+<!ENTITY searchForLabel "Sök efter:">
+<!ENTITY bdayLabel "Födelsedag">
+<!ENTITY bdayAccesskey "F">
+<!ENTITY anniversaryLabel "Årsdag (endast för vCard 4.0)">
+<!ENTITY anniversaryAccesskey "r">
+<!ENTITY deathdateLabel "Dödsdatum (endast för vCard 4.0)">
+<!ENTITY deathdateAccesskey "D">
+<!ENTITY eventsLabel "Händelser">
+<!ENTITY eventsAccesskey "H">
 <!ENTITY calendarsGroupboxLabel "Kalendrar">
+<!ENTITY selectAllCalendarsLabel "Markera allt">
 
 <!ENTITY remindersTabLabel "Påminnelser">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Påminn via popup-fönster">

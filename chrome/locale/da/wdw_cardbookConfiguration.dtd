@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Antal linjer der beholdes i logfilen:">
 <!ENTITY statusInformationLineNumberAccesskey "n">
 
-<!ENTITY tabsEditingGroupboxLabel "Vis faner:">
+<!ENTITY tabsEditingGroupboxLabel "Vis faner">
 <!ENTITY noteTabLabel "Noter">
 <!ENTITY noteTabAccesskey "r">
 <!ENTITY listTabLabel "Liste">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "Avanceret">
+<!ENTITY advancedTab1Label "Avanceret">
+<!ENTITY advancedTabLabel "Avanceret (kun for vCard 4.0)">
 <!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "Lokaliser med:">
+<!ENTITY localizeEditingGroupboxLabel "Lokaliser med">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Google Maps">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bing Maps">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Åbn eksterne links:">
+<!ENTITY localizeTargetLabel "Åbn eksterne links">
 <!ENTITY localizeTargetInLabel "Indeni Thunderbird">
 <!ENTITY localizeTargetInAccesskey "h">
 <!ENTITY localizeTargetOutLabel "Udenfor Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "Vis navn som:">
+<!ENTITY showNameAsLabel "Vis navn som">
 <!ENTITY showNameAsLFLabel "Efternavn Fornavn">
 <!ENTITY showNameAsLFAccesskey "E">
 <!ENTITY showNameAsLFCommaLabel "Efternavn, Fornavn">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Slet">
 <!ENTITY deleteVCardAccesskey "S">
 
-<!ENTITY birthdayListWarn "Mærkedage bliver kun søgt i CardBook-adressebøger. Datoformater for mærkedage, indstilles i adressebogens egenskaber.">
+<!ENTITY birthdayListWarn "Mærkedage bliver kun søgt i CardBook-adressebøger.">
 <!ENTITY addressbooksGroupboxLabel "Adressebøger">
+<!ENTITY selectAllABsLabel "Marker alt">
+<!ENTITY searchForLabel "Søg efter:">
+<!ENTITY bdayLabel "Fødselsdag">
+<!ENTITY bdayAccesskey "F">
+<!ENTITY anniversaryLabel "Mærkedag (kun for vCard 4.0)">
+<!ENTITY anniversaryAccesskey "M">
+<!ENTITY deathdateLabel "Død dato (kun for vCard 4.0)">
+<!ENTITY deathdateAccesskey "D">
+<!ENTITY eventsLabel "Begivenheder">
+<!ENTITY eventsAccesskey "B">
 <!ENTITY calendarsGroupboxLabel "Kalendre">
+<!ENTITY selectAllCalendarsLabel "Marker alt">
 
 <!ENTITY remindersTabLabel "Påmindelser">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Påmind via pop-op-vindue">

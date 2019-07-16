@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Максимальное количество строк для файла журнала:">
 <!ENTITY statusInformationLineNumberAccesskey "к">
 
-<!ENTITY tabsEditingGroupboxLabel "Показывать вкладки:">
+<!ENTITY tabsEditingGroupboxLabel "Показывать вкладки">
 <!ENTITY noteTabLabel "Заметки">
 <!ENTITY noteTabAccesskey "З">
 <!ENTITY listTabLabel "Список">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "Т">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "Дополнительно">
+<!ENTITY advancedTab1Label "Дополнительно">
+<!ENTITY advancedTabLabel "Дополнительно (только для vCard 4.0)">
 <!ENTITY advancedTabAccesskey "Д">
-<!ENTITY localizeEditingGroupboxLabel "Использовать для показа местополжения:">
+<!ENTITY localizeEditingGroupboxLabel "Использовать для показа местополжения">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Карты Google">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Карты Bing">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Открывать внешние ссылки:">
+<!ENTITY localizeTargetLabel "Открывать внешние ссылки">
 <!ENTITY localizeTargetInLabel "Внутри Thunderbird">
 <!ENTITY localizeTargetInAccesskey "у">
 <!ENTITY localizeTargetOutLabel "Вне Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "е">
-<!ENTITY showNameAsLabel "Показывать имя как:">
+<!ENTITY showNameAsLabel "Показывать имя как">
 <!ENTITY showNameAsLFLabel "Фамилия Имя">
 <!ENTITY showNameAsLFAccesskey "Ф">
 <!ENTITY showNameAsLFCommaLabel "Фамилия, Имя">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Удалить">
 <!ENTITY deleteVCardAccesskey "У">
 
-<!ENTITY birthdayListWarn "Поиск дней рождения производиться только по адресным книгам CardBook. Формат даты для записей дней рождения задаётся в свойствах адресной книги.">
+<!ENTITY birthdayListWarn "Поиск дней рождения производиться только по адресным книгам CardBook.">
 <!ENTITY addressbooksGroupboxLabel "Контакты">
+<!ENTITY selectAllABsLabel "Выделить всё">
+<!ENTITY searchForLabel "Искать:">
+<!ENTITY bdayLabel "День рождения">
+<!ENTITY bdayAccesskey "р">
+<!ENTITY anniversaryLabel "Годовщина (только для vCard 4.0)">
+<!ENTITY anniversaryAccesskey "Г">
+<!ENTITY deathdateLabel "Дата смерти (только для vCard 4.0)">
+<!ENTITY deathdateAccesskey "а">
+<!ENTITY eventsLabel "События">
+<!ENTITY eventsAccesskey "C">
 <!ENTITY calendarsGroupboxLabel "Календари">
+<!ENTITY selectAllCalendarsLabel "Выделить всё">
 
 <!ENTITY remindersTabLabel "Напоминания">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Открывать всплывающее окно для напоминаний">

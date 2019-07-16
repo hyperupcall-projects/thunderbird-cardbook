@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Số dòng lưu trong tệp nhật ký:">
 <!ENTITY statusInformationLineNumberAccesskey "k">
 
-<!ENTITY tabsEditingGroupboxLabel "Thẻ Hiển thị:">
+<!ENTITY tabsEditingGroupboxLabel "Thẻ Hiển thị">
 <!ENTITY noteTabLabel "Lưu ý">
 <!ENTITY noteTabAccesskey "L">
 <!ENTITY listTabLabel "Danh sách">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "K">
 <!ENTITY vCardTabLabel "Thẻ Ảo">
 <!ENTITY vCardTabAccesskey "o">
-<!ENTITY advancedTabLabel "Nâng cao">
+<!ENTITY advancedTab1Label "Nâng cao">
+<!ENTITY advancedTabLabel "Nâng cao (chỉ dành cho Thẻ Ảo 4.0)">
 <!ENTITY advancedTabAccesskey "N">
-<!ENTITY localizeEditingGroupboxLabel "Hiển thị trên bản đồ với:">
+<!ENTITY localizeEditingGroupboxLabel "Hiển thị trên bản đồ với">
 <!ENTITY localizeEngineOpenStreetMapLabel "MởĐườngĐồ">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "M">
 <!ENTITY localizeEngineGoogleMapsLabel "Bản đồ Google">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bản đồ Bing">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "Mở liên kết ngoài:">
+<!ENTITY localizeTargetLabel "Mở liên kết ngoài">
 <!ENTITY localizeTargetInLabel "Bên trong Thunderbird">
 <!ENTITY localizeTargetInAccesskey "t">
 <!ENTITY localizeTargetOutLabel "Bên ngoài Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "n">
-<!ENTITY showNameAsLabel "Hiển thị tên dưới dạng:">
+<!ENTITY showNameAsLabel "Hiển thị tên dưới dạng">
 <!ENTITY showNameAsLFLabel "Họ Tên">
 <!ENTITY showNameAsLFAccesskey "H">
 <!ENTITY showNameAsLFCommaLabel "Họ, Tên">
@@ -115,7 +116,7 @@
 <!ENTITY defaultRegionAccesskey "D">
 <!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Sở thích trường">
-<!ENTITY usePreferenceValueLabel "Sử dụng một giá trị ưu đãi (chỉ dành cho Thẻ Ảo 4,0)">
+<!ENTITY usePreferenceValueLabel "Sử dụng một giá trị ưu đãi (chỉ dành cho Thẻ Ảo 4.0)">
 <!ENTITY usePreferenceValueAccesskey "S">
 <!ENTITY preferenceValueLabel "Nhãn của trường giá trị ưu tiên">
 <!ENTITY preferenceValueAccesskey "g">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Xóa">
 <!ENTITY deleteVCardAccesskey "X">
 
-<!ENTITY birthdayListWarn "Các ngày kỷ niệm chỉ được tìm kiếm trong sổ địa chỉ của Danh bạ. Định dạng ngày kỷ niệm được thiết lập trong thuộc tính của sổ địa chỉ.">
+<!ENTITY birthdayListWarn "Các ngày kỷ niệm chỉ được tìm kiếm trong sổ địa chỉ của Danh bạ.">
 <!ENTITY addressbooksGroupboxLabel "Sổ Địa Chỉ">
+<!ENTITY selectAllABsLabel "Chọn tất cả">
+<!ENTITY searchForLabel "Tìm:">
+<!ENTITY bdayLabel "Ngày Sinh">
+<!ENTITY bdayAccesskey "S">
+<!ENTITY anniversaryLabel "Ngày kỷ niệm (chỉ dành cho Thẻ Ảo 4.0)">
+<!ENTITY anniversaryAccesskey "k">
+<!ENTITY deathdateLabel "Ngày Chết (chỉ dành cho Thẻ Ảo 4.0)">
+<!ENTITY deathdateAccesskey "C">
+<!ENTITY eventsLabel "Sự kiện">
+<!ENTITY eventsAccesskey "i">
 <!ENTITY calendarsGroupboxLabel "Lịch">
+<!ENTITY selectAllCalendarsLabel "Chọn tất cả">
 
 <!ENTITY remindersTabLabel "Nhắc nhở">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Nhắc nhở qua cửa sổ bật lên">

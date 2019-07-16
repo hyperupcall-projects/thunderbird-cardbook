@@ -8,7 +8,7 @@
 <!ENTITY prefixnameLabel "Prefixo">
 <!ENTITY nicknameLabel "Apelido">
 <!ENTITY genderLabel "Gênero">
-<!ENTITY bdayLabel "Aniversário">
+<!ENTITY bdayLabel "Nascimento">
 <!ENTITY birthplaceLabel "Local de nascimento">
 <!ENTITY anniversaryLabel "Aniversário">
 <!ENTITY deathdateLabel "Dia de falecimento">

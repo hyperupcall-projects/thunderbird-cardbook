@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "Αριθμός γραμμών που διατηρούνται στο αρχείο καταγραφής:">
 <!ENTITY statusInformationLineNumberAccesskey "δ">
 
-<!ENTITY tabsEditingGroupboxLabel "Καρτέλες οθόνης:">
+<!ENTITY tabsEditingGroupboxLabel "Καρτέλες οθόνης">
 <!ENTITY noteTabLabel "Σημειώσεις">
 <!ENTITY noteTabAccesskey "μ">
 <!ENTITY listTabLabel "Λίστας">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "Τ">
 <!ENTITY vCardTabLabel "εικονική κάρτα (vCard)">
 <!ENTITY vCardTabAccesskey "κ">
-<!ENTITY advancedTabLabel "Προχωρημένος">
+<!ENTITY advancedTab1Label "Προχωρημένος">
+<!ENTITY advancedTabLabel "Προχωρημένος (vCard 4.0)">
 <!ENTITY advancedTabAccesskey "Π">
-<!ENTITY localizeEditingGroupboxLabel "Εμφάνιση στο χάρτη με:">
+<!ENTITY localizeEditingGroupboxLabel "Εμφάνιση στο χάρτη με">
 <!ENTITY localizeEngineOpenStreetMapLabel "Ανοιξε Δρόμος Χάρτης">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "Α">
 <!ENTITY localizeEngineGoogleMapsLabel "Γκούγκλαρε Χάρτες">
 <!ENTITY localizeEngineGoogleMapsAccesskey "Γ">
 <!ENTITY localizeEngineBingMapsLabel "Bing Χάρτες">
 <!ENTITY localizeEngineBingMapsAccesskey "Χ">
-<!ENTITY localizeTargetLabel "Άνοιγμα εξωτερικών συνδέσμων:">
+<!ENTITY localizeTargetLabel "Άνοιγμα εξωτερικών συνδέσμων">
 <!ENTITY localizeTargetInLabel "Μέσα στο Thunderbird">
 <!ENTITY localizeTargetInAccesskey "Μ">
 <!ENTITY localizeTargetOutLabel "Έξω από τον Thunderbird">
 <!ENTITY localizeTargetOutAccesskey "α">
-<!ENTITY showNameAsLabel "Εμφάνιση ονόματος ως:">
+<!ENTITY showNameAsLabel "Εμφάνιση ονόματος ως">
 <!ENTITY showNameAsLFLabel "Επίθετο Όνομα">
 <!ENTITY showNameAsLFAccesskey "Ε">
 <!ENTITY showNameAsLFCommaLabel "Επίθετο, Όνομα">
@@ -115,7 +116,7 @@
 <!ENTITY defaultRegionAccesskey "D">
 <!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
 <!ENTITY preferenceGroupboxLabel "Πεδίο προτιμήσεων">
-<!ENTITY usePreferenceValueLabel "Χρησιμοποιήστε μια τιμή προτίμησης (μόνο για εικονική κάρτα (vCard) 4,0)">
+<!ENTITY usePreferenceValueLabel "Χρησιμοποιήστε μια τιμή προτίμησης (vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "Χ">
 <!ENTITY preferenceValueLabel "Επισήμανση του πεδίου τιμών προτίμησης">
 <!ENTITY preferenceValueAccesskey "Ε">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "Διαγραφή">
 <!ENTITY deleteVCardAccesskey "φ">
 
-<!ENTITY birthdayListWarn "Οι επετείες αναζητούνται μόνο στα βιβλία διευθύνσεων επαφών. Οι μορφές ημερομηνίας επετείου ρυθμίζονται στις ιδιότητες του βιβλίου διευθύνσεων.">
+<!ENTITY birthdayListWarn "Οι επετείες αναζητούνται μόνο στα βιβλία διευθύνσεων επαφών.">
 <!ENTITY addressbooksGroupboxLabel "Βιβλία διευθύνσεων">
+<!ENTITY selectAllABsLabel "Επιλογή όλων">
+<!ENTITY searchForLabel "Αναζήτηση για:">
+<!ENTITY bdayLabel "Γενέθλια">
+<!ENTITY bdayAccesskey "Γ">
+<!ENTITY anniversaryLabel "Επέτειος (vCard 4.0)">
+<!ENTITY anniversaryAccesskey "E">
+<!ENTITY deathdateLabel "Ημερομηνία θανάτου (vCard 4.0)">
+<!ENTITY deathdateAccesskey "H">
+<!ENTITY eventsLabel "Συμβάντα">
+<!ENTITY eventsAccesskey "Σ">
 <!ENTITY calendarsGroupboxLabel "Ημερολόγια">
+<!ENTITY selectAllCalendarsLabel "Επιλογή όλων">
 
 <!ENTITY remindersTabLabel "Υπενθυμίσεις">
 <!ENTITY remindViaPopupWindowGroupboxLabel "Υπενθυμίστε μέσω του αναδυόμενου παραθύρου">

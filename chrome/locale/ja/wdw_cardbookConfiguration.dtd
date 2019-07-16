@@ -67,7 +67,7 @@
 <!ENTITY statusInformationLineNumberLabel "ログファイルに保持する行数：">
 <!ENTITY statusInformationLineNumberAccesskey "K">
 
-<!ENTITY tabsEditingGroupboxLabel "表示するタブ：">
+<!ENTITY tabsEditingGroupboxLabel "表示するタブ">
 <!ENTITY noteTabLabel "メモ">
 <!ENTITY noteTabAccesskey "N">
 <!ENTITY listTabLabel "リスト">
@@ -78,21 +78,22 @@
 <!ENTITY technicalTabAccesskey "T">
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
-<!ENTITY advancedTabLabel "詳細">
+<!ENTITY advancedTab1Label "詳細">
+<!ENTITY advancedTabLabel "詳細（vCard4.0のみ）">
 <!ENTITY advancedTabAccesskey "A">
-<!ENTITY localizeEditingGroupboxLabel "マップで表示する：">
+<!ENTITY localizeEditingGroupboxLabel "マップで表示する">
 <!ENTITY localizeEngineOpenStreetMapLabel "オープンストリートマップ">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
 <!ENTITY localizeEngineGoogleMapsLabel "Googleマップ">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
 <!ENTITY localizeEngineBingMapsLabel "Bingマップ">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
-<!ENTITY localizeTargetLabel "外部リンクの開き方：">
+<!ENTITY localizeTargetLabel "外部リンクの開き方">
 <!ENTITY localizeTargetInLabel "Thunderbird内で開く">
 <!ENTITY localizeTargetInAccesskey "I">
 <!ENTITY localizeTargetOutLabel "Thunderbird外で開く">
 <!ENTITY localizeTargetOutAccesskey "U">
-<!ENTITY showNameAsLabel "名前の表示の仕方：">
+<!ENTITY showNameAsLabel "名前の表示の仕方">
 <!ENTITY showNameAsLFLabel "姓名">
 <!ENTITY showNameAsLFAccesskey "F">
 <!ENTITY showNameAsLFCommaLabel "姓、名">
@@ -257,9 +258,20 @@
 <!ENTITY deleteVCardLabel "削除">
 <!ENTITY deleteVCardAccesskey "D">
 
-<!ENTITY birthdayListWarn "記念日はCardBookのアドレス帳内でのみ検索されます。記念日の日付形式はアドレス帳のプロパティで設定されます。">
+<!ENTITY birthdayListWarn "記念日はCardBookのアドレス帳内でのみ検索されます。">
 <!ENTITY addressbooksGroupboxLabel "アドレス帳">
+<!ENTITY selectAllABsLabel "すべて選択">
+<!ENTITY searchForLabel "検索対象:">
+<!ENTITY bdayLabel "誕生日">
+<!ENTITY bdayAccesskey "B">
+<!ENTITY anniversaryLabel "記念日（vCard4.0のみ）">
+<!ENTITY anniversaryAccesskey "A">
+<!ENTITY deathdateLabel "死亡日（vCard4.0のみ）">
+<!ENTITY deathdateAccesskey "D">
+<!ENTITY eventsLabel "予定">
+<!ENTITY eventsAccesskey "E">
 <!ENTITY calendarsGroupboxLabel "カレンダー">
+<!ENTITY selectAllCalendarsLabel "すべて選択">
 
 <!ENTITY remindersTabLabel "リマインダー">
 <!ENTITY remindViaPopupWindowGroupboxLabel "ポップアップウィンドウを介して通知">
