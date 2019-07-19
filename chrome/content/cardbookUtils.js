@@ -1084,6 +1084,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 		adjustFields: function () {
 			var nullableFields = {fn: [ 'fn' ],
 									pers: [ 'lastname', 'firstname', 'othername', 'prefixname', 'suffixname', 'nickname', 'bday', 'gender', 'birthplace', 'anniversary', 'deathdate', 'deathplace' ],
+									categories: [ 'categories' ],
 									note: [ 'note' ],
 									misc: [ 'mailer', 'geo', 'sortstring', 'class1', 'tz', 'agent', 'key', 'photolocalURI', 'photoURI', 'logolocalURI', 'logoURI', 'soundlocalURI', 'soundURI' ],
 									tech: [ 'dirPrefId', 'version', 'prodid', 'uid', 'cardurl', 'rev', 'etag' ],
