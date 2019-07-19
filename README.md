@@ -113,6 +113,7 @@ and more
 [DAVdroid](https://www.davdroid.com/), 
 [DAViCal](https://www.davical.org/), 
 [Deepen Dhulla OpenSync App for Android](https://deependhulla.com/android-apps/opensync-app), 
+[eclipso](https://www.eclipso.de/), 
 [Fastmail](https://www.fastmail.com/), 
 [Framagenda](https://framagenda.org/), 
 [GMX](https://www.gmx.com/), 
