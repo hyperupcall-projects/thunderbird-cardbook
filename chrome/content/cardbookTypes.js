@@ -1079,7 +1079,8 @@ if ("undefined" == typeof(cardbookTypes)) {
 					var re = /[\n\u0085\u2028\u2029]|\r\n?/;
 					var myAdrResult = cardbookUtils.formatAddress(aCardValue);
 					var myAdrResultArray = myAdrResult.split(re);
-					myValueTextbox = cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_valueBox', myAdrResult, {context: myContextMenu,
+					// test
+					myValueTextbox = cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_valueBox', myAdrResult, {context: myContextMenu, flex: '1',
 																								multiline: 'true', wrap: 'virtual', rows: myAdrResultArray.length});
 				} else {
 					myValueTextbox = cardbookElementTools.addTextbox(aRow, aType + '_' + aIndex + '_valueBox', cardbookUtils.cleanArray(aCardValue).join(" "), {context: myContextMenu, flex: '1'});

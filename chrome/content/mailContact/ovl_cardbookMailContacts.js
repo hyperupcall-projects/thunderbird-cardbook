@@ -117,7 +117,6 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 			if (isEmailRegistered) {
 				var myCard = cardbookUtils.getCardFromEmail(myEmail);
 				wdw_cardbook.deleteCardsAndValidate([myCard]);
-				UpdateEmailNodeDetails(myEmail, myEmailNode);
 			}
 		},
 

@@ -416,34 +416,39 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('deathplaceLabel').removeAttribute('hidden');
 				document.getElementById('deathplaceTextBox').removeAttribute('hidden');
 				if (aReadOnly) {
-					if (document.getElementById('genderRow1') && document.getElementById('genderRow2')) {
+					if (document.getElementById('genderRow1')) {
 						document.getElementById('genderRow1').setAttribute('hidden', 'true');
-						document.getElementById('genderRow2').removeAttribute('hidden');
+						if (document.getElementById('genderTextBox').value) {
+							document.getElementById('genderRow2').removeAttribute('hidden');
+							document.getElementById('genderTextBox').setAttribute('readonly', 'true');
+						} else {
+							document.getElementById('genderRow2').setAttribute('hidden', 'true');
+						}
+					} else if (document.getElementById('genderRow')) {
+						document.getElementById('genderTextBox').setAttribute('readonly', 'true');
 					}
-					document.getElementById('genderTextBox').setAttribute('readonly', 'true');
 					document.getElementById('birthplaceTextBox').setAttribute('readonly', 'true');
 					document.getElementById('anniversaryTextBox').setAttribute('readonly', 'true');
 					document.getElementById('deathdateTextBox').setAttribute('readonly', 'true');
 					document.getElementById('deathplaceTextBox').setAttribute('readonly', 'true');
 				} else {
-					if (document.getElementById('genderRow1') && document.getElementById('genderRow2')) {
+					if (document.getElementById('genderRow1')) {
 						document.getElementById('genderRow1').removeAttribute('hidden');
 						document.getElementById('genderRow2').setAttribute('hidden', 'true');
+					} else if (document.getElementById('genderRow')) {
+						document.getElementById('genderTextBox').setAttribute('readonly', 'true');
 					}
-					document.getElementById('genderTextBox').removeAttribute('readonly');
 					document.getElementById('birthplaceTextBox').removeAttribute('readonly');
 					document.getElementById('anniversaryTextBox').removeAttribute('readonly');
 					document.getElementById('deathdateTextBox').removeAttribute('readonly');
 					document.getElementById('deathplaceTextBox').removeAttribute('readonly');
 				}
 			} else {
-				if (document.getElementById('genderRow1') && document.getElementById('genderRow2')) {
+				if (document.getElementById('genderRow1')) {
 					document.getElementById('genderRow1').setAttribute('hidden', 'true');
 					document.getElementById('genderRow2').setAttribute('hidden', 'true');
-				}
-				if (document.getElementById('genderLabel') && document.getElementById('genderTextBox')) {
-					document.getElementById('genderLabel').setAttribute('hidden', 'true');
-					document.getElementById('genderTextBox').setAttribute('hidden', 'true');
+				} else if (document.getElementById('genderRow')) {
+					document.getElementById('genderRow').setAttribute('hidden', 'true');
 				}
 				document.getElementById('birthplaceLabel').setAttribute('hidden', 'true');
 				document.getElementById('birthplaceTextBox').setAttribute('hidden', 'true');
@@ -499,7 +504,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('bdayCardbookCalendar').setAttribute('hidden', 'true');
 				document.getElementById('anniversaryCardbookCalendar').setAttribute('hidden', 'true');
 				document.getElementById('deathdateCardbookCalendar').setAttribute('hidden', 'true');
-				document.getElementById('noteCardbookCalendar').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
 				document.getElementById('modernRows').setAttribute('hidden', 'true');
 			} else if (window.arguments[0].editionMode == "ViewContact" || window.arguments[0].editionMode == "ViewList") {
@@ -523,7 +527,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('bdayCardbookCalendar').setAttribute('hidden', 'true');
 				document.getElementById('anniversaryCardbookCalendar').setAttribute('hidden', 'true');
 				document.getElementById('deathdateCardbookCalendar').setAttribute('hidden', 'true');
-				document.getElementById('noteCardbookCalendar').setAttribute('hidden', 'true');
 				var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
 				if (panesView == "classical") {
 					document.getElementById('modernRows').setAttribute('hidden', 'true');

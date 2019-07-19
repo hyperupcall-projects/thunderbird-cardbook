@@ -262,8 +262,9 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 			aButton.setAttribute('flex', '1');
 			function fireButton(event) {
 				var myId = this.id.replace(/Delete$/, "");
-				wdw_cardbook.deleteCardsAndValidate(wdw_findDuplicates.gResults[myId]);
-				wdw_findDuplicates.finishDeleteAction(myId);
+				if (wdw_cardbook.deleteCardsAndValidate(wdw_findDuplicates.gResults[myId])) {
+					wdw_findDuplicates.finishDeleteAction(myId);
+				}
 			};
 			aButton.addEventListener("click", fireButton, false);
 			aButton.addEventListener("input", fireButton, false);

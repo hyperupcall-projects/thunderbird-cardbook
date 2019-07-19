@@ -1,8 +1,8 @@
-<!ENTITY adrFormulaExplanation "Es posible elegir cómo CardBook formatea las direcciones. Esta formula es una sucesión de bloques delimitados por « () ». ??In these blocks there might be many parts delimited by « | ».??">
-<!ENTITY fnFormulaExplanation "Es posible elegir cómo CardBook genera los Nombres mostrados. Esta formula es una sucesión de bloques delimitados por « () ». ??In these blocks there might be many parts delimited by « | ».??">
-<!ENTITY formulaExplanation1 "??({{1}}|{{2}}) : If {{1}} is empty, then the block will be replaced by {{2}}.??">
-<!ENTITY formulaExplanation2 "??({{1}}|{{2}}|{{3}}) : If {{1}} equals {{2}}, then the block will be replaced by {{3}}.??">
-<!ENTITY formulaExplanation3 "??({{1}}|{{2}}|{{3}}|{{4}}) : If {{1}} equals {{2}}, then the block will be replaced by {{3}}, else by {{4}}.??">
-<!ENTITY formulaExplanation4 "??({{1}}|*|{{2}}|{{3}}|{{4}}}}) : If {{1}} includes {{2}}, then the block will be replaced by {{3}}, else by {{4}}.??">
-<!ENTITY formulaExplanation5 "??({{1}}|^|{{2}}|{{3}}|{{4}}}}) : If {{1}} starts with {{2}}, then the block will be replaced by {{3}}, else by {{4}}.??">
-<!ENTITY formulaExplanation6 "??({{1}}|$|{{2}}|{{3}}|{{4}}}}) : If {{1}} ends with {{2}}, then the block will be replaced by {{3}}, else by {{4}}.??">
+<!ENTITY adrFormulaExplanation "Es posible configurar el formato de las direcciones en Cardbook. La formula consisten en bloques delimitados por “()”. Estos bloques pueden contener varias partes delimitadas por “|”.">
+<!ENTITY fnFormulaExplanation "Es posible configurar el formato del campo “Nombre mostrado” generado por Cardbook. La formula consisten en bloques delimitados por “()”. Estos bloques pueden contener varias partes delimitadas por “|”.">
+<!ENTITY formulaExplanation1 "({{1}}|{{2}}): Si {{1}} está vacio, entonces el bloque será remplazado por {{2}}.">
+<!ENTITY formulaExplanation2 "({{1}}|{{2}}|{{3}}): Si {{1}} es igual a {{2}}, entonces el bloque será remplazado por {{3}}.">
+<!ENTITY formulaExplanation3 "({{1}}|{{2}}|{{3}}|{{4}}): Si {{1}} es igual a {{2}}, entonces el bloque será remplazado por {{3}}, caso contrario, por {{4}}.">
+<!ENTITY formulaExplanation4 "({{1}}|*|{{2}}|{{3}}|{{4}}}}): Si {{1}} incluye {{2}}, entonces el bloque será remplazado por {{3}}, caso contrario, por {{4}}.">
+<!ENTITY formulaExplanation5 "({{1}}|^|{{2}}|{{3}}|{{4}}}}): Si {{1}} empieza por {{2}}, entonces el bloque será remplazado por {{3}}, caso contrario, por {{4}}.">
+<!ENTITY formulaExplanation6 "({{1}}|$|{{2}}|{{3}}|{{4}}}}): Si {{1}} termina por {{2}}, entonces el bloque será remplazado por {{3}}, caso contrario, por {{4}}.">

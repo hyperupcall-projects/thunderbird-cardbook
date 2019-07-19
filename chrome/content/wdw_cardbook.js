@@ -669,6 +669,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					cardbookRepository.currentAction[myActionId].total = listOfSelectedCard.length;
 					cardbookRepository.asyncDeleteCards(listOfSelectedCard, myActionId);
 					cardbookActions.endAsyncAction(myActionId);
+					return true;
+				} else {
+					return false;
 				}
 			}
 			catch (e) {

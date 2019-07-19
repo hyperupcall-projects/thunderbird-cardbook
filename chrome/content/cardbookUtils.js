@@ -991,7 +991,9 @@ if ("undefined" == typeof(cardbookUtils)) {
 			if (aReadOnly) {
 				var contextualGroupboxes = [ "fnGroupbox", "persBox", "orgBox" ];
 				for (contextualGroupbox of contextualGroupboxes) {
-					document.getElementById(contextualGroupbox).addEventListener("popupshowing", cardbookRichContext.loadCopyContext, true);
+					if (document.getElementById(contextualGroupbox)) {
+						document.getElementById(contextualGroupbox).addEventListener("popupshowing", cardbookRichContext.loadCopyContext, true);
+					}
 				}
 			}
             

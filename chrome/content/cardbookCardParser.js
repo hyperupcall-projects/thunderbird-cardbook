@@ -90,54 +90,57 @@ if ("undefined" == typeof(cardbookCardParser)) {
 		},
 		
 		mediaParser: function (aField, aString) {
-			var localDelim0 = aString.indexOf(",",0);
-			var cacheDir = cardbookRepository.getLocalDirectory();
-	
-			if (localDelim0 >= 0) {
-				// 4.0
-				// FROM : PHOTO:data:image/jpeg;base64,R0lGODlhCw…
-				var headerTmp = aString.substr(0,localDelim0);
-				var trailerTmp = aString.substr(localDelim0+1,aString.length);
-				var headerTmpArray = [];
-				headerTmpArray = headerTmp.toLowerCase().split(";");
-				this[aField].types = JSON.parse(JSON.stringify(headerTmpArray));
-				this[aField].value = atob(trailerTmp);
-				for (let i = 0; i < headerTmpArray.length; i++) {
-					if (headerTmpArray[i].indexOf("data:image",0) >= 0) {
-						this[aField].extension = headerTmpArray[i].replace(/data:image\//g,"").replace(/\s/g,"");
-					}
-				}
-				this[aField].extension = cardbookUtils.formatExtension(this[aField].extension, "4.0");
-			} else {
-				// 3.0
-				// FROM : PHOTO;ENCODING=b;TYPE=image/jpeg:R0lGODlhCw…
-				// FROM : PHOTO;X-ABCROP-RECTANGLE=ABClipRect_1&0&0&583&583&AbGQEWkRV74gSDvD5j4+wg==;VALUE=uri:https://p44-contacts.icloud.com:443/10151953909/wbs/01a57d0472c3cf027a6d20bb7d690688f17da8fb13
-				// FROM : PHOTO;ENCODING=B;TYPE=JPEG;VALUE=BINARY:/9j/4AAQSkZ
-				// 3.0 and 4.0
-				// FROM : PHOTO:http://www.example.com/pub/photos/jqpublic.gif
-				var localDelim1 = aString.indexOf(":",0);
-				if (localDelim1 >= 0) {
-					var headerTmp = aString.substr(0,localDelim1);
-					var trailerTmp = aString.substr(localDelim1+1,aString.length);
+			try {
+				var localDelim0 = aString.indexOf(",",0);
+				var cacheDir = cardbookRepository.getLocalDirectory();
+				if (localDelim0 >= 0) {
+					// 4.0
+					// FROM : PHOTO:data:image/jpeg;base64,R0lGODlhCw…
+					var headerTmp = aString.substr(0,localDelim0);
+					var trailerTmp = aString.substr(localDelim0+1,aString.length);
 					var headerTmpArray = [];
-					headerTmpArray = headerTmp.toUpperCase().split(";");
-					if (trailerTmp.indexOf(cacheDir.path) >= 0) {
-						this[aField].localURI = trailerTmp;
-						this[aField].extension = cardbookUtils.getFileExtension(trailerTmp);
-					} else if ((trailerTmp.search(/^http/i) >= 0) || (trailerTmp.search(/^file/i) >= 0)) {
-						this[aField].URI = trailerTmp;
-						this[aField].extension = cardbookUtils.getFileExtension(trailerTmp);
-					} else {
-						this[aField].value = atob(trailerTmp);
-						this[aField].types = JSON.parse(JSON.stringify(headerTmpArray));
-						for (let i = 0; i < headerTmpArray.length; i++) {
-							if (headerTmpArray[i].indexOf("TYPE=",0) >= 0) {
-								this[aField].extension = headerTmpArray[i].replace("TYPE=","").replace("IMAGE/","").replace(/\s/g,"");
-							}
+					headerTmpArray = headerTmp.toLowerCase().split(";");
+					this[aField].types = JSON.parse(JSON.stringify(headerTmpArray));
+					this[aField].value = atob(trailerTmp);
+					for (let i = 0; i < headerTmpArray.length; i++) {
+						if (headerTmpArray[i].indexOf("data:image",0) >= 0) {
+							this[aField].extension = headerTmpArray[i].replace(/data:image\//g,"").replace(/\s/g,"");
 						}
 					}
-					this[aField].extension = cardbookUtils.formatExtension(this[aField].extension, this.version);
+					this[aField].extension = cardbookUtils.formatExtension(this[aField].extension, "4.0");
+				} else {
+					// 3.0
+					// FROM : PHOTO;ENCODING=b;TYPE=image/jpeg:R0lGODlhCw…
+					// FROM : PHOTO;X-ABCROP-RECTANGLE=ABClipRect_1&0&0&583&583&AbGQEWkRV74gSDvD5j4+wg==;VALUE=uri:https://p44-contacts.icloud.com:443/10151953909/wbs/01a57d0472c3cf027a6d20bb7d690688f17da8fb13
+					// FROM : PHOTO;ENCODING=B;TYPE=JPEG;VALUE=BINARY:/9j/4AAQSkZ
+					// 3.0 and 4.0
+					// FROM : PHOTO:http://www.example.com/pub/photos/jqpublic.gif
+					var localDelim1 = aString.indexOf(":",0);
+					if (localDelim1 >= 0) {
+						var headerTmp = aString.substr(0,localDelim1);
+						var trailerTmp = aString.substr(localDelim1+1,aString.length);
+						var headerTmpArray = [];
+						headerTmpArray = headerTmp.toUpperCase().split(";");
+						if (trailerTmp.indexOf(cacheDir.path) >= 0) {
+							this[aField].localURI = trailerTmp;
+							this[aField].extension = cardbookUtils.getFileExtension(trailerTmp);
+						} else if ((trailerTmp.search(/^http/i) >= 0) || (trailerTmp.search(/^file/i) >= 0)) {
+							this[aField].URI = trailerTmp;
+							this[aField].extension = cardbookUtils.getFileExtension(trailerTmp);
+						} else {
+							this[aField].value = atob(trailerTmp);
+							this[aField].types = JSON.parse(JSON.stringify(headerTmpArray));
+							for (let i = 0; i < headerTmpArray.length; i++) {
+								if (headerTmpArray[i].indexOf("TYPE=",0) >= 0) {
+									this[aField].extension = headerTmpArray[i].replace("TYPE=","").replace("IMAGE/","").replace(/\s/g,"");
+								}
+							}
+						}
+						this[aField].extension = cardbookUtils.formatExtension(this[aField].extension, this.version);
+					}
 				}
+			} catch(e) {
+				this[aField] = {types: [], value: "", localURI: "", URI: "", extension: ""};
 			}
 		},
 	
@@ -274,7 +277,17 @@ if ("undefined" == typeof(cardbookCardParser)) {
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
 									vCardDataArrayTrailerArray = cardbookUtils.escapeString(vCardDataArrayTrailer).split(";");
 									vCardDataArrayTrailerArray = cardbookUtils.replaceArrayComma(vCardDataArrayTrailerArray);
-									this.adr.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), myPGName, []]);
+									// seven values
+									var values = [];
+									values = cardbookUtils.unescapeArray(vCardDataArrayTrailerArray);
+									if (values.length > 7) {
+										values = values.slice(0, 7);
+									} else if (values.length < 7) {
+										while (values.length < 7) {
+											values.push("");
+										}
+									}
+									this.adr.push([values, cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), myPGName, []]);
 								}
 								break;
 							case "TEL":
