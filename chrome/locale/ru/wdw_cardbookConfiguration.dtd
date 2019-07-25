@@ -25,7 +25,7 @@
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "Редактировать">
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "е">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "Сбросить до значений по умолчанию">
-<!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "в">
+<!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "у">
 <!ENTITY useColorLabel "Использовать цвет адресной книги для:">
 <!ENTITY useColorBackgroundLabel "Фона">
 <!ENTITY useColorBackgroundAccesskey "Ф">

@@ -5,7 +5,7 @@
 <!ENTITY listsTabLabel "Listas">
 <!ENTITY syncTabLabel "Sincronizaciones">
 <!ENTITY emailTabLabel "Correo electrónico">
-<!ENTITY birthdaylistTabLabel "Cunpleaños">
+<!ENTITY birthdaylistTabLabel "Cumpleaños">
 <!ENTITY synclistTabLabel "Recordatorios de los cumpleaños">
 
 <!ENTITY integrationGroupboxLabel "Integración con Thunderbird">
@@ -215,7 +215,7 @@
 <!ENTITY initialSyncAccesskey "L">
 <!ENTITY initialSyncDelayLabel "Tiempo antes de lanzar las primeras consultas (segundos):">
 <!ENTITY initialSyncDelayAccesskey "v">
-<!ENTITY solveConflictsLabel "Si un contacto está modificado en el servidor y localmente:">
+<!ENTITY solveConflictsLabel "Si un contacto se ha modificado en el servidor y localmente:">
 <!ENTITY solveConflictsLocalLabel "Preferir la modificación local">
 <!ENTITY solveConflictsLocalAccesskey "L">
 <!ENTITY solveConflictsRemoteLabel "Preferir la modificación del servidor">
@@ -242,9 +242,9 @@
 <!ENTITY preferEmailPrefWarn "Para esta opción, si no hay correos electrónicos de tipo « pref », todos los correos electrónicos se tomarán en cuenta.">
 <!ENTITY warnEmptyEmailsLabel "Avisarme cuando trato de enviar un correo electrónico a un contacto que no tiene dirección de correo">
 <!ENTITY warnEmptyEmailsAccesskey "M">
-<!ENTITY useOnlyEmailLabel "Usar unicamente las direcciones de correo electrónico, sin los nombres">
+<!ENTITY useOnlyEmailLabel "Usar únicamente las direcciones de correo electrónico, sin los nombres">
 <!ENTITY useOnlyEmailAccesskey "U">
-<!ENTITY attachVCardWarn "Para asociar de manera automática una vCard a todos sus correos electrónicos, seleccionar una vCard para cada cuenta de correos. Si está activada, CardBook adjuntará esta vCard a cada correo electrónico que salda de esta cuenta.">
+<!ENTITY attachVCardWarn "Para asociar automáticamente una vCard a sus correos electrónicos, seleccione una vCard para cada cuenta de correo. Si está activada, CardBook adjuntará esta vCard a cada correo electrónico enviado desde esta cuenta.">
 <!ENTITY attachVCardGroupboxLabel "Asociar una vCard">
 <!ENTITY accountsVCardsEnabledLabel "Activo">
 <!ENTITY accountsVCardsMailLabel "Cuenta de correo">
@@ -258,7 +258,7 @@
 <!ENTITY deleteVCardLabel "Eliminar">
 <!ENTITY deleteVCardAccesskey "S">
 
-<!ENTITY birthdayListWarn "Los cumpleaños están buscados unicamente en los directorios de CardBook.">
+<!ENTITY birthdayListWarn "Los cumpleaños se buscan únicamente en los directorios de CardBook.">
 <!ENTITY addressbooksGroupboxLabel "Directorios">
 <!ENTITY selectAllABsLabel "Seleccionar todo">
 <!ENTITY searchForLabel "Buscar:">
@@ -283,7 +283,7 @@
 <!ENTITY showPeriodicPopupAccesskey "q">
 <!ENTITY periodicPopupTimeLabel "Hora de visualización (hh:mm):">
 <!ENTITY periodicPopupTimeAccesskey "H">
-<!ENTITY showPopupEvenIfNoBirthdayLabel "Ver una ventana emergente cuando la lista de cumpleaños esta vacía">
+<!ENTITY showPopupEvenIfNoBirthdayLabel "Ver una ventana emergente cuando la lista de cumpleaños está vacía">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "P">
 <!ENTITY remindViaLightningGroupboxLabel "Recordatorio por la extensión de calendario Lightning de Thunderbird">
 <!ENTITY numberOfDaysForWritingLabel "Número de días para escribir los cumpleaños:">

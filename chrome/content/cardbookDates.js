@@ -235,7 +235,7 @@ if ("undefined" == typeof(cardbookDates)) {
 				aValue = cardbookDates.defaultYear + "-0" + aValue.slice(0,1) + "-0" + aValue.slice(2,3);
 			// 523
 			} else if (aValue.length == 3 && !aValue.includes("-")) {
-				aValue = cardbookDates.defaultYear + "-0" + aValue.slice(0,1) + "-" + aValue.slice(2,3);
+				aValue = cardbookDates.defaultYear + "-0" + aValue.slice(0,1) + "-" + aValue.slice(1,3);
 			// 1212
 			} else if (aValue.length == 4 && !aValue.includes("-")) {
 				aValue = cardbookDates.defaultYear + "-" + aValue.slice(0,2) + "-" + aValue.slice(2,4);
@@ -394,7 +394,7 @@ if ("undefined" == typeof(cardbookDates)) {
 				// 523
 				} else if (aValue.length == 3 && !aValue.includes("-")) {
 					myMonth = "0" + aValue.slice(0,1);
-					myDay = aValue.slice(2,3);
+					myDay = aValue.slice(1,3);
 				// 1212
 				} else if (aValue.length == 4 && !aValue.includes("-")) {
 					myMonth = aValue.slice(0,2);
@@ -479,7 +479,7 @@ if ("undefined" == typeof(cardbookDates)) {
 		},
 
 		getDateFormatLabel: function (aDirPrefId, aVersion) {
-			var dateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId, wdw_cardEdition.workingCard.version);
+			var dateFormat = cardbookRepository.getDateFormat(aDirPrefId, aVersion);
 			if (dateFormat == "YYYY-MM-DD") {
 				return dateFormat;
 			} else {
