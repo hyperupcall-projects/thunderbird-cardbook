@@ -91,6 +91,8 @@ Windows `thunderbird.exe -cardbook`<br>
 OSX `thunderbird -cardbook`<br>
 Linux `thunderbird -cardbook`
 
+Note: This feature does not currently work with Thunderbird 68+. See [Bug 1552459 not possible to add custom command handler (like thunderbird.exe -test)](https://bugzilla.mozilla.org/show_bug.cgi?id=1552459)
+
 
 ### Compatible and complementary add-ons
 
