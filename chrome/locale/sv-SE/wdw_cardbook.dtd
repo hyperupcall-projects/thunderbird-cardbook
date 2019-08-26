@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Exportera kontakter till katalog">
 <!ENTITY importCardFromFileLabel "Importera kontakter från fil">
 <!ENTITY importCardFromDirLabel "Importera kontakter från katalog">
-<!ENTITY editCatFromAccountsOrCatsLabel "Redigera kategori">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Konvertera grupp till lista">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Ta bort grupp">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Hitta dubblettkontakt i aktuell adressbok">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Generera visningsnamn">
 <!ENTITY mergeCardsFromCardsLabel "Slå ihop kontakter">

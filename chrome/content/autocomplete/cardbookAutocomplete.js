@@ -124,8 +124,8 @@ if ("undefined" == typeof(cardbookAutocomplete)) {
 								}
 							}
 						}
-						for (var category in cardbookRepository.cardbookCategoryColors) {
-							var color = cardbookRepository.cardbookCategoryColors[category];
+						for (var category in cardbookRepository.cardbookNodeColors) {
+							var color = cardbookRepository.cardbookNodeColors[category];
 							var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(color);
 							for (type of cardbookRepository.getABIconType("ALL")) {
 								var myStyle =  type + "_color_category_" + cardbookUtils.formatCategoryForCss(category);

@@ -41,9 +41,9 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 			}
 			if (PrintUtils.getPrintSettings().printBGColors) {
 				var styles = [];
-				for (category in cardbookRepository.cardbookCategoryColors) {
+				for (category in cardbookRepository.cardbookNodeColors) {
 					var categoryCleanName = cardbookUtils.formatCategoryForCss(category);
-					var color = cardbookRepository.cardbookCategoryColors[category];
+					var color = cardbookRepository.cardbookNodeColors[category];
 					if (!color) {
 						continue;
 					}

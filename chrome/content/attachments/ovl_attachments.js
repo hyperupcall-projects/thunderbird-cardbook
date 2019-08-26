@@ -70,7 +70,7 @@ if ("undefined" == typeof(ovl_attachments)) {
 							wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : attachment successfully downloaded");
 							var myTopic = "cardsImportedFromFile";
 							var myActionId = cardbookActions.startAction(myTopic, [this.mFile.leafName]);
-							cardbookSynchronization.loadFile(this.mFile, this.myDirPrefId, "WINDOW", "IMPORTFILE", myActionId);
+							cardbookSynchronization.loadFile(this.mFile, this.myDirPrefId, this.myDirPrefId, "WINDOW", "IMPORTFILE", myActionId);
 							cardbookActions.endAsyncAction(myActionId);
 						} else {
 							wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : attachment not successfully downloaded, status : " + aStatus);

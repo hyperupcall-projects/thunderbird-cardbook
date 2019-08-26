@@ -1110,11 +1110,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerSyncLoadCacheDone[aParams.aPrefId]++;
 		},
 
-		loadDir: function (aDir, aTarget, aMode, aImportMode, aActionId) {
-			var myDirPrefId = cardbookUtils.getAccountId(aTarget);
+		loadDir: function (aDir, aDirPrefId, aTarget, aMode, aImportMode, aActionId) {
 			var aListOfFileName = [];
 			aListOfFileName = cardbookSynchronization.getFilesFromDir(aDir.path);
-			cardbookRepository.cardbookServerSyncTotal[myDirPrefId] = aListOfFileName.length;
+			cardbookRepository.cardbookServerSyncTotal[aDirPrefId] = aListOfFileName.length;
 			// load dir in background
 			Services.tm.currentThread.dispatch({ run: function() {
 				for (var i = 0; i < aListOfFileName.length; i++) {
@@ -1122,17 +1121,17 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					myFile.initWithPath(aDir.path);
 					myFile.append(aListOfFileName[i]);
 					if (myFile.exists() && myFile.isFile()) {
-						cardbookRepository.cardbookFileRequest[myDirPrefId]++;
+						cardbookRepository.cardbookFileRequest[aDirPrefId]++;
 						// then load the files one by one to avoid freeze
 						Services.tm.currentThread.dispatch({ run: function() {
-							cardbookSynchronization.loadFile(myFile, aTarget, aMode, aImportMode, aActionId);
+							cardbookSynchronization.loadFile(myFile, aDirPrefId, aTarget, aMode, aImportMode, aActionId);
 						}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 					} else {
-						cardbookRepository.cardbookServerSyncDone[myDirPrefId]++;
+						cardbookRepository.cardbookServerSyncDone[aDirPrefId]++;
 					}
 				}
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
-			cardbookRepository.cardbookDirResponse[myDirPrefId]++;
+			cardbookRepository.cardbookDirResponse[aDirPrefId]++;
 		},
 
 		handleRemainingCache: function (aPrefIdType, aConnection, aMode) {
@@ -2353,6 +2352,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		loadComplexSearchAccounts: function () {
 			cardbookRepository.cardbookAccounts = [];
 			cardbookRepository.cardbookAccountsCategories = {};
+			cardbookRepository.cardbookAccountsNodes = {};
 			cardbookRepository.cardbookDisplayCards = {};
 			cardbookRepository.cardbookFileCacheCards = {};
 			cardbookRepository.cardbookCards = {};
@@ -2420,34 +2420,32 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookRepository.cardbookFileRequest[aDirPrefId]++;
 					var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myFile.initWithPath(myPrefUrl);
-					cardbookSynchronization.loadFile(myFile, aDirPrefId, aMode, "NOIMPORTFILE", "");
+					cardbookSynchronization.loadFile(myFile, aDirPrefId, aDirPrefId, aMode, "NOIMPORTFILE", "");
 					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
 				} else if (myPrefType === "DIRECTORY") {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookDirRequest[aDirPrefId]++;
 					var myDir = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myDir.initWithPath(myPrefUrl);
-					cardbookSynchronization.loadDir(myDir, aDirPrefId, aMode, "NOIMPORTDIR", "");
+					cardbookSynchronization.loadDir(myDir, aDirPrefId, aDirPrefId, aMode, "NOIMPORTDIR", "");
 					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
 				}
 			}
 		},
 
-		loadFile: function (aFile, aTarget, aMode, aImportMode, aActionId) {
-			var myDirPrefId = cardbookUtils.getAccountId(aTarget);
-
+		loadFile: function (aFile, aDirPrefId, aTarget, aMode, aImportMode, aActionId) {
 			var params = {};
 			params["showError"] = true;
 			params["aFile"] = aFile;
 			params["aTarget"] = aTarget;
 			params["aImportMode"] = aImportMode;
 			params["aMode"] = aMode;
-			params["aPrefId"] = myDirPrefId;
-			params["aPrefIdType"] = cardbookPreferences.getType(myDirPrefId);
-			params["aPrefIdName"] = cardbookPreferences.getName(myDirPrefId);
-			params["aPrefIdUrl"] = cardbookPreferences.getUrl(myDirPrefId);
-			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(myDirPrefId);
-			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId, cardbookPreferences.getVCardVersion(myDirPrefId));
+			params["aPrefId"] = aDirPrefId;
+			params["aPrefIdType"] = cardbookPreferences.getType(aDirPrefId);
+			params["aPrefIdName"] = cardbookPreferences.getName(aDirPrefId);
+			params["aPrefIdUrl"] = cardbookPreferences.getUrl(aDirPrefId);
+			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(aDirPrefId);
+			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(aDirPrefId, cardbookPreferences.getVCardVersion(aDirPrefId));
 			if (aActionId != null && aActionId !== undefined && aActionId != "") {
 				params["aActionId"] = aActionId;
 				cardbookRepository.currentAction[aActionId].total++;
@@ -2545,21 +2543,19 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
-		loadCSVFile: function (aFile, aTarget, aMode, aImportMode, aActionId) {
-			var myDirPrefId = cardbookUtils.getAccountId(aTarget);
-				
+		loadCSVFile: function (aFile, aDirPrefId, aTarget, aMode, aImportMode, aActionId) {
 			var params = {};
 			params["showError"] = true;
 			params["aFile"] = aFile;
 			params["aTarget"] = aTarget;
 			params["aImportMode"] = aImportMode;
 			params["aMode"] = aMode;
-			params["aPrefId"] = myDirPrefId;
-			params["aPrefIdType"] = cardbookPreferences.getType(myDirPrefId);
-			params["aPrefIdName"] = cardbookPreferences.getName(myDirPrefId);
-			params["aPrefIdUrl"] = cardbookPreferences.getUrl(myDirPrefId);
-			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(myDirPrefId);
-			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(myDirPrefId, cardbookPreferences.getVCardVersion(myDirPrefId));
+			params["aPrefId"] = aDirPrefId;
+			params["aPrefIdType"] = cardbookPreferences.getType(aDirPrefId);
+			params["aPrefIdName"] = cardbookPreferences.getName(aDirPrefId);
+			params["aPrefIdUrl"] = cardbookPreferences.getUrl(aDirPrefId);
+			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(aDirPrefId);
+			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(aDirPrefId, cardbookPreferences.getVCardVersion(aDirPrefId));
 			if (aActionId != null && aActionId !== undefined && aActionId != "") {
 				params["aActionId"] = aActionId;
 				cardbookRepository.currentAction[aActionId].total++;
@@ -2658,13 +2654,24 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookRepository.writePossibleCustomFields();
 				}
 
+				var myNodeType = "";
+				var myNodeName = "";
 				var mySepPosition = aTarget.indexOf("::",0);
 				if (mySepPosition != -1) {
-					var myCategory = aTarget.substr(mySepPosition+2,aTarget.length);
-					if (myCategory != cardbookRepository.cardbookUncategorizedCards) {
-						cardbookRepository.addCategoryToCard(aNewCard, myCategory);
-					} else {
-						aNewCard.categories = [];
+					var nodeArray = cardbookUtils.escapeStringSemiColon(aTarget).split("::");
+					myNodeType = nodeArray[1];
+					myNodeName = nodeArray[nodeArray.length-1];
+					nodeArray.shift();
+					nodeArray.shift();
+					var orgNode = cardbookUtils.unescapeStringSemiColon(nodeArray.join(";"));
+					if (myNodeType == "categories") {
+						if (myNodeName != cardbookRepository.cardbookUncategorizedCards) {
+							cardbookRepository.addCategoryToCard(aNewCard, myNodeName);
+						} else {
+							aNewCard.categories = [];
+						}
+					} else if (myNodeType == "org") {
+						aNewCard.org = orgNode;
 					}
 				}
 
@@ -2720,10 +2727,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 
 				// inside same account to a category
-				if (aTarget != aCard.dirPrefId) {
-					if (myCategory && myCategory != cardbookRepository.cardbookUncategorizedCards) {
-						cardbookUtils.formatStringForOutput("cardAddedToCategory", [myTargetPrefIdName, aNewCard.fn, myCategory]);
-					} else if (myCategory && myCategory == cardbookRepository.cardbookUncategorizedCards) {
+				if (aTarget != aCard.dirPrefId && myNodeType == "categories") {
+					if (myNodeName && myNodeName != cardbookRepository.cardbookUncategorizedCards) {
+						cardbookUtils.formatStringForOutput("cardAddedToCategory", [myTargetPrefIdName, aNewCard.fn, myNodeName]);
+					} else if (myNodeName && myNodeName == cardbookRepository.cardbookUncategorizedCards) {
 						cardbookUtils.formatStringForOutput("cardDeletedFromAllCategory", [myTargetPrefIdName, aNewCard.fn]);
 					}
 				}

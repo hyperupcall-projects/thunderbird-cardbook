@@ -97,7 +97,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 					var tmpArray = prefValue.split(":");
 					finalResult.push([tmpArray[0], tmpArray[1], parseInt(prefNumber)]);
 				}
-				finalResult = cardbookUtils.sortArrayByNumber(finalResult,2,1);
+				cardbookUtils.sortArrayByNumber(finalResult,2,1);
 				return finalResult;
 			}
 			catch(e) {
@@ -161,7 +161,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 					var tmpArray = finalResult[i].split(":");
 					finalResult1.push([tmpArray[0], tmpArray[1], tmpArray[2], i]);
 				}
-				finalResult1 = cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
+				cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
 				return finalResult1;
 			}
 			catch(e) {
@@ -337,7 +337,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 					var tmpArray = finalResult[i].split(":");
 					finalResult1.push([tmpArray[0], tmpArray[1], tmpArray[2], i]);
 				}
-				finalResult1 = cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
+				cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
 				return finalResult1;
 			}
 			catch(e) {
@@ -498,6 +498,19 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		setType: function (aDirPrefId, type) {
 			this.setStringPref(this.prefCardBookData + aDirPrefId + "." + "type", type);
+		},
+
+		getNode: function (aDirPrefId) {
+			let node = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "node");
+			if (node) {
+				return node;
+			} else {
+				return "categories";
+			}
+		},
+
+		setNode: function (aDirPrefId, type) {
+			this.setStringPref(this.prefCardBookData + aDirPrefId + "." + "node", type);
 		},
 
 		getEnabled: function (aDirPrefId) {

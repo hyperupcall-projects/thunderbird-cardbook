@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "Цвет:">
 <!ENTITY nameLabel "Имя:">
 <!ENTITY nameAccesskey "И">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "Категории">
+<!ENTITY orgNodeLabel "Организация">
 <!ENTITY typeLabel "Тип:">
 <!ENTITY urlLabel "URL:">
 <!ENTITY usernameLabel "Имя пользователя:">

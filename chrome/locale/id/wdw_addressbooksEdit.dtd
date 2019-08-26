@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "Warna:">
 <!ENTITY nameLabel "Nama:">
 <!ENTITY nameAccesskey "N">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "Kategori">
+<!ENTITY orgNodeLabel "Organisasi">
 <!ENTITY typeLabel "Jenis:">
 <!ENTITY urlLabel "Alamat URL:">
 <!ENTITY usernameLabel "Nama Pengguna:">

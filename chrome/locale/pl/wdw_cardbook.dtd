@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Eksportuj do katalogu">
 <!ENTITY importCardFromFileLabel "Importuj wizytówkę z pliku">
 <!ENTITY importCardFromDirLabel "Importuj wizytówkę z katalogu">
-<!ENTITY editCatFromAccountsOrCatsLabel "Edytuj kategorię">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Zamień kategorię w listę">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Usuń kategorię">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Znajdź powielone wizytówki w bieżącej książce adresowej">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Stwórz Wyświetlane nazwy">
 <!ENTITY mergeCardsFromCardsLabel "Połącz wizytówki">

@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Exportovat do adresáře">
 <!ENTITY importCardFromFileLabel "Importovat kontakty ze souboru">
 <!ENTITY importCardFromDirLabel "Importovat kontakty z adresáře">
-<!ENTITY editCatFromAccountsOrCatsLabel "Upravit kategorii">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Převést kategorii na seznam">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Odstranit kategorii">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Najít duplicitní kontakty v aktuálním adresáři">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Generovat zobrazovaná jména">
 <!ENTITY mergeCardsFromCardsLabel "Sloučit kontakty">

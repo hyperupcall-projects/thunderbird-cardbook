@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Exporteer naar een map">
 <!ENTITY importCardFromFileLabel "Importeer contactpersoon van een bestand">
 <!ENTITY importCardFromDirLabel "Importeer contactpersoon van een map">
-<!ENTITY editCatFromAccountsOrCatsLabel "Categorie bewerken">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Categorie omzetten naar lijst">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Categorie verwijderen">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Zoek overeenkomende contactpersonen in huidige adresboek">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Genereer getoonde namen">
 <!ENTITY mergeCardsFromCardsLabel "Contactpersonen samenvoegen">

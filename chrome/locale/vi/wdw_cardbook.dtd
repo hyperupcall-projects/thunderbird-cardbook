@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Xuất khẩu vào một thư mục">
 <!ENTITY importCardFromFileLabel "Nhập địa chỉ liên hệ từ tệp">
 <!ENTITY importCardFromDirLabel "Nhập địa chỉ liên hệ từ một thư mục">
-<!ENTITY editCatFromAccountsOrCatsLabel "Chỉnh sửa Phân mục">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Chuyển đổi danh mục thành danh sách">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Xóa danh mục">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Tìm địa chỉ liên hệ trùng lặp trong sổ địa chỉ hiện tại">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Tạo tên Hiển thị">
 <!ENTITY mergeCardsFromCardsLabel "Hợp nhất địa chỉ liên lạc">

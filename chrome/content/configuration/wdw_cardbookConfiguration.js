@@ -162,7 +162,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 			}
 			
 			if (myData && myData.length) {
-				myData = cardbookUtils.sortMultipleArrayByString(myData,columnArray,order);
+				cardbookUtils.sortMultipleArrayByString(myData,columnArray,order);
 			}
 
 			//setting these will make the sort option persist
@@ -573,7 +573,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 					tmpArray.push([cardbookRepository.cardbookAccounts[i][0], cardbookRepository.cardbookAccounts[i][4]]);
 				}
 			}
-			tmpArray = cardbookUtils.sortMultipleArrayByString(tmpArray,0,1);
+			cardbookUtils.sortMultipleArrayByString(tmpArray,0,1);
 			wdw_cardbookConfiguration.allAddressbooks = [];
 
 			var totalChecked = 0;
@@ -695,7 +695,7 @@ if ("undefined" == typeof(wdw_cardbookConfiguration)) {
 					var cal = calendars[prop];
 					tmpArray.push([cal.name, cal.id]);
 				}
-				tmpArray = cardbookUtils.sortMultipleArrayByString(tmpArray,0,1);
+				cardbookUtils.sortMultipleArrayByString(tmpArray,0,1);
 				wdw_cardbookConfiguration.allCalendars = [];
 			
 				var totalChecked = 0;

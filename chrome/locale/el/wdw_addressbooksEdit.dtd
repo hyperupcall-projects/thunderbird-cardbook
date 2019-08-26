@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "Χρώμα:">
 <!ENTITY nameLabel "Όνομα:">
 <!ENTITY nameAccesskey "ν">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "Κατηγορίες">
+<!ENTITY orgNodeLabel "Οργανισμός">
 <!ENTITY typeLabel "Τύπος:">
 <!ENTITY urlLabel "Παγκόσμιο εντοπισμό πόρων:">
 <!ENTITY usernameLabel "Όνομα χρήστη:">

@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "Màu:">
 <!ENTITY nameLabel "Tên:">
 <!ENTITY nameAccesskey "T">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "Danh mục">
+<!ENTITY orgNodeLabel "Tổ chức">
 <!ENTITY typeLabel "Loại:">
 <!ENTITY urlLabel "Địa chỉ URL:">
 <!ENTITY usernameLabel "Tên đăng nhập:">

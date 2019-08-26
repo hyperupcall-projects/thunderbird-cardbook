@@ -177,7 +177,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					myResult.push([string.value, string.value]);
 				}
 			}
-			myResult = cardbookUtils.sortMultipleArrayByString(myResult,1,1);
+			cardbookUtils.sortMultipleArrayByString(myResult,1,1);
 			var defaultIndex = 0;
 			var j = 0;
 			if (aAddEmptyCountries) {
@@ -302,7 +302,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 				}
 			}
-			sortedEmailAccounts = cardbookUtils.sortMultipleArrayByString(sortedEmailAccounts,0,1);
+			cardbookUtils.sortMultipleArrayByString(sortedEmailAccounts,0,1);
 			for (var i = 0; i < sortedEmailAccounts.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedEmailAccounts[i][0]);
@@ -371,7 +371,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 				}
 			}
-			sortedAddressBooks = cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
+			cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
 			for (var i = 0; i < sortedAddressBooks.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedAddressBooks[i][0]);
@@ -395,7 +395,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					sortedAddressBooks.push([account[0], account[4], cardbookRepository.getABIconType(account[6])]);
 				}
 			}
-			sortedAddressBooks = cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
+			cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
 			for (var i = 0; i < sortedAddressBooks.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedAddressBooks[i][0]);
@@ -478,7 +478,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 				}
 			}
-			sortedCategories = cardbookUtils.sortMultipleArrayByString(sortedCategories,0,1);
+			cardbookUtils.sortMultipleArrayByString(sortedCategories,0,1);
 			for (var i = 0; i < sortedCategories.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedCategories[i][0]);
@@ -505,7 +505,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				sortedContacts.push([cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].fn, cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].uid,
 										cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i].isAList]);
 			}
-			sortedContacts = cardbookUtils.sortMultipleArrayByString(sortedContacts,0,1);
+			cardbookUtils.sortMultipleArrayByString(sortedContacts,0,1);
 			for (var i = 0; i < sortedContacts.length; i++) {
 				var menuItem = document.createElement("menuitem");
 				menuItem.setAttribute("label", sortedContacts[i][0]);
@@ -656,7 +656,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var checkedCode = cardbookTypes.whichCodeTypeShouldBeChecked(aType, myDirPrefId, aCheckedArray, sourceList);
 			if (checkedCode.isAPg && !checkedCode.isAlreadyThere) {
 				sourceList.push([checkedCode.result, checkedCode.result]);
-				sourceList = cardbookUtils.sortMultipleArrayByString(sourceList,0,1);
+				cardbookUtils.sortMultipleArrayByString(sourceList,0,1);
 			}
 			var myCheckedLabel = "";
 			for (let type of sourceList) {

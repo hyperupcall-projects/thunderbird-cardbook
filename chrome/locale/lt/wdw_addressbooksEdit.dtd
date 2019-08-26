@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "Spalva:">
 <!ENTITY nameLabel "Vardas:">
 <!ENTITY nameAccesskey "V">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "Kategorija">
+<!ENTITY orgNodeLabel "Organizacija">
 <!ENTITY typeLabel "Tipo:">
 <!ENTITY urlLabel "Tinklalapis:">
 <!ENTITY usernameLabel "Abonento vardas:">

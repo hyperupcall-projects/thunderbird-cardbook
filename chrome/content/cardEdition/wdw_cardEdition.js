@@ -154,7 +154,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					break;
 			}
 			if (wdw_cardEdition.cardbookeditlists[aTreeName]) {
-				wdw_cardEdition.cardbookeditlists[aTreeName] = cardbookUtils.sortMultipleArrayByString(wdw_cardEdition.cardbookeditlists[aTreeName], columnArray, order);
+				cardbookUtils.sortMultipleArrayByString(wdw_cardEdition.cardbookeditlists[aTreeName], columnArray, order);
 			} else {
 				return;
 			}
@@ -371,7 +371,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		loadCategories: function (aCategoryChecked) {
 			let categoryList = cardbookRepository.cardbookAccountsCategories[wdw_cardEdition.workingCard.dirPrefId].concat(aCategoryChecked);
 			categoryList = cardbookUtils.cleanCategories(categoryList);
-			categoryList = cardbookUtils.sortArrayByString(categoryList,1);
+			cardbookUtils.sortArrayByString(categoryList,1);
 
 			let listRows = document.getElementById('categoriesMenupopup');
 			for (let i = listRows.childNodes.length -1; i >= 0; i--) {
@@ -388,7 +388,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				item.setAttribute("label", cat);
 				item.setAttribute("value", cat);
 				item.setAttribute("type", "checkbox");
-				if (cat in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
+				if (cat in cardbookRepository.cardbookNodeColors && useColor != "nothing") {
 					item.setAttribute("colorType", 'category_' + cardbookUtils.formatCategoryForCss(cat));
 				}
 				if (aCategoryChecked.includes(cat)) {
@@ -630,7 +630,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 						mySortedContacts.push([myCard.fn, myCard.uid]);
 					}
 				}
-				mySortedContacts = cardbookUtils.sortMultipleArrayByString(mySortedContacts,0,1);
+				cardbookUtils.sortMultipleArrayByString(mySortedContacts,0,1);
 				for (var i = 0; i < mySortedContacts.length; i++) {
 					var menuItem = document.createElement("menuitem");
 					menuItem.setAttribute("label", mySortedContacts[i][0]);
@@ -1117,8 +1117,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				var styleSheet = document.styleSheets[prop];
 				if (styleSheet.href == "chrome://cardbook/skin/cardbookEmpty.css") {
 					cardbookRepository.deleteCssAllRules(styleSheet);
-					for (category in cardbookRepository.cardbookCategoryColors) {
-						var color = cardbookRepository.cardbookCategoryColors[category];
+					for (category in cardbookRepository.cardbookNodeColors) {
+						var color = cardbookRepository.cardbookNodeColors[category];
 						cardbookRepository.createCssCategoryRules(styleSheet, 'category_' + cardbookUtils.formatCategoryForCss(category), color);
 					}
 					cardbookRepository.reloadCss(styleSheet.href);

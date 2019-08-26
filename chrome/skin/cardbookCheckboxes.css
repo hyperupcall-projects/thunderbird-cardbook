@@ -6,11 +6,11 @@
 	list-style-image: url("chrome://cardbook/skin/checkbox-images.png");
 	-moz-image-region: rect(0 65px 13px 52px);
 }
-.cardbookTreeClass treechildren::-moz-tree-checkbox(accountEnabled, container) {
+.cardbookTreeClass treechildren::-moz-tree-checkbox(accountEnabled, level0) {
 	list-style-image: url("chrome://cardbook/skin/checkbox-images.png");
 	-moz-image-region: rect(0 13px 13px 0);
 }
-.cardbookTreeClass treechildren::-moz-tree-checkbox(accountEnabled, container, checked) {
+.cardbookTreeClass treechildren::-moz-tree-checkbox(accountEnabled, level0, checked) {
 	list-style-image: url("chrome://cardbook/skin/checkbox-images.png");
 	-moz-image-region: rect(0 26px 13px 13px);
 }

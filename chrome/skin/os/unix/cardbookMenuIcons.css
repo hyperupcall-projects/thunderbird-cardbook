@@ -40,14 +40,14 @@
 
 #deleteImageCard,
 #deleteCard,
-#removeCatFromAccountsOrCats,
+#removeCategoryFromAccountsOrCats,
 #cardbookContactsMenuRemoveCard,
 #removeCardFromCards {
   list-style-image: url("moz-icon://stock/gtk-delete?size=menu");
 }
 #deleteImageCard[disabled],
 #deleteCard[disabled],
-#removeCatFromAccountsOrCats[disabled],
+#removeCategoryFromAccountsOrCats[disabled],
 #cardbookContactsMenuRemoveCard[disabled],
 #removeCardFromCards[disabled] {
   list-style-image: url("moz-icon://stock/gtk-delete?size=menu&state=disabled");

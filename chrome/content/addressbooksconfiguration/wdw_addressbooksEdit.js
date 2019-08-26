@@ -10,31 +10,48 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 		
 		initialVCardVersion: "",
 		initialDateFormat: "",
+		initialNodeType: "",
 
-		convertVCards: function () {
-			let myTopic = "cardsConverted";
-			let myActionId = cardbookActions.startAction(myTopic);
-			let myCardList = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards));
-			let myTargetVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
-			let myTargetName = cardbookPreferences.getName(window.arguments[0].dirPrefId);
-			// the date format is no longer stored
-			let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId, wdw_addressbooksEdit.initialVCardVersion);
-			let counter = 0;
-			for (let i = 0; i < myCardList.length; i++) {
-				let myCard = myCardList[i];
-				
-				let myTempCard = new cardbookCardParser();
-				cardbookUtils.cloneCard(myCard, myTempCard);
-				if (cardbookUtils.convertVCard(myTempCard, myTargetName, myTargetVersion, wdw_addressbooksEdit.initialDateFormat, myNewDateFormat)) {
-					cardbookRepository.saveCard(myCard, myTempCard, myActionId, false);
-					counter++;
-				}
+		convertNodes: function () {
+			if (document.getElementById("nodeRadiogroup").value == "categories") {
+				cardbookRepository.cardbookAccountsNodes[window.arguments[0].dirPrefId] = [];
+			} else {
+				Services.tm.currentThread.dispatch({ run: function() {
+					for (let card of cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards) {
+						Services.console.logStringMessage("test card.fn : " + card.fn.toSource());
+						cardbookRepository.addCardToOrg(card, window.arguments[0].dirPrefId);
+						Services.console.logStringMessage("test cardbookRepository.cardbookAccountsNodes[window.arguments[0].dirPrefId] : " + cardbookRepository.cardbookAccountsNodes[window.arguments[0].dirPrefId].toSource());
+					}
+				}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 			}
-			cardbookRepository.writePossibleCustomFields();
-			wdw_addressbooksEdit.deleteOldDateFormat();
-			document.getElementById("convertVCardsLabel").setAttribute('hidden', 'true');
-			cardbookUtils.formatStringForOutput(myTopic, [myTargetName, myTargetVersion, counter]);
-			cardbookActions.endAction(myActionId);
+		},
+		
+		convertVCards: function () {
+			Services.tm.currentThread.dispatch({ run: function() {
+				let myTopic = "cardsConverted";
+				let myActionId = cardbookActions.startAction(myTopic);
+				let myTargetVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
+				let myTargetName = cardbookPreferences.getName(window.arguments[0].dirPrefId);
+				// the date format is no longer stored
+				let myNewDateFormat = cardbookRepository.getDateFormat(window.arguments[0].dirPrefId, wdw_addressbooksEdit.initialVCardVersion);
+				let counter = 0;
+
+				for (let card of cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards) {
+					let myTempCard = new cardbookCardParser();
+					cardbookUtils.cloneCard(card, myTempCard);
+					if (cardbookUtils.convertVCard(myTempCard, myTargetName, myTargetVersion, wdw_addressbooksEdit.initialDateFormat, myNewDateFormat)) {
+						cardbookRepository.saveCard(card, myTempCard, myActionId, false);
+						counter++;
+					}
+				}
+
+				cardbookRepository.writePossibleCustomFields();
+				wdw_addressbooksEdit.deleteOldDateFormat();
+				document.getElementById("convertVCardsLabel").setAttribute('hidden', 'true');
+				cardbookUtils.formatStringForOutput(myTopic, [myTargetName, myTargetVersion, counter]);
+				cardbookActions.endAction(myActionId);
+			}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
+			
 		},
 		
 		loadFnFormula: function () {
@@ -106,9 +123,11 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 		load: function () {
 			wdw_addressbooksEdit.initialVCardVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId)
 			wdw_addressbooksEdit.initialDateFormat = cardbookPreferences.getDateFormat(window.arguments[0].dirPrefId, wdw_addressbooksEdit.initialVCardVersion);
+			wdw_addressbooksEdit.initialNodeType = cardbookPreferences.getNode(window.arguments[0].dirPrefId);
 
-			document.getElementById("colorInput").value = cardbookPreferences.getColor(window.arguments[0].dirPrefId);
 			document.getElementById("nameTextBox").value = cardbookPreferences.getName(window.arguments[0].dirPrefId);
+			document.getElementById("nodeRadiogroup").value = wdw_addressbooksEdit.initialNodeType;
+			document.getElementById("colorInput").value = cardbookPreferences.getColor(window.arguments[0].dirPrefId);
 			document.getElementById("typeTextBox").value = cardbookPreferences.getType(window.arguments[0].dirPrefId);
 			
 			document.getElementById("urlTextBox").value = cardbookPreferences.getUrl(window.arguments[0].dirPrefId);
@@ -170,12 +189,17 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			cardbookPreferences.setAutoSyncEnabled(myDirPrefId, document.getElementById('autoSyncCheckBox').checked);
 			cardbookPreferences.setAutoSyncInterval(myDirPrefId, document.getElementById('autoSyncIntervalTextBox').value);
 			cardbookPreferences.setFnFormula(myDirPrefId, document.getElementById('fnFormulaTextBox').value);
-			
+
 			if (document.getElementById('autoSyncCheckBox').checked) {
 				cardbookSynchronization.removePeriodicSync(myDirPrefId, document.getElementById('nameTextBox').value);
 				cardbookSynchronization.addPeriodicSync(myDirPrefId, document.getElementById('nameTextBox').value, document.getElementById('autoSyncIntervalTextBox').value);
 			} else {
 				cardbookSynchronization.removePeriodicSync(myDirPrefId, document.getElementById('nameTextBox').value);
+			}
+
+			if (wdw_addressbooksEdit.initialNodeType != document.getElementById('nodeRadiogroup').value) {
+				cardbookPreferences.setNode(window.arguments[0].dirPrefId, document.getElementById("nodeRadiogroup").value);
+				wdw_addressbooksEdit.convertNodes();
 			}
 			
 			window.arguments[0].serverCallback("SAVE", myDirPrefId, document.getElementById('nameTextBox').value,

@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "색깔:">
 <!ENTITY nameLabel "이름:">
 <!ENTITY nameAccesskey "N">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "카테고리">
+<!ENTITY orgNodeLabel "소속">
 <!ENTITY typeLabel "종류:">
 <!ENTITY urlLabel "URL 주소:">
 <!ENTITY usernameLabel "사용자 이름:">

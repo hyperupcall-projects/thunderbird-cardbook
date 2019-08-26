@@ -59,6 +59,9 @@ if ("undefined" == typeof(cardBookObserverRepository)) {
 			Services.obs.addObserver(aObserver, "cardbook.cardsDragged", false);
 			Services.obs.addObserver(aObserver, "cardbook.cardsImportedFromFile", false);
 			Services.obs.addObserver(aObserver, "cardbook.cardsImportedFromDir", false);
+			Services.obs.addObserver(aObserver, "cardbook.nodeRenamed", false);
+			Services.obs.addObserver(aObserver, "cardbook.nodeDeleted", false);
+			Services.obs.addObserver(aObserver, "cardbook.nodeConvertedToList", false);
 
 			Services.obs.addObserver(aObserver, "cardbook.syncRunning", false);
 			Services.obs.addObserver(aObserver, "cardbook.syncFisnished", false);
@@ -103,6 +106,9 @@ if ("undefined" == typeof(cardBookObserverRepository)) {
 			Services.obs.removeObserver(aObserver, "cardbook.cardsDragged");
 			Services.obs.removeObserver(aObserver, "cardbook.cardsImportedFromFile");
 			Services.obs.removeObserver(aObserver, "cardbook.cardsImportedFromDir");
+			Services.obs.removeObserver(aObserver, "cardbook.nodeRenamed");
+			Services.obs.removeObserver(aObserver, "cardbook.nodeDeleted");
+			Services.obs.removeObserver(aObserver, "cardbook.nodeConvertedToList");
 
 			Services.obs.removeObserver(aObserver, "cardbook.syncRunning");
 			Services.obs.removeObserver(aObserver, "cardbook.syncFisnished");

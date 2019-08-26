@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Prebaci u imenik">
 <!ENTITY importCardFromFileLabel "Unesi kontakte iz dosjea">
 <!ENTITY importCardFromDirLabel "Unesi kontakte iz imenika">
-<!ENTITY editCatFromAccountsOrCatsLabel "Uredi kategoriju">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Promijeni kategoriju u popis">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Obriši kategoriju">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Pronađi duplikate kontakata u postojećem adresaru">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Stvori nazive za pokaz">
 <!ENTITY mergeCardsFromCardsLabel "Poveži kontakte">

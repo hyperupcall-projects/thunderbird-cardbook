@@ -78,7 +78,7 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 			
 			var maxDaysUntilNextBirthday = cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForSearching");
 			cardbookBirthdaysUtils.loadBirthdays(maxDaysUntilNextBirthday);
-			cardbookBirthdaysUtils.lBirthdayList = cardbookUtils.sortArrayByNumber(cardbookBirthdaysUtils.lBirthdayList,0,1);
+			cardbookUtils.sortArrayByNumber(cardbookBirthdaysUtils.lBirthdayList,0,1);
 			wdw_birthdayList.loadCssRules();
 
 			// if there are no birthdays in the configured timespan

@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "Culoare:">
 <!ENTITY nameLabel "Nume:">
 <!ENTITY nameAccesskey "N">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "Categorii">
+<!ENTITY orgNodeLabel "Organizaţie">
 <!ENTITY typeLabel "Tip:">
 <!ENTITY urlLabel "Adresă URL:">
 <!ENTITY usernameLabel "Utilizator:">

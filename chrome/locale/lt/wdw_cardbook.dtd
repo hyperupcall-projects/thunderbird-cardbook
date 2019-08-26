@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Eksportuoti į katalogą">
 <!ENTITY importCardFromFileLabel "Importuoti kontaktus iš failo">
 <!ENTITY importCardFromDirLabel "Importuoti kontaktus iš katalogo">
-<!ENTITY editCatFromAccountsOrCatsLabel "Taisoma kategorija">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Konvertuoti kategoriją į sąrašą">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Pašalinti kategoriją">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Rasti pasikartojančius kontaktus dabartinėje adresų knygoje">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Sukurti rodomus vardus">
 <!ENTITY mergeCardsFromCardsLabel "Sujungti kontaktus">

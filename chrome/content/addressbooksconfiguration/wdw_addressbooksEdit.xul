@@ -55,6 +55,14 @@
 								</row>
 								<separator class="thin"/>
 								<row align="center">
+									<label value="&nodesLabel;" control="nodeRadiogroup" id="nodesLabel"/>
+									<radiogroup id="nodeRadiogroup" orient="horizontal">
+										<radio value="categories" label="&categoriesNodeLabel;"/>
+										<radio value="org" label="&orgNodeLabel;"/>
+									</radiogroup>
+								</row>
+								<separator class="thin"/>
+								<row align="center">
 									<label value="&colorLabel;" control="colorInput"/>
 									<hbox align="center">
 										<html:input id="colorInput" type="color"/>

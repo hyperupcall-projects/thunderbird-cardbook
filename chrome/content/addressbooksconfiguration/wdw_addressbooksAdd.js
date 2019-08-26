@@ -965,7 +965,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 					}
 				}
 			}
-			sortedEmailAccounts = cardbookUtils.sortArrayByString(sortedEmailAccounts,1);
+			cardbookUtils.sortArrayByString(sortedEmailAccounts,1);
 			sortedEmailAccounts = cardbookRepository.arrayUnique(sortedEmailAccounts);
 
 			for (var email of sortedEmailAccounts) {
@@ -1204,7 +1204,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 							myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
 						}
 						var myMode = "WINDOW";
-						cardbookSynchronization.loadFile(myFile, myAccount.dirPrefId, myMode, "NOIMPORTFILE", "");
+						cardbookSynchronization.loadFile(myFile, myAccount.dirPrefId, myAccount.dirPrefId, myMode, "NOIMPORTFILE", "");
 						cardbookSynchronization.waitForDirFinished(myAccount.dirPrefId, myAccount.name, myMode);
 					} else if (myAccount.type === "DIRECTORY") {
 						var myDir = myAccount.file;
@@ -1244,7 +1244,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						cardbookSynchronization.initMultipleOperations(myAccount.dirPrefId);
 						cardbookRepository.cardbookDirRequest[myAccount.dirPrefId]++;
 						var myMode = "WINDOW";
-						cardbookSynchronization.loadDir(myDir, myAccount.dirPrefId, myMode, "NOIMPORTDIR", "");
+						cardbookSynchronization.loadDir(myDir, myAccount.dirPrefId, myAccount.dirPrefId, myMode, "NOIMPORTDIR", "");
 						cardbookSynchronization.waitForDirFinished(myAccount.dirPrefId, myAccount.name, myMode);
 					}
 					cardbookUtils.formatStringForOutput("addressbookCreated", [myAccount.name]);

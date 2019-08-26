@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "Barva:">
 <!ENTITY nameLabel "Ime:">
 <!ENTITY nameAccesskey "I">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "Kategorije">
+<!ENTITY orgNodeLabel "Organizacija">
 <!ENTITY typeLabel "Vrsta:">
 <!ENTITY urlLabel "URL:">
 <!ENTITY usernameLabel "Uporabniško ime:">

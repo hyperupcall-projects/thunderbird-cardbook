@@ -26,7 +26,17 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 
 		load: function () {
 			document.title = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Title");
-			document.getElementById('typeLabel').value = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Label");
+			if (window.arguments[0].context == "EditNode") {
+				var orgStructure = cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
+				if (orgStructure != "") {
+					var tmpArray = cardbookUtils.unescapeArray(cardbookUtils.escapeString(orgStructure).split(";"));
+					var idArray = window.arguments[0].id.split("::");
+					document.getElementById('typeLabel').value = cardbookRepository.strBundle.formatStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Label", [tmpArray[idArray.length - 2]], 1);
+				}
+			} else {
+				document.getElementById('typeLabel').value = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Label");
+			}
+
 			if ('color' in window.arguments[0]) {
 				if (window.arguments[0].color != null && window.arguments[0].color !== undefined && window.arguments[0].color != "") {
 					document.getElementById('useColorCheck').checked = window.arguments[0].color;

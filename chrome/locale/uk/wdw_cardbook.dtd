@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Експортувати в каталог">
 <!ENTITY importCardFromFileLabel "Імпортувати контакти з файлу">
 <!ENTITY importCardFromDirLabel "Імпортувати контакти з каталогу">
-<!ENTITY editCatFromAccountsOrCatsLabel "Редагувати категорію">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Перетворити категорію в список">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Видалити категорію">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Знайти дублікати контактів у поточній адресній книзі">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Створити відображення імен">
 <!ENTITY mergeCardsFromCardsLabel "З'єднати контакти">

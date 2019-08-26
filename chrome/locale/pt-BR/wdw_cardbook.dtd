@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Exportar para diretório">
 <!ENTITY importCardFromFileLabel "Importar cartões de um arquivo">
 <!ENTITY importCardFromDirLabel "Importar cartões de um diretório">
-<!ENTITY editCatFromAccountsOrCatsLabel "Editar categoria">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Converter categoria para lista">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Remover categoria">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Procurar duplicados na agenda atual">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Gerar nomes de apresentação">
 <!ENTITY mergeCardsFromCardsLabel "Juntar cartões">

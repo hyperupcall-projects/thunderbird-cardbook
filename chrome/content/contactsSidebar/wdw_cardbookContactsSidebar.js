@@ -87,7 +87,7 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 			var myData = wdw_cardbookContactsSidebar.searchResults;
 
 			if (myData && myData.length) {
-				myData = cardbookUtils.sortMultipleArrayByString(myData,columnArray,order);
+				cardbookUtils.sortMultipleArrayByString(myData,columnArray,order);
 			}
 
 			//setting these will make the sort option persist
@@ -499,7 +499,7 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 					wdw_cardbook.deleteCardsAndValidate([listOfUid[i][1]]);
 				} else if (listOfUid[i][0] === "CATCARDBOOK") {
 					var myCatArray = listOfUid[i][1].split("::");
-					wdw_cardbook.removeCategory(myCatArray[0], myCatArray[1], false);
+					wdw_cardbook.removeNode(myCatArray[0], myCatArray[0]+"::"+myCatArray[1], myCatArray[1], "categories", 1, false);
 				} else if (listOfUid[i][0] === "LISTCORE") {
 					gAddressBookBundle = document.getElementById("bundle_addressBook");
 					var myCard = listOfUid[i][1];

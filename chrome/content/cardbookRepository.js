@@ -45,8 +45,10 @@ var cardbookRepository = {
 	newFields : [ 'gender', 'birthplace', 'anniversary', 'deathdate', 'deathplace' ],
 	dateFields : [ 'bday', 'anniversary', 'deathdate' ],
 	multilineFields : [ 'email', 'tel', 'adr', 'impp', 'url' ],
+	possibleNodes : [ 'categories', 'org' ],
 	prefCSVPrefix : "*:",
-	
+
+	openedNodes : [],
 	defaultDisplayedColumns : "cardIcon,fn,email.0.all,tel.0.all,bday,rev",
 	defaultAutocompleteRestrictSearchFields : "firstname|lastname",
 	defaultFnFormula : "({{1}} |)({{2}} |)({{3}} |)({{4}} |)({{5}} |)({{6}} |)({{7}}|)",
@@ -107,7 +109,8 @@ var cardbookRepository = {
 
 	cardbookAccounts : [],
 	cardbookAccountsCategories : {},
-	cardbookCategoryColors : {},
+	cardbookAccountsNodes : {},
+	cardbookNodeColors : {},
 	cardbookCards : {},
 	cardbookDisplayCards : {},
 	cardbookCardLongSearch : {},
@@ -574,19 +577,24 @@ var cardbookRepository = {
 	},
 
 	setEmptyContainer: function(aAccountId) {
-		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
-			if (cardbookRepository.cardbookAccountsCategories[aAccountId].length > 0) {
-				for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-					if (cardbookRepository.cardbookAccounts[i][4] == aAccountId) {
-						cardbookRepository.cardbookAccounts[i][3] = false;
+		let node = cardbookPreferences.getNode(aAccountId);
+		let nodes = cardbookRepository.cardbookAccountsCategories;
+		if (node != "categories") {
+			nodes = cardbookRepository.cardbookAccountsNodes;
+		}
+		if (nodes[aAccountId]) {
+			if (nodes[aAccountId].length > 0) {
+				for (let account of cardbookRepository.cardbookAccounts) {
+					if (account[4] == aAccountId) {
+						account[3] = false;
 						return;
 					}
 				}
 			} else {
-				for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-					if (cardbookRepository.cardbookAccounts[i][4] == aAccountId) {
-						cardbookRepository.cardbookAccounts[i][3] = true;
-						cardbookRepository.cardbookAccounts[i][2] = false;
+				for (let account of cardbookRepository.cardbookAccounts) {
+					if (account[4] == aAccountId) {
+						account[3] = true;
+						account[2] = false;
 						return;
 					}
 				}
@@ -620,10 +628,11 @@ var cardbookRepository = {
 			cardbookPreferences.setAutoSyncInterval(aAccountId, aAutoSyncInterval);
 		}
 		
-		cardbookRepository.cardbookAccounts.push([aAccountName, true, aExpanded, true, aAccountId, aEnabled, aAccountType, aReadOnly]);
-		cardbookRepository.cardbookAccounts = cardbookUtils.sortMultipleArrayByString(cardbookRepository.cardbookAccounts,0,1);
+		cardbookRepository.cardbookAccounts.push([aAccountName, true, aExpanded, true, aAccountId, aEnabled, aAccountType, aReadOnly, aAccountId]);
+		cardbookUtils.sortMultipleArrayByString(cardbookRepository.cardbookAccounts,0,1);
 		cardbookRepository.cardbookDisplayCards[aAccountId] = {modified: 0, cards: []};
 		cardbookRepository.cardbookAccountsCategories[aAccountId] = [];
+		cardbookRepository.cardbookAccountsNodes[aAccountId] = [];
 	},
 
 	removeAccountFromRepository: function(aAccountId) {
@@ -748,8 +757,7 @@ var cardbookRepository = {
 				if (cardbookRepository.cardbookDisplayCards[i].cards.length != 0) {
 					for (var j = 0; j < cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.length; j++) {
 						var myCard = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[j];
-						cardbookRepository.removeCardFromCategories(myCard, i);
-						cardbookRepository.removeCardFromDisplay(myCard, i);
+						cardbookRepository.removeCardFromDisplayAndCat(myCard, i);
 					}
 				}
 			}
@@ -823,12 +831,11 @@ var cardbookRepository = {
 			cardbookRepository.removeCardFromLongSearch(aCard);
 			cardbookRepository.removeCardFromShortSearch(aCard);
 			cardbookRepository.removeCardFromEmails(aCard);
-			cardbookRepository.removeCardFromCategories(aCard, aCard.dirPrefId);
-			cardbookRepository.removeCardFromDisplay(aCard, aCard.dirPrefId);
+			cardbookRepository.removeCardFromDisplayAndCat(aCard, aCard.dirPrefId);
+			cardbookRepository.removeCardFromOrg(aCard, aCard.dirPrefId);
 			for (var dirPrefId in cardbookRepository.cardbookComplexSearch) {
 				if (cardbookPreferences.getEnabled(dirPrefId)) {
-					cardbookRepository.removeCardFromCategories(aCard, dirPrefId);
-					cardbookRepository.removeCardFromDisplay(aCard, dirPrefId);
+					cardbookRepository.removeCardFromDisplayAndCat(aCard, dirPrefId);
 				}
 			}
 			if (aCacheDeletion) {
@@ -849,12 +856,11 @@ var cardbookRepository = {
 			cardbookRepository.addCardToShortSearch(aCard);
 			cardbookRepository.addCardToList(aCard);
 			cardbookRepository.addCardToCache(aCard, aMode, aFileName);
-			cardbookRepository.addCardToCategories(aCard, aCard.dirPrefId);
-			cardbookRepository.addCardToDisplay(aCard, aCard.dirPrefId);
+			cardbookRepository.addCardToDisplayAndCat(aCard, aCard.dirPrefId);
+			cardbookRepository.addCardToOrg(aCard, aCard.dirPrefId);
 			for (var i in cardbookRepository.cardbookComplexSearch) {
 				if (cardbookComplexSearch.isMyCardFound(aCard, i)) {
-					cardbookRepository.addCardToCategories(aCard, i);
-					cardbookRepository.addCardToDisplay(aCard, i);
+					cardbookRepository.addCardToDisplayAndCat(aCard, i);
 				}
 			}
 		}
@@ -949,46 +955,140 @@ var cardbookRepository = {
 		}
 	},
 
-	addCardToCategories: function(aCard, aDirPrefId) {
-		if (aCard.categories.length != 0) {
-			cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookRepository.arrayUnique(cardbookRepository.cardbookAccountsCategories[aDirPrefId].concat(aCard.categories));
-		} else {
-			var uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
-			cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookRepository.arrayUnique(cardbookRepository.cardbookAccountsCategories[aDirPrefId].concat([uncategorizedCards]));
+	addCardToDisplayAndCat: function(aCard, aDirPrefId) {
+		cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.push(aCard);
+		cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId);
+
+		function addProcess(aId, aCategory) {
+			let categoryExists = cardbookRepository.cardbookAccountsCategories[aDirPrefId].find(child => child == aCategory);
+			if (!categoryExists) {
+				cardbookRepository.cardbookAccountsCategories[aDirPrefId].push(aCategory);
+				cardbookUtils.sortArrayByString(cardbookRepository.cardbookAccountsCategories[aDirPrefId],1);
+			}
+			if (!cardbookRepository.cardbookDisplayCards[aId]) {
+				cardbookRepository.cardbookDisplayCards[aId] = {modified: 0, cards: []};
+			}
+			cardbookRepository.cardbookDisplayCards[aId].cards.push(aCard);
+			cardbookRepository.addCardToDisplayModified(aCard, aId);
 		}
-		cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookUtils.sortArrayByString(cardbookRepository.cardbookAccountsCategories[aDirPrefId],1);
+		if (aCard.categories.length != 0) {
+			for (var category of aCard.categories) {
+				addProcess(aDirPrefId+"::categories::"+category, category);
+			}
+		} else {
+			addProcess(aDirPrefId+"::categories::"+cardbookRepository.cardbookUncategorizedCards, cardbookRepository.cardbookUncategorizedCards);
+		}
+		if (cardbookRepository.cardbookSearchMode === "SEARCH") {
+			if (cardbookRepository.getLongSearchString(aCard).indexOf(cardbookRepository.cardbookSearchValue) >= 0) {
+				cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards.push(aCard);
+				cardbookRepository.addCardToDisplayModified(aCard, cardbookRepository.cardbookSearchValue);
+			}
+		}
 		cardbookRepository.setEmptyContainer(aDirPrefId);
 	},
 		
-	removeCardFromCategories: function(aCard, aDirPrefId) {
-		if (aCard.categories.length != 0) {
-			for (var j = 0; j < aCard.categories.length; j++) {
-				if (cardbookRepository.cardbookAccountsCategories[aDirPrefId]) {
-					function searchCategory(element) {
-						if (element != aCard.categories[j]) {
-							return true;
-						} else if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].cards.length > 1) {
-							return true;
-						} else if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].cards.length == 1) {
-							if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].cards[0].dirPrefId+"::"+cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+element].cards[0].uid == aCard.dirPrefId+"::"+aCard.uid) {
-								return false;
-							} else {
-								return true;
-							}
-						}
+	removeCardFromDisplayAndCat: function(aCard, aDirPrefId) {
+		if (cardbookRepository.cardbookDisplayCards[aDirPrefId]) {
+			cardbookRepository.cardbookDisplayCards[aDirPrefId].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.filter(child => child.dirPrefId + child.uid != aCard.dirPrefId + aCard.uid);
+			cardbookRepository.removeCardFromDisplayModified(aCard, aDirPrefId);
+			
+			function deleteProcess(aId, aCategory) {
+				if (cardbookRepository.cardbookDisplayCards[aId]) {
+					cardbookRepository.cardbookDisplayCards[aId].cards = cardbookRepository.cardbookDisplayCards[aId].cards.filter(child => child.dirPrefId + child.uid != aCard.dirPrefId + aCard.uid);
+					if (cardbookRepository.cardbookDisplayCards[aId].cards.length == 0) {
+						delete cardbookRepository.cardbookDisplayCards[aId];
+						cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookRepository.cardbookAccountsCategories[aDirPrefId].filter(child => child != aCategory);
+					} else {
+						cardbookRepository.removeCardFromDisplayModified(aCard, aId);
 					}
-					cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookRepository.cardbookAccountsCategories[aDirPrefId].filter(searchCategory);
 				}
+			}
+			if (aCard.categories.length != 0) {
+				for (var category of aCard.categories) {
+					deleteProcess(aDirPrefId+"::categories::"+category, category);
+				}
+			} else {
+				let uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
+				deleteProcess(aDirPrefId+"::categories::"+uncategorizedCards, uncategorizedCards);
+			}
+		}
+		if (cardbookRepository.cardbookSearchMode === "SEARCH") {
+			function searchCard(element) {
+				return (element.dirPrefId + element.uid != aDirPrefId + aCard.uid);
+			}
+			cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards = cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards.filter(searchCard);
+			cardbookRepository.removeCardFromDisplayModified(aCard, cardbookRepository.cardbookSearchValue);
+		}
+		cardbookRepository.setEmptyContainer(aDirPrefId);
+	},
+
+	addCardToOrg: function(aCard, aDirPrefId) {
+		if (cardbookPreferences.getNode(aDirPrefId) != "org") {
+			return;
+		}
+		function addProcess(aId, aName, aParentId) {
+			let orgExists = cardbookRepository.cardbookAccountsNodes[aDirPrefId].find(child => child.id == aId);
+			if (!orgExists) {
+				cardbookRepository.cardbookAccountsNodes[aDirPrefId].push({ data: aName, id: aId, children: []});
+				cardbookUtils.sortMultipleArrayByString(cardbookRepository.cardbookAccountsNodes[aDirPrefId], "data", 1);
+				cardbookRepository.cardbookDisplayCards[aId] = {modified: 0, cards: []};
+			}
+			cardbookRepository.cardbookDisplayCards[aId].cards.push(aCard);
+			let parentNodeExists = cardbookRepository.cardbookAccountsNodes[aDirPrefId].find(child => child.id == aParentId);
+			if (parentNodeExists && !parentNodeExists.children.includes(aName)) {
+				parentNodeExists.children.push(aName);
+				cardbookUtils.sortArrayByString(parentNodeExists.children, 1);
+			}
+		}
+		let parent = aDirPrefId + "::org";
+		if (aCard.org) {
+			let orgArray = cardbookUtils.unescapeArray(cardbookUtils.escapeString(aCard.org).split(";"));
+			for (let org of orgArray) {
+				let id = parent + "::" + org;
+				addProcess(id, org, parent);
+				parent = id;
 			}
 		} else {
-			var uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
-			if (cardbookRepository.cardbookAccountsCategories[aDirPrefId]) {
-				function searchCategory(element) {
-					return ((element == uncategorizedCards && cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards.length > 1)
-							|| (element != uncategorizedCards));
+			let uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
+			let id = parent + "::" + uncategorizedCards;
+			addProcess(id, uncategorizedCards, parent);
+		}
+		cardbookRepository.setEmptyContainer(aDirPrefId);
+	},
+		
+	removeCardFromOrg: function(aCard, aDirPrefId) {
+		if (cardbookPreferences.getNode(aDirPrefId) != "org") {
+			return;
+		}
+		function deleteProcess(aId, aName, aParentId) {
+			if (cardbookRepository.cardbookDisplayCards[aId]) {
+				cardbookRepository.cardbookDisplayCards[aId].cards = cardbookRepository.cardbookDisplayCards[aId].cards.filter(child => child.dirPrefId + child.uid != aCard.dirPrefId + aCard.uid);
+				if (cardbookRepository.cardbookDisplayCards[aId].cards.length == 0) {
+					delete cardbookRepository.cardbookDisplayCards[aId];
+					cardbookRepository.cardbookAccountsNodes[aDirPrefId] = cardbookRepository.cardbookAccountsNodes[aDirPrefId].filter(child => child.id != aId);
+					let upperNode = cardbookRepository.cardbookAccountsNodes[aDirPrefId].find(child => child.id == aParentId);
+					if (upperNode) {
+						upperNode.children = upperNode.children.filter(child => child != aName);
+					}
+				} else {
+					cardbookRepository.removeCardFromDisplayModified(aCard, aId);
 				}
-				cardbookRepository.cardbookAccountsCategories[aDirPrefId] = cardbookRepository.cardbookAccountsCategories[aDirPrefId].filter(searchCategory);
 			}
+		}
+		if (aCard.org) {
+			let orgArray = cardbookUtils.unescapeArray(cardbookUtils.escapeString(aCard.org).split(";"));
+			orgArray.splice(0, 0, aCard.dirPrefId, "org" );
+			let id = orgArray.join("::");
+			let parent = cardbookRepository.getParentOrg(id);
+			for (var i = orgArray.length - 1; i >= 0; i--) {
+				let data = orgArray[i];
+				deleteProcess(id, data, parent);
+				id = parent;
+				parent = cardbookRepository.getParentOrg(id);
+			}
+		} else {
+			let uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
+			deleteProcess(aCard.dirPrefId + "::org::" + uncategorizedCards, uncategorizedCards, aCard.dirPrefId);
 		}
 		cardbookRepository.setEmptyContainer(aDirPrefId);
 	},
@@ -999,10 +1099,7 @@ var cardbookRepository = {
 	},
 
 	removeCategoryFromCard: function(aCard, aCategoryName) {
-		function searchCategory(element) {
-			return (element !== aCategoryName);
-		}
-		aCard.categories = aCard.categories.filter(searchCategory);
+		aCard.categories = aCard.categories.filter(child => child != aCategoryName);
 	},
 
 	renameCategoryFromCard: function(aCard, aOldCategoryName, aNewCategoryName) {
@@ -1010,110 +1107,66 @@ var cardbookRepository = {
 		cardbookRepository.addCategoryToCard(aCard, aNewCategoryName);
 	},
 
+	getParentOrg: function (aId) {
+		let idArray = aId.split("::");
+		idArray.pop();
+		return idArray.join("::");
+	},
+
+	addOrgToCard: function(aCard, aNodeId) {
+		let nodeArray = cardbookUtils.escapeStringSemiColon(aNodeId).split("::");
+		nodeArray.shift();
+		nodeArray.shift();
+		aCard.org = cardbookUtils.unescapeStringSemiColon(nodeArray.join(";"));
+	},
+
+	removeOrgFromCard: function(aCard, aNodeId) {
+		let orgArray = cardbookUtils.escapeString(aCard.org).split(";");
+		let nodeIdArray = aNodeId.split("::");
+		while (orgArray.length >= nodeIdArray.length - 2) {
+			orgArray.pop();
+		}
+		aCard.org = cardbookUtils.unescapeStringSemiColon(orgArray.join(";"));
+	},
+
+	renameOrgFromCard: function(aCard, aNodeId, aNewNodeName) {
+		let orgArray = cardbookUtils.escapeString(aCard.org).split(";");
+		let nodeIdArray = aNodeId.split("::");
+		orgArray[nodeIdArray.length - 3] = cardbookUtils.escapeStringSemiColon(aNewNodeName);
+		aCard.org = cardbookUtils.unescapeStringSemiColon(orgArray.join(";"));
+	},
+
 	renameUncategorized: function(aOldCategoryName, aNewCategoryName) {
-		for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-			if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5]) {
-				var myDirPrefId = cardbookRepository.cardbookAccounts[i][4];
-				for (var j = 0; j < cardbookRepository.cardbookAccountsCategories[myDirPrefId].length; j++) {
+		for (let account of cardbookRepository.cardbookAccounts) {
+			if (account[1] && account[5]) {
+				let myDirPrefId = account[4];
+				for (let j = 0; j < cardbookRepository.cardbookAccountsCategories[myDirPrefId].length; j++) {
 					if (cardbookRepository.cardbookAccountsCategories[myDirPrefId][j] == aOldCategoryName) {
 						cardbookRepository.cardbookAccountsCategories[myDirPrefId][j] = aNewCategoryName;
 					}
 				}
-				if (cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+aOldCategoryName]) {
-					cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+aNewCategoryName] = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+aOldCategoryName]));
-					delete cardbookRepository.cardbookDisplayCards[myDirPrefId+"::"+aOldCategoryName];
+				if (cardbookRepository.cardbookDisplayCards[myDirPrefId+"::categories::"+aOldCategoryName]) {
+					cardbookRepository.cardbookDisplayCards[myDirPrefId+"::categories::"+aNewCategoryName] = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[myDirPrefId+"::categories::"+aOldCategoryName]));
+					delete cardbookRepository.cardbookDisplayCards[myDirPrefId+"::categories::"+aOldCategoryName];
+				}
+				if (cardbookRepository.cardbookDisplayCards[myDirPrefId+"::org::"+aOldCategoryName]) {
+					cardbookRepository.cardbookDisplayCards[myDirPrefId+"::org::"+aNewCategoryName] = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[myDirPrefId+"::org::"+aOldCategoryName]));
+					delete cardbookRepository.cardbookDisplayCards[myDirPrefId+"::org::"+aOldCategoryName];
+				}
+				let nodeExists = cardbookRepository.cardbookAccountsNodes[myDirPrefId].find(child => child.id == myDirPrefId + "::org::" + aOldCategoryName);
+				if (nodeExists) {
+					nodeExists.data = aNewCategoryName;
+					nodeExists.id = myDirPrefId + "::org::" + aNewCategoryName;
 				}
 			}
 		}
 		cardbookRepository.cardbookUncategorizedCards = aNewCategoryName;
 	},
 
-	saveCategoryColors: function() {
-		cardbookPreferences.setStringPref("extensions.cardbook.categoryColors", JSON.stringify(cardbookRepository.cardbookCategoryColors));
+	saveNodeColors: function() {
+		cardbookPreferences.setStringPref("extensions.cardbook.categoryColors", JSON.stringify(cardbookRepository.cardbookNodeColors));
 	},
 
-	addCardToDisplay: function(aCard, aDirPrefId) {
-		cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.push(aCard);
-		cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId);
-		if (aCard.categories.length != 0) {
-			for (let j = 0; j < aCard.categories.length; j++) {
-				if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]]) {
-					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards.push(aCard);
-					cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId+"::"+aCard.categories[j]);
-				} else {
-					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]] = {modified: 0, cards: []};
-					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards.push(aCard);
-					cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId+"::"+aCard.categories[j]);
-				}
-			}
-		} else {
-			var uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
-			if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards]) {
-				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards.push(aCard);
-				cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId+"::"+uncategorizedCards);
-			} else {
-				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards] = {modified: 0, cards: []};
-				cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards.push(aCard);
-				cardbookRepository.addCardToDisplayModified(aCard, aDirPrefId+"::"+uncategorizedCards);
-			}
-		}
-		var myPrefName = cardbookUtils.getPrefNameFromPrefId(aDirPrefId);
-		wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " added to display");
-
-		if (cardbookRepository.cardbookSearchMode === "SEARCH") {
-			if (cardbookRepository.getLongSearchString(aCard).indexOf(cardbookRepository.cardbookSearchValue) >= 0) {
-				cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards.push(aCard);
-				cardbookRepository.addCardToDisplayModified(aCard, cardbookRepository.cardbookSearchValue);
-			}
-			wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " added to display search");
-		}
-	},
-	
-	removeCardFromDisplay: function(aCard, aDirPrefId) {
-		if (cardbookRepository.cardbookDisplayCards[aDirPrefId]) {
-			function searchCard(element) {
-				return (element.dirPrefId+"::"+element.uid != aCard.dirPrefId+"::"+aCard.uid);
-			}
-			cardbookRepository.cardbookDisplayCards[aDirPrefId].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.filter(searchCard);
-			cardbookRepository.removeCardFromDisplayModified(aCard, aDirPrefId);
-			if (aCard.categories.length != 0) {
-				for (let j = 0; j < aCard.categories.length; j++) {
-					if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]]) {
-						function searchCard(element) {
-							return (element.dirPrefId+"::"+element.uid != aCard.dirPrefId+"::"+aCard.uid);
-						}
-						cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards.filter(searchCard);
-						if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]].cards.length == 0) {
-							delete cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+aCard.categories[j]];
-						} else {
-							cardbookRepository.removeCardFromDisplayModified(aCard, aDirPrefId+"::"+aCard.categories[j]);
-						}
-					}
-				}
-			} else {
-				var uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
-				if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards]) {
-					function searchCard(element) {
-						return (element.dirPrefId+"::"+element.uid != aCard.dirPrefId+"::"+aCard.uid);
-					}
-					cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId+"::"+uncategorizedCards].cards.filter(searchCard);
-					cardbookRepository.removeCardFromDisplayModified(aCard, aDirPrefId+"::"+uncategorizedCards);
-				}
-			}
-			var myPrefName = cardbookUtils.getPrefNameFromPrefId(aDirPrefId);
-			wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " deleted from display");
-		}
-		if (cardbookRepository.cardbookSearchMode === "SEARCH") {
-			function searchCard(element) {
-				return (element.dirPrefId+"::"+element.uid != aDirPrefId+"::"+aCard.uid);
-			}
-			cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards = cardbookRepository.cardbookDisplayCards[cardbookRepository.cardbookSearchValue].cards.filter(searchCard);
-			cardbookRepository.removeCardFromDisplayModified(aCard, cardbookRepository.cardbookSearchValue);
-			var myPrefName = cardbookUtils.getPrefNameFromPrefId(aDirPrefId);
-			wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " deleted from display search");
-		}
-	},
-	
 	addCardToDisplayModified: function(aCard, aAccountId) {
 		if (aCard.updated || aCard.created) {
 			cardbookRepository.cardbookDisplayCards[aAccountId].modified = cardbookRepository.cardbookDisplayCards[aAccountId].modified + 1;
@@ -1122,7 +1175,7 @@ var cardbookRepository = {
 
 	removeCardFromDisplayModified: function(aCard, aAccountId) {
 		if (aCard.updated || aCard.created) {
-			cardbookRepository.cardbookDisplayCards[aAccountId].modified = cardbookRepository.cardbookDisplayCards[aAccountId].modified -1 ;
+			cardbookRepository.cardbookDisplayCards[aAccountId].modified = cardbookRepository.cardbookDisplayCards[aAccountId].modified - 1 ;
 		}
 	},
 
@@ -1691,7 +1744,7 @@ var cardbookRepository = {
 		for (var i = 0; i < listOfFilesToRewrite.length; i++) {
 			if (cardbookPreferences.getType(listOfFilesToRewrite[i]) === "FILE" && !cardbookPreferences.getReadOnly(listOfFilesToRewrite[i])) {
 				let myArray = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[listOfFilesToRewrite[i]].cards));
-				myArray = cardbookUtils.sortCardsTreeArrayByString(myArray, "uid", 1);
+				cardbookUtils.sortCardsTreeArrayByString(myArray, "uid", 1);
 				cardbookSynchronization.writeCardsToFile(cardbookPreferences.getUrl(listOfFilesToRewrite[i]), myArray, true);
 			}
 		}

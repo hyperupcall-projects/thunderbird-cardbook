@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Exportă agenda într-un director">
 <!ENTITY importCardFromFileLabel "Importă contacte dintr-un fișier">
 <!ENTITY importCardFromDirLabel "Importă contacte dintr-un director">
-<!ENTITY editCatFromAccountsOrCatsLabel "Editare categorie">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Convertește categoria în listă">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Elimină categoria">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Găsește contacte duplicat în agenda curentă">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Generează nume afișate">
 <!ENTITY mergeCardsFromCardsLabel "Îmbină contactele">

@@ -97,6 +97,9 @@ if ("undefined" == typeof(cardBookWindowObserver)) {
 				case "cardbook.outgoingEmailCollected":
 				case "cardbook.redoActionDone":
 				case "cardbook.undoActionDone":
+				case "cardbook.nodeConvertedToList":
+				case "cardbook.nodeDeleted":
+				case "cardbook.nodeRenamed":
 					wdw_cardbook.refreshWindow(aData);
 					break;
 			}

@@ -157,7 +157,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 					}
 					if (myTmpResult.length > 1) {
 						// necessary to sort for the excluded duplicates
-						myTmpResult = cardbookUtils.sortCardsTreeArrayByString(myTmpResult, "uid", 1);
+						cardbookUtils.sortCardsTreeArrayByString(myTmpResult, "uid", 1);
 						wdw_findDuplicates.gResults.push(myTmpResult);
 						myTmpResultDirPrefId = myTmpResultDirPrefId.concat(myTmpResult);
 					}

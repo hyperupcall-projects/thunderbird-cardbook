@@ -259,8 +259,7 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 				for (j in cardbookRepository.cardbookCards) {
 					let myCard = cardbookRepository.cardbookCards[j];
 					if (cardbookComplexSearch.isMyCardFound(myCard, aComplexSearchDirPrefId)) {
-						cardbookRepository.addCardToCategories(myCard, aComplexSearchDirPrefId);
-						cardbookRepository.addCardToDisplay(myCard, aComplexSearchDirPrefId);
+						cardbookRepository.addCardToDisplayAndCat(myCard, aComplexSearchDirPrefId);
 					}
 				}
 			}

@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Izvozi v mapo">
 <!ENTITY importCardFromFileLabel "Uvozi stike iz datoteke">
 <!ENTITY importCardFromDirLabel "Uvozi stike iz mape">
-<!ENTITY editCatFromAccountsOrCatsLabel "Uredi kategorijo">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Pretvori kategorijo v seznam">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Odstrani kategorijo">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Poišči podvojene stike v trenutnem imeniku">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Ustvari prikazana imena">
 <!ENTITY mergeCardsFromCardsLabel "Združi stike">

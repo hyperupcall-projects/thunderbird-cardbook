@@ -290,7 +290,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				}
 			}
 			cardbookTypes.allIMPPs = JSON.parse(JSON.stringify(myPrefResults));
-			cardbookTypes.allIMPPs = cardbookUtils.sortMultipleArrayByString(cardbookTypes.allIMPPs,1,1);
+			cardbookUtils.sortMultipleArrayByString(cardbookTypes.allIMPPs,1,1);
 		},
 
 		getTypeForLine: function (aType, aIndex) {
@@ -559,7 +559,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 						if (myValue != "") {
 							currentRow = cardbookElementTools.addGridRow(aOrigBox, 'orgRow_' + i, {align: 'center'});
 							cardbookElementTools.addLabel(currentRow, 'orgLabel_' + i, myOrgStructure[i], 'orgTextBox_' + i, {class: 'header'});
-							cardbookElementTools.addTextbox(currentRow, 'orgTextBox_' + i, myValue, {flex: '1', readonly: 'true', fieldName: 'org.' + i, fieldLabel: myOrgStructure[i]});
+							cardbookElementTools.addTextbox(currentRow, 'orgTextBox_' + i, myValue, {flex: '1', readonly: 'true', fieldName: 'org.' + i, fieldLabel: myOrgStructure[i], allValue: myOrgValue.join("::")});
 						}
 					} else {
 						currentRow = cardbookElementTools.addGridRow(aOrigBox, 'orgRow_' + i, {align: 'center'});

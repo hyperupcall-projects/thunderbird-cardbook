@@ -131,9 +131,6 @@
 <!ENTITY exportCardToDirLabel "Exporter vers un répertoire">
 <!ENTITY importCardFromFileLabel "Importer des contacts depuis un fichier">
 <!ENTITY importCardFromDirLabel "Importer des contacts depuis un répertoire">
-<!ENTITY editCatFromAccountsOrCatsLabel "Modifier la catégorie">
-<!ENTITY convertCatFromAccountsOrCatsLabel "Convertir la catégorie en liste">
-<!ENTITY removeCatFromAccountsOrCatsLabel "Supprimer la catégorie">
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "Recherche des contacts dupliqués dans le carnet d'adresses courant">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Générer les noms affichés">
 <!ENTITY mergeCardsFromCardsLabel "Fusionner les contacts">

@@ -212,7 +212,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 				itemList[newIndex].setAttribute("checked", true);
 			} else {
 				items.push(itemValue);
-				items = cardbookUtils.sortArrayByString(items,1);
+				cardbookUtils.sortArrayByString(items,1);
 				newIndex = items.indexOf(itemValue);
 				
 				let item = document.createElement("menuitem");
@@ -1841,13 +1841,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			if (aAccountId == "" || myTree.view.rowCount <= 0) {
 				return;
 			}
-			var foundIndex = 0;
-			for (var i = 0; i < myTree.view.rowCount; i++) {
-				if (myTree.view.getCellText(i, {id: "accountId"}) == aAccountId) {
-					foundIndex = i;
-					break;
-				}
-			}
+			var foundIndex = Array.from(cardbookDirTree.visibleData.map(item => item[cardbookDirTree.COL_ID])).indexOf(aAccountId) || 0;
 			myTree.view.selection.select(foundIndex);
 			if (foundIndex < aFirstVisibleRow || foundIndex > aLastVisibleRow) {
 				myTree.boxObject.scrollToRow(foundIndex);
@@ -1919,9 +1913,9 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		getAccountId: function(aPrefId) {
-			var mySepPosition = aPrefId.indexOf("::",0);
-			if (mySepPosition != -1) {
-				return aPrefId.substr(0,mySepPosition);
+			var result = Array.from(cardbookDirTree.visibleData.filter(item => item[cardbookDirTree.COL_ID] === aPrefId)).map(item => item[cardbookDirTree.COL_ROOT]);
+			if (result) {
+				return result[0];
 			} else {
 				return aPrefId;
 			}
@@ -2978,7 +2972,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 						item.setAttribute("id", category);
 						item.setAttribute("type", "checkbox");
 						item.setAttribute("class", "menuitem-iconic cardbookCategoryMenuClass");
-						if (category in cardbookRepository.cardbookCategoryColors && useColor != "nothing") {
+						if (category in cardbookRepository.cardbookNodeColors && useColor != "nothing") {
 							item.setAttribute("colorType", 'category_' + cardbookUtils.formatCategoryForCss(category));
 						}
 						item.addEventListener("command", function(aEvent) {
@@ -3306,7 +3300,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 					columnStates.push([colChild.id + ":" + colChild.getAttribute("width"), colChild.getAttribute("ordinal")]);
 				}
 			}
-			columnStates = cardbookUtils.sortArrayByNumber(columnStates,1,1);
+			cardbookUtils.sortArrayByNumber(columnStates,1,1);
 			var result = [];
 			for (let i = 0; i < columnStates.length; i++) {
 				result.push(columnStates[i][0]);
@@ -3320,7 +3314,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			}
 			var myTree = document.getElementById('accountsOrCatsTree');
 			if (myTree.currentIndex != -1) {
-				var myAccountId = cardbookUtils.getAccountId(myTree.view.getCellText(myTree.currentIndex, {id: "accountId"}));
+				var myAccountId = myTree.view.getCellText(myTree.currentIndex, {id: "accountRoot"});
 				cardbookPreferences.setDisplayedColumns(myAccountId, cardbookUtils.getColumnsState());
 			}
 		},

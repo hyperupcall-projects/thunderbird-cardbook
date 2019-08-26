@@ -3,6 +3,9 @@
 <!ENTITY colorLabel "Szín:">
 <!ENTITY nameLabel "Név:">
 <!ENTITY nameAccesskey "N">
+<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY categoriesNodeLabel "Kategória">
+<!ENTITY orgNodeLabel "Szervezet">
 <!ENTITY typeLabel "Mappaformátum:">
 <!ENTITY urlLabel "Webcím:">
 <!ENTITY usernameLabel "Felhasználónév:">
