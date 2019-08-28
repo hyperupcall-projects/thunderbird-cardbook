@@ -1913,7 +1913,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		getAccountId: function(aPrefId) {
-			var result = Array.from(cardbookDirTree.visibleData.filter(item => item[cardbookDirTree.COL_ID] === aPrefId)).map(item => item[cardbookDirTree.COL_ROOT]);
+			var result = aPrefId.split("::");
 			if (result) {
 				return result[0];
 			} else {
