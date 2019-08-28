@@ -3,7 +3,7 @@
 <!ENTITY colorLabel "Kleur:">
 <!ENTITY nameLabel "Naam:">
 <!ENTITY nameAccesskey "N">
-<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY nodesLabel "Knooppunten:">
 <!ENTITY categoriesNodeLabel "Categorieën">
 <!ENTITY orgNodeLabel "Organisatie">
 <!ENTITY typeLabel "Type:">

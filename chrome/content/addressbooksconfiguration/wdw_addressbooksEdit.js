@@ -18,14 +18,12 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			} else {
 				Services.tm.currentThread.dispatch({ run: function() {
 					for (let card of cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards) {
-						Services.console.logStringMessage("test card.fn : " + card.fn.toSource());
 						cardbookRepository.addCardToOrg(card, window.arguments[0].dirPrefId);
-						Services.console.logStringMessage("test cardbookRepository.cardbookAccountsNodes[window.arguments[0].dirPrefId] : " + cardbookRepository.cardbookAccountsNodes[window.arguments[0].dirPrefId].toSource());
 					}
 				}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 			}
 		},
-		
+
 		convertVCards: function () {
 			Services.tm.currentThread.dispatch({ run: function() {
 				let myTopic = "cardsConverted";
@@ -51,7 +49,6 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 				cardbookUtils.formatStringForOutput(myTopic, [myTargetName, myTargetVersion, counter]);
 				cardbookActions.endAction(myActionId);
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
-			
 		},
 		
 		loadFnFormula: function () {
@@ -201,7 +198,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 				cardbookPreferences.setNode(window.arguments[0].dirPrefId, document.getElementById("nodeRadiogroup").value);
 				wdw_addressbooksEdit.convertNodes();
 			}
-			
+
 			window.arguments[0].serverCallback("SAVE", myDirPrefId, document.getElementById('nameTextBox').value,
 												document.getElementById('readonlyCheckBox').checked);
 			close();

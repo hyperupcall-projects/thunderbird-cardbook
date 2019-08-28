@@ -99,7 +99,6 @@
 				<hbox id="rightPaneDownHbox" context="" persist="width height collapsed" class="cardbookBackgroundColorClass">
 					<vbox flex="1">
 						<tabbox id="cardbookTabbox" flex="1">
-							
 							<tabs>
 								<tab id="generalTab" label="&generalTabLabel;"/>
 								<tab id="mailPopularityTab" label="&mailPopularityTabLabel;"/>

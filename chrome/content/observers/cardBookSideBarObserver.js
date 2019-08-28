@@ -75,7 +75,7 @@ if ("undefined" == typeof(cardBookSideBarObserver)) {
 				case "cardbook.emailDeletedByFilter":
 				case "cardbook.linePasted":
 				case "cardbook.listConvertedToCategory":
-				case "cardbook.nodeConvertedToList":
+				case "cardbook.listCreatedFromNode":
 				case "cardbook.nodeDeleted":
 				case "cardbook.nodeRenamed":
 				case "cardbook.outgoingEmailCollected":

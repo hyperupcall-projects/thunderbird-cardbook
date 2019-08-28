@@ -2086,7 +2086,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var myNodeId = myTree.view.getCellText(myTree.currentIndex, {id: "accountId"});
 				var myNodeName = myTree.view.getCellText(myTree.currentIndex, {id: "accountName"});
 				var myNodeType = myTree.view.getCellText(myTree.currentIndex, {id: "accountType"});
-				var myNodeLevel = myTree.view.getCellText(myTree.currentIndex, {id: "accountLevel"});
 				if (document.commandDispatcher.focusedElement.getAttribute('id') == "cardsTree") {
 					if (cardbookPreferences.getEnabled(myDirPrefId)) {
 						if (!cardbookPreferences.getReadOnly(myDirPrefId)) {
@@ -2097,7 +2096,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					if (myTree.view.isContainer(myTree.currentIndex)) {
 						wdw_cardbook.removeAddressbook();
 					} else {
-						wdw_cardbook.removeNode(myDirPrefId, myNodeId, myNodeName, myNodeType, myNodeLevel, true);
+						wdw_cardbook.removeNode(myDirPrefId, myNodeId, myNodeName, myNodeType, true);
 					}
 				}
 			}
@@ -2332,7 +2331,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var myWindow = window.openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xul", "", cardbookRepository.colorPickableModalDialogParams, myArgs);
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardbook.renameCategory error : " + e, "Error");
+				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardbook.renameNode error : " + e, "Error");
 			}
 		},
 
@@ -2393,7 +2392,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					if (aAction == "REMOVE") {
 						wdw_cardbook.removeNode(myDirPrefId, myNodeId, myNodeName, myNodeType, true);
 					} else if (aAction == "CONVERT") {
-						wdw_cardbook.convertNodeToList(myDirPrefId, myNodeId, myNodeName, myNodeType);
+						if (myNodeType == "org") {
+							wdw_cardbook.createListFromNode(myDirPrefId, myNodeId, myNodeName, myNodeType);
+						} else {
+							wdw_cardbook.convertNodeToList(myDirPrefId, myNodeId, myNodeName, myNodeType);
+						}
 					} else if (aAction == "EDIT") {
 						wdw_cardbook.renameNode(myDirPrefId, myNodeId, myNodeName, myNodeType, true);
 					}
@@ -2404,6 +2407,73 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 		},
 
+		createListFromNode: function (aDirPrefId, aNodeId, aNodeName, aNodeType, aNodeSelect) {
+			try {
+				if ((aNodeId == aDirPrefId + "::" + cardbookRepository.cardbookUncategorizedCards) ||
+					cardbookPreferences.getReadOnly(aDirPrefId)) {
+					return;
+				}
+				var myDirPrefIds = {};
+				var listOfEmails = [];
+				var myTopic = "listCreatedFromNode";
+				var myActionId = cardbookActions.startAction(myTopic, [aNodeName]);
+				// first pass only the lists
+				for (var card of cardbookRepository.cardbookDisplayCards[aNodeId].cards) {
+					if (card.isAList) {
+						if (!myDirPrefIds[aDirPrefId]) {
+							var myNewList = new cardbookCardParser();
+							myNewList.dirPrefId = aDirPrefId;
+							cardbookUtils.setCardUUID(myNewList);
+							myNewList.version = cardbookPreferences.getVCardVersion(aDirPrefId);
+							myNewList.fn = aNodeName;
+							cardbookRepository.addOrgToCard(myNewList, aNodeId);
+							myDirPrefIds[aDirPrefId] = {};
+							myDirPrefIds[aDirPrefId].list = myNewList;
+							myDirPrefIds[aDirPrefId].members = [];
+						}
+						myDirPrefIds[aDirPrefId].members.push("urn:uuid:" + card.uid);
+						listOfEmails =  listOfEmails.concat(Array.from(cardbookUtils.getEmailsFromList(card), child => child[1].join(',')));
+					}
+				}
+
+				// second pass only the contacts
+				for (var card of cardbookRepository.cardbookDisplayCards[aNodeId].cards) {
+					if (!card.isAList) {
+						var toAdd = false;
+						for (var email of card.emails) {
+							if (!listOfEmails.includes(email)) {
+								toAdd = true;
+							}
+						}
+						if (!toAdd) {
+							continue;
+						}
+						if (!myDirPrefIds[aDirPrefId]) {
+							var myNewList = new cardbookCardParser();
+							myNewList.dirPrefId = aDirPrefId;
+							cardbookUtils.setCardUUID(myNewList);
+							myNewList.version = cardbookPreferences.getVCardVersion(aDirPrefId);
+							myNewList.fn = aNodeName;
+							cardbookRepository.addOrgToCard(myNewList, aNodeId);
+							myDirPrefIds[aDirPrefId] = {};
+							myDirPrefIds[aDirPrefId].list = myNewList;
+							myDirPrefIds[aDirPrefId].members = [];
+						}
+						myDirPrefIds[aDirPrefId].members.push("urn:uuid:" + card.uid);
+					}
+				}
+
+				for (var i in myDirPrefIds) {
+					cardbookUtils.parseLists(myDirPrefIds[i].list, myDirPrefIds[i].members, "group");
+					cardbookRepository.saveCard({}, myDirPrefIds[i].list, myActionId, true);
+				}
+				cardbookActions.endAction(myActionId);
+			}
+			catch (e) {
+				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardbook.createListFromNode error : " + e, "Error");
+			}
+		},
+
 		convertNodeToList: function (aDirPrefId, aNodeId, aNodeName, aNodeType, aNodeSelect) {
 			try {
 				if ((aNodeId == aDirPrefId + "::" + cardbookRepository.cardbookUncategorizedCards) ||
@@ -2411,8 +2481,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					return;
 				}
 				var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aNodeId].cards));
-				var myDirPrefIds = {}
-				var myTopic = aNodeType != "categories" ? "nodeConvertedToList" : "categoryConvertedToList";
+				var myDirPrefIds = {};
+				var myTopic = aNodeType != "categories" ? "listCreatedFromNode" : "categoryConvertedToList";
 				var myActionId = cardbookActions.startAction(myTopic, [aNodeName]);
 				for (var i = 0; i < myCards.length; i++) {
 					var myCard = myCards[i];
@@ -2437,8 +2507,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					cardbookUtils.cloneCard(myCard, myOutCard);
 					if (aNodeType == "categories") {
 						cardbookRepository.removeCategoryFromCard(myOutCard, aNodeName);
-					} else if (aNodeType == "org") {
-						cardbookRepository.removeOrgFromCard(myOutCard, aNodeId);
 					}
 					cardbookRepository.saveCard(myCard, myOutCard, myActionId, true);
 				}
@@ -2449,7 +2517,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardbook.convertCategoryToList error : " + e, "Error");
+				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardbook.convertNodeToList error : " + e, "Error");
 			}
 		},
 

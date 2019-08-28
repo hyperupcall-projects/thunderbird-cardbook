@@ -20,7 +20,7 @@ if ("undefined" == typeof(cardbookListConversion)) {
 		_verifyRecursivity: function (aList) {
 			for (var i = 0; i < this.recursiveList.length; i++) {
 				if (this.recursiveList[i] == aList) {
-					cardbookUtils.formatStringForOutput("errorInfiniteLoopRecursion", [this.recursiveList.toSource()], "Error");
+					cardbookUtils.formatStringForOutput("errorInfiniteLoopRecursion", [this.recursiveList.toSource()], "Warning");
 					return false;
 				}
 			}

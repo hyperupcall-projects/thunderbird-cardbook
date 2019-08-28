@@ -2438,18 +2438,17 @@ if ("undefined" == typeof(cardbookUtils)) {
 			
 			function _verifyRecursivity(aList1) {
 				for (var i = 0; i < recursiveList.length; i++) {
-					if (recursiveList[i] == aList1) {
-						cardbookUtils.formatStringForOutput("errorInfiniteLoopRecursion", [recursiveList.toSource()], "Error");
+					if (recursiveList[i] == aList1.cbid) {
+						cardbookUtils.formatStringForOutput("errorInfiniteLoopRecursion", [recursiveList.toSource()], "Warning");
 						return false;
 					}
 				}
-				recursiveList.push(aList1);
+				recursiveList.push(aList1.cbid);
 				return true;
 			};
 					
-			function _getEmails(aCard, aPrefEmails) {
+			function _getEmails(aCard) {
 				if (aCard.isAList) {
-					var myList = aCard.fn;
 					if (_verifyRecursivity(aCard)) {
 						_convert(aCard);
 					}
@@ -2459,7 +2458,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 			};
 					
 			function _convert(aList) {
-				recursiveList.push(aList.fn);
+				recursiveList.push(aList.cbid);
 				if (aList.version == "4.0") {
 					for (var k = 0; k < aList.member.length; k++) {
 						if (aList.member[k].startsWith("mailto:")) {

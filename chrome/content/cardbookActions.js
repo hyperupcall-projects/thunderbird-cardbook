@@ -168,7 +168,7 @@ if ("undefined" == typeof(cardbookActions)) {
 					case "categoryConvertedToList":
 					case "listConvertedToCategory":
 					case "nodeRenamed":
-					case "nodeConvertedToList":
+					case "listCreatedFromNode":
 						iconClass = "editItem";
 						break;
 					case "outgoingEmailCollected":
@@ -232,7 +232,7 @@ if ("undefined" == typeof(cardbookActions)) {
 					case "listConvertedToCategory":
 					case "nodeRenamed":
 					case "nodeDeleted":
-					case "nodeConvertedToList":
+					case "listCreatedFromNode":
 						cardbookRepository.currentAction[aActionId].message = cardbookRepository.strBundle.formatStringFromName(myActionCode + 'Undo', aArray, aArray.length);
 						break;
 					case "cardsDeleted":

@@ -94,7 +94,7 @@ var cardbookRepository = {
 									"addnew" : true } },
 
 	supportedVersion : ["3.0", "4.0"],
-	
+
 	logins: {},
 
 	preferEmailPref : true,
@@ -707,16 +707,18 @@ var cardbookRepository = {
 	},
 		
 	emptyAccountFromRepository: function(aAccountId) {
-		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
-			for (var i = 0; i < cardbookRepository.cardbookAccountsCategories[aAccountId].length; i++) {
-				var myAccountId = aAccountId+"::"+cardbookRepository.cardbookAccountsCategories[aAccountId][i];
-				function searchCard1(element) {
-					return (element[4] != myAccountId);
-				}
-				cardbookRepository.cardbookAccounts = cardbookRepository.cardbookAccounts.filter(searchCard1);
-				cardbookRepository.cardbookDisplayCards[myAccountId] = {modified: 0, cards: []};
+		for (var account in cardbookRepository.cardbookDisplayCards) {
+			if (account.startsWith(aAccountId+"::categories") || account.startsWith(aAccountId+"::org")) {
+				delete cardbookRepository.cardbookDisplayCards[account];
 			}
+		}
+		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
 			cardbookRepository.cardbookAccountsCategories[aAccountId] = [];
+		}
+		if (cardbookRepository.cardbookAccountsNodes[aAccountId]) {
+			cardbookRepository.cardbookAccountsNodes[aAccountId] = [];
+		}
+		if (cardbookRepository.cardbookDisplayCards[aAccountId]) {
 			cardbookRepository.cardbookDisplayCards[aAccountId] = {modified: 0, cards: []};
 		}
 		cardbookRepository.setEmptyContainer(aAccountId);
@@ -736,16 +738,18 @@ var cardbookRepository = {
 	},
 
 	emptyComplexSearchFromRepository: function(aAccountId) {
-		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
-			for (var i = 0; i < cardbookRepository.cardbookAccountsCategories[aAccountId].length; i++) {
-				var myAccountId = aAccountId+"::"+cardbookRepository.cardbookAccountsCategories[aAccountId][i];
-				function searchCard1(element) {
-					return (element[4] != myAccountId);
-				}
-				cardbookRepository.cardbookAccounts = cardbookRepository.cardbookAccounts.filter(searchCard1);
-				cardbookRepository.cardbookDisplayCards[myAccountId] = {modified: 0, cards: []};
+		for (var account in cardbookRepository.cardbookDisplayCards) {
+			if (account.startsWith(aAccountId+"::categories") || account.startsWith(aAccountId+"::org")) {
+				delete cardbookRepository.cardbookDisplayCards[account];
 			}
+		}
+		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
 			cardbookRepository.cardbookAccountsCategories[aAccountId] = [];
+		}
+		if (cardbookRepository.cardbookAccountsNodes[aAccountId]) {
+			cardbookRepository.cardbookAccountsNodes[aAccountId] = [];
+		}
+		if (cardbookRepository.cardbookDisplayCards[aAccountId]) {
 			cardbookRepository.cardbookDisplayCards[aAccountId] = {modified: 0, cards: []};
 		}
 		cardbookRepository.setEmptyContainer(aAccountId);

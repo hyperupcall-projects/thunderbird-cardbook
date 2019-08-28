@@ -63,7 +63,7 @@ if ("undefined" == typeof(cardBookObserver)) {
 				case "cardbook.emailCollectedByFilter":
 				case "cardbook.emailDeletedByFilter":
 				case "cardbook.listConvertedToCategory":
-				case "cardbook.nodeConvertedToList":
+				case "cardbook.listCreatedFromNode":
 				case "cardbook.nodeDeleted":
 				case "cardbook.nodeRenamed":
 				case "cardbook.outgoingEmailCollected":

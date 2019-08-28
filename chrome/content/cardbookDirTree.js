@@ -229,4 +229,3 @@ if ("undefined" == typeof(cardbookDirTreeUtils)) {
 		}
 	};
 };
-	

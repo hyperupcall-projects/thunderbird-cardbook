@@ -15,6 +15,7 @@
 	
 	<script src="chrome://cardbook/content/cardbookRichContext.js"/>
 	<script src="chrome://cardbook/content/cardbookNotifications.js"/>
+	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/wdw_cardbookRenameField.js"/>
 
