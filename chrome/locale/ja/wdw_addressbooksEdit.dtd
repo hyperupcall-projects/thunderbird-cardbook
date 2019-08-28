@@ -3,7 +3,7 @@
 <!ENTITY colorLabel "色：">
 <!ENTITY nameLabel "名：">
 <!ENTITY nameAccesskey "N">
-<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY nodesLabel "ノード:">
 <!ENTITY categoriesNodeLabel "カテゴリー">
 <!ENTITY orgNodeLabel "組織">
 <!ENTITY typeLabel "種類：">
