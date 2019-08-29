@@ -94,12 +94,11 @@
 		<vbox>
 			<label value="&searchContacts.label;"
 				accesskey="&searchContacts.accesskey;"
-				control="peopleSearchInput"/>
-			<textbox type="search"
-				id="peopleSearchInput"
+				control="cardbookpeopleSearchInput"/>
+			<textbox id="cardbookpeopleSearchInput"
 				class="searchBox"
 				flex="1"
-				oncommand="wdw_cardbookContactsSidebar.onSearchEntered();"/>
+				onchange="wdw_cardbookContactsSidebar.onSearchEntered();"/>
 		</vbox>
 		
 		<separator class="thin"/>

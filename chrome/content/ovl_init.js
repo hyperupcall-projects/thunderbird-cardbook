@@ -89,7 +89,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("periodicPopupIime", "08:00");
 			prefs.setBoolPref("showPopupEvenIfNoBirthday", true);
 			prefs.setBoolPref("syncWithLightningOnStartup", false);
-			prefs.setCharPref("numberOfDaysForWriting", "30");
+			prefs.setCharPref("numberOfDaysForWriting", "366");
 			// localized
 			prefs.setCharPref("eventEntryTitle", cardbookRepository.strBundle.GetStringFromName("eventEntryTitleMessage"));
 			prefs.setBoolPref("eventEntryTitleMigrated", false);

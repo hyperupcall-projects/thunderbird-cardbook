@@ -471,10 +471,10 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 					if (aInclRestrictionList && aInclRestrictionList[aDefaultPrefId]) {
 						if (aInclRestrictionList[aDefaultPrefId][myCategory]) {
-							sortedCategories.push([myCategory, aDefaultPrefId+"::"+myCategory]);
+							sortedCategories.push([myCategory, aDefaultPrefId+"::categories::"+myCategory]);
 						}
 					} else {
-						sortedCategories.push([myCategory, aDefaultPrefId+"::"+myCategory]);
+						sortedCategories.push([myCategory, aDefaultPrefId+"::categories::"+myCategory]);
 					}
 				}
 			}

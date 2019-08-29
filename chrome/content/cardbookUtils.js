@@ -1912,6 +1912,11 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return listOfUid;
 		},
 
+		getNodeName: function(aAccountId) {
+			var tmpArray = aAccountId.split("::");
+			return tmpArray[tmpArray.length - 1];
+		},
+
 		getAccountId: function(aPrefId) {
 			var result = aPrefId.split("::");
 			if (result) {
@@ -2528,32 +2533,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 			var result = {};
 			result.emptyResults = [];
 			result.notEmptyResults = [];
-			for (var i = 0; i < aListOfCards.length; i++) {
-				if (aListOfCards[i].isAList) {
-					var listOfEmail = [];
-					listOfEmail = cardbookUtils.getEmailsFromList(aListOfCards[i]);
-					for (var j = 0; j < listOfEmail.length; j++) {
-						if (listOfEmail[j][1].length == 0) {
-							result.emptyResults.push(listOfEmail[j][0]);
-						} else {
-							for (var k = 0; k < listOfEmail[j][1].length; k++) {
-								if (useOnlyEmail) {
-									result.notEmptyResults.push(listOfEmail[j][1][k]);
-								} else {
-									result.notEmptyResults.push(MailServices.headerParser.makeMimeAddress(listOfEmail[j][0], listOfEmail[j][1][k]));
-								}
-							}
-						}
-					}
+			for (let card of aListOfCards) {
+				if (card.isAList) {
+					result.notEmptyResults.push(MailServices.headerParser.makeMimeAddress(card.fn, card.fn));
 				} else {
-					if (aListOfCards[i].emails.length == 0) {
-						result.emptyResults.push(aListOfCards[i].fn);
+					if (card.emails.length == 0) {
+						result.emptyResults.push(card.fn);
 					} else {
-						for (var j = 0; j < aListOfCards[i].emails.length; j++) {
+						for (let email of card.emails) {
 							if (useOnlyEmail) {
-								result.notEmptyResults.push(aListOfCards[i].emails[j]);
+								result.notEmptyResults.push(email);
 							} else {
-								result.notEmptyResults.push(MailServices.headerParser.makeMimeAddress(aListOfCards[i].fn, aListOfCards[i].emails[j]));
+								result.notEmptyResults.push(MailServices.headerParser.makeMimeAddress(card.fn, email));
 							}
 						}
 					}

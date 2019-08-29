@@ -478,7 +478,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					try {
 						// for UT8 files
 						var utf8Converter = Components.classes["@mozilla.org/intl/utf8converterservice;1"].getService(Components.interfaces.nsIUTF8ConverterService);
-						var dataConverted = utf8Converter.convertStringToUTF8(data, "UTF-8", false);
+						var dataConverted = utf8Converter.convertURISpecToUTF8(data, "UTF-8");
 					} catch (e) {
 						// for non UTF8 files
 						var dataConverted = data;
@@ -496,7 +496,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 															 Components.interfaces.nsIContentPolicy.TYPE_OTHER);
 
 			readFile(myChannel, aCallback, aParams);
-      },
+		},
 
 		writeFileDataAsync: function (aFilePath, aData, aCallback, aParams) {
 			function writeFile(aFile, aData, aCallback, aParams) {

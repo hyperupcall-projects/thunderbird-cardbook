@@ -1282,9 +1282,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		emailCards: function (aListOfSelectedCard, aListOfSelectedMails, aMsgField) {
 			var useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
 			var result = {};
-			if (aListOfSelectedCard != null && aListOfSelectedCard !== undefined && aListOfSelectedCard != "") {
+			if (aListOfSelectedCard && aListOfSelectedCard.length != 0) {
 				result = cardbookUtils.getMimeEmailsFromCardsAndLists(aListOfSelectedCard, useOnlyEmail);
-			} else if (aListOfSelectedMails != null && aListOfSelectedMails !== undefined && aListOfSelectedMails != "") {
+			} else if (aListOfSelectedMails && aListOfSelectedMails.length != 0) {
 				result.emptyResults = [];
 				result.notEmptyResults = [];
 				if (useOnlyEmail) {
@@ -1294,8 +1294,21 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 			// possbility to send email to nobody for the write button
 			} else {
-				result.emptyResults = [];
-				result.notEmptyResults = [""];
+				var msgComposeType = Components.interfaces.nsIMsgCompType;
+				var msgComposFormat = Components.interfaces.nsIMsgCompFormat;
+				var msgComposeService = MailServices.compose;
+				var params = Components.classes["@mozilla.org/messengercompose/composeparams;1"].createInstance(Components.interfaces.nsIMsgComposeParams);
+				msgComposeService = msgComposeService.QueryInterface(Components.interfaces.nsIMsgComposeService);
+				if (params) {
+					params.type = msgComposeType.New;
+					params.format = msgComposFormat.Default;
+					var composeFields = Components.classes["@mozilla.org/messengercompose/composefields;1"].createInstance(Components.interfaces.nsIMsgCompFields);
+					if (composeFields) {
+						params.composeFields = composeFields;
+						msgComposeService.OpenComposeWindowWithParams(null, params);
+					}
+				}
+				return;
 			}
 
 			var warnCheck = true;
@@ -2059,11 +2072,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					if (myTree.view.isContainer(myTree.currentIndex)) {
 						wdw_cardbook.editAddressbook();
 					} else {
-						var myAccountId = myTree.view.getCellText(myTree.currentIndex, {id: "accountId"});
-						var mySepPosition = myAccountId.indexOf("::",0);
-						var myDirPrefId = myAccountId.substr(0, mySepPosition);
-						var myCategoryName = myAccountId.substr(mySepPosition+2, myAccountId.length);
-						wdw_cardbook.renameCategory(myDirPrefId, myCategoryName, true);
+						var myDirPrefId = myTree.view.getCellText(myTree.currentIndex, {id: "accountRoot"});
+						var myNodeName = myTree.view.getCellText(myTree.currentIndex, {id: "accountName"});
+						var myNodeId = myTree.view.getCellText(myTree.currentIndex, {id: "accountId"});
+						var myNodeType = myTree.view.getCellText(myTree.currentIndex, {id: "accountType"});
+						wdw_cardbook.renameNode(myDirPrefId, myNodeId, myNodeName, myNodeType, true);
 					}
 				}
 			}
