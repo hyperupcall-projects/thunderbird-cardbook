@@ -3,7 +3,7 @@
 <!ENTITY colorLabel "Colore:">
 <!ENTITY nameLabel "Nome:">
 <!ENTITY nameAccesskey "N">
-<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY nodesLabel "Nodi:">
 <!ENTITY categoriesNodeLabel "Categorie">
 <!ENTITY orgNodeLabel "Azienda/Organizzazione">
 <!ENTITY typeLabel "Tipo:">

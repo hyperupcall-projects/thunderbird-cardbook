@@ -2427,51 +2427,27 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					return;
 				}
 				var myDirPrefIds = {};
-				var listOfEmails = [];
+				var listOfUids = [];
 				var myTopic = "listCreatedFromNode";
 				var myActionId = cardbookActions.startAction(myTopic, [aNodeName]);
-				// first pass only the lists
-				for (var card of cardbookRepository.cardbookDisplayCards[aNodeId].cards) {
-					if (card.isAList) {
-						if (!myDirPrefIds[aDirPrefId]) {
-							var myNewList = new cardbookCardParser();
-							myNewList.dirPrefId = aDirPrefId;
-							cardbookUtils.setCardUUID(myNewList);
-							myNewList.version = cardbookPreferences.getVCardVersion(aDirPrefId);
-							myNewList.fn = aNodeName;
-							cardbookRepository.addOrgToCard(myNewList, aNodeId);
-							myDirPrefIds[aDirPrefId] = {};
-							myDirPrefIds[aDirPrefId].list = myNewList;
-							myDirPrefIds[aDirPrefId].members = [];
-						}
-						myDirPrefIds[aDirPrefId].members.push("urn:uuid:" + card.uid);
-						listOfEmails =  listOfEmails.concat(Array.from(cardbookUtils.getEmailsFromList(card), child => child[1].join(',')));
+				for (let card of cardbookRepository.cardbookDisplayCards[aNodeId].cards) {
+					if (!myDirPrefIds[aDirPrefId]) {
+						var myNewList = new cardbookCardParser();
+						myNewList.dirPrefId = aDirPrefId;
+						cardbookUtils.setCardUUID(myNewList);
+						myNewList.version = cardbookPreferences.getVCardVersion(aDirPrefId);
+						myNewList.fn = aNodeName;
+						cardbookRepository.addOrgToCard(myNewList, aNodeId);
+						myDirPrefIds[aDirPrefId] = {};
+						myDirPrefIds[aDirPrefId].list = myNewList;
+						myDirPrefIds[aDirPrefId].members = [];
 					}
-				}
-
-				// second pass only the contacts
-				for (var card of cardbookRepository.cardbookDisplayCards[aNodeId].cards) {
-					if (!card.isAList) {
-						var toAdd = false;
-						for (var email of card.emails) {
-							if (!listOfEmails.includes(email)) {
-								toAdd = true;
-							}
+					if (card.isAList) {
+						listOfUids = cardbookUtils.getUidsFromList(card);
+						for (let uid of listOfUids) {
+							myDirPrefIds[aDirPrefId].members.push("urn:uuid:" + uid);
 						}
-						if (!toAdd) {
-							continue;
-						}
-						if (!myDirPrefIds[aDirPrefId]) {
-							var myNewList = new cardbookCardParser();
-							myNewList.dirPrefId = aDirPrefId;
-							cardbookUtils.setCardUUID(myNewList);
-							myNewList.version = cardbookPreferences.getVCardVersion(aDirPrefId);
-							myNewList.fn = aNodeName;
-							cardbookRepository.addOrgToCard(myNewList, aNodeId);
-							myDirPrefIds[aDirPrefId] = {};
-							myDirPrefIds[aDirPrefId].list = myNewList;
-							myDirPrefIds[aDirPrefId].members = [];
-						}
+					} else {
 						myDirPrefIds[aDirPrefId].members.push("urn:uuid:" + card.uid);
 					}
 				}

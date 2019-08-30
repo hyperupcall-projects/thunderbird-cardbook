@@ -13,6 +13,10 @@
 
 XPCOMUtils.defineLazyModuleGetter(this, "LDAPAbCardFormatter", "resource://cardbook-modules/formatter.jsm");
 
+var loader = Services.scriptloader;
+loader.loadSubScript("chrome://cardbook/content/lists/cardbookListConversion.js", this);
+loader.loadSubScript("chrome://cardbook/content/cardbookMailPopularity.js", this);
+
 const ACR = Components.interfaces.nsIAutoCompleteResult;
 
 function cardbookAutocompleteResult(aSearchString) {
@@ -67,16 +71,15 @@ cardbookAutocompleteResult.prototype = {
 			cardbookMailPopularity.updateMailPopularity(this.getEmailToUse(aIndex));
 			// this function getFinalCompleteValueAt is called many times so to update only once we need this variable
 			this.listUpdated = true;
-			return this.getValueAt(aIndex);
+			var myEmail = this.getValueAt(aIndex);
+			var myConversion = new cardbookListConversion(myEmail, this.getIdentityAt(aIndex));
+			return cardbookRepository.arrayUnique(myConversion.emailResult).join(", ");
 		} else if (this.getTypeAt(aIndex) == "CB_CAT") {
 			var useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
-			var myCardList = [] ;
 			var myDirPrefId = this.getDirPrefIdAt(aIndex);
 			var myCategory = this.getValueAt(aIndex);
-			for (var card of cardbookRepository.cardbookDisplayCards[myDirPrefId+"::categories::"+myCategory].cards) {
-				myCardList.push(card);
-			}
-			var result = cardbookUtils.getMimeEmailsFromCardsAndLists(myCardList, useOnlyEmail).notEmptyResults;
+			var list = cardbookRepository.cardbookDisplayCards[myDirPrefId+"::categories::"+myCategory].cards;
+			var result = cardbookUtils.getMimeEmailsFromCardsAndLists(list, useOnlyEmail).notEmptyResults;
 			return cardbookRepository.arrayUnique(result).join(" , ");
 		} else {
 			return this.getValueAt(aIndex);
@@ -100,6 +103,10 @@ cardbookAutocompleteResult.prototype = {
 
 	getDirPrefIdAt: function getTypeAt(aIndex) {
 		return this._searchResults[aIndex].dirPrefId;
+	},
+
+	getIdentityAt: function getTypeAt(aIndex) {
+		return this._searchResults[aIndex].identity;
 	},
 
 	/* nsISupports */
@@ -140,6 +147,7 @@ cardbookAutocompleteSearch.prototype = {
 	searchListener: null,
 	searchResult: null,
 	searchTimeout: null,
+	identity: null,
 	
 	addResult: function addResult(aResult, aEmailValue, aComment, aPopularity, aType, aStyle, aLowerFn, aDirPrefId, aEmail) {
 		if (aEmailValue != null && aEmailValue !== undefined && aEmailValue != "") {
@@ -163,7 +171,8 @@ cardbookAutocompleteSearch.prototype = {
 											 fn: aLowerFn,
 											 dirPrefId: aDirPrefId,
 											 type: aType,
-											 email: aEmail
+											 email: aEmail,
+											 identity: this.identity 
 										 });
 			} else {
 				var done = 0;
@@ -343,7 +352,8 @@ cardbookAutocompleteSearch.prototype = {
 		}
 
 		var mySearchParamObj = JSON.parse(aSearchParam);
-		this.loadRestrictions(mySearchParamObj.idKey);
+		this.identity = mySearchParamObj.idKey;
+		this.loadRestrictions(this.identity);
 		
 		// add Cards
 		for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {

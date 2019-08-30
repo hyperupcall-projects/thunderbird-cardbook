@@ -2437,13 +2437,13 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return listOfEmail;
 		},
 
-		getEmailsFromList: function (aList) {
-			var emailResult = [];
+		getUidsFromList: function (aList) {
+			var uidResult = [];
 			var recursiveList = [];
 			
 			function _verifyRecursivity(aList1) {
-				for (var i = 0; i < recursiveList.length; i++) {
-					if (recursiveList[i] == aList1.cbid) {
+				for (let list of recursiveList) {
+					if (list == aList1.cbid) {
 						cardbookUtils.formatStringForOutput("errorInfiniteLoopRecursion", [recursiveList.toSource()], "Warning");
 						return false;
 					}
@@ -2458,19 +2458,18 @@ if ("undefined" == typeof(cardbookUtils)) {
 						_convert(aCard);
 					}
 				} else {
-					emailResult.push([aCard.fn, aCard.emails]);
+					uidResult.push(aCard.cbid);
 				}
 			};
 					
 			function _convert(aList) {
 				recursiveList.push(aList.cbid);
 				if (aList.version == "4.0") {
-					for (var k = 0; k < aList.member.length; k++) {
-						if (aList.member[k].startsWith("mailto:")) {
-							var email = aList.member[k].replace("mailto:", "");
-							emailResult.push(["", [email.toLowerCase()]]);
+					for (let member of aList.member) {
+						if (member.startsWith("mailto:")) {
+							continue;
 						} else {
-							var uid = aList.member[k].replace("urn:uuid:", "");
+							var uid = member.replace("urn:uuid:", "");
 							if (cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid]) {
 								var myTargetCard = cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid];
 								_getEmails(myTargetCard);
@@ -2479,15 +2478,14 @@ if ("undefined" == typeof(cardbookUtils)) {
 					}
 				} else if (aList.version == "3.0") {
 					var memberCustom = cardbookPreferences.getStringPref("extensions.cardbook.memberCustom");
-					for (var k = 0; k < aList.others.length; k++) {
-						var localDelim1 = aList.others[k].indexOf(":",0);
+					for (let other of aList.others) {
+						var localDelim1 = other.indexOf(":",0);
 						if (localDelim1 >= 0) {
-							var header = aList.others[k].substr(0,localDelim1);
-							var trailer = aList.others[k].substr(localDelim1+1,aList.others[k].length);
+							var header = other.substr(0,localDelim1);
+							var trailer = other.substr(localDelim1+1,other.length);
 							if (header == memberCustom) {
 								if (trailer.startsWith("mailto:")) {
-									var email = trailer.replace("mailto:", "");
-									emailResult.push(["", [email.toLowerCase()]]);
+									continue;
 								} else {
 									var uid = trailer.replace("urn:uuid:", "");
 									if (cardbookRepository.cardbookCards[aList.dirPrefId+"::"+uid]) {
@@ -2500,9 +2498,8 @@ if ("undefined" == typeof(cardbookUtils)) {
 					}
 				}
 			};
-			
 			_convert(aList);
-			return emailResult;
+			return uidResult;
 		},
 
 		getMimeEmailsFromCards: function (aListOfCards, aOnlyEmail) {

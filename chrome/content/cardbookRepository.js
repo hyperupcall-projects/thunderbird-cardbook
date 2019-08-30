@@ -648,7 +648,7 @@ var cardbookRepository = {
 
 		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
 			for (var i = 0; i < cardbookRepository.cardbookAccountsCategories[aAccountId].length; i++) {
-				var myAccountId = aAccountId+"::"+cardbookRepository.cardbookAccountsCategories[aAccountId][i];
+				var myAccountId = aAccountId+"::categories::"+cardbookRepository.cardbookAccountsCategories[aAccountId][i];
 				function searchCard1(element) {
 					return (element[4] != myAccountId);
 				}
@@ -687,7 +687,7 @@ var cardbookRepository = {
 
 		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
 			for (var i = 0; i < cardbookRepository.cardbookAccountsCategories[aAccountId].length; i++) {
-				var myAccountId = aAccountId+"::"+cardbookRepository.cardbookAccountsCategories[aAccountId][i];
+				var myAccountId = aAccountId+"::categories::"+cardbookRepository.cardbookAccountsCategories[aAccountId][i];
 				function searchCard1(element) {
 					return (element[4] != myAccountId);
 				}

@@ -11,6 +11,7 @@
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/collected/ovl_collected.js"/>
+	<script src="chrome://cardbook/content/lists/cardbookListConversion.js"/>
 	<script src="chrome://cardbook/content/lists/ovl_list.js"/>
 
 </overlay>

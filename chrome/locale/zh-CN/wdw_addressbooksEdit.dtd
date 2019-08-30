@@ -3,7 +3,7 @@
 <!ENTITY colorLabel "颜色:">
 <!ENTITY nameLabel "姓名:">
 <!ENTITY nameAccesskey "N">
-<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY nodesLabel "节点：">
 <!ENTITY categoriesNodeLabel "类别">
 <!ENTITY orgNodeLabel "组织">
 <!ENTITY typeLabel "类型:">
