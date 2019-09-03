@@ -80,7 +80,7 @@ The CardBook add-on is also available for:
 * [Thunderbird Daily](https://archive.mozilla.org/pub/thunderbird/nightly/latest-comm-central/)
 * [Thunderbird Beta](https://www.thunderbird.net/channel/)
 
-[Click here see the CardBook add-on xpi file for Thunderbird 68](https://gitlab.com/CardBook/CardBook/issues/574#note_173609032) and be one of the first to try the CardBook add-on for the next Extended Support Release (ESR) version of Thunderbird after 60, which is 68.
+[Click here see the CardBook add-on xpi file for Thunderbird ESR, Beta and Daily](https://gitlab.com/CardBook/CardBook/issues/574#note_173609032).
 By giving the CardBook add-on developers your feedback [here](https://gitlab.com/CardBook/CardBook/issues/574), you’ll help make the CardBook add-on better for you and your fellow users.
 Thanking you in advance.
 
