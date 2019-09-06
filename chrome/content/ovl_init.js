@@ -106,7 +106,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
 			prefs.setCharPref("categoryColors", "");
-			prefs.setCharPref("addonVersion", "37.6");
+			prefs.setCharPref("addonVersion", "37.7");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			prefs.setBoolPref("localDataEncryption", false);

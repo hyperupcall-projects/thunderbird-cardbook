@@ -37,8 +37,10 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 				document.getElementById('typeLabel').value = cardbookRepository.strBundle.GetStringFromName("wdw_cardbookRenameField" + window.arguments[0].context + "Label");
 			}
 
-			if ('color' in window.arguments[0]) {
-				if (window.arguments[0].color != null && window.arguments[0].color !== undefined && window.arguments[0].color != "") {
+			if (window.arguments[0].context == "EditNode") {
+				document.getElementById('colorRow').hidden = true;
+			} else if ('color' in window.arguments[0]) {
+				if (window.arguments[0].color) {
 					document.getElementById('useColorCheck').checked = window.arguments[0].color;
 					document.getElementById('colorInput').value = window.arguments[0].color;
 				}

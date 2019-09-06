@@ -2278,7 +2278,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myContext = "EditCat";
 				} else {
 					var myParentList = cardbookRepository.cardbookAccountsNodes[aDirPrefId].filter(child => cardbookRepository.getParentOrg(child.id) == cardbookRepository.getParentOrg(aNodeId));
-					var myValidationList = myParentList.map(child => child.data);
+					var myValidationList = myParentList.map(child => child.data).filter(child => child != aNodeName);
 					var myContext = "EditNode";
 				}
 				var onSaved = () => {
@@ -3414,12 +3414,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				// select cards back
 				if (listOfSelectedCard.length == 1) {
 					if (cardbookRepository.cardbookCards[listOfSelectedCard[0].cbid]) {
+						cardbookUtils.setSelectedCards(listOfSelectedCard, wdw_cardbook.currentFirstVisibleRow, wdw_cardbook.currentLastVisibleRow);
 						wdw_cardbook.displayCard(listOfSelectedCard[0]);
-					}
-				}
-				if (cardbookRepository.cardbookDisplayCards[wdw_cardbook.currentAccountId]) {
-					if (cardbookRepository.cardbookDisplayCards[wdw_cardbook.currentAccountId].cards.length == 1) {
-						wdw_cardbook.displayCard(cardbookRepository.cardbookDisplayCards[wdw_cardbook.currentAccountId].cards[0]);
 					}
 				}
 			}

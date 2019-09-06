@@ -1162,7 +1162,8 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
 						cardbookSynchronization.writeContentToFile(myFile.path, myAccount.searchDef, "UTF8");
 						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myFile.path, myAccount.username, myAccount.color,
-																	myAccount.enabled, true, myAccount.vcard, false, null, null, myAccount.DBcached, true, "60", true);
+																	myAccount.enabled, true, myAccount.vcard, false, myAccount.urnuuid,
+																	myAccount.DBcached, false, "0", true);
 						cardbookComplexSearch.loadComplexSearchAccount(myAccount.dirPrefId, true, "WINDOW");
 					} else  if (cardbookUtils.isMyAccountRemote(myAccount.type)) {
 						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myAccount.url, myAccount.username, myAccount.color,

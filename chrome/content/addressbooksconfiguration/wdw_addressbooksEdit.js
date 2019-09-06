@@ -135,7 +135,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 			document.getElementById("urnuuidCheckBox").setAttribute('checked', cardbookPreferences.getUrnuuid(window.arguments[0].dirPrefId));
 			document.getElementById("DBCachedCheckBox").setAttribute('checked', cardbookPreferences.getDBCached(window.arguments[0].dirPrefId));
 
-			if (cardbookUtils.isMyAccountRemote(document.getElementById("typeTextBox").value)) {
+			if (cardbookUtils.isMyAccountRemote(document.getElementById("typeTextBox").value) && cardbookPreferences.getDBCached(window.arguments[0].dirPrefId)) {
 				document.getElementById('syncTab').setAttribute("collapsed", false);
 				document.getElementById("autoSyncCheckBox").setAttribute('checked', cardbookPreferences.getAutoSyncEnabled(window.arguments[0].dirPrefId));
 				document.getElementById("autoSyncIntervalTextBox").value = cardbookPreferences.getAutoSyncInterval(window.arguments[0].dirPrefId);

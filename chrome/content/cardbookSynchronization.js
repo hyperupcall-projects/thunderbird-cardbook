@@ -2046,11 +2046,11 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 
 		removePeriodicSync: function(aDirPrefId, aDirPrefName) {
 			if (cardbookRepository.autoSyncId[aDirPrefId]) {
-				if (!(aDirPrefName != null && aDirPrefName !== undefined && aDirPrefName != "")) {
+				if (!aDirPrefName) {
 					aDirPrefName = cardbookPreferences.getName(aDirPrefId);
 				}
-				cardbookUtils.formatStringForOutput("periodicSyncDeleting", [aDirPrefName, cardbookRepository.autoSyncId[aDirPrefId]]);
-				clearInterval(cardbookRepository.autoSyncId[aDirPrefId]);
+				cardbookUtils.formatStringForOutput("periodicSyncDeleting", [aDirPrefName, aDirPrefId]);
+				cardbookRepository.autoSyncId[aDirPrefId].cancel();
 				delete cardbookRepository.autoSyncId[aDirPrefId];
 				delete cardbookRepository.autoSync[aDirPrefId];
 				delete cardbookRepository.autoSyncInterval[aDirPrefId];
@@ -2058,12 +2058,17 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 		
 		addPeriodicSync: function(aDirPrefId, aDirPrefName, aAutoSyncInterval) {
-			if (!(cardbookRepository.autoSyncId[aDirPrefId] != null && cardbookRepository.autoSyncId[aDirPrefId] !== undefined && cardbookRepository.autoSyncId[aDirPrefId] != "")) {
+			if (!cardbookRepository.autoSyncId[aDirPrefId]) {
 				var autoSyncIntervalMs = aAutoSyncInterval * 60 * 1000;
-				cardbookRepository.autoSyncId[aDirPrefId] = setInterval(cardbookSynchronization.runPeriodicSync, autoSyncIntervalMs, aDirPrefId, aDirPrefName);
+				cardbookRepository.autoSyncId[aDirPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
+				var lTimerPeriodicSync = cardbookRepository.autoSyncId[aDirPrefId];
+				lTimerPeriodicSync.initWithCallback({ notify: function(lTimerPeriodicSync) {
+						cardbookSynchronization.runPeriodicSync(aDirPrefId, aDirPrefName);
+					}
+					}, autoSyncIntervalMs, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
 				cardbookRepository.autoSync[aDirPrefId] = true;
 				cardbookRepository.autoSyncInterval[aDirPrefId] = aAutoSyncInterval;
-				cardbookUtils.formatStringForOutput("periodicSyncSetting", [aDirPrefName, autoSyncIntervalMs, cardbookRepository.autoSyncId[aDirPrefId]]);
+				cardbookUtils.formatStringForOutput("periodicSyncSetting", [aDirPrefName, autoSyncIntervalMs, aDirPrefId]);
 			}
 		},
 		
@@ -2661,9 +2666,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					var nodeArray = cardbookUtils.escapeStringSemiColon(aTarget).split("::");
 					myNodeType = nodeArray[1];
 					myNodeName = nodeArray[nodeArray.length-1];
-					nodeArray.shift();
-					nodeArray.shift();
-					var orgNode = cardbookUtils.unescapeStringSemiColon(nodeArray.join(";"));
 					if (myNodeType == "categories") {
 						if (myNodeName != cardbookRepository.cardbookUncategorizedCards) {
 							cardbookRepository.addCategoryToCard(aNewCard, myNodeName);
@@ -2671,7 +2673,13 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							aNewCard.categories = [];
 						}
 					} else if (myNodeType == "org") {
-						aNewCard.org = orgNode;
+						if (myNodeName != cardbookRepository.cardbookUncategorizedCards) {
+							nodeArray.shift();
+							nodeArray.shift();
+							aNewCard.org = cardbookUtils.unescapeStringSemiColon(nodeArray.join(";"));
+						} else {
+							aNewCard.org = "";
+						}
 					}
 				}
 

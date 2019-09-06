@@ -3135,6 +3135,9 @@ if ("undefined" == typeof(cardbookUtils)) {
 				if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].forget) {
 					continue;
 				}
+				if (aType == 'APPLE') {
+					cardbookRepository.cardbookServerValidation[aDirPrefId][url].version = [ "3.0" ];
+				}
 				if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName && cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName != null && 
 					cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName !== undefined && cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName != "") {
 					aTargetArray.push([aType, url, cardbookRepository.cardbookServerValidation[aDirPrefId].user, cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName,

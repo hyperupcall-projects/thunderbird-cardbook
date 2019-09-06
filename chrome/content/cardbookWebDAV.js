@@ -414,6 +414,11 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 	
 		sendHTTPRequest: function(method, body, headers, aCleanBody, aXhrOrig, aOverrideMime) {
 			try {
+				if (body) {
+					var textEncoder = new TextEncoder();
+					var encoded = textEncoder.encode(body);
+					headers["Content-Length"] = encoded.length;
+				}
 				var xhr = this.makeHTTPRequest(method, body, headers, aCleanBody, aXhrOrig);
 
 				var this_ = this;
@@ -441,7 +446,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 					xhr.overrideMimeType('text/plain; charset=x-user-defined');
 				}
 				if (body) {
-					xhr.send(body);
+					xhr.send(encoded);
 				} else {
 					xhr.send();
 				}
