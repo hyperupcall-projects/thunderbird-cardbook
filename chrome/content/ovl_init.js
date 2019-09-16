@@ -35,6 +35,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setBoolPref("advancedTabView", false);
 			
 			prefs.setCharPref("panesView", "modern");
+			prefs.setBoolPref("syncAfterChange", false);
 			prefs.setBoolPref("initialSync", true);
 			prefs.setCharPref("initialSyncDelay", "0");
 			prefs.setCharPref("solveConflicts", "User");

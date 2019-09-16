@@ -211,6 +211,8 @@
 
 <!ENTITY syncGroupboxLabel "Synkronisering">
 <!ENTITY syncWarn "Synkronisering sender dine ændringer til en fjern server, og sender serverens ændringer til dig.">
+<!ENTITY syncAfterChangeLabel "??Synchronize after changes??">
+<!ENTITY syncAfterChangeAccesskey "c">
 <!ENTITY initialSyncLabel "Kør synkronisering når Thunderbird starter">
 <!ENTITY initialSyncAccesskey "K">
 <!ENTITY initialSyncDelayLabel "Forsinkelse før første synkronisering (sekunder):">

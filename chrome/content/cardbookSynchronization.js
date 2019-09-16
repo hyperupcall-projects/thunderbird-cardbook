@@ -2077,9 +2077,13 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookSynchronization.syncAccount(aDirPrefId);
 		},
 
-		syncAccounts: function () {
-			var result = [];
-			result = cardbookPreferences.getAllPrefIds();
+		syncAccounts: function (aAccountList) {
+			if (aAccountList) {
+				var result = aAccountList;
+			} else {
+				var result = [];
+				result = cardbookPreferences.getAllPrefIds();
+			}
 			for (let i = 0; i < result.length; i++) {
 				cardbookSynchronization.syncAccount(result[i]);
 			}
