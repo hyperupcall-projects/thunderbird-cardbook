@@ -615,7 +615,7 @@
 
 	<prefpane id="syncTab" label="&syncTabLabel;" index="sync">
 		<preferences id="cardbookSyncPreferences">
-			<!-- <preference id="extensions.cardbook.syncAfterChange" name="extensions.cardbook.syncAfterChange" type="bool"/> -->
+			<preference id="extensions.cardbook.syncAfterChange" name="extensions.cardbook.syncAfterChange" type="bool"/>
 			<preference id="extensions.cardbook.initialSync" name="extensions.cardbook.initialSync" type="bool"/>
 			<preference id="extensions.cardbook.initialSyncDelay" name="extensions.cardbook.initialSyncDelay" type="string"/>
 			<preference id="extensions.cardbook.solveConflicts" name="extensions.cardbook.solveConflicts" type="string"/>
@@ -630,12 +630,12 @@
 			<caption label="&syncGroupboxLabel;"/>
 			<separator class="thin"/>
 			<description>&syncWarn;</description>
-			<!-- <separator class="thin"/> -->
-			<!-- <hbox align="center"> -->
-				<!-- <checkbox id="syncAfterChangeCheckBox" label="&syncAfterChangeLabel;" -->
-					<!-- accesskey="&syncAfterChangeAccesskey;" oncommand="wdw_cardbookConfiguration.showInitialSyncDelay();" -->
-					<!-- preference="extensions.cardbook.syncAfterChange"/> -->
-			<!-- </hbox> -->
+			<separator class="thin"/>
+			<hbox align="center">
+				<checkbox id="syncAfterChangeCheckBox" label="&syncAfterChangeLabel;"
+					accesskey="&syncAfterChangeAccesskey;" oncommand="wdw_cardbookConfiguration.showInitialSyncDelay();"
+					preference="extensions.cardbook.syncAfterChange"/>
+			</hbox>
 			<separator class="thin"/>
 			<hbox align="center">
 				<checkbox id="initialSyncCheckBox" label="&initialSyncLabel;"
