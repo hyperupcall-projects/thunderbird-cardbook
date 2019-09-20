@@ -2257,7 +2257,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
 		},
 
-		waitForDirFinished: function (aPrefId, aPrefName, aMode) {
+		waitForLoadFinished: function (aPrefId, aPrefName, aMode) {
 			cardbookRepository.lTimerDirAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lTimerDir = cardbookRepository.lTimerDirAll[aPrefId];
 			lTimerDir.initWithCallback({ notify: function(lTimerDir) {
@@ -2423,21 +2423,21 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookDBRequest[aDirPrefId]++;
 					cardbookIndexedDB.loadDB(aDirPrefId, myPrefName, aMode);
-					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
+					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode);
 				} else if (myPrefType === "FILE") {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookFileRequest[aDirPrefId]++;
 					var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myFile.initWithPath(myPrefUrl);
 					cardbookSynchronization.loadFile(myFile, aDirPrefId, aDirPrefId, aMode, "NOIMPORTFILE", "");
-					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
+					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode);
 				} else if (myPrefType === "DIRECTORY") {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookDirRequest[aDirPrefId]++;
 					var myDir = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myDir.initWithPath(myPrefUrl);
 					cardbookSynchronization.loadDir(myDir, aDirPrefId, aDirPrefId, aMode, "NOIMPORTDIR", "");
-					cardbookSynchronization.waitForDirFinished(aDirPrefId, myPrefName, aMode);
+					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode);
 				}
 			}
 		},

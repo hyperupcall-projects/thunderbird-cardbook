@@ -1181,7 +1181,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						cardbookRepository.cardbookDirRequest[myAccount.dirPrefId]++;
 						var myMode = "WINDOW";
 						wdw_migrate.importCards(myAccount.sourceDirPrefId, myAccount.dirPrefId, myAccount.name, myAccount.vcard, myMode);
-						cardbookSynchronization.waitForDirFinished(myAccount.dirPrefId, myAccount.name, myMode);
+						cardbookSynchronization.waitForLoadFinished(myAccount.dirPrefId, myAccount.name, myMode);
 						// if the first proposed import of standard address books is finished OK
 						// then set CardBook as exclusive
 						if (myAccount.firstAction) {
@@ -1206,7 +1206,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						}
 						var myMode = "WINDOW";
 						cardbookSynchronization.loadFile(myFile, myAccount.dirPrefId, myAccount.dirPrefId, myMode, "NOIMPORTFILE", "");
-						cardbookSynchronization.waitForDirFinished(myAccount.dirPrefId, myAccount.name, myMode);
+						cardbookSynchronization.waitForLoadFinished(myAccount.dirPrefId, myAccount.name, myMode);
 					} else if (myAccount.type === "DIRECTORY") {
 						var myDir = myAccount.file;
 						if (myAccount.actionType === "CREATEDIRECTORY") {
@@ -1246,7 +1246,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						cardbookRepository.cardbookDirRequest[myAccount.dirPrefId]++;
 						var myMode = "WINDOW";
 						cardbookSynchronization.loadDir(myDir, myAccount.dirPrefId, myAccount.dirPrefId, myMode, "NOIMPORTDIR", "");
-						cardbookSynchronization.waitForDirFinished(myAccount.dirPrefId, myAccount.name, myMode);
+						cardbookSynchronization.waitForLoadFinished(myAccount.dirPrefId, myAccount.name, myMode);
 					}
 					cardbookUtils.formatStringForOutput("addressbookCreated", [myAccount.name]);
 					cardbookActions.addActivity("addressbookCreated", [myAccount.name], "addItem");

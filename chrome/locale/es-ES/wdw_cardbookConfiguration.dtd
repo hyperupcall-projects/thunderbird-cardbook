@@ -211,7 +211,7 @@
 
 <!ENTITY syncGroupboxLabel "Sincronizaciones">
 <!ENTITY syncWarn "Sincronizar es el único método para guardar sus modificaciones en un servidor remoto.">
-<!ENTITY syncAfterChangeLabel "??Synchronize after changes??">
+<!ENTITY syncAfterChangeLabel "Sincronizar después de la edición">
 <!ENTITY syncAfterChangeAccesskey "c">
 <!ENTITY initialSyncLabel "Lanzar una sincronización al iniciar Thunderbird">
 <!ENTITY initialSyncAccesskey "L">

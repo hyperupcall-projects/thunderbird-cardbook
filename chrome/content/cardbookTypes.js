@@ -212,6 +212,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 
 		getIMPPLineForCode: function (aCode) {
 			var serviceLine = [];
+			var myPrefResults = [];
 			myPrefResults = cardbookPreferences.getAllIMPPs();
 			for (var i = 0; i < myPrefResults.length; i++) {
 				if (aCode.toLowerCase() == myPrefResults[i][0].toLowerCase()) {
@@ -224,6 +225,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 
 		getIMPPLineForProtocol: function (aProtocol) {
 			var serviceLine = [];
+			var myPrefResults = [];
 			myPrefResults = cardbookPreferences.getAllIMPPs();
 			for (var i = 0; i < myPrefResults.length; i++) {
 				if (aProtocol.toLowerCase() == myPrefResults[i][2].toLowerCase()) {

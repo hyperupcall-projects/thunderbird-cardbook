@@ -211,7 +211,7 @@
 
 <!ENTITY syncGroupboxLabel "Synchronisieren">
 <!ENTITY syncWarn "Änderungen können nur durch eine Synchronisation auf den Server übertragen werden.">
-<!ENTITY syncAfterChangeLabel "??Synchronize after changes??">
+<!ENTITY syncAfterChangeLabel "Synchronisieren nach Änderungen">
 <!ENTITY syncAfterChangeAccesskey "c">
 <!ENTITY initialSyncLabel "Initiale Synchronisation beim Start von Thunderbird">
 <!ENTITY initialSyncAccesskey "I">

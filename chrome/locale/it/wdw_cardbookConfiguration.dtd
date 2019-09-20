@@ -211,7 +211,7 @@
 
 <!ENTITY syncGroupboxLabel "Sincronizzazione">
 <!ENTITY syncWarn "La sincronizzazione invia le modifiche da Thunderbird a un server remoto e viceversa.">
-<!ENTITY syncAfterChangeLabel "??Synchronize after changes??">
+<!ENTITY syncAfterChangeLabel "Sincronizza dopo una modifica">
 <!ENTITY syncAfterChangeAccesskey "c">
 <!ENTITY initialSyncLabel "Effettua una sincronizzazione all'avvio di Thunderbird">
 <!ENTITY initialSyncAccesskey "R">
