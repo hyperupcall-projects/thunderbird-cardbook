@@ -98,7 +98,7 @@
 			<textbox id="cardbookpeopleSearchInput"
 				class="searchBox"
 				flex="1"
-				onchange="wdw_cardbookContactsSidebar.onSearchEntered();"/>
+				oncommand="wdw_cardbookContactsSidebar.onSearchEntered();"/>
 		</vbox>
 		
 		<separator class="thin"/>

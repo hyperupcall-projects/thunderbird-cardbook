@@ -827,6 +827,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 									vCardVersion = infos.vCardVersion[0];
 								}
 								wdw_addressbooksAdd.createBoxesForFinds("CARDDAV", aEmail, password, vCardVersion, url, aEmail);
+								wdw_addressbooksAdd.setFindLinesHeader();
 							}
 						} catch(e) {}
 					} else {
@@ -985,7 +986,11 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 					wdw_addressbooksAdd.sendRequestForFinds(email, domain);
 				}
 			}
-			
+			wdw_addressbooksAdd.setFindLinesHeader();
+			wdw_addressbooksAdd.checkFindLinesRequired();
+		},
+
+		setFindLinesHeader: function () {
 			if (document.getElementById('findRows').childNodes.length == 1) {
 				document.getElementById('findHeadersRow').setAttribute('hidden', 'true');
 				document.getElementById('findPageName1Description').removeAttribute('hidden');
@@ -1002,7 +1007,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('findPageName2Description').setAttribute('hidden', 'true');
 				document.getElementById('findPageName3Description').removeAttribute('hidden');
 			}
-			wdw_addressbooksAdd.checkFindLinesRequired();
 		},
 
 		findAdvance: function () {
