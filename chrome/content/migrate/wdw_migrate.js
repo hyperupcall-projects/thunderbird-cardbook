@@ -8,8 +8,14 @@ if ("undefined" == typeof(wdw_migrate)) {
 		Components.utils.import("resource://gre/modules/Services.jsm");
 	}
 
+	try {
+		// import categories
+		let loader = Components.classes["@mozilla.org/moz/jssubscript-loader;1"].getService(Components.interfaces.mozIJSSubScriptLoader);
+		loader.loadSubScript("chrome://sendtocategory/content/category_tools.js");
+	} catch (e) {}
+
 	var wdw_migrate = {
-		
+
 		allLists : {},
 
 		translateStandardCards: function (aDirPrefIdTarget, aDirPrefIdTargetName, aABCard, aVersion, aDateFormat, aMode) {
@@ -104,6 +110,19 @@ if ("undefined" == typeof(wdw_migrate)) {
 				wdw_migrate.getNotNullFn(myCard, aABCard);
 				
 				cardbookUtils.setCalculatedFields(myCard);
+				
+				// import categories
+				try {
+					let catsArray = [];
+					catsArray = jbCatMan.getCategoriesfromCard(aABCard);
+					let finalcatArray = [];
+					for (let cat of catsArray) {
+						finalcatArray = finalcatArray.concat(cat.split(" / "));
+					}
+					cardbookUtils.sortArrayByString(finalcatArray,1);
+					finalcatArray = cardbookRepository.arrayUnique(finalcatArray);
+					myCard.categories = JSON.parse(JSON.stringify(finalcatArray));
+				} catch (e) {}
 				
 				// for nested lists within the same address book, the standard address book creates
 				// one unusefull card for the nested lists
