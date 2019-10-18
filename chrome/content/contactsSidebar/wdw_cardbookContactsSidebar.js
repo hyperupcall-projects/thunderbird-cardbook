@@ -768,7 +768,7 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 		},
 
 		onSearchEntered: function () {
-			var myABValue = document.getElementById('CardBookABMenulist').selectedItem.value;
+			var myABValue = document.getElementById('CardBookABMenulist').value;
 			if (myABValue != "allAddressBooks") {
 				if (document.getElementById('CardBookABMenulist').selectedItem.getAttribute('ABtype') == "standard-abook") {
 					wdw_cardbookContactsSidebar.search();

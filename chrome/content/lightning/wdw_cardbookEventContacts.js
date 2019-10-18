@@ -178,8 +178,8 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 
 				var onModifyItem = function(item, calendar, originalItem, listener, extresponse=null) {
 					doTransaction('modify', item, calendar, originalItem, editListener, extresponse);
-					// as the editlistener does not work
-					wdw_cardbookEventContacts.loadEvents();
+					// as the editlistener does not work, bug seems solved
+					// wdw_cardbookEventContacts.loadEvents();
 				};
 
 				let item = myItem;
@@ -211,8 +211,8 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 					// Otherwise, this is an addition
 					doTransaction('add', item, calendar, null, createListener);
 				}
-				// as the createListener does not work
-				wdw_cardbookEventContacts.loadEvents();
+				// as the createListener does not work, bug seems solved
+				// wdw_cardbookEventContacts.loadEvents();
 			};
 		
 			event = cal.createEvent();

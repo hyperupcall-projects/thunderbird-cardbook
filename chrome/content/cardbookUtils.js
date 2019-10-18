@@ -1506,7 +1506,7 @@ if ("undefined" == typeof(cardbookUtils)) {
 						}
 						var found = false;
 						for (var i = 0; i < aCard[myField].length; i++) {
-							myTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
+							var myTypes = cardbookUtils.getOnlyTypesFromTypes(aCard[myField][i][1]);
 							if (myTypes.length == 0 && myType == "notype") {
 								aCard[myField][i][0][myPosition] = aValue;
 								found = true;

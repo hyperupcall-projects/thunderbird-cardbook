@@ -98,7 +98,8 @@
 			<textbox id="cardbookpeopleSearchInput"
 				class="searchBox"
 				flex="1"
-				oncommand="wdw_cardbookContactsSidebar.onSearchEntered();"/>
+				placeholder="&SearchNameOrEmail.label;"
+				oninput="wdw_cardbookContactsSidebar.onSearchEntered();"/>
 		</vbox>
 		
 		<separator class="thin"/>

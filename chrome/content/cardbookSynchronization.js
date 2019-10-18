@@ -1049,7 +1049,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				while (files.hasMoreElements()) {
 					var file = files.getNext().QueryInterface(Components.interfaces.nsIFile);
 					if (file.isFile()) {
-						listOfFileName.push(file.leafName);
+						if (cardbookUtils.getFileNameExtension(file.leafName) == "vcf") {
+							listOfFileName.push(file.leafName);
+						}
 					}
 				}
 			} catch(e) {}
@@ -1113,7 +1115,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		loadDir: function (aDir, aDirPrefId, aTarget, aMode, aImportMode, aActionId) {
 			var aListOfFileName = [];
 			aListOfFileName = cardbookSynchronization.getFilesFromDir(aDir.path);
-			cardbookRepository.cardbookServerSyncTotal[aDirPrefId] = aListOfFileName.length;
 			// load dir in background
 			Services.tm.currentThread.dispatch({ run: function() {
 				for (var i = 0; i < aListOfFileName.length; i++) {
@@ -1127,7 +1128,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookSynchronization.loadFile(myFile, aDirPrefId, aTarget, aMode, aImportMode, aActionId);
 						}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 					} else {
-						cardbookRepository.cardbookServerSyncDone[aDirPrefId]++;
+						cardbookRepository.cardbookFileResponse[aDirPrefId]++;
 					}
 				}
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
@@ -2469,11 +2470,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					var fileContentArray = cardbookUtils.cleanArrayWithoutTrim(aContent.split(re));
 
 					var fileContentArrayLength = fileContentArray.length
-					if (aParams.aImportMode.endsWith("FILE")) {
-						for (let i = 0; i < fileContentArrayLength; i++) {
-							if (fileContentArray[i].toUpperCase() == "BEGIN:VCARD") {
-								cardbookRepository.cardbookServerSyncTotal[aParams.aPrefId]++;
-							}
+					for (let i = 0; i < fileContentArrayLength; i++) {
+						if (fileContentArray[i].toUpperCase() == "BEGIN:VCARD") {
+							cardbookRepository.cardbookServerSyncTotal[aParams.aPrefId]++;
 						}
 					}
 					cardbookRepository.importConflictChoicePersist = false;
