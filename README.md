@@ -97,6 +97,7 @@ Note: This feature does not currently work with Thunderbird 68+. See [Bug 155245
 
 ### Compatible and complementary add-ons
 
+[CategoryManager](https://addons.thunderbird.net/addon/categorymanager/),
 [ExQuilla for Microsoft Exchange](https://addons.thunderbird.net/addon/exquilla-exchange-web-services/), 
 [Lightning](https://addons.thunderbird.net/addon/lightning/), 
 [Mail Merge](https://addons.thunderbird.net/addon/mail-merge/), 
