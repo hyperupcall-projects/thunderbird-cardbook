@@ -102,6 +102,7 @@ Note: This feature does not currently work with Thunderbird 68+. See [Bug 155245
 [Lightning](https://addons.thunderbird.net/addon/lightning/), 
 [Mail Merge](https://addons.thunderbird.net/addon/mail-merge/), 
 [Mail Redirect](https://addons.thunderbird.net/addon/mailredirect/), 
+[MRC Compose](https://addons.thunderbird.net/addon/mrc-compose/), 
 [Security Settings from Address Book 2.0](https://addons.thunderbird.net/addon/security-settings-from-addr/), 
 [TbSync (Provider for Exchange ActiveSync)](https://addons.thunderbird.net/addon/tbsync/), 
 and more
