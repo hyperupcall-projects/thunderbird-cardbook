@@ -1,10 +1,5 @@
 if ("undefined" == typeof(cardBookPrefObserverRepository)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 	var cardBookPrefObserverRepository = {
 		registerAll: function(aPrefObserver) {
@@ -22,13 +17,6 @@ if ("undefined" == typeof(cardBookPrefObserverRepository)) {
 };
 
 if ("undefined" == typeof(cardBookObserverRepository)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
-
 	var cardBookObserverRepository = {
 		registerAll: function(aObserver) {
 			Services.obs.addObserver(aObserver, "cardbook.addressbookCreated", false);

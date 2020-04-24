@@ -1,13 +1,27 @@
 if ("undefined" == typeof(wdw_cardbookConfigurationAddCustomField)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
+	var CardBookConfigAddCustomNotification = {};
+	XPCOMUtils.defineLazyGetter(CardBookConfigAddCustomNotification, "errorNotifications", () => {
+		return new MozElements.NotificationBox(element => {
+			element.setAttribute("flex", "1");
+			document.getElementById("errorNotificationsHbox").append(element);
+		});
+	});
 
 	var wdw_cardbookConfigurationAddCustomField = {
 		
+		customFieldCheck: function (aTextBox) {
+			var myValue = aTextBox.value.trim();
+			if (myValue == "") {
+				aTextBox.value = "X-";
+			} else {
+				aTextBox.value = myValue.toUpperCase();
+			}
+		},
+
 		validateCustomValues: function () {
 			var myValue = document.getElementById('customFieldCodeTextBox').value;
 			var myValidationList = JSON.parse(JSON.stringify(window.arguments[0].validationList));
@@ -16,22 +30,22 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddCustomField)) {
 			}
 			myValidationList = myValidationList.filter(filterOriginal);
 			if (myValidationList.length != window.arguments[0].validationList.length) {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorUNIQUE");
+				cardbookNotifications.setNotification(CardBookConfigAddCustomNotification.errorNotifications, "customFieldsErrorUNIQUE");
 				return false;
 			} else if (myValue.toUpperCase() !== myValue) {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorUPPERCASE", [myValue]);
+				cardbookNotifications.setNotification(CardBookConfigAddCustomNotification.errorNotifications, "customFieldsErrorUPPERCASE", [myValue]);
 				return false;
 			} else if (!(myValue.toUpperCase().startsWith("X-"))) {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorX", [myValue]);
+				cardbookNotifications.setNotification(CardBookConfigAddCustomNotification.errorNotifications, "customFieldsErrorX", [myValue]);
 				return false;
 			} else if (cardbookRepository.notAllowedCustoms.indexOf(myValue.toUpperCase()) != -1) {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorFIELD", [myValue]);
+				cardbookNotifications.setNotification(CardBookConfigAddCustomNotification.errorNotifications, "customFieldsErrorFIELD", [myValue]);
 				return false;
 			} else if (myValue.includes(":") || myValue.includes(",") || myValue.includes(";") || myValue.includes(".")) {
-				cardbookNotifications.setNotification("errorNotifications", "customFieldsErrorCHAR", [myValue]);
+				cardbookNotifications.setNotification(CardBookConfigAddCustomNotification.errorNotifications, "customFieldsErrorCHAR", [myValue]);
 				return false;
 			} else {
-				cardbookNotifications.setNotification("errorNotifications", "OK");
+				cardbookNotifications.setNotification(CardBookConfigAddCustomNotification.errorNotifications, "OK");
 				return true;
 			}
 		},
@@ -45,7 +59,7 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddCustomField)) {
 				return wdw_cardbookConfigurationAddCustomField.validateCustomValues();
 			} else {
 				btnSave.disabled = true;
-				cardbookNotifications.setNotification("errorNotifications", "OK");
+				cardbookNotifications.setNotification(CardBookConfigAddCustomNotification.errorNotifications, "OK");
 				return false;
 			}
 		},
@@ -54,7 +68,7 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddCustomField)) {
 			document.getElementById('customFieldCodeTextBox').value = window.arguments[0].code;
 			document.getElementById('customFieldLabelTextBox').value = window.arguments[0].label;
 			document.getElementById('customFieldCodeTextBox').focus();
-			wdw_cardbookConfiguration.customFieldCheck(document.getElementById('customFieldCodeTextBox'));
+			wdw_cardbookConfigurationAddCustomField.customFieldCheck(document.getElementById('customFieldCodeTextBox'));
 			wdw_cardbookConfigurationAddCustomField.validate();
 		},
 

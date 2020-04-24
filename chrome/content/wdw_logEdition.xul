@@ -15,7 +15,7 @@
 	
 	<script src="cardbookClipboard.js"/>
 	<script src="cardbookUtils.js"/>
-	<script src="wdw_log.js"/>
+	<script src="cardbookLog.js"/>
 	<script src="wdw_logEdition.js"/>
 
 	<keyset id="wdw_logEdition-keys">
@@ -27,8 +27,8 @@
 	<hbox flex="1">
 		<tree id="logEditionTree" class="cardbookTreeChildrenLogEditionClass" flex="1" hidecolumnpicker="true">
 			<treecols>
-				<treecol id="logEditionValue" label="&logEditionValueLabel;" flex="1" persist="width ordinal" style="text-align:left"/>
-				<treecol id="logEditionType" hidden="true"/>
+				<treecol id="logEditionValue" label="&logEditionValueLabel;" flex="1" persist="width ordinal" style="text-align:left" closemenu="none"/>
+				<treecol id="logEditionType" hidden="true" closemenu="none"/>
 			</treecols>
 			<treechildren/>
 		</tree>

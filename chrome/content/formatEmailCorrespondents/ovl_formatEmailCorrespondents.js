@@ -1,12 +1,9 @@
 if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { DisplayNameUtils } = ChromeUtils.import("resource:///modules/DisplayNameUtils.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var ovl_formatEmailCorrespondents = {
 		getIdentityForEmail: function(aEmail) {
@@ -27,9 +24,9 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 			var myResult = "";
 			if (aEmail) {
 				var myTestString = aEmail.toLowerCase();
-				for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-					if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
-						var myDirPrefId = cardbookRepository.cardbookAccounts[i][4];
+				for (let account of cardbookRepository.cardbookAccounts) {
+					if (account[1] && account[5] && account[6] != "SEARCH") {
+						var myDirPrefId = account[4];
 						if (cardbookRepository.cardbookCardEmails[myDirPrefId]) {
 							if (cardbookRepository.cardbookCardEmails[myDirPrefId][myTestString]) {
 								myResult = cardbookRepository.cardbookCardEmails[myDirPrefId][myTestString][0].fn;
@@ -72,7 +69,7 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 						results.push(myCardBookResult.result);
 					} else {
 						if (!myCardBookResult.found) {
-							var card = getCardForEmail(addresses.value[i]).card;
+							var card = DisplayNameUtils.getCardForEmail(addresses.value[i]).card;
 							if (card) {
 								if (card.getProperty("PreferDisplayName", "1") == "1") {
 									var displayName = card.displayName || null;
@@ -102,9 +99,6 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 			return results.join(", ");
 		}
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
 };
 
 function cardbookSenderHandler() {
@@ -223,36 +217,39 @@ window.addEventListener("load", function(e) {
 	window.removeEventListener('load', arguments.callee, true);
 }, false);
 
-// for the displayed name of emails
-// FormatDisplayName
+// for displaying the undo and redo
+// DisplayNameUtils.formatDisplayName
 (function() {
-	// Keep a reference to the original function.
-	var _original = FormatDisplayName;
-	
-	// Override a function.
-	FormatDisplayName = function() {
+	// for the standalone window, does not exist
+	if ("undefined" != typeof(DisplayNameUtils.formatDisplayName)) {
+		// Keep a reference to the original function.
+		var _original = DisplayNameUtils.formatDisplayName;
 		
-		var showCondensedAddresses = cardbookPreferences.getBoolPref("mail.showCondensedAddresses");
-		var exclusive = cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
-		var identity = ovl_formatEmailCorrespondents.getIdentityForEmail(arguments[0]);
-		if (identity) {
-			return _original.apply(null, arguments);
-		} else if (showCondensedAddresses) {
-			var myCardBookResult = {};
-			myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0], arguments[1]);
-			if (exclusive) {
-				if (myCardBookResult.found) {
-					return myCardBookResult.result;
+		// Override a function.
+		DisplayNameUtils.formatDisplayName = function() {
+			
+			var showCondensedAddresses = cardbookPreferences.getBoolPref("mail.showCondensedAddresses");
+			var exclusive = cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
+			var identity = ovl_formatEmailCorrespondents.getIdentityForEmail(arguments[0]);
+			if (identity) {
+				return _original.apply(null, arguments);
+			} else if (showCondensedAddresses) {
+				var myCardBookResult = {};
+				myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0], arguments[1]);
+				if (exclusive) {
+					if (myCardBookResult.found) {
+						return myCardBookResult.result;
+					} else {
+						return MailServices.headerParser.makeMailboxObject(arguments[1], arguments[0]).toString();
+					}
 				} else {
-					return MailServices.headerParser.makeMailboxObject(arguments[1], arguments[0]).toString();
-				}
-			} else {
-				if (!myCardBookResult.found) {
-					return _original.apply(null, arguments);
-				} else {
-					return myCardBookResult.result;
+					if (!myCardBookResult.found) {
+						return _original.apply(null, arguments);
+					} else {
+						return myCardBookResult.result;
+					}
 				}
 			}
-		}
-	};
+		};
+	}
 })();

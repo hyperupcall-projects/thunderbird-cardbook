@@ -1,10 +1,8 @@
 if ("undefined" == typeof(wdw_cardbookConfigurationAddEmails)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
 	var wdw_cardbookConfigurationAddEmails = {
 		
 		loadInclExcl: function () {
@@ -27,7 +25,7 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddEmails)) {
 		
 		loadCategories: function () {
 			var ABList = document.getElementById('CardBookABMenulist');
-			if (ABList.value != null && ABList.value !== undefined && ABList.value != "") {
+			if (ABList.value) {
 				var ABDefaultValue = ABList.value;
 			} else {
 				var ABDefaultValue = 0;
@@ -47,14 +45,14 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddEmails)) {
 		},
 
 		save: function () {
-			window.arguments[0].emailAccountId=document.getElementById('mailAccountMenulist').selectedItem.value;
-			window.arguments[0].emailAccountName=document.getElementById('mailAccountMenulist').selectedItem.label;
-			window.arguments[0].addressBookId=document.getElementById('CardBookABMenulist').selectedItem.value;
-			window.arguments[0].addressBookName=document.getElementById('CardBookABMenulist').selectedItem.label;
-			window.arguments[0].categoryId=document.getElementById('categoryMenulist').selectedItem.value;
-			window.arguments[0].categoryName=document.getElementById('categoryMenulist').selectedItem.label;
-			window.arguments[0].includeName=document.getElementById('typeMenulist').selectedItem.label;
-			window.arguments[0].includeCode=document.getElementById('typeMenulist').selectedItem.value;
+			window.arguments[0].emailAccountId=document.getElementById('mailAccountMenulist').value;
+			window.arguments[0].emailAccountName=document.getElementById('mailAccountMenulist').label;
+			window.arguments[0].addressBookId=document.getElementById('CardBookABMenulist').value;
+			window.arguments[0].addressBookName=document.getElementById('CardBookABMenulist').label;
+			window.arguments[0].categoryId=document.getElementById('categoryMenulist').value;
+			window.arguments[0].categoryName=document.getElementById('categoryMenulist').label;
+			window.arguments[0].includeName=document.getElementById('typeMenulist').label;
+			window.arguments[0].includeCode=document.getElementById('typeMenulist').value;
 			window.arguments[0].typeAction="SAVE";
 			close();
 		},

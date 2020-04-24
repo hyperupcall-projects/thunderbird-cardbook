@@ -1,11 +1,19 @@
 if ("undefined" == typeof(cardbookDates)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
+	if ("undefined" == typeof(cardbookUtils)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
 	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
+	}
+	if ("undefined" == typeof(cardbookTypes)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookTypes", "chrome://cardbook/content/cardbookTypes.js");
 	}
 
+	var EXPORTED_SYMBOLS = ["cardbookDates"];
 	var cardbookDates = {
 		
 		defaultYear: "1604",
@@ -88,50 +96,19 @@ if ("undefined" == typeof(cardbookDates)) {
 				if (myDate == "WRONGDATE") {
 					return aDateString;
 				} else if (myDate.getFullYear() == cardbookDates.defaultYear) {
-					if (Services.vc.compare(Services.appinfo.version, "57") >= 0) {
-						if (Services.vc.compare(Services.appinfo.version, "59") >= 0) {
-							if (aTargetDateFormat == "0") {
-								var formatter = new Services.intl.DateTimeFormat(undefined, { month: "long", day: "numeric", timeZone: "UTC"});
-							} else {
-								var formatter = new Services.intl.DateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC"});
-							}
-							return formatter.format(myDate);
-						} else {
-							if (aTargetDateFormat == "0") {
-								var formatter = Services.intl.createDateTimeFormat(undefined, { month: "long", day: "numeric", timeZone: "UTC"});
-							} else {
-								var formatter = Services.intl.createDateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC"});
-							}
-							return formatter.format(myDate);
-						}
+					if (aTargetDateFormat == "0") {
+						var formatter = new Services.intl.DateTimeFormat(undefined, { month: "long", day: "numeric", timeZone: "UTC"});
 					} else {
-						return cardbookDates.getDateStringFromVCardDate(aDateString, aSourceDateFormat);
+						var formatter = new Services.intl.DateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC"});
 					}
+					return formatter.format(myDate);
 				} else {
-					if (Services.vc.compare(Services.appinfo.version, "57") >= 0) {
-						if (Services.vc.compare(Services.appinfo.version, "59") >= 0) {
-							if (aTargetDateFormat == "0") {
-								var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
-							} else {
-								var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
-							}
-							return formatter.format(myDate);
-						} else {
-							if (aTargetDateFormat == "0") {
-								var formatter = Services.intl.createDateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
-							} else {
-								var formatter = Services.intl.createDateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
-							}
-							return formatter.format(myDate);
-						}
+					if (aTargetDateFormat == "0") {
+						var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
 					} else {
-						var myDateService = Components.classes["@mozilla.org/intl/scriptabledateformat;1"].getService(Components.interfaces.nsIScriptableDateFormat);
-						if (aTargetDateFormat == "0") {
-							return myDateService.FormatDate("", Components.interfaces.nsIScriptableDateFormat.dateFormatLong, myDate.getUTCFullYear(), myDate.getUTCMonth() + 1, myDate.getUTCDate());
-						} else {
-							return myDateService.FormatDate("", Components.interfaces.nsIScriptableDateFormat.dateFormatShort, myDate.getUTCFullYear(), myDate.getUTCMonth() + 1, myDate.getUTCDate());
-						}
+						var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
 					}
+					return formatter.format(myDate);
 				}
 			}
 			catch (e) {
@@ -145,30 +122,12 @@ if ("undefined" == typeof(cardbookDates)) {
 				if (isNaN(myDate)) {
 					return aDateTimeString;
 				} else {
-					if (Services.vc.compare(Services.appinfo.version, "57") >= 0) {
-						if (Services.vc.compare(Services.appinfo.version, "59") >= 0) {
-							if (aTargetDateFormat == "0") {
-								var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
-							} else {
-								var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
-							}
-							return formatter.format(myDate);
-						} else {
-							if (aTargetDateFormat == "0") {
-								var formatter = Services.intl.createDateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
-							} else {
-								var formatter = Services.intl.createDateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
-							}
-							return formatter.format(myDate);
-						}
+					if (aTargetDateFormat == "0") {
+						var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
 					} else {
-						var myDateService = Components.classes["@mozilla.org/intl/scriptabledateformat;1"].getService(Components.interfaces.nsIScriptableDateFormat);
-						if (aTargetDateFormat == "0") {
-							return myDateService.FormatDate("", Components.interfaces.nsIScriptableDateFormat.dateFormatLong, myDate.getUTCFullYear(), myDate.getUTCMonth() + 1, myDate.getUTCDate());
-						} else {
-							return myDateService.FormatDate("", Components.interfaces.nsIScriptableDateFormat.dateFormatShort, myDate.getUTCFullYear(), myDate.getUTCMonth() + 1, myDate.getUTCDate());
-						}
+						var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
 					}
+					return formatter.format(myDate);
 				}
 			}
 			catch (e) {
@@ -487,7 +446,4 @@ if ("undefined" == typeof(cardbookDates)) {
 			}
 		}
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js");
 };

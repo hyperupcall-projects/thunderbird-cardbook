@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="chrome://global/skin/global.css" type="text/css" ?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookMain.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookCheckboxes.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookTreeChildrens.css" type="text/css"?>
@@ -9,8 +8,8 @@
 <!-- for the mail-toolbox class -->
 <!-- for the toolbarbutton-icon-fill-attention var -->
 <?xml-stylesheet href="chrome://messenger/skin/messenger.css" type="text/css"?>
-
-<?xul-overlay href="chrome://communicator/content/utilityOverlay.xul"?>
+<!-- for displaying the toolbars in Th. 60-->
+<?xml-stylesheet href="chrome://messenger/content/bindings.css" type="text/css"?>
 
 <?xul-overlay href="chrome://cardbook/content/ovl_cardbookTabPanel.xul"?>
 
@@ -34,24 +33,31 @@
         height="550" width="710">
 
 	<script src="chrome://cardbook/content/cardbookRichContext.js"/>
-	<script src="chrome://cardbook/content/layout/ovl_cardbookLayout.js"/>
-	<script src="chrome://cardbook/content/cardbookActions.js"/>
-	<script src="chrome://cardbook/content/wdw_cardbook.js"/>
-	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
-	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
-	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
 	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
-	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
-	<script src="chrome://cardbook/content/observers/cardBookObserver.js"/>
-	<script src="chrome://cardbook/content/observers/cardBookWindowObserver.js"/>
-	<script src="chrome://cardbook/content/wdw_log.js"/>
-	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
-	<script src="chrome://cardbook/content/cardbookDirTree.js"/>
+	<script src="chrome://cardbook/content/wdw_cardbook.js"/>
+	<script src="chrome://cardbook/content/cardbookActions.js"/>
+	<script src="chrome://cardbook/content/cardbookNotifications.js"/>
+	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookMailPopularity.js"/>
-	<script src="chrome://cardbook/content/birthdays/cardbookBirthdaysUtils.js"/>
-	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
+	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
+	<script src="chrome://cardbook/content/cardbookPasswordManager.js"/>
+	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
+	<script src="chrome://cardbook/content/cardbookDiscovery.js"/>
+	<script src="chrome://cardbook/content/cardbookWindowUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookTreeUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookTypes.js"/>
+	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
+	<script src="chrome://cardbook/content/cardbookLog.js"/>
+	<script src="chrome://cardbook/content/cardbookClipboard.js"/>
+	<script src="chrome://cardbook/content/cardbookTreeCols.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookWindowObserver.js"/>
+	<script src="chrome://cardbook/content/cardbookDirTree.js"/>
+	<script src="chrome://cardbook/content/cardbookDates.js"/>
+	<script src="chrome://cardbook/content/birthdays/cardbookBirthdaysUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookWebDAV.js"/>
 	<script src="chrome://cardbook/content/cardEdition/wdw_imageEdition.js"/>
 	<script src="chrome://cardbook/content/cardEdition/wdw_cardEdition.js"/>
 	<script src="chrome://cardbook/content/complexSearch/cardbookComplexSearch.js"/>
@@ -61,6 +67,7 @@
 	<script src="chrome://cardbook/content/standalone/wdw_cardbookWin.js"/>
 	<script src="chrome://cardbook/content/standalone/ovl_winTaskBar.js"/>
 	<script src="chrome://cardbook/content/ovl_init.js"/>
+	<script src="chrome://cardbook/content/layout/ovl_cardbookLayout.js"/>
 	
 	<broadcasterset id="cardbookBroadcasters">
 		<broadcaster id="cardboookModeBroadcasterWindow" mode="mail"/>
@@ -103,7 +110,7 @@
 				mode="full" iconsize="small">
 				<toolbaritem id="menubar-items" align="center">
 					<menubar id="main-menubar" style="border:0px;padding:0px;margin:0px;-moz-appearance:none">
-						<menu id="menu_Edit">
+						<menu id="menu_Edit" label="&editMenu.label;" accesskey="&editMenu.accesskey;">
 							<menupopup id="menu_EditPopup" onpopupshowing="cardbookActions.setUndoAndRedoMenuAndButton();">
 								<menuitem id="menu_undo1" command="cmd_undo1"/>
 								<menuitem id="menu_redo1" command="cmd_redo1"/>
@@ -113,9 +120,10 @@
 								<menuitem id="appmenu_devtoolsToolbox" label="&devToolboxCmd.label;" oncommand="BrowserToolboxProcess.init();"/>
 							</menupopup>
 						</menu>
-						<menu id="menu_View">
+						<menu id="menu_View" label="&viewMenu.label;" accesskey="&viewMenu.accesskey;">
 							<menupopup id="menu_View_Popup">
-								<menu id="menu_Toolbars" onpopupshowing="wdw_cardbook.onViewToolbarsPopupShowing(event, ['navigation-toolbox', 'cardbook-toolbox']);">
+								<menu id="menu_Toolbars" label="&viewToolbarsMenu.label;" accesskey="&viewToolbarsMenu.accesskey;"
+									onpopupshowing="wdw_cardbook.onViewToolbarsPopupShowing(event, ['navigation-toolbox', 'cardbook-toolbox']);">
 									<menupopup id="view_toolbars_popup">
 										<menuitem id="menu_showTaskbar" type="checkbox"/>
 										<menuseparator id="viewMenuBeforeCustomizeMailToolbarsSeparator"/>

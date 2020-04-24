@@ -1,12 +1,7 @@
 if ("undefined" == typeof(wdw_findDuplicates)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var wdw_findDuplicates = {
 		
@@ -28,11 +23,10 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 						var dirPrefId = wdw_findDuplicates.gResultsDirPrefId[i];
 						var color = cardbookPreferences.getColor(dirPrefId)
 						var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(color);
-						var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
-						if (useColor == "text") {
+						if (cardbookRepository.useColor == "text") {
 							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, "color");
 							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, oppositeColor, "background-color");
-						} else if (useColor == "background") {
+						} else if (cardbookRepository.useColor == "background") {
 							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, "background-color");
 							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, oppositeColor, "color");
 						}
@@ -70,7 +64,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				return {resultTry : myResultTry, resultSure : myResultSure};
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_findDuplicates.generateCardArray error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.generateCardArray error : " + e, "Error");
 			}
 		},
 
@@ -101,7 +95,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				return false;
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_findDuplicates.compareCardArrayTry error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCardArrayTry error : " + e, "Error");
 			}
 		},
 
@@ -118,7 +112,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				return false;
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_findDuplicates.compareCardArraySure error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCardArraySure error : " + e, "Error");
 			}
 		},
 
@@ -128,11 +122,10 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				wdw_findDuplicates.gResults = [];
 				var myTmpResultDirPrefId = [];
 				wdw_findDuplicates.gResultsDirPrefId = [];
-				if (aDirPrefId != null && aDirPrefId !== undefined && aDirPrefId != "") {
-					for (var i = 0; i < cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.length; i++) {
-						var myCard = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[i];
-						if (!myCard.isAList) {
-							myCardArray.push([wdw_findDuplicates.generateCardArray(myCard), myCard, true]);
+				if (aDirPrefId) {
+					for (let card of cardbookRepository.cardbookDisplayCards[aDirPrefId].cards) {
+						if (!card.isAList) {
+							myCardArray.push([wdw_findDuplicates.generateCardArray(card), card, true]);
 						}
 					}
 				} else {
@@ -168,12 +161,12 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				wdw_findDuplicates.gResultsDirPrefId = cardbookRepository.arrayUnique(wdw_findDuplicates.gResultsDirPrefId);
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_findDuplicates.compareCards error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCards error : " + e, "Error");
 			}
 		},
 		
 		createRow: function (aParent, aName, aHidden) {
-			var aRow = document.createElement('row');
+			var aRow = document.createXULElement('row');
 			aParent.appendChild(aRow);
 			aRow.setAttribute('id', aName + 'Row');
 			aRow.setAttribute('align', 'center');
@@ -190,7 +183,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		createTextbox: function (aRow, aName, aValue, aDirPrefId) {
-			var aTextbox = document.createElement('textbox');
+			var aTextbox = document.createXULElement('textbox');
 			aRow.appendChild(aTextbox);
 			aTextbox.setAttribute('id', aName);
 			aTextbox.setAttribute('value', aValue);
@@ -198,7 +191,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		createMergeButton: function (aRow, aName, aLabel) {
-			var aButton = document.createElement('button');
+			var aButton = document.createXULElement('button');
 			aRow.appendChild(aButton);
 			aButton.setAttribute('id', aName + 'Merge');
 			aButton.setAttribute('label', aLabel);
@@ -231,7 +224,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		createForgetButton: function (aRow, aName, aLabel) {
-			var aButton = document.createElement('button');
+			var aButton = document.createXULElement('button');
 			aRow.appendChild(aButton);
 			aButton.setAttribute('id', aName + 'Forget');
 			aButton.setAttribute('label', aLabel);
@@ -255,7 +248,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		createDeleteButton: function (aRow, aName, aLabel) {
-			var aButton = document.createElement('button');
+			var aButton = document.createXULElement('button');
 			aRow.appendChild(aButton);
 			aButton.setAttribute('id', aName + 'Delete');
 			aButton.setAttribute('label', aLabel);

@@ -17,14 +17,13 @@
 	style="min-width:400px;min-height:300px">
 	
 	<!-- for MailServices -->
-	<script type="application/javascript" src="chrome://messenger/content/addressbook/abCommon.js"/>
+	<script src="chrome://messenger/content/addressbook/abCommon.js"/>
 
-	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookDates.js"/>
-	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
+	<script src="chrome://cardbook/content/cardbookWindowUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/birthdays/cardbookBirthdaysUtils.js"/>
 	<script src="chrome://cardbook/content/birthdays/wdw_birthdayList.js"/>
-	<script src="chrome://cardbook/content/birthdays/wdw_birthdaySync.js"/>
 
 	<keyset id="wdw_birthdayList-keys">
 		<key keycode="VK_ESCAPE" oncommand="wdw_birthdayList.do_close();" />
@@ -37,24 +36,23 @@
 	<tree id="birthdayListTree" flex="1" context="birthdayListTreeContextMenu" enableColumnDrag="true" class="cardbookTreeClass cardbookCardsTreeClass"
 		onkeypress="wdw_birthdayList.chooseActionForKey(event);" onclick="wdw_birthdayList.sortTrees(event);">
 		<treecols>
-			<treecol id="daysleft" label="&daysLeftColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:right"/>
+			<treecol id="daysleft" label="&daysLeftColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:right" closemenu="none"/>
 			<splitter class="tree-splitter" />
-			<treecol id="name" label="&nameColumnLabel;" flex="2" persist="width ordinal hidden" style="text-align:left"/>
+			<treecol id="name" label="&nameColumnLabel;" flex="2" persist="width ordinal hidden" style="text-align:left" closemenu="none"/>
 			<splitter class="tree-splitter" />
-			<treecol id="age" label="&ageColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:right"/>
+			<treecol id="age" label="&ageColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:right" closemenu="none"/>
 			<splitter class="tree-splitter" />
-			<treecol id="dateofbirth" label="&dateOfBirthColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:left"/>
+			<treecol id="dateofbirth" label="&dateOfBirthColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" closemenu="none"/>
 			<splitter class="tree-splitter" />
-			<treecol id="dateofbirthfound" label="&dateOfBirthFoundColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" hidden="true"/>
+			<treecol id="dateofbirthfound" label="&dateOfBirthFoundColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" hidden="true" closemenu="none"/>
 			<splitter class="tree-splitter" />
-			<treecol id="email" label="&emailColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" hidden="true"/>
+			<treecol id="email" label="&emailColumnLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" hidden="true" closemenu="none"/>
 		</treecols>
 		<treechildren ondblclick="wdw_birthdayList.sendEmail();"/>
 	</tree>
 
 	<hbox>
 		<spacer flex="1"/>
-		<button id="configurationButtonLabel" class="small-button" label="⚙" tooltiptext="&cardbookToolbarConfigurationButtonTooltip;" oncommand="wdw_birthdayList.configure();"/>
 		<button id="sendEmailLabel" label="&sendEmailLabel;" accesskey="&sendEmailAccesskey;" oncommand="wdw_birthdayList.sendEmail();"/>
 		<button id="syncLightningMenuItemLabel" label="&syncLightningMenuItemLabel;" accesskey="&syncLightningMenuAccesskey;" oncommand="wdw_birthdayList.displaySyncList();"/>
 		<button id="closeEditionLabel" label="&closeEditionLabel;" accesskey="&closeEditionAccesskey;" oncommand="wdw_birthdayList.do_close();"/>

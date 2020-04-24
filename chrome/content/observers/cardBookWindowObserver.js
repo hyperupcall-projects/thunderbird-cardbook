@@ -1,10 +1,7 @@
 if ("undefined" == typeof(cardBookWindowPrefObserver)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var cardBookWindowPrefObserver = {
 		register: function() {
@@ -35,13 +32,6 @@ if ("undefined" == typeof(cardBookWindowPrefObserver)) {
 };
 
 if ("undefined" == typeof(cardBookWindowObserver)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
-
 	var cardBookWindowObserver = {
 		register: function() {
 			cardBookObserverRepository.registerAll(this);
@@ -56,9 +46,9 @@ if ("undefined" == typeof(cardBookWindowObserver)) {
 				case "cardbook.preferencesChanged":
 					cardbookRepository.loadCustoms();
 					wdw_cardbook.loadCssRules();
-					var myColumns = cardbookUtils.getColumnsState().split(',');
+					var myColumns = cardbookTreeUtils.getColumnsState().split(',');
 					wdw_cardbook.addTreeColumns();
-					cardbookUtils.setColumnsState(myColumns);
+					cardbookTreeUtils.setColumnsState(myColumns);
 					wdw_cardbook.refreshWindow();
 					break;
 				case "cardbook.accountsLoaded":
@@ -110,7 +100,7 @@ if ("undefined" == typeof(cardBookWindowObserver)) {
 		register: function() {
 			var observer = new MutationObserver(function handleMutations(mutations) {
 				if (cardbookRepository.cardbookReorderMode == "NOREORDER") {
-					cardbookUtils.saveColumnsState();
+					cardbookTreeUtils.saveColumnsState();
 				}
 			});
 			observer.observe(document.getElementById("cardsTreecols"), {

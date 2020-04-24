@@ -1,12 +1,8 @@
 if ("undefined" == typeof(wdw_migrate)) {
-	try {
-		ChromeUtils.import("resource:///modules/mailServices.js");
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource:///modules/mailServices.js");
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	try {
 		// import categories
@@ -102,7 +98,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				if (photoType == "file") {
 					var myFileURI = Services.io.newURI(photoURI, null, null);
 					myCard.photo.extension = cardbookUtils.getFileExtension(photoURI);
-					myCard.photo.value = cardbookSynchronization.getFileBinary(myFileURI);
+					myCard.photo.value = cardbookUtils.getFileBinary(myFileURI);
 				} else if (photoType == "web") {
 					myCard.photo.extension = cardbookUtils.getFileExtension(photoURI);
 					myCard.photo.URI = photoURI;
@@ -136,11 +132,11 @@ if ("undefined" == typeof(wdw_migrate)) {
 						cardbookRepository.cardbookMailPopularityIndex[email] = emailValue;
 					}
 				}
-							
+
 				cardbookRepository.cardbookServerSyncDone[aDirPrefIdTarget]++;
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_migrate.translateStandardCards error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_migrate.translateStandardCards error : " + e, "Error");
 				cardbookRepository.cardbookServerSyncError[aDirPrefIdTarget]++;
 				cardbookRepository.cardbookServerSyncDone[aDirPrefIdTarget]++;
 			}
@@ -171,7 +167,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				return true
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_migrate.mayTheListBeResolved error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_migrate.mayTheListBeResolved error : " + e, "Error");
 				return false;
 			}
 		},
@@ -228,7 +224,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_migrate.translateStandardLists error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_migrate.translateStandardLists error : " + e, "Error");
 				cardbookRepository.cardbookServerSyncError[aDirPrefIdTarget]++;
 				cardbookRepository.cardbookServerSyncDone[aDirPrefIdTarget]++;
 			}
@@ -259,7 +255,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_migrate.getNotNullFn error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_migrate.getNotNullFn error : " + e, "Error");
 			}
 		},
 

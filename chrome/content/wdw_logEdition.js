@@ -1,12 +1,7 @@
 if ("undefined" == typeof(wdw_logEdition)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var wdw_logEdition = {
 		
@@ -23,9 +18,9 @@ if ("undefined" == typeof(wdw_logEdition)) {
 					else if (column.id == "logEditionType") return myLogArray[row][1];
 				}
 			}
-			var currentFirstVisibleRow = myTree.boxObject.getFirstVisibleRow();
+			var currentFirstVisibleRow = myTree.getFirstVisibleRow();
 			myTree.view = myTreeView;
-			myTree.boxObject.scrollToRow(currentFirstVisibleRow);
+			myTree.scrollToRow(currentFirstVisibleRow);
 		},
 
 		selectAllKey: function () {
@@ -44,12 +39,12 @@ if ("undefined" == typeof(wdw_logEdition)) {
 						var end = new Object();
 						myTree.view.selection.getRangeAt(i,start,end);
 						for (var j = start.value; j <= end.value; j++){
-							myLogArray.push(myTree.view.getCellText(j, {id: "logEditionValue"}));
+							myLogArray.push(myTree.view.getCellText(j, myTree.columns.getNamedColumn('logEditionValue')));
 						}
 					}
 				} else {
 					for (var i = 0; i < myTree.view.rowCount; i++) {
-						myLogArray.push(myTree.view.getCellText(i, {id: "logEditionValue"}));
+						myLogArray.push(myTree.view.getCellText(i, myTree.columns.getNamedColumn('logEditionValue')));
 					}
 				}
 				cardbookClipboard.clipboardSetText('text/unicode', myLogArray.join("\n"));

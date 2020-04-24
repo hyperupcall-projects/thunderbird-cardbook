@@ -1,12 +1,7 @@
 if ("undefined" == typeof(wdw_logEdition)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var wdw_bulkOperation = {
 		

@@ -22,12 +22,15 @@
 	</stringbundleset>
 
 	<!-- for MailServices -->
-	<script type="application/javascript" src="chrome://messenger/content/addressbook/abCommon.js"/>
+	<script src="chrome://messenger/content/addressbook/abCommon.js"/>
 	<!-- for drag and drop -->
-	<script type="application/javascript" src="chrome://global/content/nsDragAndDrop.js"/>
+	<script src="chrome://global/content/nsDragAndDrop.js"/>
 
+	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
+	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/cardbookActions.js"/>
-	<script src="chrome://cardbook/content/wdw_log.js"/>
+	<script src="chrome://cardbook/content/cardbookLog.js"/>
+	<script src="chrome://cardbook/content/cardbookWindowUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
@@ -95,11 +98,11 @@
 			<label value="&searchContacts.label;"
 				accesskey="&searchContacts.accesskey;"
 				control="cardbookpeopleSearchInput"/>
-			<textbox id="cardbookpeopleSearchInput"
+			<textbox is="search-textbox" id="cardbookpeopleSearchInput"
 				class="searchBox"
 				flex="1"
 				placeholder="&SearchNameOrEmail.label;"
-				oninput="wdw_cardbookContactsSidebar.onSearchEntered();"/>
+				oncommand="wdw_cardbookContactsSidebar.onSearchEntered();"/>
 		</vbox>
 		
 		<separator class="thin"/>
@@ -107,11 +110,11 @@
 		<tree id="abResultsTree" class="plain" flex="1" context="cardProperties" persist="height sortDirection sortResource" sortDirection="ascending" sortResource="GeneratedName"
 				 onclick="wdw_cardbookContactsSidebar.sortTrees(event);">
 			<treecols id="abResultsTreeCols">
-				<treecol id="GeneratedName" label="&nameLabel;" flex="1" persist="width ordinal hidden" editable="false"/>
+				<treecol id="GeneratedName" label="&nameLabel;" flex="1" persist="width ordinal hidden" editable="false" closemenu="none"/>
 				<splitter class="tree-splitter"/>
-				<treecol id="AB" label="&ABLabel;" flex="1" hidden="true" persist="width ordinal hidden" editable="false"/>
+				<treecol id="AB" label="&ABLabel;" flex="1" hidden="true" persist="width ordinal hidden" editable="false" closemenu="none"/>
 				<splitter class="tree-splitter"/>
-				<treecol id="Emails" label="&emailLabel;" flex="1" persist="width ordinal hidden" editable="false"/>
+				<treecol id="Emails" label="&emailLabel;" flex="1" persist="width ordinal hidden" editable="false" closemenu="none"/>
 				<splitter class="tree-splitter"/>
 			</treecols>
 			<treechildren id="abResultsTreeChildren" ondblclick="wdw_cardbookContactsSidebar.doubleClickCardsTree(event);" ondragstart="nsDragAndDrop.startDrag(event, CardBookResultsPaneObserver);"/>

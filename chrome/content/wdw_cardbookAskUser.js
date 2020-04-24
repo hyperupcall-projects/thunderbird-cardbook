@@ -1,12 +1,7 @@
 if ("undefined" == typeof(wdw_cardbookAskUser)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var myAskUserObserver = {
 		register: function() {
@@ -33,19 +28,19 @@ if ("undefined" == typeof(wdw_cardbookAskUser)) {
 			document.getElementById('messageLabel').value = window.arguments[0].message;
 			document.getElementById('askUserButton1').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].button1 + "AskUserLabel");
 			document.getElementById('askUserButton2').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].button2 + "AskUserLabel");
-			if (window.arguments[0].button3 != null && window.arguments[0].button3 !== undefined && window.arguments[0].button3 != "") {
+			if (window.arguments[0].button3) {
 				document.getElementById('askUserButton3').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].button3 + "AskUserLabel");
 				document.getElementById('askUserButton3').hidden = false;
 			} else {
 				document.getElementById('askUserButton3').hidden = true;
 			}
-			if (window.arguments[0].button4 != null && window.arguments[0].button4 !== undefined && window.arguments[0].button4 != "") {
+			if (window.arguments[0].button4) {
 				document.getElementById('askUserButton4').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].button4 + "AskUserLabel");
 				document.getElementById('askUserButton4').hidden = false;
 			} else {
 				document.getElementById('askUserButton4').hidden = true;
 			}
-			if (window.arguments[0].confirmMessage != null && window.arguments[0].confirmMessage !== undefined && window.arguments[0].confirmMessage != "") {
+			if (window.arguments[0].confirmMessage) {
 				document.getElementById('confirmCheckBox').label = window.arguments[0].confirmMessage;
 				document.getElementById('confirmCheckBox').checked = window.arguments[0].confirmValue;
 				document.getElementById('confirmCheckBox').hidden = false;

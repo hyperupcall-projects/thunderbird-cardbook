@@ -1,10 +1,7 @@
 if ("undefined" == typeof(cardBookObserver)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var cardBookObserver = {
 		

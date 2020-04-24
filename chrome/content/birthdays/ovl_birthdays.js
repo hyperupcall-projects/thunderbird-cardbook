@@ -1,12 +1,8 @@
 if ("undefined" == typeof(ovl_birthdays)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/AddonManager.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var ovl_birthdays = {
 		lTimerPopup : null,
@@ -49,7 +45,9 @@ if ("undefined" == typeof(ovl_birthdays)) {
 			}
 			
 			if (cardbookPreferences.getBoolPref("extensions.cardbook.syncWithLightningOnStartup")) {
-				AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, ovl_birthdays.displaySyncListAddon);
+				AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID).then(addon => {
+					ovl_birthdays.displaySyncListAddon(addon);
+				});
 			}
 		},
 	
@@ -68,7 +66,7 @@ if ("undefined" == typeof(ovl_birthdays)) {
 		},
 	
 		displaySyncList: function() {
-			var MyWindows = window.openDialog("chrome://cardbook/content/birthdays/wdw_birthdaySync.xul", "", cardbookRepository.modalWindowParams);
+			Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/birthdays/wdw_birthdaySync.xul", "", cardbookRepository.modalWindowParams);
 		},
 	
 		onShowPopup: function() {

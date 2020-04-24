@@ -1,13 +1,9 @@
 if ("undefined" == typeof(cardbookPreferences)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	
+	var EXPORTED_SYMBOLS = ["cardbookPreferences"];
 	var cardbookPreferences = {
 
 		prefCardBookRoot: "extensions.cardbook.",
@@ -51,11 +47,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		getStringPref: function (prefName) {
 			try {
-				if (Services.vc.compare(Services.appinfo.version, "58") >= 0) {
-					return Services.prefs.getStringPref(prefName);
-				} else {
-					return Services.prefs.getComplexValue(prefName, Components.interfaces.nsISupportsString).data;
-				}
+				return Services.prefs.getStringPref(prefName);
 			}
 			catch(e) {
 				return "";
@@ -64,13 +56,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		setStringPref: function (prefName, value) {
 			try {
-				if (Services.vc.compare(Services.appinfo.version, "58") >= 0) {
-					Services.prefs.setStringPref(prefName, value);
-				} else {
-					var str = Components.classes["@mozilla.org/supports-string;1"].createInstance(Components.interfaces.nsISupportsString);
-					str.data = value;
-					Services.prefs.setComplexValue(prefName, Components.interfaces.nsISupportsString, str);
-				}
+				Services.prefs.setStringPref(prefName, value);
 			}
 			catch(e) {
 				dump("cardbookPreferences.setStringPref : failed to set" + prefName + "\n" + e + "\n");
@@ -82,6 +68,16 @@ if ("undefined" == typeof(cardbookPreferences)) {
 			this.setIMPPs(1,"jabber:" + cardbookRepository.strBundle.GetStringFromName("impp.jabber") + ":xmpp");
 			this.setIMPPs(2,"googletalk:" + cardbookRepository.strBundle.GetStringFromName("impp.googletalk") + ":gtalk");
 			this.setIMPPs(3,"qq:" + cardbookRepository.strBundle.GetStringFromName("impp.qq") + ":qq");
+		},
+
+		sortArrayByNumber: function (aArray, aIndex, aInvert) {
+			function compare1(a, b) { return (a[aIndex] - b[aIndex])*aInvert; };
+			function compare2(a, b) { return (a - b)*aInvert; };
+			if (aIndex != -1) {
+				return aArray.sort(compare1);
+			} else {
+				return aArray.sort(compare2);
+			}
 		},
 
 		getAllCustomFieldsByType: function (aType) {
@@ -97,7 +93,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 					var tmpArray = prefValue.split(":");
 					finalResult.push([tmpArray[0], tmpArray[1], parseInt(prefNumber)]);
 				}
-				cardbookUtils.sortArrayByNumber(finalResult,2,1);
+				cardbookPreferences.sortArrayByNumber(finalResult,2,1);
 				return finalResult;
 			}
 			catch(e) {
@@ -161,7 +157,6 @@ if ("undefined" == typeof(cardbookPreferences)) {
 					var tmpArray = finalResult[i].split(":");
 					finalResult1.push([tmpArray[0], tmpArray[1], tmpArray[2], i]);
 				}
-				cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
 				return finalResult1;
 			}
 			catch(e) {
@@ -216,7 +211,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 				let finalResult = [];
 				let result = Services.prefs.getChildList(this.prefCardBookAccountRestrictions, count);
 				for (let i = 0; i < result.length; i++) {
-					finalResult.push(this.getStringPref(result[i]));
+					finalResult.push(this.getStringPref(result[i]).split("::"));
 				}
 				return finalResult;
 			}
@@ -227,7 +222,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		delRestrictions: function (aRestrictionId) {
 			try {
-				if (aRestrictionId != null && aRestrictionId !== undefined && aRestrictionId != "") {
+				if (aRestrictionId) {
 					Services.prefs.deleteBranch(this.prefCardBookAccountRestrictions + aRestrictionId);
 				} else {
 					Services.prefs.deleteBranch(this.prefCardBookAccountRestrictions);
@@ -253,7 +248,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 				let finalResult = [];
 				let result = Services.prefs.getChildList(this.prefCardBookAccountVCards, count);
 				for (let i = 0; i < result.length; i++) {
-					finalResult.push(this.getStringPref(result[i]));
+					finalResult.push(this.getStringPref(result[i]).split("::"));
 				}
 				return finalResult;
 			}
@@ -264,7 +259,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		delVCards: function (aVCardId) {
 			try {
-				if (aVCardId != null && aVCardId !== undefined && aVCardId != "") {
+				if (aVCardId) {
 					Services.prefs.deleteBranch(this.prefCardBookAccountVCards + aVCardId);
 				} else {
 					Services.prefs.deleteBranch(this.prefCardBookAccountVCards);
@@ -290,7 +285,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 				let finalResult = [];
 				let result = Services.prefs.getChildList(this.prefCardBookEmailsCollection, count);
 				for (let i = 0; i < result.length; i++) {
-					finalResult.push(this.getStringPref(result[i]));
+					finalResult.push(this.getStringPref(result[i]).split("::"));
 				}
 				return finalResult;
 			}
@@ -301,7 +296,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		delEmailsCollection: function (aRestrictionId) {
 			try {
-				if (aRestrictionId != null && aRestrictionId !== undefined && aRestrictionId != "") {
+				if (aRestrictionId) {
 					Services.prefs.deleteBranch(this.prefCardBookEmailsCollection + aRestrictionId);
 				} else {
 					Services.prefs.deleteBranch(this.prefCardBookEmailsCollection);
@@ -327,7 +322,6 @@ if ("undefined" == typeof(cardbookPreferences)) {
 				var finalResult = [];
 				var finalResult1 = [];
 				var result = Services.prefs.getChildList(this.prefCardBookIMPPs, count);
-				
 				for (let i = 0; i < result.length; i++) {
 					var prefName = result[i].replace(this.prefCardBookIMPPs, "");
 					finalResult.push(this.getIMPPs(prefName));
@@ -337,7 +331,6 @@ if ("undefined" == typeof(cardbookPreferences)) {
 					var tmpArray = finalResult[i].split(":");
 					finalResult1.push([tmpArray[0], tmpArray[1], tmpArray[2], i]);
 				}
-				cardbookUtils.sortMultipleArrayByString(finalResult1,1,1);
 				return finalResult1;
 			}
 			catch(e) {
@@ -394,7 +387,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		delCustomFields: function (aType) {
 			try {
-				if (aType != null && aType !== undefined && aType != "") {
+				if (aType) {
 					Services.prefs.deleteBranch(this.prefCardBookCustomFields + aType);
 				} else {
 					Services.prefs.deleteBranch(this.prefCardBookCustomFields);
@@ -435,7 +428,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		getPrefValueLabel: function () {
 			let prefValueLabel = this.getStringPref(this.prefCardBookRoot + "preferenceValueLabel");
-			if (prefValueLabel != null && prefValueLabel !== undefined && prefValueLabel != "") {
+			if (prefValueLabel) {
 				return prefValueLabel;
 			} else {
 				return cardbookRepository.strBundle.GetStringFromName("prefValueLabel");
@@ -459,25 +452,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		},
 
 		getUrl: function (aDirPrefId) {
-			let url = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "url");
-			let type = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "type");
-			if (cardbookUtils.isMyAccountRemote(type)) {
-				if (url) {
-					if (url[url.length - 1] != '/') {
-						url += '/';
-					}
-				}
-				return url;
-			// for file opened with version <= 3.7
-			} else {
-				if (url !== "0") {
-					return url;
-				} else {
-					let newUrl = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "name");
-					this.setUrl(newUrl);
-					return newUrl;
-				}
-			}
+			return this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "url");
 		},
 
 		setUrl: function (aDirPrefId, url) {
@@ -539,7 +514,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 	   getColor: function (aDirPrefId) {
 			let color = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "color");
-			if (color != null && color !== undefined && color != "") {
+			if (color) {
 				return color;
 			} else {
 				return "#A8C2E1";
@@ -560,7 +535,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		getVCardVersion: function (aDirPrefId) {
 			let vCard = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "vCard");
-			if (vCard != null && vCard !== undefined && vCard != "") {
+			if (vCard) {
 				return vCard;
 			} else {
 				return "3.0";
@@ -568,7 +543,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		},
 
 		setVCardVersion: function (aDirPrefId, aVCard) {
-			if (aVCard != null && aVCard !== undefined && aVCard != "") {
+			if (aVCard) {
 				this.setStringPref(this.prefCardBookData + aDirPrefId + "." + "vCard", aVCard);
 			}
 		},
@@ -584,7 +559,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		// deprecated (here for cards migration)
 		getDateFormat: function (aDirPrefId, aVersion) {
 			let dateFormat = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "dateFormat");
-			if (dateFormat != null && dateFormat !== undefined && dateFormat != "") {
+			if (dateFormat) {
 				return dateFormat;
 			} else {
 				return cardbookRepository.getDateFormat(aDirPrefId, aVersion);
@@ -609,7 +584,7 @@ if ("undefined" == typeof(cardbookPreferences)) {
 
 		getAutoSyncInterval: function (aDirPrefId) {
 			let autoSyncInterval = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "autoSyncInterval");
-			if (autoSyncInterval != null && autoSyncInterval !== undefined && autoSyncInterval != "") {
+			if (autoSyncInterval) {
 				return autoSyncInterval;
 			} else {
 				return "60";
@@ -617,15 +592,15 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		},
 
 		setAutoSyncInterval: function (aDirPrefId, aAutoSyncInterval) {
-			if (aAutoSyncInterval != null && aAutoSyncInterval !== undefined && aAutoSyncInterval != "") {
+			if (aAutoSyncInterval) {
 				this.setStringPref(this.prefCardBookData + aDirPrefId + "." + "autoSyncInterval", aAutoSyncInterval);
 			}
 		},
 
 		getFnFormula: function (aDirPrefId) {
-			if (aDirPrefId != null && aDirPrefId !== undefined && aDirPrefId != "") {
+			if (aDirPrefId) {
 				let fnFormula = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "fnFormula");
-				if (fnFormula != null && fnFormula !== undefined && fnFormula != "") {
+				if (fnFormula) {
 					return fnFormula;
 				} else {
 					return cardbookRepository.defaultFnFormula;
@@ -636,15 +611,15 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		},
 
 		setFnFormula: function (aDirPrefId, aFnFormula) {
-			if (aFnFormula != null && aFnFormula !== undefined && aFnFormula != "") {
+			if (aFnFormula) {
 				this.setStringPref(this.prefCardBookData + aDirPrefId + "." + "fnFormula", aFnFormula);
 			}
 		},
 
 		getDisplayedColumns: function (aDirPrefId) {
-			if (aDirPrefId != null && aDirPrefId !== undefined && aDirPrefId != "") {
+			if (aDirPrefId) {
 				let displayedColumns = this.getStringPref(this.prefCardBookData + aDirPrefId + "." + "displayedColumns");
-				if (displayedColumns != null && displayedColumns !== undefined && displayedColumns != "") {
+				if (displayedColumns) {
 					return displayedColumns;
 				} else {
 					return cardbookRepository.defaultDisplayedColumns;
@@ -655,14 +630,14 @@ if ("undefined" == typeof(cardbookPreferences)) {
 		},
 
 		setDisplayedColumns: function (aDirPrefId, aDisplayedColumns) {
-			if (aDisplayedColumns != null && aDisplayedColumns !== undefined && aDisplayedColumns != "") {
+			if (aDisplayedColumns) {
 				this.setStringPref(this.prefCardBookData + aDirPrefId + "." + "displayedColumns", aDisplayedColumns);
 			}
 		},
 
 		getMaxModifsPushed: function () {
 			let maxModifsPushed = this.getStringPref(this.prefCardBookRoot + "maxModifsPushed");
-			if (maxModifsPushed != null && maxModifsPushed !== undefined && maxModifsPushed != "") {
+			if (maxModifsPushed) {
 				return maxModifsPushed;
 			} else {
 				return "60";
@@ -678,7 +653,4 @@ if ("undefined" == typeof(cardbookPreferences)) {
 			}
 		}
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
 };

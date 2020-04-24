@@ -1,10 +1,5 @@
 if ("undefined" == typeof(cardBookSideBarPrefObserver)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 	var cardBookSideBarPrefObserver = {
 		register: function() {
@@ -29,12 +24,7 @@ if ("undefined" == typeof(cardBookSideBarPrefObserver)) {
 };
 
 if ("undefined" == typeof(cardBookSideBarObserver)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 	var cardBookSideBarObserver = {
 		register: function() {

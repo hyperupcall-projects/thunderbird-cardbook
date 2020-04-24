@@ -1,16 +1,9 @@
-	try {
-		ChromeUtils.import("resource:///modules/mailServices.js");
-		ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource:///modules/mailServices.js");
-		Components.utils.import("resource://gre/modules/XPCOMUtils.jsm");
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-
+var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
 XPCOMUtils.defineLazyModuleGetter(this, "LDAPAbCardFormatter", "resource://cardbook-modules/formatter.jsm");
 
 var loader = Services.scriptloader;
@@ -110,7 +103,7 @@ cardbookAutocompleteResult.prototype = {
 	},
 
 	/* nsISupports */
-	QueryInterface: XPCOMUtils.generateQI([ACR])
+	QueryInterface: ChromeUtils.generateQI([ACR])
 };
 
 var cardbookAutocompleteSearchClassID = Components.ID("0DE07280-EE68-11E4-B66F-4AD01D5D46B0");
@@ -124,16 +117,15 @@ function cardbookAutocompleteSearch() {
 cardbookAutocompleteSearch.prototype = {
 
 	classID: cardbookAutocompleteSearchClassID,
-	QueryInterface: XPCOMUtils.generateQI(cardbookAutocompleteSearchInterfaces),
-	classInfo: XPCOMUtils.generateCI({
-		classID: cardbookAutocompleteSearchClassID,
-		contractID: "@mozilla.org/autocomplete/search;1?name=addrbook-cardbook",
-		classDescription: "Autocompletion search by CardBook",
-		interfaces: cardbookAutocompleteSearchInterfaces,
-		flags: 0
-	}),
+	QueryInterface: ChromeUtils.generateQI(cardbookAutocompleteSearchInterfaces),
+	// classInfo: XPCOMUtils.generateCI({
+	// 	classID: cardbookAutocompleteSearchClassID,
+	// 	contractID: "@mozilla.org/autocomplete/search;1?name=addrbook-cardbook",
+	// 	classDescription: "Autocompletion search by CardBook",
+	// 	interfaces: cardbookAutocompleteSearchInterfaces,
+	// 	flags: 0
+	// }),
 
-	debugMode: false,
 	showAddressbookComments: false,
 	proposeConcatEmails: false,
 	autocompleteWithColor: true,
@@ -150,12 +142,12 @@ cardbookAutocompleteSearch.prototype = {
 	identity: null,
 	
 	addResult: function addResult(aResult, aEmailValue, aComment, aPopularity, aType, aStyle, aLowerFn, aDirPrefId, aEmail) {
-		if (aEmailValue != null && aEmailValue !== undefined && aEmailValue != "") {
+		if (aEmailValue) {
 			var myComment = "";
-			if (aComment != null && aComment !== undefined) {
+			if (aComment) {
 				myComment = aComment;
 			}
-			if (this.debugMode) {
+			if (cardbookRepository.debugMode) {
 				myComment += " [" + aType + ":" + aPopularity + "]";
 			}
 
@@ -271,8 +263,8 @@ cardbookAutocompleteSearch.prototype = {
 	},
 
 	loadRestrictions: function (aMsgIdentity) {
-		var result = [];
-		result = cardbookPreferences.getAllRestrictions();
+		var resultArray = [];
+		resultArray = cardbookPreferences.getAllRestrictions();
 		this.ABInclRestrictions = {};
 		this.ABExclRestrictions = {};
 		this.catInclRestrictions = {};
@@ -281,25 +273,24 @@ cardbookAutocompleteSearch.prototype = {
 			this.ABInclRestrictions["length"] = 0;
 			return;
 		}
-		for (var i = 0; i < result.length; i++) {
-			var resultArray = result[i].split("::");
-			if ((resultArray[0] == "true") && ((resultArray[2] == aMsgIdentity) || (resultArray[2] == "allMailAccounts"))) {
-				if (resultArray[1] == "include") {
-					this.ABInclRestrictions[resultArray[3]] = 1;
-					if (resultArray[4] && resultArray[4] != null && resultArray[4] !== undefined && resultArray[4] != "") {
-						if (!(this.catInclRestrictions[resultArray[3]])) {
-							this.catInclRestrictions[resultArray[3]] = {};
+		for (let result of resultArray) {
+			if ((result[0] == "true") && ((result[2] == aMsgIdentity) || (result[2] == "allMailAccounts"))) {
+				if (result[1] == "include") {
+					this.ABInclRestrictions[result[3]] = 1;
+					if (result[4]) {
+						if (!(this.catInclRestrictions[result[3]])) {
+							this.catInclRestrictions[result[3]] = {};
 						}
-						this.catInclRestrictions[resultArray[3]][resultArray[4]] = 1;
+						this.catInclRestrictions[result[3]][result[4]] = 1;
 					}
 				} else {
-					if (resultArray[4] && resultArray[4] != null && resultArray[4] !== undefined && resultArray[4] != "") {
-						if (!(this.catExclRestrictions[resultArray[3]])) {
-							this.catExclRestrictions[resultArray[3]] = {};
+					if (result[4]) {
+						if (!(this.catExclRestrictions[result[3]])) {
+							this.catExclRestrictions[result[3]] = {};
 						}
-						this.catExclRestrictions[resultArray[3]][resultArray[4]] = 1;
+						this.catExclRestrictions[result[3]][result[4]] = 1;
 					} else {
-						this.ABExclRestrictions[resultArray[3]] = 1;
+						this.ABExclRestrictions[result[3]] = 1;
 					}
 				}
 			}
@@ -335,15 +326,14 @@ cardbookAutocompleteSearch.prototype = {
 
 		this.stopSearch();
 		
-		aSearchString = cardbookRepository.makeSearchString(aSearchString);
+		var newSearchString = cardbookRepository.makeSearchString(aSearchString);
 
-		this.debugMode = cardbookPreferences.getBoolPref("extensions.cardbook.debugMode");
 		this.sortUsePopularity = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteSortByPopularity");
 		this.showAddressbookComments = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteShowAddressbook");
 		this.useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
 		this.proposeConcatEmails = cardbookPreferences.getBoolPref("extensions.cardbook.proposeConcatEmails");
 		this.autocompleteWithColor = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteWithColor");
-		this.useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
+		this.useColor = cardbookRepository.useColor;
 
 		if (cardbookRepository.autocompleteRestrictSearch) {
 			var mySearchArray = cardbookRepository.cardbookCardShortSearch;
@@ -356,24 +346,23 @@ cardbookAutocompleteSearch.prototype = {
 		this.loadRestrictions(this.identity);
 		
 		// add Cards
-		for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-			if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
-				var myDirPrefId = cardbookRepository.cardbookAccounts[i][4];
+		for (let account of cardbookRepository.cardbookAccounts) {
+			if (account[1] && account[5] && account[6] != "SEARCH") {
+				var myDirPrefId = account[4];
 				if (cardbookRepository.verifyABRestrictions(myDirPrefId, "allAddressBooks", this.ABExclRestrictions, this.ABInclRestrictions)) {
-					var myType = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]);
+					var myType = cardbookRepository.getABIconType(account[6]);
 					var myComment = null;
 					if (this.showAddressbookComments) {
 						// display addressbook name in the comments column
-						myComment = cardbookRepository.cardbookAccounts[i][0];
+						myComment = account[0];
 					}
 					for (var j in mySearchArray[myDirPrefId]) {
-						if (j.indexOf(aSearchString) >= 0 || aSearchString == "") {
-							for (var k = 0; k < mySearchArray[myDirPrefId][j].length; k++) {
-								var myCard = mySearchArray[myDirPrefId][j][k];
+						if (j.indexOf(newSearchString) >= 0 || newSearchString == "") {
+							for (let card of mySearchArray[myDirPrefId][j]) {
 								if (this.catExclRestrictions[myDirPrefId]) {
 									var add = true;
 									for (var l in this.catExclRestrictions[myDirPrefId]) {
-										if (myCard.categories.includes(l)) {
+										if (card.categories.includes(l)) {
 											add = false;
 											break;
 										}
@@ -385,7 +374,7 @@ cardbookAutocompleteSearch.prototype = {
 								if (this.catInclRestrictions[myDirPrefId]) {
 									var add = false;
 									for (var l in this.catInclRestrictions[myDirPrefId]) {
-										if (myCard.categories.includes(l)) {
+										if (card.categories.includes(l)) {
 											add = true;
 											break;
 										}
@@ -397,10 +386,10 @@ cardbookAutocompleteSearch.prototype = {
 
 								var myStyle = myType + "_";
 								if (this.autocompleteWithColor && this.useColor != "nothing") {
-									if (myCard.categories.length > 0) {
+									if (card.categories.length > 0) {
 										myStyle = myType + "_color_" + myDirPrefId;
-										for (var category in cardbookRepository.cardbookNodeColors) {
-											if (myCard.categories.includes(category)) {
+										for (let category in cardbookRepository.cardbookNodeColors) {
+											if (card.categories.includes(category)) {
 												myStyle = myType + "_color_category_" + cardbookUtils.formatCategoryForCss(category);
 												break;
 											}
@@ -416,10 +405,10 @@ cardbookAutocompleteSearch.prototype = {
 
 								var myMinPopularity = 0;
 								var first = true;
-								for (var l = 0; l < myCard.email.length; l++) {
+								for (var l = 0; l < card.email.length; l++) {
 									var myCurrentPopularity = 0;
-									if (cardbookRepository.cardbookMailPopularityIndex[myCard.email[l][0][0].toLowerCase()]) {
-										myCurrentPopularity = parseInt(cardbookRepository.cardbookMailPopularityIndex[myCard.email[l][0][0].toLowerCase()]);
+									if (cardbookRepository.cardbookMailPopularityIndex[card.email[l][0][0].toLowerCase()]) {
+										myCurrentPopularity = parseInt(cardbookRepository.cardbookMailPopularityIndex[card.email[l][0][0].toLowerCase()]);
 										if (first) {
 											myMinPopularity = myCurrentPopularity;
 											first = false;
@@ -429,25 +418,25 @@ cardbookAutocompleteSearch.prototype = {
 										myMinPopularity = myCurrentPopularity;
 									}
 									if (this.useOnlyEmail) {
-										this.addResult(result, myCard.email[l][0][0], myComment, myCurrentPopularity, "CB_ONE", myStyle, myCard.fn.toLowerCase(), myDirPrefId,  myCard.email[l][0][0]);
+										this.addResult(result, card.email[l][0][0], myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
 									} else {
-										var myCurrentEmail = MailServices.headerParser.makeMimeAddress(myCard.fn, myCard.email[l][0][0]);
-										this.addResult(result, myCurrentEmail, myComment, myCurrentPopularity, "CB_ONE", myStyle, myCard.fn.toLowerCase(), myDirPrefId,  myCard.email[l][0][0]);
+										var myCurrentEmail = MailServices.headerParser.makeMimeAddress(card.fn, card.email[l][0][0]);
+										this.addResult(result, myCurrentEmail, myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
 									}
 								}
 								// add Lists
-								if (myCard.isAList) {
-									if (cardbookRepository.cardbookMailPopularityIndex[myCard.fn.toLowerCase()]) {
-										myCurrentPopularity = cardbookRepository.cardbookMailPopularityIndex[myCard.fn.toLowerCase()];
+								if (card.isAList) {
+									if (cardbookRepository.cardbookMailPopularityIndex[card.fn.toLowerCase()]) {
+										myCurrentPopularity = cardbookRepository.cardbookMailPopularityIndex[card.fn.toLowerCase()];
 									}
-									this.addResult(result, myCard.fn + " <" + myCard.fn + ">", myComment, myCurrentPopularity, "CB_LIST", myStyle, myCard.fn.toLowerCase(), myDirPrefId, myCard.fn);
+									this.addResult(result, card.fn + " <" + card.fn + ">", myComment, myCurrentPopularity, "CB_LIST", myStyle, card.fn.toLowerCase(), myDirPrefId, card.fn);
 								} else {
 									// otherwise it is already fetched above
-									if (this.proposeConcatEmails && myCard.emails.length > 1) {
+									if (this.proposeConcatEmails && card.emails.length > 1) {
 										if (this.useOnlyEmail) {
-											this.addResult(result, myCard.emails.join(" , "), myComment, myMinPopularity, "CB_ALL", myStyle, myCard.fn.toLowerCase(), myDirPrefId, myCard.emails.join(" , "));
+											this.addResult(result, card.emails.join(" , "), myComment, myMinPopularity, "CB_ALL", myStyle, card.fn.toLowerCase(), myDirPrefId, card.emails.join(" , "));
 										} else {
-											this.addResult(result, cardbookUtils.getMimeEmailsFromCards([myCard]).join(" , "), myComment, myMinPopularity, "CB_ALL", myStyle, myCard.fn.toLowerCase(), myDirPrefId, myCard.emails.join(" , "));
+											this.addResult(result, cardbookUtils.getMimeEmailsFromCards([card]).join(" , "), myComment, myMinPopularity, "CB_ALL", myStyle, card.fn.toLowerCase(), myDirPrefId, card.emails.join(" , "));
 										}
 									}
 								}
@@ -459,25 +448,24 @@ cardbookAutocompleteSearch.prototype = {
 		}
 		
 		// add Categories
-		for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-			if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
-				var myDirPrefId = cardbookRepository.cardbookAccounts[i][4];
+		for (let account of cardbookRepository.cardbookAccounts) {
+			if (account[1] && account[5] && account[6] != "SEARCH") {
+				var myDirPrefId = account[4];
 				if (cardbookRepository.verifyABRestrictions(myDirPrefId, "allAddressBooks", this.ABExclRestrictions, this.ABInclRestrictions)) {
-					var myType = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]);
+					var myType = cardbookRepository.getABIconType(account[6]);
 					var myComment = null;
 					if (this.showAddressbookComments) {
 						// display addressbook name in the comments column
 						myComment = cardbookPreferences.getName(myDirPrefId);
 					}
-					for (var j = 0; j < cardbookRepository.cardbookAccountsCategories[myDirPrefId].length; j++) {
-						var myCategory = cardbookRepository.cardbookAccountsCategories[myDirPrefId][j];
-						if (((!(this.catInclRestrictions[myDirPrefId])) && (myCategory != cardbookRepository.cardbookUncategorizedCards)) ||
-								((this.catInclRestrictions[myDirPrefId]) && (this.catInclRestrictions[myDirPrefId][myCategory]))) {
-							if (cardbookRepository.makeSearchString(myCategory).indexOf(aSearchString) >= 0) {
+					for (let category of cardbookRepository.cardbookAccountsCategories[myDirPrefId]) {
+						if (((!(this.catInclRestrictions[myDirPrefId])) && (category != cardbookRepository.cardbookUncategorizedCards)) ||
+								((this.catInclRestrictions[myDirPrefId]) && (this.catInclRestrictions[myDirPrefId][category]))) {
+							if (cardbookRepository.makeSearchString(category).indexOf(newSearchString) >= 0) {
 								if (this.catExclRestrictions[myDirPrefId]) {
 									var add = true;
 									for (var k in this.catExclRestrictions[myDirPrefId]) {
-										if (myCategory == k) {
+										if (category == k) {
 											add = false;
 											break;
 										}
@@ -486,12 +474,12 @@ cardbookAutocompleteSearch.prototype = {
 										continue;
 									}
 								}
-								if (cardbookRepository.cardbookNodeColors[myCategory]) {
-									var myStyle = myType + "_color_category_" + cardbookUtils.formatCategoryForCss(myCategory);
+								if (cardbookRepository.cardbookNodeColors[category]) {
+									var myStyle = myType + "_color_category_" + cardbookUtils.formatCategoryForCss(category);
 								} else {
 									var myStyle = myType + "_color_" + myDirPrefId;
 								}
-								this.addResult(result, myCategory, myComment, 0, "CB_CAT", myStyle, myCategory.toLowerCase(), myDirPrefId, myCategory);
+								this.addResult(result, category, myComment, 0, "CB_CAT", myStyle, category.toLowerCase(), myDirPrefId, category);
 							}
 						}
 					}
@@ -533,7 +521,7 @@ cardbookAutocompleteSearch.prototype = {
 								if (myPrimaryEmail != "") {
 									var lSearchString = myABCard.getProperty("FirstName","") + myABCard.getProperty("LastName","") + myDisplayName + myABCard.getProperty("NickName","") + myPrimaryEmail;
 									lSearchString = cardbookRepository.makeSearchString(lSearchString);
-									if (lSearchString.indexOf(aSearchString) >= 0) {
+									if (lSearchString.indexOf(newSearchString) >= 0) {
 										if (myDisplayName == "") {
 											var delim = myPrimaryEmail.indexOf("@",0);
 											myDisplayName = myPrimaryEmail.substr(0,delim);
@@ -550,7 +538,7 @@ cardbookAutocompleteSearch.prototype = {
 								if (mySecondEmail != "") {
 									var lSearchString = myABCard.getProperty("FirstName","") + myABCard.getProperty("LastName","") + myDisplayName + myABCard.getProperty("NickName","") + mySecondEmail;
 									lSearchString = cardbookRepository.makeSearchString(lSearchString);
-									if (lSearchString.indexOf(aSearchString) >= 0) {
+									if (lSearchString.indexOf(newSearchString) >= 0) {
 										if (myDisplayName == "") {
 											var delim = mySecondEmail.indexOf("@",0);
 											myDisplayName = mySecondEmail.substr(0,delim);
@@ -567,7 +555,7 @@ cardbookAutocompleteSearch.prototype = {
 								var myABList = contactManager.getDirectory(myABCard.mailListURI);
 								var lSearchString = myDisplayName + myABList.listNickName + myABList.description;
 								lSearchString = cardbookRepository.makeSearchString(lSearchString);
-								if (lSearchString.indexOf(aSearchString) >= 0) {
+								if (lSearchString.indexOf(newSearchString) >= 0) {
 									var myPopularity = myABCard.getProperty("PopularityIndex", "0");
 									this.addResult(result,  MailServices.headerParser.makeMimeAddress(myDisplayName, myDisplayName), myComment, myPopularity, "TH_LIST", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId, myDisplayName);
 								}
@@ -779,14 +767,6 @@ cardbookAutocompleteSearch.prototype = {
 		return null;
 	}
 };
-
-
-var loader = Services.scriptloader;
-loader.loadSubScript("chrome://cardbook/content/wdw_log.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
-loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookSynchronization.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookMailPopularity.js");
 
 function NSGetFactory(cid) {
 	return (XPCOMUtils.generateNSGetFactory([cardbookAutocompleteSearch]))(cid);

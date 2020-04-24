@@ -1,18 +1,16 @@
 if ("undefined" == typeof(ovl_synchro)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var ovl_synchro = {
 
 		lTimerSync: null,
 		
 		initPrefs: function () {
+			if (cardbookRepository.firstLoad) {
+				return;
+			}
 			var prefs = Services.prefs.getDefaultBranch("extensions.cardbook.");
 			
 			prefs.setBoolPref("autocompletion", true);
@@ -35,7 +33,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setBoolPref("advancedTabView", false);
 			
 			prefs.setCharPref("panesView", "modern");
-			prefs.setBoolPref("syncAfterChange", false);
+			prefs.setBoolPref("syncAfterChange", true);
 			prefs.setBoolPref("initialSync", true);
 			prefs.setCharPref("initialSyncDelay", "0");
 			prefs.setCharPref("solveConflicts", "User");
@@ -53,8 +51,6 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("preferenceValueLabel", "");
 			
 			prefs.setBoolPref("firstRun", true);
-			prefs.setBoolPref("firstOpen", true);
-			prefs.setBoolPref("iconsMigrated", false);
 			
 			prefs.setCharPref("kindCustom", "X-ADDRESSBOOKSERVER-KIND");
 			prefs.setCharPref("memberCustom", "X-ADDRESSBOOKSERVER-MEMBER");
@@ -107,7 +103,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
 			prefs.setCharPref("categoryColors", "");
-			prefs.setCharPref("addonVersion", "38.1");
+			prefs.setCharPref("addonVersion", "43.9");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			prefs.setBoolPref("localDataEncryption", false);
@@ -143,9 +139,16 @@ if ("undefined" == typeof(ovl_synchro)) {
 				cardbookRepository.autocompleteRestrictSearch = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteRestrictSearch");
 				cardbookRepository.autocompleteRestrictSearchFields = cardbookPreferences.getStringPref("extensions.cardbook.autocompleteRestrictSearchFields").split('|');
 
+				// setting useColor
+				cardbookRepository.useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
+
 				// setting some display preferences
 				cardbookRepository.showNameAs = cardbookPreferences.getStringPref("extensions.cardbook.showNameAs");
 				cardbookRepository.dateDisplayedFormat = cardbookPreferences.getStringPref("extensions.cardbook.dateDisplayedFormat");
+
+				// setting some log preferences
+				cardbookRepository.debugMode = cardbookPreferences.getBoolPref("extensions.cardbook.debugMode");
+				cardbookRepository.statusInformationLineNumber = cardbookPreferences.getStringPref("extensions.cardbook.statusInformationLineNumber");
 
 				// setting cardbookGenderLookup for having lookups
 				cardbookRepository.setGenderLookup();
@@ -168,7 +171,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 				catch (e) {
 					cardbookRepository.cardbookNodeColors = {};
 				}
-				
+
 				// observers are needed not only UI but also for synchro
 				// there is no unregister launched
 				cardBookObserver.register();
@@ -194,14 +197,17 @@ if ("undefined" == typeof(ovl_synchro)) {
 		}
 	};
 
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
+	// otherwise indexedDB cannot be opened
+	let cookieBehavior = Services.prefs.getIntPref("network.cookie.cookieBehavior", 2);
+	if (cookieBehavior == 2) {
+		Services.prefs.setIntPref("network.cookie.cookieBehavior", 1);
+	}
 
 	// need to launch it a bit later
-	if (!cardbookRepository.firstLoad) {
-		ovl_synchro.initPrefs();
-	}
+	ovl_synchro.initPrefs();
+
+	cardbookMailPopularity.loadMailPopularity();
+
 	ovl_synchro.runBackgroundSync();
 
 };

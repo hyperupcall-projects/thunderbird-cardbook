@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
+<!-- for the groupbox -->
+<?xml-stylesheet type="text/css" href="chrome://messenger/skin/messenger.css"?>
 <!DOCTYPE window [
 	<!ENTITY % addressbooksEditDTD SYSTEM "chrome://cardbook/locale/wdw_addressbooksEdit.dtd"> %addressbooksEditDTD;
 	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
@@ -18,12 +19,12 @@
 	style="max-width:800px;max-height:600px;">
 	
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
+	<script src="chrome://cardbook/content/cardbookLog.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/cardbookActions.js"/>
-	<script src="chrome://cardbook/content/cardbookDates.js"/>
+	<script src="chrome://cardbook/content/cardbookUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/addressbooksconfiguration/wdw_addressbooksEdit.js"/>
-	<!-- // for converting old types -->
-	<script src="chrome://cardbook/content/cardbookTypes.js"/>
 
 	<keyset id="wdw_addressbooksEdit-keys">
 		<key keycode="VK_ESCAPE" oncommand="wdw_addressbooksEdit.cancel();"/>
@@ -40,7 +41,7 @@
 		<tabpanels>
 			<tabpanel orient="vertical" style="overflow:auto">
 				<groupbox>
-					<caption label="&generalTabLabel;" class="header"/>
+					<label class="header">&generalTabLabel;</label>
 					<hbox flex="1">
 						<grid align="center" flex="1">
 							<columns>
@@ -110,7 +111,7 @@
 
 			<tabpanel orient="vertical" style="overflow:auto">
 				<groupbox>
-					<caption label="&autoSyncGroupboxLabel;" class="header"/>
+					<label class="header">&autoSyncGroupboxLabel;</label>
 					<hbox align="center">
 						<checkbox id="autoSyncCheckBox" label="&autoSyncLabel;" accesskey="&autoSyncAccesskey;"
 							oncommand="wdw_addressbooksEdit.showAutoSyncInterval();"/>
@@ -126,7 +127,7 @@
 
 			<tabpanel orient="vertical" style="overflow:auto">
 				<groupbox flex="1">
-					<caption label="&fnFormulaCaption;" class="header"/>
+					<label class="header">&fnFormulaCaption;</label>
 					<description>&fnFormulaExplanation;</description>
 					<description class="indent">&formulaExplanation1;</description>
 					<description class="indent">&formulaExplanation2;</description>

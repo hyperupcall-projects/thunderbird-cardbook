@@ -1,13 +1,9 @@
 if ("undefined" == typeof(wdw_csvTranslator)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookTypes", "chrome://cardbook/content/cardbookTypes.js");
+	
 	var wdw_csvTranslator = {
 
 		cardbookeditlists : {},
@@ -33,7 +29,7 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 		},
 
 		getTranslatedField: function (aField, aLocale) {
-			if (aLocale != null && aLocale !== undefined && aLocale != "") {
+			if (aLocale) {
 				var strBundle = Services.strings.createBundle("resource://" + aLocale + "/cardbook.properties");
 			} else {
 				var strBundle = Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties");
@@ -194,7 +190,7 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 			for (var i = 0; i < numRanges; i++) {
 				aTree.view.selection.getRangeAt(i,start,end);
 				for (var j = start.value; j <= end.value; j++){
-					listOfUid.push([aTree.view.getCellText(j, {id: myTreeName + "Id"}), aTree.view.getCellText(j, {id: myTreeName + "Name"}), j]);
+					listOfUid.push([aTree.view.getCellText(j, aTree.columns.getNamedColumn(myTreeName + 'Id')), aTree.view.getCellText(j, aTree.columns.getNamedColumn(myTreeName + 'Name')), j]);
 				}
 			}
 			return listOfUid;
@@ -281,14 +277,14 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 				for (var i = 0; i < numRanges; i++) {
 					myTree.view.selection.getRangeAt(i,start,end);
 					for (var j = start.value; j <= end.value; j++){
-						var myId = myTree.view.getCellText(j, {id: myTree.id.replace("Tree", "") + "Id"});
+						var myId = myTree.view.getCellText(j, myTree.columns.getNamedColumn(myTree.id.replace('Tree', '') + 'Id'));
 						listOfUid.push(j+"::"+myId);
 					}
 				}
 				aEvent.dataTransfer.setData("text/plain", listOfUid.join("@@@@@"));
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_csvTranslator.startDrag error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_csvTranslator.startDrag error : " + e, "Error");
 			}
 		},
 
@@ -303,7 +299,7 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 				}
 			} else if (aTreeName == "addedColumnsTree") {
 				var myTree = document.getElementById('addedColumnsTree');
-				var myTarget = myTree.treeBoxObject.getRowAt(aEvent.clientX, aEvent.clientY);
+				var myTarget = myTree.getRowAt(aEvent.clientX, aEvent.clientY);
 					
 				for (var i = 0; i < myColumns.length; i++) {
 					var myTempArray = myColumns[i].split("::");
@@ -389,8 +385,8 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 			wdw_csvTranslator.setSyncControl();
 
 			document.title = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "MappingTitle");
-			document.getElementById('availableColumnsGroupboxLabel').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "availableColumnsGroupboxLabel");
-			document.getElementById('addedColumnsGroupboxLabel').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "addedColumnsGroupboxLabel");
+			document.getElementById('availableColumnsGroupboxLabel').value = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "availableColumnsGroupboxLabel");
+			document.getElementById('addedColumnsGroupboxLabel').value = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "addedColumnsGroupboxLabel");
 			
 			wdw_csvTranslator.cardbookeditlists.availableColumns = [];
 			wdw_csvTranslator.cardbookeditlists.addedColumns = [];
@@ -417,7 +413,7 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 				document.getElementById('fieldDelimiterTextBox').value = window.arguments[0].columnSeparator;
 				document.getElementById('guesslistavailableColumnsTreeButton').hidden = true;
 			} else if (window.arguments[0].mode == "import") {
-				document.getElementById('foundColumnsGroupboxLabel').label = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "foundColumnsGroupboxLabel");
+				document.getElementById('foundColumnsGroupboxLabel').value = cardbookRepository.strBundle.GetStringFromName(window.arguments[0].mode + "foundColumnsGroupboxLabel");
 				document.getElementById('includePrefLabel').hidden = true;
 				document.getElementById('includePrefCheckBox').hidden = true;
 				document.getElementById('lineHeaderCheckBox').setAttribute('checked', true);
@@ -469,34 +465,34 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 		},
 
 		loadTemplate: function () {
-			cardbookUtils.callFilePicker("fileSelectionTPLTitle", "OPEN", "TPL", wdw_csvTranslator.getDefaultTemplateName(), wdw_csvTranslator.loadTemplateNext);
+			cardbookWindowUtils.callFilePicker("fileSelectionTPLTitle", "OPEN", "TPL", wdw_csvTranslator.getDefaultTemplateName(), "", wdw_csvTranslator.loadTemplateNext);
 		},
 
 		loadTemplateNext: function (aFile) {
 			try {
-				if (aFile != null && aFile !== undefined && aFile != "") {
+				if (aFile) {
 					cardbookSynchronization.getFileDataAsync(aFile.path, wdw_csvTranslator.loadTemplateNext2, {});
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_csvTranslator.loadTemplateNext error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_csvTranslator.loadTemplateNext error : " + e, "Error");
 			}
 		},
 
 		loadTemplateNext2: function (aContent, aParams) {
 			try {
-				if (aContent != null && aContent !== undefined && aContent != "") {
+				if (aContent) {
 					wdw_csvTranslator.cardbookeditlists.addedColumns = wdw_csvTranslator.getTemplate(aContent);
 					wdw_csvTranslator.displayListTrees("addedColumns");
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_csvTranslator.loadTemplateNext2 error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_csvTranslator.loadTemplateNext2 error : " + e, "Error");
 			}
 		},
 
 		saveTemplate: function () {
-			cardbookUtils.callFilePicker("fileCreationTPLTitle", "SAVE", "TPL", wdw_csvTranslator.getDefaultTemplateName(), wdw_csvTranslator.saveTemplateNext);
+			cardbookWindowUtils.callFilePicker("fileCreationTPLTitle", "SAVE", "TPL", wdw_csvTranslator.getDefaultTemplateName(), "", wdw_csvTranslator.saveTemplateNext);
 		},
 
 		saveTemplateNext: function (aFile) {
@@ -513,7 +509,7 @@ if ("undefined" == typeof(wdw_csvTranslator)) {
 				cardbookSynchronization.writeContentToFile(aFile.path, result.join('|'), "UTF8");
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_csvTranslator.saveTemplateNext error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_csvTranslator.saveTemplateNext error : " + e, "Error");
 			}
 		},
 

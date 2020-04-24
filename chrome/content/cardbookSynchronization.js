@@ -1,24 +1,41 @@
 if ("undefined" == typeof(cardbookSynchronization)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("resource://gre/modules/NetUtil.jsm");
-		ChromeUtils.import("resource://gre/modules/FileUtils.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { FileUtils } = ChromeUtils.import("resource://gre/modules/FileUtils.jsm");
+	var { AppConstants } = ChromeUtils.import("resource://gre/modules/AppConstants.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	var { OS } = ChromeUtils.import("resource://gre/modules/osfile.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronizationGoogle", "chrome://cardbook/content/cardbookSynchronizationGoogle.js");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronizationYahoo", "chrome://cardbook/content/cardbookSynchronizationYahoo.js");
+
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("resource://gre/modules/NetUtil.jsm");
-		Components.utils.import("resource://gre/modules/FileUtils.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	if ("undefined" == typeof(cardbookLog)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookLog", "chrome://cardbook/content/cardbookLog.js");
+	}
+	if ("undefined" == typeof(cardbookComplexSearch)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookComplexSearch", "chrome://cardbook/content/complexSearch/cardbookComplexSearch.js");
+	}
+	if ("undefined" == typeof(cardbookUtils)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
 	}
 
+	var loader = Services.scriptloader;
+	loader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js", this);
+	loader.loadSubScript("chrome://cardbook/content/cardbookActions.js", this);
+	loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js");
+	loader.loadSubScript("chrome://cardbook/content/cardbookPasswordManager.js");
+	loader.loadSubScript("chrome://cardbook/content/cardbookDiscovery.js");
+	
+	var EXPORTED_SYMBOLS = ["cardbookSynchronization"];
 	var cardbookSynchronization = {
 
-		initDiscovery: function(aPrefId) {
+		initDiscoveryOperations: function(aPrefId) {
 			cardbookRepository.cardbookServerValidation[aPrefId] = {};
 		},
 		
-		stopDiscovery: function(aPrefId) {
+		stopDiscoveryOperations: function(aPrefId) {
 			delete cardbookRepository.cardbookServerValidation[aPrefId];
 		},
 		
@@ -46,8 +63,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			cardbookRepository.cardbookServerDiscoveryError[aPrefId] = 0;
 			cardbookRepository.cardbookServerSyncRequest[aPrefId] = 0;
 			cardbookRepository.cardbookServerSyncResponse[aPrefId] = 0;
-			cardbookRepository.cardbookServerSyncLoadCacheDone[aPrefId] = 0;
-			cardbookRepository.cardbookServerSyncLoadCacheTotal[aPrefId] = 0;
 			cardbookRepository.cardbookServerSyncDone[aPrefId] = 0;
 			cardbookRepository.cardbookServerSyncTotal[aPrefId] = 0;
 			cardbookRepository.cardbookServerSyncError[aPrefId] = 0;
@@ -98,23 +113,23 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 
 		getRequest: function(aPrefId, aPrefName) {
-			if (aPrefId != null && aPrefId !== undefined && aPrefId != "") {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookComplexSearchRequest : ", cardbookRepository.cardbookComplexSearchRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookComplexSearchReloadRequest : ", cardbookRepository.cardbookComplexSearchReloadRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookAccessTokenRequest : ", cardbookRepository.cardbookAccessTokenRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookRefreshTokenRequest : ", cardbookRepository.cardbookRefreshTokenRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDiscoveryRequest : ", cardbookRepository.cardbookServerDiscoveryRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerGetRequest : ", cardbookRepository.cardbookServerGetRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerGetForMergeRequest : ", cardbookRepository.cardbookServerGetForMergeRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerMultiGetRequest : ", cardbookRepository.cardbookServerMultiGetRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedRequest : ", cardbookRepository.cardbookServerUpdatedRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerCreatedRequest : ", cardbookRepository.cardbookServerCreatedRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDeletedRequest : ", cardbookRepository.cardbookServerDeletedRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDirRequest : ", cardbookRepository.cardbookDirRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookFileRequest : ", cardbookRepository.cardbookFileRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDBRequest : ", cardbookRepository.cardbookDBRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookImageGetRequest : ", cardbookRepository.cardbookImageGetRequest[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncRequest : ", cardbookRepository.cardbookServerSyncRequest[aPrefId]);
+			if (aPrefId) {
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookComplexSearchRequest : ", cardbookRepository.cardbookComplexSearchRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookComplexSearchReloadRequest : ", cardbookRepository.cardbookComplexSearchReloadRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookAccessTokenRequest : ", cardbookRepository.cardbookAccessTokenRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookRefreshTokenRequest : ", cardbookRepository.cardbookRefreshTokenRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDiscoveryRequest : ", cardbookRepository.cardbookServerDiscoveryRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerGetRequest : ", cardbookRepository.cardbookServerGetRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerGetForMergeRequest : ", cardbookRepository.cardbookServerGetForMergeRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerMultiGetRequest : ", cardbookRepository.cardbookServerMultiGetRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedRequest : ", cardbookRepository.cardbookServerUpdatedRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerCreatedRequest : ", cardbookRepository.cardbookServerCreatedRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDeletedRequest : ", cardbookRepository.cardbookServerDeletedRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDirRequest : ", cardbookRepository.cardbookDirRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookFileRequest : ", cardbookRepository.cardbookFileRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDBRequest : ", cardbookRepository.cardbookDBRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookImageGetRequest : ", cardbookRepository.cardbookImageGetRequest[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncRequest : ", cardbookRepository.cardbookServerSyncRequest[aPrefId]);
 				return cardbookRepository.cardbookComplexSearchRequest[aPrefId] +
 						cardbookRepository.cardbookComplexSearchReloadRequest[aPrefId] +
 						cardbookRepository.cardbookAccessTokenRequest[aPrefId] +
@@ -132,22 +147,22 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookRepository.cardbookImageGetRequest[aPrefId] +
 						cardbookRepository.cardbookServerSyncRequest[aPrefId];
 			} else {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookComplexSearchRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookComplexSearchReloadRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchReloadRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookAccessTokenRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookAccessTokenRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookRefreshTokenRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookRefreshTokenRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDiscoveryRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerDiscoveryRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerGetRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerGetRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerGetForMergeRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerGetForMergeRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerMultiGetRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerCreatedRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDeletedRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookDirRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookDirRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookFileRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookFileRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookDBRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookDBRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookImageGetRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookImageGetRequest));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookComplexSearchRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookComplexSearchReloadRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchReloadRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookAccessTokenRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookAccessTokenRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookRefreshTokenRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookRefreshTokenRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDiscoveryRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerDiscoveryRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerGetRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerGetRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerGetForMergeRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerGetForMergeRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerMultiGetRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerCreatedRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDeletedRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookDirRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookDirRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookFileRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookFileRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookDBRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookDBRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookImageGetRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookImageGetRequest));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncRequest : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncRequest));
 				return cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchRequest) +
 						cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchReloadRequest) +
 						cardbookUtils.sumElements(cardbookRepository.cardbookAccessTokenRequest) +
@@ -168,23 +183,23 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 		
 		getResponse: function(aPrefId, aPrefName) {
-			if (aPrefId != null && aPrefId !== undefined && aPrefId != "") {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookComplexSearchResponse : ", cardbookRepository.cardbookComplexSearchResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookComplexSearchReloadResponse : ", cardbookRepository.cardbookComplexSearchReloadResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookAccessTokenResponse : ", cardbookRepository.cardbookAccessTokenResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookRefreshTokenResponse : ", cardbookRepository.cardbookRefreshTokenResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDiscoveryResponse : ", cardbookRepository.cardbookServerDiscoveryResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerGetResponse : ", cardbookRepository.cardbookServerGetResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerGetForMergeResponse : ", cardbookRepository.cardbookServerGetForMergeResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerMultiGetResponse : ", cardbookRepository.cardbookServerMultiGetResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedResponse : ", cardbookRepository.cardbookServerUpdatedResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerCreatedResponse : ", cardbookRepository.cardbookServerCreatedResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDeletedResponse : ", cardbookRepository.cardbookServerDeletedResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDirResponse : ", cardbookRepository.cardbookDirResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookFileResponse : ", cardbookRepository.cardbookFileResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDBResponse : ", cardbookRepository.cardbookDBResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookImageGetResponse : ", cardbookRepository.cardbookImageGetResponse[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncResponse : ", cardbookRepository.cardbookServerSyncResponse[aPrefId]);
+			if (aPrefId) {
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookComplexSearchResponse : ", cardbookRepository.cardbookComplexSearchResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookComplexSearchReloadResponse : ", cardbookRepository.cardbookComplexSearchReloadResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookAccessTokenResponse : ", cardbookRepository.cardbookAccessTokenResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookRefreshTokenResponse : ", cardbookRepository.cardbookRefreshTokenResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDiscoveryResponse : ", cardbookRepository.cardbookServerDiscoveryResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerGetResponse : ", cardbookRepository.cardbookServerGetResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerGetForMergeResponse : ", cardbookRepository.cardbookServerGetForMergeResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerMultiGetResponse : ", cardbookRepository.cardbookServerMultiGetResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedResponse : ", cardbookRepository.cardbookServerUpdatedResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerCreatedResponse : ", cardbookRepository.cardbookServerCreatedResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDeletedResponse : ", cardbookRepository.cardbookServerDeletedResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDirResponse : ", cardbookRepository.cardbookDirResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookFileResponse : ", cardbookRepository.cardbookFileResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDBResponse : ", cardbookRepository.cardbookDBResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookImageGetResponse : ", cardbookRepository.cardbookImageGetResponse[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncResponse : ", cardbookRepository.cardbookServerSyncResponse[aPrefId]);
 				return cardbookRepository.cardbookComplexSearchResponse[aPrefId] +
 						cardbookRepository.cardbookComplexSearchReloadResponse[aPrefId] +
 						cardbookRepository.cardbookAccessTokenResponse[aPrefId] +
@@ -202,22 +217,22 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookRepository.cardbookImageGetResponse[aPrefId] +
 						cardbookRepository.cardbookServerSyncResponse[aPrefId];
 			} else {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookComplexSearchResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookComplexSearchReloadResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchReloadResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookAccessTokenResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookAccessTokenResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookRefreshTokenResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookRefreshTokenResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDiscoveryResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerDiscoveryResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerGetResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerGetResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerGetForMergeResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerGetForMergeResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerMultiGetResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerCreatedResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDeletedResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookDirResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookDirResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookFileResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookFileResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookDBResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookDBResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookImageGetResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookImageGetResponse));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookComplexSearchResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookComplexSearchReloadResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchReloadResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookAccessTokenResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookAccessTokenResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookRefreshTokenResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookRefreshTokenResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDiscoveryResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerDiscoveryResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerGetResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerGetResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerGetForMergeResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerGetForMergeResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerMultiGetResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerCreatedResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDeletedResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookDirResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookDirResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookFileResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookFileResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookDBResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookDBResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookImageGetResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookImageGetResponse));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncResponse : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncResponse));
 				return cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchResponse) +
 						cardbookUtils.sumElements(cardbookRepository.cardbookComplexSearchReloadResponse) +
 						cardbookUtils.sumElements(cardbookRepository.cardbookAccessTokenResponse) +
@@ -238,29 +253,29 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 		
 		getDone: function(aPrefId, aPrefName) {
-			if (aPrefId != null && aPrefId !== undefined && aPrefId != "") {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncDone : ", cardbookRepository.cardbookServerSyncDone[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncCompareWithCacheDone : ", cardbookRepository.cardbookServerSyncCompareWithCacheDone[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncHandleRemainingDone : ", cardbookRepository.cardbookServerSyncHandleRemainingDone[aPrefId]);
+			if (aPrefId) {
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncDone : ", cardbookRepository.cardbookServerSyncDone[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncCompareWithCacheDone : ", cardbookRepository.cardbookServerSyncCompareWithCacheDone[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncHandleRemainingDone : ", cardbookRepository.cardbookServerSyncHandleRemainingDone[aPrefId]);
 				return cardbookRepository.cardbookServerSyncDone[aPrefId];
 			} else {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncDone : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncDone));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncCompareWithCacheDone : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncCompareWithCacheDone));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncHandleRemainingDone : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncHandleRemainingDone));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncDone : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncDone));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncCompareWithCacheDone : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncCompareWithCacheDone));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncHandleRemainingDone : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncHandleRemainingDone));
 				return cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncDone);
 			}
 		},
 		
 		getTotal: function(aPrefId, aPrefName) {
-			if (aPrefId != null && aPrefId !== undefined && aPrefId != "") {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncTotal : ", cardbookRepository.cardbookServerSyncTotal[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncCompareWithCacheTotal : ", cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aPrefId]);
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncHandleRemainingTotal : ", cardbookRepository.cardbookServerSyncHandleRemainingTotal[aPrefId]);
+			if (aPrefId) {
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncTotal : ", cardbookRepository.cardbookServerSyncTotal[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncCompareWithCacheTotal : ", cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aPrefId]);
+				cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncHandleRemainingTotal : ", cardbookRepository.cardbookServerSyncHandleRemainingTotal[aPrefId]);
 				return cardbookRepository.cardbookServerSyncTotal[aPrefId];
 			} else {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncTotal : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncTotal));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncCompareWithCacheTotal : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncCompareWithCacheTotal));
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncHandleRemainingTotal : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncHandleRemainingTotal));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncTotal : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncTotal));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncCompareWithCacheTotal : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncCompareWithCacheTotal));
+				cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerSyncHandleRemainingTotal : ", cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncHandleRemainingTotal));
 				return cardbookUtils.sumElements(cardbookRepository.cardbookServerSyncTotal);
 			}
 		},
@@ -372,7 +387,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			var myArgs = {message: aMessage, button1: aButton1, button2: aButton2, button3: aButton3, button4: aButton4,
 							confirmMessage: aConfirmMessage, confirmValue: aConfirmValue,
 							result: "cancel", resultConfirm: false};
-			var myWindow = window.openDialog("chrome://cardbook/content/wdw_cardbookAskUser.xul", "", cardbookRepository.modalWindowParams, myArgs);
+			Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/wdw_cardbookAskUser.xul", "", cardbookRepository.modalWindowParams, myArgs);
 			return {result: myArgs.result, resultConfirm: myArgs.resultConfirm};
 		},
 		
@@ -438,82 +453,34 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 		
-		getFileBinary: function (aFileURI) {
-			var content = "";
-			var data = "";
-			var file = aFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
-
-			if (file.exists() && file.isReadable()) {
-				var fstream = Components.classes["@mozilla.org/network/file-input-stream;1"].createInstance(Components.interfaces.nsIFileInputStream);
-				fstream.init(file, 0x01, 0004, 0);
-				var bStream = Components.classes["@mozilla.org/binaryinputstream;1"].createInstance(Components.interfaces.nsIBinaryInputStream);
-				bStream.setInputStream(fstream);
-				data = bStream.readBytes(bStream.available());
-				bStream.close();
-				fstream.close();
-			}
-			return data;
-		},
-
 		getFileDataAsync: function (aFilePath, aCallback, aParams) {
-			function readFile(aChannel, aCallback, aParams) {
-				NetUtil.asyncFetch(aChannel, function (inputStream, status) {
-					if (!Components.isSuccessCode(status)) {
-						if (aParams.showError) {
-							wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.getFileDataAsync error : filename : " + aChannel.URI.path, "Error");
-						}
-						aCallback("", aParams);
-						return;
+			let decoder = new TextDecoder();
+			let promise = OS.File.read(aFilePath);
+			promise = promise.then(
+				function onSuccess(array) {
+					aCallback(decoder.decode(array), aParams);
+				},
+				function onError() {
+					if (aParams.showError) {
+						cardbookLog.updateStatusProgressInformation("cardbookSynchronization.getFileDataAsync error : filename : " + aFilePath, "Error");
 					}
-					try {
-						var data = NetUtil.readInputStreamToString(inputStream, inputStream.available());
-					} catch (e) {
-						// The file is empty.
-						if (e.name == "NS_BASE_STREAM_CLOSED") {
-							data = "";
-						} else {
-							data = "";
-						}
-					}
-					try {
-						// for UT8 files
-						var utf8Converter = Components.classes["@mozilla.org/intl/utf8converterservice;1"].getService(Components.interfaces.nsIUTF8ConverterService);
-						var dataConverted = utf8Converter.convertURISpecToUTF8(data, "UTF-8");
-					} catch (e) {
-						// for non UTF8 files
-						var dataConverted = data;
-					}
-					aCallback(dataConverted, aParams);
-				});
-			}
-			var myFileURISpec = "file:///" + aFilePath;
-			var myFileURI = Services.io.newURI(myFileURISpec, null, null);
-			var myChannel = Services.io.newChannelFromURI2(myFileURI,
-															 null,
-															 Services.scriptSecurityManager.getSystemPrincipal(),
-															 null,
-															 Components.interfaces.nsILoadInfo.SEC_REQUIRE_SAME_ORIGIN_DATA_INHERITS,
-															 Components.interfaces.nsIContentPolicy.TYPE_OTHER);
-
-			readFile(myChannel, aCallback, aParams);
+					aCallback("", aParams);
+				}
+			);
 		},
 
 		writeFileDataAsync: function (aFilePath, aData, aCallback, aParams) {
-			function writeFile(aFile, aData, aCallback, aParams) {
-				var ostream = FileUtils.openSafeFileOutputStream(aFile)
-				var converter = Components.classes["@mozilla.org/intl/scriptableunicodeconverter"].createInstance(Components.interfaces.nsIScriptableUnicodeConverter);
-				converter.charset = "UTF-8";
-				var istream = converter.convertToInputStream(aData);
-				NetUtil.asyncCopy(istream, ostream, function (status) {
-					if (!Components.isSuccessCode(status)) {
-						wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.writeFileDataAsync error : filename : " + aFile.path, "Error");
-						return;
-					}
+			let encoder = new TextEncoder();
+			let array = encoder.encode(aData);
+			let promise = OS.File.writeAtomic(aFilePath, array, {tmpPath: aFilePath + ".tmp"});
+			promise = promise.then(
+				function onSuccess() {
 					aCallback(aParams);
-				});
-			}
-			var myFile = FileUtils.File(aFilePath);
-			writeFile(myFile, aData, aCallback, aParams);
+				},
+				function onError() {
+					cardbookLog.updateStatusProgressInformation("cardbookSynchronization.writeFileDataAsync error : filename : " + aFilePath, "Error");
+				}
+			);
 		},
 
 		// from Sogo
@@ -609,118 +576,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			return false;
 		},
 
-		cacheDeleteMediaCard: function(aCard) {
-			try {
-				var myPrefName = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
-				var mediaName = [ 'photo', 'logo', 'sound' ];
-
-				for (var i in mediaName) {
-					var cacheDir = cardbookUtils.getMediaCacheFile(aCard.uid, aCard.dirPrefId, aCard.etag, mediaName[i], aCard[mediaName[i]].extension);
-					if (cacheDir.exists() && cacheDir.isFile()) {
-						cacheDir.remove(true);
-						wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : Contact " + aCard.fn + " " + [mediaName[i]] + " deleted from cache");
-					}
-				}
-			}
-			catch(e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.cacheDeleteMediaCard error : " + e, "Error");
-			}
-		},
-
-		cachePutMediaCard: function(aCard, aField, aPrefIdType) {
-			try {
-				var myPrefName = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
-
-				var cacheDir = cardbookUtils.getMediaCacheFile(aCard.uid, aCard.dirPrefId, aCard.etag, aField, aCard[aField].extension);
-				if (aCard[aField].value != null && aCard[aField].value !== undefined && aCard[aField].value != "") {
-					if (aPrefIdType === "FILE" || aPrefIdType === "DIRECTORY") {
-						if (!(cacheDir.exists() && cacheDir.isFile())) {
-							cardbookSynchronization.writeContentToFile(cacheDir.path, aCard[aField].value, "NOUTF8");
-							wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " " + aField + " written to cache");
-						}
-						aCard[aField].localURI = "file:///" + cacheDir.path;
-						aCard[aField].value = "";
-						aCard[aField].extension = cardbookUtils.getFileNameExtension(cacheDir.leafName);
-					} else {
-						cardbookSynchronization.writeContentToFile(cacheDir.path, aCard[aField].value, "NOUTF8");
-						aCard[aField].localURI = "file:///" + cacheDir.path;
-						aCard[aField].value = "";
-						aCard[aField].extension = cardbookUtils.getFileNameExtension(cacheDir.leafName);
-						wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " " + aField + " written to cache");
-					}
-				} else if (aCard[aField].localURI != null && aCard[aField].localURI !== undefined && aCard[aField].localURI != "") {
-					if (!cacheDir.exists()) {
-						var myFileURI = Services.io.newURI(aCard[aField].localURI, null, null);
-						var myFile1 = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
-						myFile1.copyToFollowingLinks(cacheDir.parent,cacheDir.leafName);
-						aCard[aField].localURI = "file:///" + cacheDir.path;
-					}
-				} else if (aCard[aField].URI != null && aCard[aField].URI !== undefined && aCard[aField].URI != "") {
-					if (!cacheDir.exists()) {
-						if (aCard[aField].URI.startsWith("http")) {
-							var listener_getimage = {
-								onDAVQueryComplete: function(status, response, askCertificate, etag) {
-									if (status > 199 && status < 400) {
-										cardbookUtils.formatStringForOutput("serverCardGetImageOK", [aImageConnection.connDescription, aCard.fn]);
-										var cacheDir = cardbookUtils.getMediaCacheFile(aCard.uid, aCard.dirPrefId, aCard.etag, aField, aCard[aField].extension);
-										cardbookSynchronization.writeContentToFile(cacheDir.path, response, "NOUTF8");
-										aCard[aField].localURI = "file:///" + cacheDir.path;
-									} else {
-										cardbookRepository.cardbookImageGetError[aCard.dirPrefId]++;
-										cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aImageConnection.connDescription, aCard.fn, aImageConnection.connUrl, status], "Error");
-									}
-									cardbookRepository.cardbookImageGetResponse[aCard.dirPrefId]++;
-								}
-							};
-							var aDescription = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
-							var aImageConnection = {connPrefId: aCard.dirPrefId, connUrl: aCard[aField].URI, connDescription: aDescription};
-							var request = new cardbookWebDAV(aImageConnection, listener_getimage);
-							cardbookUtils.formatStringForOutput("serverCardGettingImage", [aImageConnection.connDescription, aCard.fn]);
-							cardbookRepository.cardbookImageGetRequest[aCard.dirPrefId]++;
-							request.getimage();
-						} else if (aCard[aField].URI.startsWith("file")) {
-							var myType = cardbookPreferences.getType(aCard.dirPrefId);
-							if (myType == "FILE" || myType == "DIRECTORY") {
-								var myBaseURIPath = "file:///" + cardbookPreferences.getUrl(aCard.dirPrefId);
-								if (myType == "DIRECTORY") {
-									if (Services.appinfo.OS == "WINNT") {
-										var mySep = "\\";
-									} else {
-										var mySep = "/";
-									}
-									if (myBaseURIPath[myBaseURIPath.length - 1] != mySep) {
-										myBaseURIPath += mySep;
-									}
-								}
-								if (aCard[aField].URI.startsWith("file://") && !aCard[aField].URI.startsWith("file:///")) {
-									var myFileURIPath = aCard[aField].URI.replace("file://", "");
-								} else {
-									var myFileURIPath = aCard[aField].URI;
-								}
-								var myBaseURI = Services.io.newURI(myBaseURIPath, null, null);
-								var myFileURI = Services.io.newURI(myFileURIPath, null, myBaseURI);
-							} else {
-								var myFileURI = Services.io.newURI(aCard[aField].URI, null, null);
-							}
-							var fileContent = cardbookSynchronization.getFileBinary(myFileURI);
-							cardbookSynchronization.writeContentToFile(cacheDir.path, fileContent, "NOUTF8");
-							aCard[aField].localURI = "file:///" + cacheDir.path;
-							wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " " + aField + " written to cache");
-						}
-					} else {
-						aCard[aField].localURI = "file:///" + cacheDir.path;
-						aCard[aField].value = "";
-						aCard[aField].extension = cardbookUtils.getFileNameExtension(cacheDir.leafName);
-					}
-				}
-			}
-			catch(e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.cachePutMediaCard error : " + e, "Error");
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.cachePutMediaCard aPrefIdType : " + aPrefIdType, "Error");
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.cachePutMediaCard aCard : " + aCard.toSource(), "Error");
-			}
-		},
-
 		serverDelete: function(aConnection, aMode, aCard, aPrefIdType) {
 			var listener_delete = {
 				onDAVQueryComplete: function(status, response, askCertificate) {
@@ -759,7 +614,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			var listener_update = {
 				onDAVQueryComplete: function(status, response, askCertificate, etag) {
 					if (status > 199 && status < 400) {
-						if (etag != null && etag !== undefined && etag != "") {
+						if (etag) {
 							cardbookUtils.formatStringForOutput("serverCardUpdatedOnServerWithEtag", [aConnection.connDescription, aModifiedCard.fn, etag]);
 							cardbookUtils.addEtag(aModifiedCard, etag);
 						} else {
@@ -804,7 +659,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							var myOldCard = cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+aCard.uid];
 							cardbookRepository.removeCardFromRepository(myOldCard, true);
 						}
-						if (etag != null && etag !== undefined && etag != "") {
+						if (etag) {
 							cardbookUtils.formatStringForOutput("serverCardCreatedOnServerWithEtag", [aConnection.connDescription, aCard.fn, etag]);
 							cardbookUtils.addEtag(aCard, etag);
 						} else {
@@ -995,14 +850,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 									cardbookRepository.cardbookServerGetResponse[aConnection.connPrefId]++;
 									cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId]++;
 									cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
-									wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverMultiGet error : " + e, "Error");
+									cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverMultiGet error : " + e, "Error");
 								}
 							}
 						}
 						catch(e) {
 							cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId] + length;
 							cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverMultiGet error : " + e, "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverMultiGet error : " + e, "Error");
 						}
 					} else {
 						cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerSyncDone[aConnection.connPrefId] + length;
@@ -1018,12 +873,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				cardbookRepository.cardbookServerMultiGetRequest[aConnection.connPrefId]++;
 				request.reportMultiget(subArray);
 			}
-		},
-
-		getFilesFromCache: function (aPrefId) {
-			var cacheDir = cardbookRepository.getLocalDirectory();
-			cacheDir.append(aPrefId);
-			return cardbookSynchronization.getFilesFromDir(cacheDir.path);
 		},
 
 		getCacheFiles: function (aPrefId) {
@@ -1056,60 +905,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 			} catch(e) {}
 			return listOfFileName;
-		},
-
-		loadCache: function (aPrefId, aPrefName, aPrefType, aPrefUser, aPrefUrl, aSync, aMode, aDBCached) {
-			if (aDBCached) {
-				cardbookRepository.cardbookServerSyncEmptyCache[aPrefId] = false;
-				cardbookRepository.cardbookDBRequest[aPrefId]++;
-				cardbookIndexedDB.loadDB(aPrefId, aPrefName, aMode);
-			} else {
-				cardbookRepository.cardbookServerSyncEmptyCache[aPrefId] = true;
-				var aListOfFileName = [];
-				aListOfFileName = cardbookSynchronization.getFilesFromCache(aPrefId);
-				for (var i = 0; i < aListOfFileName.length; i++) {
-					cardbookRepository.cardbookServerSyncLoadCacheTotal[aPrefId]++;
-					cardbookRepository.cardbookServerSyncEmptyCache[aPrefId] = false;
-					myFileName = aListOfFileName[i];
-					var cacheDir = cardbookRepository.getLocalDirectory();
-					cacheDir.append(aPrefId);
-					cacheDir.append(myFileName);
-					if (cacheDir.exists() && cacheDir.isFile()) {
-						var params = {};
-						params["showError"] = true;
-						params["aPrefId"] = aPrefId;
-						params["aPrefName"] = aPrefName;
-						params["aMode"] = aMode;
-						params["aFileName"] = myFileName;
-						params["aCacheDir"] = cacheDir;
-						cardbookSynchronization.getFileDataAsync(cacheDir.path, cardbookSynchronization.loadCacheAsync, params);
-					}
-				}
-			}
-			if (aSync) {
-				cardbookSynchronization.waitForLoadCacheFinished(aPrefId, aPrefName, aPrefType, aPrefUser, aPrefUrl, aMode);
-			} else {
-				cardbookSynchronization.waitForSyncFinished(aPrefId, aPrefName, aMode);
-			}
-
-		},
-
-		loadCacheAsync: function (aContent, aParams) {
-			if (aContent != null && aContent !== undefined && aContent != "") {
-				try {
-					var myCard = new cardbookCardParser(aContent, "", "", aParams.aPrefId);
-					if (!(cardbookRepository.cardbookCards[aParams.aPrefId+"::"+myCard.uid])) {
-						cardbookRepository.addCardToRepository(myCard, aParams.aMode, aParams.aFileName);
-						cardbookUtils.formatStringForOutput("cardLoadedFromCache", [aParams.aPrefName, myCard.fn]);
-					}
-				}
-				catch (e) {
-					aParams.aCacheDir.remove(true);
-				}
-			} else {
-				aParams.aCacheDir.remove(true);
-			}
-			cardbookRepository.cardbookServerSyncLoadCacheDone[aParams.aPrefId]++;
 		},
 
 		loadDir: function (aDir, aDirPrefId, aTarget, aMode, aImportMode, aActionId) {
@@ -1175,7 +970,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						var conflictResult = askUserResult.result;
 					}
 					
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aParams.aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
+					cardbookLog.updateStatusProgressInformationWithDebug1(aParams.aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
 					switch (conflictResult) {
 						case "keep":
 							cardbookRepository.cardbookServerCreatedRequest[aParams.aConnection.connPrefId]++;
@@ -1251,7 +1046,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						var conflictResult = askUserResult.result;
 					}
 					
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
+					cardbookLog.updateStatusProgressInformationWithDebug1(aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
 					switch (conflictResult) {
 						case "keep":
 							cardbookRepository.removeCardFromRepository(myCacheCard, true);
@@ -1280,7 +1075,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						var conflictResult = askUserResult.result;
 					}
 					
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
+					cardbookLog.updateStatusProgressInformationWithDebug1(aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
 					switch (conflictResult) {
 						case "local":
 							cardbookRepository.cardbookServerUpdatedRequest[aConnection.connPrefId]++;
@@ -1392,13 +1187,13 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 									catch(e) {
 										cardbookRepository.cardbookServerGetResponse[aConnection.connPrefId]++;
 										cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
-										wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSearchRemote error : " + e, "Error");
+										cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSearchRemote error : " + e, "Error");
 									}
 								}
 							}
 						}
 						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSearchRemote error : " + e, "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSearchRemote error : " + e, "Error");
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 						}
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
@@ -1417,7 +1212,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 			cardbookUtils.formatStringForOutput("synchronizationSearchingCards", [aConnection.connDescription]);
 			let request = new cardbookWebDAV(aConnection, listener_reportQuery, "", true);
-			request.reportQuery(["D:getetag", "C:address-data content-type='text/vcard'"], aValue);
+			request.reportQuery(["D:getetag", "C:address-data Content-Type='text/vcard'"], aValue);
 		},
 		
 		googleSyncCards: function(aConnection, aMode, aPrefIdType, aValue) {
@@ -1483,7 +1278,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookSynchronization.handleRemainingCache(aPrefIdType, aConnection, aMode);
 						}
 						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.googleSyncCards error : " + e, "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.googleSyncCards error : " + e, "Error");
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = cardbookRepository.cardbookServerSyncHandleRemainingDone[aConnection.connPrefId];
 						}
@@ -1570,6 +1365,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 														cardbookRepository.cardbookServerSyncTotal[aConnection.connPrefId]++;
 														cardbookRepository.cardbookServerSyncCompareWithCacheTotal[aConnection.connPrefId]++;
 														var aCardConnection = {connPrefId: aConnection.connPrefId, connUrl: myUrl, connDescription: aConnection.connDescription};
+														if (aPrefIdType == "YAHOO") {
+															aCardConnection.accessToken = aConnection.accessToken;
+														}
 														cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aMode, aPrefIdType, myUrl, etag, myFileName);
 														if (cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName]) {
 															delete cardbookRepository.filesFromCacheDB[aConnection.connPrefId][myFileName];
@@ -1585,7 +1383,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookSynchronization.handleRemainingCache(aPrefIdType, aConnection, aMode);
 						}
 						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSyncCards error : " + e, "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSyncCards error : " + e, "Error");
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = cardbookRepository.cardbookServerSyncHandleRemainingDone[aConnection.connPrefId];
 						}
@@ -1656,14 +1454,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 											let prop2 = propstat["prop"][0];
 											if (prop2["resourcetype"] != null && prop2["resourcetype"] !== undefined && prop2["resourcetype"] != "") {
 												let rsrcType = prop2["resourcetype"][0];
-												wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : rsrcType found : " + rsrcType.toSource());
+												cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : rsrcType found : " + rsrcType.toSource());
 												if (rsrcType["vcard-collection"] || rsrcType["addressbook"]) {
 													var displayName = "";
 													if (prop2["displayname"] != null && prop2["displayname"] !== undefined && prop2["displayname"] != "") {
 														displayName = prop2["displayname"][0];
 													}
-													wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : href found : " + href);
-													wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : displayName found : " + displayName);
+													cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : href found : " + href);
+													cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : displayName found : " + displayName);
 													if (href.indexOf(aRootUrl) >= 0 ) {
 														aConnection.connUrl = href;
 													} else {
@@ -1683,7 +1481,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							}
 						}
 						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.validateWithoutDiscovery error : " + e + " : " + response.toSource(), "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.validateWithoutDiscovery error : " + e + " : " + response.toSource(), "Error");
 							cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 						}
 						cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
@@ -1732,10 +1530,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							var versions = responseXML.getElementsByTagNameNS(ns, "address-data-type");
 						}
 						for (let j = 0; j < versions.length; j++) {
-							if (versions[j].getAttribute("content-type") == "text/vcard") {
+							if (versions[j].getAttribute("Content-Type") == "text/vcard") {
 								if (versions[j].getAttribute("version")) {
 									var myVersion = versions[j].getAttribute("version");
-									wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : version found : " + myVersion + " (" + aConnection.connUrl + ")");
+									cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : version found : " + myVersion + " (" + aConnection.connUrl + ")");
 									cardbookRepository.cardbookServerValidation[aConnection.connPrefId][aConnection.connUrl].version.push(myVersion);
 								}
 							}
@@ -1807,14 +1605,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 											let prop2 = propstat["prop"][0];
 											if (prop2["resourcetype"] != null && prop2["resourcetype"] !== undefined && prop2["resourcetype"] != "") {
 												let rsrcType = prop2["resourcetype"][0];
-												wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : rsrcType found : " + rsrcType.toSource());
+												cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : rsrcType found : " + rsrcType.toSource());
 												if (rsrcType["vcard-collection"] || rsrcType["addressbook"]) {
 													var displayName = "";
 													if (prop2["displayname"] != null && prop2["displayname"] !== undefined && prop2["displayname"] != "") {
 														displayName = prop2["displayname"][0];
 													}
-													wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : href found : " + href);
-													wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : displayName found : " + displayName);
+													cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : href found : " + href);
+													cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : displayName found : " + displayName);
 													if (href.startsWith("http")) {
 														aConnection.connUrl = href;
 													} else {
@@ -1842,7 +1640,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							}
 						}
 						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase3 error : " + e + " : " + response.toSource(), "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase3 error : " + e + " : " + response.toSource(), "Error");
 							cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
@@ -1906,7 +1704,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 											if (href[href.length - 1] != '/') {
 												href += '/';
 											}
-											wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : addressbook-home-set found : " + href);
+											cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : addressbook-home-set found : " + href);
 											if (href.startsWith("http")) {
 												aConnection.connUrl = href;
 											} else {
@@ -1919,7 +1717,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							}
 						}
 						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase2 error : " + e + " : " + response.toSource(), "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase2 error : " + e + " : " + response.toSource(), "Error");
 							cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
@@ -1983,7 +1781,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 											if (href[href.length - 1] != '/') {
 												href += '/';
 											}
-											wdw_cardbooklog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : current-user-principal found : " + href);
+											cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : current-user-principal found : " + href);
 											aConnection.connUrl = aRootUrl + href;
 											cardbookSynchronization.discoverPhase2(aConnection, aRootUrl, aOperationType, aParams);
 										}
@@ -1992,7 +1790,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							}
 						}
 						catch(e) {
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase1 error : " + e + " : " + response.toSource(), "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase1 error : " + e + " : " + response.toSource(), "Error");
 							cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
@@ -2027,14 +1825,14 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 		},
 
 		setPeriodicSyncs: function () {
-			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-				if (cardbookRepository.cardbookAccounts[i][5] && cardbookUtils.isMyAccountRemote(cardbookRepository.cardbookAccounts[i][6])
-					&& cardbookPreferences.getDBCached(cardbookRepository.cardbookAccounts[i][4])) {
-					var dirPrefId = cardbookRepository.cardbookAccounts[i][4];
-					var dirPrefName = cardbookRepository.cardbookAccounts[i][0];
+			for (let account of cardbookRepository.cardbookAccounts) {
+				if (account[5] && cardbookUtils.isMyAccountRemote(account[6])
+					&& cardbookPreferences.getDBCached(account[4])) {
+					var dirPrefId = account[4];
+					var dirPrefName = account[0];
 					var autoSync = cardbookPreferences.getAutoSyncEnabled(dirPrefId);
 					var autoSyncInterval = cardbookPreferences.getAutoSyncInterval(dirPrefId);
-					if ((!(cardbookRepository.autoSync[dirPrefId] != null && cardbookRepository.autoSync[dirPrefId] !== undefined && cardbookRepository.autoSync[dirPrefId] != "")) ||
+					if ((!cardbookRepository.autoSync[dirPrefId]) ||
 						(autoSync && cardbookRepository.autoSyncInterval[dirPrefId] != autoSyncInterval)) {
 						cardbookSynchronization.removePeriodicSync(dirPrefId, dirPrefName);
 						if (autoSync) {
@@ -2102,7 +1900,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				var myPrefIdUser = cardbookPreferences.getUser(aPrefId);
 				var myPrefEnabled = cardbookPreferences.getEnabled(aPrefId);
 				var myPrefDBCached = cardbookPreferences.getDBCached(aPrefId);
-				if (aMode != null && aMode !== undefined && aMode != "") {
+				if (aMode) {
 					var myMode = aMode;
 				} else {
 					var myMode = "WINDOW";
@@ -2135,7 +1933,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							connection.connUrl = cardbookSynchronization.getSlashedUrl(connection.connUrl);
 							cardbookSynchronization.discoverPhase1(connection, "SYNCSERVER", params);
 						} else if (myPrefIdType == "CARDDAV" && !myPrefDBCached) {
-							if (params.aValue != null && params.aValue !== undefined && params.aValue != "") {
+							if (params.aValue) {
 								cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
 								cardbookSynchronization.initMultipleOperations(aPrefId);
 								cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
@@ -2160,7 +1958,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.syncAccount error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookSynchronization.syncAccount error : " + e, "Error");
 			}
 		},
 
@@ -2184,7 +1982,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.searchRemote error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookSynchronization.searchRemote error : " + e, "Error");
 			}
 		},
 
@@ -2223,7 +2021,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 										// should check if some should be restarted because of a changed password
 										var syncAgain = [];
 										var syncFailed = [];
-										for (i in cardbookRepository.cardbookServerChangedPwd) {
+										for (let i in cardbookRepository.cardbookServerChangedPwd) {
 											if (cardbookRepository.cardbookServerChangedPwd[i].pwdChanged) {
 												syncAgain = syncAgain.concat(cardbookRepository.cardbookServerChangedPwd[i].dirPrefIdList);
 											} else {
@@ -2247,7 +2045,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 												ovl_birthdays.onLoad();
 											}
 											// final step for synchronizations
-											cardbookDiscovery.startDiscovery();
+											cardbookSynchronization.startDiscovery();
 										}
 									}
 								}
@@ -2258,58 +2056,41 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
 		},
 
-		waitForLoadFinished: function (aPrefId, aPrefName, aMode) {
+		waitForLoadFinished: function (aPrefId, aPrefName, aMode, aSync = null, aRunBirthdaysAfterLoad = true) {
 			cardbookRepository.lTimerDirAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lTimerDir = cardbookRepository.lTimerDirAll[aPrefId];
 			lTimerDir.initWithCallback({ notify: function(lTimerDir) {
 						cardbookUtils.notifyObservers("syncRunning", aPrefId);
-						if (cardbookRepository.cardbookServerSyncHandleRemainingDone[aPrefId] == cardbookRepository.cardbookServerSyncHandleRemainingTotal[aPrefId]) {
-							var request = cardbookSynchronization.getRequest(aPrefId, aPrefName) + cardbookSynchronization.getTotal(aPrefId, aPrefName);
-							var response = cardbookSynchronization.getResponse(aPrefId, aPrefName) + cardbookSynchronization.getDone(aPrefId, aPrefName);
+						var request = cardbookSynchronization.getRequest(aPrefId, aPrefName) + cardbookSynchronization.getTotal(aPrefId, aPrefName);
+						var response = cardbookSynchronization.getResponse(aPrefId, aPrefName) + cardbookSynchronization.getDone(aPrefId, aPrefName);
+						if (request == response) {
 							var myPrefIdType = cardbookPreferences.getType(aPrefId);
-							if (request == response) {
-								cardbookSynchronization.finishSync(aPrefId, aPrefName, myPrefIdType);
-								cardbookSynchronization.finishMultipleOperations(aPrefId);
-								var total = cardbookSynchronization.getRequest() + cardbookSynchronization.getTotal() + cardbookSynchronization.getResponse() + cardbookSynchronization.getDone();
-								if (total === 0) {
-									if (aMode == "INITIAL") {
-										ovl_birthdays.onLoad();
-									}
-								}
-								lTimerDir.cancel();
-							}
-						}
-					}
-					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
-		},
-
-		waitForLoadCacheFinished: function (aPrefId, aPrefName, aPrefType, aPrefUser, aPrefUrl, aMode) {
-			cardbookRepository.lTimerLoadCacheAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
-			var lTimerLoadCache = cardbookRepository.lTimerLoadCacheAll[aPrefId];
-			lTimerLoadCache.initWithCallback({ notify: function(lTimerLoadCache) {
-					cardbookUtils.notifyObservers("syncRunning", aPrefId);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncEmptyCache : ", cardbookRepository.cardbookServerSyncEmptyCache[aPrefId]);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncLoadCacheDone : ", cardbookRepository.cardbookServerSyncLoadCacheDone[aPrefId]);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerSyncLoadCacheTotal : ", cardbookRepository.cardbookServerSyncLoadCacheTotal[aPrefId]);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDBRequest : ", cardbookRepository.cardbookDBRequest[aPrefId]);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookDBResponse : ", cardbookRepository.cardbookDBResponse[aPrefId]);
-					if ((cardbookRepository.cardbookServerSyncEmptyCache[aPrefId]) ||
-						((!cardbookRepository.cardbookServerSyncEmptyCache[aPrefId]) &&
-							(cardbookRepository.cardbookServerSyncLoadCacheDone[aPrefId] + cardbookRepository.cardbookDBRequest[aPrefId] ==
-								cardbookRepository.cardbookServerSyncLoadCacheTotal[aPrefId] + cardbookRepository.cardbookDBResponse[aPrefId]))) {
+							cardbookSynchronization.finishSync(aPrefId, aPrefName, myPrefIdType);
 							cardbookSynchronization.finishMultipleOperations(aPrefId);
-							cardbookPreferences.setDBCached(aPrefId, true);
-							// Web requests are delayed for a preference value
-							var initialSyncDelay = cardbookPreferences.getStringPref("extensions.cardbook.initialSyncDelay");
-							try {
-								var initialSyncDelayMs = initialSyncDelay * 1000;
-							} catch(e) {
-								var initialSyncDelayMs = 0;
-							}
-							setTimeout(function() {
+							if (aSync && aSync === true) {
+								if (aMode == "INITIAL") {
+									// Web requests are delayed for a preference value
+									var initialSyncDelay = cardbookPreferences.getStringPref("extensions.cardbook.initialSyncDelay");
+									try {
+										var initialSyncDelayMs = initialSyncDelay * 1000;
+									} catch(e) {
+										var initialSyncDelayMs = 0;
+									}
+									if (initialSyncDelayMs == 0) {
+										cardbookSynchronization.syncAccount(aPrefId, aMode);
+									} else {
+										setTimeout(function() {
+												cardbookSynchronization.syncAccount(aPrefId, aMode);
+										}, initialSyncDelayMs);
+									}
+								} else {
 									cardbookSynchronization.syncAccount(aPrefId, aMode);
-							}, initialSyncDelayMs);
-							lTimerLoadCache.cancel();
+								}
+							}
+							if (aRunBirthdaysAfterLoad) {
+								ovl_birthdays.onLoad();
+							}
+							lTimerDir.cancel();
 						}
 					}
 					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
@@ -2385,14 +2166,21 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			var myMode = "INITIAL";
 			var result = [];
 			result = cardbookPreferences.getAllPrefIds();
-			for (let i = 0; i < result.length; i++) {
-				cardbookSynchronization.loadAccount(result[i], initialSync, true, myMode);
+			var runBirthdaysAfterLoad = true;
+			for (let dirPrefId of result) {
+				if (cardbookUtils.isMyAccountRemote(cardbookPreferences.getType(dirPrefId)) && cardbookPreferences.getEnabled(dirPrefId) && initialSync) {
+					runBirthdaysAfterLoad = false;
+					break;
+				}
+			}
+			for (let dirPrefId of result) {
+				cardbookSynchronization.loadAccount(dirPrefId, initialSync, true, myMode, runBirthdaysAfterLoad);
 			}
 			cardbookSynchronization.setPeriodicSyncs();
 			cardbookUtils.notifyObservers("accountsLoaded");
 		},
 
-		loadAccount: function (aDirPrefId, aSync, aAddAccount, aMode) {
+		loadAccount: function (aDirPrefId, aSync, aAddAccount, aMode, aRunBirthdaysAfterLoad = true) {
 			var myPrefName = cardbookPreferences.getName(aDirPrefId);
 			if (myPrefName == "") {
 				return;
@@ -2419,28 +2207,168 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			if (myPrefEnabled) {
 				if (cardbookUtils.isMyAccountRemote(myPrefType) && myPrefDBCached) {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
-					cardbookSynchronization.loadCache(aDirPrefId, myPrefName, myPrefType, myPrefUser, myPrefUrl, aSync, aMode, myPrefDBCached);
+					cardbookRepository.cardbookDBRequest[aDirPrefId]++;
+					cardbookIndexedDB.loadDB(aDirPrefId, myPrefName, aMode);
+					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode, aSync, aRunBirthdaysAfterLoad);
 				} else if (myPrefType === "LOCALDB") {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookDBRequest[aDirPrefId]++;
 					cardbookIndexedDB.loadDB(aDirPrefId, myPrefName, aMode);
-					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode);
+					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode, false, aRunBirthdaysAfterLoad);
 				} else if (myPrefType === "FILE") {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookFileRequest[aDirPrefId]++;
 					var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myFile.initWithPath(myPrefUrl);
 					cardbookSynchronization.loadFile(myFile, aDirPrefId, aDirPrefId, aMode, "NOIMPORTFILE", "");
-					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode);
+					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode, false, aRunBirthdaysAfterLoad);
 				} else if (myPrefType === "DIRECTORY") {
 					cardbookSynchronization.initMultipleOperations(aDirPrefId);
 					cardbookRepository.cardbookDirRequest[aDirPrefId]++;
 					var myDir = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myDir.initWithPath(myPrefUrl);
 					cardbookSynchronization.loadDir(myDir, aDirPrefId, aDirPrefId, aMode, "NOIMPORTDIR", "");
-					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode);
+					cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aMode, false, aRunBirthdaysAfterLoad);
 				}
 			}
+		},
+
+		getAllURLsToDiscover: function (aDirPrefIdToExclude) {
+			var sortedDiscoveryAccounts = [];
+			for (let account of cardbookRepository.cardbookAccounts) {
+				if (aDirPrefIdToExclude != null && aDirPrefIdToExclude !== undefined && aDirPrefIdToExclude != "") {
+					if (account[4] == aDirPrefIdToExclude) {
+						continue;
+					}
+				}
+				if (account[1] && account[5] && account[6] == "CARDDAV") {
+					var myUrl = cardbookPreferences.getUrl(account[4]);
+					var myShortUrl = cardbookSynchronization.getShortUrl(myUrl);
+					var myUser = cardbookPreferences.getUser(account[4]);
+					var found = false;
+					for (var j = 0; j < sortedDiscoveryAccounts.length; j++) {
+						if (sortedDiscoveryAccounts[j][1] == myUser + "::" + myShortUrl) {
+							found = true;
+							break;
+						}
+					}
+					if (!found) {
+						sortedDiscoveryAccounts.push([myUser + " - " + myShortUrl, myUser + "::" + myShortUrl]);
+					}
+				}
+			}
+			return sortedDiscoveryAccounts;
+		},
+
+		startDiscovery: function () {
+			var allPrefsURLs = [];
+			allPrefsURLs = cardbookPreferences.getDiscoveryAccounts();
+
+			for (var i = 0; i < allPrefsURLs.length; i++) {
+				var dirPrefId = cardbookUtils.getUUID();
+				if (i == 0) {
+					cardbookUtils.formatStringForOutput("discoveryRunning", [cardbookRepository.gDiscoveryDescription]);
+				}
+				cardbookSynchronization.initDiscoveryOperations(dirPrefId);
+				cardbookSynchronization.initMultipleOperations(dirPrefId);
+				cardbookRepository.cardbookServerValidation[dirPrefId] = {length: 0, user: allPrefsURLs[i][1]};
+				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
+				var connection = {connUser: allPrefsURLs[i][1], connPrefId: dirPrefId, connUrl: allPrefsURLs[i][0], connDescription: cardbookRepository.gDiscoveryDescription};
+				var params = {aDirPrefIdType: "CARDDAV"};
+				cardbookSynchronization.discoverPhase1(connection, "GETDISPLAYNAME", params);
+				cardbookSynchronization.waitForDiscoveryFinished(dirPrefId);
+			}
+		},
+
+		stopDiscovery: function (aDirPrefId, aState) {
+			cardbookSynchronization.finishMultipleOperations(aDirPrefId);
+			if (aState) {
+				var total = cardbookSynchronization.getRequest() + cardbookSynchronization.getTotal() + cardbookSynchronization.getResponse() + cardbookSynchronization.getDone();
+				if (total === 0) {
+					cardbookLog.updateStatusProgressInformationWithDebug1(cardbookRepository.gDiscoveryDescription + " : debug mode : cardbookRepository.cardbookServerValidation : ", cardbookRepository.cardbookServerValidation);
+					var myAccountsToAdd = [];
+					var myAccountsToRemove = [];
+					// find all current CARDDAV accounts
+					var myCurrentAccounts = [];
+					myCurrentAccounts = JSON.parse(JSON.stringify(cardbookRepository.cardbookAccounts));
+					function onlyCardDAV(element) {
+						return (element[6] == "CARDDAV");
+					}
+					myCurrentAccounts = myCurrentAccounts.filter(onlyCardDAV);
+					cardbookLog.updateStatusProgressInformationWithDebug1(cardbookRepository.gDiscoveryDescription + " : debug mode : myCurrentAccounts : ", myCurrentAccounts);
+					
+					// find all accounts that should be added and removed
+					for (var dirPrefId in cardbookRepository.cardbookServerValidation) {
+						if (cardbookRepository.cardbookServerValidation[dirPrefId].length != 0) {
+							for (var url in cardbookRepository.cardbookServerValidation[dirPrefId]) {
+								if (url == "length" || url == "user") {
+									continue;
+								}
+								for (var i = 0; i < myCurrentAccounts.length; i++) {
+									var myCurrentUrl = cardbookPreferences.getUrl(myCurrentAccounts[i][4]);
+									var myCurrentUser = cardbookPreferences.getUser(myCurrentAccounts[i][4]);
+									if ((myCurrentUser == cardbookRepository.cardbookServerValidation[dirPrefId].user) && (myCurrentUrl == cardbookUtils.decodeURL(url))) {
+										cardbookRepository.cardbookServerValidation[dirPrefId][url].forget = true;
+										myCurrentAccounts[i][6] = "CARDDAVFOUND";
+									}
+								}
+							}
+							// add accounts
+							myAccountsToAdd.push(cardbookUtils.fromValidationToArray(dirPrefId, "CARDDAV"));
+						}
+					}
+					// remove accounts
+					var myCurrentAccountsNotFound = [];
+					myCurrentAccountsNotFound = myCurrentAccounts.filter(onlyCardDAV);
+					for (var i = 0; i < myCurrentAccountsNotFound.length; i++) {
+						var myCurrentUrl = cardbookPreferences.getUrl(myCurrentAccountsNotFound[i][4]);
+						var myCurrentUser = cardbookPreferences.getUser(myCurrentAccountsNotFound[i][4]);
+						var myCurrentShortUrl = cardbookSynchronization.getShortUrl(myCurrentUrl);
+						for (var dirPrefId in cardbookRepository.cardbookServerValidation) {
+							for (var url in cardbookRepository.cardbookServerValidation[dirPrefId]) {
+								if (url == "length" || url == "user") {
+									continue;
+								}
+								if ((myCurrentUser == cardbookRepository.cardbookServerValidation[dirPrefId].user) && (myCurrentShortUrl == cardbookSynchronization.getShortUrl(cardbookUtils.decodeURL(url)))) {
+									myAccountsToRemove.push(myCurrentAccountsNotFound[i][4]);
+									break;
+								}
+							}
+						}
+					}
+
+					for (var i = 0; i < myAccountsToAdd.length; i++) {
+						cardbookDiscovery.addAddressbook(myAccountsToAdd[i]);
+					}
+					for (var i = 0; i < myAccountsToRemove.length; i++) {
+						cardbookDiscovery.removeAddressbook(myAccountsToRemove[i]);
+					}
+					for (var dirPrefId in cardbookRepository.cardbookServerValidation) {
+						cardbookSynchronization.stopDiscoveryOperations(dirPrefId);
+					}
+				}
+			} else {
+				cardbookSynchronization.stopDiscoveryOperations(aDirPrefId);
+			}
+		},
+
+		waitForDiscoveryFinished: function (aDirPrefId) {
+			cardbookRepository.lTimerSyncAll[aDirPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
+			var lTimerSync = cardbookRepository.lTimerSyncAll[aDirPrefId];
+			lTimerSync.initWithCallback({ notify: function(lTimerSync) {
+						cardbookLog.updateStatusProgressInformationWithDebug1(cardbookRepository.gDiscoveryDescription + " : debug mode : cardbookRepository.cardbookServerDiscoveryRequest : ", cardbookRepository.cardbookServerDiscoveryRequest[aDirPrefId]);
+						cardbookLog.updateStatusProgressInformationWithDebug1(cardbookRepository.gDiscoveryDescription + " : debug mode : cardbookRepository.cardbookServerDiscoveryResponse : ", cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId]);
+						cardbookLog.updateStatusProgressInformationWithDebug1(cardbookRepository.gDiscoveryDescription + " : debug mode : cardbookRepository.cardbookServerDiscoveryError : ", cardbookRepository.cardbookServerDiscoveryError[aDirPrefId]);
+						cardbookLog.updateStatusProgressInformationWithDebug1(cardbookRepository.gDiscoveryDescription + " : debug mode : cardbookRepository.cardbookServerValidation : ", cardbookRepository.cardbookServerValidation[aDirPrefId]);
+						if (cardbookRepository.cardbookServerDiscoveryError[aDirPrefId] >= 1) {
+							cardbookSynchronization.stopDiscovery(aDirPrefId, false);
+							lTimerSync.cancel();
+						} else if (cardbookRepository.cardbookServerDiscoveryRequest[aDirPrefId] == cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] && cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] != 0) {
+							cardbookSynchronization.stopDiscovery(aDirPrefId, true);
+							lTimerSync.cancel();
+						}
+					}
+					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
 		},
 
 		loadFile: function (aFile, aDirPrefId, aTarget, aMode, aImportMode, aActionId) {
@@ -2456,7 +2384,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			params["aPrefIdUrl"] = cardbookPreferences.getUrl(aDirPrefId);
 			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(aDirPrefId);
 			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(aDirPrefId, cardbookPreferences.getVCardVersion(aDirPrefId));
-			if (aActionId != null && aActionId !== undefined && aActionId != "") {
+			if (aActionId) {
 				params["aActionId"] = aActionId;
 				cardbookRepository.currentAction[aActionId].total++;
 			}
@@ -2465,7 +2393,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				
 		loadFileAsync: function (aContent, aParams) {
 			try {
-				if (aContent != null && aContent !== undefined && aContent != "") {
+				if (aContent) {
 					var re = /[\n\u0085\u2028\u2029]|\r\n?/;
 					var fileContentArray = cardbookUtils.cleanArrayWithoutTrim(aContent.split(re));
 
@@ -2541,12 +2469,12 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookUtils.formatStringForOutput("fileEmpty", [aParams.aFile.path]);
 				}
 				cardbookRepository.cardbookFileResponse[aParams.aPrefId]++;
-				if (aParams.aActionId != null && aParams.aActionId !== undefined && aParams.aActionId != "") {
+				if (aParams.aActionId) {
 					cardbookRepository.currentAction[aParams.aActionId].done++;
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.loadFileAsync error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookSynchronization.loadFileAsync error : " + e, "Error");
 				cardbookRepository.cardbookFileResponse[aParams.aPrefId]++;
 			}
 		},
@@ -2564,7 +2492,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			params["aPrefIdUrl"] = cardbookPreferences.getUrl(aDirPrefId);
 			params["aPrefIdVersion"] = cardbookPreferences.getVCardVersion(aDirPrefId);
 			params["aPrefIdDateFormat"] = cardbookRepository.getDateFormat(aDirPrefId, cardbookPreferences.getVCardVersion(aDirPrefId));
-			if (aActionId != null && aActionId !== undefined && aActionId != "") {
+			if (aActionId) {
 				params["aActionId"] = aActionId;
 				cardbookRepository.currentAction[aActionId].total++;
 			}
@@ -2573,11 +2501,11 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 
 		loadCSVFileAsync: function (aContent, aParams) {
 			try {
-				if (aContent != null && aContent !== undefined && aContent != "") {
+				if (aContent) {
 					var result = cardbookUtils.CSVToArray(aContent);
 					var fileContentArray = result.result;
 					var myDelimiter = result.delimiter;
-					if (myDelimiter != null && myDelimiter !== undefined && myDelimiter != "") {
+					if (myDelimiter) {
 						var myHeader = fileContentArray[0].join(myDelimiter);
 					} else {
 						var myHeader = fileContentArray[0];
@@ -2638,12 +2566,12 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					cardbookUtils.formatStringForOutput("fileEmpty", [aParams.aFile.path]);
 				}
 				cardbookRepository.cardbookFileResponse[aParams.aPrefId]++;
-				if (aParams.aActionId != null && aParams.aActionId !== undefined && aParams.aActionId != "") {
+				if (aParams.aActionId) {
 					cardbookRepository.currentAction[aParams.aActionId].done++;
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.loadCSVFileAsync error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookSynchronization.loadCSVFileAsync error : " + e, "Error");
 				cardbookRepository.cardbookFileResponse[aParams.aPrefId]++;
 			}
 		},
@@ -2747,7 +2675,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_cardbook.importCard error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_cardbook.importCard error : " + e, "Error");
 			}
 		},
 
@@ -2799,7 +2727,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.writeCardsToCSVFile error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookSynchronization.writeCardsToCSVFile error : " + e, "Error");
 			}
 		},
 
@@ -2810,7 +2738,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				cardbookSynchronization.writeContentToFile(aFileName, output, "UTF8");
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.writeCardsToFile error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookSynchronization.writeCardsToFile error : " + e, "Error");
 			}
 		},
 
@@ -2835,7 +2763,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.writeCardsToDir error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookSynchronization.writeCardsToDir error : " + e, "Error");
 			}
 		},
 
@@ -2849,7 +2777,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 				
 				var outputStream = Components.classes["@mozilla.org/network/file-output-stream;1"].createInstance(Components.interfaces.nsIFileOutputStream);
-				outputStream.init(myFile, 0x02 | 0x08 | 0x20, 0666, 0);
+				outputStream.init(myFile, 0x2A, parseInt("0600", 8), 0);
 
 				if (aConvertion === "UTF8") {
 					var converter = Components.classes["@mozilla.org/intl/converter-output-stream;1"].createInstance(Components.interfaces.nsIConverterOutputStream);
@@ -2861,28 +2789,11 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				}
 				
 				outputStream.close();
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : file rewritten : " + aFileName);
+				cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : file rewritten : " + aFileName);
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.writeContentToFile error : filename : " + aFileName + ", error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookSynchronization.writeContentToFile error : filename : " + aFileName + ", error : " + e, "Error");
 			}
 		}
-
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/cardbookSynchronizationGoogle.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookSynchronizationYahoo.js");
-	loader.loadSubScript("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.js");
-	loader.loadSubScript("chrome://cardbook/content/birthdays/cardbookBirthdaysUtils.js");
-	loader.loadSubScript("chrome://cardbook/content/birthdays/ovl_birthdays.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookDates.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookPasswordManager.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js");
-	loader.loadSubScript("chrome://cardbook/content/complexSearch/cardbookComplexSearch.js");
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookDiscovery.js");
-	loader.loadSubScript("chrome://cardbook/content/wdw_log.js");
 };

@@ -1,17 +1,13 @@
 if ("undefined" == typeof(cardbookEncryptor)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	if ("undefined" == typeof(cardbookPreferences)) {
-		Services.scriptloader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}
 
+	var EXPORTED_SYMBOLS = ["cardbookEncryptor"];
 	var cardbookEncryptor = {
 		VERSION: 2,
 		encryptionPrefix: "chrome://cardbook/encryption",
@@ -73,12 +69,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			if ("undefined" !== typeof(crypto)) {
 				return crypto;
 			}
-			try {
-				ChromeUtils.import("resource://gre/modules/Services.jsm");
-			}
-			catch(e) {
-				Components.utils.import("resource://gre/modules/Services.jsm");
-			}
+			var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 			return Services.wm.getMostRecentWindow("mail:3pane").crypto;
 		},
 
@@ -107,7 +98,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 		getStoredLogin: function (version) {
 			try {
-				var foundLogins = Services.logins.findLogins({}, this.getLoginName(version), null, "");
+				var foundLogins = Services.logins.findLogins(this.getLoginName(version), null, "");
 				if (foundLogins.length > 0) {
 					return foundLogins[0];
 				}
@@ -155,11 +146,11 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		localizeLogin: function (version) {
-			var correctLogins = Services.logins.findLogins({}, this.getLoginName(version), null, cardbookRepository.strBundle.GetStringFromName("keyDescription"));
+			var correctLogins = Services.logins.findLogins(this.getLoginName(version), null, cardbookRepository.strBundle.GetStringFromName("keyDescription"));
 			if (correctLogins.length > 0) {
 				return;
 			}
-			var uncorrectLogins = Services.logins.findLogins({}, this.getLoginName(version), null, "");
+			var uncorrectLogins = Services.logins.findLogins(this.getLoginName(version), null, "");
 			if (uncorrectLogins.length == 0) {
 				return;
 			} else {

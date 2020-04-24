@@ -1,11 +1,5 @@
-try {
-	ChromeUtils.import("resource://gre/modules/Services.jsm");
-	ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-}
-catch(e) {
-	Components.utils.import("resource://gre/modules/Services.jsm");
-	Components.utils.import("resource://gre/modules/XPCOMUtils.jsm");
-}
+var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 
 XPCOMUtils.defineLazyModuleGetter(this, "BrowserToolboxProcess", "resource://devtools/client/framework/ToolboxProcess.jsm");
 
@@ -29,6 +23,6 @@ window.addEventListener("load", function() {
 			toolbarItems.splice(toolbarItems.indexOf("cardbookToolbarThMenuButton"), 1);
 		}
 		toolbar.setAttribute("currentset", toolbarItems.join(","));
-		document.persist(toolbar.id, "currentset");
+		Services.xulStore.persist(toolbar, "currentset");
 	}
 }, false);

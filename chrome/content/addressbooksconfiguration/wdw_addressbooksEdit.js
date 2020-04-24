@@ -1,10 +1,7 @@
 if ("undefined" == typeof(wdw_addressbooksEdit)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var wdw_addressbooksEdit = {
 		
@@ -73,8 +70,8 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 				myLabel.push("{{" + count + "}} : " + cardbookRepository.strBundle.GetStringFromName("orgLabel"));
 				count++;
 			} else {
-				for (var i = 0; i < allOrg.length; i++) {
-					myLabel.push("{{" + count + "}} : " + allOrg[i]);
+				for (let org of allOrg) {
+					myLabel.push("{{" + count + "}} : " + org);
 					count++;
 				}
 			}
@@ -93,10 +90,10 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 		applyApplyToAB: function (aEvent) {
 			if (aEvent.target && aEvent.target.value) {
 				let myDirPrefId = aEvent.target.value;
-				for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-					if (cardbookRepository.cardbookAccounts[i][1]) {
-						if ((cardbookRepository.cardbookAccounts[i][4] == myDirPrefId) || ("allAddressBooks" == myDirPrefId)) {
-							cardbookPreferences.setFnFormula(cardbookRepository.cardbookAccounts[i][4], document.getElementById('fnFormulaTextBox').value);
+				for (let account of cardbookRepository.cardbookAccounts) {
+					if (account[1]) {
+						if ((account[4] == myDirPrefId) || ("allAddressBooks" == myDirPrefId)) {
+							cardbookPreferences.setFnFormula(account[4], document.getElementById('fnFormulaTextBox').value);
 						}
 					}
 				}
@@ -164,9 +161,8 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 					document.getElementById("convertVCardsLabel").removeAttribute('hidden');
 				} else {
 					let myVersion = cardbookPreferences.getVCardVersion(window.arguments[0].dirPrefId);
-					for (let i = 0; i < cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards.length; i++) {
-						let myCard = cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards[i];
-						if (myCard.version != myVersion) {
+					for (let card of cardbookRepository.cardbookDisplayCards[window.arguments[0].dirPrefId].cards) {
+						if (card.version != myVersion) {
 							document.getElementById("convertVCardsLabel").removeAttribute('hidden');
 							break;
 						}
@@ -178,11 +174,7 @@ if ("undefined" == typeof(wdw_addressbooksEdit)) {
 
 		save: function () {
 			var myDirPrefId = window.arguments[0].dirPrefId;
-			cardbookPreferences.setName(myDirPrefId, document.getElementById('nameTextBox').value);
 			cardbookPreferences.setColor(myDirPrefId, document.getElementById('colorInput').value);
-			cardbookPreferences.setVCardVersion(myDirPrefId, document.getElementById('vCardVersionTextBox').value);
-			cardbookPreferences.setReadOnly(myDirPrefId, document.getElementById('readonlyCheckBox').checked);
-			cardbookPreferences.setUrnuuid(myDirPrefId, document.getElementById('urnuuidCheckBox').checked);
 			cardbookPreferences.setAutoSyncEnabled(myDirPrefId, document.getElementById('autoSyncCheckBox').checked);
 			cardbookPreferences.setAutoSyncInterval(myDirPrefId, document.getElementById('autoSyncIntervalTextBox').value);
 			cardbookPreferences.setFnFormula(myDirPrefId, document.getElementById('fnFormulaTextBox').value);

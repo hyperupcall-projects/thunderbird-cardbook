@@ -1,13 +1,7 @@
-try {
-	ChromeUtils.import("resource://gre/modules/Services.jsm");
-	ChromeUtils.import("resource:///modules/quickFilterManager.js");
-	ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-}
-catch(e) {
-	Components.utils.import("resource://gre/modules/Services.jsm");
-	Components.utils.import("resource:///modules/quickFilterManager.js");
-	Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-}
+var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+var { QuickFilterManager } = ChromeUtils.import("resource:///modules/QuickFilterManager.jsm");
+var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 var ABFacetingFilter = {
 	name: "cardbook",
@@ -273,7 +267,7 @@ var ABFacetingFilter = {
 						// Keep in mind that the XBL does not get built for dynamically created
 						//  elements such as these until they get displayed, which definitely
 						//  means not before we append it into the tree.
-						let button = aDocument.createElement("toolbarbutton");
+						let button = aDocument.createXULElement("toolbarbutton");
 
 						button.setAttribute("id", "qfb-cardbook-" + dirPrefId);
 						button.addEventListener("command", commandHandler);

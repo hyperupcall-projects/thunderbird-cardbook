@@ -1,28 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookAutocomplete.css" type="text/css"?>
-<?xml-stylesheet href="chrome://cardbook-toolbar/skin/mainToolbarButton.css" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook-os/skin/mainToolbarButton.css" type="text/css"?>
 
 <!DOCTYPE overlay SYSTEM "chrome://cardbook/locale/ovl_cardbook.dtd">
 
 <overlay id="ovl_cardbookComposeMsg"
 	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
 
-	<script src="cardbookCardParser.js"/>
-	<script src="chrome://cardbook/content/wdw_log.js"/>
+	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
+	<script src="chrome://cardbook/content/cardbookMailPopularity.js"/>
+	<script src="chrome://cardbook/content/cardbookLog.js"/>
 	<script src="chrome://cardbook/content/autocomplete/cardbookAutocomplete.js"/>
-	<script src="cardbookUtils.js"/>
-	<script src="cardbookSynchronization.js"/>
+	<script src="chrome://cardbook/content/cardbookUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
-	<script src="ovl_cardbookComposeMsg.js"/>
-	<script src="ovl_cardbook.js"/>
+	<script src="chrome://cardbook/content/ovl_cardbookComposeMsg.js"/>
+	<script src="chrome://cardbook/content/ovl_cardbook.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookComposeMsgObserver.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserver.js"/>
 
-	<script src="cardbookEncryptor.js"/>
-	<script src="cardbookIndexedDB.js"/>
+	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
+	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/standalone/ovl_winTaskBar.js"/>
-	<script src="ovl_init.js"/>
+	<script src="chrome://cardbook/content/ovl_init.js"/>
 
 	<!-- horrible hack to have the CardBookKey defined -->
 	<keyset id="viewZoomKeys">

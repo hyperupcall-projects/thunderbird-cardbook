@@ -1,13 +1,11 @@
 if ("undefined" == typeof(cardbookListConversion)) {
-	try {
-		ChromeUtils.import("resource:///modules/jsmime.jsm");
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource:///modules/jsmime.jsm");
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	var { jsmime } = ChromeUtils.import("resource:///modules/jsmime.jsm");
+	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}
 
 	function cardbookListConversion(aEmails, aIdentity) {
@@ -53,12 +51,7 @@ if ("undefined" == typeof(cardbookListConversion)) {
 					if (useOnlyEmail) {
 						// we are forced to collect here because after the display name is removed
 						var resultEmailsCollections = [];
-						var allEmailsCollections = [];
-						allEmailsCollections = cardbookPreferences.getAllEmailsCollections();
-						for (var j = 0; j < allEmailsCollections.length; j++) {
-							var resultArray = allEmailsCollections[j].split("::");
-							resultEmailsCollections.push([resultArray[0], resultArray[1], resultArray[2], resultArray[3], resultArray[4]]);
-						}
+						resultEmailsCollections = cardbookPreferences.getAllEmailsCollections();
 						if (resultEmailsCollections && resultEmailsCollections.length != 0) {
 							ovl_collected.addCollectedContact(aIdentity, resultEmailsCollections, names.value[i], addresses.value[i]);
 						}
@@ -121,7 +114,4 @@ if ("undefined" == typeof(cardbookListConversion)) {
 			}
 		}
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
 };

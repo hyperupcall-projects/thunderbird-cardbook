@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookPrint.css" type="text/css"?>
-<?xul-overlay href="chrome://communicator/content/utilityOverlay.xul"?>
+<!-- for the groupbox -->
+<?xml-stylesheet type="text/css" href="chrome://messenger/skin/messenger.css"?>
+<!-- for the toolbox-top -->
+<?xml-stylesheet href="chrome://messenger/skin/messengercompose/messengercompose.css" type="text/css"?>
+<!-- for displaying the toolbars in Th. 60-->
+<?xml-stylesheet href="chrome://messenger/content/bindings.css" type="text/css"?>
+
 <!DOCTYPE window [
 	<!ENTITY % msgPrintEngineDTD SYSTEM "chrome://messenger/locale/msgPrintEngine.dtd"> %msgPrintEngineDTD;
 	<!ENTITY % cardbookPrintDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookPrint.dtd"> %cardbookPrintDTD;
@@ -16,23 +21,22 @@
 		windowtype="mail:printEngine">
 
 	<script src="chrome://global/content/printUtils.js"/>
-	<script src="chrome://global/content/globalOverlay.js"/>
-	<script src="chrome://cardbook/content/wdw_log.js"/>
+	<script src="chrome://cardbook/content/cardbookLog.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookTypes.js"/>
 	<script src="chrome://cardbook/content/print/cardbookPrint.js"/>
 	<script src="chrome://cardbook/content/print/wdw_cardbookPrint.js"/>
 	
-	<toolbox id="wdw_cardbookPrintToolbox" type="printpreviewtoolbar"/>
-
+	<toolbox id="wdw_cardbookPrintToolbox" class="toolbox-top" mode="full" defaultmode="full" labelalign="end" defaultlabelalign="end"/>
+ 
 	<key id="printKb"/>
 	<key id="key_close"/>
 
 	<hbox flex="1">
 		<vbox>
 			<groupbox>
-				<caption label="&settingsTitlelabel;"/>
+				<label class="header">&settingsTitlelabel;</label>
 				<grid>
 					<columns>
 						<column/>
@@ -59,7 +63,7 @@
 			</groupbox>
 	
 			<groupbox>
-				<caption label="&fieldsToPrintGroupboxLabel;"/>
+				<label class="header">&fieldsToPrintGroupboxLabel;</label>
 				<vbox>
 					<checkbox id="displayCheckBox" label="&displayLabel;" accesskey="&displayAccesskey;" checked="true" persist="checked"
 						oncommand="wdw_cardbookPrint.refreshHTML();"/>
@@ -87,6 +91,6 @@
 	
 		<splitter/>
 
-		<browser id="wdw_cardbookContent" type="content" name="content" src="about:blank" flex="1" disablehistory="true" disablesecurity="true"/>
+		<browser id="wdw_cardbookContent" type="content" primary="true" name="content" src="about:blank" flex="1" disablehistory="true" disablesecurity="true"/>
 	</hbox>
 </window>

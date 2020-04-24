@@ -1,10 +1,5 @@
 if ("undefined" == typeof(cardBookLightningObserver)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 	var cardBookLightningObserver = {
 		register: function() {

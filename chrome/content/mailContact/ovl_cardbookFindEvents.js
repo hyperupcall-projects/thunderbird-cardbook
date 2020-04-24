@@ -1,20 +1,13 @@
 if ("undefined" == typeof(ovl_cardbookFindEvents)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("resource://gre/modules/AddonManager.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var ovl_cardbookFindEvents = {
 
 		findEventsFromEmail: function() {
-			var myPopupNode = document.popupNode;
-			var myEmailNode = findEmailNodeFromPopupNode(myPopupNode, 'emailAddressPopup');
+			var myEmailNode = document.popupNode.closest("mail-emailaddress");
 			var myEmail = myEmailNode.getAttribute('emailAddress');
 			if (ovl_cardbookMailContacts) {
 				var isEmailRegistered = cardbookRepository.isEmailRegistered(myEmail, ovl_cardbookMailContacts.getIdentityKey());
@@ -31,8 +24,7 @@ if ("undefined" == typeof(ovl_cardbookFindEvents)) {
 		},
 
 		findAllEventsFromContact: function() {
-			var myPopupNode = document.popupNode;
-			var myEmailNode = findEmailNodeFromPopupNode(myPopupNode, 'emailAddressPopup');
+			var myEmailNode = document.popupNode.closest("mail-emailaddress");
 			var myEmail = myEmailNode.getAttribute('emailAddress');
 			if (ovl_cardbookMailContacts) {
 				var isEmailRegistered = cardbookRepository.isEmailRegistered(myEmail, ovl_cardbookMailContacts.getIdentityKey());
@@ -48,7 +40,7 @@ if ("undefined" == typeof(ovl_cardbookFindEvents)) {
 
 		findEvents: function (aListOfSelectedCard, aListOfSelectedEmails, aDisplayName, aAttendeeId, aAttendeeName) {
 			var listOfEmail = [];
-			if (aListOfSelectedCard != null && aListOfSelectedCard !== undefined && aListOfSelectedCard != "") {
+			if (aListOfSelectedCard) {
 				for (var i = 0; i < aListOfSelectedCard.length; i++) {
 					if (!aListOfSelectedCard[i].isAList) {
 						for (var j = 0; j < aListOfSelectedCard[i].email.length; j++) {
@@ -58,7 +50,7 @@ if ("undefined" == typeof(ovl_cardbookFindEvents)) {
 						listOfEmail.push(aListOfSelectedCard[i].fn.replace('"', '\"'));
 					}
 				}
-			} else if (aListOfSelectedEmails != null && aListOfSelectedEmails !== undefined && aListOfSelectedEmails != "") {
+			} else if (aListOfSelectedEmails) {
 				listOfEmail = JSON.parse(JSON.stringify(aListOfSelectedEmails));
 			}
 			var myArgs = {listOfEmail: listOfEmail, displayName: aDisplayName, attendeeId: aAttendeeId, attendeeName: aAttendeeName};

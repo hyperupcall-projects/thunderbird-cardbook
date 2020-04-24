@@ -1,13 +1,20 @@
+var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+var { AppConstants } = ChromeUtils.import("resource://gre/modules/AppConstants.jsm");
+ 
+var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookTypes", "chrome://cardbook/content/cardbookTypes.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronization", "chrome://cardbook/content/cardbookSynchronization.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookLog", "chrome://cardbook/content/cardbookLog.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookDates", "chrome://cardbook/content/cardbookDates.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookActions", "chrome://cardbook/content/cardbookActions.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookEncryptor", "chrome://cardbook/content/cardbookEncryptor.js");
+XPCOMUtils.defineLazyModuleGetter(this, "cardbookIndexedDB", "chrome://cardbook/content/cardbookIndexedDB.js");
+
 var EXPORTED_SYMBOLS = ["cardbookRepository"];
-try {
-	ChromeUtils.import("resource://gre/modules/Services.jsm");
-}
-catch(e) {
-	Components.utils.import("resource://gre/modules/Services.jsm");
-}
-
 var cardbookRepository = {
-
 	cardbookDatabase : {},
 	cardbookDatabaseVersion : "6",
 	cardbookDatabaseName : "CardBook",
@@ -18,13 +25,13 @@ var cardbookRepository = {
 	strBundle : Services.strings.createBundle("chrome://cardbook/locale/cardbook.properties"),
 	
 	LIGHTNING_ID : "{e2fda1a4-762b-4020-b5ad-a41df1933103}",
-	
+
 	windowParams : "chrome,titlebar,resizable,all,dialog=no",
 	modalWindowParams : "modal,chrome,titlebar,resizable,minimizable=no",
 	// Workaround for Bug 1151440 - the HTML color picker won't work
 	// in linux when opened from modal dialog
-	colorPickableDialogParams : (Services.appinfo.OS == 'Linux') ? "chrome,resizable,centerscreen" : "modal,chrome,resizable,centerscreen",
-	colorPickableModalDialogParams : (Services.appinfo.OS == 'Linux') ? "chrome,titlebar,resizable,minimizable=no" : "modal,chrome,titlebar,resizable,minimizable=no",
+	colorPickableDialogParams : (AppConstants.platform == 'Linux') ? "chrome,resizable,centerscreen" : "modal,chrome,resizable,centerscreen",
+	colorPickableModalDialogParams : (AppConstants.platform == 'Linux') ? "chrome,titlebar,resizable,minimizable=no" : "modal,chrome,titlebar,resizable,minimizable=no",
 	
 	allColumns : { "display": ["fn"],
 					"personal": ["prefixname", "firstname", "othername", "lastname", "suffixname", "nickname", "gender", "bday",
@@ -104,6 +111,8 @@ var cardbookRepository = {
 	userAgent : "",
 	prodid : "",
 	
+	useColor : "",
+	
 	autocompleteRestrictSearch : false,
 	autocompleteRestrictSearchFields : [],
 
@@ -147,9 +156,6 @@ var cardbookRepository = {
 	cardbookServerDiscoveryError : {},
 	cardbookServerSyncRequest : {},
 	cardbookServerSyncResponse : {},
-	cardbookServerSyncEmptyCache : {},
-	cardbookServerSyncLoadCacheDone : {},
-	cardbookServerSyncLoadCacheTotal : {},
 	cardbookServerSyncDone : {},
 	cardbookServerSyncTotal : {},
 	cardbookServerSyncError : {},
@@ -220,7 +226,7 @@ var cardbookRepository = {
 	lTimerNewRefreshTokenAll : {},
 	
 	// used to ensure that the initial load is done only once
-	firstLoad : false,
+	firstLoad: false,
 
 	// used to remember the choice of overriding or not cards
 	// while importing, dragging, copying or duplicating
@@ -233,6 +239,9 @@ var cardbookRepository = {
 	// used to remember the choice of name and dates format
 	showNameAs : "",
 	dateDisplayedFormat : "0",
+
+	// used for discoveries
+	gDiscoveryDescription : "Discovery module",
 
 	cardbookUncategorizedCards : "",
 	
@@ -290,8 +299,8 @@ var cardbookRepository = {
 	
 	// undos
 	currentUndoId : 0,
-		
-    loadCustoms: function () {
+
+	loadCustoms: function () {
 		// for file opened with version <= 19.6
 		var typeList = [ 'Name', 'Org' ];
 		var numberList = [ '1', '2' ];
@@ -320,7 +329,7 @@ var cardbookRepository = {
 		cardbookRepository.loadPossibleCustomFields();
 	},
 
-    loadPossibleCustomFields: function () {
+	loadPossibleCustomFields: function () {
 		for (let myCode in cardbookRepository.possibleCustomFields) {
 			cardbookRepository.possibleCustomFields[myCode].label = cardbookRepository.strBundle.GetStringFromName(myCode.replace(/^X-/, "").replace(/-/g, "").toLowerCase() + "Label");
 			let found = false;
@@ -346,7 +355,7 @@ var cardbookRepository = {
 		cardbookRepository.loadCustoms();
 	},
 
-    setCollected: function () {
+	setCollected: function () {
 		try {
 			// for file opened with version <= 18.7
 			var emailsCollection = cardbookPreferences.getStringPref("extensions.cardbook.emailsCollection");
@@ -637,6 +646,8 @@ var cardbookRepository = {
 
 	removeAccountFromRepository: function(aAccountId) {
 		cardbookRepository.removeAccountFromCollected(aAccountId);
+		cardbookRepository.removeAccountFromRestrictions(aAccountId);
+		cardbookRepository.removeAccountFromVCards(aAccountId);
 		cardbookRepository.removeAccountFromBirthday(aAccountId);
 		cardbookRepository.removeAccountFromDiscovery(aAccountId);
 
@@ -647,12 +658,8 @@ var cardbookRepository = {
 		}
 
 		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
-			for (var i = 0; i < cardbookRepository.cardbookAccountsCategories[aAccountId].length; i++) {
-				var myAccountId = aAccountId+"::categories::"+cardbookRepository.cardbookAccountsCategories[aAccountId][i];
-				function searchCard1(element) {
-					return (element[4] != myAccountId);
-				}
-				cardbookRepository.cardbookAccounts = cardbookRepository.cardbookAccounts.filter(searchCard1);
+			for (let category of cardbookRepository.cardbookAccountsCategories[aAccountId]) {
+				var myAccountId = aAccountId+"::categories::"+category;
 				delete cardbookRepository.cardbookDisplayCards[myAccountId];
 			}
 			delete cardbookRepository.cardbookAccountsCategories[aAccountId];
@@ -686,12 +693,8 @@ var cardbookRepository = {
 		}
 
 		if (cardbookRepository.cardbookAccountsCategories[aAccountId]) {
-			for (var i = 0; i < cardbookRepository.cardbookAccountsCategories[aAccountId].length; i++) {
-				var myAccountId = aAccountId+"::categories::"+cardbookRepository.cardbookAccountsCategories[aAccountId][i];
-				function searchCard1(element) {
-					return (element[4] != myAccountId);
-				}
-				cardbookRepository.cardbookAccounts = cardbookRepository.cardbookAccounts.filter(searchCard1);
+			for (let category of cardbookRepository.cardbookAccountsCategories[aAccountId]) {
+				var myAccountId = aAccountId+"::categories::"+category;
 				delete cardbookRepository.cardbookDisplayCards[myAccountId];
 			}
 			delete cardbookRepository.cardbookAccountsCategories[aAccountId];
@@ -759,9 +762,8 @@ var cardbookRepository = {
 		if (cardbookRepository.cardbookDisplayCards[aDirPrefId]) {
 			for (var i in cardbookRepository.cardbookComplexSearch) {
 				if (cardbookRepository.cardbookDisplayCards[i].cards.length != 0) {
-					for (var j = 0; j < cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.length; j++) {
-						var myCard = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards[j];
-						cardbookRepository.removeCardFromDisplayAndCat(myCard, i);
+					for (let card of cardbookRepository.cardbookDisplayCards[aDirPrefId].cards) {
+						cardbookRepository.removeCardFromDisplayAndCat(card, i);
 					}
 				}
 			}
@@ -772,31 +774,80 @@ var cardbookRepository = {
 		var result = [];
 		var allEmailsCollections = [];
 		allEmailsCollections = cardbookPreferences.getAllEmailsCollections();
-		for (var i = 0; i < allEmailsCollections.length; i++) {
-			var resultArray = allEmailsCollections[i].split("::");
-			if (aDirPrefId !== resultArray[3]) {
-				result.push([resultArray[0], resultArray[1], resultArray[2], resultArray[3], resultArray[4]]);
-			}
-		}
+		result = allEmailsCollections.filter(child => child[2] != aDirPrefId);
 		cardbookPreferences.delEmailsCollection();
 		for (var i = 0; i < result.length; i++) {
-			cardbookPreferences.setEmailsCollection(i.toString(), result[i][0] + "::" + result[i][1] + "::" + result[i][2] + "::" + result[i][3] + "::" + result[i][4]);
+			cardbookPreferences.setEmailsCollection(i.toString(), result[i].join("::"));
 		}
 	},
 
 	// only used from the import of Thunderbird standard address books
 	addAccountToCollected: function (aDirPrefId) {
+		var allEmailsCollections = [];
+		allEmailsCollections = cardbookPreferences.getAllEmailsCollections();
+		var newId = allEmailsCollections.length + 1;
+		cardbookPreferences.setEmailsCollection(newId.toString(), "true::allMailAccounts::" + aDirPrefId + "::");
+	},
+
+	enableOrDisableAccountFromCollected: function (aDirPrefId, aValue) {
 		var result = [];
 		var allEmailsCollections = [];
 		allEmailsCollections = cardbookPreferences.getAllEmailsCollections();
-		for (var i = 0; i < allEmailsCollections.length; i++) {
-			var resultArray = allEmailsCollections[i].split("::");
-			result.push([resultArray[0], resultArray[1], resultArray[2], resultArray[3], resultArray[4]]);
+		function filterAccount(element) {
+			if (element[2] == aDirPrefId) {
+				element[0] = aValue;
+			}
+			return true;
 		}
-		result.push(["true", "include", "allMailAccounts", aDirPrefId, ""]);
-
+		result = allEmailsCollections.filter(filterAccount);
+		cardbookPreferences.delEmailsCollection();
 		for (var i = 0; i < result.length; i++) {
-			cardbookPreferences.setEmailsCollection(i.toString(), result[i][0] + "::" + result[i][1] + "::" + result[i][2] + "::" + result[i][3] + "::" + result[i][4]);
+			cardbookPreferences.setEmailsCollection(i.toString(), result[i].join("::"));
+		}
+	},
+
+	removeAccountFromRestrictions: function (aDirPrefId) {
+		var result = [];
+		var allRestrictions = [];
+		allRestrictions = cardbookPreferences.getAllRestrictions();
+		function filterAccount(element) {
+			return (element[3] != aDirPrefId);
+		}
+		result = allRestrictions.filter(filterAccount);
+		cardbookPreferences.delRestrictions();
+		for (var i = 0; i < result.length; i++) {
+			cardbookPreferences.setRestriction(i.toString(), result[i].join("::"));
+		}
+	},
+
+	enableOrDisableAccountFromRestrictions: function (aDirPrefId, aValue) {
+		var result = [];
+		var allRestrictions = [];
+		allRestrictions = cardbookPreferences.getAllRestrictions();
+		function filterAccount(element) {
+			if (element[3] == aDirPrefId) {
+				element[0] = aValue;
+			}
+			return true;
+		}
+		result = allRestrictions.filter(filterAccount);
+		cardbookPreferences.delRestrictions();
+		for (var i = 0; i < result.length; i++) {
+			cardbookPreferences.setRestriction(i.toString(), result[i].join("::"));
+		}
+	},
+
+	removeAccountFromVCards: function (aDirPrefId) {
+		var result = [];
+		var allVCards = [];
+		allVCards = cardbookPreferences.getAllVCards();
+		function filterAccount(element) {
+			return (element[2] != aDirPrefId);
+		}
+		result = allVCards.filter(filterAccount);
+		cardbookPreferences.delVCards();
+		for (var i = 0; i < result.length; i++) {
+			cardbookPreferences.setVCard(i.toString(), result[i].join("::"));
 		}
 	},
 
@@ -813,9 +864,10 @@ var cardbookRepository = {
 
 	removeAccountFromDiscovery: function (aDirPrefId) {
 		var allDiscoveryAccounts = [];
-		allDiscoveryAccounts = cardbookDiscovery.getAllURLsToDiscover();
+		allDiscoveryAccounts = cardbookSynchronization.getAllURLsToDiscover();
+		cardbookUtils.sortMultipleArrayByString(allDiscoveryAccounts,0,1);
 		var withoutDiscoveryAccounts = [];
-		withoutDiscoveryAccounts = cardbookDiscovery.getAllURLsToDiscover(aDirPrefId);
+		withoutDiscoveryAccounts = cardbookSynchronization.getAllURLsToDiscover(aDirPrefId);
 		if (allDiscoveryAccounts.length != withoutDiscoveryAccounts.length) {
 			var addressBooks = cardbookPreferences.getStringPref("extensions.cardbook.discoveryAccountsNameList");
 			var addressBooksList = [];
@@ -849,7 +901,7 @@ var cardbookRepository = {
 			aCard = null;
 		}
 		catch (e) {
-			wdw_cardbooklog.updateStatusProgressInformation("cardbookRepository.removeCardFromRepository error : " + e, "Error");
+			cardbookLog.updateStatusProgressInformation("cardbookRepository.removeCardFromRepository error : " + e, "Error");
 		}
 	},
 
@@ -863,13 +915,13 @@ var cardbookRepository = {
 			cardbookRepository.addCardToDisplayAndCat(aCard, aCard.dirPrefId);
 			cardbookRepository.addCardToOrg(aCard, aCard.dirPrefId);
 			for (var i in cardbookRepository.cardbookComplexSearch) {
-				if (cardbookComplexSearch.isMyCardFound(aCard, i)) {
+				if (cardbookRepository.isMyCardFound(aCard, i)) {
 					cardbookRepository.addCardToDisplayAndCat(aCard, i);
 				}
 			}
 		}
 		catch (e) {
-			wdw_cardbooklog.updateStatusProgressInformation("cardbookRepository.addCardToRepository error : " + e, "Error");
+			cardbookLog.updateStatusProgressInformation("cardbookRepository.addCardToRepository error : " + e, "Error");
 		}
 	},
 
@@ -888,9 +940,9 @@ var cardbookRepository = {
 			var myDirPrefIdUrl = cardbookPreferences.getUrl(aCard.dirPrefId);
 			var myDirPrefIdDBCached = cardbookPreferences.getDBCached(aCard.dirPrefId);
 
-			cardbookSynchronization.cachePutMediaCard(aCard, "photo", myDirPrefIdType);
-			cardbookSynchronization.cachePutMediaCard(aCard, "logo", myDirPrefIdType);
-			cardbookSynchronization.cachePutMediaCard(aCard, "sound", myDirPrefIdType);
+			cardbookUtils.cachePutMediaCard(aCard, "photo", myDirPrefIdType);
+			cardbookUtils.cachePutMediaCard(aCard, "logo", myDirPrefIdType);
+			cardbookUtils.cachePutMediaCard(aCard, "sound", myDirPrefIdType);
 
 			if (myDirPrefIdType === "DIRECTORY") {
 				aCard.cacheuri = aFileName;
@@ -900,11 +952,11 @@ var cardbookRepository = {
 				if (aMode === "INITIAL") {
 					if (!myFile.exists()) {
 						cardbookSynchronization.writeCardsToFile(myFile.path, [aCard], true);
-						wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to directory");
+						cardbookLog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to directory");
 					}
 				} else {
 					cardbookSynchronization.writeCardsToFile(myFile.path, [aCard], true);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to directory");
+					cardbookLog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to directory");
 				}
 			} else {
 				aCard.cacheuri = aFileName;
@@ -924,13 +976,13 @@ var cardbookRepository = {
 			}
 		}
 		catch(e) {
-			wdw_cardbooklog.updateStatusProgressInformation("cardbookRepository.addCardToCache error : " + e, "Error");
+			cardbookLog.updateStatusProgressInformation("cardbookRepository.addCardToCache error : " + e, "Error");
 		}
 	},
 
 	removeCardFromCache: function(aCard) {
 		try {
-			cardbookSynchronization.cacheDeleteMediaCard(aCard);
+			cardbookRepository.cacheDeleteMediaCard(aCard);
 			
 			var myDirPrefIdName = cardbookPreferences.getName(aCard.dirPrefId);
 			var myDirPrefIdType = cardbookPreferences.getType(aCard.dirPrefId);
@@ -943,7 +995,7 @@ var cardbookRepository = {
 				myFile.append(aCard.cacheuri);
 				if (myFile.exists() && myFile.isFile()) {
 					myFile.remove(true);
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " deleted from directory");
+					cardbookLog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " deleted from directory");
 				}
 			} else {
 				if (myDirPrefIdDBCached) {
@@ -955,7 +1007,25 @@ var cardbookRepository = {
 			}
 		}
 		catch(e) {
-			wdw_cardbooklog.updateStatusProgressInformation("cardbookRepository.removeCardFromCache error : " + e, "Error");
+			cardbookLog.updateStatusProgressInformation("cardbookRepository.removeCardFromCache error : " + e, "Error");
+		}
+	},
+
+	cacheDeleteMediaCard: function(aCard) {
+		try {
+			var myPrefName = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
+			var mediaName = [ 'photo', 'logo', 'sound' ];
+
+			for (var i in mediaName) {
+				var cacheDir = cardbookUtils.getMediaCacheFile(aCard.uid, aCard.dirPrefId, aCard.etag, mediaName[i], aCard[mediaName[i]].extension);
+				if (cacheDir.exists() && cacheDir.isFile()) {
+					cacheDir.remove(true);
+					cardbookLog.updateStatusProgressInformationWithDebug2(myPrefName + " : Contact " + aCard.fn + " " + [mediaName[i]] + " deleted from cache");
+				}
+			}
+		}
+		catch(e) {
+			cardbookLog.updateStatusProgressInformation("cardbookRepository.cacheDeleteMediaCard error : " + e, "Error");
 		}
 	},
 
@@ -1144,9 +1214,9 @@ var cardbookRepository = {
 		for (let account of cardbookRepository.cardbookAccounts) {
 			if (account[1] && account[5]) {
 				let myDirPrefId = account[4];
-				for (let j = 0; j < cardbookRepository.cardbookAccountsCategories[myDirPrefId].length; j++) {
-					if (cardbookRepository.cardbookAccountsCategories[myDirPrefId][j] == aOldCategoryName) {
-						cardbookRepository.cardbookAccountsCategories[myDirPrefId][j] = aNewCategoryName;
+				for (let category of cardbookRepository.cardbookAccountsCategories[myDirPrefId]) {
+					if (category == aOldCategoryName) {
+						category = aNewCategoryName;
 					}
 				}
 				if (cardbookRepository.cardbookDisplayCards[myDirPrefId+"::categories::"+aOldCategoryName]) {
@@ -1186,7 +1256,7 @@ var cardbookRepository = {
 	addCardToEmails: function(aCard) {
 		for (var i = 0; i < aCard.email.length; i++) {
 			var myEmail = aCard.email[i][0][0].toLowerCase();
-			if (myEmail != null && myEmail !== undefined && myEmail != "") {
+			if (myEmail) {
 				if (!cardbookRepository.cardbookCardEmails[aCard.dirPrefId]) {
 					cardbookRepository.cardbookCardEmails[aCard.dirPrefId] = {};
 				}
@@ -1202,7 +1272,7 @@ var cardbookRepository = {
 		if (cardbookRepository.cardbookCardEmails[aCard.dirPrefId]) {
 			for (var i = 0; i < aCard.email.length; i++) {
 				var myEmail = aCard.email[i][0][0].toLowerCase();
-				if (myEmail != null && myEmail !== undefined && myEmail != "") {
+				if (myEmail) {
 					if (cardbookRepository.cardbookCardEmails[aCard.dirPrefId][myEmail]) {
 						if (cardbookRepository.cardbookCardEmails[aCard.dirPrefId][myEmail].length == 1) {
 							delete cardbookRepository.cardbookCardEmails[aCard.dirPrefId][myEmail];
@@ -1218,41 +1288,105 @@ var cardbookRepository = {
 		}
 	},
 
-	addCardFromDisplayAndEmail: function (aDirPrefId, aDisplayName, aEmail, aCategory, aActionId) {
-		if (!(aDisplayName != null && aDisplayName !== undefined && aDisplayName != "")) {
-			if (!(aEmail != null && aEmail !== undefined && aEmail != "")) {
-				return;
+	isMyCardFoundInDirPrefId: function (aCard, aComplexSearchDirPrefId) {
+		var myRegexp;
+		var inverse;
+		var myField = [];
+		var result;
+	
+		function buildRegExp(aCard, aCase, aField, aTerm, aValue, aDiacritic) {
+			myField = cardbookUtils.getCardValueByField(aCard, aField, false);
+			if (aDiacritic && myField.length != 0) {
+				for (var i = 0; i < myField.length; i++) {
+					myField[i] = cardbookRepository.normalizeString(myField[i]);
+				}
+			}
+			if (aTerm == "Contains") {
+				myRegexp = new RegExp("(.*)" + aValue + "(.*)", aCase);
+				inverse = false;
+			} else if (aTerm == "DoesntContain") {
+				myRegexp = new RegExp("(.*)" + aValue + "(.*)", aCase);
+				inverse = true;
+			} else if (aTerm == "Is") {
+				myRegexp = new RegExp("^" + aValue + "$", aCase);
+				inverse = false;
+			} else if (aTerm == "Isnt") {
+				myRegexp = new RegExp("^" + aValue + "$", aCase);
+				inverse = true;
+			} else if (aTerm == "BeginsWith") {
+				myRegexp = new RegExp("^" + aValue + "(.*)", aCase);
+				inverse = false;
+			} else if (aTerm == "EndsWith") {
+				myRegexp = new RegExp("(.*)" + aValue + "$", aCase);
+				inverse = false;
+			} else if (aTerm == "IsEmpty") {
+				myRegexp = new RegExp("^$", aCase);
+				inverse = false;
+			} else if (aTerm == "IsntEmpty") {
+				myRegexp = new RegExp("^$", aCase);
+				inverse = true;
+			}
+		};
+
+		for (var i = 0; i < cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules.length; i++) {
+			var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0];
+			if (myCaseOperator.startsWith("d")) {
+				var myDiacritic = true;
+				var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0].substr(1);
+				var myValue = cardbookRepository.normalizeString(cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][3]);
 			} else {
-				aDisplayName = aEmail;
+				var myDiacritic = false;
+				var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0];
+				var myValue = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][3];
+			}
+		
+			buildRegExp(aCard, myCaseOperator, cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][1],
+								cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2], myValue,
+								myDiacritic);
+			function searchArray(element) {
+				return element.search(myRegexp) != -1;
+			};
+			if (myField.length == 0) {
+				if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2] == "IsEmpty") {
+					var found = true;
+				} else if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2] == "IsntEmpty") {
+					var found = true;
+				} else {
+					var found = false;
+				}
+			} else if (myField.find(searchArray) == undefined) {
+				var found = false;
+			} else {
+				var found = true;
+			}
+			
+			if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].matchAll) {
+				result = true;
+				if ((!found && !inverse) || (found && inverse)) {
+					result = false;
+					break;
+				}
+			} else {
+				result = false;
+				if ((found && !inverse) || (!found && inverse)) {
+					result = true;
+					break;
+				}
 			}
 		}
-		var myDirPrefIdName = cardbookPreferences.getName(aDirPrefId);
-		var myDirPrefIdType = cardbookPreferences.getType(aDirPrefId);
-		var myDirPrefIdUrl = cardbookPreferences.getUrl(aDirPrefId);
-		var myDirPrefIdVCard = cardbookPreferences.getVCardVersion(aDirPrefId);
-		var myDirPrefIdReadOnly = cardbookPreferences.getReadOnly(aDirPrefId);
-		if (!myDirPrefIdReadOnly) {
-			var myNewCard = new cardbookCardParser();
-			myNewCard.dirPrefId = aDirPrefId;
-			myNewCard.version = myDirPrefIdVCard;
-			myNewCard.fn = aDisplayName;
-			if (myNewCard.fn == "") {
-				myNewCard.fn = aEmail.substr(0, aEmail.indexOf("@")).replace("."," ").replace("_"," ");
-			}
-			var myDisplayNameArray = aDisplayName.split(" ");
-			if (myDisplayNameArray.length > 1) {
-				myNewCard.lastname = myDisplayNameArray[myDisplayNameArray.length - 1];
-				var removed = myDisplayNameArray.splice(myDisplayNameArray.length - 1, 1);
-				myNewCard.firstname = myDisplayNameArray.join(" ");
-			}
-			myNewCard.email = [ [ [aEmail], [] ,"", [] ] ];
-			if (aCategory != null && aCategory !== undefined && aCategory != "") {
-				cardbookRepository.addCategoryToCard(myNewCard, aCategory);
-			}
-			cardbookRepository.saveCard({}, myNewCard, aActionId, true);
-		} else {
-			cardbookUtils.formatStringForOutput("addressbookReadOnly", [myDirPrefIdName]);
+		return result;
+	},
+
+	isMyCardFound: function (aCard, aComplexSearchDirPrefId) {
+		if (!cardbookPreferences.getEnabled(aComplexSearchDirPrefId)) {
+			return false;
 		}
+		if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId]) {
+			if ((cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].searchAB == aCard.dirPrefId) || (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].searchAB === "allAddressBooks")) {
+				return cardbookRepository.isMyCardFoundInDirPrefId(aCard, aComplexSearchDirPrefId);
+			}
+		}
+		return false;
 	},
 
 	verifyABRestrictions: function (aDirPrefId, aSearchAB, aABExclRestrictions, aABInclRestrictions) {
@@ -1300,18 +1434,18 @@ var cardbookRepository = {
 				return;
 			}
 			for (var i = 0; i < result.length; i++) {
-				var resultArray = result[i].split("::");
+				var resultArray = result[i];
 				if ((resultArray[0] == "true") && ((resultArray[2] == aIdentityKey) || (resultArray[2] == "allMailAccounts"))) {
 					if (resultArray[1] == "include") {
 						ABInclRestrictions[resultArray[3]] = 1;
-						if (resultArray[4] && resultArray[4] != null && resultArray[4] !== undefined && resultArray[4] != "") {
+						if (resultArray[4]) {
 							if (!(catInclRestrictions[resultArray[3]])) {
 								catInclRestrictions[resultArray[3]] = {};
 							}
 							catInclRestrictions[resultArray[3]][resultArray[4]] = 1;
 						}
 					} else {
-						if (resultArray[4] && resultArray[4] != null && resultArray[4] !== undefined && resultArray[4] != "") {
+						if (resultArray[4]) {
 							if (!(catExclRestrictions[resultArray[3]])) {
 								catExclRestrictions[resultArray[3]] = {};
 							}
@@ -1327,20 +1461,19 @@ var cardbookRepository = {
 		
 		_loadRestrictions(aIdentityKey);
 		
-		if (aEmail != null && aEmail !== undefined && aEmail != "") {
+		if (aEmail) {
 			var myEmail = aEmail.toLowerCase();
-			for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-				if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && (cardbookRepository.cardbookAccounts[i][6] != "SEARCH")) {
-					var myDirPrefId = cardbookRepository.cardbookAccounts[i][4];
+			for (let account of cardbookRepository.cardbookAccounts) {
+				if (account[1] && account[5] && (account[6] != "SEARCH")) {
+					var myDirPrefId = account[4];
 					if (cardbookRepository.verifyABRestrictions(myDirPrefId, "allAddressBooks", ABExclRestrictions, ABInclRestrictions)) {
 						if (cardbookRepository.cardbookCardEmails[myDirPrefId]) {
 							if (cardbookRepository.cardbookCardEmails[myDirPrefId][myEmail]) {
-								for (var j = 0; j < cardbookRepository.cardbookCardEmails[myDirPrefId][myEmail].length; j++) {
-									var myCard = cardbookRepository.cardbookCardEmails[myDirPrefId][myEmail][j];
+								for (let card of cardbookRepository.cardbookCardEmails[myDirPrefId][myEmail]) {
 									if (catExclRestrictions[myDirPrefId]) {
 										var add = true;
 										for (var l in catExclRestrictions[myDirPrefId]) {
-											if (myCard.categories.includes(l)) {
+											if (card.categories.includes(l)) {
 												add = false;
 												break;
 											}
@@ -1352,7 +1485,7 @@ var cardbookRepository = {
 									if (catInclRestrictions[myDirPrefId]) {
 										var add = false;
 										for (var l in catInclRestrictions[myDirPrefId]) {
-											if (myCard.categories.includes(l)) {
+											if (card.categories.includes(l)) {
 												add = true;
 												break;
 											}
@@ -1375,7 +1508,7 @@ var cardbookRepository = {
 	// this function is only used by the CardBook filters
 	// as mail account restrictions do not apply to filters
 	isEmailInPrefIdRegistered: function(aDirPrefId, aEmail) {
-		if (aEmail != null && aEmail !== undefined && aEmail != "") {
+		if (aEmail) {
 			var myTestString = aEmail.toLowerCase();
 			// search for a category
 			var mySepPosition = aDirPrefId.indexOf("::",0);
@@ -1384,14 +1517,13 @@ var cardbookRepository = {
 				aDirPrefId = aDirPrefId.substr(0,mySepPosition);
 				if (cardbookRepository.cardbookCardEmails[aDirPrefId]) {
 					if (cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString]) {
-						for (let i = 0; i < cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString].length; i++) {
-							var myCard = cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString][i];
+						for (let card of cardbookRepository.cardbookCardEmails[aDirPrefId][myTestString]) {
 							if (myCategory == cardbookRepository.cardbookUncategorizedCards) {
-								if (myCard.categories == "") {
+								if (card.categories == "") {
 									return true;
 								}
 							} else {
-								if (myCard.categories.includes(myCategory)) {
+								if (card.categories.includes(myCategory)) {
 									return true;
 								}
 							}
@@ -1411,7 +1543,7 @@ var cardbookRepository = {
 		
 	addCardToLongSearch: function(aCard) {
 		var myLongText = cardbookRepository.getLongSearchString(aCard);
-		if (myLongText != null && myLongText !== undefined && myLongText != "") {
+		if (myLongText) {
 			if (!cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId]) {
 				cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId] = {};
 			}
@@ -1424,7 +1556,7 @@ var cardbookRepository = {
 		
 	removeCardFromLongSearch: function(aCard) {
 		var myLongText = cardbookRepository.getLongSearchString(aCard);
-		if (myLongText != null && myLongText !== undefined && myLongText != "") {
+		if (myLongText) {
 			if (cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId] && cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId][myLongText]) {
 				if (cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId][myLongText].length == 1) {
 					delete cardbookRepository.cardbookCardLongSearch[aCard.dirPrefId][myLongText];
@@ -1441,7 +1573,7 @@ var cardbookRepository = {
 	addCardToShortSearch: function(aCard) {
 		if (cardbookRepository.autocompleteRestrictSearch) {
 			var myShortText = cardbookRepository.getShortSearchString(aCard);
-			if (myShortText != null && myShortText !== undefined && myShortText != "") {
+			if (myShortText) {
 				if (!cardbookRepository.cardbookCardShortSearch[aCard.dirPrefId]) {
 					cardbookRepository.cardbookCardShortSearch[aCard.dirPrefId] = {};
 				}
@@ -1458,7 +1590,7 @@ var cardbookRepository = {
 	removeCardFromShortSearch: function(aCard) {
 		if (cardbookRepository.autocompleteRestrictSearch) {
 			var myShortText = cardbookRepository.getShortSearchString(aCard);
-			if (myShortText != null && myShortText !== undefined && myShortText != "") {
+			if (myShortText) {
 				if (cardbookRepository.cardbookCardShortSearch[aCard.dirPrefId][myShortText]) {
 					if (cardbookRepository.cardbookCardShortSearch[aCard.dirPrefId][myShortText].length == 1) {
 						delete cardbookRepository.cardbookCardShortSearch[aCard.dirPrefId][myShortText];
@@ -1611,7 +1743,7 @@ var cardbookRepository = {
 			aOldCard = null;
 		}
 		catch (e) {
-			wdw_cardbooklog.updateStatusProgressInformation("cardbookRepository.saveCard error : " + e, "Error");
+			cardbookLog.updateStatusProgressInformation("cardbookRepository.saveCard error : " + e, "Error");
 		}
 	},
 
@@ -1659,7 +1791,7 @@ var cardbookRepository = {
 			}
 		}
 		catch (e) {
-			wdw_cardbooklog.updateStatusProgressInformation("cardbookRepository.deleteCards error : " + e, "Error");
+			cardbookLog.updateStatusProgressInformation("cardbookRepository.deleteCards error : " + e, "Error");
 		}
 	},
 
@@ -1711,7 +1843,7 @@ var cardbookRepository = {
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
 		}
 		catch (e) {
-			wdw_cardbooklog.updateStatusProgressInformation("cardbookRepository.deleteCards error : " + e, "Error");
+			cardbookLog.updateStatusProgressInformation("cardbookRepository.deleteCards error : " + e, "Error");
 		}
 	},
 
@@ -1802,31 +1934,30 @@ var cardbookRepository = {
 	},
 
 	createCssCardRules: function (aStyleSheet, aDirPrefId, aColor) {
-		var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 		var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(aColor);
-		if (useColor == "text") {
-			var ruleString1 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ") {color: " + aColor + ";}";
+		if (cardbookRepository.useColor == "text") {
+			var ruleString1 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ") {color: " + aColor + " !important;}";
 			var ruleIndex1 = aStyleSheet.insertRule(ruleString1, aStyleSheet.cssRules.length);
 
-			var ruleString2 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ") {background-color: " + oppositeColor + ";}";
+			var ruleString2 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ") {background-color: " + oppositeColor + " !important;}";
 			var ruleIndex2 = aStyleSheet.insertRule(ruleString2, aStyleSheet.cssRules.length);
 			
-			var ruleString3 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ", selected, focus) {color: HighlightText;}";
+			var ruleString3 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ", selected, focus) {color: HighlightText !important;}";
 			var ruleIndex3 = aStyleSheet.insertRule(ruleString3, aStyleSheet.cssRules.length);
 
-			var ruleString4 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ", selected, focus) {background-color: Highlight;}";
+			var ruleString4 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ", selected, focus) {background-color: Highlight !important;}";
 			var ruleIndex4 = aStyleSheet.insertRule(ruleString4, aStyleSheet.cssRules.length);
-		} else if (useColor == "background") {
-			var ruleString1 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ") {background-color: " + aColor + ";}";
+		} else if (cardbookRepository.useColor == "background") {
+			var ruleString1 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ") {background-color: " + aColor + " !important;}";
 			var ruleIndex1 = aStyleSheet.insertRule(ruleString1, aStyleSheet.cssRules.length);
 
-			var ruleString2 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ") {color: " + oppositeColor + ";}";
+			var ruleString2 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ") {color: " + oppositeColor + " !important;}";
 			var ruleIndex2 = aStyleSheet.insertRule(ruleString2, aStyleSheet.cssRules.length);
 
-			var ruleString3 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ", selected, focus) {background-color: Highlight;}";
+			var ruleString3 = ".cardbookCardsTreeClass treechildren::-moz-tree-row(SEARCH color_" + aDirPrefId + ", selected, focus) {background-color: Highlight !important;}";
 			var ruleIndex3 = aStyleSheet.insertRule(ruleString3, aStyleSheet.cssRules.length);
 
-			var ruleString4 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ", selected, focus) {color: HighlightText;}";
+			var ruleString4 = ".cardbookCardsTreeClass treechildren::-moz-tree-cell-text(SEARCH color_" + aDirPrefId + ", selected, focus) {color: HighlightText !important;}";
 			var ruleIndex4 = aStyleSheet.insertRule(ruleString4, aStyleSheet.cssRules.length);
 		}
 	},
@@ -1904,16 +2035,3 @@ var cardbookRepository = {
 	}
 
 };
-
-var loader = Services.scriptloader;
-loader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookDates.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookEncryptor.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookIndexedDB.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookSynchronization.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookActions.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
-loader.loadSubScript("chrome://cardbook/content/cardbookTypes.js");
-loader.loadSubScript("chrome://cardbook/content/complexSearch/cardbookComplexSearch.js");
-loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
-loader.loadSubScript("chrome://cardbook/content/wdw_log.js");

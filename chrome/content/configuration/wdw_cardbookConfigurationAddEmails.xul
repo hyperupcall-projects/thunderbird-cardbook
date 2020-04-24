@@ -15,7 +15,6 @@
 	persist="screenX screenY width height"
 	style="min-width:400px;min-height:200px;">
 	
-	<script src="chrome://cardbook/content/wdw_log.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/configuration/wdw_cardbookConfigurationAddEmails.js"/>

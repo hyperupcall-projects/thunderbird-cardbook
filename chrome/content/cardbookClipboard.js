@@ -1,10 +1,6 @@
 if ("undefined" == typeof(cardbookClipboard)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { NetUtil } = ChromeUtils.import("resource://gre/modules/NetUtil.jsm");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 	var cardbookClipboard = {
 
@@ -16,7 +12,7 @@ if ("undefined" == typeof(cardbookClipboard)) {
 				// Thunderbird 52 and Linux
 				if (imgTools.decodeImageData) {
 					var myExtension = cardbookUtils.getFileNameExtension(aURISpec);
-					var imagedata = 'data:image/' + myExtension + ';base64,' + btoa(cardbookSynchronization.getFileBinary(myFileURI));
+					var imagedata = 'data:image/' + myExtension + ';base64,' + btoa(cardbookUtils.getFileBinary(myFileURI));
 					var channel = Services.io.newChannel2(imagedata, null, null, null, null, null, null, null);
 					var input = channel.open();
 					var container = {};
@@ -31,7 +27,7 @@ if ("undefined" == typeof(cardbookClipboard)) {
 					clipboard.setData(trans, null, clipid.kGlobalClipboard);
 				// Thunderbird 60
 				} else if (imgTools.decodeImageFromBuffer) {
-					var myChannel = Services.io.newChannelFromURI2(myFileURI,
+					var myChannel = Services.io.newChannelFromURI(myFileURI,
 																	 null,
 																	 Services.scriptSecurityManager.getSystemPrincipal(),
 																	 null,
@@ -55,7 +51,7 @@ if ("undefined" == typeof(cardbookClipboard)) {
 				}
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_imageEdition.copyImageCard error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageCard error : " + e, "Error");
 			}
 		},
 
@@ -73,8 +69,8 @@ if ("undefined" == typeof(cardbookClipboard)) {
 			trans.setTransferData(aFlavor, ss, aText.length * 2);
 			clipboard.setData(trans, null, clipid.kGlobalClipboard);
 			
-			if (aMessage != null && aMessage !== undefined && aMessage != "") {
-				wdw_cardbooklog.updateStatusProgressInformation(aMessage);
+			if (aMessage) {
+				cardbookLog.updateStatusProgressInformation(aMessage);
 			}
 		},
 
@@ -114,7 +110,4 @@ if ("undefined" == typeof(cardbookClipboard)) {
 			return { flavor: flavor.value, data: data.value, length: len.value }; 
 		}
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/wdw_log.js");
 };

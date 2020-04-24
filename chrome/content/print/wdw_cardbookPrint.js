@@ -1,10 +1,7 @@
 if ("undefined" == typeof(wdw_cardbookPrint)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var wdw_cardbookPrint = {
 		
@@ -32,7 +29,9 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 			var html = document.implementation.createDocument("http://www.w3.org/1999/xhtml", "html", null);
 			var body = document.createElementNS("http://www.w3.org/1999/xhtml", "body");
 			html.documentElement.appendChild(body);
-			body.appendChild(Components.classes["@mozilla.org/feed-unescapehtml;1"].getService(Components.interfaces.nsIScriptableUnescapeHTML).parseFragment(myHTML, false, null, body));
+			var parserUtils = Components.classes["@mozilla.org/parserutils;1"].getService(Components.interfaces.nsIParserUtils);
+			body.appendChild(parserUtils.parseFragment(myHTML, Components.interfaces.nsIParserUtils.SanitizerDropForms | Components.interfaces.nsIParserUtils.SanitizerAllowStyle,
+														false, null, body));
 			iframeDoc.body = body;
 			if (document.getElementById("titleTextBox").value != "") {
 				iframeDoc.title = document.getElementById("titleTextBox").value;
@@ -41,7 +40,7 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 			}
 			if (PrintUtils.getPrintSettings().printBGColors) {
 				var styles = [];
-				for (category in cardbookRepository.cardbookNodeColors) {
+				for (let category in cardbookRepository.cardbookNodeColors) {
 					var categoryCleanName = cardbookUtils.formatCategoryForCss(category);
 					var color = cardbookRepository.cardbookNodeColors[category];
 					if (!color) {
@@ -80,7 +79,7 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 				}
 			}
 		},
-		
+
 		load: function() {
 			wdw_cardbookPrint.setWindowTitle();
 			wdw_cardbookPrint.loadCheckboxes();
@@ -107,12 +106,6 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 		InitPrintEngineWindow: function() {
 			var PrintPreviewListener = {
 				getPrintPreviewBrowser: function () {
-					return document.getElementById("wdw_cardbookContent");
-				},
-				getSimplifiedPrintPreviewBrowser: function () {
-					return document.getElementById("wdw_cardbookContent");
-				},
-				getSimplifiedSourceBrowser: function () {
 					return document.getElementById("wdw_cardbookContent");
 				},
 				getSourceBrowser: function () {

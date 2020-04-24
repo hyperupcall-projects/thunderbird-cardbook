@@ -4,14 +4,8 @@
 
 var EXPORTED_SYMBOLS = ["LDAPAbCardFormatter"];
 
-try {
-	ChromeUtils.import("resource:///modules/mailServices.js");
-	ChromeUtils.import("resource://gre/modules/Services.jsm");
-}
-catch(e) {
-	Components.utils.import("resource:///modules/mailServices.js");
-	Components.utils.import("resource://gre/modules/Services.jsm");
-}
+var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 var parser = MailServices.headerParser;
 

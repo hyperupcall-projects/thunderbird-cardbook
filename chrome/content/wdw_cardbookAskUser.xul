@@ -8,7 +8,7 @@
 	persist="screenX screenY width height"
 	style="min-width:200px;min-height:100px;">
 	
-	<script src="wdw_cardbookAskUser.js"/>
+	<script src="chrome://cardbook/content/wdw_cardbookAskUser.js"/>
 
 	<keyset id="wdw_cardbookAskUser-keys">
 		<key keycode="VK_ESCAPE" oncommand="wdw_cardbookAskUser.cancel();"/>

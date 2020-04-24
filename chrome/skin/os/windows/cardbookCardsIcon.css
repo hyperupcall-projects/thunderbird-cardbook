@@ -1,5 +1,5 @@
-.cardIconColumnHeader {
-	list-style-image: url("chrome://cardbook/skin/abcard.png");
+.cardIconHeader {
+	list-style-image: url("chrome://cardbook/skin/abcard.svg");
 }
 
 treechildren::-moz-tree-image(cardIcon) {

@@ -1,12 +1,7 @@
 if ("undefined" == typeof(wdw_cardbookEventContacts)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/XPCOMUtils.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var wdw_cardbookEventContacts = {
 		allEvents: [],
@@ -29,7 +24,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 			var myTree = document.getElementById('eventsTree');
 			if (aColumn) {
 				if (myTree.currentIndex !== -1) {
-					var mySelectedValue = myTree.view.getCellText(myTree.currentIndex, {id: aColumn.id});
+					var mySelectedValue = myTree.view.getCellText(myTree.currentIndex, myTree.columns.getNamedColumn(aColumn.id));
 				}
 			}
 
@@ -66,7 +61,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 			// select back
 			if (aColumn && mySelectedValue) {
 				for (var i = 0; i < myTree.view.rowCount; i++) {
-					if (myTree.view.getCellText(i, {id: aColumn.id}) == mySelectedValue) {
+					if (myTree.view.getCellText(i, myTree.columns.getNamedColumn(aColumn.id)) == mySelectedValue) {
 						myTree.view.selection.rangedSelect(i,i,true);
 						found = true
 						foundIndex = i;
@@ -79,9 +74,8 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		doubleClickTree: function (aEvent) {
 			var myTree = document.getElementById('eventsTree');
 			if (myTree.currentIndex != -1) {
-				var row = { }, col = { }, child = { };
-				myTree.treeBoxObject.getCellAt(aEvent.clientX, aEvent.clientY, row, col, child);
-				if (row.value != -1) {
+				var cell = myTree.getCellAt(aEvent.clientX, aEvent.clientY);
+				if (cell.row != -1) {
 					wdw_cardbookEventContacts.editEvent();
 				} else {
 					wdw_cardbookEventContacts.createEvent();
@@ -120,7 +114,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		},
 		
 		getItemFromEvent: function (event) {
-			let row = document.getElementById('eventsTree').treeBoxObject.getRowAt(event.clientX, event.clientY);
+			let row = document.getElementById('eventsTree').getRowAt(event.clientX, event.clientY);
 			if (row > -1) {
 				return wdw_cardbookEventContacts.allEvents[row];
 			}
@@ -128,7 +122,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		},
 
 		eventsTreeContextShowing: function () {
-			if (cardbookUtils.displayColumnsPicker()) {
+			if (cardbookWindowUtils.displayColumnsPicker()) {
 				wdw_cardbookEventContacts.eventsTreeContextShowingNext();
 				return true;
 			} else {
@@ -240,7 +234,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		
 		addItemsFromCalendar: function (aCalendar, aAddItemsInternalFunc) {
 			var refreshListener = {
-				QueryInterface: XPCOMUtils.generateQI([Components.interfaces.calIOperationListener]),
+				QueryInterface: ChromeUtils.generateQI([Components.interfaces.calIOperationListener]),
 				mEventArray: [],
 				onOperationComplete: function (aCalendar, aStatus, aOperationType, aId, aDateTime) {
 					var refreshTreeInternalFunc = function() {
@@ -293,12 +287,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		},
 
 		load: function () {
-			try {
-				ChromeUtils.import("resource://calendar/modules/calUtils.jsm");
-			}
-			catch(e) {
-				Components.utils.import("resource://calendar/modules/calUtils.jsm");
-			}
+			var { calUtils } = ChromeUtils.import("resource://calendar/modules/calUtils.jsm");
 			wdw_cardbookEventContacts.emailArray = window.arguments[0].listOfEmail;
 			wdw_cardbookEventContacts.attendeeId = window.arguments[0].attendeeId;
 			wdw_cardbookEventContacts.attendeeName = window.arguments[0].attendeeName;

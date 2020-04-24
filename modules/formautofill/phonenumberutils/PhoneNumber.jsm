@@ -9,16 +9,9 @@
 
 var EXPORTED_SYMBOLS = ["PhoneNumber"];
 
-try {
-	ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	ChromeUtils.defineModuleGetter(this, "PHONE_NUMBER_META_DATA", "resource://cardbook-phonenumbers/PhoneNumberMetaData.jsm");
-	ChromeUtils.defineModuleGetter(this, "PhoneNumberNormalizer", "resource://cardbook-phonenumbers/PhoneNumberNormalizer.jsm");
-}
-catch(e) {
-	Components.utils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "PHONE_NUMBER_META_DATA", "resource://cardbook-phonenumbers/PhoneNumberMetaData.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "PhoneNumberNormalizer", "resource://cardbook-phonenumbers/PhoneNumberNormalizer.jsm");
-}
+var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+ChromeUtils.defineModuleGetter(this, "PHONE_NUMBER_META_DATA", "resource://cardbook-phonenumbers/PhoneNumberMetaData.jsm");
+ChromeUtils.defineModuleGetter(this, "PhoneNumberNormalizer", "resource://cardbook-phonenumbers/PhoneNumberNormalizer.jsm");
 
 var PhoneNumber = (function(dataBase) {
   const MAX_PHONE_NUMBER_LENGTH = 50;

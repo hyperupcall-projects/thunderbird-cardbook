@@ -1,12 +1,7 @@
 if ("undefined" == typeof(cardbookAutocomplete)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var cardbookAutocomplete = {
 		
@@ -84,76 +79,44 @@ if ("undefined" == typeof(cardbookAutocomplete)) {
 					var OSName="LINUX";
 				}
 				var autocompleteWithColor = cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteWithColor");
-				var useColor = cardbookPreferences.getStringPref("extensions.cardbook.useColor");
 				for (var prop in document.styleSheets) {
 					var styleSheet = document.styleSheets[prop];
 					if (styleSheet.href == "chrome://cardbook/skin/cardbookAutocomplete.css") {
 						cardbookRepository.deleteCssAllRules(styleSheet);
-						for (var i = 0; i < cardbookRepository.cardbookAccounts.length; i++) {
-							if (cardbookRepository.cardbookAccounts[i][1] && cardbookRepository.cardbookAccounts[i][5] && cardbookRepository.cardbookAccounts[i][6] != "SEARCH") {
-								var dirPrefId = cardbookRepository.cardbookAccounts[i][4];
+						for (let account of cardbookRepository.cardbookAccounts) {
+							if (account[1] && account[5] && account[6] != "SEARCH") {
+								var dirPrefId = account[4];
 								var myColor = cardbookPreferences.getColor(dirPrefId)
 								var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(myColor);
-								var myStyle = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]) + "_color_" + dirPrefId;
-								if (Services.vc.compare(Services.appinfo.version, "60") >= 0) {
-									if (useColor == "text" && autocompleteWithColor) {
-										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, myColor, OSName, "color");
-										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "background-color");
-										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
-										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
-									} else if (useColor == "background" && autocompleteWithColor) {
-										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, myColor, OSName, "background-color");
-										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "color");
-										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
-										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
-									}
-								} else {
-									var myFocusedStyle = cardbookRepository.getABIconType(cardbookRepository.cardbookAccounts[i][6]) + "_color_" + dirPrefId + ", selected";
-									cardbookAutocomplete.createCssMsgBaseRules(styleSheet, myStyle, OSName);
-									if (useColor == "text" && autocompleteWithColor) {
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, myColor, OSName, "-moz-tree-cell-text", "color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, oppositeColor, OSName, "-moz-tree-cell", "background-color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "HighlightText", OSName, "-moz-tree-cell-text", "color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "Highlight", OSName, "-moz-tree-cell", "background-color");
-									} else if (useColor == "background" && autocompleteWithColor) {
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, myColor, OSName, "-moz-tree-cell", "background-color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, oppositeColor, OSName, "-moz-tree-cell-text", "color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "Highlight", OSName, "-moz-tree-cell", "background-color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "HighlightText", OSName, "-moz-tree-cell-text", "color");
-									}
+								var myStyle = cardbookRepository.getABIconType(account[6]) + "_color_" + dirPrefId;
+								if (cardbookRepository.useColor == "text" && autocompleteWithColor) {
+									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, myColor, OSName, "color");
+									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "background-color");
+									cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
+									cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
+								} else if (cardbookRepository.useColor == "background" && autocompleteWithColor) {
+									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, myColor, OSName, "background-color");
+									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "color");
+									cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
+									cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
 								}
 							}
 						}
-						for (var category in cardbookRepository.cardbookNodeColors) {
+						for (let category in cardbookRepository.cardbookNodeColors) {
 							var color = cardbookRepository.cardbookNodeColors[category];
 							var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(color);
 							for (type of cardbookRepository.getABIconType("ALL")) {
 								var myStyle =  type + "_color_category_" + cardbookUtils.formatCategoryForCss(category);
-								if (Services.vc.compare(Services.appinfo.version, "60") >= 0) {
-									if (useColor == "text" && autocompleteWithColor) {
-										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, color, OSName, "color");
-										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "background-color");
-										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
-										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
-									} else if (useColor == "background" && autocompleteWithColor) {
-										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, color, OSName, "background-color");
-										cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "color");
-										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
-										cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
-									}
-								} else {
-									var myFocusedStyle = type + "_color_category_" + cardbookUtils.formatCategoryForCss(category) + ", selected";
-									if (useColor == "text" && autocompleteWithColor) {
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, color, OSName, "-moz-tree-cell-text", "color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, oppositeColor, OSName, "-moz-tree-cell", "background-color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "HighlightText", OSName, "-moz-tree-cell-text", "color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "Highlight", OSName, "-moz-tree-cell", "background-color");
-									} else if (useColor == "background" && autocompleteWithColor) {
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, color, OSName, "-moz-tree-cell", "background-color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myStyle, oppositeColor, OSName, "-moz-tree-cell-text", "color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "Highlight", OSName, "-moz-tree-cell", "background-color");
-										cardbookAutocomplete.createCssMsgAccountRules(styleSheet, myFocusedStyle, "HighlightText", OSName, "-moz-tree-cell-text", "color");
-									}
+								if (cardbookRepository.useColor == "text" && autocompleteWithColor) {
+									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, color, OSName, "color");
+									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "background-color");
+									cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
+									cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
+								} else if (cardbookRepository.useColor == "background" && autocompleteWithColor) {
+									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, color, OSName, "background-color");
+									cardbookAutocomplete.createCssMsgAccountRules60(styleSheet, myStyle, oppositeColor, OSName, "color");
+									cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "Highlight", OSName, "background-color");
+									cardbookAutocomplete.createCssMsgAccountSelectedRules60(styleSheet, myStyle, "HighlightText", OSName, "color");
 								}
 							}
 						}
@@ -196,18 +159,23 @@ if ("undefined" == typeof(cardbookAutocomplete)) {
 					let resultArray = cardbookUtils.cleanArray(attrArray);
 					aTextBox.setAttribute('autocompletesearch', resultArray.join(' '));
 				}
-				if (cardbookPreferences.getBoolPref("extensions.cardbook.debugMode") || cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteShowAddressbook")) {
+				if (cardbookRepository.debugMode || cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteShowAddressbook")) {
 					aTextBox.showCommentColumn = true;
 				} else {
 					aTextBox.showCommentColumn = false;
 				}
 			} catch(e) {
-				wdw_cardbooklog.updateStatusProgressInformation("cardbookAutocomplete.setCompletion error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("cardbookAutocomplete.setCompletion error : " + e, "Error");
 			};
 		},
 
 		setLightningCompletion: function() {
-			cardbookAutocomplete.setCompletion(document.getElementById("attendeeCol3#1"));
+			var window = document.getElementById("calendar-event-dialog-attendees-v2");
+			var nodes = window.querySelectorAll(".textbox-addressingWidget");
+			for (var i = 0; i < nodes.length; i++) {
+				cardbookAutocomplete.setCompletion(nodes[i]);
+				var autocompletesearch = nodes[i].getAttribute('autocompletesearch');
+			}
 		},
 
 		setMsgCompletion: function() {

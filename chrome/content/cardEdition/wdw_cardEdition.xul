@@ -1,23 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookMain.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookEmpty.css" type="text/css"?>
 <!-- for the icons of the CardBook menus -->
 <?xml-stylesheet href="chrome://cardbook-os/skin/cardbookMenuIcons.css" type="text/css"?>
+<!-- for notificationbox.xml -->
+<?xml-stylesheet href="chrome://messenger/content/bindings.css" type="text/css"?>
 <!-- for the small-button class -->
 <?xml-stylesheet href="chrome://messenger/skin/searchDialog.css" type="text/css"?>
-<!-- for the minimonth class -->
-<?xml-stylesheet href="chrome://calendar/skin/widgets/calendar-widgets.css" type="text/css"?>
-<?xml-stylesheet href="chrome://calendar/content/widgets/calendar-widget-bindings.css" type="text/css"?>
-<?xml-stylesheet href="chrome://calendar-common/skin/widgets/minimonth.css" type="text/css"?>
-<!-- for the datepicker binding on Thunderbird 60 -->
-<?xml-stylesheet href="chrome://messenger/content/bindings.css" type="text/css"?>
+<!-- for the datepicker class -->
+<?xml-stylesheet type="text/css" href="chrome://calendar-common/skin/widgets/minimonth.css"?>
+<?xml-stylesheet type="text/css" href="chrome://calendar/content/widgets/calendar-widget-bindings.css"?>
+<?xml-stylesheet type="text/css" href="chrome://lightning-common/skin/datetimepickers.css"?>
 <!-- for the preference star -->
-<?xml-stylesheet href="chrome://cardbook-pref/skin/cardbookPrefStar.css" type="text/css"?>
-<?xml-stylesheet href="chrome://cardbook-os/skin/cardbookExpandedClass.css" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook-os/skin/cardbookPrefStar.css" type="text/css"?>
 <!-- for the calendar button -->
-<?xml-stylesheet href="chrome://cardbook-toolbar/skin/cardbookCalendarButton.css" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook/skin/cardbookCalendarButton.css" type="text/css"?>
+<!-- for notificationbox.xml and the datepicker binding -->
+<?xml-stylesheet href="chrome://messenger/content/bindings.css" type="text/css"?>
+<?xml-stylesheet href="chrome://messenger/content/notification.css" type="text/css"?>
+<!-- for the groupbox -->
+<?xml-stylesheet type="text/css" href="chrome://messenger/skin/messenger.css"?>
 
 <!DOCTYPE window [
 	<!ENTITY % cardEditionDTD SYSTEM "chrome://cardbook/locale/wdw_cardEdition.dtd"> %cardEditionDTD;
@@ -50,16 +53,20 @@
 	<script src="chrome://cardbook/content/cardbookDates.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/cardbookTypes.js"/>
-	<script src="chrome://cardbook/content/wdw_log.js"/>
+	<script src="chrome://cardbook/content/cardbookWindowUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookLog.js"/>
+	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
+	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/cardbookMailPopularity.js"/>
 	<script src="chrome://cardbook/content/cardEdition/wdw_imageEdition.js"/>
 	<script src="chrome://cardbook/content/cardEdition/wdw_cardEdition.js"/>
 	<script src="chrome://cardbook/content/cardEdition/wdw_cardEditionEvents.js"/>
-	<!-- for the minimonth class -->
-	<script type="application/javascript" src="chrome://calendar/content/calUtils.js"/>
-	<script type="application/javascript" src="chrome://calendar/content/calendar-ui-utils.js"/>
+	<!-- for the datepicker class -->
+	<script src="chrome://calendar/content/calendar-ui-utils.js"/>
+	<script src="chrome://cardbook/content/cardbookDatePicker.js"/>
+	<script src="chrome://messenger/content/customElements.js"/>
 
 	<keyset id="wdw_cardEdition-keys">
 		<key id="returnKey" keycode="VK_RETURN" oncommand="wdw_cardEdition.returnKey();"/>
@@ -83,7 +90,7 @@
 		<menuitem id="appendlistavailableCardsTreeMenu" label="&appendContactLabel;" oncommand="wdw_cardEdition.modifyLists(this);"/>
 	</menupopup>
 
-	<menupopup id="addedCardsTreeContextMenu" onpopupshowing="return cardbookUtils.displayColumnsPicker();">
+	<menupopup id="addedCardsTreeContextMenu" onpopupshowing="return cardbookWindowUtils.displayColumnsPicker();">
 		<menuitem id="deletelistaddedCardsTreeMenu" label="&deletelistTreeLabel;" oncommand="wdw_cardEdition.modifyLists(this);"/>
 	</menupopup>
 
@@ -103,11 +110,11 @@
 						<hbox flex="1">
 							<vbox flex="1">
 								<groupbox id="addressbookMenulistReadOnlyGroupbox">
-									<caption id="addressbookLabel" class="header"/>
+									<label id="addressbookLabel" class="header"/>
 									<textbox id="addressbookTextBox" flex="1" style="min-height:36px;" readonly="true" class="indent"/>
 								</groupbox>
 								<groupbox id="addressbookMenulistReadWriteGroupbox" flex="1">
-									<caption id="addressbookMenulistLabel" class="header"/>
+									<label id="addressbookMenulistLabel" class="header"/>
 									<hbox align="center" flex="1" style="min-height:36px;">
 										<menulist id="addressbookMenulist" flex="1" oncommand="wdw_cardEdition.changeAddressbook();">
 											<menupopup id="addressbookMenupopup" flex="1"/>
@@ -115,26 +122,26 @@
 									</hbox>
 								</groupbox>
 								<groupbox id="categoriesReadOnlyGroupbox">
-									<caption id="categoriesLabel" label="&categoriesGroupboxLabel;" class="header"/>
+									<label id="categoriesLabel" class="header">&categoriesGroupboxLabel;</label>
 									<textbox id="categoriesTextBox" flex="1" style="min-height:36px;" readonly="true" class="indent"/>
 								</groupbox>
 								<groupbox id="categoriesReadWriteGroupbox" flex="1">
-									<caption label="&categoriesGroupboxLabel;" class="header"/>
+									<label class="header">&categoriesGroupboxLabel;</label>
 									<hbox align="center" flex="1" style="min-height:36px;">
-										<menulist id="categoriesMenulist" flex="1" onkeydown="cardbookUtils.panelMenulistKeydown(event, 'category', 'categoriesMenupopup');"
-											onkeyup="cardbookUtils.panelMenulistKeyup(event, 'category', 'categoriesMenupopup');">
+										<menulist id="categoriesMenulist" flex="1" onkeydown="cardbookWindowUtils.panelMenulistKeydown(event, 'category', 'categoriesMenupopup');"
+											onkeyup="cardbookWindowUtils.panelMenulistKeyup(event, 'category', 'categoriesMenupopup');">
 											<menupopup id="categoriesMenupopup"
-												onpopuphiding="return cardbookUtils.panelMenupopupHiding(event, 'category', this.id);" ignorekeys="true">
+												onpopuphiding="return cardbookWindowUtils.panelMenupopupHiding(event, 'category', this.id);" ignorekeys="true">
 												<textbox id="categoriesTextbox"
 													placeholder="&categoriesTextboxLabel;"
-													onkeydown="cardbookUtils.panelTextboxKeydown(event, 'category', 'categoriesMenupopup');"/>
+													onkeydown="cardbookWindowUtils.panelTextboxKeydown(event, 'category', 'categoriesMenupopup');"/>
 												<menuseparator/>
 											</menupopup>
 										</menulist>
 									</hbox>
 								</groupbox>
 								<groupbox id="existingDataGroupbox" flex="1">
-									<caption label="&existingDataGroupboxLabel;" class="header"/>
+									<label class="header">&existingDataGroupboxLabel;</label>
 									<hbox align="center" flex="1">
 										<menulist id="contactMenulist" flex="1" oncommand="wdw_cardEdition.changeContact();">
 											<menupopup id="contactMenupopup" flex="1" onpopupshowing="wdw_cardEdition.loadContacts();"/>
@@ -144,7 +151,7 @@
 							</vbox>
 						</hbox>
 						<groupbox id="fnGroupbox">
-							<caption label="&fnLabel;" class="header"/>
+							<label class="header">&fnLabel;</label>
 							<textbox id="fnTextBox"/>
 						</groupbox>
 						<spacer flex="100"/>
@@ -162,7 +169,7 @@
 					<groupbox id="persGroupbox" flex="1">
 						<hbox align="center">
 							<image id="expandPersImage" class="cardbookExpandedClass" expanded="true" onclick="wdw_cardEdition.expandButton(this);"/>
-							<caption label="&persTitleLabel;" class="header" flex="1"/>
+							<label class="header">&persTitleLabel;</label>
 						</hbox>
 						<grid id="persGrid" align="center" flex="1">
 							<columns>
@@ -202,13 +209,13 @@
 									<label id="nicknameLabel" value="&nicknameLabel;" control="nicknameTextBox" class="header"/>
 									<textbox id="nicknameTextBox" oninput="wdw_cardEdition.setDisplayName();"/>
 								</row>
-								<row align="center">
-									<hbox flex="1" align="center">
-										<label id="bdayLabel" value="&bdayLabel;" control="bdayTextBox" class="header"/>
-										<spacer flex="1"/>
-										<button id="bdayCardbookCalendar" class="small-button cardbookCalendarButtonClass" oncommand="wdw_cardEdition.openCalendarPanel(this);"/>
-									</hbox>
-									<textbox id="bdayTextBox" oninput="wdw_cardEdition.unsetWrongValidation();"/>
+								<row id="bdayRow1" align="center">
+									<label id="bdayDatepickerLabel" value="&bdayLabel;" control="bdayDatepicker" class="header"/>
+									<cardbookdatepicker id="bdayDatepicker" oninput="wdw_cardEdition.unsetWrongValidation();"/>
+								</row>
+								<row id="bdayRow2" align="center">
+									<label id="bdayLabel" value="&bdayLabel;" control="bdayTextBox" class="header"/>
+									<textbox id="bdayTextBox"/>
 								</row>
 								<row id="genderRow1" align="center">
 									<label id="genderLabel1" value="&genderLabel;" control="genderMenulist" class="header"/>
@@ -223,7 +230,7 @@
 									<textbox id="genderTextBox"/>
 								</row>
 								<row align="center">
-									<textbox id="othersTextBox" hidden="true" multiline="true" wrap="virtual"/>
+									<textbox id="othersTextBox" hidden="true"/>
 								</row>
 								<row align="center">
 									<textbox id="photolocalURITextBox" hidden="true"/>
@@ -249,7 +256,7 @@
 					<groupbox id="orgGroupbox" flex="1">
 						<hbox align="center">
 							<image id="expandOrgImage" class="cardbookExpandedClass" expanded="true" onclick="wdw_cardEdition.expandButton(this);"/>
-							<caption label="&orgTitleLabel;" class="header" flex="1"/>
+							<label class="header">&orgTitleLabel;</label>
 						</hbox>
 						<grid id="orgGrid" align="center" flex="1">
 							<columns>
@@ -291,7 +298,7 @@
 										</row>
 										<row align="center">
 											<label value="&adrStreetLabel;" control="adrStreetTextBox" class="header"/>
-											<textbox id="adrStreetTextBox" multiline="true" wrap="virtual"/>
+											<html:textarea id="adrStreetTextBox"/>
 										</row>
 										<row align="center">
 											<label value="&adrLocalityLabel;" control="adrLocalityTextBox" class="header"/>
@@ -307,7 +314,7 @@
 										</row>
 										<row align="center">
 											<label value="&adrCountryLabel;" control="adrCountryMenulist" class="header"/>
-											<menulist id="adrCountryMenulist" editable="true" onpopupshowing="wdw_cardEdition.loadCountries();" onpopuphiding="wdw_cardEdition.validateCountries();">
+											<menulist id="adrCountryMenulist" is="menulist-editable" onpopupshowing="wdw_cardEdition.loadCountries();">
 												<menupopup id="adrCountryMenupopup"/>
 											</menulist>
 										</row>
@@ -317,7 +324,7 @@
 						</hbox>
 						<hbox>
 							<spacer flex="1"/>
-							<button id="validateEditionLabel" label="&validateEditionLabel;" accesskey="&validateEditionAccesskey;" oncommand="wdw_cardEdition.closeAdrPanel();"/>
+							<button id="validateEditionLabel" label="&validateEditionLabel;" accesskey="&validateEditionAccesskey;" oncommand="cardbookWindowUtils.closeAdrPanel();"/>
 						</hbox>
 					</panel>
 				</vbox>
@@ -342,11 +349,11 @@
 						<hbox flex="1">
 							<vbox flex="1">
 								<groupbox id="addEmailGroupbox">
-									<caption label="&addEmailGroupboxLabel;" class="header"/>
+									<label class="header">&addEmailGroupboxLabel;</label>
 									<textbox id="addEmailGroupboxInput" flex="1"/>
 								</groupbox>
 								<groupbox id="availableCardsGroupbox" flex="1">
-									<caption label="&availableCardsGroupboxLabel;" class="header"/>
+									<label class="header">&availableCardsGroupboxLabel;</label>
 									<textbox id="searchAvailableCardsInput" type="search"
 										oncommand="wdw_cardEdition.searchAvailableCards(null);"/>
 									<hbox flex="1" ondragover="event.preventDefault();" ondrop="wdw_cardEdition.dragCards(event, 'availableCardsTree');">
@@ -354,15 +361,15 @@
 											hidecolumnpicker="false" persist="height sortDirection sortResource" sortDirection="ascending" sortResource="availableCardsName"
 											onclick="wdw_cardEdition.sortTrees(event, 'availableCards');">
 											<treecols id="availableCardsTreeCols">
-												<treecol id="availableCardsName" label="&nameLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="availableCardsName" label="&nameLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 												<splitter class="tree-splitter"/>
-												<treecol id="availableCardsUid" label="&uidLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="availableCardsUid" label="&uidLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 												<splitter class="tree-splitter"/>
-												<treecol id="availableCardsFn" label="&fnLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="availableCardsFn" label="&fnLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 												<splitter class="tree-splitter"/>
-												<treecol id="availableCardsLastname" label="&lastnameLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="availableCardsLastname" label="&lastnameLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 												<splitter class="tree-splitter"/>
-												<treecol id="availableCardsFirstname" label="&firstnameLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="availableCardsFirstname" label="&firstnameLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 											</treecols>
 											<treechildren id="availableCardsTreeChildren" ondblclick="wdw_cardEdition.modifyLists(this);" ondragstart="wdw_cardEdition.startDrag(event, this);"/>
 										</tree>
@@ -381,21 +388,21 @@
 							</vbox>
 							<vbox flex="1">
 								<groupbox id="addedCardsGroupbox2" flex="1">
-									<caption label="&addedCardsGroupboxLabel;" class="header"/>
+									<label class="header">&addedCardsGroupboxLabel;</label>
 									<hbox flex="1" ondragover="event.preventDefault();" ondrop="wdw_cardEdition.dragCards(event, 'addedCardsTree');">
 										<tree id="addedCardsTree" context="addedCardsTreeContextMenu" class="cardbookTreeClass cardbookAccountTreeClass" flex="1" enableColumnDrag="true"
 											hidecolumnpicker="false" persist="height sortDirection sortResource" sortDirection="ascending" sortResource="addedCardsName"
 											onclick="wdw_cardEdition.sortTrees(event, 'addedCards');">
 											<treecols id="addedCardsTreeCols">
-												<treecol id="addedCardsName" label="&nameOrEmailLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="addedCardsName" label="&nameOrEmailLabel;" flex="1" persist="width ordinal hidden" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 												<splitter class="tree-splitter"/>
-												<treecol id="addedCardsUid" label="&uidLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="addedCardsUid" label="&uidLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 												<splitter class="tree-splitter"/>
-												<treecol id="addedCardsFn" label="&fnLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="addedCardsFn" label="&fnLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 												<splitter class="tree-splitter"/>
-												<treecol id="addedCardsLastname" label="&lastnameLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="addedCardsLastname" label="&lastnameLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 												<splitter class="tree-splitter"/>
-												<treecol id="addedCardsFirstname" label="&firstnameLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending"/>
+												<treecol id="addedCardsFirstname" label="&firstnameLabel;" flex="1" persist="width ordinal hidden" hidden="true" style="text-align:left" class="sortDirectionIndicator" sortDirection="ascending" closemenu="none"/>
 											</treecols>
 											<treechildren id="addedCardsTreeChildren" ondblclick="wdw_cardEdition.modifyLists(this);" ondragstart="wdw_cardEdition.startDrag(event, this);"/>
 										</tree>
@@ -408,12 +415,8 @@
 				<spacer id="firstTabSpacer" flex="100"/>
 			</tabpanel>
 
-			<tabpanel orient="vertical" style="overflow:auto">
-				<vbox id="noteGroupbox" flex="1">
-					<hbox flex="1">
-						<textbox id="noteTextBox" flex="1" multiline="true" wrap="virtual"/>
-					</hbox>
-				</vbox>
+			<tabpanel id="noteTabpanel" orient="vertical" style="overflow:auto">
+				<html:textarea id="noteTextBox"/>
 			</tabpanel>
 
 			<tabpanel orient="vertical" style="overflow:auto">
@@ -429,21 +432,21 @@
 								<label id="birthplaceLabel" value="&birthplaceLabel;" control="birthplaceTextBox" class="header"/>
 								<textbox id="birthplaceTextBox"/>
 							</row>
-							<row id="anniversaryRow" align="center">
-								<hbox flex="1" align="center">
-									<label id="anniversaryLabel" value="&anniversaryLabel;" control="anniversaryTextBox" class="header"/>
-									<spacer flex="1"/>
-									<button id="anniversaryCardbookCalendar" class="small-button cardbookCalendarButtonClass" oncommand="wdw_cardEdition.openCalendarPanel(this);"/>
-								</hbox>
-								<textbox id="anniversaryTextBox" oninput="wdw_cardEdition.unsetWrongValidation();"/>
+							<row id="anniversaryRow1" align="center">
+								<label id="anniversaryDatepickerLabel" value="&anniversaryLabel;" control="anniversaryDatepicker" class="header"/>
+								<cardbookdatepicker id="anniversaryDatepicker" oninput="wdw_cardEdition.unsetWrongValidation();"/>
 							</row>
-							<row id="deathdateRow" align="center">
-								<hbox flex="1" align="center">
-									<label id="deathdateLabel" value="&deathdateLabel;" control="deathdateTextBox" class="header"/>
-									<spacer flex="1"/>
-									<button id="deathdateCardbookCalendar" class="small-button cardbookCalendarButtonClass" oncommand="wdw_cardEdition.openCalendarPanel(this);"/>
-								</hbox>
-								<textbox id="deathdateTextBox" oninput="wdw_cardEdition.unsetWrongValidation();"/>
+							<row id="anniversaryRow2" align="center">
+								<label id="anniversaryLabel" value="&anniversaryLabel;" control="anniversaryTextBox" class="header"/>
+								<textbox id="anniversaryTextBox"/>
+							</row>
+							<row id="deathdateRow1" align="center">
+								<label id="deathdateDatepickerLabel" value="&deathdateLabel;" control="deathdateDatepicker" class="header"/>
+								<cardbookdatepicker id="deathdateDatepicker" oninput="wdw_cardEdition.unsetWrongValidation();"/>
+							</row>
+							<row id="deathdateRow2" align="center">
+								<label id="deathdateLabel" value="&deathdateLabel;" control="deathdateTextBox" class="header"/>
+								<textbox id="deathdateTextBox"/>
 							</row>
 							<row align="center">
 								<label id="deathplaceLabel" value="&deathplaceLabel;" control="deathplaceTextBox" class="header"/>
@@ -470,16 +473,9 @@
 		</tabpanels>
 	</tabbox>
 
-	<panel id="CardBookLightningPanel">
-		<minimonth id="CardBookMinimonth" flex="1" onchange="wdw_cardEdition.validateCalendarPanel(this.value);"/>
-	</panel>
-	<panel id="CardBookBasePanel">
-		<datepicker id="CardBookDatepicker" type="grid" onchange="wdw_cardEdition.validateCalendarPanel(this.value);"/>
-	</panel>
-
 	<hbox>
-		<vbox>
-			<notificationbox id="resultNotifications" flex="1"/>
+		<vbox id="errorNotificationsHbox" class="notification-inline">
+			<!-- notificationbox will be added here lazily. -->
 		</vbox>
 		<spacer flex="1"/>
 		<button id="createEditionLabel" label="&createEditionLabel;" accesskey="&createEditionAccesskey;" oncommand="wdw_cardEdition.create();"/>

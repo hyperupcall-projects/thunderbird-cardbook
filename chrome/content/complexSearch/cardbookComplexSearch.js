@@ -1,107 +1,17 @@
 if ("undefined" == typeof(cardbookComplexSearch)) {
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
+	}
+	if ("undefined" == typeof(cardbookSynchronization)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronization", "chrome://cardbook/content/cardbookSynchronization.js");
+	}
+
+	var EXPORTED_SYMBOLS = ["cardbookComplexSearch"];
 	var cardbookComplexSearch = {
 		
-		isMyCardFoundInDirPrefId: function (aCard, aComplexSearchDirPrefId) {
-			var myRegexp;
-			var inverse;
-			var myField = [];
-			var result;
-		
-			function buildRegExp(aCard, aCase, aField, aTerm, aValue, aDiacritic) {
-				myField = cardbookUtils.getCardValueByField(aCard, aField, false);
-				if (aDiacritic && myField.length != 0) {
-					for (var i = 0; i < myField.length; i++) {
-						myField[i] = cardbookRepository.normalizeString(myField[i]);
-					}
-				}
-				if (aTerm == "Contains") {
-					myRegexp = new RegExp("(.*)" + aValue + "(.*)", aCase);
-					inverse = false;
-				} else if (aTerm == "DoesntContain") {
-					myRegexp = new RegExp("(.*)" + aValue + "(.*)", aCase);
-					inverse = true;
-				} else if (aTerm == "Is") {
-					myRegexp = new RegExp("^" + aValue + "$", aCase);
-					inverse = false;
-				} else if (aTerm == "Isnt") {
-					myRegexp = new RegExp("^" + aValue + "$", aCase);
-					inverse = true;
-				} else if (aTerm == "BeginsWith") {
-					myRegexp = new RegExp("^" + aValue + "(.*)", aCase);
-					inverse = false;
-				} else if (aTerm == "EndsWith") {
-					myRegexp = new RegExp("(.*)" + aValue + "$", aCase);
-					inverse = false;
-				} else if (aTerm == "IsEmpty") {
-					myRegexp = new RegExp("^$", aCase);
-					inverse = false;
-				} else if (aTerm == "IsntEmpty") {
-					myRegexp = new RegExp("^$", aCase);
-					inverse = true;
-				}
-			};
-
-			for (var i = 0; i < cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules.length; i++) {
-				var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0];
-				if (myCaseOperator.startsWith("d")) {
-					var myDiacritic = true;
-					var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0].substr(1);
-					var myValue = cardbookRepository.normalizeString(cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][3]);
-				} else {
-					var myDiacritic = false;
-					var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0];
-					var myValue = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][3];
-				}
-			
-				buildRegExp(aCard, myCaseOperator, cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][1],
-									cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2], myValue,
-									myDiacritic);
-				function searchArray(element) {
-					return element.search(myRegexp) != -1;
-				};
-				if (myField.length == 0) {
-					if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2] == "IsEmpty") {
-						var found = true;
-					} else if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2] == "IsntEmpty") {
-						var found = true;
-					} else {
-						var found = false;
-					}
-				} else if (myField.find(searchArray) == undefined) {
-					var found = false;
-				} else {
-					var found = true;
-				}
-				
-				if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].matchAll) {
-					result = true;
-					if ((!found && !inverse) || (found && inverse)) {
-						result = false;
-						break;
-					}
-				} else {
-					result = false;
-					if ((found && !inverse) || (!found && inverse)) {
-						result = true;
-						break;
-					}
-				}
-			}
-			return result;
-		},
-
-		isMyCardFound: function (aCard, aComplexSearchDirPrefId) {
-			if (!cardbookPreferences.getEnabled(aComplexSearchDirPrefId)) {
-				return false;
-			}
-			if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId]) {
-				if ((cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].searchAB == aCard.dirPrefId) || (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].searchAB === "allAddressBooks")) {
-					return cardbookComplexSearch.isMyCardFoundInDirPrefId(aCard, aComplexSearchDirPrefId);
-				}
-			}
-			return false;
-		},
-
 		loadMatchAll: function (aDefaultValue) {
 			if (aDefaultValue) {
 				document.getElementById("booleanAndGroup").selectedIndex = 0;
@@ -115,9 +25,9 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 			var myResult = [];
 			while (true) {
 				if (document.getElementById(aType + '_' + i + '_hbox')) {
-					var mySearchCase = document.getElementById(aType + '_' + i + '_menulistCase').selectedItem.value;
-					var mySearchObj = document.getElementById(aType + '_' + i + '_menulistObj').selectedItem.value;
-					var mySearchTerm = document.getElementById(aType + '_' + i + '_menulistTerm').selectedItem.value;
+					var mySearchCase = document.getElementById(aType + '_' + i + '_menulistCase').value;
+					var mySearchObj = document.getElementById(aType + '_' + i + '_menulistObj').value;
+					var mySearchTerm = document.getElementById(aType + '_' + i + '_menulistTerm').value;
 					var mySearchValue = document.getElementById(aType + '_' + i + '_valueBox').value;
 					myResult.push([mySearchCase, mySearchObj, mySearchTerm, mySearchValue]);
 					i++;
@@ -131,8 +41,8 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 		disableButtons: function (aType, aIndex) {
 			if (aIndex == 0) {
 				if (document.getElementById(aType + '_' + aIndex + '_valueBox').value == "") {
-					if (document.getElementById(aType + '_' + aIndex + '_menulistTerm').selectedItem.value == "IsntEmpty" ||
-							document.getElementById(aType + '_' + aIndex + '_menulistTerm').selectedItem.value == "IsEmpty") {
+					if (document.getElementById(aType + '_' + aIndex + '_menulistTerm').value == "IsntEmpty" ||
+							document.getElementById(aType + '_' + aIndex + '_menulistTerm').value == "IsEmpty") {
 						document.getElementById(aType + '_' + aIndex + '_addButton').disabled = false;
 						document.getElementById(aType + '_' + aIndex + '_removeButton').disabled = false;
 					} else {
@@ -156,7 +66,7 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 
 		showOrHideForEmpty: function (aId) {
 			var myIdArray = aId.split('_');
-			if (document.getElementById(aId).selectedItem.value == "IsEmpty" || document.getElementById(aId).selectedItem.value == "IsntEmpty") {
+			if (document.getElementById(aId).value == "IsEmpty" || document.getElementById(aId).value == "IsntEmpty") {
 				document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_valueBox').hidden = true;
 				document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_menulistCase').hidden = true;
 			} else {
@@ -231,7 +141,7 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 					return;
 				}
 				var myValue = document.getElementById(aType + '_' + aIndex + '_valueBox').value;
-				var myTerm = document.getElementById(aType + '_' + aIndex + '_menulistTerm').selectedItem.value;
+				var myTerm = document.getElementById(aType + '_' + aIndex + '_menulistTerm').value;
 				if (myValue == "" && myTerm !== "IsEmpty" && myTerm !== "IsntEmpty") {
 					return;
 				}
@@ -258,7 +168,7 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 			if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId]) {
 				for (j in cardbookRepository.cardbookCards) {
 					let myCard = cardbookRepository.cardbookCards[j];
-					if (cardbookComplexSearch.isMyCardFound(myCard, aComplexSearchDirPrefId)) {
+					if (cardbookRepository.isMyCardFound(myCard, aComplexSearchDirPrefId)) {
 						cardbookRepository.addCardToDisplayAndCat(myCard, aComplexSearchDirPrefId);
 					}
 				}
@@ -267,7 +177,7 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 		},
 
 		parseRule: function (aData, aDirPrefId) {
-			if (aData != null && aData !== undefined && aData != "") {
+			if (aData) {
 				cardbookRepository.cardbookComplexSearch[aDirPrefId] = {}
 				var relative = aData.match("^searchAB:([^:]*):searchAll:([^:]*)(.*)");
 				if (!relative) {
@@ -317,8 +227,8 @@ if ("undefined" == typeof(cardbookComplexSearch)) {
 		},
 		
 		getSearch: function () {
-			var result = "searchAB:" + document.getElementById('addressbookMenulist').selectedItem.value;
-			var searchAll = document.getElementById('booleanAndGroup').selectedItem.value == "and" ? "true" : "false";
+			var result = "searchAB:" + document.getElementById('addressbookMenulist').value;
+			var searchAll = document.getElementById('booleanAndGroup').value == "and" ? "true" : "false";
 			result = result + ":searchAll:" + searchAll;
 			var found = false;
 			var allRules = cardbookComplexSearch.getAllArray("searchTerms");

@@ -1,13 +1,23 @@
 if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	if ("undefined" == typeof(cardbookLog)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookLog", "chrome://cardbook/content/cardbookLog.js");
 	}
-
+	if ("undefined" == typeof(cardbookSynchronization)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronization", "chrome://cardbook/content/cardbookSynchronization.js");
+	}
+	if ("undefined" == typeof(cardbookUtils)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
+	}
+	var loader = Services.scriptloader;
+	loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js");
+	
+	var EXPORTED_SYMBOLS = ["cardbookSynchronizationYahoo"];
 	var cardbookSynchronizationYahoo = {
 
 		getNewAccessTokenForYahoo: function(aConnection, aCode, aOperationType, aParams) {
@@ -24,7 +34,7 @@ if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
 						catch(e) {
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 							cardbookRepository.cardbookAccessTokenError[aConnection.connPrefId]++;
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.getNewAccessTokenForYahoo error : " + e, "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.getNewAccessTokenForYahoo error : " + e, "Error");
 						}
 					} else {
 						if (status == 400 || status == 401) {
@@ -45,7 +55,7 @@ if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
 			aConnection.accessToken = "NOACCESSTOKEN";
 			let params = {"refresh_token": aCode, "grant_type": cardbookRepository.cardbookOAuthData.YAHOO.REFRESH_REQUEST_GRANT_TYPE,
 							"client_id": cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_ID, "client_secret": cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_SECRET};
-			let headers = {"content-type": "application/x-www-form-urlencoded"};
+			let headers = {"Content-Type": "application/x-www-form-urlencoded"};
 			let request = new cardbookWebDAV(aConnection, listener_getAccessToken);
 			request.yahooToken(cardbookRepository.cardbookOAuthData.YAHOO.TOKEN_REQUEST_TYPE, params, headers, cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_ID,cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_SECRET);
 		},
@@ -63,7 +73,7 @@ if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
 						}
 						catch(e) {
 							cardbookRepository.cardbookRefreshTokenError[aConnection.connPrefId]++;
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronizationYahoo.getNewRefreshTokenForYahoo error : " + e, "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronizationYahoo.getNewRefreshTokenForYahoo error : " + e, "Error");
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
 					} else {
@@ -79,39 +89,36 @@ if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
 			aConnection.accessToken = "NOACCESSTOKEN";
 			let params = {"grant_type": cardbookRepository.cardbookOAuthData.YAHOO.TOKEN_REQUEST_GRANT_TYPE, "redirect_uri": cardbookRepository.cardbookOAuthData.YAHOO.REDIRECT_URI, "code": aCode, 
 							"client_id": cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_ID, "client_secret": cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_SECRET};
-			let headers = {"content-type": "application/x-www-form-urlencoded"};
+			let headers = {"Content-Type": "application/x-www-form-urlencoded"};
 			let request = new cardbookWebDAV(aConnection, listener_getRefreshToken);
 			request.yahooToken(cardbookRepository.cardbookOAuthData.YAHOO.TOKEN_REQUEST_TYPE, params, headers, cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_ID,cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_SECRET);
 		},
 
 		requestNewRefreshTokenForYahoo: function (aConnection, aCallback, aOperationType, aParams) {
 			cardbookRepository.cardbookRefreshTokenRequest[aConnection.connPrefId]++;
-			var myArgs = {operationType: aOperationType, dirPrefId: aConnection.connPrefId};
+			var myArgs = {operationType: aOperationType, operationMail: aConnection.connUser, dirPrefId: aConnection.connPrefId};
 			var wizard = window.openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.xul", "", "chrome,resizable,scrollbars=no,status=no", myArgs);
 			wizard.addEventListener("load", function onloadListener() {
 				var browser = wizard.document.getElementById("browser");
 				var url = cardbookSynchronizationYahoo.getYahooOAuthURL(aConnection.connUser);
-				browser.loadURI(url);
+				browser.setAttribute("src", url);
 				cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 				var lTimerCheckTitle = cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId];
 				lTimerCheckTitle.initWithCallback({ notify: function(lTimerCheckTitle) {
 							if (browser.contentDocument) {
-								var codes = browser.contentDocument.getElementsByTagName("code");
+								var codes = browser.contentDocument.getElementsByClassName("oauth2-code");
 								// <code class="oauth2-code">6cd3sxr</code>
 								for (let i = 0; i < codes.length; i++) {
-									if (codes[i].getAttribute("class") == "oauth2-code") {
-										var myCode = codes[i].childNodes[0].nodeValue;
-										cardbookUtils.formatStringForOutput("yahooNewRefreshTokenOK", [aConnection.connDescription, myCode]);
-										browser.loadURI("");
-										var connection = {connUser: "", connUrl: cardbookRepository.cardbookOAuthData.YAHOO.TOKEN_REQUEST_URL, connPrefId: aConnection.connPrefId, connDescription: aConnection.connDescription};
-										cardbookSynchronizationYahoo.getNewRefreshTokenForYahoo(connection, myCode, function callback(aResponse) {
-																												wizard.close();
-																												cardbookPasswordManager.rememberPassword(aConnection.connUser, "", aResponse.refresh_token, true);
-																												if (aCallback != null && aCallback !== undefined && aCallback != "") {
-																													aCallback(aConnection, aResponse.refresh_token, aOperationType, aParams);
-																												}
-																												});
-									}
+									var myCode = codes[i].childNodes[0].nodeValue;
+									cardbookUtils.formatStringForOutput("yahooNewRefreshTokenOK", [aConnection.connDescription, myCode]);
+									var connection = {connUser: "", connUrl: cardbookRepository.cardbookOAuthData.YAHOO.TOKEN_REQUEST_URL, connPrefId: aConnection.connPrefId, connDescription: aConnection.connDescription};
+									cardbookSynchronizationYahoo.getNewRefreshTokenForYahoo(connection, myCode, function callback(aResponse) {
+																											wizard.close();
+																											cardbookPasswordManager.rememberPassword(aConnection.connUser, "", aResponse.refresh_token, true);
+																											if (aCallback) {
+																												aCallback(aConnection, aResponse.refresh_token, aOperationType, aParams);
+																											}
+																											});
 								}
 							}
 						}
@@ -129,11 +136,4 @@ if ("undefined" == typeof(cardbookSynchronizationYahoo)) {
 		}
 
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookPasswordManager.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js");
-	loader.loadSubScript("chrome://cardbook/content/wdw_log.js");
 };

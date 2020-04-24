@@ -16,3 +16,10 @@ menuitem[ABtype="search"] {
 menuitem[ABtype="standard-abook"] {
 	list-style-image: url("chrome://messenger/skin/addressbook/icons/addrbook.png");
 }
+
+#VCardRow > #VCardTextbox {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 15em;
+	margin: 2px 4px;
+}

@@ -1,16 +1,9 @@
 if ("undefined" == typeof(wdw_birthdayList)) {
-	try {
-		ChromeUtils.import("resource:///modules/mailServices.js");
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource:///modules/mailServices.js");
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("resource://gre/modules/AddonManager.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var wdw_birthdayList = {
 		
@@ -22,7 +15,7 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 		},
 
 		birthdayListTreeContextShowing: function () {
-			if (cardbookUtils.displayColumnsPicker()) {
+			if (cardbookWindowUtils.displayColumnsPicker()) {
 				wdw_birthdayList.birthdayListTreeContextShowingNext();
 				return true;
 			} else {
@@ -49,7 +42,9 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 		},
 
 		setupWindow: function () {
-			AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, this.enableSyncList);
+			AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID).then(addon => {
+				wdw_birthdayList.enableSyncList(addon);
+			});
 		},
 	
 		loadCssRules: function () {
@@ -119,13 +114,8 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 			wdw_birthdayList.buttonShowing();
 		},
 	
-		configure: function () {
-			cardbookUtils.openConfigurationWindow("birthdaylistTab");
-			wdw_birthdayList.displayAllBirthdays();
-		},
-	
 		displaySyncList: function() {
-			var MyWindows = window.openDialog("chrome://cardbook/content/birthdays/wdw_birthdaySync.xul", "", cardbookRepository.modalWindowParams);
+			Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/birthdays/wdw_birthdaySync.xul", "", cardbookRepository.modalWindowParams);
 		},
 
 		buttonShowing: function () {

@@ -1,9 +1,9 @@
 if ("undefined" == typeof(ovl_cardbookLayout)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}
 
 	var ovl_cardbookLayout = {
@@ -36,7 +36,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 		},
 
 		setCheckboxes: function() {
-			if (cardbookUtils.getBroadcasterOnCardBook()) {
+			if (cardbookWindowUtils.getBroadcasterOnCardBook()) {
 				document.getElementById("cardbookABPaneItem").hidden=false;
 				document.getElementById("cardbookContactPaneItem").hidden=false;
 				document.getElementById("menu_showFolderPane").hidden=true;
@@ -102,9 +102,6 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 		}
 
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
 };
 
 // for the displayed name of emails
@@ -120,7 +117,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 			
 			ovl_cardbookLayout.setCheckboxes();
 			// Execute some action afterwards.
-			if (cardbookUtils.getBroadcasterOnCardBook()) {
+			if (cardbookWindowUtils.getBroadcasterOnCardBook()) {
 				ovl_cardbookLayout.setBoxes(arguments[0]);
 			} else {
 				// Execute original function.
@@ -142,7 +139,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 		InitEditMessagesMenu = function() {
 			
 			// Execute some action afterwards.
-			if (cardbookUtils.getBroadcasterOnCardBook()) {
+			if (cardbookWindowUtils.getBroadcasterOnCardBook()) {
 				cardbookActions.setUndoAndRedoMenuAndButton();
 			} else {
 				// Execute original function.

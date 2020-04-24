@@ -1,15 +1,3 @@
-.cardbookAccountHeaderTreeClass {
-	background-color: window !important;
-	color: windowtext !important;
-}
-
-.cardbookBackgroundColorClass {
-	-moz-appearance: none !important;
-	background-color: window !important;
-	border: 0px !important;
-}
-
-.cardbookBackgroundColorClass caption,
 .cardbookBackgroundColorClass groupbox {
 	-moz-appearance: none !important;
 	background-color: transparent !important;
@@ -34,9 +22,8 @@
 	border: 0px !important;
 	cursor: pointer !important;
 	color: -moz-hyperlinktext;
-	text-decoration: underline !important;
 }
- .cardbookBackgroundColorClass textbox[link="true"]:hover {
+.cardbookBackgroundColorClass textbox[link="true"]:hover {
 	color: -moz-activehyperlinktext;
 }
 
@@ -66,23 +53,25 @@
 	-moz-image-region: rect(0 16px 16px 0);
 }
 
-#cardsTreecols > treecolpicker {
-	-moz-binding: url("chrome://cardbook/content/widgets/cardbookTreeColPicker.xml#cardsTreeColumnPicker");
+/* for the dark theme */
+:root[lwt-tree] #accountsOrCatsTree,
+:root[lwt-tree] #cardsTree {
+  	-moz-appearance: none;
 }
-
-#mainHbox {
+#rightPaneDownHbox,
+#cardbookFolderPaneToolbox {
+	-moz-appearance: none !important;
 	color: -moz-DialogText;
 	background-color: -moz-Dialog;
 }
 
-/* the tree column icon */
-treecol#cardIcon.sortDirectionIndicator {
-	list-style-image: url("chrome://cardbook/skin/abcard.svg");
-	-moz-binding: url("chrome://global/content/bindings/tree.xml#treecol-image");
-	-moz-box-pack: center;
+treecol#cardIcon.cardIconHeader[hidden="true"] .treecol-text {
 }
-treecol#cardIcon.sortDirectionIndicator .treecol-text {
+treecol#cardIcon.cardIconHeader .treecol-text {
 	display: none;
+}
+treecol#cardIcon.cardIconHeader .treecol-sortdirection {
+	list-style-image: url("chrome://cardbook/skin/abcard.svg");
 }
 
 /* categories */
@@ -99,4 +88,95 @@ treecol#cardIcon.sortDirectionIndicator .treecol-text {
 #categoriesclassicalRow label,
 #categoriesmodernRow label {
 	display: inline-block;
+}
+
+/* edition */
+.cardbookExpandedClass {
+	list-style-image: url("chrome://global/skin/icons/twisty-collapsed.svg");
+}
+.cardbookExpandedClass[expanded="true"] {
+	list-style-image: url("chrome://global/skin/icons/twisty-expanded.svg");
+}
+
+/* textarea */
+#noteTabpanel {
+	display: flex;
+}
+#noteTabpanel > #noteTextBox {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 7em;
+	margin: 2px 4px;
+}
+#noteTabpanel > #noteTextBox[readonly="true"] {
+	width: 100%;
+	box-sizing: border-box;
+	border: 0px;
+	min-height: 7em;
+	margin: 2px 4px;
+}
+
+#adrStreetTextBox {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 5em;
+	margin: 2px 4px;
+}
+
+#othersTextBox,
+#noteclassicalTextBox,
+#notemodernTextBox {
+	width: 100%;
+	box-sizing: border-box;
+	border: 0px;
+	min-height: 7em;
+	margin: 2px 4px;
+}
+
+#vcardTabpanel {
+	display: flex;
+}
+#vcardTabpanel > #vcardTextBox {
+	width: 100%;
+	box-sizing: border-box;
+	border: 0px;
+	min-height: 7em;
+	margin: 2px 4px;
+}
+
+/* for the addresses */
+.cardbookBackgroundColorClass textarea {
+	/* the percentage is badly computed, so I have to fix it */
+	width: 400px !important;
+	min-height:16px !important;
+	padding-bottom: 3px !important;
+	padding-inline-start: 4px !important;
+	padding-left: 4px !important;
+	padding-right: 2px !important;
+	padding-top: 2px !important;
+}	/* width: 500px; */
+
+.cardbookBackgroundColorClass textarea[readonly="true"] {
+	-moz-appearance: none !important;
+	/* the percentage is badly computed, so I have to fix it */
+	width: 400px !important;
+	min-height:16px !important;
+	background-color: transparent !important;
+	border: 0px !important;
+	padding-left: 0px !important;
+	margin: 2px 4px !important;
+}
+.cardbookBackgroundColorClass textarea[link="true"] {
+	-moz-appearance: none !important;
+	/* the percentage is badly computed, so I have to fix it */
+	width: 400px !important;
+	min-height:16px !important;
+	background-color: transparent !important;
+	border: 0px !important;
+	cursor: pointer !important;
+	color: -moz-hyperlinktext;
+	margin: 2px 4px !important;
+}
+.cardbookBackgroundColorClass textarea[link="true"]:hover {
+	color: -moz-activehyperlinktext;
 }

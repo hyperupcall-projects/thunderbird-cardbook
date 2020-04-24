@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
+<!-- for notificationbox.xml -->
+<?xml-stylesheet href="chrome://messenger/content/bindings.css" type="text/css"?>
+<?xml-stylesheet href="chrome://messenger/content/notification.css" type="text/css"?>
 <!-- for the small-button class -->
 <?xml-stylesheet href="chrome://messenger/skin/searchDialog.css" type="text/css"?>
+<!-- for the groupbox -->
+<?xml-stylesheet type="text/css" href="chrome://messenger/skin/messenger.css"?>
 <!DOCTYPE window [
 	<!ENTITY % configurationDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookConfiguration.dtd"> %configurationDTD;
 	<!ENTITY % addressbooksAddDTD SYSTEM "chrome://cardbook/locale/wdw_addressbooksAdd.dtd"> %addressbooksAddDTD;
@@ -15,44 +19,44 @@
 	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
 	xmlns:html="http://www.w3.org/1999/xhtml"
 	onload="wdw_addressbooksAdd.loadWizard();"
-	onwizardcancel="wdw_addressbooksAdd.cancelWizard();"
-	onclose="wdw_addressbooksAdd.cancelWizard();"
-	onwizardfinish="wdw_addressbooksAdd.closeWizard();"
 	windowtype="CardBook:addressbookAddWindow"
 	style="min-height:600px;min-width:1200px;"
 	persist="screenX screenY width height sizemode">
 
-	<script src="chrome://cardbook/content/wdw_log.js"/>
-	<script src="chrome://cardbook/content/cardbookUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookLog.js"/>
+	<script src="chrome://cardbook/content/cardbookWebDAV.js"/>
+	<script src="chrome://cardbook/content/complexSearch/cardbookComplexSearch.js"/>
 	<script src="chrome://cardbook/content/cardbookActions.js"/>
 	<script src="chrome://cardbook/content/cardbookNotifications.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
+	<script src="chrome://cardbook/content/cardbookMailPopularity.js"/>
 	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
 	<script src="chrome://cardbook/content/cardbookPasswordManager.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
+	<script src="chrome://cardbook/content/cardbookWindowUtils.js"/>
+	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronizationGoogle.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronizationYahoo.js"/>
-	<script src="wdw_newToken.js"/>
+	<script src="chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.js"/>
 	<script src="chrome://cardbook/content/cardbookElementTools.js"/>
 	<script src="chrome://cardbook/content/cardbookTypes.js"/>
-	<script src="chrome://cardbook/content/complexSearch/cardbookComplexSearch.js"/>
 	<script src="chrome://cardbook/content/migrate/wdw_migrate.js"/>
 	<script src="chrome://cardbook/content/wdw_cardbook.js"/>
-	<script src="wdw_addressbooksAdd.js"/>
+	<script src="chrome://cardbook/content/addressbooksconfiguration/wdw_addressbooksAdd.js"/>
 
-	<wizardpage pageid="welcomePage"
+	<wizardpage id="welcomePage"
+			pageid="welcomePage"
 			next="namesPage"
 			label="&wizard.label;"
 			description="&welcomePage.wizard.description;">
 		<description>&welcomePage.description;</description>
 	</wizardpage>
 
-   <wizardpage pageid="initialPage"
-			next="localPage"
-			label="&wizard.label;"
-			description="&initialPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.initialPageShow();"
-			onpageadvanced="wdw_addressbooksAdd.initialPageAdvance();">
+   <wizardpage id="initialPage"
+   		pageid="initialPage"
+		next="localPage"
+		label="&wizard.label;"
+		description="&initialPage.wizard.description;">
 		<description>&initialPage.description;</description>
 		<radiogroup id="addressbookType" class="indent">
 			<radio value="local" label="&initialPage.computer.label;" selected="true"/>
@@ -63,15 +67,14 @@
 		</radiogroup>
    </wizardpage>
 
-   <wizardpage pageid="localPage"
+   <wizardpage id="localPage"
+			pageid="localPage"
 			next="namesPage"
 			label="&wizard.label;"
-			description="&localPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.checkRequired();"
-			onpageadvanced="wdw_addressbooksAdd.localPageAdvance();">
+			description="&localPage.wizard.description;">
 
-		<groupbox flex="1">
-			<caption label="&localPage.type.label;"/>
+		<groupbox>
+			<label class="header">&localPage.type.label;</label>
 			<grid flex="1">
 				<columns>
 					<column/>
@@ -92,8 +95,8 @@
 			</grid>
 		</groupbox>
 
-		<groupbox flex="1">
-			<caption label="&localPage.uri.groupbox;"/>
+		<groupbox>
+			<label class="header">&localPage.uri.groupbox;</label>
 			<grid flex="1">
 				<columns>
 					<column/>
@@ -109,7 +112,9 @@
 					</row>
 					<row align="center">
 						<spacer/>
-						<notificationbox id="localPageURINotifications" flex="1"/>
+						<hbox id="localPageURINotificationsHbox" class="notification-inline" flex="1">
+							<!-- notificationbox will be added here lazily. -->
+						</hbox>
 						<spacer/>
 					</row>
 				</rows>
@@ -117,15 +122,14 @@
 		</groupbox>
    </wizardpage>
 
-   <wizardpage pageid="remotePage"
-			next="namesPage"
-			label="&wizard.label;"
-			description="&remotePage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.remotePageShow();"
-			onpageadvanced="wdw_addressbooksAdd.remotePageAdvance();">
+   <wizardpage id="remotePage"
+   		pageid="remotePage"
+		next="namesPage"
+		label="&wizard.label;"
+		description="&remotePage.wizard.description;">
 
-		<groupbox flex="1">
-			<caption label="&remotePage.type.label;"/>
+		<groupbox>
+			<label class="header">&remotePage.type.label;</label>
 			<grid flex="1">
 				<columns>
 					<column/>
@@ -145,8 +149,8 @@
 			</grid>
 		</groupbox>
 
-		<groupbox flex="1" id="remotePageUriGroupbox">
-			<caption label="&remotePage.connection.label;"/>
+		<groupbox>
+			<label class="header">&remotePage.connection.label;</label>
 			<grid flex="1">
 				<columns>
 					<column/>
@@ -186,21 +190,23 @@
 			<separator class="groove-thin"/>
 			<hbox>
 				<spacer flex="1"/>
+				<hbox id="resultNotificationsHbox" class="notification-inline" flex="1">
+					<!-- notificationbox will be added here lazily. -->
+				</hbox>
 				<notificationbox id="resultNotifications" flex="1"/>
 				<button id="validateButton" label="&remotePage.validatebutton.label;" oncommand="wdw_addressbooksAdd.validateURL();"/>
 			</hbox>
 		</groupbox>
 	</wizardpage>
 
-   <wizardpage pageid="searchPage"
-			next="searchNamePage"
-			label="&wizard.label;"
-			description="&locationSearchPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.checkSearch();"
-			onpageadvanced="wdw_addressbooksAdd.searchPageAdvance();">
+   <wizardpage id="searchPage"
+   		pageid="searchPage"
+		next="searchNamePage"
+		label="&wizard.label;"
+		description="&locationSearchPage.wizard.description;">
 
-		<groupbox flex="1">
-			<caption label="&locationSearchPage.label;"/>
+		<groupbox>
+			<label class="header">&locationSearchPage.label;</label>
 				<vbox id="searchTerms" flex="3" persist="height">
 					<vbox>
 						<hbox align="center" flex="1">
@@ -219,7 +225,7 @@
 							<radio value="and" label="&matchAll.label;" accesskey="&matchAll.accesskey;"/>
 							<radio value="or" label="&matchAny.label;" accesskey="&matchAny.accesskey;"/>
 						</radiogroup>
-						</hbox>
+					</hbox>
 					<hbox flex="1">
 						<groupbox id="searchTermsGroupbox" flex="1"/>
 					</hbox>
@@ -228,12 +234,11 @@
 		</groupbox>
 	</wizardpage>
 
-	<wizardpage pageid="searchNamePage"
+	<wizardpage id="searchNamePage"
+			pageid="searchNamePage"
 			next="finishPage"
 			label="&wizard.label;"
-			description="&namePage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.loadSearchName();"
-			onpageadvanced="wdw_addressbooksAdd.prepareSearchAddressbook();">
+			description="&namePage.wizard.description;">
 		<grid flex="1">
 			<columns>
 				<column/>
@@ -250,12 +255,11 @@
 		</grid>
 	</wizardpage>
 
-	<wizardpage pageid="findPage"
+	<wizardpage id="findPage"
+			pageid="findPage"
 			next="namesPage"
 			label="&wizard.label;"
-			description="&findPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.loadFinds();"
-			onpageadvanced="wdw_addressbooksAdd.findAdvance();">
+			description="&findPage.wizard.description;">
 		<vbox>
 			<description id="findPageName1Description">&findPage.name1.description;</description>
 			<description id="findPageName2Description" hidden="true">&findPage.name2.description;</description>
@@ -285,12 +289,11 @@
 		</grid>
 	</wizardpage>
 
-	<wizardpage pageid="namesPage"
+	<wizardpage id="namesPage"
+			pageid="namesPage"
 			next="finishPage"
 			label="&wizard.label;"
-			description="&namesPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.loadNames();"
-			onpageadvanced="wdw_addressbooksAdd.namesAdvance();">
+			description="&namesPage.wizard.description;">
 		<vbox id="namesPageDescription">
 			<description>&namesPage.name.description;</description>
 		</vbox>
@@ -319,19 +322,19 @@
 		</grid>
 	</wizardpage>
 
-	<wizardpage pageid="finishFirstPage"
+	<wizardpage id="finishFirstPage"
+			pageid="finishFirstPage"
 			next="findPage"
 			label="&wizard.label;"
-			description="&finishPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.finishFirstPageShow();">
+			description="&finishPage.wizard.description;">
 		<description id="finishFirstPage1Description">&finishPage.description;</description>
 		<description id="finishFirstPage2Description" hidden="true">&finishsPage.description;</description>
 	</wizardpage>
 
-	<wizardpage pageid="finishPage"
+	<wizardpage id="finishPage"
+			pageid="finishPage"
 			label="&wizard.label;"
-			description="&finishPage.wizard.description;"
-			onpageshow="wdw_addressbooksAdd.finishPageShow();">
+			description="&finishPage.wizard.description;">
 		<description id="finishPage1Description">&finishPage.description;</description>
 		<description id="finishPage2Description" hidden="true">&finishsPage.description;</description>
 	</wizardpage>

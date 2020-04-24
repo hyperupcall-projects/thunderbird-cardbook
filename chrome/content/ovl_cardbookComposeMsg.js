@@ -1,11 +1,9 @@
 if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}
 
 	var ovl_cardbookComposeMsg = {
@@ -17,7 +15,7 @@ if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
 		newInCardBook: function() {
 			try {
 				var myNewCard = new cardbookCardParser();
-				cardbookUtils.openEditionWindow(myNewCard, "CreateContact");
+				cardbookWindowUtils.openEditionWindow(myNewCard, "CreateContact");
 			}
 			catch (e) {
 				var errorTitle = "newInCardBook";
@@ -38,7 +36,7 @@ if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
 				document.getElementById('tasksMenuAddressBook').removeAttribute('hidden');
 			}
 
-			var myMenuItem = document.createElement("menuitem");
+			var myMenuItem = document.createXULElement("menuitem");
 			myMenuItem.setAttribute("id", "newCardBookCardFromMsgMenu");
 			myMenuItem.addEventListener("command", function(aEvent) {
 					ovl_cardbookComposeMsg.newInCardBook();
@@ -58,9 +56,7 @@ if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
 		}
 
 	};
-	
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
+
 	// css should be loaded at the end
 	window.addEventListener("load", function(e) { ovl_cardbookComposeMsg.loadMsg(); }, false);
 	
@@ -69,7 +65,6 @@ if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
 	// window.addEventListener("close", function(e) { ovl_cardbookComposeMsg.unloadMsg(); }, false);
 
 };
-
 
 // LoadIdentity
 (function() {

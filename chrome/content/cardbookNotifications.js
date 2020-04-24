@@ -1,37 +1,32 @@
 if ("undefined" == typeof(cardbookNotifications)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var cardbookNotifications = {
-		
-		setNotification: function(aNotificationBoxId, aReasonCode, aValueArray, aPriority) {
-			var notificationBox = document.getElementById(aNotificationBoxId);
+		setNotification: function(aNotificationBox, aReasonCode, aValueArray, aPriority) {
 			if (aReasonCode == "OK") {
-				notificationBox.removeAllNotifications();
+				aNotificationBox.removeAllNotifications();
 			} else {
 				var aNotificationCode = aReasonCode;
 				if (aValueArray && aValueArray.length > 0) {
-					aNotificationCode = aNotificationCode + aValueArray.join(" ");
+					aNotificationCode = aNotificationCode + aValueArray.join("_");
 				}
-				var existingBox = notificationBox.getNotificationWithValue(aNotificationCode);
+				var existingBox = aNotificationBox.getNotificationWithValue(aNotificationCode);
 				if (!existingBox) {
-					notificationBox.removeAllNotifications();
+					aNotificationBox.removeAllNotifications();
 					if (aValueArray && aValueArray.length > 0) {
 						var myReason = cardbookRepository.strBundle.formatStringFromName(aReasonCode, aValueArray, aValueArray.length);
 					} else {
 						var myReason = cardbookRepository.strBundle.GetStringFromName(aReasonCode);
 					}
 					if (aPriority) {
-						var myPriority = notificationBox[aPriority];
+						var myPriority = aNotificationBox[aPriority];
 					} else {
-						var myPriority = notificationBox.PRIORITY_WARNING_MEDIUM;
+						var myPriority = aNotificationBox.PRIORITY_WARNING_MEDIUM;
 					}
-					notificationBox.appendNotification(myReason, aNotificationCode, null, myPriority, null);
-					notificationBox.getNotificationWithValue(aNotificationCode).setAttribute("hideclose", "true");
+					aNotificationBox.appendNotification(myReason, aNotificationCode, null, myPriority, null);
+					aNotificationBox.getNotificationWithValue(aNotificationCode).setAttribute("hideclose", "true");
 				}
 			}
 		}

@@ -1,10 +1,6 @@
 // toggleAddressPicker
-try {
-	ChromeUtils.import("resource://gre/modules/Services.jsm");
-}
-catch(e) {
-	Components.utils.import("resource://gre/modules/Services.jsm");
-}
+var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+
 (function() {
 	// Keep a reference to the original function.
 	var _original = toggleAddressPicker;
@@ -15,8 +11,6 @@ catch(e) {
 		var rv = _original.apply(null, arguments);
 		
 		// Execute some action afterwards.
-		var loader = Services.scriptloader;
-		loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
 		if (cardbookPreferences.getBoolPref("extensions.cardbook.autocompletion")) {
 			var sidebar = document.getElementById("sidebar");
 			sidebar.setAttribute("src", "chrome://cardbook/content/contactsSidebar/wdw_cardbookContactsSidebar.xul");

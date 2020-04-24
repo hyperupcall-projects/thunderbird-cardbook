@@ -1,4 +1,8 @@
 if ("undefined" == typeof(cardbookDirTree)) {
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
+	var EXPORTED_SYMBOLS = ["cardbookDirTree"];
 	var cardbookDirTree = {
 		COL_NAME: 0,
 		COL_IS_CONTAINER: 1,
@@ -13,13 +17,12 @@ if ("undefined" == typeof(cardbookDirTree)) {
 		openedNodes: [],
 		visibleData: [],
 		childData: {},
-		
 		treeBox: null,
 		selection: null,
 		get rowCount() { return this.visibleData.length; },
 		setTree: function(treeBox) { this.treeBox = treeBox; },
 		getCellText: function(idx, column) {
-			if (this.visibleData[idx] != null && this.visibleData[idx] !== undefined && this.visibleData[idx] != "") {
+			if (this.visibleData[idx]) {
 				if (column.id == "accountColor") return "";
 				else if (column.id == "accountName") return this.visibleData[idx][this.COL_NAME];
 				else if (column.id == "accountId") return this.visibleData[idx][this.COL_ID];
@@ -129,13 +132,16 @@ if ("undefined" == typeof(cardbookDirTree)) {
 };
 
 if ("undefined" == typeof(cardbookDirTreeUtils)) {
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
 	var cardbookDirTreeUtils = {
 		
 		newArray: [],
 		
 		filterTree: function() {
 			if (document.getElementById('accountsOrCatsTreeMenulist')) {
-				var accountsShown = document.getElementById('accountsOrCatsTreeMenulist').selectedItem.value;
+				var accountsShown = document.getElementById('accountsOrCatsTreeMenulist').value;
 			} else {
 				var accountsShown = cardbookPreferences.getStringPref("extensions.cardbook.accountsShown");
 			}
@@ -146,7 +152,7 @@ if ("undefined" == typeof(cardbookDirTreeUtils)) {
 			
 			typeColumn.removeAttribute('hidden');
 			enabledColumn.removeAttribute('hidden');
-			if (cardbookPreferences.getStringPref("extensions.cardbook.useColor") == "nothing") {
+			if (cardbookRepository.useColor == "nothing") {
 				colorColumn.setAttribute("hidden", true);
 			} else {
 				colorColumn.removeAttribute('hidden');

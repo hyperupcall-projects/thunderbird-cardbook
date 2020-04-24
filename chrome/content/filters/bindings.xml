@@ -11,8 +11,8 @@
 		</resources>
 		<content>
 			<xul:menulist flex="1" class="search-value-menulist" xbl:inherits="disabled" sizetopopup="none"
-					oncommand="this.parentNode.setAttribute('value', this.value);this.parentNode.value=this.getAttribute('label');">
-				<xul:menupopup class="search-value-popup"/>
+					oncommand="this.parentNode.setAttribute('value', this.value);">
+				<xul:menupopup class="search-value-popup" anonid="abPickerSearch-menupopup"/>
 			</xul:menulist>
 		</content>
 		<implementation>
@@ -22,7 +22,7 @@
 				<parameter name="aMenuLabel"/>
 				<body>
 					<![CDATA[
-						let newMenuItem = document.createElement('menuitem');
+						let newMenuItem = document.createXULElement('menuitem');
 						newMenuItem.setAttribute('label', aMenuLabel);
 						newMenuItem.setAttribute('value', aMenuValue);
 						aMenuPopup.appendChild(newMenuItem);
@@ -33,46 +33,55 @@
 				<![CDATA[
 					let value = this.getAttribute("value");
 					let menulist = document.getAnonymousNodes(this)[0];
-					let menupopup = menulist.menupopup;
-					
-					var loader = Components.classes["@mozilla.org/moz/jssubscript-loader;1"].getService(Components.interfaces.mozIJSSubScriptLoader);
-					loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
-					var result = [];
-					result = cardbookPreferences.getAllPrefIds();
-					for (let i = 0; i < result.length; i++) {
-						var myPrefId = result[i];
-						var myPrefName = cardbookPreferences.getName(myPrefId);
-						if (cardbookPreferences.getEnabled(myPrefId) && (cardbookPreferences.getType(myPrefId) !== "SEARCH")) {
-							this.addDirectories(menupopup, myPrefId, myPrefName);
+					let menupopup = document.getAnonymousElementByAttribute(this, "anonid", "abPickerSearch-menupopup");
 
-							for (let j = 0; j < cardbookRepository.cardbookAccountsCategories[myPrefId].length; j++) {
-								var myCategory = cardbookRepository.cardbookAccountsCategories[myPrefId][j];
-								this.addDirectories(menupopup, myPrefId + "::" + myCategory, myPrefName + " / " + myCategory);
+					var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+					XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+					var defaultIndex = 0;
+					var defaultValue = "";
+					var found = false;
+					var k = 0;
+					for (let account of cardbookRepository.cardbookAccounts) {
+						if (account[5] && account[6] != "SEARCH") {
+							var dirPrefId = account[4];
+							var dirPrefName = account[0];
+							this.addDirectories(menupopup, dirPrefId, dirPrefName);
+							if (!found) {
+								defaultValue = dirPrefId;
+								found = true;
+							}
+							if (dirPrefId == value) {
+								defaultIndex = k;
+								defaultValue = dirPrefId;
+							}
+							k++;
+
+							for (let category of cardbookRepository.cardbookAccountsCategories[dirPrefId]) {
+								this.addDirectories(menupopup, dirPrefId + "::" + category, dirPrefName + " / " + category);
+								if (dirPrefId + "::" + category == value) {
+									defaultIndex = k;
+									defaultValue = dirPrefId + "::" + category;
+								}
+								k++;
 							}
 						}
 					}
 
-					// scan all menupopup items to find the uri for the selection
-					let valueElements = menupopup.getElementsByAttribute('value', value);
-					if (valueElements && valueElements.length) {
-						menulist.selectedItem = valueElements[0];
-					} else {
-						menulist.selectedIndex = 0;
-					}
-					this.value = menulist.selectedItem.getAttribute("value");
+					menulist.selectedIndex = defaultIndex;
+					menulist.setAttribute("value", defaultValue);
 				]]>
 			</constructor>
 		</implementation>
 	</binding>
 
-	<binding id='abPickerAction' extends="chrome://messenger/content/searchWidgets.xml#ruleactiontarget-base">
+	<binding id='abPickerAction'>
 		<resources>
 			<stylesheet src="chrome://cardbook/content/filters/filters.css"/>
 		</resources>
 		<content>
-			<xul:menulist flex="1" class="ruleactionitem" xbl:inherits="disabled"
-					oncommand="this.parentNode.setAttribute('value', this.value);this.parentNode.value=this.getAttribute('label');">
-				<xul:menupopup/>
+			<xul:menulist flex="1" class="ruleactionitem" xbl:inherits="disabled" sizetopopup="none"
+					oncommand="this.parentNode.setAttribute('value', this.value);">
+				<xul:menupopup anonid="abPickerAction-menupopup"/>
 			</xul:menulist>
 		</content>
 		<implementation>
@@ -82,7 +91,7 @@
 				<parameter name="aMenuLabel"/>
 				<body>
 					<![CDATA[
-						let newMenuItem = document.createElement('menuitem');
+						let newMenuItem = document.createXULElement('menuitem');
 						newMenuItem.setAttribute('label', aMenuLabel);
 						newMenuItem.setAttribute('value', aMenuValue);
 						aMenuPopup.appendChild(newMenuItem);
@@ -91,35 +100,47 @@
 			</method>
 			<constructor>
 				<![CDATA[
-					let menulist = document.getAnonymousNodes(this)[0];
-					let value = menulist.value;
-					let menupopup = menulist.menupopup;
-					
-					var loader = Components.classes["@mozilla.org/moz/jssubscript-loader;1"].getService(Components.interfaces.mozIJSSubScriptLoader);
+					let loader = Components.classes["@mozilla.org/moz/jssubscript-loader;1"].getService(Components.interfaces.mozIJSSubScriptLoader);
 					loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
-					var result = [];
-					result = cardbookPreferences.getAllPrefIds();
-					for (let i = 0; i < result.length; i++) {
-						var myPrefId = result[i];
-						var myPrefName = cardbookPreferences.getName(myPrefId);
-						if (cardbookPreferences.getEnabled(myPrefId) && (cardbookPreferences.getType(myPrefId) !== "SEARCH") && !cardbookPreferences.getReadOnly(myPrefId)) {
-							this.addDirectories(menupopup, myPrefId, myPrefName);
 
-							for (let j = 0; j < cardbookRepository.cardbookAccountsCategories[myPrefId].length; j++) {
-								var myCategory = cardbookRepository.cardbookAccountsCategories[myPrefId][j];
-								this.addDirectories(menupopup, myPrefId + "::" + myCategory, myPrefName + " / " + myCategory);
+					let value = this.getAttribute("value");
+					let menulist = document.getAnonymousNodes(this)[0];
+					let menupopup = document.getAnonymousElementByAttribute(this, "anonid", "abPickerAction-menupopup");
+
+					var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+					XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+					var defaultIndex = 0;
+					var defaultValue = "";
+					var found = false;
+					var k = 0;
+					for (let account of cardbookRepository.cardbookAccounts) {
+						if (account[5] && account[6] != "SEARCH" && !cardbookPreferences.getReadOnly(account[4])) {
+							var dirPrefId = account[4];
+							var dirPrefName = account[0];
+							this.addDirectories(menupopup, dirPrefId, dirPrefName);
+							if (!found) {
+								defaultValue = dirPrefId;
+								found = true;
+							}
+							if (dirPrefId == value) {
+								defaultIndex = k;
+								defaultValue = dirPrefId;
+							}
+							k++;
+
+							for (let category of cardbookRepository.cardbookAccountsCategories[dirPrefId]) {
+								this.addDirectories(menupopup, dirPrefId + "::" + category, dirPrefName + " / " + category);
+								if (dirPrefId + "::" + category == value) {
+									defaultIndex = k;
+									defaultValue = dirPrefId + "::" + category;
+								}
+								k++;
 							}
 						}
 					}
 
-					// scan all menupopup items to find the uri for the selection
-					let valueElements = menupopup.getElementsByAttribute('value', value);
-					if (valueElements && valueElements.length) {
-						menulist.selectedItem = valueElements[0];
-					} else {
-						menulist.selectedIndex = 0;
-					}
-					this.value = menulist.selectedItem.getAttribute("value");
+					menulist.selectedIndex = defaultIndex;
+					menulist.setAttribute("value", defaultValue);
 				]]>
 			</constructor>
 		</implementation>

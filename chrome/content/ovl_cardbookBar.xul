@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/skin/cardbookAddressBooks.css" type="text/css"?>
-<!-- for the button-appmenu class -->
-<?xml-stylesheet href="chrome://messenger/skin/primaryToolbar.css" type="text/css"?>
 <!-- for the search field -->
 <?xml-stylesheet href="chrome://messenger/skin/searchBox.css" type="text/css"?>
 <!-- for the icons of the CardBook main toolbar -->
-<?xml-stylesheet href="chrome://cardbook-toolbar/skin/cardbookToolbarButtons.css" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook-os/skin/cardbookToolbarButtons.css" type="text/css"?>
 <!-- for the icons of the CardBook menus -->
 <?xml-stylesheet href="chrome://cardbook-os/skin/cardbookMenuIcons.css" type="text/css"?>
-<!-- for displaying the toolbars in Th. 60-->
-<?xml-stylesheet href="chrome://messenger/content/bindings.css" type="text/css"?>
 
 <!DOCTYPE window [
 	<!ENTITY % brandDTD SYSTEM "chrome://branding/locale/brand.dtd"> %brandDTD;
@@ -29,7 +24,7 @@
 <overlay id="ovl_cardbookBar"
 	xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
 
-	 <!-- for the function onViewToolbarsPopupShowing and CustomizeMailToolbar-->
+	 <!-- for the function onViewToolbarsPopupShowing and CustomizeMailToolbar -->
 	<script src="chrome://messenger/content/mailCore.js"/>
 
 	<popupset id="cardbook-popupset">
@@ -54,7 +49,7 @@
 				tooltiptext="&cardbookToolbarAddServerButtonTooltip;"
 				oncommand="wdw_cardbook.addAddressbook();"
 				class="toolbarbutton-1"/>
-			<toolbarbutton id="cardbookToolbarSyncButton"
+			<toolbarbutton id="cardbookToolbarSyncButton" is="toolbarbutton-menu-button"
 				label="&cardbookToolbarSyncButtonLabel;"
 				tooltiptext="&cardbookToolbarSyncButtonTooltip;"
 				oncommand="cardbookSynchronization.syncAccounts();"
@@ -62,7 +57,7 @@
 				type="menu-button">
 				<menupopup id="cardbookToolbarSyncMenupopup" onpopupshowing="cardbookElementTools.loadSyncAddressBooks(this);"/>
 			</toolbarbutton>
-			<toolbarbutton id="cardbookToolbarWriteButton"
+			<toolbarbutton id="cardbookToolbarWriteButton" is="toolbarbutton-menu-button" 
 				label="&cardbookToolbarWriteButtonLabel;"
 				tooltiptext="&cardbookToolbarWriteButtonTooltip;"
 				oncommand="wdw_cardbook.emailCardsFromWriteButton('2', 'to');"
@@ -77,7 +72,7 @@
 			<toolbarbutton id="cardbookToolbarChatButton"
 				label="&cardbookToolbarChatButtonLabel;"
 				tooltiptext="&cardbookToolbarChatButtonTooltip;"
-				oncommand="cardbookUtils.connectCardsFromChatButton(this);"
+				oncommand="cardbookWindowUtils.connectCardsFromChatButton(this);"
 				class="toolbarbutton-1"
 				type="menu-button">
 				<menupopup id="cardbookToolbarChatButtonMenuPopup"/>
@@ -85,7 +80,7 @@
 			<toolbarbutton id="cardbookToolbarConfigurationButton"
 				label="&cardbookToolbarConfigurationButtonLabel;"
 				tooltiptext="&cardbookToolbarConfigurationButtonTooltip;"
-				oncommand="cardbookUtils.openConfigurationWindow();"
+				oncommand="cardbookWindowUtils.openConfigurationWindow();"
 				class="toolbarbutton-1"/>
 			<toolbarbutton id="cardbookToolbarAddContactButton"
 				label="&cardbookToolbarAddContactButtonLabel;"
@@ -126,7 +121,7 @@
 				title="&cardbookToolbarAppMenuButtonLabel;"
 				tooltiptext="&cardbookToolbarAppMenuButtonTooltip;"
 				class="toolbarbutton-1 button-appmenu"
-				type="menu-button">
+				type="menu">
 				<menupopup id="cardbook-menupopup">
 					<menu id="cardbookAccountMenu"/>
 					<menu id="cardbookContactsMenu"/>
@@ -137,9 +132,9 @@
 				title="&cardbookToolbarSearchBoxLabel;"
 				tooltiptext="&cardbookToolbarSearchBoxTooltip;"
 				class="toolbaritem-noline chromeclass-toolbar-additional">
-				<textbox id="cardbookSearchInput" flex="1"
-					type="search" class="searchBox"
-					oninput="wdw_cardbook.startSearch();" onclick="wdw_cardbook.startSearch();"/>
+				<textbox is="search-textbox" id="cardbookSearchInput" flex="1"
+					class="themeableSearchBox"
+					oncommand="wdw_cardbook.startSearch();"/>
 			</toolbaritem>
 			<toolbarbutton id="cardbookToolbarComplexSearch"
 				label="&cardbookToolbarComplexSearchLabel;"
@@ -147,18 +142,11 @@
 				oncommand="wdw_cardbook.editComplexSearch();"
 				class="toolbarbutton-1"/>
 			<toolbarbutton id="cardbookToolbarThMenuButton"
+				type="menu"
 				class="toolbarbutton-1 button-appmenu"
 				label="&cardbookToolbarThMenuButtonLabel;"
 				tooltiptext="&cardbookToolbarThMenuButtonTooltip;"/>
-
-			<toolbaritem id="accountsOrCatsTreeToolbaritem" align="center" class="cardbookAccountHeaderTreeClass"
-				label="&cardbookToolbarABMenuLabel;"
-				tooltiptext="&cardbookToolbarABMenuTooltip;">
-				<menulist id="accountsOrCatsTreeMenulist" oncommand="wdw_cardbook.changeAddressbookTreeMenu();" sizetopopup="none" crop="center" flex="1">
-					<menupopup id="accountsOrCatsTreeMenupopup"/>
-				</menulist>
-			</toolbaritem>
- 		</toolbarpalette>
+		</toolbarpalette>
 
 		<toolbar id="cardbook-toolbar" class="inline-toolbar chromeclass-toolbar"
 			toolbarname="&cardbookToolbarLabel;"
@@ -166,7 +154,7 @@
 			fullscreentoolbar="true" mode="full"
 			customizable="true"
 			context="cardbook-toolbar-context"
-			defaultset="cardbookToolbarAppMenuButton,cardbookToolbarSyncButton,cardbookToolbarWriteButton,cardbookToolbarConfigurationButton,cardbookToolbarBackButton,cardbookToolbarForwardButton,spring,cardbookToolbarSearchBox,cardbookToolbarAddContactButton,cardbookToolbarAddListButton,cardbookToolbarEditButton,cardbookToolbarRemoveButton,cardbookToolbarThMenuButton,accountsOrCatsTreeToolbaritem"/>
+			defaultset="cardbookToolbarAppMenuButton,cardbookToolbarSyncButton,cardbookToolbarWriteButton,cardbookToolbarConfigurationButton,cardbookToolbarBackButton,cardbookToolbarForwardButton,spring,cardbookToolbarSearchBox,cardbookToolbarAddContactButton,cardbookToolbarAddListButton,cardbookToolbarEditButton,cardbookToolbarRemoveButton,cardbookToolbarThMenuButton"/>
 		<toolbarset id="cardbookToolbars" context="cardbook-toolbar-context"/>
 	</toolbox>
 
@@ -245,7 +233,7 @@
 			<menuseparator/>
 			<menuitem id="cardbookToolsMenuLog" label="&wdw_logEditionTitle;" oncommand="wdw_cardbook.openLogEdition();"/>
 			<menuseparator/>
-			<menuitem id="cardbookToolsMenuOptions" label="&cardbookToolsMenuPrefsLabel;" oncommand="cardbookUtils.openConfigurationWindow();"/>
+			<menuitem id="cardbookToolsMenuOptions" label="&cardbookToolsMenuPrefsLabel;" oncommand="cardbookWindowUtils.openConfigurationWindow();"/>
 		</menupopup>
 	</menu>
 
@@ -285,7 +273,7 @@
 	</menupopup>
 
 	<menupopup id="eventTreeContextMenu" onpopupshowing="wdw_cardbook.eventTreeContextShowing();">
-		<menuitem id="copyeventTree" oncommand="wdw_cardbook.copyEntryFromEvent();"/>
+		<menuitem id="copyeventTree" oncommand="wdw_cardbook.copyEntryFromTree();"/>
 	</menupopup>
 
 	<menupopup id="accountsOrCatsTreeContextMenu" onpopupshowing="wdw_cardbook.accountsOrCatsTreeContextShowing();">

@@ -1,23 +1,14 @@
 if ("undefined" == typeof(cardbookTabType)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-		ChromeUtils.import("resource:///modules/quickFilterManager.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("resource://gre/modules/AddonManager.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-		Components.utils.import("resource:///modules/quickFilterManager.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { QuickFilterManager } = ChromeUtils.import("resource:///modules/QuickFilterManager.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var cardbookTabMonitor = {
 		monitorName: "cardbook",
 		onTabTitleChanged: function() {},
 		onTabOpened: function(aTab) {
 			if (aTab.mode.name == "cardbook") {
-				// in case of opening a new window without having a reload
 				wdw_cardbook.loadFirstWindow();
 			}
 		},
@@ -36,7 +27,7 @@ if ("undefined" == typeof(cardbookTabType)) {
 			} else {
 				document.getElementById("cardboookModeBroadcasterTab").setAttribute("mode", "mail");
 				document.getElementById("totalMessageCount").removeAttribute("tooltiptext");
-				wdw_cardbook.setElementLabel('statusText', "");
+				wdw_cardbook.setElementLabel(document.getElementById('statusText'), "");
 				document.getElementById("unreadMessageCount").hidden=false;
 			}
 		}
@@ -197,17 +188,23 @@ if ("undefined" == typeof(ovl_cardbook)) {
 			}
 		},
 
-		// if Lightning is not installed the CardBook toolbar is shown this way
-		// if Lightning is installed the CardBook toolbar is shown in the file ovl_lightningMenus.js
 		overrideToolbarMenu: function(addon) {
-			if (!(addon && addon.isActive)) {
-				var menus = [ 'toolbar-context-menu', 'menu_Toolbars' ];
-				for (var i in menus) {
-					if (document.getElementById(menus[i])) {
-						var myMenu = document.getElementById(menus[i]);
-						myMenu.removeEventListener('popupshowing', arguments.callee, true);
+			var menus = [ 'toolbar-context-menu', 'menu_Toolbars' ];
+			for (var i in menus) {
+				if (document.getElementById(menus[i])) {
+					var myMenu = document.getElementById(menus[i]);
+					myMenu.removeEventListener('popupshowing', arguments.callee, true);
+					if (addon && addon.isActive) {
 						myMenu.addEventListener("popupshowing", function(event) {
-							if (cardbookUtils.getBroadcasterOnCardBook()) {
+							if (cardbookWindowUtils.getBroadcasterOnCardBook()) {
+								onViewToolbarsPopupShowing(event, ["navigation-toolbox", "cardbook-toolbox"]);
+							} else {
+								onToolbarsPopupShowingForTabType(event);
+							}
+						});
+					} else {
+						myMenu.addEventListener("popupshowing", function(event) {
+							if (cardbookWindowUtils.getBroadcasterOnCardBook()) {
 								onViewToolbarsPopupShowing(event, ["navigation-toolbox", "cardbook-toolbox"]);
 							}
 						});
@@ -232,6 +229,10 @@ if ("undefined" == typeof(ovl_cardbook)) {
 };
 
 window.addEventListener("load", function(e) {
+	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
 	let tabmail = document.getElementById('tabmail');
 	if (tabmail) {
 		tabmail.registerTabType(cardbookTabType);
@@ -258,7 +259,7 @@ window.addEventListener("load", function(e) {
 			if (!found) {
 				toolbar.insertItem("cardbookToolbarButton");
 				toolbar.setAttribute("currentset", newSet.join(","));
-				document.persist(toolbar.id, "currentset");
+				Services.xulStore.persist(toolbar, "currentset");
 			}
 		}
 
@@ -276,8 +277,10 @@ window.addEventListener("load", function(e) {
 		document.getElementById("key_addressbook").setAttribute("key", "");
 	}
 
-	// for CardBook toolbar if Lightning is not installed
-	AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, ovl_cardbook.overrideToolbarMenu);
+	// for CardBook toolbar depending whether Lightning is installed or not
+	AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID).then(addon => {
+		ovl_cardbook.overrideToolbarMenu(addon);
+	});
 	
 	window.removeEventListener('load', arguments.callee, true);
 }, false);

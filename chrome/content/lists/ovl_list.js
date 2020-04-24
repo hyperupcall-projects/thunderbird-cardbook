@@ -5,7 +5,7 @@ if ("undefined" == typeof(ovl_list)) {
 			var listToCollect = ["to", "cc", "bcc", "followupTo"];
 			for (var i = 0; i < listToCollect.length; i++) {
 				if (myFields[listToCollect[i]]) {
-					if (myFields[listToCollect[i]] != null && myFields[listToCollect[i]] !== undefined && myFields[listToCollect[i]] != "") {
+					if (myFields[listToCollect[i]]) {
 						var myConversion = new cardbookListConversion(myFields[listToCollect[i]], window.gMsgCompose.identity.key);
 						myFields[listToCollect[i]] = cardbookRepository.arrayUnique(myConversion.emailResult).join(", ");
 					}

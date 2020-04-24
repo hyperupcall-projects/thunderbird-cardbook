@@ -1,13 +1,17 @@
 if ("undefined" == typeof(cardbookBirthdaysUtils)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("resource://gre/modules/AddonManager.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	if ("undefined" == typeof(cardbookLog)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookLog", "chrome://cardbook/content/cardbookLog.js");
+	}
+	if ("undefined" == typeof(cardbookUtils)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
 	}
 
 	var cardbookBirthdaysUtils = {
@@ -40,7 +44,9 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 			
 			if (cardbookBirthdaysUtils.lBirthdayList.length != 0) {
 				cardbookBirthdaysUtils.lBirthdaySyncResult = [];
-				AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID, cardbookBirthdaysUtils.doSyncWithLightning);
+				AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID).then(addon => {
+					cardbookBirthdaysUtils.doSyncWithLightning(addon);
+				});
 			}
 		},
 
@@ -135,15 +141,15 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 					mBirthdayResultGetCount : 0,
 					mCalendar : aCalendar1,
 					onGetResult: function(aCalendar, aStatus, aItemType, aDetail, aCount, aItems) {
-						wdw_cardbooklog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : aCount : " + aCount);
+						cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : aCount : " + aCount);
 						for (let i=0; i < aCount; i++) {
 							var summary = aItems[i].getProperty("SUMMARY");
 							if (summary == this.mBirthdayTitle) {
-								wdw_cardbooklog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : found : " + this.mBirthdayTitle + ", against : " + summary);
+								cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : found : " + this.mBirthdayTitle + ", against : " + summary);
 								this.mBirthdayResultGetCount++;
 								break;
 							} else {
-								wdw_cardbooklog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : not found : " + this.mBirthdayTitle + ", against : " + summary);
+								cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : not found : " + this.mBirthdayTitle + ", against : " + summary);
 							}
 						}
 					},
@@ -161,20 +167,11 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				var calICalendar = Components.interfaces.calICalendar;
 				var startRange = new Date(lBirthdayDate.getTime() - (24 * 60 * 60 * 1000));
 				var endRange = new Date(lBirthdayDate.getTime() + (24 * 60 * 60 * 1000));
-				try {
-					ChromeUtils.import("resource://calendar/modules/calUtils.jsm");
-				}
-				catch(e) {
-					Components.utils.import("resource://calendar/modules/calUtils.jsm");
-				}
-				if (cal.dtz) {
-					startRange = cal.dtz.jsDateToDateTime(startRange);
-					endRange = cal.dtz.jsDateToDateTime(endRange);
-				} else {
-					startRange = cal.jsDateToDateTime(startRange);
-					endRange = cal.jsDateToDateTime(endRange);
-				}
-				aCalendar1.getItems(calICalendar.ITEM_FILTER_TYPE_EVENT, 0, startRange, endRange, getListener);
+				var startRangeDT = Components.classes["@mozilla.org/calendar/datetime;1"].createInstance(Components.interfaces.calIDateTime);
+				startRangeDT.nativeTime = startRange.getTime() * 1000;
+				var endRangeDT = Components.classes["@mozilla.org/calendar/datetime;1"].createInstance(Components.interfaces.calIDateTime);
+				endRangeDT.nativeTime = endRange.getTime() * 1000;
+				aCalendar1.getItems(calICalendar.ITEM_FILTER_TYPE_EVENT, 0, startRangeDT, endRangeDT, getListener);
 			}
 		},
 
@@ -248,7 +245,7 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				mBirthdayName : aBirthdayName,
 				mCalendar : aCalendar2,
 				onOperationComplete: function (aCalendar, aStatus, aOperationType, aId, aDetail) {
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : created operation finished : " + this.mBirthdayId + " : " + this.mBirthdayName);
+					cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : created operation finished : " + this.mBirthdayId + " : " + this.mBirthdayName);
 					if (aStatus == 0) {
 						cardbookUtils.formatStringForOutput("syncListCreatedEntry", [this.mCalendar.name, this.mBirthdayName]);
 						cardbookBirthdaysUtils.lBirthdaySyncResult.push([this.mCalendar.name, 0, 0, 1, this.mCalendar.id]);
@@ -371,8 +368,4 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 			}
 		}
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/wdw_log.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
 };

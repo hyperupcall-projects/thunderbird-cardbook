@@ -1,12 +1,7 @@
 if ("undefined" == typeof(ovl_attachvCard)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var ovl_attachvCard = {
 		
@@ -16,7 +11,7 @@ if ("undefined" == typeof(ovl_attachvCard)) {
 			var result = [];
 			result = cardbookPreferences.getAllVCards();
 			for (var i = 0; i < result.length; i++) {
-				var resultArray = result[i].split("::");
+				var resultArray = result[i];
 				if (resultArray[0] == "true") {
 					if (resultArray[1] == key || resultArray[1] == "allMailAccounts") {
 						var myFilename = resultArray[4];
@@ -51,9 +46,6 @@ if ("undefined" == typeof(ovl_attachvCard)) {
 			}
 		}
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
 };
 
 window.addEventListener("compose-send-message", function(e) { ovl_attachvCard.attachvCard(e); }, true);

@@ -1,4 +1,7 @@
 if ("undefined" == typeof(wdw_cardbookConfigurationAddVcards)) {
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
 	var wdw_cardbookConfigurationAddVcards = {
 		
 		loadMailAccounts: function () {
@@ -12,17 +15,17 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddVcards)) {
 		},
 		
 		loadContacts: function () {
-			cardbookElementTools.loadContacts("contactMenupopup", "contactMenulist", document.getElementById('CardBookABMenulist').selectedItem.value, window.arguments[0].contactId);
+			cardbookElementTools.loadContacts("contactMenupopup", "contactMenulist", document.getElementById('CardBookABMenulist').value, window.arguments[0].contactId);
 			wdw_cardbookConfigurationAddVcards.changeFileName();
 			wdw_cardbookConfigurationAddVcards.changeVCard();
 		},
 				
 		changeFileName: function () {
-			document.getElementById('filenameTextbox').value = document.getElementById('contactMenulist').selectedItem.label + ".vcf";
+			document.getElementById('filenameTextbox').value = document.getElementById('contactMenulist').label + ".vcf";
 		},
 				
 		changeVCard: function () {
-			document.getElementById('VCardTextbox').value = cardbookUtils.getvCardForEmail(cardbookRepository.cardbookCards[document.getElementById('CardBookABMenulist').selectedItem.value+"::"+document.getElementById('contactMenulist').selectedItem.value]);
+			document.getElementById('VCardTextbox').value = cardbookUtils.getvCardForEmail(cardbookRepository.cardbookCards[document.getElementById('CardBookABMenulist').value+"::"+document.getElementById('contactMenulist').value]);
 		},
 				
 		load: function () {
@@ -37,11 +40,11 @@ if ("undefined" == typeof(wdw_cardbookConfigurationAddVcards)) {
 		save: function () {
 			var myFileName = document.getElementById('filenameTextbox').value;
 			if (myFileName != "") {
-				window.arguments[0].emailAccountId = document.getElementById('mailAccountMenulist').selectedItem.value;
-				window.arguments[0].emailAccountName = document.getElementById('mailAccountMenulist').selectedItem.label;
-				window.arguments[0].fn = document.getElementById('contactMenulist').selectedItem.label;
-				window.arguments[0].contactId = document.getElementById('contactMenulist').selectedItem.value;
-				window.arguments[0].addressBookId = document.getElementById('CardBookABMenulist').selectedItem.value;
+				window.arguments[0].emailAccountId = document.getElementById('mailAccountMenulist').value;
+				window.arguments[0].emailAccountName = document.getElementById('mailAccountMenulist').label;
+				window.arguments[0].fn = document.getElementById('contactMenulist').label;
+				window.arguments[0].contactId = document.getElementById('contactMenulist').value;
+				window.arguments[0].addressBookId = document.getElementById('CardBookABMenulist').value;
 				window.arguments[0].fileName = myFileName;
 				window.arguments[0].typeAction = "SAVE";
 				close();

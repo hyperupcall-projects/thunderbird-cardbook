@@ -1,14 +1,9 @@
 if ("undefined" == typeof(wdw_imageEdition)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("resource://gre/modules/NetUtil.jsm");
-		ChromeUtils.import("resource://gre/modules/FileUtils.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("resource://gre/modules/NetUtil.jsm");
-		Components.utils.import("resource://gre/modules/FileUtils.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { NetUtil } = ChromeUtils.import("resource://gre/modules/NetUtil.jsm");
+	var { FileUtils } = ChromeUtils.import("resource://gre/modules/FileUtils.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 	
 	var wdw_imageEdition = {
 		
@@ -24,7 +19,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				if (Components.isSuccessCode(status)) {
 					wdw_imageEdition.addImageCard(aFile, wdw_cardEdition.workingCard, aExtension);
 				} else {
-					wdw_cardbooklog.updateStatusProgressInformation("cardbookSynchronization.writeImageToFile error : filename : " + aFile.path, "Error");
+					cardbookLog.updateStatusProgressInformation("cardbookSynchronization.writeImageToFile error : filename : " + aFile.path, "Error");
 				}
 			});
 		},
@@ -59,7 +54,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 		},
 
 		displayImageCard: function (aCard, aDisplayDefault) {
-			if (aCard.photo.localURI != null && aCard.photo.localURI !== undefined && aCard.photo.localURI != "") {
+			if (aCard.photo.localURI) {
 				wdw_imageEdition.resizeImageCard(aCard.photo.localURI, aDisplayDefault);
 			} else {
 				if (aDisplayDefault) {
@@ -109,7 +104,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 		},
 
 		addImageCardFromFile: function () {
-			cardbookUtils.callFilePicker("imageSelectionTitle", "OPEN", "IMAGES", "", wdw_imageEdition.addImageCardFromFileNext);
+			cardbookWindowUtils.callFilePicker("imageSelectionTitle", "OPEN", "IMAGES", "", "", wdw_imageEdition.addImageCardFromFileNext);
 		},
 
 		addImageCardFromFileNext: function (aFile) {
@@ -211,12 +206,12 @@ if ("undefined" == typeof(wdw_imageEdition)) {
                 }
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_imageEdition.pasteImageCard error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_imageEdition.pasteImageCard error : " + e, "Error");
 			}
 		},
 
 		addImageCard: function (aFile, aCard, aExtension) {
-			if (aFile != null && aFile !== undefined && aFile != "") {
+			if (aFile) {
 				if (aCard.version === "4.0") {
 					aExtension = aExtension.toLowerCase();
 				} else {
@@ -236,7 +231,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 			var myFileURISpec = document.getElementById('photolocalURITextBox').value;
 			var myFileURI = Services.io.newURI(myFileURISpec, null, null);
 			var myFile = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
-			cardbookUtils.callFilePicker("imageSaveTitle", "SAVE", "IMAGES", myFile.leafName, wdw_imageEdition.saveImageCardNext);
+			cardbookWindowUtils.callFilePicker("imageSaveTitle", "SAVE", "IMAGES", myFile.leafName, "", wdw_imageEdition.saveImageCardNext);
 		},
 
 		saveImageCardNext: function (aFile) {
@@ -252,7 +247,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				cardbookClipboard.clipboardSetImage(document.getElementById('photolocalURITextBox').value);
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_imageEdition.copyImageCard error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageCard error : " + e, "Error");
 			}
 		},
 
@@ -266,7 +261,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				cardbookClipboard.clipboardSetText('text/unicode', myFile.path);
 			}
 			catch (e) {
-				wdw_cardbooklog.updateStatusProgressInformation("wdw_imageEdition.copyImageLocationCard error : " + e, "Error");
+				cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageLocationCard error : " + e, "Error");
 			}
 		},
 
@@ -294,7 +289,4 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 		}
 
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js");
 };

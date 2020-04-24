@@ -4,7 +4,7 @@
 <!-- for the toolbarbutton-icon-fill-attention var -->
 <?xml-stylesheet href="chrome://messenger/skin/messenger.css" type="text/css"?>
 <!-- for the preference star -->
-<?xml-stylesheet href="chrome://cardbook-pref/skin/cardbookPrefStar.css" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook-os/skin/cardbookPrefStar.css" type="text/css"?>
 <!DOCTYPE window [
 	<!ENTITY % mergeCardsDTD SYSTEM "chrome://cardbook/locale/wdw_mergeCards.dtd"> %mergeCardsDTD;
 	<!ENTITY % nameDTD SYSTEM "chrome://cardbook/locale/wdw_nameEdition.dtd"> %nameDTD;

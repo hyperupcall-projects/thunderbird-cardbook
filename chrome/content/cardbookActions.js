@@ -1,11 +1,12 @@
 if ("undefined" == typeof(cardbookActions)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
+	var loader = Services.scriptloader;
+	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js", this);
+
+	var EXPORTED_SYMBOLS = ["cardbookActions"];
 	var cardbookActions = {
 
 		mainContext: "CardBook",
@@ -71,7 +72,7 @@ if ("undefined" == typeof(cardbookActions)) {
 		initSyncActivity: function(aDirPrefId, aDirPrefName) {
 			var processName = cardbookRepository.strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
 			var process = cardbookActions.initProcess(processName, aDirPrefName, aDirPrefId, 'syncMail');
-			if (!(cardbookActions.syncActivity[aDirPrefId] != null && cardbookActions.syncActivity[aDirPrefId] !== undefined && cardbookActions.syncActivity[aDirPrefId] != "")) {
+			if (!cardbookActions.syncActivity[aDirPrefId]) {
 				cardbookActions.syncActivity[aDirPrefId] = {};
 			}
 			cardbookActions.syncActivity[aDirPrefId].syncProcess = process;
@@ -109,7 +110,7 @@ if ("undefined" == typeof(cardbookActions)) {
 			var processName = cardbookRepository.strBundle.GetStringFromName(aMode + "Started");
 			var processTitle = cardbookRepository.strBundle.GetStringFromName("cardbookTitle");
 			var process = cardbookActions.initProcess(processName, processTitle, cardbookActions.mainContext, "editItem");
-			if (!(cardbookActions.cryptoActivity[cardbookActions.mainContext] != null && cardbookActions.cryptoActivity[cardbookActions.mainContext] !== undefined && cardbookActions.cryptoActivity[cardbookActions.mainContext] != "")) {
+			if (!cardbookActions.cryptoActivity[cardbookActions.mainContext]) {
 				cardbookActions.cryptoActivity[cardbookActions.mainContext] = {};
 			}
 			cardbookActions.cryptoActivity[cardbookActions.mainContext].syncProcess = process;
@@ -251,7 +252,7 @@ if ("undefined" == typeof(cardbookActions)) {
 			if (!cardbookRepository.currentAction[cardbookRepository.currentActionId]) {
 				cardbookRepository.currentAction[cardbookRepository.currentActionId] = {actionCode : aActionCode, message : "", oldCards: [], newCards: [], total: 0, done: 0, files: [], refresh: ""};
 			}
-			if (aRefreshAccount != null && aRefreshAccount !== undefined && aRefreshAccount != "") {
+			if (aRefreshAccount) {
 				cardbookRepository.currentAction[cardbookRepository.currentActionId].refresh = aRefreshAccount;
 			}
 			cardbookActions.addUndoMessage(cardbookRepository.currentActionId, aArray);

@@ -1,6 +1,0 @@
-.cardbookExpandedClass {
-	list-style-image: url("chrome://global/skin/tree/twisty-clsd.png");
-}
-.cardbookExpandedClass[expanded="true"] {
-	list-style-image: url("chrome://global/skin/tree/twisty-open.png");
-}

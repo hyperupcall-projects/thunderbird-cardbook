@@ -1,6 +1,16 @@
 if ("undefined" == typeof(cardbookMailPopularity)) {
-	var cardbookMailPopularity = {
+	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
+	if ("undefined" == typeof(cardbookLog)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookLog", "chrome://cardbook/content/cardbookLog.js");
+	}
+	if ("undefined" == typeof(cardbookSynchronization)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronization", "chrome://cardbook/content/cardbookSynchronization.js");
+	}
+
+	var cardbookMailPopularity = {
 		updateMailPopularity: function (aEmail) {
 			var addresses = {}, names = {}, fullAddresses = {};
 			MailServices.headerParser.parseHeadersWithArray(aEmail, addresses, names, fullAddresses);
@@ -35,10 +45,8 @@ if ("undefined" == typeof(cardbookMailPopularity)) {
 				var mySepPosition = fileContentArray[i].indexOf(":",0);
 				var myEmail = fileContentArray[i].substr(0,mySepPosition).toLowerCase();
 				var myCount = fileContentArray[i].substr(mySepPosition+1,fileContentArray[i].length);
-				if (myEmail != null && myEmail !== undefined && myEmail != "") {
-					if (myCount != null && myCount !== undefined && myCount != "" && myCount != "0") {
-						cardbookRepository.cardbookMailPopularityIndex[myEmail] = myCount;
-					}
+				if (myEmail && myCount) {
+					cardbookRepository.cardbookMailPopularityIndex[myEmail] = myCount;
 				}
 			}
 		},
@@ -63,14 +71,12 @@ if ("undefined" == typeof(cardbookMailPopularity)) {
 				for (var i = 0; i < sortable.length; i++) {
 					var myEmail = sortable[i][0];
 					var myCount = sortable[i][1];
-					if (myEmail != null && myEmail !== undefined && myEmail != "") {
-						if (myCount != null && myCount !== undefined && myCount != "" && myCount != "0") {
-							writable.push([sortable[i].join(":").toLowerCase()]);
-						}
+					if (myEmail && myCount) {
+						writable.push([sortable[i].join(":").toLowerCase()]);
 					}
 				}
 				cardbookSynchronization.writeFileDataAsync(cacheDir.path, writable.join("\r\n"), function () {
-					wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity file written to : " + cacheDir.path);
+				cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity file written to : " + cacheDir.path);
 				});
 			}
 		},
@@ -85,5 +91,4 @@ if ("undefined" == typeof(cardbookMailPopularity)) {
 		}
 
 	};
-
 };

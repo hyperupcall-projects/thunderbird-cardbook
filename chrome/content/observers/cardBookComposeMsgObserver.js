@@ -1,10 +1,5 @@
 if ("undefined" == typeof(cardBookComposeMsgObserver)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 	var cardBookComposeMsgObserver = {
 		register: function() {

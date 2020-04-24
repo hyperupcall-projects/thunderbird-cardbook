@@ -1,13 +1,23 @@
 if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	if ("undefined" == typeof(cardbookPreferences)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
+	if ("undefined" == typeof(cardbookLog)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookLog", "chrome://cardbook/content/cardbookLog.js");
 	}
-
+	if ("undefined" == typeof(cardbookSynchronization)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronization", "chrome://cardbook/content/cardbookSynchronization.js");
+	}
+	if ("undefined" == typeof(cardbookUtils)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
+	}
+	var loader = Services.scriptloader;
+	loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js");
+	
+	var EXPORTED_SYMBOLS = ["cardbookSynchronizationGoogle"];
 	var cardbookSynchronizationGoogle = {
 
 		getNewAccessTokenForGoogle: function(aConnection, aCode, aOperationType, aParams) {
@@ -24,7 +34,7 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 						catch(e) {
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 							cardbookRepository.cardbookAccessTokenError[aConnection.connPrefId]++;
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronizationGoogle.getNewAccessTokenForGoogle error : " + e, "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronizationGoogle.getNewAccessTokenForGoogle error : " + e, "Error");
 						}
 					} else {
 						if (status == 400 || status == 401) {
@@ -45,7 +55,7 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 			aConnection.accessToken = "NOACCESSTOKEN";
 			let params = {"refresh_token": aCode, "client_id": cardbookRepository.cardbookOAuthData.GOOGLE.CLIENT_ID, "client_secret": cardbookRepository.cardbookOAuthData.GOOGLE.CLIENT_SECRET,
 							"grant_type": cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_GRANT_TYPE};
-			let headers = { "content-type": "application/x-www-form-urlencoded", "GData-Version": "3" };
+			let headers = { "Content-Type": "application/x-www-form-urlencoded", "GData-Version": "3" };
 			let request = new cardbookWebDAV(aConnection, listener_getAccessToken);
 			request.googleToken(cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_TYPE, params, headers);
 		},
@@ -63,7 +73,7 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 						}
 						catch(e) {
 							cardbookRepository.cardbookRefreshTokenError[aConnection.connPrefId]++;
-							wdw_cardbooklog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronizationGoogle.getNewRefreshTokenForGoogle error : " + e, "Error");
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronizationGoogle.getNewRefreshTokenForGoogle error : " + e, "Error");
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
 					} else {
@@ -78,7 +88,7 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 			cardbookUtils.formatStringForOutput("googleRequestRefreshToken", [aConnection.connDescription, aConnection.connUrl]);
 			let params = {"code": aCode, "client_id": cardbookRepository.cardbookOAuthData.GOOGLE.CLIENT_ID, "client_secret": cardbookRepository.cardbookOAuthData.GOOGLE.CLIENT_SECRET,
 							"redirect_uri": cardbookRepository.cardbookOAuthData.GOOGLE.REDIRECT_URI, "grant_type": cardbookRepository.cardbookOAuthData.GOOGLE.TOKEN_REQUEST_GRANT_TYPE};
-			let headers = { "content-type": "application/x-www-form-urlencoded", "GData-Version": "3" };
+			let headers = { "Content-Type": "application/x-www-form-urlencoded", "GData-Version": "3" };
 			aConnection.accessToken = "NOACCESSTOKEN";
 			let request = new cardbookWebDAV(aConnection, listener_getRefreshToken);
 			request.googleToken(cardbookRepository.cardbookOAuthData.GOOGLE.TOKEN_REQUEST_TYPE, params, headers);
@@ -86,12 +96,12 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 
 		requestNewRefreshTokenForGoogle: function (aConnection, aCallback, aOperationType, aParams) {
 			cardbookRepository.cardbookRefreshTokenRequest[aConnection.connPrefId]++;
-			var myArgs = {operationType: aOperationType, dirPrefId: aConnection.connPrefId};
+			var myArgs = {operationType: aOperationType, operationMail: aConnection.connUser, dirPrefId: aConnection.connPrefId};
 			var wizard = window.openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.xul", "", "chrome,resizable,scrollbars=no,status=no", myArgs);
 			wizard.addEventListener("load", function onloadListener() {
 				var browser = wizard.document.getElementById("browser");
 				var url = cardbookSynchronizationGoogle.getGoogleOAuthURL(aConnection.connUser);
-				browser.loadURI(url);
+				browser.setAttribute("src", url);
 				cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 				var lTimerCheckTitle = cardbookRepository.lTimerNewRefreshTokenAll[aConnection.connPrefId];
 				lTimerCheckTitle.initWithCallback({ notify: function(lTimerCheckTitle) {
@@ -99,12 +109,11 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 							if (title && title.indexOf(cardbookRepository.cardbookOAuthData.GOOGLE.REDIRECT_TITLE) === 0) {
 								var myCode = title.substring(cardbookRepository.cardbookOAuthData.GOOGLE.REDIRECT_TITLE.length);
 								cardbookUtils.formatStringForOutput("googleNewRefreshTokenOK", [aConnection.connDescription, myCode]);
-								browser.loadURI("");
 								var connection = {connUser: "", connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.TOKEN_REQUEST_URL, connPrefId: aConnection.connPrefId, connDescription: aConnection.connDescription};
 								cardbookSynchronizationGoogle.getNewRefreshTokenForGoogle(connection, myCode, function callback(aResponse) {
 																										wizard.close();
 																										cardbookPasswordManager.rememberPassword(aConnection.connUser, "", aResponse.refresh_token, true);
-																										if (aCallback != null && aCallback !== undefined && aCallback != "") {
+																										if (aCallback) {
 																											aCallback(aConnection, aResponse.refresh_token, aOperationType, aParams);
 																										}
 																										});
@@ -124,11 +133,4 @@ if ("undefined" == typeof(cardbookSynchronizationGoogle)) {
 		}
 
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookPasswordManager.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js");
-	loader.loadSubScript("chrome://cardbook/content/wdw_log.js");
 };

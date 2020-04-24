@@ -1,75 +1,21 @@
-.search-value-custom[searchAttribute="cardbook#searchFrom"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerSearch");
-}
-
-.search-value-custom[searchAttribute="cardbook#searchTo"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerSearch");
-}
-
-.search-value-custom[searchAttribute="cardbook#searchCc"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerSearch");
-}
-
-.search-value-custom[searchAttribute="cardbook#searchBcc"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerSearch");
-}
-
+.search-value-custom[searchAttribute="cardbook#searchFrom"],
+.search-value-custom[searchAttribute="cardbook#searchTo"],
+.search-value-custom[searchAttribute="cardbook#searchCc"],
+.search-value-custom[searchAttribute="cardbook#searchBcc"],
 .search-value-custom[searchAttribute="cardbook#searchAll"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerSearch");
+	-moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerSearch");
 }
 
-toolbarbutton.focusbutton {
-  -moz-user-focus: normal;
-}
-
-.ruleactiontarget[type="cardbook#addFrom"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
-.ruleactiontarget[type="cardbook#addTo"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
-.ruleactiontarget[type="cardbook#addCc"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
-.ruleactiontarget[type="cardbook#addBcc"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
-.ruleactiontarget[type="cardbook#addAll"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
-.ruleactiontarget[type="cardbook#removeFrom"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
-.ruleactiontarget[type="cardbook#removeTo"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
-.ruleactiontarget[type="cardbook#removeCc"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
-.ruleactiontarget[type="cardbook#removeBcc"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
-}
-
+.ruleactiontarget[type="cardbook#addFrom"],
+.ruleactiontarget[type="cardbook#addTo"],
+.ruleactiontarget[type="cardbook#addCc"],
+.ruleactiontarget[type="cardbook#addBcc"],
+.ruleactiontarget[type="cardbook#addAll"],
+.ruleactiontarget[type="cardbook#removeFrom"],
+.ruleactiontarget[type="cardbook#removeTo"],
+.ruleactiontarget[type="cardbook#removeCc"],
+.ruleactiontarget[type="cardbook#removeBcc"],
 .ruleactiontarget[type="cardbook#removeAll"] {
-  -moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
-  -moz-box-flex: 1;
+	-moz-binding: url("chrome://cardbook/content/filters/bindings.xml#abPickerAction");
 }
-
 

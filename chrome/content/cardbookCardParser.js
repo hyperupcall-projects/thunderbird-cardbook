@@ -1,17 +1,12 @@
 if ("undefined" == typeof(cardbookCardParser)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	function cardbookCardParser(vCardData, vSiteUrl, vEtag, vDirPrefId) {
 		this._init(vDirPrefId);
 		
-		if (vCardData != null && vCardData !== undefined && vCardData != "") {
+		if (vCardData) {
 			this._parseCard(vCardData, vSiteUrl, vEtag);
 		}
 
@@ -20,7 +15,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 
 	cardbookCardParser.prototype = {
 		_init: function (vDirPrefId) {
-			if (vDirPrefId != null && vDirPrefId !== undefined && vDirPrefId != "") {
+			if (vDirPrefId) {
 				this.dirPrefId = vDirPrefId;
 			} else {
 				this.dirPrefId = "";
@@ -91,6 +86,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 		
 		mediaParser: function (aField, aString) {
 			try {
+				aString = aString.replace(/\\\\n/g,"");
 				var localDelim0 = aString.indexOf(",",0);
 				var cacheDir = cardbookRepository.getLocalDirectory();
 				if (localDelim0 >= 0) {
@@ -271,7 +267,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								break;
 							case "ADR":
 								var vCardDataArrayTrailerTmp = vCardDataArrayTrailer.replace(/;/g,"");
-								if (vCardDataArrayTrailerTmp != null && vCardDataArrayTrailerTmp !== undefined && vCardDataArrayTrailerTmp != "") {
+								if (vCardDataArrayTrailerTmp) {
 									vCardDataArrayTrailerArray = [];
 									vCardDataArrayHeaderOptionArray = [];
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
@@ -291,7 +287,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								}
 								break;
 							case "TEL":
-								if (vCardDataArrayTrailer != null && vCardDataArrayTrailer !== undefined && vCardDataArrayTrailer != "") {
+								if (vCardDataArrayTrailer) {
 									vCardDataArrayTrailerArray = [];
 									vCardDataArrayHeaderOptionArray = [];
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
@@ -300,7 +296,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								}
 								break;
 							case "EMAIL":
-								if (vCardDataArrayTrailer != null && vCardDataArrayTrailer !== undefined && vCardDataArrayTrailer != "") {
+								if (vCardDataArrayTrailer) {
 									vCardDataArrayTrailerArray = [];
 									vCardDataArrayHeaderOptionArray = [];
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
@@ -344,7 +340,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								this.mediaParser("sound", vCardDataArrayHeaderOption + ":" + vCardDataArrayTrailer);
 								break;
 							case "URL":
-								if (vCardDataArrayTrailer != null && vCardDataArrayTrailer !== undefined && vCardDataArrayTrailer != "") {
+								if (vCardDataArrayTrailer) {
 									vCardDataArrayTrailerArray = [];
 									vCardDataArrayHeaderOptionArray = [];
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
@@ -398,7 +394,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								this.agent = vCardDataArrayHeaderOption + ":" + vCardDataArrayTrailer;
 								break;
 							case "IMPP":
-								if (vCardDataArrayTrailer != null && vCardDataArrayTrailer !== undefined && vCardDataArrayTrailer != "") {
+								if (vCardDataArrayTrailer) {
 									vCardDataArrayTrailerArray = cardbookUtils.escapeString(vCardDataArrayTrailer).split(";");
 									vCardDataArrayHeaderOptionArray = cardbookUtils.formatTypes(cardbookUtils.escapeString(vCardDataArrayHeaderOption).split(";"));
 									this.impp.push([cardbookUtils.unescapeArray(vCardDataArrayTrailerArray), cardbookUtils.unescapeArray(vCardDataArrayHeaderOptionArray), myPGName, []]);
@@ -425,7 +421,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								this.others.push(vCardDataArrayHeaderKey + ":" + vCardDataArrayTrailer);
 								break;
 							default:
-								if (vCardDataArrayHeaderKey != null && vCardDataArrayHeaderKey !== undefined && vCardDataArrayHeaderKey != "") {
+								if (vCardDataArrayHeaderKey) {
 									this.others.push(vCardDataArrayHeader + ":" + vCardDataArrayTrailer);
 								}
 								// for users that shares Thunderbird contacts between profiles, it's good to automatically record Thunderbird custom fields
@@ -472,7 +468,7 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								
 					cardbookUtils.setCalculatedFieldsWithoutRev(this);
 					
-					if (vSiteUrl != null && vSiteUrl !== undefined && vSiteUrl != "") {
+					if (vSiteUrl) {
 						this.cardurl = vSiteUrl;
 					}
 					
@@ -491,7 +487,4 @@ if ("undefined" == typeof(cardbookCardParser)) {
 			}
 		}
 	};
-	
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
 };

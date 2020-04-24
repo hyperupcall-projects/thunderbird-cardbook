@@ -1,16 +1,9 @@
 if ("undefined" == typeof(ovl_filters)) {
-	try {
-		ChromeUtils.import("resource:///modules/mailServices.js");
-		ChromeUtils.import("resource:///modules/jsmime.jsm");
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource:///modules/mailServices.js");
-		Components.utils.import("resource:///modules/jsmime.jsm");
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
+	var { jsmime } = ChromeUtils.import("resource:///modules/jsmime.jsm");
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var ovl_filters = {
 		
@@ -43,7 +36,7 @@ if ("undefined" == typeof(ovl_filters)) {
 				var addresses = {}, names = {}, fullAddresses = {};
 				MailServices.headerParser.parseHeadersWithArray(hdr[aField], addresses, names, fullAddresses);
 				for (var j = 0; j < addresses.value.length; j++) {
-					cardbookRepository.addCardFromDisplayAndEmail(aActionValue, names.value[j], addresses.value[j], myCategory, myActionId);
+					cardbookUtils.addCardFromDisplayAndEmail(aActionValue, names.value[j], addresses.value[j], myCategory, myActionId);
 				}
 			}
 			cardbookActions.endAction(myActionId);
@@ -93,7 +86,7 @@ if ("undefined" == typeof(ovl_filters)) {
 		},
 
 		_searchEmails: function(aSearchValue, aEmail) {
-			if (aSearchValue != null && aSearchValue !== undefined && aSearchValue != "") {
+			if (aSearchValue) {
 				return cardbookRepository.isEmailInPrefIdRegistered(aSearchValue, aEmail);
 			} else {
 				return cardbookRepository.isEmailRegistered(aEmail);
@@ -444,15 +437,8 @@ if ("undefined" == typeof(ovl_filters)) {
 				}
 			};
 			MailServices.filters.addCustomAction(removeAll);
-
-			window.removeEventListener('load', arguments.callee, true);
 		}
 	};
-	
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
-	loader.loadSubScript("chrome://cardbook/content/wdw_log.js");
 };
 
 window.addEventListener("load", function(e) { ovl_filters.onLoad(e); }, false);

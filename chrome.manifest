@@ -2,6 +2,7 @@
 manifest components/cardbookAutocompleteSearch.manifest
 
 # startup with -cardbook
+# manifest does not work components/cmd-line-handler.manifest
 component  {823f4516-885f-492d-b8d3-d5e8c8316be1}  components/cmd-line-handler.js
 contract   @mozilla.org/commandlinehandler/general-startup;1?type=cardbook  {823f4516-885f-492d-b8d3-d5e8c8316be1}
 category   command-line-handler   m-cardbook   @mozilla.org/commandlinehandler/general-startup;1?type=cardbook
@@ -41,31 +42,16 @@ locale   cardbook zh-CN chrome/locale/zh-CN/
 
 # skin
 skin   cardbook             classic/1.0   chrome/skin/
-skin   cardbook-config      classic/1.0   chrome/skin/configuration/
-
-skin   cardbook-pref   classic/1.0   chrome/skin/osversion/unix/
-skin   cardbook-pref   classic/1.0   chrome/skin/osversion/windows/     os=WINNT
-skin   cardbook-pref   classic/1.0   chrome/skin/osversion/mac/         os=Darwin
-skin   cardbook-pref   classic/1.0   chrome/skin/osversion/unix60/                    appversion>=60.0
-skin   cardbook-pref   classic/1.0   chrome/skin/osversion/windows60/   os=WINNT      appversion>=60.0
-skin   cardbook-pref   classic/1.0   chrome/skin/osversion/mac60/       os=Darwin     appversion>=60.0
-
-skin   cardbook-toolbar   classic/1.0   chrome/skin/osversion/unix/
-skin   cardbook-toolbar   classic/1.0   chrome/skin/osversion/windows/     os=WINNT
-skin   cardbook-toolbar   classic/1.0   chrome/skin/osversion/mac/         os=Darwin
-skin   cardbook-toolbar   classic/1.0   chrome/skin/osversion/unix58/                    appversion>=58.0a1
-skin   cardbook-toolbar   classic/1.0   chrome/skin/osversion/windows58/   os=WINNT      appversion>=58.0a1
-skin   cardbook-toolbar   classic/1.0   chrome/skin/osversion/mac58/       os=Darwin     appversion>=58.0a1
-
+skin   cardbook-icons       classic/1.0   chrome/skin/icons/
 skin   cardbook-os          classic/1.0   chrome/skin/os/unix/
 skin   cardbook-os          classic/1.0   chrome/skin/os/windows/            os=WINNT
 skin   cardbook-os          classic/1.0   chrome/skin/os/mac/                os=Darwin
 
 # support for customizing toolbars
-style    chrome://global/content/customizeToolbar.xul chrome://cardbook-toolbar/skin/mainToolbarButton.css        appversion<59.0a1
-style    chrome://messenger/content/customizeToolbar.xul chrome://cardbook-toolbar/skin/mainToolbarButton.css        appversion>=59.0a1
-style    chrome://global/content/customizeToolbar.xul chrome://cardbook-toolbar/skin/cardbookToolbarButtons.css   appversion<59.0a1
-style    chrome://messenger/content/customizeToolbar.xul chrome://cardbook-toolbar/skin/cardbookToolbarButtons.css   appversion>=59.0a1
+style    chrome://global/content/customizeToolbar.xul chrome://cardbook-os/skin/mainToolbarButton.css        appversion<59.0a1
+style    chrome://messenger/content/customizeToolbar.xul chrome://cardbook-os/skin/mainToolbarButton.css        appversion>=59.0a1
+style    chrome://global/content/customizeToolbar.xul chrome://cardbook-os/skin/cardbookToolbarButtons.css   appversion<59.0a1
+style    chrome://messenger/content/customizeToolbar.xul chrome://cardbook-os/skin/cardbookToolbarButtons.css   appversion>=59.0a1
 
 # support for CardBook, yellow stars, creation from emails, formatting email fields
 overlay  chrome://messenger/content/messenger.xul chrome://cardbook/content/ovl_cardbook.xul
@@ -79,7 +65,6 @@ overlay  chrome://messenger/content/virtualFolderProperties.xul chrome://cardboo
 
 # support for Lightning attendees
 overlay  chrome://calendar/content/calendar-event-dialog-attendees.xul chrome://cardbook/content/lightning/ovl_lightningAttendees.xul
-overlay  chrome://lightning/content/lightning-menus.xul chrome://cardbook/content/lightning/ovl_lightningMenus.xul
 
 # support for birthdays
 overlay  chrome://messenger/content/messenger.xul chrome://cardbook/content/birthdays/ovl_birthdays.xul

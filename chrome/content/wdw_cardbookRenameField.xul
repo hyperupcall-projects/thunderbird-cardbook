@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+<!-- for notificationbox.xml -->
+<?xml-stylesheet href="chrome://messenger/content/bindings.css" type="text/css"?>
+<?xml-stylesheet href="chrome://messenger/content/notification.css" type="text/css"?>
+
 <!DOCTYPE window [
 	<!ENTITY % buttonsDTD SYSTEM "chrome://cardbook/locale/wdw_editionButtons.dtd"> %buttonsDTD;
 	<!ENTITY % renameFieldDTD SYSTEM "chrome://cardbook/locale/wdw_cardbookRenameField.dtd"> %renameFieldDTD;
@@ -47,8 +51,8 @@
 			</grid>
 		</vbox>
 	</hbox>
-	<hbox flex="1">
-		<notificationbox id="errorNotifications" flex="1"/>
+	<hbox id="errorNotificationsHbox" class="notification-inline">
+		<!-- notificationbox will be added here lazily. -->
 	</hbox>
 
 	<hbox>

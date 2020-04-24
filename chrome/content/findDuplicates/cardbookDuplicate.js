@@ -64,7 +64,7 @@ if ("undefined" == typeof(cardbookDuplicate)) {
 				}
 				myArray = cardbookRepository.arrayUnique(myArray);
 				cardbookSynchronization.writeFileDataAsync(cacheDir.path, myArray.join("\r\n"), function () {
-				wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : Duplicate file written to : " + cacheDir.path);
+				cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Duplicate file written to : " + cacheDir.path);
 				});
 			}
 		}

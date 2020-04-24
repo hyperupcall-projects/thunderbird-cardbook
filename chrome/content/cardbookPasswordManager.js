@@ -1,12 +1,7 @@
 if ("undefined" == typeof(cardbookPasswordManager)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var cardbookPasswordManager = {
 
@@ -72,9 +67,9 @@ if ("undefined" == typeof(cardbookPasswordManager)) {
 				return cardbookRepository.logins[aUsername][myRootUrl];
 			} else {
 				if (aUrl.startsWith(cardbookRepository.cardbookOAuthData.GOOGLE.ROOT_API) || aUrl.startsWith(cardbookRepository.cardbookOAuthData.YAHOO.ROOT_API)) {
-					var logins = Services.logins.findLogins({}, this.oauthPrefix, "User Refresh Token", null);
+					var logins = Services.logins.findLogins(this.oauthPrefix, "User Refresh Token", null);
 				} else {
-					var logins = Services.logins.findLogins({}, cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
+					var logins = Services.logins.findLogins(cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
 				}
 				for (var i = 0; i < logins.length; i++) {
 					if (logins[i].username == aUsername) {
@@ -99,10 +94,10 @@ if ("undefined" == typeof(cardbookPasswordManager)) {
 
 		removePassword: function (aUsername, aUrl) {
 			if (aUrl) {
-				var logins = Services.logins.findLogins({}, cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
+				var logins = Services.logins.findLogins(cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
 			} else {
 				// google and yahoo cases
-				var logins = Services.logins.findLogins({}, this.oauthPrefix, "User Refresh Token", null);
+				var logins = Services.logins.findLogins(this.oauthPrefix, "User Refresh Token", null);
 			}
 			for (var i = 0; i < logins.length; i++) {
 				if (logins[i].username == aUsername) {
@@ -124,7 +119,4 @@ if ("undefined" == typeof(cardbookPasswordManager)) {
 		}
 
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js");
 };

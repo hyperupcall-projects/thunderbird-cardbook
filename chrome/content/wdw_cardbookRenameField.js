@@ -1,10 +1,15 @@
 if ("undefined" == typeof(wdw_cardbookRenameField)) {
-	try {
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
+	var renameFieldNotification = {};
+	XPCOMUtils.defineLazyGetter(renameFieldNotification, "errorNotifications", () => {
+		return new MozElements.NotificationBox(element => {
+			element.setAttribute("flex", "1");
+			document.getElementById("errorNotificationsHbox").append(element);
+		});
+	});
 
 	var wdw_cardbookRenameField = {
 		
@@ -16,10 +21,10 @@ if ("undefined" == typeof(wdw_cardbookRenameField)) {
 			}
 			myValidationList = myValidationList.filter(filterOriginal);
 			if (myValidationList.length != window.arguments[0].validationList.length) {
-				cardbookNotifications.setNotification("errorNotifications", "valueAlreadyExists", [myValue]);
+				cardbookNotifications.setNotification(renameFieldNotification.errorNotifications, "valueAlreadyExists", [myValue]);
 				return false;
 			} else {
-				cardbookNotifications.setNotification("errorNotifications", "OK");
+				cardbookNotifications.setNotification(renameFieldNotification.errorNotifications, "OK");
 				return true;
 			}
 		},

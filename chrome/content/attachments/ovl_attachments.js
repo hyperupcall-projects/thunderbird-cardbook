@@ -1,12 +1,7 @@
 if ("undefined" == typeof(ovl_attachments)) {
-	try {
-		ChromeUtils.import("resource://gre/modules/Services.jsm");
-		ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
-	catch(e) {
-		Components.utils.import("resource://gre/modules/Services.jsm");
-		Components.utils.import("chrome://cardbook/content/cardbookRepository.js");
-	}
+	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
+	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
 	var ovl_attachments = {
 		
@@ -16,10 +11,10 @@ if ("undefined" == typeof(ovl_attachments)) {
 			document.getElementById('attachment1CardBookImport').disabled = aValue;
 			document.getElementById('attachment2CardBookImport').disabled = aValue;
 			if (!aValue) {
-				cardbookUtils.addToCardBookMenuSubMenu('attachments1CardBookImportPopup', ovl_cardbookMailContacts.getIdentityKey(), ovl_attachments.importFileIntoCardBook);
-				cardbookUtils.addToCardBookMenuSubMenu('attachments2CardBookImportPopup', ovl_cardbookMailContacts.getIdentityKey(), ovl_attachments.importFileIntoCardBook);
-				cardbookUtils.addToCardBookMenuSubMenu('attachment1CardBookImportPopup', ovl_cardbookMailContacts.getIdentityKey(), ovl_attachments.importFileIntoCardBook);
-				cardbookUtils.addToCardBookMenuSubMenu('attachment2CardBookImportPopup', ovl_cardbookMailContacts.getIdentityKey(), ovl_attachments.importFileIntoCardBook);
+				cardbookWindowUtils.addToCardBookMenuSubMenu('attachments1CardBookImportPopup', ovl_cardbookMailContacts.getIdentityKey(), ovl_attachments.importFileIntoCardBook);
+				cardbookWindowUtils.addToCardBookMenuSubMenu('attachments2CardBookImportPopup', ovl_cardbookMailContacts.getIdentityKey(), ovl_attachments.importFileIntoCardBook);
+				cardbookWindowUtils.addToCardBookMenuSubMenu('attachment1CardBookImportPopup', ovl_cardbookMailContacts.getIdentityKey(), ovl_attachments.importFileIntoCardBook);
+				cardbookWindowUtils.addToCardBookMenuSubMenu('attachment2CardBookImportPopup', ovl_cardbookMailContacts.getIdentityKey(), ovl_attachments.importFileIntoCardBook);
 			}
 		},
 
@@ -63,21 +58,17 @@ if ("undefined" == typeof(ovl_attachments)) {
 					mFile : myFile,
 					myDirPrefId : aDirPrefId,
 					OnStartRunningUrl: function (aUrl) {
-						wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : start downloading attachment…");
+						cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : start downloading attachment…");
 					},
 					OnStopRunningUrl: function (aUrl, aStatus) {
 						if (aStatus == 0) {
-							wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : attachment successfully downloaded");
+							cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : attachment successfully downloaded");
 							var myTopic = "cardsImportedFromFile";
 							var myActionId = cardbookActions.startAction(myTopic, [this.mFile.leafName]);
 							cardbookSynchronization.loadFile(this.mFile, this.myDirPrefId, this.myDirPrefId, "WINDOW", "IMPORTFILE", myActionId);
 							cardbookActions.endAsyncAction(myActionId);
 						} else {
-							wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : attachment not successfully downloaded, status : " + aStatus);
-						}
-						if (this.mFile.exists() && this.mFile.isFile()) {
-							wdw_cardbooklog.updateStatusProgressInformationWithDebug2("debug mode : deleting file : " + this.mFile.path);
-							this.mFile.remove(true);
+							cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : attachment not successfully downloaded, status : " + aStatus);
 						}
 					}
 				};
@@ -90,18 +81,15 @@ if ("undefined" == typeof(ovl_attachments)) {
 			var selectedAttachments = attachmentList.selectedItems;
 			if (selectedAttachments.length == 0) {
 				for (var i = 0; i < currentAttachments.length; i++) {
-					ovl_attachments.loadAttachment(currentAttachments[i], aDirPrefId);
+					ovl_attachments.loadAttachment(currentAttachments[i], aDirPrefId);                                           
 				}
 			} else {
 				for (var i = 0; i < selectedAttachments.length; i++) {
-					ovl_attachments.loadAttachment(selectedAttachments[i].attachment, aDirPrefId);
+					ovl_attachments.loadAttachment(selectedAttachments[i].attachment, aDirPrefId);                               
 				}
 			}
 		}
 	};
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/cardbookSynchronization.js");
-	loader.loadSubScript("chrome://cardbook/content/cardbookUtils.js");
 };
 
 // for the displaying or not import into CardBook for all attachments
