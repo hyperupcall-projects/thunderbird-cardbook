@@ -1888,7 +1888,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 			}
 		},
 
-		syncAccount: function (aPrefId, aMode) {
+		syncAccount: function (aPrefId, aMode, aFirstSync = true) {
 			try {
 				if (cardbookUtils.isMyAccountSyncing(aPrefId)) {
 					return;
@@ -1914,6 +1914,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						if (myPrefIdType == "GOOGLE") {
 							cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
 							cardbookSynchronization.initMultipleOperations(aPrefId);
+							// As Google dictates its ids, we should resync
+							cardbookRepository.cardbookServerSyncAgain[aPrefId] = aFirstSync;
 							cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 							var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
 							var myCode = cardbookPasswordManager.getPassword(myPrefIdUser, myPrefIdUrl);
@@ -2012,7 +2014,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								if (cardbookRepository.cardbookServerSyncAgain[aPrefId]) {
 									cardbookSynchronization.finishMultipleOperations(aPrefId);
 									cardbookUtils.formatStringForOutput("synchroForcedToResync", [aPrefName]);
-									cardbookSynchronization.syncAccount(aPrefId, aMode);
+									cardbookSynchronization.syncAccount(aPrefId, aMode, false);
 								} else {
 									cardbookSynchronization.finishMultipleOperations(aPrefId);
 									var total = cardbookSynchronization.getRequest() + cardbookSynchronization.getTotal() + cardbookSynchronization.getResponse() + cardbookSynchronization.getDone();
@@ -2033,7 +2035,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 											var myPrefId = syncAgain[j];
 											var myPrefName = cardbookUtils.getPrefNameFromPrefId(myPrefId);
 											cardbookUtils.formatStringForOutput("synchroForcedToResync", [myPrefName]);
-											cardbookSynchronization.syncAccount(myPrefId, aMode);
+											cardbookSynchronization.syncAccount(myPrefId, aMode, false);
 										}
 										for (var j = 0; j < syncFailed.length; j++) {
 											var myPrefId = syncFailed[j];

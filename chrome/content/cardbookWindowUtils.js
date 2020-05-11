@@ -4,6 +4,10 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
+	if ("undefined" == typeof(cardbookActions)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookActions", "chrome://cardbook/content/cardbookActions.js");
+	}
+
 	var cardbookWindowUtils = {
 		
 		getBroadcasterOnCardBook: function () {

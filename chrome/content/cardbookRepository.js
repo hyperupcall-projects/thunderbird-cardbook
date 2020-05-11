@@ -45,8 +45,8 @@ var cardbookRepository = {
 						["url", ["url"] ] ],
 					"note": ["note"],
 					"calculated": ["age", "ABName"],
-					"technical": ["version", "rev"],
-					"technicalForTree": ["cardIcon", "name", "dirPrefId", "uid", "cbid", "class1", "etag", "geo", "mailer",
+					"technical": ["version", "rev", "uid"],
+					"technicalForTree": ["cardIcon", "name", "dirPrefId", "cbid", "class1", "etag", "geo", "mailer",
 											"prodid", "tz", "sortstring", "kind"] },
 
 	newFields : [ 'gender', 'birthplace', 'anniversary', 'deathdate', 'deathplace' ],
