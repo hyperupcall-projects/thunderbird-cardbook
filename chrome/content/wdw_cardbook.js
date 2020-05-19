@@ -2180,16 +2180,15 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		addCategoryToSelectedCards: function (aCategory, aCategorySelect) {
 			var selectedId = cardbookWindowUtils.getSelectedCardsId();
-			var length = selectedId.length;
 			if (aCategorySelect) { 
 				var myTopic = "categoryCreated";
 			} else {
 				var myTopic = "categorySelected";
 			}
 			var myActionId = cardbookActions.startAction(myTopic, [aCategory]);
-			for (var i = 0; i < length; i++) {
-				if (cardbookRepository.cardbookCards[selectedId[i]]) {
-					var myCard = cardbookRepository.cardbookCards[selectedId[i]];
+			for (var id of selectedId) {
+				if (cardbookRepository.cardbookCards[id]) {
+					var myCard = cardbookRepository.cardbookCards[id];
 					if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
 						continue;
 					}
@@ -2207,9 +2206,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			var selectedId = cardbookWindowUtils.getSelectedCardsId();
 			var myTopic = "categoryUnselected";
 			var myActionId = cardbookActions.startAction(myTopic, [aCategory]);
-			for (var i = 0; i < length; i++) {
-				if (cardbookRepository.cardbookCards[selectedId[i]]) {
-					var myCard = cardbookRepository.cardbookCards[selectedId[i]];
+			for (var id of selectedId) {
+				if (cardbookRepository.cardbookCards[id]) {
+					var myCard = cardbookRepository.cardbookCards[id];
 					if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
 						continue;
 					}

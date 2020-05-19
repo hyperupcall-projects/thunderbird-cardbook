@@ -926,8 +926,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						cardbookRepository.cardbookFileResponse[aDirPrefId]++;
 					}
 				}
+				cardbookRepository.cardbookDirResponse[aDirPrefId]++;
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
-			cardbookRepository.cardbookDirResponse[aDirPrefId]++;
 		},
 
 		handleRemainingCache: function (aPrefIdType, aConnection, aMode) {
@@ -2082,7 +2082,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 										cardbookSynchronization.syncAccount(aPrefId, aMode);
 									} else {
 										setTimeout(function() {
-												cardbookSynchronization.syncAccount(aPrefId, aMode);
+											cardbookSynchronization.syncAccount(aPrefId, aMode);
 										}, initialSyncDelayMs);
 									}
 								} else {
