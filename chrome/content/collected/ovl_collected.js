@@ -55,7 +55,7 @@ if ("undefined" == typeof(ovl_collected)) {
 			resultEmailsCollections = cardbookPreferences.getAllEmailsCollections();
 			if (resultEmailsCollections && resultEmailsCollections.length != 0) {
 				var myFields = gMsgCompose.compFields;
-				var listToCollect = ["to", "cc", "bcc", "followupTo"];
+				var listToCollect = ["to", "cc", "bcc"];
 				for (var i = 0; i < listToCollect.length; i++) {
 					if (myFields[listToCollect[i]]) {
 						if (myFields[listToCollect[i]]) {
@@ -70,7 +70,7 @@ if ("undefined" == typeof(ovl_collected)) {
 				}
 			} else {
 				var myFields = gMsgCompose.compFields;
-				var listToCollect = ["to", "cc", "bcc", "followupTo"];
+				var listToCollect = ["to", "cc", "bcc"];
 				for (var i = 0; i < listToCollect.length; i++) {
 					if (myFields[listToCollect[i]]) {
 						if (myFields[listToCollect[i]]) {

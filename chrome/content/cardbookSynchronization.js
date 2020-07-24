@@ -1127,6 +1127,12 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
+					} else if (status == 401) {
+						if (!cardbookSynchronization.handleWrondPassword(aConnection, status, response)) {
+							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSearchRemote", aConnection.connUrl, status], "Error");
+						}
+						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
 						cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
 						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
@@ -1196,12 +1202,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSearchRemote error : " + e, "Error");
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 						}
-						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-					} else {
-						if (!cardbookSynchronization.handleWrondPassword(aConnection, status, response)) {
-							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSearchRemote", aConnection.connUrl, status], "Error");
-						}
-						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 				}
@@ -1322,6 +1322,12 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						}
+					} else if (status == 401) {
+						if (!cardbookSynchronization.handleWrondPassword(aConnection, status, response)) {
+							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSyncCards", aConnection.connUrl, status], "Error");
+						}
+						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
 						cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
 						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
@@ -1387,12 +1393,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = cardbookRepository.cardbookServerSyncHandleRemainingDone[aConnection.connPrefId];
 						}
-						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-					} else {
-						if (!cardbookSynchronization.handleWrondPassword(aConnection, status, response)) {
-							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSyncCards", aConnection.connUrl, status], "Error");
-						}
-						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 				}
@@ -2090,7 +2090,11 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								}
 							}
 							if (aRunBirthdaysAfterLoad) {
-								ovl_birthdays.onLoad();
+								var total = cardbookSynchronization.getRequest() + cardbookSynchronization.getTotal() + cardbookSynchronization.getResponse() + cardbookSynchronization.getDone();
+								// all load are finished
+								if (total === 0) {
+									ovl_birthdays.onLoad();
+								}
 							}
 							lTimerDir.cancel();
 						}
