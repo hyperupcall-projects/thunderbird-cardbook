@@ -12,6 +12,9 @@ if ("undefined" == typeof(cardbookIndexedDB)) {
 	if ("undefined" == typeof(cardbookEncryptor)) {
 		XPCOMUtils.defineLazyModuleGetter(this, "cardbookEncryptor", "chrome://cardbook/content/cardbookEncryptor.js");
 	}
+	if ("undefined" == typeof(cardbookUtils)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
+	}
 	
 	var EXPORTED_SYMBOLS = ["cardbookIndexedDB"];
 	var cardbookIndexedDB = {

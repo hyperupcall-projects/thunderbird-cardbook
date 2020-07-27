@@ -2,6 +2,7 @@ if ("undefined" == typeof(ovl_cardbookComposeMsg)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+
 	if ("undefined" == typeof(cardbookPreferences)) {
 		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
 	}

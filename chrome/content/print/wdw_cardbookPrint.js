@@ -1,4 +1,5 @@
 if ("undefined" == typeof(wdw_cardbookPrint)) {
+	var { setTimeout } = ChromeUtils.import("resource://gre/modules/Timer.jsm");
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
@@ -52,7 +53,7 @@ if ("undefined" == typeof(wdw_cardbookPrint)) {
 				this.lastCategoriesStyleSheetUri = 'data:text/css,' + encodeURIComponent(styles.join('\n'));
 				cardbookRepository.reloadCss(this.lastCategoriesStyleSheetUri);
 			}
-			window.setTimeout(function() { PrintUtils.printPreview(); }, 500);
+			setTimeout(function() { PrintUtils.printPreview(); }, 500);
 		},
 
 		setWindowTitle: function () {

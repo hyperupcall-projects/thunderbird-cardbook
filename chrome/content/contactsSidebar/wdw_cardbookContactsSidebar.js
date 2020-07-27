@@ -629,6 +629,9 @@ if ("undefined" == typeof(wdw_cardbookContactsSidebar)) {
 		},
 		
 		loadPanel: function () {
+			if (location.search == "?focus") {
+				document.getElementById("cardbookpeopleSearchInput").focus();
+			}
 			document.getElementById("abContextMenuButton").hidden=false;
 			cardBookSideBarObserver.register();
 			cardBookSideBarPrefObserver.register();

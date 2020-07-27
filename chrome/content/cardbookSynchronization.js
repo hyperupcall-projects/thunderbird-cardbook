@@ -4,6 +4,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 	var { AppConstants } = ChromeUtils.import("resource://gre/modules/AppConstants.jsm");
 	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 	var { OS } = ChromeUtils.import("resource://gre/modules/osfile.jsm");
+	var { setTimeout } = ChromeUtils.import("resource://gre/modules/Timer.jsm");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronizationGoogle", "chrome://cardbook/content/cardbookSynchronizationGoogle.js");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronizationYahoo", "chrome://cardbook/content/cardbookSynchronizationYahoo.js");
@@ -20,7 +21,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 	if ("undefined" == typeof(cardbookUtils)) {
 		XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
 	}
-
+	if ("undefined" == typeof(cardbookIndexedDB)) {
+		XPCOMUtils.defineLazyModuleGetter(this, "cardbookIndexedDB", "chrome://cardbook/content/cardbookIndexedDB.js");
+	}
+	
 	var loader = Services.scriptloader;
 	loader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js", this);
 	loader.loadSubScript("chrome://cardbook/content/cardbookActions.js", this);
@@ -2043,7 +2047,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 										}
 										if (syncAgain.length == 0) {
 											cardbookUtils.formatStringForOutput("synchroAllFinished");
-											if (aMode == "INITIAL") {
+											// ovl_birthdays is undefined when only writing an email
+											if (aMode == "INITIAL" && ("undefined" != typeof(ovl_birthdays))) {
 												ovl_birthdays.onLoad();
 											}
 											// final step for synchronizations
@@ -2092,7 +2097,8 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							if (aRunBirthdaysAfterLoad) {
 								var total = cardbookSynchronization.getRequest() + cardbookSynchronization.getTotal() + cardbookSynchronization.getResponse() + cardbookSynchronization.getDone();
 								// all load are finished
-								if (total === 0) {
+								// ovl_birthdays is undefined when only writing an email
+								if (total === 0 && ("undefined" != typeof(ovl_birthdays))) {
 									ovl_birthdays.onLoad();
 								}
 							}
