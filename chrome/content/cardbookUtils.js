@@ -406,12 +406,15 @@ if ("undefined" == typeof(cardbookUtils)) {
 		},
 
 		escapeArray2: function (vArray) {
+			var result = []
 			for (let i = 0; i<vArray.length; i++){
 				if (vArray[i] && vArray[i] != ""){
-					vArray[i] = vArray[i].replace(/\(/g,"@ESCAPEDLEFTPARENTHESIS@").replace(/\)/g,"@ESCAPEDRIGHTPARENTHESIS@").replace(/\|/g,"@ESCAPEDPIPE@");
+					result[i] = vArray[i].replace(/\(/g,"@ESCAPEDLEFTPARENTHESIS@").replace(/\)/g,"@ESCAPEDRIGHTPARENTHESIS@").replace(/\|/g,"@ESCAPEDPIPE@");
+				} else {
+					result[i] = "";
 				}
 			}
-			return vArray;
+			return result;
 		},
 
 		escapeArray: function (vArray) {
