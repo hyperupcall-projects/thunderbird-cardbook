@@ -7,7 +7,7 @@
 <!ENTITY nameLabel "이름">
 <!ENTITY ABLabel "주소록">
 <!ENTITY emailLabel "이메일">
-<!ENTITY addtoReplytoFieldMenu.label "회신 주소에 추가">
+<!ENTITY addtoReplytoFieldMenu.label "회신 주소 필드에 추가">
 <!ENTITY addtoReplytoFieldMenu.accesskey "l">
 <!ENTITY replytoButton.label "회신 주소에 추가">
 <!ENTITY replytoButton.accesskey "l">

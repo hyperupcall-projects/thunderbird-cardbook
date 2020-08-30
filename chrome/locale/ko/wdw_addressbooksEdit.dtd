@@ -1,15 +1,15 @@
 <!ENTITY wdw_addressbooksEditTitle "주소록 속성">
 
-<!ENTITY colorLabel "색깔:">
+<!ENTITY colorLabel "색상:">
 <!ENTITY nameLabel "이름:">
 <!ENTITY nameAccesskey "N">
-<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY nodesLabel "노드:">
 <!ENTITY categoriesNodeLabel "카테고리">
 <!ENTITY orgNodeLabel "소속">
 <!ENTITY typeLabel "종류:">
 <!ENTITY urlLabel "URL 주소:">
 <!ENTITY usernameLabel "사용자 이름:">
-<!ENTITY vCardVersionLabel "가상 카드:">
+<!ENTITY vCardVersionLabel "vCard:">
 <!ENTITY readonlyLabel "읽기 전용 모드">
 <!ENTITY readonlyAccesskey "R">
 <!ENTITY urnuuidLabel "urn:uuid 사용">
@@ -21,11 +21,11 @@
 <!ENTITY autoSyncIntervalLabel "주기적 동기화 간격 (분):">
 <!ENTITY autoSyncIntervalAccesskey "I">
 
-<!ENTITY miscTabLabel "여러 가지 잡다한">
+<!ENTITY miscTabLabel "기타">
 <!ENTITY fnFormulaCaption "표시 이름">
-<!ENTITY fnFormulaLabel "표시 이름 생성:">
+<!ENTITY fnFormulaLabel "표시 이름 공식:">
 <!ENTITY fnFormulaAccesskey "y">
 <!ENTITY resetFnFormulaLabel "초기 설정">
 <!ENTITY resetFnFormulaAccesskey "R">
-<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonLabel "다음에 적용…">
 <!ENTITY applyToABButtonAccesskey "A">

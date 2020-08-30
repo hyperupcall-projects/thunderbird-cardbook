@@ -18,6 +18,7 @@
 	<script src="chrome://cardbook/content/cardbookEncryptor.js"/>
 	<script src="chrome://cardbook/content/cardbookIndexedDB.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
+	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/cardbookLog.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookActions.js"/>

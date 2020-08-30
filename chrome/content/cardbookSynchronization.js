@@ -4,7 +4,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 	var { AppConstants } = ChromeUtils.import("resource://gre/modules/AppConstants.jsm");
 	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 	var { OS } = ChromeUtils.import("resource://gre/modules/osfile.jsm");
-	var { setTimeout } = ChromeUtils.import("resource://gre/modules/Timer.jsm");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronizationGoogle", "chrome://cardbook/content/cardbookSynchronizationGoogle.js");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookSynchronizationYahoo", "chrome://cardbook/content/cardbookSynchronizationYahoo.js");

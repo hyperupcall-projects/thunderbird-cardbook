@@ -3,15 +3,15 @@
 <!ENTITY IMPPsTabLabel "인터넷 통신">
 <!ENTITY customFieldsTabLabel "사용자 정의 필드">
 <!ENTITY listsTabLabel "목록">
-<!ENTITY syncTabLabel "동기화하다">
+<!ENTITY syncTabLabel "동기화">
 <!ENTITY emailTabLabel "이메일">
 <!ENTITY birthdaylistTabLabel "기념일">
 <!ENTITY synclistTabLabel "기념일 알림">
 
-<!ENTITY integrationGroupboxLabel "썬더 버드 통합">
+<!ENTITY integrationGroupboxLabel "Thunderbird에 통합">
 <!ENTITY autocompletionLabel "이메일 주소 자동 완성">
 <!ENTITY autocompletionAccesskey "o">
-<!ENTITY autocompletionTooltip "연락처 주소록에 자동 완성 기능을 추가하여 썬더 버드 주소록의 연락처 자동 완성 기능을 확장합니다.">
+<!ENTITY autocompletionTooltip "연락처 주소록에 자동 완성 기능을 추가하여 Thunderbird 주소록의 연락처 자동 완성 기능을 확장합니다.">
 <!ENTITY autocompleteSortByPopularityLabel "인기도에 따라 전자 메일 주소 정렬">
 <!ENTITY autocompleteSortByPopularityAccesskey "p">
 <!ENTITY autocompleteProposeConcatEmailsLabel "컨택 당 연결 전자 메일 제안">
@@ -24,20 +24,20 @@
 <!ENTITY autocompleteRestrictSearchAccesskey "R">
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "수정">
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "E">
-<!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "초기 설정">
+<!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "초기 설정으로 복구">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "D">
-<!ENTITY useColorLabel "주소록 색상을 다음 용도로 사용하십시오:">
+<!ENTITY useColorLabel "주소록 색상을 다음으로 지정:">
 <!ENTITY useColorBackgroundLabel "배경색">
 <!ENTITY useColorBackgroundAccesskey "B">
 <!ENTITY useColorTextLabel "텍스트 색상">
 <!ENTITY useColorTextAccesskey "T">
-<!ENTITY useColorNothingLabel "무">
+<!ENTITY useColorNothingLabel "색상 없음">
 <!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "연락처 고유 소스">
 <!ENTITY exclusiveAccesskey "U">
 <!ENTITY exclusiveTooltip "이 옵션을 비활성화하면 노란색 별표, 전자 메일 표시 이름 및 전자 메일 자동 완성에 대한 썬더버드 표준 주소록의 연락처를 검색 할 수 있습니다.">
 <!ENTITY accountsRestrictionsLabel "메일 계정 제한 사항">
-<!ENTITY accountsRestrictionsEnabledLabel "켜다">
+<!ENTITY accountsRestrictionsEnabledLabel "사용 중">
 <!ENTITY accountsRestrictionsMailNameLabel "메일 계정">
 <!ENTITY accountsRestrictionsABNameLabel "주소록">
 <!ENTITY accountsRestrictionsCatNameLabel "카테고리">
@@ -112,9 +112,9 @@
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "날짜 텍스트 형식:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "기본 지역:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "주소 및 전화번호 포맷에 사용할 기본 지역">
 <!ENTITY preferenceGroupboxLabel "필드 환경 설정">
 <!ENTITY usePreferenceValueLabel "기본 설정 값 사용 (가상 카드 전용 4점0)">
 <!ENTITY usePreferenceValueAccesskey "p">
@@ -175,11 +175,11 @@
 <!ENTITY URLPhonePasswordAccesskey "P">
 <!ENTITY URLPhonePasswordShowLabel "표시">
 <!ENTITY URLPhonePasswordShowAccesskey "S">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "배경에서 실행">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 <!ENTITY encryptionGroupboxLabel "암호화">
-<!ENTITY encryptionExplanation "??CardBook may encrypt your local data. For this purpose, it will use a secret key stored in the Password Manager. If you loose this key, the recovery of your local data is impossible. For a complete protection, activating the Thunderbird master password feature is recommended.??">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY encryptionExplanation "CardBook은 로컬 데이터를 암호화 할 수도 있습니다. 이를 위해 암호 관리자에 저장된 비밀 키를 사용합니다. 만약 이 키를 분실하면 로컬 데이터를 복구하는 것은 불가능합니다. 완벽한 보호를 위해 Thunderbird 마스터 암호 기능을 활성화하는 것을 추천합니다.">
+<!ENTITY localDataEncryptionEnabledLabel "로컬에 캐시된 연락처 암호화">
 <!ENTITY localDataEncryptionEnabledAccesskey "E">
 
 <!ENTITY customFieldRankLabel "계급">
@@ -211,7 +211,7 @@
 
 <!ENTITY syncGroupboxLabel "동기화">
 <!ENTITY syncWarn "동기화는 수정 내용을 원격 서버에 전달하고 서버가 수정 한 내용을 사용자에게 전파합니다.">
-<!ENTITY syncAfterChangeLabel "??Synchronize after changes??">
+<!ENTITY syncAfterChangeLabel "변경 이후 동기화">
 <!ENTITY syncAfterChangeAccesskey "c">
 <!ENTITY initialSyncLabel "썬더버드 시작시 동기화 실행">
 <!ENTITY initialSyncAccesskey "R">

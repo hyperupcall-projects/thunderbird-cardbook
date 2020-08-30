@@ -1,5 +1,5 @@
-<!ENTITY calendarNameLabel "달력">
-<!ENTITY calendarIdLabel "캘린더 신분증">
+<!ENTITY calendarNameLabel "캘린더">
+<!ENTITY calendarIdLabel "캘린더 id">
 <!ENTITY existingLabel "기존">
-<!ENTITY failedLabel "실패한">
+<!ENTITY failedLabel "실패">
 <!ENTITY succeededLabel "성공">

@@ -1,8 +1,8 @@
-<!ENTITY adrFormulaExplanation "주소 형식의 주소 형식을 사용자 정의 할 수 있습니다. 이 수식은 『()』로 묶인 블록으로 구성됩니다. ??In these blocks there might be many parts delimited by «|».??">
-<!ENTITY fnFormulaExplanation "연락처가 이름표시를생성하는 방식을 사용자 정의 할 수 있습니다. 이 수식은 『()』로 묶인 블록으로 구성됩니다. ??In these blocks there might be many parts delimited by «|».??">
-<!ENTITY formulaExplanation1 "??({{1}}|{{2}}) : If {{1}} is empty, then the block will be replaced by {{2}}.??">
-<!ENTITY formulaExplanation2 "??({{1}}|{{2}}|{{3}}) : If {{1}} equals {{2}}, then the block will be replaced by {{3}}.??">
-<!ENTITY formulaExplanation3 "??({{1}}|{{2}}|{{3}}|{{4}}) : If {{1}} equals {{2}}, then the block will be replaced by {{3}}, else by {{4}}.??">
-<!ENTITY formulaExplanation4 "??({{1}}|*|{{2}}|{{3}}|{{4}}) : If {{1}} includes {{2}}, then the block will be replaced by {{3}}, else by {{4}}.??">
-<!ENTITY formulaExplanation5 "??({{1}}|^|{{2}}|{{3}}|{{4}}) : If {{1}} starts with {{2}}, then the block will be replaced by {{3}}, else by {{4}}.??">
-<!ENTITY formulaExplanation6 "??({{1}}|$|{{2}}|{{3}}|{{4}}) : If {{1}} ends with {{2}}, then the block will be replaced by {{3}}, else by {{4}}.??">
+<!ENTITY adrFormulaExplanation "CardBook 주소 포맷을 사용자화 할 수 있습니다. 이 공식은 «()»으로 닫힌 블록들로 구성됩니다. 이 블록 안에는 구분자 «|»로 나뉜 다수 집합이 있을 수 있습니다.">
+<!ENTITY fnFormulaExplanation "CardBook 에서 생성하는 표시 이름을 사용자화 할 수 있습니다. 이 공식은 «()»으로 닫힌 블록들로 구성됩니다. 이 블록 안에는 구분자 «|»로 나뉜 다수 집합이 있을 수 있습니다.">
+<!ENTITY formulaExplanation1 "({{1}}|{{2}}) : 만약 {{1}}이 비어 있다면, 해당 블록은 {{2}}로 대체됩니다.">
+<!ENTITY formulaExplanation2 "({{1}}|{{2}}|{{3}}) : 만약 {{1}}이 {{2}}와 동일하다면, 해당 블록은 {{3}}으로 대체됩니다.">
+<!ENTITY formulaExplanation3 "({{1}}|{{2}}|{{3}}|{{4}}) : 만약 {{1}}이 {{2}}와 동일하다면, 해당 블록은 {{3}}으로 교체되고, 그렇지 않다면 {{4}}로 교체됩니다.">
+<!ENTITY formulaExplanation4 "({{1}}|*|{{2}}|{{3}}|{{4}}) : 만약 {{1}}이 {{2}}를 포함한다면, 해당 블록은 {{3}}으로 대체되고, 그렇지 않다면 {{4}}로 대체됩니다.">
+<!ENTITY formulaExplanation5 "({{1}}|^|{{2}}|{{3}}|{{4}}) : 만약 {{1}}이 {{2}}로 시작한다면, 해당 블록은 {{3}}으로 대체되고, 그렇지 않다면 {{4}}로 대체됩니다.">
+<!ENTITY formulaExplanation6 "({{1}}|$|{{2}}|{{3}}|{{4}}) : 만약 {{1}}가 {{2}}로 끝난다면, 해당 블록은 {{3}}으로 대체되고, 그렇지 않다면 {{4}}로 대체됩니다.">

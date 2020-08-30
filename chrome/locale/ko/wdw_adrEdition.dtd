@@ -1,7 +1,7 @@
 <!ENTITY wdw_adrEditionTitle "주소 편집기">
 
-<!ENTITY adrPostOfficeLabel "포스트오피스박스">
-<!ENTITY adrExtendedAddrLabel "아파트와 동 호수">
+<!ENTITY adrPostOfficeLabel "사서함">
+<!ENTITY adrExtendedAddrLabel "아파트 및 동 호수">
 <!ENTITY adrStreetLabel "도로명">
 <!ENTITY adrLocalityLabel "시/구">
 <!ENTITY adrRegionLabel "시/도">

@@ -1,4 +1,4 @@
-<!ENTITY wdw_cardbookWindowLabel "연락처">
+<!ENTITY wdw_cardbookWindowLabel "CardBook">
 
 <!ENTITY enableAccountsTooltip "주소록 검색 및 동기화 사용 또는 사용 안 함.">
 <!ENTITY colorAccountsTooltip "컬러 주소록 검색 결과 (검색이 여러 주소록에 걸쳐있을 때 사용).">
@@ -17,9 +17,9 @@
 
 <!ENTITY cardbookToolsMenuLabel "도구">
 <!ENTITY cardbookToolsMenuBirthdayListLabel "기념일 목록보기">
-<!ENTITY cardbookToolsMenuSyncLightningLabel "캘린더에 기념일을 추가하십시오">
-<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "모든 주소록에서 연락처 중복 찾기">
-<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "현재 주소록에서 연락처 중복 찾기">
+<!ENTITY cardbookToolsMenuSyncLightningLabel "캘린더에 기념일 추가">
+<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "모든 주소록에서 중복된 연락처 찾기">
+<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "현재 주소록에서 중복된 연락처 찾기">
 <!ENTITY cardbookToolsMenuPrefsLabel "연락처 환경 설정">
 
 <!ENTITY cardbookToolbarLabel "연락처 도구 모음">
@@ -30,18 +30,18 @@
 <!ENTITY CustomizeCardBookToolbarAccesskey "C">
 <!ENTITY cardbookToolbarAddServerButtonLabel "새 주소록">
 <!ENTITY cardbookToolbarAddServerButtonTooltip "원격 또는 로컬 주소록 추가">
-<!ENTITY cardbookToolbarSyncButtonLabel "동기화하다">
+<!ENTITY cardbookToolbarSyncButtonLabel "동기화">
 <!ENTITY cardbookToolbarSyncButtonTooltip "모든 원격 주소록 동기화">
 <!ENTITY cardbookToolbarWriteButtonLabel "쓰기">
 <!ENTITY cardbookToolbarWriteButtonTooltip "새 메시지 만들기">
 <!ENTITY cardbookToolbarChatButtonLabel "~에 연결하다">
 <!ENTITY cardbookToolbarChatButtonTooltip "인스턴트 메시지 또는 채팅 보내기">
 <!ENTITY cardbookToolbarConfigurationButtonLabel "환경 설정">
-<!ENTITY cardbookToolbarConfigurationButtonTooltip "연락처 환경 설정">
+<!ENTITY cardbookToolbarConfigurationButtonTooltip "CardBook 환경 설정">
 <!ENTITY cardbookToolbarAddContactButtonLabel "새 연락처">
 <!ENTITY cardbookToolbarAddContactButtonTooltip "새 주소록 연락처 만들기">
 <!ENTITY cardbookToolbarAddListButtonLabel "새 목록">
-<!ENTITY cardbookToolbarAddListButtonTooltip "새 메일 링리스트">
+<!ENTITY cardbookToolbarAddListButtonTooltip "새 메일링 리스트">
 <!ENTITY cardbookToolbarEditButtonLabel "수정">
 <!ENTITY cardbookToolbarEditButtonTooltip "선택한 연락처 수정">
 <!ENTITY cardbookToolbarRemoveButtonLabel "삭제">
@@ -49,9 +49,9 @@
 <!ENTITY cardbookToolbarPrintButtonLabel "인쇄 미리보기">
 <!ENTITY cardbookToolbarPrintButtonTooltip "선택한 항목의 인쇄 미리보기">
 <!ENTITY cardbookToolbarBackButtonLabel "실행 취소">
-<!ENTITY cardbookToolbarBackButtonTooltip "??Go back one action??">
-<!ENTITY cardbookToolbarForwardButtonLabel "재실행">
-<!ENTITY cardbookToolbarForwardButtonTooltip "??Go forward one action??">
+<!ENTITY cardbookToolbarBackButtonTooltip "한 단계 이전으로">
+<!ENTITY cardbookToolbarForwardButtonLabel "다시 실행">
+<!ENTITY cardbookToolbarForwardButtonTooltip "한 단계 다시 실행">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "연락처 메뉴">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "연락처 메뉴">
 <!ENTITY cardbookToolbarSearchBoxLabel "연락처 검색">
@@ -60,8 +60,8 @@
 <!ENTITY cardbookToolbarComplexSearchTooltip "새 저장된 검색 폴더 만들기">
 <!ENTITY cardbookToolbarThMenuButtonLabel "응용 메뉴">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "&brandShortName; 메뉴 표시">
-<!ENTITY cardbookToolbarABMenuLabel "??Address Books View??">
-<!ENTITY cardbookToolbarABMenuTooltip "??Filter how address books are displayed??">
+<!ENTITY cardbookToolbarABMenuLabel "주소록 보기">
+<!ENTITY cardbookToolbarABMenuTooltip "주소록 표시 필터">
 
 <!ENTITY generalTabLabel "일반">
 <!ENTITY mailPopularityTabLabel "메일 인기">
