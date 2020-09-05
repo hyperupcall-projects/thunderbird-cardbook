@@ -1,7 +1,7 @@
 <!ENTITY wdw_cardbookWindowLabel "CardBook">
 
 <!ENTITY enableAccountsTooltip "주소록 검색 및 동기화 사용 또는 사용 안 함.">
-<!ENTITY colorAccountsTooltip "컬러 주소록 검색 결과 (검색이 여러 주소록에 걸쳐있을 때 사용).">
+<!ENTITY colorAccountsTooltip "주소록 검색 결과에 색상 적용 (검색이 여러 주소록에 걸쳐있을 때 사용).">
 <!ENTITY readonlyAccountsTooltip "주소록은 읽기 전용 또는 읽기-쓰기 모드로 설정하십시오.">
 <!ENTITY searchRemoteLabel "이 주소록은 검색된 연락처만 보여줍니다">
 
@@ -41,7 +41,7 @@
 <!ENTITY cardbookToolbarAddContactButtonLabel "새 연락처">
 <!ENTITY cardbookToolbarAddContactButtonTooltip "새 주소록 연락처 만들기">
 <!ENTITY cardbookToolbarAddListButtonLabel "새 목록">
-<!ENTITY cardbookToolbarAddListButtonTooltip "새 메일링 리스트">
+<!ENTITY cardbookToolbarAddListButtonTooltip "새 메일링 목록">
 <!ENTITY cardbookToolbarEditButtonLabel "수정">
 <!ENTITY cardbookToolbarEditButtonTooltip "선택한 연락처 수정">
 <!ENTITY cardbookToolbarRemoveButtonLabel "삭제">
@@ -52,8 +52,8 @@
 <!ENTITY cardbookToolbarBackButtonTooltip "한 단계 이전으로">
 <!ENTITY cardbookToolbarForwardButtonLabel "다시 실행">
 <!ENTITY cardbookToolbarForwardButtonTooltip "한 단계 다시 실행">
-<!ENTITY cardbookToolbarAppMenuButtonLabel "연락처 메뉴">
-<!ENTITY cardbookToolbarAppMenuButtonTooltip "연락처 메뉴">
+<!ENTITY cardbookToolbarAppMenuButtonLabel "CardBook 메뉴">
+<!ENTITY cardbookToolbarAppMenuButtonTooltip "CardBook  메뉴">
 <!ENTITY cardbookToolbarSearchBoxLabel "연락처 검색">
 <!ENTITY cardbookToolbarSearchBoxTooltip "연락처 검색">
 <!ENTITY cardbookToolbarComplexSearchLabel "저장된 검색">
@@ -64,19 +64,19 @@
 <!ENTITY cardbookToolbarABMenuTooltip "주소록 표시 필터">
 
 <!ENTITY generalTabLabel "일반">
-<!ENTITY mailPopularityTabLabel "메일 인기">
-<!ENTITY technicalTabLabel "전문인">
-<!ENTITY vCardTabLabel "가상 카드">
+<!ENTITY mailPopularityTabLabel "메일 인기도">
+<!ENTITY technicalTabLabel "세부 정보">
+<!ENTITY vCardTabLabel "vCard">
 
 <!ENTITY categoriesGroupboxLabel "카테고리">
 <!ENTITY noteTabLabel "메모">
 <!ENTITY advancedTabLabel "고급">
 
 <!ENTITY miscGroupboxLabel "기타">
-<!ENTITY othersGroupboxLabel "다른">
-<!ENTITY techGroupboxLabel "기술적인">
-<!ENTITY labelGroupboxLabel "태그">
-<!ENTITY class1Label "수업">
+<!ENTITY othersGroupboxLabel "기타">
+<!ENTITY techGroupboxLabel "세부 정보">
+<!ENTITY labelGroupboxLabel "레이블">
+<!ENTITY class1Label "분류">
 <!ENTITY geoLabel "지역">
 <!ENTITY mailerLabel "우편 발신인">
 <!ENTITY agentLabel "에이전트">
@@ -87,13 +87,13 @@
 <!ENTITY photoURILabel "사진">
 <!ENTITY logoURILabel "로고">
 <!ENTITY soundURILabel "소리">
-<!ENTITY prodidLabel "제품 신분증">
+<!ENTITY prodidLabel "Prodid">
 <!ENTITY sortstringLabel "문자열 정렬">
-<!ENTITY uidLabel "사용자 번호">
+<!ENTITY uidLabel "연락처 id">
 <!ENTITY versionLabel "버전">
 <!ENTITY tzLabel "시간대">
 
-<!ENTITY dirPrefIdLabel "디렉토리 환경 설정 신분증">
+<!ENTITY dirPrefIdLabel "주소록 id">
 <!ENTITY cardurlLabel "카드 URL">
 <!ENTITY cacheuriLabel "캐시 URI">
 <!ENTITY revLabel "마지막 업데이트">
@@ -103,9 +103,9 @@
 <!ENTITY toEmailEmailTreeLabel "새 메시지 쓰기">
 <!ENTITY ccEmailEmailTreeLabel "새 메시지 쓰기(참조)">
 <!ENTITY bccemailemailTreeLabel "새 메시지 쓰기(숨은 참조)">
-<!ENTITY findemailemailTreeLabel "이 이메일 주소와 관련된 이메일을 찾으십시오">
+<!ENTITY findemailemailTreeLabel "이 이메일 주소와 관련된 이메일 찾기">
 <!ENTITY findeventemailTreeLabel "이 이메일 주소와 관련된 캘린더 일정 찾기">
-<!ENTITY openURLTreeLabel "열린 URL">
+<!ENTITY openURLTreeLabel "URL 열기">
 
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "새 메시지 쓰기">
 <!ENTITY toEmailCardFromCardsLabel "새 메시지 쓰기">
@@ -119,14 +119,14 @@
 <!ENTITY findEmailsFromCardsLabel "이 연락처와 관련된 이메일을 찾기">
 <!ENTITY findEventsFromCardsLabel "이 연락처와 관련된 캘린더 이벤트 찾기">
 <!ENTITY localizeCardFromCardsLabel "지도에 표시">
-<!ENTITY openURLCardFromCardsLabel "열린 URL">
-<!ENTITY cutCardFromAccountsOrCatsLabel "잘라 내기">
-<!ENTITY cutCardFromCardsLabel "잘라 내기">
+<!ENTITY openURLCardFromCardsLabel "URL 열기">
+<!ENTITY cutCardFromAccountsOrCatsLabel "잘라내기">
+<!ENTITY cutCardFromCardsLabel "잘라내기">
 <!ENTITY copyCardFromAccountsOrCatsLabel "복사">
 <!ENTITY copyCardFromCardsLabel "복사">
-<!ENTITY pasteCardFromAccountsOrCatsLabel "넣기">
-<!ENTITY pasteCardFromCardsLabel "넣기">
-<!ENTITY pasteEntryLabel "항목 붙여 넣기">
+<!ENTITY pasteCardFromAccountsOrCatsLabel "붙여넣기">
+<!ENTITY pasteCardFromCardsLabel "붙여넣기">
+<!ENTITY pasteEntryLabel "항목 붙여넣기">
 <!ENTITY exportCardToFileLabel "파일로 내보내기">
 <!ENTITY exportCardToDirLabel "디렉토리로 내보내기">
 <!ENTITY importCardFromFileLabel "파일에서 연락처 가져 오기">
@@ -134,7 +134,7 @@
 <!ENTITY findDuplicatesFromAccountsOrCatsLabel "현재 주소록에서 연락처 중복 찾기">
 <!ENTITY generateFnFromAccountsOrCatsLabel "표시 이름 생성">
 <!ENTITY mergeCardsFromCardsLabel "연락처 병합">
-<!ENTITY duplicateCardFromCardsLabel "중복 된 연락처">
+<!ENTITY duplicateCardFromCardsLabel "연락처 복제">
 <!ENTITY convertListToCategoryFromCardsLabel "목록을 카테고리로 변환">
 <!ENTITY editAccountFromAccountsOrCatsLabel "주소록 편집">
 <!ENTITY syncAccountFromAccountsOrCatsLabel "주소록 동기화">

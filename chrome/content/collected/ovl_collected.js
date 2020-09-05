@@ -8,7 +8,7 @@ if ("undefined" == typeof(ovl_collected)) {
 	var ovl_collected = {
 		
 		addCollectedContact: function (aIdentity, aEmailsCollections, aDisplayName, aEmail) {
-			cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : start of emails identitiy : " + aIdentity);
+			cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : start of emails identity : " + aIdentity);
 			cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : start of emails collection : " + aEmailsCollections.toSource());
 			if (!aEmail) {
 				return;

@@ -1,5 +1,5 @@
 <!ENTITY generalTabLabel "일반">
-<!ENTITY CardBookTabLabel "연락처 탭">
+<!ENTITY CardBookTabLabel "탭">
 <!ENTITY IMPPsTabLabel "인터넷 통신">
 <!ENTITY customFieldsTabLabel "사용자 정의 필드">
 <!ENTITY listsTabLabel "목록">
@@ -14,7 +14,7 @@
 <!ENTITY autocompletionTooltip "연락처 주소록에 자동 완성 기능을 추가하여 Thunderbird 주소록의 연락처 자동 완성 기능을 확장합니다.">
 <!ENTITY autocompleteSortByPopularityLabel "인기도에 따라 전자 메일 주소 정렬">
 <!ENTITY autocompleteSortByPopularityAccesskey "p">
-<!ENTITY autocompleteProposeConcatEmailsLabel "컨택 당 연결 전자 메일 제안">
+<!ENTITY autocompleteProposeConcatEmailsLabel "연락처에 맞는 전자 메일 제안">
 <!ENTITY autocompleteProposeConcatEmailsAccesskey "c">
 <!ENTITY autocompleteShowAddressbookLabel "주소록 이름 표시">
 <!ENTITY autocompleteShowAddressbookAccesskey "S">
@@ -24,7 +24,7 @@
 <!ENTITY autocompleteRestrictSearchAccesskey "R">
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "수정">
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "E">
-<!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "초기 설정으로 복구">
+<!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "초기화">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "D">
 <!ENTITY useColorLabel "주소록 색상을 다음으로 지정:">
 <!ENTITY useColorBackgroundLabel "배경색">
@@ -35,13 +35,13 @@
 <!ENTITY useColorNothingAccesskey "N">
 <!ENTITY exclusiveLabel "연락처 고유 소스">
 <!ENTITY exclusiveAccesskey "U">
-<!ENTITY exclusiveTooltip "이 옵션을 비활성화하면 노란색 별표, 전자 메일 표시 이름 및 전자 메일 자동 완성에 대한 썬더버드 표준 주소록의 연락처를 검색 할 수 있습니다.">
+<!ENTITY exclusiveTooltip "이 옵션을 비활성화하면 노란색 별표, 전자 메일 표시 이름 및 전자 메일 자동 완성을 위해 Thunderbird 표준 주소록의 연락처를 검색 할 수 있습니다.">
 <!ENTITY accountsRestrictionsLabel "메일 계정 제한 사항">
-<!ENTITY accountsRestrictionsEnabledLabel "사용 중">
+<!ENTITY accountsRestrictionsEnabledLabel "활성화">
 <!ENTITY accountsRestrictionsMailNameLabel "메일 계정">
 <!ENTITY accountsRestrictionsABNameLabel "주소록">
 <!ENTITY accountsRestrictionsCatNameLabel "카테고리">
-<!ENTITY accountsRestrictionsIncludeNameLabel "종류">
+<!ENTITY accountsRestrictionsIncludeNameLabel "유형">
 <!ENTITY addRestrictionLabel "추가">
 <!ENTITY addRestrictionAccesskey "A">
 <!ENTITY renameRestrictionLabel "수정">
@@ -49,8 +49,8 @@
 <!ENTITY deleteRestrictionLabel "삭제">
 <!ENTITY deleteRestrictionAccesskey "D">
 <!ENTITY emailsCollectionLabel "보내는 전자 메일 수집">
-<!ENTITY emailsCollectionTooltip "썬더버드의 표준 보내는 이메일 주소 컬렉션을 확장합니다. 이 옵션을 사용하면 연락처 주소록에없는 이메일 주소가 선택한 주소록에 추가됩니다.">
-<!ENTITY emailsCollectionEnabledLabel "켜다">
+<!ENTITY emailsCollectionTooltip "Thunderbird의 표준 발송 이메일 주소 컬렉션을 확장합니다. 이 옵션을 사용하면 연락처 주소록에 없는 이메일 주소가 선택한 주소록에 추가됩니다.">
+<!ENTITY emailsCollectionEnabledLabel "활성화">
 <!ENTITY emailsCollectionMailNameLabel "메일 계정">
 <!ENTITY emailsCollectionABNameLabel "주소록">
 <!ENTITY emailsCollectionCatNameLabel "카테고리">
@@ -63,35 +63,35 @@
 <!ENTITY logGroupboxLabel "로그">
 <!ENTITY debugModeLabel "디버그 모드">
 <!ENTITY debugModeAccesskey "m">
-<!ENTITY debugModeTooltip "확장 로깅을위한 디버그 모드를 사용합니다.">
+<!ENTITY debugModeTooltip "확장 로깅을위한 디버그 모드를 사용">
 <!ENTITY statusInformationLineNumberLabel "로그 파일에 보관 된 라인 수:">
 <!ENTITY statusInformationLineNumberAccesskey "k">
 
 <!ENTITY tabsEditingGroupboxLabel "탭 표시">
 <!ENTITY noteTabLabel "메모">
 <!ENTITY noteTabAccesskey "N">
-<!ENTITY listTabLabel "목록">
+<!ENTITY listTabLabel "리스트">
 <!ENTITY listTabAccesskey "L">
-<!ENTITY mailPopularityTabLabel "메일 인기">
+<!ENTITY mailPopularityTabLabel "메일 인기도">
 <!ENTITY mailPopularityTabAccesskey "M">
-<!ENTITY technicalTabLabel "전문적">
+<!ENTITY technicalTabLabel "세부 정보">
 <!ENTITY technicalTabAccesskey "T">
-<!ENTITY vCardTabLabel "v카드(가상카드)">
+<!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "고급">
-<!ENTITY advancedTabLabel "고급 (가상 카드 전용 4점0)">
+<!ENTITY advancedTabLabel "고급 (vCard 4.0 전용)">
 <!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "지도에 표시">
-<!ENTITY localizeEngineOpenStreetMapLabel "열다거리지도">
+<!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
-<!ENTITY localizeEngineGoogleMapsLabel "구글지도">
+<!ENTITY localizeEngineGoogleMapsLabel "Google Maps">
 <!ENTITY localizeEngineGoogleMapsAccesskey "G">
-<!ENTITY localizeEngineBingMapsLabel "빙지도">
+<!ENTITY localizeEngineBingMapsLabel "Bing Maps">
 <!ENTITY localizeEngineBingMapsAccesskey "B">
 <!ENTITY localizeTargetLabel "외부 링크 열기">
-<!ENTITY localizeTargetInLabel "썬더 버드 내부">
+<!ENTITY localizeTargetInLabel "Thunderbird 내부">
 <!ENTITY localizeTargetInAccesskey "I">
-<!ENTITY localizeTargetOutLabel "썬더 버드 외부">
+<!ENTITY localizeTargetOutLabel "Thunderbird 외부">
 <!ENTITY localizeTargetOutAccesskey "U">
 <!ENTITY showNameAsLabel "이름으로 표시">
 <!ENTITY showNameAsLFLabel "성 이름">
@@ -103,12 +103,12 @@
 <!ENTITY showNameAsDSPLabel "표시 이름">
 <!ENTITY showNameAsDSPAccesskey "D">
 <!ENTITY adrFormulaCaption "주소">
-<!ENTITY adrFormulaLabel "주소 형식 수식:">
+<!ENTITY adrFormulaLabel "주소 형식 공식:">
 <!ENTITY adrFormulaAccesskey "R">
-<!ENTITY resetAdrFormulaLabel "초기 설정">
+<!ENTITY resetAdrFormulaLabel "초기화">
 <!ENTITY resetAdrFormulaAccesskey "R">
-<!ENTITY miscEditingGroupboxLabel "여러 가지 잡다한">
-<!ENTITY preferEmailEditionLabel "연락처를 두 번 클릭하면 이메일 대신 편집됩니다.">
+<!ENTITY miscEditingGroupboxLabel "기타">
+<!ENTITY preferEmailEditionLabel "연락처를 더블클릭하여 이메일 작성 대신 편집하기">
 <!ENTITY preferEmailEditionAccesskey "k">
 <!ENTITY dateDisplayedFormatLabel "날짜 텍스트 형식:">
 <!ENTITY dateDisplayedFormatAccesskey "x">
@@ -116,26 +116,26 @@
 <!ENTITY defaultRegionAccesskey "D">
 <!ENTITY defaultRegionTooltip "주소 및 전화번호 포맷에 사용할 기본 지역">
 <!ENTITY preferenceGroupboxLabel "필드 환경 설정">
-<!ENTITY usePreferenceValueLabel "기본 설정 값 사용 (가상 카드 전용 4점0)">
+<!ENTITY usePreferenceValueLabel "기본 설정 값 사용 (vCard 4.0 전용)">
 <!ENTITY usePreferenceValueAccesskey "p">
 <!ENTITY preferenceValueLabel "환경 설정 값 필드의 레이블">
 <!ENTITY preferenceValueAccesskey "V">
 
 <!ENTITY ABtypesGroupboxLabel "주소록">
-<!ENTITY typesCategoryGoogleLabel "구글">
+<!ENTITY typesCategoryGoogleLabel "Google">
 <!ENTITY typesCategoryGoogleAccesskey "G">
-<!ENTITY typesCategoryAppleLabel "사과">
+<!ENTITY typesCategoryAppleLabel "Apple">
 <!ENTITY typesCategoryAppleAccesskey "A">
-<!ENTITY typesCategoryYahooLabel "야후!">
+<!ENTITY typesCategoryYahooLabel "Yahoo!">
 <!ENTITY typesCategoryYahooAccesskey "Y">
-<!ENTITY typesCategoryOthersLabel "다른">
+<!ENTITY typesCategoryOthersLabel "기타">
 <!ENTITY typesCategoryOthersAccesskey "O">
-<!ENTITY typesGroupboxLabel "종류">
+<!ENTITY typesGroupboxLabel "유형">
 <!ENTITY typesCategoryAdrLabel "주소">
 <!ENTITY typesCategoryAdrAccesskey "S">
 <!ENTITY typesCategoryEmailLabel "이메일">
 <!ENTITY typesCategoryEmailAccesskey "m">
-<!ENTITY typesCategoryImppLabel "인스턴트 메시징 및 현재 상태 프로토콜">
+<!ENTITY typesCategoryImppLabel "인스턴트 메시징 및 프리젠스 프로토콜(IMPP)">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "전화">
 <!ENTITY typesCategoryTelAccesskey "H">
@@ -148,12 +148,12 @@
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "삭제">
 <!ENTITY deleteTypeAccesskey "D">
-<!ENTITY resetTypeLabel "초기 설정">
+<!ENTITY resetTypeLabel "초기화">
 <!ENTITY resetTypeAccesskey "R">
 
-<!ENTITY IMPPGroupboxWarn "이 설정은 의도 한 프로토콜을 사용하여 인터넷 통신을 허용합니다.">
-<!ENTITY IMPPGroupboxLabel "인터넷 통신">
-<!ENTITY preferIMPPPrefLabel "표시된 인터넷 통신 선호">
+<!ENTITY IMPPGroupboxWarn "이 설정은 지정한 프로토콜을 통해 인터넷 메시징을 허용합니다.">
+<!ENTITY IMPPGroupboxLabel "인터넷 메신저">
+<!ENTITY preferIMPPPrefLabel "표시된 인터넷 메신저 우선">
 <!ENTITY preferIMPPPrefAccesskey "P">
 <!ENTITY preferIMPPPrefWarn "주소가 표시되지 않으면 모든 연락처의 주소에 대한 연결이 제안됩니다.">
 <!ENTITY IMPPCodeLabel "코드">
@@ -165,8 +165,8 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "삭제">
 <!ENTITY deleteIMPPAccesskey "D">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "VoIP 전화 실행 URL">
+<!ENTITY URLPhoneGroupboxWarn "이 설정은 전화 연결을 위한 URL 프로토콜을 선택했을 경우에 적용됩니다. URL은 전화 번호를 나타내기 위해 $1을(를) 포함해야 합니다.">
 <!ENTITY URLPhoneURLLabel "URL 주소:">
 <!ENTITY URLPhoneURLAccesskey "U">
 <!ENTITY URLPhoneUserLabel "사용자 이름:">
@@ -187,7 +187,7 @@
 <!ENTITY customFieldLabelLabel "필드 레이블">
 <!ENTITY customFieldsPersTitleLabel "개인 정보">
 <!ENTITY customFieldsPersTitleAccesskey "P">
-<!ENTITY customFieldsOrgTitleLabel "전문 정보">
+<!ENTITY customFieldsOrgTitleLabel "직장 정보">
 <!ENTITY customFieldsOrgTitleAccesskey "r">
 <!ENTITY addCustomFieldsLabel "추가">
 <!ENTITY addCustomFieldsAccesskey "A">
@@ -200,27 +200,27 @@
 <!ENTITY orgRankLabel "계급">
 <!ENTITY orgLabelLabel "필드 레이블">
 
-<!ENTITY listPanelLabel "서버가 카테고리를 지원하지 않는 경우 (구글, 애플 , 짐브라 등), 그룹에 이메일을 보내는 좋은 방법은 목록입니다. 가상 카드 3.0은 기본적으로리스트를 지원하지 않습니다, 그러나 이것은 사용자 정의 필드를 사용하여 수행 할 수 있습니다, 그래서 만약 당신이 가상 카드에서 목록을 사용하고 싶다면 3.0 필드를 정의해야합니다.">
+<!ENTITY listPanelLabel "서버가 카테고리를 지원하지 않는 경우 (Google, Apple, Zimbra 등), 그룹에 이메일을 보내는 좋은 방법은 목록입니다. vCard 3.0은 기본적으로 목록을 지원하지 않습니다만, 사용자 정의 필드를 사용하면 목록을 사용할 수 있습니다. 따라서 만약 vCard 3.0에서 목록을 사용하고 싶다면 이러한 필드를 정의해야 합니다.">
 <!ENTITY listGroupboxLabel "목록의 사용자 정의 필드">
-<!ENTITY kindCustomLabel "종류:">
+<!ENTITY kindCustomLabel "유형:">
 <!ENTITY kindCustomAccesskey "K">
-<!ENTITY memberCustomLabel "회원:">
+<!ENTITY memberCustomLabel "구성원:">
 <!ENTITY memberCustomAccesskey "M">
-<!ENTITY resetListLabel "초기 설정">
+<!ENTITY resetListLabel "초기화">
 <!ENTITY resetListAccesskey "R">
 
 <!ENTITY syncGroupboxLabel "동기화">
-<!ENTITY syncWarn "동기화는 수정 내용을 원격 서버에 전달하고 서버가 수정 한 내용을 사용자에게 전파합니다.">
-<!ENTITY syncAfterChangeLabel "변경 이후 동기화">
+<!ENTITY syncWarn "동기화는 수정 내용을 원격 서버에, 서버가 수정 한 내용을 사용자에게 전달합니다.">
+<!ENTITY syncAfterChangeLabel "변경 후 동기화">
 <!ENTITY syncAfterChangeAccesskey "c">
-<!ENTITY initialSyncLabel "썬더버드 시작시 동기화 실행">
+<!ENTITY initialSyncLabel "Thunderbird 시작시 동기화 실행">
 <!ENTITY initialSyncAccesskey "R">
-<!ENTITY initialSyncDelayLabel "초기 동기화 지연 (초):">
+<!ENTITY initialSyncDelayLabel "초기 동기화 소요 시간 (초):">
 <!ENTITY initialSyncDelayAccesskey "y">
 <!ENTITY solveConflictsLabel "연락처가 서버와 로컬에서 모두 업데이트 된 경우:">
-<!ENTITY solveConflictsLocalLabel "로컬 수정 선호하기">
+<!ENTITY solveConflictsLocalLabel "로컬 변경 사항 우선">
 <!ENTITY solveConflictsLocalAccesskey "L">
-<!ENTITY solveConflictsRemoteLabel "서버 수정 선호하기">
+<!ENTITY solveConflictsRemoteLabel "서버 변경 사항 우선">
 <!ENTITY solveConflictsRemoteAccesskey "S">
 <!ENTITY solveConflictsUserLabel "사용자에게 묻기">
 <!ENTITY solveConflictsUserAccesskey "A">
@@ -229,7 +229,7 @@
 <!ENTITY requestsGroupboxLabel "요청">
 <!ENTITY requestsTimeoutLabel "제한 시간 (초):">
 <!ENTITY requestsTimeoutAccesskey "T">
-<!ENTITY multigetLabel "GET요청을 위해 그룹별로 연락처를 만드십시오.:">
+<!ENTITY multigetLabel "GET 요청에 대해 다음 연락처 수 마다 그룹화 :">
 <!ENTITY multigetAccesskey "G">
 <!ENTITY discoveryGroupboxLabel "주소록 발견">
 <!ENTITY discoveryWarn "매 동기화마다 아래의 URL을 확인하여 새 주소록이나 삭제 된 주소록을 검색합니다.">
@@ -238,17 +238,17 @@
 <!ENTITY decodeReportLabel "보고서 요청을 위한 URL 디코딩">
 <!ENTITY decodeReportAccesskey "D">
 
-<!ENTITY miscEmailGroupboxLabel "이메일 보내는 중">
-<!ENTITY preferEmailPrefLabel "P로표시된 이메일 주소 선호">
+<!ENTITY miscEmailGroupboxLabel "이메일 발송">
+<!ENTITY preferEmailPrefLabel "표시된 이메일 주소 우선">
 <!ENTITY preferEmailPrefAccesskey "P">
 <!ENTITY preferEmailPrefWarn "주소가 표시되지 않으면 메시지가 모든 연락처의 주소로 전송됩니다.">
 <!ENTITY warnEmptyEmailsLabel "이메일 주소없이 연락처에 이메일을 보내려고 할 때 경고하기">
 <!ENTITY warnEmptyEmailsAccesskey "W">
-<!ENTITY useOnlyEmailLabel "표시 이름없이 이메일 주소 만 사용하기">
+<!ENTITY useOnlyEmailLabel "표시 이름 없이 이메일 주소만 사용하기">
 <!ENTITY useOnlyEmailAccesskey "O">
-<!ENTITY attachVCardWarn "이메일에 가상 카드를 자동으로 추가하려면 각 이메일 계정에 대한 가상 카드를 선택하십시오. 활성화되면, 연락처는 이 계정의 모든 발신 이메일에 이 가상 카드를 첨부합니다.">
-<!ENTITY attachVCardGroupboxLabel "가상 카드에 가입하다">
-<!ENTITY accountsVCardsEnabledLabel "이용가능">
+<!ENTITY attachVCardWarn "이메일에 vCard를 자동으로 추가하려면 각 이메일 계정에 대한 vCard를 선택하십시오. 활성화되면, 연락처는 이 계정의 모든 발신 이메일에 이 vCard를 첨부합니다.">
+<!ENTITY attachVCardGroupboxLabel "vCard 첨부">
+<!ENTITY accountsVCardsEnabledLabel "활성화">
 <!ENTITY accountsVCardsMailLabel "메일 계정">
 <!ENTITY accountsVCardsABNameLabel "주소록">
 <!ENTITY accountsVCardsFileNameLabel "첨부 파일">
@@ -266,13 +266,13 @@
 <!ENTITY searchForLabel "검색:">
 <!ENTITY bdayLabel "생일">
 <!ENTITY bdayAccesskey "B">
-<!ENTITY anniversaryLabel "기념일 (가상 카드 전용 4점0)">
+<!ENTITY anniversaryLabel "기념일 (vCard 4.0 전용)">
 <!ENTITY anniversaryAccesskey "A">
-<!ENTITY deathdateLabel "사망일 (가상 카드 전용 4점0)">
+<!ENTITY deathdateLabel "사망일 (vCard 4.0 전용)">
 <!ENTITY deathdateAccesskey "D">
 <!ENTITY eventsLabel "이벤트">
 <!ENTITY eventsAccesskey "E">
-<!ENTITY calendarsGroupboxLabel "달력">
+<!ENTITY calendarsGroupboxLabel "캘린더">
 <!ENTITY selectAllCalendarsLabel "모두 선택">
 
 <!ENTITY remindersTabLabel "알림">
@@ -287,22 +287,22 @@
 <!ENTITY periodicPopupTimeAccesskey "i">
 <!ENTITY showPopupEvenIfNoBirthdayLabel "기념일 목록이 비어 있으면 팝업 창 표시">
 <!ENTITY showPopupEvenIfNoBirthdayAccesskey "h">
-<!ENTITY remindViaLightningGroupboxLabel "썬더버드 번개 달력을 통해 상기시키기">
+<!ENTITY remindViaLightningGroupboxLabel "Thunderbird Lightning Calendar로 알림">
 <!ENTITY numberOfDaysForWritingLabel "기념일 작성 일수:">
 <!ENTITY numberOfDaysForWritingAccesskey "w">
-<!ENTITY syncWithLightningOnStartupLabel "시작시 번개와 동기화">
+<!ENTITY syncWithLightningOnStartupLabel "시작시 Lightning과 동기화">
 <!ENTITY syncWithLightningOnStartupAccesskey "L">
 <!ENTITY calendarEntryTitleLabel "캘린더 일정 제목:">
 <!ENTITY calendarEntryTitleTooltip "캘린더 이벤트의 템플릿 제목. &#37;S라는 두 개의 플레이스홀더를 포함해야하며 이름과 나이로 각각 바꿉니다. 필드가 비어 있으면 표준 메시지가 사용됩니다.">
 <!ENTITY calendarEntryTitleAccesskey "T">
-<!ENTITY resetCalendarEntryTitleButtonLabel "초기 설정">
+<!ENTITY resetCalendarEntryTitleButtonLabel "초기화">
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "R">
 <!ENTITY calendarEntryTimeLabel "일정 이벤트 시간 (시간:분):">
 <!ENTITY calendarEntryTimeAccesskey "m">
-<!ENTITY calendarEntryWholeDayLabel "하루 종일 일정 이벤트">
+<!ENTITY calendarEntryWholeDayLabel "종일 일정 이벤트">
 <!ENTITY calendarEntryWholeDayAccesskey "y">
 <!ENTITY calendarEntryAlarmLabel "캘린더 이벤트의 시간 수를 나타내는 알람 (예: 4,+1):">
-<!ENTITY calendarEntryAlarmTooltip "번개 알람이 몇 시간 전에 상기시켜야 하는지 입력하십시오. 필드가 비어 있으면 경보가 발생하지 않습니다. 여러 개의 알람을 원할 경우 쉼표로 구분 된 목록에 알람을 입력하십시오.">
+<!ENTITY calendarEntryAlarmTooltip "Lightning이 몇 시간 전에 알람시켜야 하는지 입력하십시오. 필드가 비어 있으면 경보가 발생하지 않습니다. 여러 개의 알람을 원할 경우 쉼표로 구분 된 목록에 알람을 입력하십시오.">
 <!ENTITY calendarEntryAlarmAccesskey "n">
 <!ENTITY calendarEntryCategoriesLabel "캘린더 일정 카테고리:">
 <!ENTITY calendarEntryCategoriesTooltip "하나 이상의 카테고리 (쉼표로 구분). 필드가 비어 있으면 카테고리도 없습니다.">

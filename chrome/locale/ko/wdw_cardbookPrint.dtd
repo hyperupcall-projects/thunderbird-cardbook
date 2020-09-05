@@ -5,14 +5,14 @@
 <!ENTITY displayHeadersAccesskey "H">
 <!ENTITY displayFieldNamesLabel "필드 이름">
 <!ENTITY displayFieldNamesAccesskey "F">
-<!ENTITY displayTypesLabel "종류 및 환경 설정">
+<!ENTITY displayTypesLabel "유형 및 환경 설정">
 <!ENTITY displayTypesAccesskey "y">
 <!ENTITY fieldsToPrintGroupboxLabel "인쇄할 필드">
 <!ENTITY displayLabel "표시 이름">
 <!ENTITY displayAccesskey "D">
 <!ENTITY personalLabel "개인 정보">
 <!ENTITY personalAccesskey "P">
-<!ENTITY orgLabel "전문 정보">
+<!ENTITY orgLabel "직장 정보">
 <!ENTITY orgAccesskey "o">
 <!ENTITY categoriesLabel "카테고리">
 <!ENTITY categoriesAccesskey "C">
@@ -22,7 +22,7 @@
 <!ENTITY telAccesskey "T">
 <!ENTITY emailLabel "이메일 주소">
 <!ENTITY emailAccesskey "E">
-<!ENTITY imppLabel "인터넷 통신">
+<!ENTITY imppLabel "메신저">
 <!ENTITY imppAccesskey "I">
 <!ENTITY urlLabel "URL 주소">
 <!ENTITY urlAccesskey "U">

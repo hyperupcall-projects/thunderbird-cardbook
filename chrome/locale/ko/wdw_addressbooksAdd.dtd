@@ -8,12 +8,12 @@
 <!ENTITY initialPage.description "주소록 위치:">
 <!ENTITY initialPage.computer.label "로컬">
 <!ENTITY initialPage.network.label "원격">
-<!ENTITY initialPage.standard.label "썬더버드의 표준 주소록 가져 오기">
+<!ENTITY initialPage.standard.label "Thunderbird의 표준 주소록 가져 오기">
 <!ENTITY initialPage.search.label "기존 주소록 검색">
 <!ENTITY initialPage.find.label "원격 주소록 검색">
 
-<!ENTITY localPage.wizard.description "새 로컬 주소록의 종류 및 위치">
-<!ENTITY localPage.type.description "로컬 주소록 종류:">
+<!ENTITY localPage.wizard.description "새 로컬 주소록의 유형 및 위치.">
+<!ENTITY localPage.type.description "로컬 주소록 유형:">
 <!ENTITY localPage.type.label "유형">
 <!ENTITY localPage.createDB.label "새 주소록 만들기">
 <!ENTITY localPage.createDirectory.label "새 주소록 만들기 (디렉토리)">
@@ -35,7 +35,7 @@
 <!ENTITY remotePage.connection.label "연결">
 <!ENTITY remotePage.url.description "카드 암호 및 버전 관리 (CardDAV) 유형의 경우 원격 주소록의 URL을 입력하십시오. 부분 URL (예: http(s)://carddav.example.or.kr)을 사용해보십시오. 구글 주소록의 경우 이 입력란을 지정하지 마십시오.">
 <!ENTITY remotePage.url.label "URL 주소:">
-<!ENTITY remotePage.credentials.description "주소록에 액세스하기위한 자격 증명을 입력하십시오. 구글 주소록의 경우, 사용자 이름은 귀하의 이메일이어야합니다.">
+<!ENTITY remotePage.credentials.description "주소록에 액세스하기 위한 자격 증명을 입력하십시오. Google 주소록의 경우, 사용자 이름은 이메일 주소 형식이어야 합니다.">
 <!ENTITY remotePage.user.label "사용자 이름:">
 <!ENTITY remotePage.password.label "암호:">
 <!ENTITY remotePage.passwordShow.label "표시">
@@ -52,7 +52,7 @@
 <!ENTITY namePage.color.label "색깔">
 <!ENTITY namePage.urnuuid.label "urn:uuid 사용">
 <!ENTITY namePage.DBCached.label "오프라인으로 작업">
-<!ENTITY namePage.vCardVersion.label "가상 카드">
+<!ENTITY namePage.vCardVersion.label "vCard">
 
 <!ENTITY namesPage.wizard.description "주소록 속성">
 <!ENTITY namesPage.name.label "이름">

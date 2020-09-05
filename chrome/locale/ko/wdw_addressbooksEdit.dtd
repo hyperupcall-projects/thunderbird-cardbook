@@ -6,7 +6,7 @@
 <!ENTITY nodesLabel "노드:">
 <!ENTITY categoriesNodeLabel "카테고리">
 <!ENTITY orgNodeLabel "소속">
-<!ENTITY typeLabel "종류:">
+<!ENTITY typeLabel "유형:">
 <!ENTITY urlLabel "URL 주소:">
 <!ENTITY usernameLabel "사용자 이름:">
 <!ENTITY vCardVersionLabel "vCard:">
@@ -25,7 +25,7 @@
 <!ENTITY fnFormulaCaption "표시 이름">
 <!ENTITY fnFormulaLabel "표시 이름 공식:">
 <!ENTITY fnFormulaAccesskey "y">
-<!ENTITY resetFnFormulaLabel "초기 설정">
+<!ENTITY resetFnFormulaLabel "초기화">
 <!ENTITY resetFnFormulaAccesskey "R">
 <!ENTITY applyToABButtonLabel "다음에 적용…">
 <!ENTITY applyToABButtonAccesskey "A">

@@ -4,10 +4,10 @@
 <!ENTITY cardbookMenuItemTooltip "CardBook 탭으로 전환">
 
 <!ENTITY cardbookToolbarButtonLabel "CardBook">
-<!ENTITY cardbookToolbarButtonTooltip "CardBook 탭으로 전환하십시오">
+<!ENTITY cardbookToolbarButtonTooltip "CardBook 탭으로 전환">
 
 <!ENTITY cardbookTabButtonLabel "CardBook">
-<!ENTITY cardbookTabButtonTooltip "CardBook 탭으로 전환하십시오">
+<!ENTITY cardbookTabButtonTooltip "CardBook 탭으로 전환">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
 <!ENTITY cardbookQFBButtonTooltip "연락처에 있는 사람들 메시지만 보기">
@@ -37,8 +37,8 @@
 <!ENTITY mailContext-addToCardBookMenuLabel "CardBook 주소록에 추가…">
 <!ENTITY mailContext-addToCardBookMenuAccesskey "d">
 
-<!ENTITY addAllAttachementsToCardBookMenuLabel "받는 연락처 사람 모두…">
-<!ENTITY addAttachementToCardBookMenuLabel "받는 사람 연락처…">
+<!ENTITY addAllAttachementsToCardBookMenuLabel "모두 CardBook으로…">
+<!ENTITY addAttachementToCardBookMenuLabel "CardBook으로…">
 
 <!ENTITY cardbookABPaneItemLabel "주소록 창">
 <!ENTITY cardbookABPaneItemAccesskey "A">

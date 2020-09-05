@@ -2,7 +2,7 @@
 <!ENTITY nameColumnLabel "이름">
 <!ENTITY ageColumnLabel "나이">
 <!ENTITY dateOfBirthColumnLabel "이벤트 날짜">
-<!ENTITY dateOfBirthFoundColumnLabel "발견 된 날짜">
+<!ENTITY dateOfBirthFoundColumnLabel "발견된 날짜">
 <!ENTITY emailColumnLabel "이메일">
 <!ENTITY sendEmailLabel "새 메시지 쓰기">
 <!ENTITY sendEmailAccesskey "E">
