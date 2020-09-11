@@ -22,7 +22,7 @@ if ("undefined" == typeof(ovl_collected)) {
 			}
 			var myTopic = "outgoingEmailCollected";
 			var myActionId = cardbookActions.startAction(myTopic);
-			if (!cardbookRepository.isEmailRegistered(aEmail, aIdentity)) {
+			if (!cardbookRepository.isEmailRegistered(aEmail)) {
 				for (var i = 0; i < aEmailsCollections.length; i++) {
 					var dirPrefId = aEmailsCollections[i][2];
 					if (!cardbookPreferences.getReadOnly(dirPrefId)) {
