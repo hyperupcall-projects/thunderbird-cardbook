@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Općenito">
 <!ENTITY CardBookTabLabel "Kontakti karticu">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Internet komunikacija">
 <!ENTITY customFieldsTabLabel "Prilagodi polja">
 <!ENTITY listsTabLabel "Popisi">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "Napredan">
-<!ENTITY advancedTabLabel "Napredan (samo za vCard 4.0)">
-<!ENTITY advancedTabAccesskey "N">
 <!ENTITY localizeEditingGroupboxLabel "Lociraj s">
 <!ENTITY localizeEngineOpenStreetMapLabel "Otvori StreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "ž">
 <!ENTITY preferenceValueLabel "Naziv vrijednosti polja PREF (samo za vCard 4.0)">
 <!ENTITY preferenceValueAccesskey "V">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Odaberi sve">
 
 <!ENTITY ABtypesGroupboxLabel "Adresar">
 <!ENTITY typesCategoryGoogleLabel "Google">

@@ -3,3 +3,4 @@
 <!ENTITY descriptionTextbox "Beschrijving">
 <!ENTITY categoriesTextboxLabel "Nieuwe categorie toevoegen">
 <!ENTITY typesTextboxLabel "Nieuw type toevoegen">
+<!ENTITY fieldsButtonLabel "Als standaard instellen">

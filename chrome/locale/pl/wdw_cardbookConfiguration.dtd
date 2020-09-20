@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Ogólne">
 <!ENTITY CardBookTabLabel "Karta CardBook">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Komunikatory internetowe">
 <!ENTITY customFieldsTabLabel "Własne pola">
 <!ENTITY listsTabLabel "Listy">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "Zaawansowane">
-<!ENTITY advancedTabLabel "Zaawansowane (tylko vCard 4.0)">
-<!ENTITY advancedTabAccesskey "Z">
 <!ENTITY localizeEditingGroupboxLabel "Lokalizuj przy pomocy">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "Y">
 <!ENTITY preferenceValueLabel "Etykieta oznaczenia Podstawowy">
 <!ENTITY preferenceValueAccesskey "o">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Zaznacz wszystko">
 
 <!ENTITY ABtypesGroupboxLabel "Książka adresowa">
 <!ENTITY typesCategoryGoogleLabel "Google">

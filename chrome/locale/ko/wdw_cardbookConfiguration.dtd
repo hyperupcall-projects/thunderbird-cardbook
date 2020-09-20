@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "일반">
 <!ENTITY CardBookTabLabel "탭">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "인터넷 통신">
 <!ENTITY customFieldsTabLabel "사용자 정의 필드">
 <!ENTITY listsTabLabel "목록">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "고급">
-<!ENTITY advancedTabLabel "고급 (vCard 4.0 전용)">
-<!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "지도에 표시">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "p">
 <!ENTITY preferenceValueLabel "환경 설정 값 필드의 레이블">
 <!ENTITY preferenceValueAccesskey "V">
+
+<!ENTITY editionGroupboxLabel "필드 선택기">
+<!ENTITY editionWarn "연락처 수정 시 CardBook은 기본적으로 선택된 필드만 표시합니다.">
+<!ENTITY selectAllFieldsLabel "모두 선택">
 
 <!ENTITY ABtypesGroupboxLabel "주소록">
 <!ENTITY typesCategoryGoogleLabel "Google">

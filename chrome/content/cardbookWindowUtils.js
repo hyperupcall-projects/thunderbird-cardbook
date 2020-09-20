@@ -462,7 +462,9 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 
 			let label = "";
 			let itemsList = myMenupopup.querySelectorAll("menuitem.cardbook-item[checked]");
-			if (itemsList.length > 1) {
+			if (aType == "fields") {
+				label = cardbookRepository.strBundle.GetStringFromName("editionGroupboxLabel");
+			} else if (itemsList.length > 1) {
 				if (aType == "category") {
 					label = cardbookRepository.strBundle.GetStringFromName("multipleCategories");
 				} else if (aType == "type") {
@@ -1257,12 +1259,13 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 		},
 
 		display40: function (aCardVersion, aReadOnly) {
+			function isElementInPref(element) {
+				return (wdw_cardEdition.editionFields.includes(element) || wdw_cardEdition.editionFields[0] == "allFields");
+			}
 			if (aCardVersion == "4.0") {
-				document.getElementById('birthplaceLabel').removeAttribute('hidden');
-				document.getElementById('birthplaceTextBox').removeAttribute('hidden');
-				document.getElementById('deathplaceLabel').removeAttribute('hidden');
-				document.getElementById('deathplaceTextBox').removeAttribute('hidden');
 				if (aReadOnly) {
+					document.getElementById('birthplaceRow').removeAttribute('hidden');
+					document.getElementById('deathplaceRow').removeAttribute('hidden');
 					if (document.getElementById('genderRow1')) {
 						document.getElementById('genderRow1').setAttribute('hidden', 'true');
 						if (document.getElementById('genderTextBox').value) {
@@ -1277,14 +1280,29 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					document.getElementById('birthplaceTextBox').setAttribute('readonly', 'true');
 					document.getElementById('deathplaceTextBox').setAttribute('readonly', 'true');
 				} else {
+					// edition
 					if (document.getElementById('genderRow1')) {
-						document.getElementById('genderRow1').removeAttribute('hidden');
+						if (isElementInPref('gender') || wdw_cardEdition.workingCard.gender) {
+							document.getElementById('genderRow1').removeAttribute('hidden');
+						} else {
+							document.getElementById('genderRow1').setAttribute('hidden', 'true');
+						}
 						document.getElementById('genderRow2').setAttribute('hidden', 'true');
 					} else if (document.getElementById('genderRow')) {
 						document.getElementById('genderTextBox').setAttribute('readonly', 'true');
 					}
-					document.getElementById('birthplaceTextBox').removeAttribute('readonly');
-					document.getElementById('deathplaceTextBox').removeAttribute('readonly');
+					if (isElementInPref('birthplace') || wdw_cardEdition.workingCard.birthplace) {
+						document.getElementById('birthplaceRow').removeAttribute('hidden');
+						document.getElementById('birthplaceTextBox').removeAttribute('readonly');
+					} else {
+						document.getElementById('birthplaceRow').setAttribute('hidden', 'true');
+					}
+					if (isElementInPref('deathplace') || wdw_cardEdition.workingCard.deathplace) {
+						document.getElementById('deathplaceRow').removeAttribute('hidden');
+						document.getElementById('deathplaceTextBox').removeAttribute('readonly');
+					} else {
+						document.getElementById('deathplaceRow').setAttribute('hidden', 'true');
+					}
 				}
 			} else {
 				if (document.getElementById('genderRow1')) {
@@ -1293,14 +1311,15 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				} else if (document.getElementById('genderRow')) {
 					document.getElementById('genderRow').setAttribute('hidden', 'true');
 				}
-				document.getElementById('birthplaceLabel').setAttribute('hidden', 'true');
-				document.getElementById('birthplaceTextBox').setAttribute('hidden', 'true');
-				document.getElementById('deathplaceLabel').setAttribute('hidden', 'true');
-				document.getElementById('deathplaceTextBox').setAttribute('hidden', 'true');
+				document.getElementById('birthplaceRow').setAttribute('hidden', 'true');
+				document.getElementById('deathplaceRow').setAttribute('hidden', 'true');
 			}
 		},
 
 		displayDates: function (aCardVersion, aReadOnly) {
+			function isElementInPref(element) {
+				return (wdw_cardEdition.editionFields.includes(element) || wdw_cardEdition.editionFields[0] == "allFields");
+			}
 			if (aCardVersion == "4.0") {
 				if (aReadOnly) {
 					if (document.getElementById('bdayRow1')) {
@@ -1331,32 +1350,30 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 						document.getElementById('deathdateTextBox').setAttribute('readonly', 'true');
 					}
 				} else {
+					// edition
 					if (document.getElementById('bdayRow1')) {
-						if (wdw_cardEdition.LightningOK) {
-							document.getElementById('bdayRow1').removeAttribute('hidden');
-							document.getElementById('bdayRow2').setAttribute('hidden', 'true');
-							document.getElementById('anniversaryRow1').removeAttribute('hidden');
-							document.getElementById('anniversaryRow2').setAttribute('hidden', 'true');
-							document.getElementById('deathdateRow1').removeAttribute('hidden');
-							document.getElementById('deathdateRow2').setAttribute('hidden', 'true');
-						} else {
-							document.getElementById('bdayRow1').setAttribute('hidden', 'true');
-							document.getElementById('bdayRow2').removeAttribute('hidden');
-							document.getElementById('anniversaryRow1').setAttribute('hidden', 'true');
-							document.getElementById('anniversaryRow2').removeAttribute('hidden');
-							document.getElementById('deathdateRow1').setAttribute('hidden', 'true');
-							document.getElementById('deathdateRow2').removeAttribute('hidden');
+						for (var field of cardbookRepository.dateFields) {
+							if (isElementInPref(field) || wdw_cardEdition.workingCard[field]) {
+								document.getElementById(field + 'Row1').removeAttribute('hidden');
+							} else {
+								document.getElementById(field + 'Row1').setAttribute('hidden', 'true');
+							}
+							document.getElementById(field + 'Row2').setAttribute('hidden', 'true');
 						}
 					} else if (document.getElementById('bdayRow')) {
-						document.getElementById('bdayTextBox').setAttribute('readonly', 'true');
-						document.getElementById('anniversaryTextBox').setAttribute('readonly', 'true');
-						document.getElementById('deathdateTextBox').setAttribute('readonly', 'true');
+						for (var field of cardbookRepository.dateFields) {
+							document.getElementById(field + 'TextBox').setAttribute('readonly', 'true');
+						}
 					}
 				}
 			} else {
 				if (document.getElementById('bdayRow1')) {
-					if (wdw_cardEdition.LightningOK && !aReadOnly) {
-						document.getElementById('bdayRow1').removeAttribute('hidden');
+					if (!aReadOnly) {
+						if (isElementInPref('bday') || wdw_cardEdition.workingCard.bday) {
+							document.getElementById('bdayRow1').removeAttribute('hidden');
+						} else {
+							document.getElementById('bdayRow1').setAttribute('hidden', 'true');
+						}
 						document.getElementById('bdayRow2').setAttribute('hidden', 'true');
 					} else {
 						document.getElementById('bdayRow1').setAttribute('hidden', 'true');

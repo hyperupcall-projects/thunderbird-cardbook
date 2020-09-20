@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Geral">
 <!ENTITY CardBookTabLabel "Separador">
+<!ENTITY editionTabLabel "Edição">
 <!ENTITY IMPPsTabLabel "Comunicar">
 <!ENTITY customFieldsTabLabel "Campos Personalizáveis">
 <!ENTITY listsTabLabel "Listas">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "Avançado">
-<!ENTITY advancedTabLabel "Avançado (só para vCard 4.0)">
-<!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "Localizar no Mapa com">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "p">
 <!ENTITY preferenceValueLabel "Etiqueta do campo de valor PREF">
 <!ENTITY preferenceValueAccesskey "Q">
+
+<!ENTITY editionGroupboxLabel "Seletor de Campos">
+<!ENTITY editionWarn "Ao editar um contacto, o CardBook mostrará por defeito apenas esses campos selecionados.">
+<!ENTITY selectAllFieldsLabel "Selecionar tudo">
 
 <!ENTITY ABtypesGroupboxLabel "Livro de Endereços">
 <!ENTITY typesCategoryGoogleLabel "Google">
@@ -266,9 +269,9 @@
 <!ENTITY searchForLabel "Pesquisar por:">
 <!ENTITY bdayLabel "Nascimento">
 <!ENTITY bdayAccesskey "N">
-<!ENTITY anniversaryLabel "Aniversário (só para vCard 4.0)">
+<!ENTITY anniversaryLabel "Aniversário (apenas para vCard 4.0)">
 <!ENTITY anniversaryAccesskey "A">
-<!ENTITY deathdateLabel "Dia de Falecimento (só para vCard 4.0)">
+<!ENTITY deathdateLabel "Data de Falecimento (apenas para vCard 4.0)">
 <!ENTITY deathdateAccesskey "D">
 <!ENTITY eventsLabel "Eventos">
 <!ENTITY eventsAccesskey "E">

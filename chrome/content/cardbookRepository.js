@@ -1429,7 +1429,7 @@ var cardbookRepository = {
 			ABExclRestrictions = {};
 			catInclRestrictions = {};
 			catExclRestrictions = {};
-			if (aIdentityKey == "") {
+			if (!aIdentityKey) {
 				ABInclRestrictions["length"] = 0;
 				return;
 			}
@@ -1458,7 +1458,7 @@ var cardbookRepository = {
 			}
 			ABInclRestrictions["length"] = cardbookUtils.sumElements(ABInclRestrictions);
 		};
-		
+
 		_loadRestrictions(aIdentityKey);
 		
 		if (aEmail) {

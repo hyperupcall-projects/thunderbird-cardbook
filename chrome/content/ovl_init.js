@@ -30,7 +30,6 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setBoolPref("mailPopularityTabView", false);
 			prefs.setBoolPref("technicalTabView", false);
 			prefs.setBoolPref("vcardTabView", false);
-			prefs.setBoolPref("advancedTabView", false);
 			
 			prefs.setCharPref("panesView", "modern");
 			prefs.setBoolPref("syncAfterChange", true);
@@ -46,7 +45,9 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setBoolPref("preferIMPPPref", true);
 			prefs.setBoolPref("warnEmptyEmails", true);
 			prefs.setBoolPref("useOnlyEmail", false);
-			
+
+			prefs.setCharPref("fieldsNameList", "allFields");
+
 			prefs.setBoolPref("usePreferenceValue", false);
 			prefs.setCharPref("preferenceValueLabel", "");
 			
@@ -103,7 +104,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
 			prefs.setCharPref("categoryColors", "");
-			prefs.setCharPref("addonVersion", "45.3");
+			prefs.setCharPref("addonVersion", "45.4");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			prefs.setBoolPref("localDataEncryption", false);

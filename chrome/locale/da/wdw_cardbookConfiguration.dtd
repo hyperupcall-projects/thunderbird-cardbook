@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Generelt">
 <!ENTITY CardBookTabLabel "CardBook-fane">
+<!ENTITY editionTabLabel "Redigering">
 <!ENTITY IMPPsTabLabel "Internetkommunikation">
 <!ENTITY customFieldsTabLabel "Brugerdefinerede felter">
 <!ENTITY listsTabLabel "Lister">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "Avanceret">
-<!ENTITY advancedTabLabel "Avanceret (kun for vCard 4.0)">
-<!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "Lokaliser med">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "f">
 <!ENTITY preferenceValueLabel "PREF-værdifeltets etiket">
 <!ENTITY preferenceValueAccesskey "P">
+
+<!ENTITY editionGroupboxLabel "Feltvælger">
+<!ENTITY editionWarn "Når en kontakt redigeres, viser CardBook som standard kun de valgte felter.">
+<!ENTITY selectAllFieldsLabel "Marker alt">
 
 <!ENTITY ABtypesGroupboxLabel "Adressebog">
 <!ENTITY typesCategoryGoogleLabel "Google">

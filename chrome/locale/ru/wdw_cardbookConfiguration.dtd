@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Основные">
 <!ENTITY CardBookTabLabel "Вкладка CardBook">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Интернет–вызовы">
 <!ENTITY customFieldsTabLabel "Пользовательсткие поля">
 <!ENTITY listsTabLabel "Списки">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "Дополнительно">
-<!ENTITY advancedTabLabel "Дополнительно (только для vCard 4.0)">
-<!ENTITY advancedTabAccesskey "Д">
 <!ENTITY localizeEditingGroupboxLabel "Использовать для показа местополжения">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "п">
 <!ENTITY preferenceValueLabel "Метка для значения поля ПРИОРитет">
 <!ENTITY preferenceValueAccesskey "з">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Выделить всё">
 
 <!ENTITY ABtypesGroupboxLabel "Адресная книга">
 <!ENTITY typesCategoryGoogleLabel "Google">

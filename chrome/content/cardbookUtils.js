@@ -1413,6 +1413,46 @@ if ("undefined" == typeof(cardbookUtils)) {
 			return {result: myResult, remainingNote: myRemainingNote, remainingOthers: myRemainingOthers};
 		},
 
+		getEditionFields: function() {
+			let tmpArray = [];
+			tmpArray.push([cardbookRepository.strBundle.GetStringFromName("ABLabel"), "addressbook"]);
+			tmpArray.push([cardbookRepository.strBundle.GetStringFromName("categoriesLabel"), "categories"]);
+			tmpArray.push([cardbookRepository.strBundle.GetStringFromName("fnLabel"), "fn"]);
+			tmpArray.push([cardbookRepository.strBundle.GetStringFromName("noteLabel"), "note"]);
+	
+			for (let field of cardbookRepository.allColumns.personal) {
+				if (cardbookRepository.newFields.includes(field)) {
+					tmpArray.push([cardbookRepository.strBundle.GetStringFromName(field + ".conf.label"), field]);
+				} else {
+					tmpArray.push([cardbookRepository.strBundle.GetStringFromName(field + "Label"), field]);
+				}
+			}
+			for (let field of cardbookRepository.multilineFields) {
+				tmpArray.push([cardbookRepository.strBundle.GetStringFromName(field + "GroupboxLabel"), field]);
+			}
+			for (let field of ["event"]) {
+				tmpArray.push([cardbookRepository.strBundle.GetStringFromName(field + "GroupboxLabel"), field]);
+			}
+			for (let field of cardbookRepository.allColumns.org) {
+				tmpArray.push([cardbookRepository.strBundle.GetStringFromName(field + "Label"), field]);
+			}
+			for (let type of ["pers", "org"]) {
+				for (let field of cardbookRepository.customFields[type]) {
+					tmpArray.push([field[1], field[0]]);
+				}
+			}
+			let orgStructure = cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
+			if (orgStructure) {
+				let myOrgStructure = cardbookUtils.unescapeArray(cardbookUtils.escapeString(orgStructure).split(";"));
+				for (let field of myOrgStructure) {
+					tmpArray.push([field, "org." + field]);
+				}
+			}
+			tmpArray.push([cardbookRepository.strBundle.GetStringFromName("mailPopularityGroupboxLabel"), "mailpop"]);
+			cardbookUtils.sortMultipleArrayByString(tmpArray,0,1);
+			return tmpArray;
+		},
+
 		getDataForUpdatingFile: function(aList, aMediaConversion) {
 			var dataForExport = "";
 			var k = 0;

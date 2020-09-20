@@ -3,3 +3,4 @@
 <!ENTITY descriptionTextbox "説明">
 <!ENTITY categoriesTextboxLabel "新しいカテゴリーを追加">
 <!ENTITY typesTextboxLabel "新しいタイプを追加">
+<!ENTITY fieldsButtonLabel "既定のブラウザーに設定する">

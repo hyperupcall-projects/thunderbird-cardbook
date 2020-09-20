@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Filă CardBook">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Comunicații">
 <!ENTITY customFieldsTabLabel "Câmpuri personalizate">
 <!ENTITY listsTabLabel "Liste">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "v">
 <!ENTITY advancedTab1Label "Avansat">
-<!ENTITY advancedTabLabel "Avansat (numai pentru vCard 4.0)">
-<!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "Afișează pe harta cu">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "p">
 <!ENTITY preferenceValueLabel "Eticheta câmpului valoare de preferință">
 <!ENTITY preferenceValueAccesskey "v">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Selectează tot">
 
 <!ENTITY ABtypesGroupboxLabel "Agendă">
 <!ENTITY typesCategoryGoogleLabel "Google">

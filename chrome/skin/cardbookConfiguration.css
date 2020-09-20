@@ -42,6 +42,9 @@ radio[pane=cardbook-generalPane] > .radio-check {
 radio[pane=cardbook-CardBookPane] > .radio-check {
 	list-style-image: url("chrome://cardbook-icons/skin/display.svg");
 }
+radio[pane=cardbook-EditionPane] > .radio-check {
+	list-style-image: url("chrome://cardbook-icons/skin/edit.svg");
+}
 radio[pane=cardbook-advancedPane] > .radio-check {
 	list-style-image: url("chrome://cardbook-icons/skin/advanced.svg");
 }

@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Γενικα">
 <!ENTITY CardBookTabLabel "Καρτέλας">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Επικοινωνω">
 <!ENTITY customFieldsTabLabel "Προσαρμοσμένα πεδία">
 <!ENTITY listsTabLabel "Λίστες">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "εικονική κάρτα (vCard)">
 <!ENTITY vCardTabAccesskey "κ">
 <!ENTITY advancedTab1Label "Προχωρημένος">
-<!ENTITY advancedTabLabel "Προχωρημένος (vCard 4.0)">
-<!ENTITY advancedTabAccesskey "Π">
 <!ENTITY localizeEditingGroupboxLabel "Εμφάνιση στο χάρτη με">
 <!ENTITY localizeEngineOpenStreetMapLabel "Ανοιξε Δρόμος Χάρτης">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "Α">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "Χ">
 <!ENTITY preferenceValueLabel "Επισήμανση του πεδίου τιμών προτίμησης">
 <!ENTITY preferenceValueAccesskey "Ε">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Επιλογή όλων">
 
 <!ENTITY ABtypesGroupboxLabel "βιβλίο διευθύνσεων">
 <!ENTITY typesCategoryGoogleLabel "Γκούγκλαρε">

@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Algemeen">
 <!ENTITY CardBookTabLabel "CardBook tabblad">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Instant Messenger adressen">
 <!ENTITY customFieldsTabLabel "Eigen rubrieken">
 <!ENTITY listsTabLabel "Lijsten">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "Geavanceerd">
-<!ENTITY advancedTabLabel "Geavanceerd (uitsluitend voor vCard 4.0)">
-<!ENTITY advancedTabAccesskey "G">
 <!ENTITY localizeEditingGroupboxLabel "Locatie bepalen">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "k">
 <!ENTITY preferenceValueLabel "Naam van de rubriek „Voorkeur”">
 <!ENTITY preferenceValueAccesskey "R">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Alles selecteren">
 
 <!ENTITY ABtypesGroupboxLabel "Adresboek">
 <!ENTITY typesCategoryGoogleLabel "Google">

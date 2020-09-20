@@ -2,10 +2,10 @@
 <!ENTITY wizard.label "Přidání nového adresáře">
 
 <!ENTITY welcomePage.wizard.description "Vítejte">
-<!ENTITY welcomePage.description "Vypadá to, že používáte CardBook poprvé, takže se pokusíme najít kontakty. Nejprve se pokusíme do CardBooku importovat standardní adresář Thunderbirdu, pak se pokusíme nalézt možé vzdálené adresáře.">
+<!ENTITY welcomePage.description "Zdá se, že jste spustili CardBook poprvé. CardBook se pokusí načíst kontakty ze standardních adresářů Thunderbirdu a vzdálených adresářů.">
 
 <!ENTITY initialPage.wizard.description "Umístění nového adresáře.">
-<!ENTITY initialPage.description "Je váš adresář místní nebo vzdálený ? :">
+<!ENTITY initialPage.description "Umístění adresáře:">
 <!ENTITY initialPage.computer.label "Místní">
 <!ENTITY initialPage.network.label "Vzdálený">
 <!ENTITY initialPage.standard.label "Importovat standardní adresáře Thunderbirdu">
@@ -13,7 +13,7 @@
 <!ENTITY initialPage.find.label "Hledat vzdálené adresáře">
 
 <!ENTITY localPage.wizard.description "Typ a umístění nového místního adresáře.">
-<!ENTITY localPage.type.description "Jaký je typ vašeho místního adresáře ? :">
+<!ENTITY localPage.type.description "Typ místního adresáře:">
 <!ENTITY localPage.type.label "Typ">
 <!ENTITY localPage.createDB.label "Vytvořit nový adresář">
 <!ENTITY localPage.createDirectory.label "Vytvořit nový adresář (složka)">

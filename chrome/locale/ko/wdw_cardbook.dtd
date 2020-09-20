@@ -70,7 +70,6 @@
 
 <!ENTITY categoriesGroupboxLabel "카테고리">
 <!ENTITY noteTabLabel "메모">
-<!ENTITY advancedTabLabel "고급">
 
 <!ENTITY miscGroupboxLabel "기타">
 <!ENTITY othersGroupboxLabel "기타">
@@ -131,7 +130,7 @@
 <!ENTITY exportCardToDirLabel "디렉토리로 내보내기">
 <!ENTITY importCardFromFileLabel "파일에서 연락처 가져 오기">
 <!ENTITY importCardFromDirLabel "디렉토리에서 연락처 가져 오기">
-<!ENTITY findDuplicatesFromAccountsOrCatsLabel "현재 주소록에서 연락처 중복 찾기">
+<!ENTITY findDuplicatesFromAccountsOrCatsLabel "현재 주소록에서 중복된 연락처 찾기">
 <!ENTITY generateFnFromAccountsOrCatsLabel "표시 이름 생성">
 <!ENTITY mergeCardsFromCardsLabel "연락처 병합">
 <!ENTITY duplicateCardFromCardsLabel "연락처 복제">

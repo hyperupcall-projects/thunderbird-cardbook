@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Tổng quát">
 <!ENTITY CardBookTabLabel "Thẻ">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Giao tiếp">
 <!ENTITY customFieldsTabLabel "Tùy biến">
 <!ENTITY listsTabLabel "Danh sách">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "Thẻ Ảo">
 <!ENTITY vCardTabAccesskey "o">
 <!ENTITY advancedTab1Label "Nâng cao">
-<!ENTITY advancedTabLabel "Nâng cao (chỉ dành cho Thẻ Ảo 4.0)">
-<!ENTITY advancedTabAccesskey "N">
 <!ENTITY localizeEditingGroupboxLabel "Hiển thị trên bản đồ với">
 <!ENTITY localizeEngineOpenStreetMapLabel "MởĐườngĐồ">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "M">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "S">
 <!ENTITY preferenceValueLabel "Nhãn của trường giá trị ưu tiên">
 <!ENTITY preferenceValueAccesskey "g">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Chọn tất cả">
 
 <!ENTITY ABtypesGroupboxLabel "Sổ Địa Chỉ">
 <!ENTITY typesCategoryGoogleLabel "Google">

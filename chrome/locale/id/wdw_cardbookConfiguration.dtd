@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Utama">
 <!ENTITY CardBookTabLabel "Tab Kontak">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Komunikasi Internet">
 <!ENTITY customFieldsTabLabel "Bidang Khusus">
 <!ENTITY listsTabLabel "Daftar">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vKartu">
 <!ENTITY vCardTabAccesskey "v">
 <!ENTITY advancedTab1Label "Canggih">
-<!ENTITY advancedTabLabel "Canggih (hanya untuk vKartu 4.0)">
-<!ENTITY advancedTabAccesskey "C">
 <!ENTITY localizeEditingGroupboxLabel "Cari dengan">
 <!ENTITY localizeEngineOpenStreetMapLabel "Buka Jalan Peta">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "J">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "p">
 <!ENTITY preferenceValueLabel "Beri label pada bidang nilai PREFERENSI">
 <!ENTITY preferenceValueAccesskey "n">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Pilih Semua">
 
 <!ENTITY ABtypesGroupboxLabel "Buku Alamat">
 <!ENTITY typesCategoryGoogleLabel "Google">

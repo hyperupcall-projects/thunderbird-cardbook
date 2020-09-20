@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "一般">
 <!ENTITY CardBookTabLabel "タブ">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "通話">
 <!ENTITY customFieldsTabLabel "追加情報">
 <!ENTITY listsTabLabel "リスト">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "詳細">
-<!ENTITY advancedTabLabel "詳細（vCard4.0のみ）">
-<!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "マップで表示する">
 <!ENTITY localizeEngineOpenStreetMapLabel "オープンストリートマップ">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "P">
 <!ENTITY preferenceValueLabel "PREFの設定値用フィールドのラベル">
 <!ENTITY preferenceValueAccesskey "V">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "すべて選択">
 
 <!ENTITY ABtypesGroupboxLabel "アドレス帳">
 <!ENTITY typesCategoryGoogleLabel "Google">

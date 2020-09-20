@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Bendrasis">
 <!ENTITY CardBookTabLabel "Kontaktų kortelė">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Interneto pokalbiai">
 <!ENTITY customFieldsTabLabel "Pasirinktiniai laukai">
 <!ENTITY listsTabLabel "Sąrašai">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "v">
 <!ENTITY advancedTab1Label "Išplėstinė">
-<!ENTITY advancedTabLabel "Išplėstinė (tik „vCard 4.0“)">
-<!ENTITY advancedTabAccesskey "š">
 <!ENTITY localizeEditingGroupboxLabel "Rasti naudojant">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "A">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "r">
 <!ENTITY preferenceValueLabel "„PREF“ vertės lauko etiketė">
 <!ENTITY preferenceValueAccesskey "e">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Pažymėti viską">
 
 <!ENTITY ABtypesGroupboxLabel "Adresų knyga">
 <!ENTITY typesCategoryGoogleLabel "Google">

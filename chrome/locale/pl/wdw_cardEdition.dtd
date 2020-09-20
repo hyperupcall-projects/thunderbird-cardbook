@@ -3,3 +3,4 @@
 <!ENTITY descriptionTextbox "Opis">
 <!ENTITY categoriesTextboxLabel "Dodaj nową kategorię">
 <!ENTITY typesTextboxLabel "Dodaj nowy typ">
+<!ENTITY fieldsButtonLabel "Ustaw jako domyślną">

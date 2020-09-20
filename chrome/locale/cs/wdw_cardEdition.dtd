@@ -3,3 +3,4 @@
 <!ENTITY descriptionTextbox "Popis">
 <!ENTITY categoriesTextboxLabel "Přidat novou kategorii">
 <!ENTITY typesTextboxLabel "Přidat nový typ">
+<!ENTITY fieldsButtonLabel "Nastavit jako výchozí">

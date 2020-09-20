@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Allmänt">
 <!ENTITY CardBookTabLabel "Kontakter">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Internet Chatt">
 <!ENTITY customFieldsTabLabel "Anpassade fält">
 <!ENTITY listsTabLabel "Grupper">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "Avancerad">
-<!ENTITY advancedTabLabel "Avancerad (endast för vCard 4.0)">
-<!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "Hitta med">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "v">
 <!ENTITY preferenceValueLabel "Namn på värdet för preferensvärdesfält">
 <!ENTITY preferenceValueAccesskey "N">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Markera allt">
 
 <!ENTITY ABtypesGroupboxLabel "Adressbok">
 <!ENTITY typesCategoryGoogleLabel "Google">

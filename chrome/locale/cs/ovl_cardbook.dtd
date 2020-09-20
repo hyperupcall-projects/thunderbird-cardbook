@@ -10,9 +10,9 @@
 <!ENTITY cardbookTabButtonTooltip "Jít na záložku CardBooku">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
-<!ENTITY cardbookQFBButtonTooltip "Zobrazí pouze zprávy od lidí v kontaktech">
+<!ENTITY cardbookQFBButtonTooltip "Zobrazí pouze zprávy od lidí v adresáři">
 
-<!ENTITY newCardBookCardMenuLabel "Kontak CardBooku…">
+<!ENTITY newCardBookCardMenuLabel "Kontakt CardBooku…">
 <!ENTITY newCardBookCardMenuAccesskey "C">
 <!ENTITY newCardBookCardMenuKey "N">
 <!ENTITY newCardBookSearchMenuLabel "Prohledat CardBook…">
@@ -21,11 +21,11 @@
 <!ENTITY addToCardBookMenuAccesskey "P">
 <!ENTITY editInCardBookMenuLabel "Upravit v CardBooku">
 <!ENTITY editInCardBookMenuAccesskey "U">
-<!ENTITY deleteInCardBookMenuLabel "Smazat kontakt v CardBooku">
+<!ENTITY deleteInCardBookMenuLabel "Smazat kontakt z CardBooku">
 <!ENTITY deleteInCardBookMenuAccesskey "S">
-<!ENTITY IMPPMenuLabel "Připojit">
+<!ENTITY IMPPMenuLabel "Připojit k">
 <!ENTITY IMPPMenuAccesskey "P">
-<!ENTITY findAllEmailsFromContactMessengerLabel "Najít e-maily kontaktu">
+<!ENTITY findAllEmailsFromContactMessengerLabel "Najít e-maily vztahující se k tomuto kontaktu">
 <!ENTITY findAllEmailsFromContactMessengerAccesskey "k">
 <!ENTITY findEmailsFromEmailMessengerLabel "Najít e-maily vztahující se k této e-mailové adrese">
 <!ENTITY findEmailsFromEmailMessengerAccesskey "a">

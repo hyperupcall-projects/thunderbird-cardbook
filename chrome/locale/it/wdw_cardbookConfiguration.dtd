@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Generale">
 <!ENTITY CardBookTabLabel "CardBook scheda">
+<!ENTITY editionTabLabel "Edizione">
 <!ENTITY IMPPsTabLabel "Indirizzi di messaggistica istantanea">
 <!ENTITY customFieldsTabLabel "Campi personalizzati">
 <!ENTITY listsTabLabel "Liste">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "V">
 <!ENTITY advancedTab1Label "Avanzate">
-<!ENTITY advancedTabLabel "Avanzate (solo per vCard 4.0)">
-<!ENTITY advancedTabAccesskey "A">
 <!ENTITY localizeEditingGroupboxLabel "Localizza">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "p">
 <!ENTITY preferenceValueLabel "Etichetta del valore campo PREF">
 <!ENTITY preferenceValueAccesskey "V">
+
+<!ENTITY editionGroupboxLabel "Selettore di campi">
+<!ENTITY editionWarn "Quando si modifica un contatto, CardBook visualizzerà per impostazione predefinita solo i campi selezionati.">
+<!ENTITY selectAllFieldsLabel "Seleziona tutto">
 
 <!ENTITY ABtypesGroupboxLabel "Rubrica">
 <!ENTITY typesCategoryGoogleLabel "Google">

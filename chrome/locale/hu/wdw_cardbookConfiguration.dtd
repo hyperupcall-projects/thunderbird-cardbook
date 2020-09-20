@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Általános">
 <!ENTITY CardBookTabLabel "Névjegyzék lap">
+<!ENTITY editionTabLabel "Kiadás">
 <!ENTITY IMPPsTabLabel "Internetes kommunikáció">
 <!ENTITY customFieldsTabLabel "Egyéni mezők">
 <!ENTITY listsTabLabel "Listák">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "v">
 <!ENTITY advancedTab1Label "Speciális">
-<!ENTITY advancedTabLabel "Speciális (csak vCard 4.0)">
-<!ENTITY advancedTabAccesskey "S">
 <!ENTITY localizeEditingGroupboxLabel "Térkép">
 <!ENTITY localizeEngineOpenStreetMapLabel "Nyitott utcai térkép">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "o">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "p">
 <!ENTITY preferenceValueLabel "Preferenciális mező érték címke">
 <!ENTITY preferenceValueAccesskey "é">
+
+<!ENTITY editionGroupboxLabel "Mezőválasztó">
+<!ENTITY editionWarn "Névjegyek szerkesztésekor a Névjegyzék alapértelmezés szerint csak a kiválasztott mezőket jeleníti meg.">
+<!ENTITY selectAllFieldsLabel "Minden kijelölése">
 
 <!ENTITY ABtypesGroupboxLabel "Névjegytár">
 <!ENTITY typesCategoryGoogleLabel "Google">

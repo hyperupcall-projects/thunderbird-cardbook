@@ -87,8 +87,3 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 	};
 
 })();
-
-window.addEventListener("load", function(e) {
-    setTimeout(toggleAddressPicker, 0, false);
-    setTimeout(toggleAddressPicker, 0, false);
-}, false);

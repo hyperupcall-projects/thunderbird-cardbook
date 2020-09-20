@@ -3,3 +3,4 @@
 <!ENTITY descriptionTextbox "Descrição">
 <!ENTITY categoriesTextboxLabel "Adicionar nova categoria">
 <!ENTITY typesTextboxLabel "Adicionar novo tipo">
+<!ENTITY fieldsButtonLabel "Definir como Padrão">

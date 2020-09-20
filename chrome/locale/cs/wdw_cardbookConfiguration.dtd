@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Obecné">
 <!ENTITY CardBookTabLabel "Záložka CardBooku">
+<!ENTITY editionTabLabel "Úpravy">
 <!ENTITY IMPPsTabLabel "Adresy IM">
 <!ENTITY customFieldsTabLabel "Vlastní pole">
 <!ENTITY listsTabLabel "Seznamy">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "vCard">
 <!ENTITY vCardTabAccesskey "C">
 <!ENTITY advancedTab1Label "Rozšířené">
-<!ENTITY advancedTabLabel "Rozšířené (pouze pro vCard 4.0)">
-<!ENTITY advancedTabAccesskey "R">
 <!ENTITY localizeEditingGroupboxLabel "Vyhledat">
 <!ENTITY localizeEngineOpenStreetMapLabel "OpenStreetMap">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "O">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "h">
 <!ENTITY preferenceValueLabel "Popisek hodnotového pole PREF">
 <!ENTITY preferenceValueAccesskey "k">
+
+<!ENTITY editionGroupboxLabel "Výběr polí">
+<!ENTITY editionWarn "Při úpravě kontaktu bude CardBook ve výchozím stavu zobrazovat jen tato vybraná pole.">
+<!ENTITY selectAllFieldsLabel "Vybrat vše">
 
 <!ENTITY ABtypesGroupboxLabel "Adresář">
 <!ENTITY typesCategoryGoogleLabel "Google">
@@ -231,8 +234,8 @@
 <!ENTITY requestsTimeoutAccesskey "L">
 <!ENTITY multigetLabel "Velikost skupiny při GET požadavcích:">
 <!ENTITY multigetAccesskey "V">
-<!ENTITY discoveryGroupboxLabel "Zjišování adresáøù">
-<!ENTITY discoveryWarn "Pøi každé synchronizaci bude na níže uvedených URL provedeno hledání nových nebo odstranìných adresáøù.">
+<!ENTITY discoveryGroupboxLabel "Zjišťování adresářù">
+<!ENTITY discoveryWarn "Při každé synchronizaci bude na níže uvedených URL provedeno hledání nových nebo odstraněných adresářù.">
 <!ENTITY discoveryAccountsGroupboxLabel "Účty">
 <!ENTITY advancedSyncGroupboxLabel "Pokročilé vlastnosti">
 <!ENTITY decodeReportLabel "Dekódovat URL pro REPORT požadavky">
@@ -299,10 +302,10 @@
 <!ENTITY resetCalendarEntryTitleButtonAccesskey "h">
 <!ENTITY calendarEntryTimeLabel "Čas události v kalendáři (hh:mm):">
 <!ENTITY calendarEntryTimeAccesskey "s">
-<!ENTITY calendarEntryWholeDayLabel "Událost v kalendáři na  celý den">
+<!ENTITY calendarEntryWholeDayLabel "Událost v kalendáři na celý den">
 <!ENTITY calendarEntryWholeDayAccesskey "e">
 <!ENTITY calendarEntryAlarmLabel "Alarm(y) n hodin pro událostí v kalendáři (Příklad: 4,+1):">
-<!ENTITY calendarEntryAlarmTooltip "Zadejte, kolik dnů před událostí vám má upozornění Lightningu události připomenout. Bez data. Pokud je pole prázdné, nebude žádné upozornění. Pokud chcete vícero alarmů, zadejte je oddělené čárkami.">
+<!ENTITY calendarEntryAlarmTooltip "Zadejte, kolik hodin předem vám má Lightning připomenout výročí. Pokud je pole prázdné, nebudete upozorněni. Pokud chcete vícero připomenutí, zadejte je oddělené čárkami.">
 <!ENTITY calendarEntryAlarmAccesskey "p">
 <!ENTITY calendarEntryCategoriesLabel "Kategorie pro událost v kalendáři:">
 <!ENTITY calendarEntryCategoriesTooltip "Jedna nebo více kategorií oddělených čárkou. Pokud je pole prázdné, žádné kategorie nebudou nastaveny.">

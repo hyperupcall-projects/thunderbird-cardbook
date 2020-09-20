@@ -1,5 +1,6 @@
 <!ENTITY generalTabLabel "Загальні">
 <!ENTITY CardBookTabLabel "Вкладка">
+<!ENTITY editionTabLabel "??Edition??">
 <!ENTITY IMPPsTabLabel "Спілкуватися">
 <!ENTITY customFieldsTabLabel "Користувацькі поля">
 <!ENTITY listsTabLabel "Списки">
@@ -79,8 +80,6 @@
 <!ENTITY vCardTabLabel "Особиста картка «vCard»">
 <!ENTITY vCardTabAccesskey "к">
 <!ENTITY advancedTab1Label "Додатково">
-<!ENTITY advancedTabLabel "Додатково (тільки для vCard 4.0)">
-<!ENTITY advancedTabAccesskey "Д">
 <!ENTITY localizeEditingGroupboxLabel "Показати на карті з">
 <!ENTITY localizeEngineOpenStreetMapLabel "Карти Відкритий Вулиця">
 <!ENTITY localizeEngineOpenStreetMapAccesskey "В">
@@ -120,6 +119,10 @@
 <!ENTITY usePreferenceValueAccesskey "п">
 <!ENTITY preferenceValueLabel "Мітка поля PREF">
 <!ENTITY preferenceValueAccesskey "М">
+
+<!ENTITY editionGroupboxLabel "??Fields selector??">
+<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY selectAllFieldsLabel "Вибрати все">
 
 <!ENTITY ABtypesGroupboxLabel "Адресна книга">
 <!ENTITY typesCategoryGoogleLabel "Гугл">
