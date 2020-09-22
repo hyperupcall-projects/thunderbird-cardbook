@@ -5,7 +5,7 @@
 <!ENTITY welcomePage.description "Это первый запуск CardBook. Будет выполнена попытка получить данные о контактах из стандарных адресных книг Thunderbird, а также адресных книг, расположенных на серверах в Интернете.">
 
 <!ENTITY initialPage.wizard.description "Расположение новой адресной книги.">
-<!ENTITY initialPage.description "Ваша адресная книга локальная или удалённая? :">
+<!ENTITY initialPage.description "Адресная книга расположена локально или на сервере в сети?">
 <!ENTITY initialPage.computer.label "Локальная">
 <!ENTITY initialPage.network.label "В сети">
 <!ENTITY initialPage.standard.label "Импортировать стандартные адресные книги из Thunderbird">

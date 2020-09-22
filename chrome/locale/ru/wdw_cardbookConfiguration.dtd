@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "Основные">
 <!ENTITY CardBookTabLabel "Вкладка CardBook">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "Редактирование">
 <!ENTITY IMPPsTabLabel "Интернет–вызовы">
 <!ENTITY customFieldsTabLabel "Пользовательсткие поля">
 <!ENTITY listsTabLabel "Списки">
@@ -120,8 +120,8 @@
 <!ENTITY preferenceValueLabel "Метка для значения поля ПРИОРитет">
 <!ENTITY preferenceValueAccesskey "з">
 
-<!ENTITY editionGroupboxLabel "??Fields selector??">
-<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY editionGroupboxLabel "Выбор полей">
+<!ENTITY editionWarn "При редактировании контакта по умолчанию будут использованы только указные поля.">
 <!ENTITY selectAllFieldsLabel "Выделить всё">
 
 <!ENTITY ABtypesGroupboxLabel "Адресная книга">
@@ -246,7 +246,7 @@
 <!ENTITY preferEmailPrefAccesskey "П">
 <!ENTITY preferEmailPrefWarn "Если адреса, отмеченные как ПРИОРитетные, отсутствуют, отправлять сообщения на все адреса эл.почты контакта.">
 <!ENTITY warnEmptyEmailsLabel "Предупреждать при попытке отправить письма контактам, у которых нет адреса эл. почты">
-<!ENTITY warnEmptyEmailsAccesskey "W">
+<!ENTITY warnEmptyEmailsAccesskey "н">
 <!ENTITY useOnlyEmailLabel "Не использовать отображаемое имя, а только адрес эл. почты">
 <!ENTITY useOnlyEmailAccesskey "е">
 <!ENTITY attachVCardWarn "Добавлять визитку vCard к отправляемым писмам. Выберите карточку для каждого из аккаунтов. Если эта настройка включена, CardBook будет вкладывать указанную визитку vCard к каждому исходящему email аккаунта.">
@@ -274,7 +274,7 @@
 <!ENTITY deathdateLabel "Дата смерти (только для vCard 4.0)">
 <!ENTITY deathdateAccesskey "а">
 <!ENTITY eventsLabel "События">
-<!ENTITY eventsAccesskey "C">
+<!ENTITY eventsAccesskey "о">
 <!ENTITY calendarsGroupboxLabel "Календари">
 <!ENTITY selectAllCalendarsLabel "Выделить всё">
 

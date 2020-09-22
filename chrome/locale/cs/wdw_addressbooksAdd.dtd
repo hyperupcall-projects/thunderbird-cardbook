@@ -42,7 +42,7 @@
 <!ENTITY remotePage.validatebutton.label "Ověřit">
 
 <!ENTITY locationSearchPage.wizard.description "Definice pokročilého vyhledávání.">
-<!ENTITY locationSearchPage.label "Pokročilé vyhledávání">
+<!ENTITY locationSearchPage.label "Uložené vyhledávání">
 
 <!ENTITY googleOauthPage.wizard.description "Autentizace Google">
 

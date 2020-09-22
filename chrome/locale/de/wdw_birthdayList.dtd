@@ -6,5 +6,5 @@
 <!ENTITY emailColumnLabel "Email">
 <!ENTITY sendEmailLabel "Neue Nachricht verfassen">
 <!ENTITY sendEmailAccesskey "m">
-<!ENTITY syncLightningMenuItemLabel "Synchronisieren mit Lightning">
+<!ENTITY syncLightningMenuItemLabel "Mit Lightning synchronisieren">
 <!ENTITY syncLightningMenuAccesskey "L">

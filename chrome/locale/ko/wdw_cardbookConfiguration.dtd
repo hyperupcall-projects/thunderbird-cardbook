@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "일반">
 <!ENTITY CardBookTabLabel "탭">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "편집">
 <!ENTITY IMPPsTabLabel "인터넷 통신">
 <!ENTITY customFieldsTabLabel "사용자 정의 필드">
 <!ENTITY listsTabLabel "목록">
@@ -23,7 +23,7 @@
 <!ENTITY autocompleteWithColorAccesskey "c">
 <!ENTITY autocompleteRestrictSearchLabel "검색 필드 제한">
 <!ENTITY autocompleteRestrictSearchAccesskey "R">
-<!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "수정">
+<!ENTITY chooseAutocompleteRestrictSearchFieldsButtonLabel "편집">
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "E">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "초기화">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "D">
@@ -45,7 +45,7 @@
 <!ENTITY accountsRestrictionsIncludeNameLabel "유형">
 <!ENTITY addRestrictionLabel "추가">
 <!ENTITY addRestrictionAccesskey "A">
-<!ENTITY renameRestrictionLabel "수정">
+<!ENTITY renameRestrictionLabel "편집">
 <!ENTITY renameRestrictionAccesskey "E">
 <!ENTITY deleteRestrictionLabel "삭제">
 <!ENTITY deleteRestrictionAccesskey "D">
@@ -57,7 +57,7 @@
 <!ENTITY emailsCollectionCatNameLabel "카테고리">
 <!ENTITY addEmailsCollectionLabel "추가">
 <!ENTITY addEmailsCollectionAccesskey "A">
-<!ENTITY renameEmailsCollectionLabel "수정">
+<!ENTITY renameEmailsCollectionLabel "편집">
 <!ENTITY renameEmailsCollectionAccesskey "E">
 <!ENTITY deleteEmailsCollectionLabel "삭제">
 <!ENTITY deleteEmailsCollectionAccesskey "D">
@@ -121,7 +121,7 @@
 <!ENTITY preferenceValueAccesskey "V">
 
 <!ENTITY editionGroupboxLabel "필드 선택기">
-<!ENTITY editionWarn "연락처 수정 시 CardBook은 기본적으로 선택된 필드만 표시합니다.">
+<!ENTITY editionWarn "연락처 편집 시 CardBook은 기본적으로 선택된 필드만 표시합니다.">
 <!ENTITY selectAllFieldsLabel "모두 선택">
 
 <!ENTITY ABtypesGroupboxLabel "주소록">
@@ -147,7 +147,7 @@
 <!ENTITY typesLabelLabel "태그">
 <!ENTITY addTypeLabel "추가">
 <!ENTITY addTypeAccesskey "A">
-<!ENTITY renameTypeLabel "수정">
+<!ENTITY renameTypeLabel "편집">
 <!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "삭제">
 <!ENTITY deleteTypeAccesskey "D">
@@ -164,7 +164,7 @@
 <!ENTITY IMPPProtocolLabel "프로토콜">
 <!ENTITY addIMPPLabel "추가">
 <!ENTITY addIMPPAccesskey "A">
-<!ENTITY renameIMPPLabel "수정">
+<!ENTITY renameIMPPLabel "편집">
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "삭제">
 <!ENTITY deleteIMPPAccesskey "D">
@@ -194,7 +194,7 @@
 <!ENTITY customFieldsOrgTitleAccesskey "r">
 <!ENTITY addCustomFieldsLabel "추가">
 <!ENTITY addCustomFieldsAccesskey "A">
-<!ENTITY renameCustomFieldsLabel "수정">
+<!ENTITY renameCustomFieldsLabel "편집">
 <!ENTITY renameCustomFieldsAccesskey "E">
 <!ENTITY deleteCustomFieldsLabel "삭제">
 <!ENTITY deleteCustomFieldsAccesskey "D">
@@ -258,7 +258,7 @@
 <!ENTITY accountsVCardsFnLabel "연락처">
 <!ENTITY addVCardLabel "추가">
 <!ENTITY addVCardAccesskey "A">
-<!ENTITY renameVCardLabel "수정">
+<!ENTITY renameVCardLabel "편집">
 <!ENTITY renameVCardAccesskey "E">
 <!ENTITY deleteVCardLabel "삭제">
 <!ENTITY deleteVCardAccesskey "D">

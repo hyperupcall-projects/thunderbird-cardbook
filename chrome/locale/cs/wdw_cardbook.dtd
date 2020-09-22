@@ -40,7 +40,7 @@
 <!ENTITY cardbookToolbarConfigurationButtonTooltip "Nastavení CardBooku">
 <!ENTITY cardbookToolbarAddContactButtonLabel "Nový kontakt">
 <!ENTITY cardbookToolbarAddContactButtonTooltip "Vytvoří nový kontakt">
-<!ENTITY cardbookToolbarAddListButtonLabel "Nová skupina">
+<!ENTITY cardbookToolbarAddListButtonLabel "Nový seznam">
 <!ENTITY cardbookToolbarAddListButtonTooltip "Vytvoří novou skupinu">
 <!ENTITY cardbookToolbarEditButtonLabel "Upravit">
 <!ENTITY cardbookToolbarEditButtonTooltip "Dovoluje úpravu kontaktu">

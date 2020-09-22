@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Pestaña">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "Edición">
 <!ENTITY IMPPsTabLabel "Comunicaciones">
 <!ENTITY customFieldsTabLabel "Campos personalizados">
 <!ENTITY listsTabLabel "Listas">
@@ -120,8 +120,8 @@
 <!ENTITY preferenceValueLabel "Etiqueta del valor del campo PREF">
 <!ENTITY preferenceValueAccesskey "L">
 
-<!ENTITY editionGroupboxLabel "??Fields selector??">
-<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY editionGroupboxLabel "Selector de campos">
+<!ENTITY editionWarn "Al editar un contacto, CardBook solo mostrará estos campos seleccionados.">
 <!ENTITY selectAllFieldsLabel "Seleccionar todo">
 
 <!ENTITY ABtypesGroupboxLabel "Directorio">

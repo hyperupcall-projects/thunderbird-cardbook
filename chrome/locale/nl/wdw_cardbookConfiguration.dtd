@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "Algemeen">
 <!ENTITY CardBookTabLabel "CardBook tabblad">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "Versie">
 <!ENTITY IMPPsTabLabel "Instant Messenger adressen">
 <!ENTITY customFieldsTabLabel "Eigen rubrieken">
 <!ENTITY listsTabLabel "Lijsten">
@@ -120,8 +120,8 @@
 <!ENTITY preferenceValueLabel "Naam van de rubriek „Voorkeur”">
 <!ENTITY preferenceValueAccesskey "R">
 
-<!ENTITY editionGroupboxLabel "??Fields selector??">
-<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY editionGroupboxLabel "Rubrieken selecteren">
+<!ENTITY editionWarn "Bij het wijzigen van de gegevens van een contactpersoon, worden standaard alleen de geselecteerde rubrieken getoond.">
 <!ENTITY selectAllFieldsLabel "Alles selecteren">
 
 <!ENTITY ABtypesGroupboxLabel "Adresboek">

@@ -1,13 +1,13 @@
 <!ENTITY cardbookMenuItemLabel "CardBook">
 <!ENTITY cardbookMenuItemAccesskey "b">
 <!ENTITY cardbookMenuItemKey "b">
-<!ENTITY cardbookMenuItemTooltip "Zum Tab von CardBook">
+<!ENTITY cardbookMenuItemTooltip "Zum Tab von CardBook wechseln">
 
 <!ENTITY cardbookToolbarButtonLabel "CardBook">
-<!ENTITY cardbookToolbarButtonTooltip "Zum Tab von CardBook">
+<!ENTITY cardbookToolbarButtonTooltip "Zum Tab von CardBook wechseln">
 
 <!ENTITY cardbookTabButtonLabel "CardBook">
-<!ENTITY cardbookTabButtonTooltip "Zum Tab von CardBook">
+<!ENTITY cardbookTabButtonTooltip "Zum Tab von CardBook wechseln">
 
 <!ENTITY cardbookQFBButtonLabel "CardBook">
 <!ENTITY cardbookQFBButtonTooltip "Nur Nachrichten von Absendern aus dem Adressbuch auflisten">
@@ -21,7 +21,7 @@
 <!ENTITY addToCardBookMenuAccesskey "Z">
 <!ENTITY editInCardBookMenuLabel "Mit CardBook modifizieren">
 <!ENTITY editInCardBookMenuAccesskey "M">
-<!ENTITY deleteInCardBookMenuLabel "Lösche CardBook Kontakt">
+<!ENTITY deleteInCardBookMenuLabel "CardBook Kontakt löschen">
 <!ENTITY deleteInCardBookMenuAccesskey "L">
 <!ENTITY IMPPMenuLabel "Verbinden">
 <!ENTITY IMPPMenuAccesskey "V">

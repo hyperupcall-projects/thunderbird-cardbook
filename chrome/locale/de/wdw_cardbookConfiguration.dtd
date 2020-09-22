@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "Allgemein">
 <!ENTITY CardBookTabLabel "CardBook Tab">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "Edition">
 <!ENTITY IMPPsTabLabel "IM Adressen">
 <!ENTITY customFieldsTabLabel "Benutzerdefinierte Felder">
 <!ENTITY listsTabLabel "Listen">
@@ -120,8 +120,8 @@
 <!ENTITY preferenceValueLabel "Label des Werts des Felds PREF">
 <!ENTITY preferenceValueAccesskey "W">
 
-<!ENTITY editionGroupboxLabel "??Fields selector??">
-<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY editionGroupboxLabel "Auswahl der Felder">
+<!ENTITY editionWarn "Bei der Bearbeitung eines Kontakts wird CardBook defaultmäßig nur die ausgewählten Felder anzeigen.">
 <!ENTITY selectAllFieldsLabel "Alles auswählen">
 
 <!ENTITY ABtypesGroupboxLabel "Adressbuch">
@@ -269,9 +269,9 @@
 <!ENTITY searchForLabel "Suche nach:">
 <!ENTITY bdayLabel "Geburtstag">
 <!ENTITY bdayAccesskey "G">
-<!ENTITY anniversaryLabel "Jahrestag (vCard 4.0)">
+<!ENTITY anniversaryLabel "Jahrestag (nur in vCard 4.0)">
 <!ENTITY anniversaryAccesskey "J">
-<!ENTITY deathdateLabel "Todestag (vCard 4.0)">
+<!ENTITY deathdateLabel "Todestag (nur in vCard 4.0)">
 <!ENTITY deathdateAccesskey "T">
 <!ENTITY eventsLabel "Termine">
 <!ENTITY eventsAccesskey "e">

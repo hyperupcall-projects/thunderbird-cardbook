@@ -41,8 +41,8 @@
 <!ENTITY remotePage.passwordShow.label "Passwort anzeigen">
 <!ENTITY remotePage.validatebutton.label "Überprüfen">
 
-<!ENTITY locationSearchPage.wizard.description "Die erweiterte Suche definieren.">
-<!ENTITY locationSearchPage.label "Erweiterte Suche">
+<!ENTITY locationSearchPage.wizard.description "Die gespeichterte Suche definieren.">
+<!ENTITY locationSearchPage.label "Gespeichterte Suche">
 
 <!ENTITY googleOauthPage.wizard.description "Google-Authentifizierung">
 
@@ -59,7 +59,7 @@
 <!ENTITY namesPage.name.description "Es wurden mehrere Adressbücher gefunden. Wählen Sie, welche Adressbücher geöffnet werden sollen und vergeben Sie Namen für diese.">
 
 <!ENTITY findPage.wizard.description "Suche nach Netzwerk-Adressbüchern">
-<!ENTITY findPage.name1.description "Kein Adressbuch kann hinzufügt werden.">
+<!ENTITY findPage.name1.description "Kein Netzwerk-Adressbuch gefunden.">
 <!ENTITY findPage.name2.description "Ein Adressbuch kann hinzugefügt werden. Wählen Sie aus, ob Sie das Adressbuch hinzufügen möchten:">
 <!ENTITY findPage.name3.description "Mehrere Adressbücher können hinzugefügt werden. Wählen Sie die Adressbücher aus, die Sie hinzufügen möchten:">
 
