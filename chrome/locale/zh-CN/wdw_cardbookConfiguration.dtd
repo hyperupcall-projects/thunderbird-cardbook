@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "常规">
 <!ENTITY CardBookTabLabel "标签页">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "编辑">
 <!ENTITY IMPPsTabLabel "通讯">
 <!ENTITY customFieldsTabLabel "自定义字段">
 <!ENTITY listsTabLabel "列表">
@@ -120,8 +120,8 @@
 <!ENTITY preferenceValueLabel "PREF 值字段的标签">
 <!ENTITY preferenceValueAccesskey "V">
 
-<!ENTITY editionGroupboxLabel "??Fields selector??">
-<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY editionGroupboxLabel "字段选择器">
+<!ENTITY editionWarn "编辑联系人时，CardBook 在默认情况下只显示选定字段。">
 <!ENTITY selectAllFieldsLabel "全选">
 
 <!ENTITY ABtypesGroupboxLabel "地址簿">

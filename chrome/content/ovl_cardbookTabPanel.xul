@@ -86,7 +86,7 @@
 			<splitter id="dirTreeSplitter" collapse="before" persist="state orient" class="cardbookVerticalSplitterClass"/>
 
 			<box id="cardsBox" flex="1">
-				<vbox id="rightPaneUpHbox" flex="1" persist="width height collapsed" ondragover="wdw_cardbook.canDropOnContactBox(event);" ondrop="wdw_cardbook.dragCards(event);">
+				<vbox id="rightPaneUpHbox" persist="width height collapsed" ondragover="wdw_cardbook.canDropOnContactBox(event);" ondrop="wdw_cardbook.dragCards(event);">
 					<hbox id="searchRemoteHbox">
 						<textbox id="searchRemoteTextbox" flex="1" placeholder="&searchRemoteLabel;" onchange="wdw_cardbook.searchRemote();"/>
 					</hbox>
@@ -102,7 +102,7 @@
 
 				<splitter id="resultsSplitterModern" collapse="after" orient="vertical" persist="state orient" class="cardbookHorizontalSplitterClass"/>
 
-				<hbox id="rightPaneDownHbox" context="" persist="width height collapsed" class="cardbookBackgroundColorClass">
+				<hbox id="rightPaneDownHbox" flex="1" context="" persist="width height collapsed" class="cardbookBackgroundColorClass">
 					<vbox flex="1">
 						<tabbox id="cardbookTabbox" flex="1">
 							<tabs>
