@@ -47,7 +47,7 @@ var LDAPAbCardFormatter = {
 
 	_LDAPAttrNamesFromFormat: function LDAPAttrNamesFromFormat(aFormat) {
 		var placeHolders = aFormat.match(/\[[^\]]+\]|\{[^\}]+\}/g);
-		var attributes = Array.map(placeHolders, function(aPlaceHolder) {
+		var attributes = placeHolders.map(function(aPlaceHolder) {
 				return aPlaceHolder.slice(1, -1);
 		});
 		return attributes;
@@ -121,7 +121,7 @@ var LDAPAbCardFormatter = {
 
 			var placeHolders = aFormat.match(/\[[^\]]+\]/g);
 			if (placeHolders) {
-				Array.forEach(placeHolders, function(aPlaceHolder) {
+				placeHolders.forEach(function(aPlaceHolder) {
 					var matcher = new RegExp(aPlaceHolder.replace(/([\[\]])/g, '\\$1'));
 					var attrName = aPlaceHolder.slice(1, -1);
 					var value = this._getCardPropertyFromLDAPAttrName(attrName, aCard, aBook);
