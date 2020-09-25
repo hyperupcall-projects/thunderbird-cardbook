@@ -257,6 +257,7 @@ You are welcomed to contribute to this project by:
 
 ### Translators
 
+* Ibrahim Mouath ([cs](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/ar)) [التحميل الان](https://addons.thunderbird.net/ar/addon/cardbook/)
 * Michal Blahout ([cs](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/cs)) [Stáhnout](https://addons.thunderbird.net/cs/addon/cardbook/)
 * Lukáš Tyrychtr ([cs](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/cs)) [Stáhnout](https://addons.thunderbird.net/cs/addon/cardbook/)
 * Johnny Nielsen ([da](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/da)) [Hent nu](https://addons.thunderbird.net/da/addon/cardbook/)
