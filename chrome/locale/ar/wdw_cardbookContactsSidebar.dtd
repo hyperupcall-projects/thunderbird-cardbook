@@ -1,0 +1,18 @@
+<!ENTITY categoriesPicker.label "مُرشِّح التصنيف:">
+<!ENTITY categoriesPicker.accesskey "t">
+<!ENTITY editAddrBookCard.label "تعديل">
+<!ENTITY editAddrBookCard.accesskey "E">
+<!ENTITY searchContacts.label "بحث لـ:">
+<!ENTITY searchContacts.accesskey "o">
+<!ENTITY nameLabel "إسم">
+<!ENTITY ABLabel "دفتر عناوين">
+<!ENTITY emailLabel "عناوين البريد الإلكتروني">
+<!ENTITY addtoReplytoFieldMenu.label "إضافة إلى حقل &lt;الرد على&gt;">
+<!ENTITY addtoReplytoFieldMenu.accesskey "l">
+<!ENTITY replytoButton.label "إضافة إلى حقل &lt;الرد على&gt;:">
+<!ENTITY replytoButton.accesskey "l">
+
+<!ENTITY newContactAbContext.label "جهة إتصال جديدة">
+<!ENTITY newContactAbContext.accesskey "C">
+<!ENTITY newListAbContext.label "قائمة جديدة">
+<!ENTITY newListAbContext.accesskey "L">

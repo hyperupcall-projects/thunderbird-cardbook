@@ -9,6 +9,7 @@
 
 	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
 	<script src="chrome://cardbook/content/cardbookMailPopularity.js"/>
+	<script src="chrome://cardbook/content/cardbookPreferDisplayName.js"/>
 	<script src="chrome://cardbook/content/cardbookLog.js"/>
 	<script src="chrome://cardbook/content/autocomplete/cardbookAutocomplete.js"/>
 	<script src="chrome://cardbook/content/cardbookActions.js"/>

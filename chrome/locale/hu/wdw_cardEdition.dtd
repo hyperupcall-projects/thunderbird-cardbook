@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Új kategória hozzáadása">
 <!ENTITY typesTextboxLabel "Új típus hozzáadása">
 <!ENTITY fieldsButtonLabel "Legyen ez az alapértelmezett">
+<!ENTITY preferDisplayNameCheckBoxLabel "A megjelenítendő név használata az üzenetfejlécben levő helyett">

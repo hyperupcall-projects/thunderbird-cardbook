@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Dodaj nową kategorię">
 <!ENTITY typesTextboxLabel "Dodaj nowy typ">
 <!ENTITY fieldsButtonLabel "Ustaw jako domyślną">
+<!ENTITY preferDisplayNameCheckBoxLabel "Używaj nazwy kontaktu z książki adresowej zamiast nazwy podanej w wiadomości">

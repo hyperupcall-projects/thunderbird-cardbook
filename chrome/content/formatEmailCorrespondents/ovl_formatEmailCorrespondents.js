@@ -24,14 +24,19 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 			var myResult = "";
 			if (aEmail) {
 				var myTestString = aEmail.toLowerCase();
-				for (let account of cardbookRepository.cardbookAccounts) {
-					if (account[1] && account[5] && account[6] != "SEARCH") {
-						var myDirPrefId = account[4];
-						if (cardbookRepository.cardbookCardEmails[myDirPrefId]) {
-							if (cardbookRepository.cardbookCardEmails[myDirPrefId][myTestString]) {
-								myResult = cardbookRepository.cardbookCardEmails[myDirPrefId][myTestString][0].fn;
-								found = true;
-								break;
+				if (cardbookRepository.cardbookPreferDisplayNameIndex[myTestString]) {
+					myResult = aDefaultDisplay;
+					found = true;
+				} else {
+					for (let account of cardbookRepository.cardbookAccounts) {
+						if (account[1] && account[5] && account[6] != "SEARCH") {
+							var myDirPrefId = account[4];
+							if (cardbookRepository.cardbookCardEmails[myDirPrefId]) {
+								if (cardbookRepository.cardbookCardEmails[myDirPrefId][myTestString]) {
+									myResult = cardbookRepository.cardbookCardEmails[myDirPrefId][myTestString][0].fn;
+									found = true;
+									break;
+								}
 							}
 						}
 					}

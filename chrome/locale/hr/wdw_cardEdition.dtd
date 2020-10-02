@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Dodaj novu kategoriju">
 <!ENTITY typesTextboxLabel "Dodaj novu tipa">
 <!ENTITY fieldsButtonLabel "??Set as Default??">
+<!ENTITY preferDisplayNameCheckBoxLabel "Uvijek preferiraj prikazano ime ispred zaglavlja poruke">

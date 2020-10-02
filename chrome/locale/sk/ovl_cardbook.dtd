@@ -1,0 +1,46 @@
+<!ENTITY cardbookMenuItemLabel "CardBook">
+<!ENTITY cardbookMenuItemAccesskey "b">
+<!ENTITY cardbookMenuItemKey "b">
+<!ENTITY cardbookMenuItemTooltip "Prepnúť na kartu CardBook">
+
+<!ENTITY cardbookToolbarButtonLabel "CardBook">
+<!ENTITY cardbookToolbarButtonTooltip "Prepnúť na kartu CardBook">
+
+<!ENTITY cardbookTabButtonLabel "CardBook">
+<!ENTITY cardbookTabButtonTooltip "Prepnúť na kartu CardBook">
+
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "Zobraziť iba správy od ľudí vo vašom adresári">
+
+<!ENTITY newCardBookCardMenuLabel "CardBook kontakt…">
+<!ENTITY newCardBookCardMenuAccesskey "C">
+<!ENTITY newCardBookCardMenuKey "N">
+<!ENTITY newCardBookSearchMenuLabel "Prehľadávať CardBook…">
+<!ENTITY newCardBookSearchMenuAccesskey "C">
+<!ENTITY addToCardBookMenuLabel "Pridať CardBook kontakt">
+<!ENTITY addToCardBookMenuAccesskey "d">
+<!ENTITY editInCardBookMenuLabel "Upraviť CardBook kontakt">
+<!ENTITY editInCardBookMenuAccesskey "E">
+<!ENTITY deleteInCardBookMenuLabel "Vymazať CardBook kontakt">
+<!ENTITY deleteInCardBookMenuAccesskey "D">
+<!ENTITY IMPPMenuLabel "Pripojiť">
+<!ENTITY IMPPMenuAccesskey "o">
+<!ENTITY findAllEmailsFromContactMessengerLabel "Nájsť emaily súvisiace s týmto kontaktom">
+<!ENTITY findAllEmailsFromContactMessengerAccesskey "k">
+<!ENTITY findEmailsFromEmailMessengerLabel "Nájsť emaily súvisiace s touto emailovou adresou">
+<!ENTITY findEmailsFromEmailMessengerAccesskey "e">
+<!ENTITY findAllEventsFromContactMessengerLabel "Nájsť udalosti kalendára súvisiace s týmto kontaktom">
+<!ENTITY findAllEventsFromContactMessengerAccesskey "k">
+<!ENTITY findEventsFromEmailMessengerLabel "Nájsť udalosti kalendára súvisiace s touto emailovou adresou">
+<!ENTITY findEventsFromEmailMessengerAccesskey "e">
+
+<!ENTITY mailContext-addToCardBookMenuLabel "Pridať CardBook kontakt…">
+<!ENTITY mailContext-addToCardBookMenuAccesskey "P">
+
+<!ENTITY addAllAttachementsToCardBookMenuLabel "Všetko do CardBooku…">
+<!ENTITY addAttachementToCardBookMenuLabel "Do CardBooku…">
+
+<!ENTITY cardbookABPaneItemLabel "Panel adresára">
+<!ENTITY cardbookABPaneItemAccesskey "A">
+<!ENTITY cardbookContactPaneItemLabel "Panel kontaktov">
+<!ENTITY cardbookContactPaneItemAccesskey "O">

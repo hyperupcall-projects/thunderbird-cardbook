@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Přidat novou kategorii">
 <!ENTITY typesTextboxLabel "Přidat nový typ">
 <!ENTITY fieldsButtonLabel "Nastavit jako výchozí">
+<!ENTITY preferDisplayNameCheckBoxLabel "Vždy upřednostnit zobrazované jméno před hlavičkou zprávy">

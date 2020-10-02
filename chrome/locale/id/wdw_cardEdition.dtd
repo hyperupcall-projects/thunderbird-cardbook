@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Tambahkan kategori baru">
 <!ENTITY typesTextboxLabel "Tambah tipe baru">
 <!ENTITY fieldsButtonLabel "Setel menjadi Baku">
+<!ENTITY preferDisplayNameCheckBoxLabel "Selalu pilih nama tampilan daripada nama pada header pesan">

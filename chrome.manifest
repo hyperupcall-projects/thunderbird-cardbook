@@ -14,6 +14,7 @@ resource cardbook-locale-US     chrome/locale/en-US/
 content  cardbook       chrome/content/
 
 # locale
+locale   cardbook ar    chrome/locale/ar/
 locale   cardbook cs    chrome/locale/cs/
 locale   cardbook da    chrome/locale/da/
 locale   cardbook de    chrome/locale/de/
@@ -34,6 +35,7 @@ locale   cardbook pt-BR chrome/locale/pt-BR/
 locale   cardbook pt-PT chrome/locale/pt-PT/
 locale   cardbook ro    chrome/locale/ro/
 locale   cardbook ru    chrome/locale/ru/
+locale   cardbook sk    chrome/locale/sk/
 locale   cardbook sl    chrome/locale/sl/
 locale   cardbook sv-SE chrome/locale/sv-SE/
 locale   cardbook uk    chrome/locale/uk/

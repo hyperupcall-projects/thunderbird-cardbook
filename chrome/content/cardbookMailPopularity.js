@@ -76,7 +76,7 @@ if ("undefined" == typeof(cardbookMailPopularity)) {
 					}
 				}
 				cardbookSynchronization.writeFileDataAsync(cacheDir.path, writable.join("\r\n"), function () {
-				cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity file written to : " + cacheDir.path);
+					cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity file written to : " + cacheDir.path);
 				});
 			}
 		},

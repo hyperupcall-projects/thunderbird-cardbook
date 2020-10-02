@@ -40,6 +40,7 @@
 	<script src="chrome://cardbook/content/cardbookNotifications.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookMailPopularity.js"/>
+	<script src="chrome://cardbook/content/cardbookPreferDisplayName.js"/>
 	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
 	<script src="chrome://cardbook/content/cardbookPasswordManager.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>

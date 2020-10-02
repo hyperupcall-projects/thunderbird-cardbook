@@ -104,7 +104,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 			prefs.setCharPref("accountShown", "");
 			prefs.setCharPref("uncategorizedCards", "");
 			prefs.setCharPref("categoryColors", "");
-			prefs.setCharPref("addonVersion", "45.5");
+			prefs.setCharPref("addonVersion", "45.8");
 			prefs.setCharPref("defaultRegion", "NOTSET");
 
 			prefs.setBoolPref("localDataEncryption", false);
@@ -208,6 +208,7 @@ if ("undefined" == typeof(ovl_synchro)) {
 	ovl_synchro.initPrefs();
 
 	cardbookMailPopularity.loadMailPopularity();
+	cardbookPreferDisplayName.loadPreferDisplayName();
 
 	ovl_synchro.runBackgroundSync();
 

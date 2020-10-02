@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Neue Kategorie hinzufügen">
 <!ENTITY typesTextboxLabel "Neuen Typ hinzufügen">
 <!ENTITY fieldsButtonLabel "Als Standard festlegen">
+<!ENTITY preferDisplayNameCheckBoxLabel "Immer Anzeigename statt der Angabe im Nachrichtenkopf verwenden">

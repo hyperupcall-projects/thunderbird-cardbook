@@ -1,0 +1,10 @@
+<!ENTITY listTabLabel "Zoznam">
+<!ENTITY kindLabel "Druh">
+<!ENTITY kindAccesskey "D">
+<!ENTITY addEmailGroupboxLabel "Emailová adresa">
+<!ENTITY availableCardsGroupboxLabel "Dostupné kontakty">
+<!ENTITY addedCardsGroupboxLabel "Vybraté položky">
+<!ENTITY nameOrEmailLabel "Meno alebo email">
+<!ENTITY appendContactLabel "Pridať do zoznamu">
+<!ENTITY deletelistTreeLabel "Odobrať zo zoznamu">
+<!ENTITY editCardFromListLabel "Upraviť tento kontakt">

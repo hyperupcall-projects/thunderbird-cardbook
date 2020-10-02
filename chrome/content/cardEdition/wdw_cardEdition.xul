@@ -60,6 +60,7 @@
 	<script src="chrome://cardbook/content/cardbookCardParser.js"/>
 	<script src="chrome://cardbook/content/cardbookSynchronization.js"/>
 	<script src="chrome://cardbook/content/cardbookMailPopularity.js"/>
+	<script src="chrome://cardbook/content/cardbookPreferDisplayName.js"/>
 	<script src="chrome://cardbook/content/cardEdition/wdw_imageEdition.js"/>
 	<script src="chrome://cardbook/content/cardEdition/wdw_cardEdition.js"/>
 	<script src="chrome://cardbook/content/cardEdition/wdw_cardEditionEvents.js"/>
@@ -149,11 +150,6 @@
 								</groupbox>
 							</vbox>
 						</hbox>
-						<groupbox id="fnGroupbox">
-							<label class="header">&fnLabel;</label>
-							<textbox id="fnTextBox"/>
-						</groupbox>
-						<spacer flex="100"/>
 					</vbox>
 					<vbox align="center" width="170px">
 						<hbox id="imageBox" align="center" height="170px">
@@ -163,6 +159,15 @@
 								ondragover="wdw_imageEdition.checkDragImageCard(event);"/>
 						</hbox>
 					</vbox>
+				</hbox>
+				<hbox flex="1">
+					<groupbox id="fnGroupbox" flex="1">
+						<label class="header">&fnLabel;</label>
+						<hbox flex="1">
+							<textbox id="fnTextBox" flex="1"/>
+							<checkbox id="preferDisplayNameCheckBox" label="&preferDisplayNameCheckBoxLabel;" checked="true"/>
+						</hbox>
+					</groupbox>
 				</hbox>
 				<hbox>
 					<groupbox id="persGroupbox" flex="1">

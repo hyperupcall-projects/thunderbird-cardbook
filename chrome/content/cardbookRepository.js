@@ -129,6 +129,7 @@ var cardbookRepository = {
 	cardbookComplexSearch : {},
 
 	cardbookMailPopularityIndex : {},
+	cardbookPreferDisplayNameIndex : {},
 	cardbookDuplicateIndex : {},
 
 	cardbookDirRequest : {},
@@ -246,6 +247,7 @@ var cardbookRepository = {
 	cardbookUncategorizedCards : "",
 	
 	cardbookMailPopularityFile : "mailPopularityIndex.txt",
+	cardbookPreferDisplayNameFile : "mailPreferDisplayName.txt",
 	cardbookDuplicateFile : "duplicateIndex.txt",
 
 	customFields : {},

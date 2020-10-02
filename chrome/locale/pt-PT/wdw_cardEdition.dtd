@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Adicionar nova categoria">
 <!ENTITY typesTextboxLabel "Adicionar novo tipo">
 <!ENTITY fieldsButtonLabel "Definir como predefinido">
+<!ENTITY preferDisplayNameCheckBoxLabel "Preferir sempre mostrar o nome em vez do cabeçalho da mensagem">

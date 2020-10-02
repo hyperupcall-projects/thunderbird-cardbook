@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Dodaj novo kategorijo">
 <!ENTITY typesTextboxLabel "??Add a new type??">
 <!ENTITY fieldsButtonLabel "Nastavi kot privzeto">
+<!ENTITY preferDisplayNameCheckBoxLabel "Vedno daj prednost prikaznemu imenu namesto glavi sporočila">

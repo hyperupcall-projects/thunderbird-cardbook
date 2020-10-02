@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Tilføj en ny kategori">
 <!ENTITY typesTextboxLabel "Tilføj en ny type">
 <!ENTITY fieldsButtonLabel "Sæt som standard">
+<!ENTITY preferDisplayNameCheckBoxLabel "Vælg altid vis som-navnet frem for navnet i headeren">

@@ -18,6 +18,7 @@
 	<script src="chrome://cardbook/content/cardbookWindowUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
 	<script src="chrome://cardbook/content/cardbookMailPopularity.js"/>
+	<script src="chrome://cardbook/content/cardbookPreferDisplayName.js"/>
 	<script src="chrome://cardbook/content/cardbookDates.js"/>
 	<script src="chrome://cardbook/content/cardbookLog.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>

@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Add a new category">
 <!ENTITY typesTextboxLabel "Add a new type">
 <!ENTITY fieldsButtonLabel "Set as Default">
+<!ENTITY preferDisplayNameCheckBoxLabel "Always prefer display name over message header">

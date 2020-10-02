@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Додати нову категорію">
 <!ENTITY typesTextboxLabel "Додати нову тип">
 <!ENTITY fieldsButtonLabel "Встановити типовим">
+<!ENTITY preferDisplayNameCheckBoxLabel "Завжди вживати показувані імена, а не заголовки повідомлення">

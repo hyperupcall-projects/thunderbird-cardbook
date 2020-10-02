@@ -1,0 +1,46 @@
+<!ENTITY cardbookMenuItemLabel "CardBook">
+<!ENTITY cardbookMenuItemAccesskey "b">
+<!ENTITY cardbookMenuItemKey "b">
+<!ENTITY cardbookMenuItemTooltip "بدل إلى علامة التبويب CardBook">
+
+<!ENTITY cardbookToolbarButtonLabel "CardBook">
+<!ENTITY cardbookToolbarButtonTooltip "بدل إلى علامة التبويب CardBook">
+
+<!ENTITY cardbookTabButtonLabel "CardBook">
+<!ENTITY cardbookTabButtonTooltip "بدل إلى علامة التبويب CardBook">
+
+<!ENTITY cardbookQFBButtonLabel "CardBook">
+<!ENTITY cardbookQFBButtonTooltip "إظهار الرسائل فقط من الأشخاص الموجودين في دفتر العناوين الخاص بك">
+
+<!ENTITY newCardBookCardMenuLabel "جهة إتصال CardBook…">
+<!ENTITY newCardBookCardMenuAccesskey "C">
+<!ENTITY newCardBookCardMenuKey "N">
+<!ENTITY newCardBookSearchMenuLabel "بحث CardBook…">
+<!ENTITY newCardBookSearchMenuAccesskey "C">
+<!ENTITY addToCardBookMenuLabel "إضافة جهة اتصال CardBook">
+<!ENTITY addToCardBookMenuAccesskey "d">
+<!ENTITY editInCardBookMenuLabel "عدل جهة اتصال CardBook">
+<!ENTITY editInCardBookMenuAccesskey "E">
+<!ENTITY deleteInCardBookMenuLabel "حذف جهة اتصال CardBook">
+<!ENTITY deleteInCardBookMenuAccesskey "D">
+<!ENTITY IMPPMenuLabel "اتصل بـ">
+<!ENTITY IMPPMenuAccesskey "o">
+<!ENTITY findAllEmailsFromContactMessengerLabel "البحث عن رسائل البريد الإلكتروني ذات الصلة بجهة الاتصال هذه">
+<!ENTITY findAllEmailsFromContactMessengerAccesskey "c">
+<!ENTITY findEmailsFromEmailMessengerLabel "البحث عن رسائل البريد الإلكتروني ذات الصلة بعنوان البريد الإلكتروني هذا">
+<!ENTITY findEmailsFromEmailMessengerAccesskey "e">
+<!ENTITY findAllEventsFromContactMessengerLabel "ابحث عن أحداث التقويم المتعلقة بجهة الاتصال هذه">
+<!ENTITY findAllEventsFromContactMessengerAccesskey "c">
+<!ENTITY findEventsFromEmailMessengerLabel "ابحث عن أحداث التقويم المتعلقة بعنوان البريد الإلكتروني هذا">
+<!ENTITY findEventsFromEmailMessengerAccesskey "e">
+
+<!ENTITY mailContext-addToCardBookMenuLabel "إضافة جهة اتصال CardBook…">
+<!ENTITY mailContext-addToCardBookMenuAccesskey "d">
+
+<!ENTITY addAllAttachementsToCardBookMenuLabel "الجميع إلى CardBook…">
+<!ENTITY addAttachementToCardBookMenuLabel "إلى CardBook…">
+
+<!ENTITY cardbookABPaneItemLabel "جزء دفتر العناوين">
+<!ENTITY cardbookABPaneItemAccesskey "A">
+<!ENTITY cardbookContactPaneItemLabel "جزء جهة الاتصال">
+<!ENTITY cardbookContactPaneItemAccesskey "O">

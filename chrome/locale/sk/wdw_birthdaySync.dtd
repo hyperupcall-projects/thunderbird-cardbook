@@ -1,0 +1,5 @@
+<!ENTITY calendarNameLabel "Kalendár">
+<!ENTITY calendarIdLabel "ID kalendára">
+<!ENTITY existingLabel "Existujúce">
+<!ENTITY failedLabel "Zlyhalo">
+<!ENTITY succeededLabel "Úspešné">

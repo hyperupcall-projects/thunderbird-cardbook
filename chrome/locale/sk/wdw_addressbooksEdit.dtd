@@ -1,0 +1,31 @@
+<!ENTITY wdw_addressbooksEditTitle "Vlastnosti adresára">
+
+<!ENTITY colorLabel "Farba:">
+<!ENTITY nameLabel "Meno:">
+<!ENTITY nameAccesskey "M">
+<!ENTITY nodesLabel "Uzly:">
+<!ENTITY categoriesNodeLabel "Kategórie">
+<!ENTITY orgNodeLabel "Organizácia">
+<!ENTITY typeLabel "Typ:">
+<!ENTITY urlLabel "URL adresa:">
+<!ENTITY usernameLabel "Používateľské meno:">
+<!ENTITY vCardVersionLabel "vCard:">
+<!ENTITY readonlyLabel "Režim iba na čítanie">
+<!ENTITY readonlyAccesskey "R">
+<!ENTITY urnuuidLabel "Použiť urn:uuid">
+<!ENTITY DBCachedLabel "Pracovať offline">
+
+<!ENTITY autoSyncGroupboxLabel "Periodická synchronizácia">
+<!ENTITY autoSyncLabel "Povoliť periodickú synchronizáciu">
+<!ENTITY autoSyncAccesskey "P">
+<!ENTITY autoSyncIntervalLabel "Interval medzi periodickými synchronizáciami (v minútach):">
+<!ENTITY autoSyncIntervalAccesskey "I">
+
+<!ENTITY miscTabLabel "Rôzne">
+<!ENTITY fnFormulaCaption "Zobrazované meno">
+<!ENTITY fnFormulaLabel "Vzorec zobrazovaného mena:">
+<!ENTITY fnFormulaAccesskey "V">
+<!ENTITY resetFnFormulaLabel "Obnoviť na predvolené">
+<!ENTITY resetFnFormulaAccesskey "R">
+<!ENTITY applyToABButtonLabel "Použiť pre…">
+<!ENTITY applyToABButtonAccesskey "P">

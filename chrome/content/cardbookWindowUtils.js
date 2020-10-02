@@ -692,12 +692,28 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 						groupbox1.setAttribute('hidden', 'true');
 					}
 				}
+				var label1 = document.getElementById(i + 'classicalLabel');
+				if (label1) {
+					if (found1) {
+						label1.removeAttribute('hidden');
+					} else {
+						label1.setAttribute('hidden', 'true');
+					}
+				}
 				var groupbox2 = document.getElementById(i + 'modernGroupbox');
 				if (groupbox2) {
 					if (found2) {
 						groupbox2.removeAttribute('hidden');
 					} else {
 						groupbox2.setAttribute('hidden', 'true');
+					}
+				}
+				var label2 = document.getElementById(i + 'modernLabel');
+				if (label2) {
+					if (found2) {
+						label2.removeAttribute('hidden');
+					} else {
+						label2.setAttribute('hidden', 'true');
 					}
 				}
 			}
@@ -724,6 +740,14 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			} else {
 				groupbox.setAttribute('hidden', 'true');
 			}
+			var listbox = document.getElementById('listGroupbox');
+			var addedcardsbox = document.getElementById('addedCardsGroupbox');
+			if (!addedcardsbox.hasChildNodes()) {
+				listbox.setAttribute('hidden', 'true');
+			} else {
+				listbox.removeAttribute('hidden');
+			}
+
 		},
 
 		displayCard: function (aCard, aReadOnly, aFollowLink) {
@@ -827,26 +851,18 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					document.getElementById('othersTextBox').removeAttribute('readonly');
 				}
 			}
-			if (aReadOnly) {
-				var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
-				if (document.getElementById('note' + panesView + 'TextBox')) {
-					var myNoteBox = document.getElementById('note' + panesView + 'TextBox');
-				} else if (document.getElementById('noteTextBox')) {
-					var myNoteBox = document.getElementById('noteTextBox');
-				}
-				if (myNoteBox) {
-					myNoteBox.value = myEvents.remainingNote.join("\n");
-					myNoteBox.setAttribute('readonly', 'true');
-					var re = /[\n\u0085\u2028\u2029]|\r\n?/;
-					var noteArray = myEvents.remainingNote.join("\n").split(re);
-					myNoteBox.setAttribute('rows', noteArray.length);
-				}
-			} else {
-				document.getElementById('noteTextBox').value = myEvents.remainingNote.join("\n");
+			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
+			if (document.getElementById('note' + panesView + 'TextBox')) {
+				var myNoteBox = document.getElementById('note' + panesView + 'TextBox');
+			} else if (document.getElementById('noteTextBox')) {
+				var myNoteBox = document.getElementById('noteTextBox');
+			}
+			if (myNoteBox) {
+				myNoteBox.value = myEvents.remainingNote.join("\n");
 				if (aReadOnly) {
-					document.getElementById('noteTextBox').setAttribute('readonly', 'true');
+					myNoteBox.setAttribute('readonly', 'true');
 				} else {
-					document.getElementById('noteTextBox').removeAttribute('readonly');
+					myNoteBox.removeAttribute('readonly');
 				}
 			}
 			cardbookWindowUtils.loadMailPopularity(aCard, aReadOnly);
@@ -1997,10 +2013,10 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				}
 				if (aReadOnly) {
 					cardbookElementTools.addTextbox(aRow, 'popularity_' + i + '_Textbox', mailPopularityValue, {flex: '1', readonly: 'true'});
-					cardbookElementTools.addTextbox(aRow, 'email_' + i + '_Textbox', myEmails[i], {flex: '1', readonly: 'true'});
+					cardbookElementTools.addLabel(aRow, 'email_' + i + '_Textbox', myEmails[i], null, {flex: '1', readonly: 'true'});
 				} else {
 					cardbookElementTools.addTextbox(aRow, 'popularity_' + i + '_Textbox', mailPopularityValue, {flex: '1'});
-					cardbookElementTools.addTextbox(aRow, 'email_' + i + '_Textbox', myEmails[i], {flex: '1'});
+					cardbookElementTools.addLabel(aRow, 'email_' + i + '_Textbox', myEmails[i], null, {flex: '1'});
 				}
 			}
 		},

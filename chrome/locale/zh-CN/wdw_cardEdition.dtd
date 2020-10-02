@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "添加新类别">
 <!ENTITY typesTextboxLabel "添加新类型">
 <!ENTITY fieldsButtonLabel "设为默认">
+<!ENTITY preferDisplayNameCheckBoxLabel "一律在邮件标题上方显示姓名">

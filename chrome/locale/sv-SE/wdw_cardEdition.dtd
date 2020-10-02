@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Lägg till en ny kategori">
 <!ENTITY typesTextboxLabel "Lägg till en ny typ">
 <!ENTITY fieldsButtonLabel "Ange som standard">
+<!ENTITY preferDisplayNameCheckBoxLabel "Visa alltid namnet före namnet i rubriken">

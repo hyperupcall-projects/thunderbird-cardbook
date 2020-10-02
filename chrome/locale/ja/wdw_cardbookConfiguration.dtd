@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "一般">
 <!ENTITY CardBookTabLabel "タブ">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "編集">
 <!ENTITY IMPPsTabLabel "通話">
 <!ENTITY customFieldsTabLabel "追加情報">
 <!ENTITY listsTabLabel "リスト">
@@ -120,8 +120,8 @@
 <!ENTITY preferenceValueLabel "PREFの設定値用フィールドのラベル">
 <!ENTITY preferenceValueAccesskey "V">
 
-<!ENTITY editionGroupboxLabel "??Fields selector??">
-<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY editionGroupboxLabel "フィールドの選択">
+<!ENTITY editionWarn "連絡先を編集する時、CardBookは初期状態でこれらの選択されたフィールドのみを表示します。">
 <!ENTITY selectAllFieldsLabel "すべて選択">
 
 <!ENTITY ABtypesGroupboxLabel "アドレス帳">
@@ -214,8 +214,8 @@
 
 <!ENTITY syncGroupboxLabel "同期">
 <!ENTITY syncWarn "同期機能は、手元の変更内容をリモートサーバーへ、サーバーの変更内容を手元のデータに反映します。">
-<!ENTITY syncAfterChangeLabel "??Synchronize after changes??">
-<!ENTITY syncAfterChangeAccesskey "c">
+<!ENTITY syncAfterChangeLabel "変更を行ったら同期する">
+<!ENTITY syncAfterChangeAccesskey "C">
 <!ENTITY initialSyncLabel "Thunderbirdの起動時に同期を実行する">
 <!ENTITY initialSyncAccesskey "R">
 <!ENTITY initialSyncDelayLabel "起動直後の同期処理を遅延させる時間（秒）：">

@@ -1,0 +1,27 @@
+<!ENTITY viewResultEditionLabel "Zobraziť výsledok">
+<!ENTITY viewResultEditionAccesskey "Z">
+<!ENTITY createEditionLabel "Vytvoriť">
+<!ENTITY createEditionAccesskey "V">
+<!ENTITY createAndReplaceEditionLabel "Vytvoriť a nahradiť">
+<!ENTITY createAndReplaceEditionAccesskey "N">
+<!ENTITY saveEditionLabel "Uložiť">
+<!ENTITY saveEditionAccesskey "U">
+<!ENTITY validateEditionLabel "Overiť">
+<!ENTITY validateEditionAccesskey "O">
+<!ENTITY cancelEditionLabel "Zrušiť">
+<!ENTITY cancelEditionAccesskey "Z">
+<!ENTITY closeEditionLabel "Zavrieť">
+<!ENTITY closeEditionAccesskey "A">
+<!ENTITY buttonAppendToListLabel "Pridať">
+<!ENTITY buttonAppendToListAccesskey "P">
+<!ENTITY buttonRemoveFromListLabel "Odstrániť">
+<!ENTITY buttonRemoveFromListAccesskey "O">
+<!ENTITY buttonGuessFromListLabel "Odhad">
+<!ENTITY buttonGuessFromListAccesskey "H">
+<!ENTITY loadTemplateLabel "Vybrať šablónu">
+<!ENTITY loadTemplateAccesskey "t">
+<!ENTITY saveTemplateLabel "Uložiť šablónu">
+<!ENTITY saveTemplateAccesskey "u">
+<!ENTITY convertVCardsLabel "Konvertovať vizitky vCard">
+<!ENTITY convertVCardsTooltip "Verzia vCard niektorých kontaktov sa líši od verzie vCard vášho adresára, toto tlačidlo môže tieto vCard previesť na aktuálne">
+<!ENTITY convertVCardsAccesskey "o">

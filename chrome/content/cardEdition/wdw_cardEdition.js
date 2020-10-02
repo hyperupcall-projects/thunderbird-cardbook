@@ -769,7 +769,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			myOutCard = null;
 			wdw_cardEdition.workingCard.dirPrefId = document.getElementById('addressbookMenulist').value;
 
-			wdw_cardEdition.showCorrectTabs();
 			wdw_cardEdition.loadDateFormatLabels();
 			wdw_cardEdition.displayCard(wdw_cardEdition.workingCard);
 		},
@@ -963,6 +962,12 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('photoURITextBox').setAttribute('hidden', 'true');
 				document.getElementById('photoExtensionTextBox').setAttribute('hidden', 'true');
 			}
+			for (let email of wdw_cardEdition.workingCard.emails) {
+				if (cardbookRepository.cardbookPreferDisplayNameIndex[email]) {
+					document.getElementById('preferDisplayNameCheckBox').setAttribute('checked', 'false');
+					break;
+				}
+			}
 		},
 
 		clearCard: function () {
@@ -1040,10 +1045,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			var countryList = document.getElementById('adrCountryMenulist');
 			var countryPopup = document.getElementById('adrCountryMenupopup');
 			cardbookElementTools.loadCountries(countryPopup, countryList, countryList.value, true, false);
-		},
-
-		showCorrectTabs: function () {
-			document.getElementById('mailPopularityTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.mailPopularityTabView"));
 		},
 
 		cloneCard: function (aSourceCard, aTargetCard) {
@@ -1139,7 +1140,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			
 			wdw_cardEdition.loadCssRules();
 			wdw_cardEdition.loadDefaultVersion();
-			wdw_cardEdition.showCorrectTabs();
 			wdw_cardEdition.displayCard(wdw_cardEdition.workingCard);
 			wdw_cardEdition.loadDateFormatLabels();
 			wdw_cardEdition.loadEditionMode();
@@ -1196,6 +1196,31 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			}
 			if (i > 0) {
 				cardbookMailPopularity.writeMailPopularity();
+			}
+		},
+
+		savePreferDisplayName: function () {
+			var i = 0;
+			var save = false;
+			while (true) {
+				if (document.getElementById('mailPopularity_' + i + '_row')) {
+					var email = document.getElementById('email_' + i + '_Textbox').value;
+					if (document.getElementById("preferDisplayNameCheckBox").getAttribute("checked") == "true") {
+						if (cardbookRepository.cardbookPreferDisplayNameIndex[email]) {
+							delete cardbookRepository.cardbookPreferDisplayNameIndex[email];
+							save = true;
+						}
+					} else {
+						cardbookRepository.cardbookPreferDisplayNameIndex[email] = 1;
+						save = true;
+					}
+					i++;
+				} else {
+					break;
+				}
+			}
+			if (save) {
+				cardbookPreferDisplayName.writePreferDisplayName();
 			}
 		},
 
@@ -1355,6 +1380,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					myOutCard.uid = "urn:uuid:" + myOutCard.uid;
 				}
 				wdw_cardEdition.saveMailPopularity();
+				wdw_cardEdition.savePreferDisplayName();
 				window.arguments[0].cardOut = myOutCard;
 				wdw_cardEdition.workingCard = null;
 				wdw_cardEdition.updateFormFields();

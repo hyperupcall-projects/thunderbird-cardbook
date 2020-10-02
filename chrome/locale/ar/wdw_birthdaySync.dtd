@@ -1,0 +1,5 @@
+<!ENTITY calendarNameLabel "التقويم">
+<!ENTITY calendarIdLabel "معرف التقويم">
+<!ENTITY existingLabel "موجود">
+<!ENTITY failedLabel "فشل">
+<!ENTITY succeededLabel "نجح">

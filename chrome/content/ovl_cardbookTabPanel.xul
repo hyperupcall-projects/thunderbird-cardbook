@@ -86,7 +86,7 @@
 			<splitter id="dirTreeSplitter" collapse="before" persist="state orient" class="cardbookVerticalSplitterClass"/>
 
 			<box id="cardsBox" flex="1">
-				<vbox id="rightPaneUpHbox" persist="width height collapsed" ondragover="wdw_cardbook.canDropOnContactBox(event);" ondrop="wdw_cardbook.dragCards(event);">
+				<vbox id="rightPaneUpHbox" flex="1" persist="width height collapsed" ondragover="wdw_cardbook.canDropOnContactBox(event);" ondrop="wdw_cardbook.dragCards(event);">
 					<hbox id="searchRemoteHbox">
 						<textbox id="searchRemoteTextbox" flex="1" placeholder="&searchRemoteLabel;" onchange="wdw_cardbook.searchRemote();"/>
 					</hbox>
@@ -114,7 +114,7 @@
 							
 							<tabpanels flex="1">
 								<tabpanel orient="vertical" style="overflow:auto">
-									<hbox flex="1">
+									<hbox>
 										<vbox flex="1">
 											<hbox align="center" flex="1">
 												<vbox flex="1">
@@ -215,12 +215,8 @@
 											</hbox>
 											<hbox flex="1">
 												<groupbox id="noteclassicalGroupbox" flex="1">
-													<label class="header">&noteTabLabel;</label>
-													<hbox flex="1" class="indent">
-														<vbox flex="1">
-															<html:textarea id="noteclassicalTextBox"/>
-														</vbox>
-													</hbox>
+													<label id="noteclassicalLabel" class="header">&noteTabLabel;</label>
+													<html:textarea id="noteclassicalTextBox" class="indent"/>
 												</groupbox>
 											</hbox>
 										</vbox>
@@ -233,16 +229,13 @@
 										<vbox flex="1">
 											<grid align="center" flex="1">
 												<columns>
-													<column/>
-													<column/>
-													<column flex="1"/>
 													<column flex="1"/>
 												</columns>
 												<rows id="classicalRows"/>
 											</grid>
 										</vbox>
 									</hbox>
-									<hbox align="center" flex="1">
+									<hbox align="center">
 										<vbox flex="1">
 											<groupbox id="categoriesmodernGroupbox" flex="1">
 												<label class="header">&categoriesGroupboxLabel;</label>
@@ -252,18 +245,13 @@
 											</groupbox>
 										</vbox>
 									</hbox>
-									<hbox flex="1">
-										<vbox flex="1">
-											<grid align="center" flex="1">
-												<columns>
-													<column/>
-													<column/>
-													<column flex="1"/>
-													<column flex="1"/>
-												</columns>
-												<rows id="modernRows"/>
-											</grid>
-										</vbox>
+									<hbox>
+										<grid align="center">
+											<columns>
+												<column flex="1"/>
+											</columns>
+											<rows id="modernRows"/>
+										</grid>
 									</hbox>
 									<hbox id="listGroupbox" flex="1">
 										<vbox flex="1">
@@ -280,13 +268,10 @@
 									</hbox>
 									<hbox flex="1">
 										<groupbox id="notemodernGroupbox" flex="1">
-											<label class="header">&noteTabLabel;</label>
-											<vbox flex="1" class="indent">
-												<html:textarea id="notemodernTextBox"/>
-											</vbox>
+											<label id="notemodernLabel" class="header">&noteTabLabel;</label>
+											<html:textarea id="notemodernTextBox" class="indent"/>
 										</groupbox>
 									</hbox>
-									<spacer flex="100"/>
 								</tabpanel>
 			
 								<tabpanel orient="vertical" style="overflow:auto">
@@ -426,9 +411,7 @@
 									<vbox id="othersBox" flex="1">
 										<groupbox id="othersGroupbox" flex="1">
 											<label class="header">&othersGroupboxLabel;</label>
-											<hbox flex="1">
-												<html:textarea id="othersTextBox"/>
-											</hbox>
+											<html:textarea id="othersTextBox"/>
 										</groupbox>
 									</vbox>
 								</tabpanel>

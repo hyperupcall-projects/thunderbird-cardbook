@@ -4,3 +4,4 @@
 <!ENTITY categoriesTextboxLabel "Добавить новую категорию">
 <!ENTITY typesTextboxLabel "Создать тип">
 <!ENTITY fieldsButtonLabel "Установить по умолчанию">
+<!ENTITY preferDisplayNameCheckBoxLabel "Всегда использовать отображаемое имя вместо имени из заголовка сообщения">
