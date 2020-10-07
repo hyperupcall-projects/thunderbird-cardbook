@@ -160,15 +160,13 @@
 						</hbox>
 					</vbox>
 				</hbox>
-				<hbox flex="1">
-					<groupbox id="fnGroupbox" flex="1">
-						<label class="header">&fnLabel;</label>
-						<hbox flex="1">
-							<textbox id="fnTextBox" flex="1"/>
-							<checkbox id="preferDisplayNameCheckBox" label="&preferDisplayNameCheckBoxLabel;" checked="true"/>
-						</hbox>
-					</groupbox>
-				</hbox>
+				<groupbox id="fnGroupbox">
+					<label class="header">&fnLabel;</label>
+					<hbox flex="1">
+						<textbox id="fnTextBox" flex="1"/>
+						<checkbox id="preferDisplayNameCheckBox" label="&preferDisplayNameCheckBoxLabel;" checked="true"/>
+					</hbox>
+				</groupbox>
 				<hbox>
 					<groupbox id="persGroupbox" flex="1">
 						<hbox align="center">
@@ -258,7 +256,7 @@
 									<textbox id="anniversaryTextBox"/>
 								</row>
 								<row align="center">
-									<textbox id="othersTextBox" hidden="true"/>
+									<html:textarea id="othersTextBox" hidden="true"/>
 								</row>
 								<row align="center">
 									<textbox id="photolocalURITextBox" hidden="true"/>

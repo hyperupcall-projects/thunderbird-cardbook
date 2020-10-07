@@ -64,13 +64,13 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 			var addresses = {}, names = {}, fullAddresses = {};
 			MailServices.headerParser.parseHeadersWithArray(aEmails, addresses, names, fullAddresses);
 			for (var i = 0; i < addresses.value.length; i++) {
-				var identity = ovl_formatEmailCorrespondents.getIdentityForEmail(addresses.value[i]);
-				if (identity) {
-					results.push(identity.fullName);
-				} else if (showCondensedAddresses) {
+				let identity = ovl_formatEmailCorrespondents.getIdentityForEmail(addresses.value[i]);
+				if (showCondensedAddresses) {
 					var myCardBookResult = {};
 					myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(addresses.value[i], names.value[i]);
-					if (exclusive) {
+					if (identity) {
+						results.push(names.value[i]);
+					} else if (exclusive) {
 						results.push(myCardBookResult.result);
 					} else {
 						if (!myCardBookResult.found) {

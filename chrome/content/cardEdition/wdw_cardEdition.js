@@ -521,6 +521,15 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('listGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('firstTabSpacer').removeAttribute('hidden');
 			}
+			for (var field of cardbookRepository.dateFields) {
+				if (wdw_cardEdition.LightningOK) {
+					document.getElementById(field + 'Row1').removeAttribute('hidden');
+					document.getElementById(field + 'Row2').setAttribute('hidden', 'true');
+				} else {
+					document.getElementById(field + 'Row1').setAttribute('hidden', 'true');
+					document.getElementById(field + 'Row2').removeAttribute('hidden');
+				}
+			}
 			document.getElementById('lastnameTextBox').focus();
 			document.getElementById('addressbookMenulistLabel').scrollIntoView();
 		},

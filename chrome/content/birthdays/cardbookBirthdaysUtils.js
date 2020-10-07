@@ -1,7 +1,9 @@
 if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-	var { cal } = ChromeUtils.import("resource://calendar/modules/calUtils.jsm");
+	try {
+		var { cal } = ChromeUtils.import("resource://calendar/modules/calUtils.jsm");
+	} catch (e) {}
 	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
 	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 

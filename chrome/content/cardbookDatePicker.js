@@ -1,5 +1,7 @@
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-var { cal } = ChromeUtils.import("resource://calendar/modules/calUtils.jsm");
+try {
+	var { cal } = ChromeUtils.import("resource://calendar/modules/calUtils.jsm");
+} catch (e) {}
 
 class CardBookDatePicker extends MozXULElement {
 	connectedCallback() {

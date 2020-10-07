@@ -1893,7 +1893,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 
 		syncAccount: function (aPrefId, aMode, aFirstSync = true) {
 			try {
-				if (cardbookUtils.isMyAccountSyncing(aPrefId)) {
+				if (cardbookUtils.isMyAccountSyncing(aPrefId) && aMode != "INITIAL") {
 					return;
 				}
 				
@@ -2071,8 +2071,6 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 						var response = cardbookSynchronization.getResponse(aPrefId, aPrefName) + cardbookSynchronization.getDone(aPrefId, aPrefName);
 						if (request == response) {
 							var myPrefIdType = cardbookPreferences.getType(aPrefId);
-							cardbookSynchronization.finishSync(aPrefId, aPrefName, myPrefIdType);
-							cardbookSynchronization.finishMultipleOperations(aPrefId);
 							if (aSync && aSync === true) {
 								if (aMode == "INITIAL") {
 									// Web requests are delayed for a preference value
@@ -2092,6 +2090,9 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 								} else {
 									cardbookSynchronization.syncAccount(aPrefId, aMode);
 								}
+							} else {
+								cardbookSynchronization.finishSync(aPrefId, aPrefName, myPrefIdType);
+								cardbookSynchronization.finishMultipleOperations(aPrefId);
 							}
 							if (aRunBirthdaysAfterLoad) {
 								var total = cardbookSynchronization.getRequest() + cardbookSynchronization.getTotal() + cardbookSynchronization.getResponse() + cardbookSynchronization.getDone();
