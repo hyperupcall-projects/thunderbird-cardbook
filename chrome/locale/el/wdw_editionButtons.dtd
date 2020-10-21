@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Δείτε αποτέλεσμα">
 <!ENTITY viewResultEditionAccesskey "τ">
+<!ENTITY previousEditionLabel "Προηγούμενο">
+<!ENTITY previousEditionAccesskey "Π">
+<!ENTITY nextEditionLabel "Επόμενη">
+<!ENTITY nextEditionAccesskey "E">
 <!ENTITY createEditionLabel "Δημιουργία">
 <!ENTITY createEditionAccesskey "Δ">
 <!ENTITY createAndReplaceEditionLabel "Δημιουργία και αντικατάσταση">

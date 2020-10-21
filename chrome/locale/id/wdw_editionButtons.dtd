@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Tampilan Hasil">
 <!ENTITY viewResultEditionAccesskey "T">
+<!ENTITY previousEditionLabel "Sebelumnya">
+<!ENTITY previousEditionAccesskey "e">
+<!ENTITY nextEditionLabel "Selanjutnya">
+<!ENTITY nextEditionAccesskey "l">
 <!ENTITY createEditionLabel "Buat">
 <!ENTITY createEditionAccesskey "B">
 <!ENTITY createAndReplaceEditionLabel "Buat dan Ganti">

@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Pokaži rezultat">
 <!ENTITY viewResultEditionAccesskey "r">
+<!ENTITY previousEditionLabel "Najdi nazaj">
+<!ENTITY previousEditionAccesskey "j">
+<!ENTITY nextEditionLabel "Naprej">
+<!ENTITY nextEditionAccesskey "N">
 <!ENTITY createEditionLabel "Ustvari">
 <!ENTITY createEditionAccesskey "U">
 <!ENTITY createAndReplaceEditionLabel "Ustvari in zamenjaj">

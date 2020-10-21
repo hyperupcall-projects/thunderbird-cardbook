@@ -63,6 +63,9 @@ if ("undefined" == typeof(cardBookObserverRepository)) {
 			Services.obs.addObserver(aObserver, "cardbook.preferencesChanged", false);
 			
 			Services.obs.addObserver(aObserver, "cardbook.identityChanged", false);
+
+			Services.obs.addObserver(aObserver, "cardbook.mailMode", false);
+			Services.obs.addObserver(aObserver, "cardbook.cardbookMode", false);
 		},
 		
 		unregisterAll: function(aObserver) {
@@ -110,6 +113,9 @@ if ("undefined" == typeof(cardBookObserverRepository)) {
 			Services.obs.removeObserver(aObserver, "cardbook.preferencesChanged");
 
 			Services.obs.removeObserver(aObserver, "cardbook.identityChanged");
+
+			Services.obs.removeObserver(aObserver, "cardbook.mailMode");
+			Services.obs.removeObserver(aObserver, "cardbook.cardbookMode");
 		}
 	};
 };

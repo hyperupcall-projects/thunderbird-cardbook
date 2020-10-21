@@ -53,7 +53,9 @@ class CardBookDatePicker extends MozXULElement {
 	}
 	
 	disconnectedCallback() {
-		super.disconnectedCallback();
+		if (super.disconnectedCallback) {
+			super.disconnectedCallback();
+		}
 		
 		this._attributeObserver.disconnect();
 		

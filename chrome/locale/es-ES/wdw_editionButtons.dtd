@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Ver el resultado">
 <!ENTITY viewResultEditionAccesskey "V">
+<!ENTITY previousEditionLabel "Anterior">
+<!ENTITY previousEditionAccesskey "A">
+<!ENTITY nextEditionLabel "Siguiente">
+<!ENTITY nextEditionAccesskey "S">
 <!ENTITY createEditionLabel "Crear">
 <!ENTITY createEditionAccesskey "C">
 <!ENTITY createAndReplaceEditionLabel "Crear y remplazar">

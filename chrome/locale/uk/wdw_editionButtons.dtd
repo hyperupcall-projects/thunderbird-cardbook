@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Переглянути результат">
 <!ENTITY viewResultEditionAccesskey "П">
+<!ENTITY previousEditionLabel "Попереднє">
+<!ENTITY previousEditionAccesskey "П">
+<!ENTITY nextEditionLabel "Наступна">
+<!ENTITY nextEditionAccesskey "H">
 <!ENTITY createEditionLabel "Створити">
 <!ENTITY createEditionAccesskey "С">
 <!ENTITY createAndReplaceEditionLabel "Створіть і замініть">

@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "結果を表示">
 <!ENTITY viewResultEditionAccesskey "V">
+<!ENTITY previousEditionLabel "前へ">
+<!ENTITY previousEditionAccesskey "P">
+<!ENTITY nextEditionLabel "次へ">
+<!ENTITY nextEditionAccesskey "N">
 <!ENTITY createEditionLabel "作成">
 <!ENTITY createEditionAccesskey "T">
 <!ENTITY createAndReplaceEditionLabel "作成と置換">

@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "显示结果">
 <!ENTITY viewResultEditionAccesskey "V">
+<!ENTITY previousEditionLabel "上一页">
+<!ENTITY previousEditionAccesskey "P">
+<!ENTITY nextEditionLabel "下一页">
+<!ENTITY nextEditionAccesskey "N">
 <!ENTITY createEditionLabel "创建">
 <!ENTITY createEditionAccesskey "T">
 <!ENTITY createAndReplaceEditionLabel "创建和替换">

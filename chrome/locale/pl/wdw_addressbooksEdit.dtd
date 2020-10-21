@@ -3,7 +3,7 @@
 <!ENTITY colorLabel "Kolor:">
 <!ENTITY nameLabel "Nazwa:">
 <!ENTITY nameAccesskey "N">
-<!ENTITY nodesLabel "??Nodes:??">
+<!ENTITY nodesLabel "Węzły:">
 <!ENTITY categoriesNodeLabel "Kategorie">
 <!ENTITY orgNodeLabel "Organizacja">
 <!ENTITY typeLabel "Typ:">
@@ -27,5 +27,5 @@
 <!ENTITY fnFormulaAccesskey "S">
 <!ENTITY resetFnFormulaLabel "Przywróć domyślne">
 <!ENTITY resetFnFormulaAccesskey "P">
-<!ENTITY applyToABButtonLabel "??Apply to…??">
+<!ENTITY applyToABButtonLabel "Wykonaj dla…">
 <!ENTITY applyToABButtonAccesskey "A">

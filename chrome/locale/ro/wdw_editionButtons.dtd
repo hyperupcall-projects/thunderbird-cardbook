@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Afișează rezultatul">
 <!ENTITY viewResultEditionAccesskey "A">
+<!ENTITY previousEditionLabel "Înapoi">
+<!ENTITY previousEditionAccesskey "i">
+<!ENTITY nextEditionLabel "Înainte">
+<!ENTITY nextEditionAccesskey "e">
 <!ENTITY createEditionLabel "Creează">
 <!ENTITY createEditionAccesskey "r">
 <!ENTITY createAndReplaceEditionLabel "Creează și înlocuiește">

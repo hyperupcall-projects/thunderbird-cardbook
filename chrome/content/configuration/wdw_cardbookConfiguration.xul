@@ -880,18 +880,22 @@
 										accesskey="&syncWithLightningOnStartupAccesskey;"
 										preference="extensions.cardbook.syncWithLightningOnStartup"/>
 								</hbox>
-								<hbox align="center">
-									<label value="&calendarEntryTitleLabel;"
-										accesskey="&calendarEntryTitleAccesskey;"
-										control="calendarEntryTitleTextBox"
-										tooltiptext="&calendarEntryTitleTooltip;"
-										id="calendarEntryTitleLabel"/>
-									<textbox id="calendarEntryTitleTextBox" flex="1" onchange="wdw_cardbookConfiguration.preferenceChanged('eventEntryTitle');"
-										preference="extensions.cardbook.eventEntryTitle"/>
-									<button id="resetCalendarEntryTitleButton" label="&resetCalendarEntryTitleButtonLabel;" accesskey="&resetCalendarEntryTitleButtonAccesskey;"
-										oncommand="wdw_cardbookConfiguration.resetCalendarEntryTitle();"/>
-									<splitter flex="1"/>
-								</hbox>
+								<vbox>
+									<hbox align="center">
+										<label value="&calendarEntryTitleLabel;"
+											accesskey="&calendarEntryTitleAccesskey;"
+											control="calendarEntryTitleTextBox"
+											tooltiptext="&calendarEntryTitleTooltip;"
+											id="calendarEntryTitleLabel"/>
+										<textbox id="calendarEntryTitleTextBox" flex="1" onchange="wdw_cardbookConfiguration.preferenceChanged('eventEntryTitle');"
+											preference="extensions.cardbook.eventEntryTitle"/>
+										<button id="resetCalendarEntryTitleButton" label="&resetCalendarEntryTitleButtonLabel;" accesskey="&resetCalendarEntryTitleButtonAccesskey;"
+											oncommand="wdw_cardbookConfiguration.resetCalendarEntryTitle();"/>
+										<splitter flex="1"/>
+									</hbox>
+									<description id="eventEntryTimeDesc" class="indent"/>
+								</vbox>
+								<separator class="thin"/>
 								<hbox align="center">
 									<checkbox id="calendarEntryWholeDayCheckBox" label="&calendarEntryWholeDayLabel;"
 										accesskey="&calendarEntryWholeDayAccesskey;"

@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Resultaat tonen">
 <!ENTITY viewResultEditionAccesskey "R">
+<!ENTITY previousEditionLabel "Vorige">
+<!ENTITY previousEditionAccesskey "r">
+<!ENTITY nextEditionLabel "Volgende">
+<!ENTITY nextEditionAccesskey "l">
 <!ENTITY createEditionLabel "Maken">
 <!ENTITY createEditionAccesskey "M">
 <!ENTITY createAndReplaceEditionLabel "Maken en vervangen">

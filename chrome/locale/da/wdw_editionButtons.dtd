@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Vis resultat">
 <!ENTITY viewResultEditionAccesskey "V">
+<!ENTITY previousEditionLabel "Forrige">
+<!ENTITY previousEditionAccesskey "F">
+<!ENTITY nextEditionLabel "Næste">
+<!ENTITY nextEditionAccesskey "N">
 <!ENTITY createEditionLabel "Opret">
 <!ENTITY createEditionAccesskey "O">
 <!ENTITY createAndReplaceEditionLabel "Opret og erstat">

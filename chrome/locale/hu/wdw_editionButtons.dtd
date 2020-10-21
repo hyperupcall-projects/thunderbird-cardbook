@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Eredmény megtekintése">
 <!ENTITY viewResultEditionAccesskey "r">
+<!ENTITY previousEditionLabel "Előző">
+<!ENTITY previousEditionAccesskey "E">
+<!ENTITY nextEditionLabel "Tovább">
+<!ENTITY nextEditionAccesskey "T">
 <!ENTITY createEditionLabel "Létrehoz">
 <!ENTITY createEditionAccesskey "L">
 <!ENTITY createAndReplaceEditionLabel "Létrehozása és cseréje">

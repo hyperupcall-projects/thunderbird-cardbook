@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Zobacz efekt">
 <!ENTITY viewResultEditionAccesskey "e">
+<!ENTITY previousEditionLabel "Poprzednie">
+<!ENTITY previousEditionAccesskey "P">
+<!ENTITY nextEditionLabel "Następna">
+<!ENTITY nextEditionAccesskey "N">
 <!ENTITY createEditionLabel "Stwórz">
 <!ENTITY createEditionAccesskey "S">
 <!ENTITY createAndReplaceEditionLabel "Stwórz i zastąp">
@@ -22,6 +26,6 @@
 <!ENTITY loadTemplateAccesskey "w">
 <!ENTITY saveTemplateLabel "Zapisz szablon">
 <!ENTITY saveTemplateAccesskey "s">
-<!ENTITY convertVCardsLabel "??Convert vCards??">
-<!ENTITY convertVCardsTooltip "??The vCard version of some contacts is different from the vCard version of your address book, this button may convert these vCards??">
+<!ENTITY convertVCardsLabel "Konwertuj vCards">
+<!ENTITY convertVCardsTooltip "Wersja vCard niektórych kontaktów różni się od wersji książki adresowej, ten przycisk może je przekonwertować.">
 <!ENTITY convertVCardsAccesskey "C">

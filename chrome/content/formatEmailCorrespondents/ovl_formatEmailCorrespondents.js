@@ -69,7 +69,11 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 					var myCardBookResult = {};
 					myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(addresses.value[i], names.value[i]);
 					if (identity) {
-						results.push(names.value[i]);
+						if (address.name) {
+							results.push(address.name);
+						} else {
+							results.push(identity.fullName);
+						}
 					} else if (exclusive) {
 						results.push(myCardBookResult.result);
 					} else {

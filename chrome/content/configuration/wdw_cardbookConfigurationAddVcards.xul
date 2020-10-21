@@ -46,7 +46,7 @@
 						</menulist>
 					</row>
 					<row align="center">
-						<label value="&contactLabel;" control="contactMenulist"/>
+						<label value="&contactVcardLabel;" control="contactMenulist"/>
 						<menulist id="contactMenulist" oncommand="wdw_cardbookConfigurationAddVcards.changeFileName();wdw_cardbookConfigurationAddVcards.changeVCard();">
 							<menupopup id="contactMenupopup"/>
 						</menulist>

@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Zobrazit výsledek">
 <!ENTITY viewResultEditionAccesskey "V">
+<!ENTITY previousEditionLabel "Předchozí">
+<!ENTITY previousEditionAccesskey "P">
+<!ENTITY nextEditionLabel "Další">
+<!ENTITY nextEditionAccesskey "D">
 <!ENTITY createEditionLabel "Vytvořit">
 <!ENTITY createEditionAccesskey "T">
 <!ENTITY createAndReplaceEditionLabel "Vytvořit a nahradit">

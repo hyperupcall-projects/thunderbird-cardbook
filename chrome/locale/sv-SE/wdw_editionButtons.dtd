@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Visa resultat">
 <!ENTITY viewResultEditionAccesskey "V">
+<!ENTITY previousEditionLabel "Föregående">
+<!ENTITY previousEditionAccesskey "F">
+<!ENTITY nextEditionLabel "Nästa">
+<!ENTITY nextEditionAccesskey "N">
 <!ENTITY createEditionLabel "Skapa">
 <!ENTITY createEditionAccesskey "k">
 <!ENTITY createAndReplaceEditionLabel "Skapa och ersätt">

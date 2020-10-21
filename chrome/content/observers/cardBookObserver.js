@@ -42,6 +42,9 @@ if ("undefined" == typeof(cardBookObserver)) {
 				case "cardbook.complexSearchInitLoaded":
 					cardbookSynchronization.loadAccounts();
 					break;
+				case "cardbook.syncFisnished":
+					ovl_cardbookMailContacts.refreshBlueStars();
+					break;
 				case "cardbook.cardCreated":
 				case "cardbook.cardModified":
 				case "cardbook.cardsDeleted":
@@ -67,9 +70,7 @@ if ("undefined" == typeof(cardBookObserver)) {
 				case "cardbook.redoActionDone":
 				case "cardbook.undoActionDone":
 					// for the yellow star
-					if (!("undefined" == typeof(ReloadMessage))) {
-						ReloadMessage();
-					}
+					ovl_cardbookMailContacts.refreshBlueStars();
 					// for the quick filter bar
 					if (!("undefined" == typeof(ovl_cardbook))) {
 						ovl_cardbook.reloadCardBookQFB();
@@ -79,3 +80,17 @@ if ("undefined" == typeof(cardBookObserver)) {
 		}
 	};
 };
+if ("undefined" == typeof(cardboookModeMutationObserver)) {
+	var cardboookModeMutationObserver = {
+		register: function() {
+			var observer = new MutationObserver(function handleMutations(mutations) {
+				cardbookUtils.notifyObservers(document.getElementById("cardboookModeBroadcasterTab").getAttribute("mode") + "Mode");
+			});
+			observer.observe(document.getElementById("cardboookModeBroadcasterTab"), {
+				attributes: true,
+				subtree: true,
+				attributeFilter: ["mode"]
+			});
+		}
+	};
+}

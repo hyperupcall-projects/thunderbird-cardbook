@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Xem kết quả">
 <!ENTITY viewResultEditionAccesskey "X">
+<!ENTITY previousEditionLabel "Trước">
+<!ENTITY previousEditionAccesskey "r">
+<!ENTITY nextEditionLabel "Tiếp">
+<!ENTITY nextEditionAccesskey "i">
 <!ENTITY createEditionLabel "Tạo">
 <!ENTITY createEditionAccesskey "T">
 <!ENTITY createAndReplaceEditionLabel "Tạo và Thay thế">

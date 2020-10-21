@@ -19,7 +19,7 @@ if ("undefined" == typeof(cardbookTypes)) {
 				let myType = cardbookRepository.multilineFields[i];
 				for (var j = 0; j < aCard[myType].length; j++) {
 					let myTempString = aCard[myType][j][2];
-					if (myTempString.startsWith("ITEM")) {
+					if (myTempString.toUpperCase().startsWith("ITEM")) {
 						aCard[myType][j][2] = "ITEM" + myPgNumber;
 						myPgNumber++;
 					}

@@ -413,7 +413,7 @@ if ("undefined" == typeof(cardbookDates)) {
 			// events 
 			var eventsChanged = false;
 			var myNoteArray = aCard.note.split("\n");
-			var myEvents = cardbookUtils.getCardEvents(myNoteArray, aCard.others);
+			var myEvents = cardbookUtils.getEventsFromCard(myNoteArray, aCard.others);
 			if (myEvents.result.length != 0) {
 				for (var i = 0; i < myEvents.result.length; i++) {
 					var myFieldValue = myEvents.result[i][0];

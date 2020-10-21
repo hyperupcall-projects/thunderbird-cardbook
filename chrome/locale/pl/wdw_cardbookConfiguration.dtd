@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "Ogólne">
 <!ENTITY CardBookTabLabel "Karta CardBook">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "Wydanie">
 <!ENTITY IMPPsTabLabel "Komunikatory internetowe">
 <!ENTITY customFieldsTabLabel "Własne pola">
 <!ENTITY listsTabLabel "Listy">
@@ -111,17 +111,17 @@
 <!ENTITY preferEmailEditionAccesskey "D">
 <!ENTITY dateDisplayedFormatLabel "Format daty:">
 <!ENTITY dateDisplayedFormatAccesskey "y">
-<!ENTITY defaultRegionLabel "??Default Region:??">
+<!ENTITY defaultRegionLabel "Domyślny Region:">
 <!ENTITY defaultRegionAccesskey "D">
-<!ENTITY defaultRegionTooltip "??Default region for addresses and formatting phone numbers.??">
+<!ENTITY defaultRegionTooltip "Domyślny region dla adresów i formatowania numerów telefonów.">
 <!ENTITY preferenceGroupboxLabel "Oznaczenie Podstawowy">
 <!ENTITY usePreferenceValueLabel "Używaj wartości ustawienia (tylko vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "Y">
 <!ENTITY preferenceValueLabel "Etykieta oznaczenia Podstawowy">
 <!ENTITY preferenceValueAccesskey "o">
 
-<!ENTITY editionGroupboxLabel "??Fields selector??">
-<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY editionGroupboxLabel "Wybór pól">
+<!ENTITY editionWarn "Przy edytowaniu kontaktu CardBook będzie domyślnie wyświetlał tylko te zaznaczone pola.">
 <!ENTITY selectAllFieldsLabel "Zaznacz wszystko">
 
 <!ENTITY ABtypesGroupboxLabel "Książka adresowa">
@@ -168,8 +168,8 @@
 <!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "Usuń">
 <!ENTITY deleteIMPPAccesskey "U">
-<!ENTITY URLPhoneGroupboxLabel "??URL opening for soft phones??">
-<!ENTITY URLPhoneGroupboxWarn "??This section applies if you have selected the url protocol for phone. The URL should contain $1, referring to the phone number.??">
+<!ENTITY URLPhoneGroupboxLabel "URL dla telefonów programowych">
+<!ENTITY URLPhoneGroupboxWarn "Ta sekcja dotyczy sytuacji gdy wybrałeś protokół url dla telefonu. URL powinien zawierać $1, odnoszący się do numeru telefonu.">
 <!ENTITY URLPhoneURLLabel "URL:">
 <!ENTITY URLPhoneURLAccesskey "R">
 <!ENTITY URLPhoneUserLabel "Nazwa użytkownika:">
@@ -178,11 +178,11 @@
 <!ENTITY URLPhonePasswordAccesskey "H">
 <!ENTITY URLPhonePasswordShowLabel "Pokaż">
 <!ENTITY URLPhonePasswordShowAccesskey "P">
-<!ENTITY URLPhoneBackgroundLabel "??Run in background??">
+<!ENTITY URLPhoneBackgroundLabel "Uruchom w tle">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 <!ENTITY encryptionGroupboxLabel "Szyfrowanie wiadomości">
-<!ENTITY encryptionExplanation "??CardBook may encrypt your local data. For this purpose, it will use a secret key stored in the Password Manager. If you loose this key, the recovery of your local data is impossible. For a complete protection, activating the Thunderbird master password feature is recommended.??">
-<!ENTITY localDataEncryptionEnabledLabel "??Encrypt locally cached cards??">
+<!ENTITY encryptionExplanation "CardBook może szyfrować lokalne dane. Do tego celu użyje tajnego klucza zapisanego w Managerze Haseł. Jeśli stracisz ten klucz odzyskanie Twoich danych będzie niemożliwe. W celu osiągnięcia pełnej ochrony zalecana jest aktywacja hasła głównego Thunderbird.">
+<!ENTITY localDataEncryptionEnabledLabel "Zaszyfruj lokalnie zapisane karty ">
 <!ENTITY localDataEncryptionEnabledAccesskey "E">
 
 <!ENTITY customFieldRankLabel "Kolejność">
@@ -214,7 +214,7 @@
 
 <!ENTITY syncGroupboxLabel "Synchronizacja">
 <!ENTITY syncWarn "Synchronizacja wysyła Twoje zmiany do zdalnego serwera, a zmiany na serwerze do Ciebie.">
-<!ENTITY syncAfterChangeLabel "??Synchronize after changes??">
+<!ENTITY syncAfterChangeLabel "Synchronizuj po zmianach">
 <!ENTITY syncAfterChangeAccesskey "c">
 <!ENTITY initialSyncLabel "Wykonaj początkową synchronizację przy uruchomieniu Thunderbirda">
 <!ENTITY initialSyncAccesskey "W">

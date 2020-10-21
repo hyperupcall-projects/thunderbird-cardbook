@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "Peržiūrėti rezultatą">
 <!ENTITY viewResultEditionAccesskey "P">
+<!ENTITY previousEditionLabel "Ankstesnis">
+<!ENTITY previousEditionAccesskey "n">
+<!ENTITY nextEditionLabel "Kitas">
+<!ENTITY nextEditionAccesskey "K">
 <!ENTITY createEditionLabel "Sukurti">
 <!ENTITY createEditionAccesskey "S">
 <!ENTITY createAndReplaceEditionLabel "Sukurti ir pakeisti">

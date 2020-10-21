@@ -1,5 +1,9 @@
 <!ENTITY viewResultEditionLabel "عرض النتيجة">
 <!ENTITY viewResultEditionAccesskey "V">
+<!ENTITY previousEditionLabel "السابق">
+<!ENTITY previousEditionAccesskey "P">
+<!ENTITY nextEditionLabel "التالية">
+<!ENTITY nextEditionAccesskey "N">
 <!ENTITY createEditionLabel "إنشاء">
 <!ENTITY createEditionAccesskey "T">
 <!ENTITY createAndReplaceEditionLabel "إنشاء واستبدال">

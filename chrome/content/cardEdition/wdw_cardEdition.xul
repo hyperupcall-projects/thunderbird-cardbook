@@ -45,7 +45,7 @@
 	
 	<script src="chrome://cardbook/content/cardbookRichContext.js"/>
 	<script src="chrome://cardbook/content/observers/cardBookObserverRepository.js"/>
-	<script src="chrome://cardbook/content/observers/cardBookEditionPrefObserver.js"/>
+	<script src="chrome://cardbook/content/observers/cardBookEditionObserver.js"/>
 	<script src="chrome://cardbook/content/preferences/cardbookPreferences.js"/>
 	<script src="chrome://cardbook/content/cardbookClipboard.js"/>
 	<script src="chrome://cardbook/content/cardbookUtils.js"/>
@@ -465,6 +465,8 @@
 			<!-- notificationbox will be added here lazily. -->
 		</vbox>
 		<spacer flex="1"/>
+		<button id="previousEditionLabel" label="&previousEditionLabel;" accesskey="&previousEditionAccesskey;" oncommand="wdw_cardEdition.changeContact('previous');"/>
+		<button id="nextEditionLabel" label="&nextEditionLabel;" accesskey="&nextEditionAccesskey;" oncommand="wdw_cardEdition.changeContact('next');"/>
 		<menulist id="fieldsMenulist" flex="1">
 			<menupopup id="fieldsMenupopup"
 				onpopuphiding="wdw_cardEdition.changeEditionFields();return event.explicitOriginalTarget.localName != 'menuitem'" ignorekeys="true">
