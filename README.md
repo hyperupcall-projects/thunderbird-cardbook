@@ -288,6 +288,7 @@ You are welcomed to contribute to this project by:
 * Han Knols ([nl](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/nl)) [Nu downloaden](https://addons.thunderbird.net/nl/addon/cardbook/)
 * Adam Gorzkiewicz ([pl](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/pl)) [Pobierz](https://addons.thunderbird.net/pl/addon/cardbook/)
 * Dominik Wnęk ([pl](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/pl)) [Pobierz](https://addons.thunderbird.net/pl/addon/cardbook/)
+* SecretOfSteel ([pl](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/pl)) [Pobierz](https://addons.thunderbird.net/pl/addon/cardbook/)
 * Tel Amiel ([pt-BR](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/pt-BR)) [Baixar agora](https://addons.thunderbird.net/pt-BR/addon/cardbook/)
 * [André Bação](https://github.com/abacao) ([pt-PT](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/pt-PT)) [Transferir agora](https://addons.thunderbird.net/pt-PT/addon/cardbook/)
 * Lucian Burca ([ro](https://gitlab.com/CardBook/CardBook/tree/master/chrome/locale/ro)) [Descarcă acum](https://addons.thunderbird.net/ro/addon/cardbook/)
