@@ -359,7 +359,11 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								this.class1 = vCardDataArrayTrailer;
 								break;
 							case "KEY":
-								this.key = vCardDataArrayHeaderOption + ":" + vCardDataArrayTrailer;
+								if (vCardDataArrayHeaderOption) {
+									this.key = vCardDataArrayHeaderOption + ":" + vCardDataArrayTrailer;
+								} else {
+									this.key = vCardDataArrayTrailer;
+								}
 								break;
 							case "REV":
 								this.rev = vCardDataArrayTrailer;
@@ -395,7 +399,11 @@ if ("undefined" == typeof(cardbookCardParser)) {
 								this.geo = vCardDataArrayTrailer;
 								break;
 							case "AGENT":
-								this.agent = vCardDataArrayHeaderOption + ":" + vCardDataArrayTrailer;
+								if (vCardDataArrayHeaderOption) {
+									this.agent = vCardDataArrayHeaderOption + ":" + vCardDataArrayTrailer;
+								} else {
+									this.agent = vCardDataArrayTrailer;
+								}
 								break;
 							case "IMPP":
 								if (vCardDataArrayTrailer) {
