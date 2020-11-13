@@ -1,6 +1,6 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Filă CardBook">
-<!ENTITY editionTabLabel "??Edition??">
+<!ENTITY editionTabLabel "Ediție">
 <!ENTITY IMPPsTabLabel "Comunicații">
 <!ENTITY customFieldsTabLabel "Câmpuri personalizate">
 <!ENTITY listsTabLabel "Liste">
@@ -120,8 +120,8 @@
 <!ENTITY preferenceValueLabel "Eticheta câmpului valoare de preferință">
 <!ENTITY preferenceValueAccesskey "v">
 
-<!ENTITY editionGroupboxLabel "??Fields selector??">
-<!ENTITY editionWarn "??When editing a contact, CardBook will display by default only those selected fields.??">
+<!ENTITY editionGroupboxLabel "Selector de câmpuri">
+<!ENTITY editionWarn "Când modifici un contact, CardBook va afișa în mod implicit numai acele câmpuri selectate.">
 <!ENTITY selectAllFieldsLabel "Selectează tot">
 
 <!ENTITY ABtypesGroupboxLabel "Agendă">

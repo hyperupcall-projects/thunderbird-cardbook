@@ -1,4 +1,4 @@
-<!ENTITY daysLeftColumnLabel "Días faltantes">
+<!ENTITY daysLeftColumnLabel "Días restantes">
 <!ENTITY nameColumnLabel "Nombre">
 <!ENTITY ageColumnLabel "Edad">
 <!ENTITY dateOfBirthColumnLabel "Fecha del evento">

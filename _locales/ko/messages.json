@@ -10,7 +10,7 @@
 	},
 	
 	"browserActionTitle": {
-		"message": "연락처",
+		"message": "CardBook",
 		"description": "연락처 탭으로 전환하십시오"
 	}
 }

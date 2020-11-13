@@ -39,12 +39,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 		},
 
-   	showCorrectTabs: function () {
-		document.getElementById('mailPopularityTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.mailPopularityTabView"));
-		document.getElementById('technicalTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.technicalTabView"));
-		document.getElementById('vcardTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.vcardTabView"));
-		document.getElementById('cardbookTabbox').selectedTab = document.getElementById("generalTab");
-	},
+		showCorrectTabs: function () {
+			document.getElementById('mailPopularityTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.mailPopularityTabView"));
+			document.getElementById('technicalTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.technicalTabView"));
+			document.getElementById('vcardTab').setAttribute("collapsed", !cardbookPreferences.getBoolPref("extensions.cardbook.vcardTabView"));
+			document.getElementById('cardbookTabbox').selectedTab = document.getElementById("generalTab");
+		},
 
 		addTreeColumns: function () {
 			if (cardbookRepository.cardbookReorderMode == "NOREORDER") {
@@ -86,6 +86,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		loadFirstWindow: function () {
+			window.setCursor("auto");
 			cardBookWindowObserver.register();
 			cardBookWindowPrefObserver.register();
 			cardBookWindowMutationObserver.register();

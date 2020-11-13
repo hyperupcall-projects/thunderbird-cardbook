@@ -5,7 +5,7 @@
 <!ENTITY searchContacts.label "Buscar:">
 <!ENTITY searchContacts.accesskey "C">
 <!ENTITY nameLabel "Nombre">
-<!ENTITY ABLabel "Directorio">
+<!ENTITY ABLabel "Libreta de direcciones">
 <!ENTITY emailLabel "Direcciones de correo electrónico">
 <!ENTITY addtoReplytoFieldMenu.label "Añadir al campo Responder a">
 <!ENTITY addtoReplytoFieldMenu.accesskey "R">

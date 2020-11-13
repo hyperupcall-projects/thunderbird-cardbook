@@ -1,37 +1,37 @@
 <!ENTITY wdw_cardbookWindowLabel "CardBook">
 
-<!ENTITY enableAccountsTooltip "Activar o desactivar los directorios durante las búsquedas y sincronizaciones.">
-<!ENTITY colorAccountsTooltip "Elegir un color para los directorios durante las búsquedas sobre varios directorios.">
-<!ENTITY readonlyAccountsTooltip "Poner o no los directorios en solo lectura.">
+<!ENTITY enableAccountsTooltip "Habilite o deshabilite la búsqueda y sincronización de libretas de direcciones.">
+<!ENTITY colorAccountsTooltip "Resultados de búsqueda de las libretas de direcciones en color (se utilizan cuando las búsquedas abarcan varias libretas de direcciones)">
+<!ENTITY readonlyAccountsTooltip "Configurar las libretas de direcciones en modo de solo lectura o lectura y escritura.">
 <!ENTITY searchRemoteLabel "Esta libreta de direcciones muestra contactos solo tras una búsqueda">
 
-<!ENTITY cardbookAccountMenuLabel "Directorio">
+<!ENTITY cardbookAccountMenuLabel "Libreta de direcciones">
 
-<!ENTITY cardbookAccountMenuAddServerLabel "Nuevo directorio">
-<!ENTITY cardbookAccountMenuEditServerLabel "Modificar el directorio">
-<!ENTITY cardbookAccountMenuCloseServerLabel "Eliminar el directorio">
-<!ENTITY cardbookAccountMenuSyncLabel "Sincronizar el directorio">
-<!ENTITY cardbookAccountMenuSyncsLabel "Sincronizar todos los directorios">
+<!ENTITY cardbookAccountMenuAddServerLabel "Nueva libreta de direcciones">
+<!ENTITY cardbookAccountMenuEditServerLabel "Editar la libreta de direcciones">
+<!ENTITY cardbookAccountMenuCloseServerLabel "Eliminar la libreta de direcciones">
+<!ENTITY cardbookAccountMenuSyncLabel "Sincronizar la libreta de direcciones">
+<!ENTITY cardbookAccountMenuSyncsLabel "Sincronizar todas las libreta de direcciones">
 
 <!ENTITY cardbookContactsMenuLabel "Contactos">
 
 <!ENTITY cardbookToolsMenuLabel "Herramientas">
-<!ENTITY cardbookToolsMenuBirthdayListLabel "Lista de cumpleaños">
-<!ENTITY cardbookToolsMenuSyncLightningLabel "Adición de los cumpleaños en el calendario">
-<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Búsqueda de los contactos duplicados en todos los directorios">
-<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Búsqueda de los contactos duplicados en el directorio corriente">
-<!ENTITY cardbookToolsMenuPrefsLabel "Configuración de CardBook">
+<!ENTITY cardbookToolsMenuBirthdayListLabel "Ver la lista de cumpleaños">
+<!ENTITY cardbookToolsMenuSyncLightningLabel "Añadir los cumpleaños al calendario">
+<!ENTITY cardbookToolsMenuFindAllDuplicatesLabel "Buscar contactos duplicados en todas las libretas de direcciones">
+<!ENTITY cardbookToolsMenuFindSingleDuplicatesLabel "Buscar contactos duplicados en la libreta de direcciones actual">
+<!ENTITY cardbookToolsMenuPrefsLabel "Preferencias de CardBook">
 
 <!ENTITY cardbookToolbarLabel "Barra de herramientas de CardBook">
 <!ENTITY cardbookToolbarAccesskey "C">
-<!ENTITY cardbookABPaneToolbarLabel "Barre de herramientas del panel de directorios CardBook">
+<!ENTITY cardbookABPaneToolbarLabel "Barra de herramientas del panel de la libreta de direcciones de CardBook">
 <!ENTITY cardbookABPaneToolbarAccesskey "p">
 <!ENTITY CustomizeCardBookToolbarLabel "Personalizar…">
 <!ENTITY CustomizeCardBookToolbarAccesskey "P">
-<!ENTITY cardbookToolbarAddServerButtonLabel "Nuevo directorio">
-<!ENTITY cardbookToolbarAddServerButtonTooltip "Añadir un directorio local o remoto">
+<!ENTITY cardbookToolbarAddServerButtonLabel "Nueva libreta de direcciones">
+<!ENTITY cardbookToolbarAddServerButtonTooltip "Añadir una libreta de direcciones local o remota">
 <!ENTITY cardbookToolbarSyncButtonLabel "Sincronizar">
-<!ENTITY cardbookToolbarSyncButtonTooltip "Sincronizar todos los directorios remotos">
+<!ENTITY cardbookToolbarSyncButtonTooltip "Sincronizar todas las libretas de direcciones remotas">
 <!ENTITY cardbookToolbarWriteButtonLabel "Escribir">
 <!ENTITY cardbookToolbarWriteButtonTooltip "Crear un nuevo mensaje">
 <!ENTITY cardbookToolbarChatButtonLabel "Conectar a">
@@ -41,27 +41,27 @@
 <!ENTITY cardbookToolbarAddContactButtonLabel "Nuevo contacto">
 <!ENTITY cardbookToolbarAddContactButtonTooltip "Crear un nuevo contacto">
 <!ENTITY cardbookToolbarAddListButtonLabel "Nueva lista">
-<!ENTITY cardbookToolbarAddListButtonTooltip "Crear una nueva lista de difusión">
-<!ENTITY cardbookToolbarEditButtonLabel "Modificar">
-<!ENTITY cardbookToolbarEditButtonTooltip "Permite la modificación de un contacto">
+<!ENTITY cardbookToolbarAddListButtonTooltip "Nueva lista de correo">
+<!ENTITY cardbookToolbarEditButtonLabel "Editar">
+<!ENTITY cardbookToolbarEditButtonTooltip "Editar el contacto seleccionado">
 <!ENTITY cardbookToolbarRemoveButtonLabel "Eliminar">
-<!ENTITY cardbookToolbarRemoveButtonTooltip "Permite la supresión de un contacto">
-<!ENTITY cardbookToolbarPrintButtonLabel "Vista preliminar">
-<!ENTITY cardbookToolbarPrintButtonTooltip "Permite imprimir la selección">
+<!ENTITY cardbookToolbarRemoveButtonTooltip "Eliminar contacto seleccionado">
+<!ENTITY cardbookToolbarPrintButtonLabel "Vista previa">
+<!ENTITY cardbookToolbarPrintButtonTooltip "Vista previa de la selección">
 <!ENTITY cardbookToolbarBackButtonLabel "Deshacer">
 <!ENTITY cardbookToolbarBackButtonTooltip "Deshacer la última acción">
 <!ENTITY cardbookToolbarForwardButtonLabel "Rehacer">
 <!ENTITY cardbookToolbarForwardButtonTooltip "Rehacer una acción">
 <!ENTITY cardbookToolbarAppMenuButtonLabel "Menú CardBook">
 <!ENTITY cardbookToolbarAppMenuButtonTooltip "Menú CardBook">
-<!ENTITY cardbookToolbarSearchBoxLabel "Búsqueda de los contactos">
-<!ENTITY cardbookToolbarSearchBoxTooltip "Búsqueda de los contactos">
-<!ENTITY cardbookToolbarComplexSearchLabel "Búsqueda avanzada">
-<!ENTITY cardbookToolbarComplexSearchTooltip "Búsqueda según condiciones múltiples">
+<!ENTITY cardbookToolbarSearchBoxLabel "Búsqueda de contactos">
+<!ENTITY cardbookToolbarSearchBoxTooltip "Búsqueda de contactos">
+<!ENTITY cardbookToolbarComplexSearchLabel "Búsqueda guardada">
+<!ENTITY cardbookToolbarComplexSearchTooltip "Crea una nueva carpeta de búsqueda guardada">
 <!ENTITY cardbookToolbarThMenuButtonLabel "Menú de la aplicación">
 <!ENTITY cardbookToolbarThMenuButtonTooltip "Mostrar el menú de &brandShortName;">
-<!ENTITY cardbookToolbarABMenuLabel "Vista de directorios">
-<!ENTITY cardbookToolbarABMenuTooltip "Filtrar la manera de mostrar los directorios">
+<!ENTITY cardbookToolbarABMenuLabel "Vista de libretas de direcciones">
+<!ENTITY cardbookToolbarABMenuTooltip "Filtrar cómo se muestran las libretas de direcciones">
 
 <!ENTITY generalTabLabel "General">
 <!ENTITY mailPopularityTabLabel "Popularidad de los correos electrónicos">
@@ -88,55 +88,55 @@
 <!ENTITY soundURILabel "Sonido">
 <!ENTITY prodidLabel "Prodid">
 <!ENTITY sortstringLabel "Cadena de clasificación (sort-string)">
-<!ENTITY uidLabel "Uid">
+<!ENTITY uidLabel "ID de contacto">
 <!ENTITY versionLabel "Versión">
 <!ENTITY tzLabel "Zona horaria">
 
-<!ENTITY dirPrefIdLabel "Id del directorio">
-<!ENTITY cardurlLabel "URL del contacto">
-<!ENTITY cacheuriLabel "URI del caché">
+<!ENTITY dirPrefIdLabel "ID de la libreta de direcciones">
+<!ENTITY cardurlLabel "URL de la tarjeta">
+<!ENTITY cacheuriLabel "URI de la caché">
 <!ENTITY revLabel "Última actualización">
 <!ENTITY etagLabel "Etag">
 
-<!ENTITY localizeadrTreeLabel "Localizar">
+<!ENTITY localizeadrTreeLabel "Mostrar en el mapa">
 <!ENTITY toEmailEmailTreeLabel "Escribir un nuevo mensaje">
-<!ENTITY ccEmailEmailTreeLabel "Escribir un nuevo mensaje (copia / cc)">
-<!ENTITY bccemailemailTreeLabel "Escribir un nuevo mensaje (copia oculta / bcc)">
-<!ENTITY findemailemailTreeLabel "Encontrar los correos electrónicos de esta dirección de correo">
-<!ENTITY findeventemailTreeLabel "Encontrar los eventos de esta dirección de correo">
+<!ENTITY ccEmailEmailTreeLabel "Escribir un nuevo mensaje (copia/cc)">
+<!ENTITY bccemailemailTreeLabel "Escribir un nuevo mensaje (copia oculta/bcc)">
+<!ENTITY findemailemailTreeLabel "Buscar correos electrónicos relacionados con esta dirección de correo electrónico">
+<!ENTITY findeventemailTreeLabel "Buscar eventos de calendario relacionados con esta dirección de correo electrónico">
 <!ENTITY openURLTreeLabel "Abrir la URL">
 
 <!ENTITY toEmailCardFromAccountsOrCatsLabel "Escribir un nuevo mensaje">
 <!ENTITY toEmailCardFromCardsLabel "Escribir un nuevo mensaje">
-<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Escribir un nuevo mensaje (copia / cc)">
-<!ENTITY ccEmailCardFromCardsLabel "Escribir un nuevo mensaje (copia / cc)">
-<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Escribir un nuevo mensaje (copia oculta / bcc)">
-<!ENTITY bccEmailCardFromCardsLabel "Escribir un nuevo mensaje (copia oculta / bcc)">
+<!ENTITY ccEmailCardFromAccountsOrCatsLabel "Escribir un nuevo mensaje (copia/cc)">
+<!ENTITY ccEmailCardFromCardsLabel "Escribir un nuevo mensaje (copia/cc)">
+<!ENTITY bccEmailCardFromAccountsOrCatsLabel "Escribir un nuevo mensaje (copia oculta/bcc)">
+<!ENTITY bccEmailCardFromCardsLabel "Escribir un nuevo mensaje (copia oculta/bcc)">
 <!ENTITY shareCardByEmailFromAccountsOrCatsLabel "Compartir por correo electrónico">
 <!ENTITY shareCardByEmailFromCardsLabel "Compartir por correo electrónico">
 <!ENTITY categoryLabel "Categoría">
-<!ENTITY findEmailsFromCardsLabel "Encontrar los correos electrónicos del contacto">
-<!ENTITY findEventsFromCardsLabel "Encontrar los eventos del contacto">
-<!ENTITY localizeCardFromCardsLabel "Ubicar">
-<!ENTITY openURLCardFromCardsLabel "Abrir las URLs">
+<!ENTITY findEmailsFromCardsLabel "Buscar correos electrónicos relacionados con este contacto">
+<!ENTITY findEventsFromCardsLabel "Buscar eventos de calendario relacionados con este contacto">
+<!ENTITY localizeCardFromCardsLabel "Mostrar en el mapa">
+<!ENTITY openURLCardFromCardsLabel "Abrir las URL">
 <!ENTITY cutCardFromAccountsOrCatsLabel "Cortar">
 <!ENTITY cutCardFromCardsLabel "Cortar">
 <!ENTITY copyCardFromAccountsOrCatsLabel "Copiar">
 <!ENTITY copyCardFromCardsLabel "Copiar">
 <!ENTITY pasteCardFromAccountsOrCatsLabel "Pegar">
 <!ENTITY pasteCardFromCardsLabel "Pegar">
-<!ENTITY pasteEntryLabel "Pegar la línea">
-<!ENTITY exportCardToFileLabel "Exportar hacia un archivo">
-<!ENTITY exportCardToDirLabel "Exportar hacia una carpeta">
+<!ENTITY pasteEntryLabel "Pegar entrada">
+<!ENTITY exportCardToFileLabel "Exportar a un archivo">
+<!ENTITY exportCardToDirLabel "Exportar a un directorio">
 <!ENTITY importCardFromFileLabel "Importar contactos desde un archivo">
-<!ENTITY importCardFromDirLabel "Importar contactos desde una carpeta">
-<!ENTITY findDuplicatesFromAccountsOrCatsLabel "Búsqueda de contactos duplicados en el directorio corriente">
+<!ENTITY importCardFromDirLabel "Importar contactos desde un directorio">
+<!ENTITY findDuplicatesFromAccountsOrCatsLabel "Buscar contactos duplicados en la libreta de direcciones actual">
 <!ENTITY generateFnFromAccountsOrCatsLabel "Generar los nombres mostrados">
 <!ENTITY mergeCardsFromCardsLabel "Fusionar los contactos">
 <!ENTITY duplicateCardFromCardsLabel "Duplicar el contacto">
 <!ENTITY convertListToCategoryFromCardsLabel "Convertir la lista en categoría">
-<!ENTITY editAccountFromAccountsOrCatsLabel "Editar el directorio">
-<!ENTITY syncAccountFromAccountsOrCatsLabel "Sincronizar el directorio">
-<!ENTITY removeAccountFromAccountsOrCatsLabel "Eliminar el directorio">
+<!ENTITY editAccountFromAccountsOrCatsLabel "Editar la libreta de direcciones">
+<!ENTITY syncAccountFromAccountsOrCatsLabel "Sincronizar la libreta de direcciones">
+<!ENTITY removeAccountFromAccountsOrCatsLabel "Eliminar la libreta de direcciones">
 
 <!ENTITY IMPPMenuLabel "Conectar a">

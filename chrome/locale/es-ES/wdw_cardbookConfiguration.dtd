@@ -1,7 +1,7 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Pestaña">
 <!ENTITY editionTabLabel "Edición">
-<!ENTITY IMPPsTabLabel "Comunicaciones">
+<!ENTITY IMPPsTabLabel "Comunicar">
 <!ENTITY customFieldsTabLabel "Campos personalizados">
 <!ENTITY listsTabLabel "Listas">
 <!ENTITY syncTabLabel "Sincronizaciones">
@@ -12,14 +12,14 @@
 <!ENTITY integrationGroupboxLabel "Integración con Thunderbird">
 <!ENTITY autocompletionLabel "Sugestión de direcciones de correo electrónico realizada por CardBook">
 <!ENTITY autocompletionAccesskey "e">
-<!ENTITY autocompletionTooltip "Remplaza la sugestión de direcciones de correo electrónico estándar por la sugestión de CardBook. Si está activa, se utilizarán las direcciones de correo electrónico de los directorios CardBook y de los correos electrónicos colectados.">
+<!ENTITY autocompletionTooltip "Extiende el autocompletado estándar de contactos en las libretas de direcciones de Thunderbird con un autocompletado de contactos en las libretas de direcciones de CardBook.">
 <!ENTITY autocompleteSortByPopularityLabel "Ordenar las direcciones de correo electrónico por popularidad">
 <!ENTITY autocompleteSortByPopularityAccesskey "T">
 <!ENTITY autocompleteProposeConcatEmailsLabel "Proponer las direcciones de correo electrónico concatenadas por contacto">
 <!ENTITY autocompleteProposeConcatEmailsAccesskey "c">
-<!ENTITY autocompleteShowAddressbookLabel "Ver el nombre del directorio">
-<!ENTITY autocompleteShowAddressbookAccesskey "V">
-<!ENTITY autocompleteWithColorLabel "Usar el color del directorio">
+<!ENTITY autocompleteShowAddressbookLabel "Mostrar el nombre de la libreta de direcciones">
+<!ENTITY autocompleteShowAddressbookAccesskey "M">
+<!ENTITY autocompleteWithColorLabel "Usar el color de la libreta de direcciones">
 <!ENTITY autocompleteWithColorAccesskey "c">
 <!ENTITY autocompleteRestrictSearchLabel "Restringir los campos en los cuales buscar">
 <!ENTITY autocompleteRestrictSearchAccesskey "R">
@@ -27,45 +27,45 @@
 <!ENTITY chooseAutocompleteRestrictSearchFieldsButtonAccesskey "M">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonLabel "Vaciar">
 <!ENTITY resetAutocompleteRestrictSearchFieldsButtonAccesskey "R">
-<!ENTITY useColorLabel "Usar el color del directorio para:">
+<!ENTITY useColorLabel "Usar el color de la libreta de direcciones para:">
 <!ENTITY useColorBackgroundLabel "El color del fondo">
 <!ENTITY useColorBackgroundAccesskey "f">
 <!ENTITY useColorTextLabel "El color del texto">
 <!ENTITY useColorTextAccesskey "x">
-<!ENTITY useColorNothingLabel "Nada">
+<!ENTITY useColorNothingLabel "No usar">
 <!ENTITY useColorNothingAccesskey "N">
-<!ENTITY exclusiveLabel "CardBook, única fuente para los contactos">
+<!ENTITY exclusiveLabel "Fuente única de contactos">
 <!ENTITY exclusiveAccesskey "U">
-<!ENTITY exclusiveTooltip "Si está desactivada, esta opción permite la búsqueda de contactos en los directorios estándar de Thunderbird para las estrellas amarillas, para el nombre mostrado en los correos electrónicos y la sugestión de direcciones de correo.">
+<!ENTITY exclusiveTooltip "Si deshabilita esta opción, podrá recuperar las estrellas amarillas, el nombre a mostrar del correo electrónico y el autocompletado del correo electrónico en los contactos de las libretas de direcciones estándar de Thunderbird.">
 <!ENTITY accountsRestrictionsLabel "Restricciones de acceso para las cuentas de correo electrónico">
-<!ENTITY accountsRestrictionsEnabledLabel "Activo">
+<!ENTITY accountsRestrictionsEnabledLabel "Habilitado">
 <!ENTITY accountsRestrictionsMailNameLabel "Cuenta de correo electrónico">
-<!ENTITY accountsRestrictionsABNameLabel "Directorio">
+<!ENTITY accountsRestrictionsABNameLabel "Libreta de direcciones">
 <!ENTITY accountsRestrictionsCatNameLabel "Categoría">
 <!ENTITY accountsRestrictionsIncludeNameLabel "Tipo">
 <!ENTITY addRestrictionLabel "Añadir">
 <!ENTITY addRestrictionAccesskey "A">
-<!ENTITY renameRestrictionLabel "Modificar">
-<!ENTITY renameRestrictionAccesskey "M">
+<!ENTITY renameRestrictionLabel "Editar">
+<!ENTITY renameRestrictionAccesskey "E">
 <!ENTITY deleteRestrictionLabel "Eliminar">
 <!ENTITY deleteRestrictionAccesskey "S">
-<!ENTITY emailsCollectionLabel "Colecta de las direcciones de los correos electrónicos de salida">
-<!ENTITY emailsCollectionTooltip "Se añade a la colecta de direcciones de correo electrónico estándar. está activa, las direcciones de correo electrónico que no se encuentran en los directorios CardBook serán añadidas en el o los directorios elegidos.">
-<!ENTITY emailsCollectionEnabledLabel "Activo">
+<!ENTITY emailsCollectionLabel "Recopilar las direcciones de los correos electrónicos de salida">
+<!ENTITY emailsCollectionTooltip "Extiende la recopilación de direcciones de correo electrónico salientes estándar de Thunderbird. Si está habilitado, las direcciones de correo electrónico que no estén presentes en ninguna libreta de direcciones de CardBook se añadirán a las libretas de direcciones seleccionadas.">
+<!ENTITY emailsCollectionEnabledLabel "Habilitado">
 <!ENTITY emailsCollectionMailNameLabel "Cuenta de correo electrónico">
-<!ENTITY emailsCollectionABNameLabel "Directorio">
+<!ENTITY emailsCollectionABNameLabel "Libreta de direcciones">
 <!ENTITY emailsCollectionCatNameLabel "Categoría">
 <!ENTITY addEmailsCollectionLabel "Añadir">
 <!ENTITY addEmailsCollectionAccesskey "A">
-<!ENTITY renameEmailsCollectionLabel "Modificar">
-<!ENTITY renameEmailsCollectionAccesskey "M">
+<!ENTITY renameEmailsCollectionLabel "Editar">
+<!ENTITY renameEmailsCollectionAccesskey "E">
 <!ENTITY deleteEmailsCollectionLabel "Eliminar">
 <!ENTITY deleteEmailsCollectionAccesskey "S">
-<!ENTITY logGroupboxLabel "Diario">
-<!ENTITY debugModeLabel "Modo debug">
+<!ENTITY logGroupboxLabel "Registro">
+<!ENTITY debugModeLabel "Modo de depuración">
 <!ENTITY debugModeAccesskey "d">
-<!ENTITY debugModeTooltip "Activar este modo para generar más información en los diarios.">
-<!ENTITY statusInformationLineNumberLabel "Número de líneas del archivo de diario:">
+<!ENTITY debugModeTooltip "Habilite el modo de depuración para ampliar el registro.">
+<!ENTITY statusInformationLineNumberLabel "Número de líneas guardadas en el archivo de registro:">
 <!ENTITY statusInformationLineNumberAccesskey "N">
 
 <!ENTITY tabsEditingGroupboxLabel "Mostrar las pestañas">
@@ -104,27 +104,27 @@
 <!ENTITY adrFormulaCaption "Dirección">
 <!ENTITY adrFormulaLabel "Formato de las direcciones:">
 <!ENTITY adrFormulaAccesskey "F">
-<!ENTITY resetAdrFormulaLabel "Vaciar">
+<!ENTITY resetAdrFormulaLabel "Restaurar valores predeterminados">
 <!ENTITY resetAdrFormulaAccesskey "R">
 <!ENTITY miscEditingGroupboxLabel "Diverso">
 <!ENTITY preferEmailEditionLabel "En vez de enviar un correo electrónico, hacer un doble clic sobre un contacto activa a la edición">
 <!ENTITY preferEmailEditionAccesskey "A">
-<!ENTITY dateDisplayedFormatLabel "Formato de la fecha:">
+<!ENTITY dateDisplayedFormatLabel "Formato de fecha:">
 <!ENTITY dateDisplayedFormatAccesskey "d">
 <!ENTITY defaultRegionLabel "Región por defecto:">
 <!ENTITY defaultRegionAccesskey "e">
 <!ENTITY defaultRegionTooltip "Esta región será la región por defecto para las direcciones y será usada para formatear los números de teléfono.">
 <!ENTITY preferenceGroupboxLabel "Campo PREF">
-<!ENTITY usePreferenceValueLabel "Usar un valor para las preferencias (solamente para vCard 4.0)">
+<!ENTITY usePreferenceValueLabel "Usar un valor para las preferencias (solo para vCard 4.0)">
 <!ENTITY usePreferenceValueAccesskey "v">
 <!ENTITY preferenceValueLabel "Etiqueta del valor del campo PREF">
 <!ENTITY preferenceValueAccesskey "L">
 
 <!ENTITY editionGroupboxLabel "Selector de campos">
-<!ENTITY editionWarn "Al editar un contacto, CardBook solo mostrará estos campos seleccionados.">
+<!ENTITY editionWarn "Al editar un contacto, CardBook solo mostrará los campos seleccionados.">
 <!ENTITY selectAllFieldsLabel "Seleccionar todo">
 
-<!ENTITY ABtypesGroupboxLabel "Directorio">
+<!ENTITY ABtypesGroupboxLabel "Libreta de direcciones">
 <!ENTITY typesCategoryGoogleLabel "Google">
 <!ENTITY typesCategoryGoogleAccesskey "G">
 <!ENTITY typesCategoryAppleLabel "Apple">
@@ -136,7 +136,7 @@
 <!ENTITY typesGroupboxLabel "Tipos">
 <!ENTITY typesCategoryAdrLabel "Dirección">
 <!ENTITY typesCategoryAdrAccesskey "D">
-<!ENTITY typesCategoryEmailLabel "Dirección de correo electrónico">
+<!ENTITY typesCategoryEmailLabel "Correo electrónico">
 <!ENTITY typesCategoryEmailAccesskey "E">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
@@ -147,8 +147,8 @@
 <!ENTITY typesLabelLabel "Etiqueta">
 <!ENTITY addTypeLabel "Añadir">
 <!ENTITY addTypeAccesskey "A">
-<!ENTITY renameTypeLabel "Modificar">
-<!ENTITY renameTypeAccesskey "M">
+<!ENTITY renameTypeLabel "Editar">
+<!ENTITY renameTypeAccesskey "E">
 <!ENTITY deleteTypeLabel "Eliminar">
 <!ENTITY deleteTypeAccesskey "S">
 <!ENTITY resetTypeLabel "Vaciar">
@@ -158,14 +158,14 @@
 <!ENTITY IMPPGroupboxLabel "Comunicaciones Internet">
 <!ENTITY preferIMPPPrefLabel "Preferir las comunicaciones Internet marcadas con ">
 <!ENTITY preferIMPPPrefAccesskey "P">
-<!ENTITY preferIMPPPrefWarn "Para esta opción, si no hay comunicaciones Internet de tipo « pref », todas las comunicaciones Internet están tomadas en cuenta.">
+<!ENTITY preferIMPPPrefWarn "Si no se marca ninguna dirección, se propone una conexión a todas las direcciones del contacto.">
 <!ENTITY IMPPCodeLabel "Código">
 <!ENTITY IMPPLabelLabel "Etiqueta">
 <!ENTITY IMPPProtocolLabel "Protocolo">
 <!ENTITY addIMPPLabel "Añadir">
 <!ENTITY addIMPPAccesskey "A">
-<!ENTITY renameIMPPLabel "Modificar">
-<!ENTITY renameIMPPAccesskey "M">
+<!ENTITY renameIMPPLabel "Editar">
+<!ENTITY renameIMPPAccesskey "E">
 <!ENTITY deleteIMPPLabel "Eliminar">
 <!ENTITY deleteIMPPAccesskey "S">
 <!ENTITY URLPhoneGroupboxLabel "Llamadas telefónicas por URL">
@@ -178,38 +178,38 @@
 <!ENTITY URLPhonePasswordAccesskey "C">
 <!ENTITY URLPhonePasswordShowLabel "Ver">
 <!ENTITY URLPhonePasswordShowAccesskey "V">
-<!ENTITY URLPhoneBackgroundLabel "Ejecutar en proceso de fondo">
+<!ENTITY URLPhoneBackgroundLabel "Ejecutar en segundo plano">
 <!ENTITY URLPhoneBackgroundAccesskey "S">
 <!ENTITY encryptionGroupboxLabel "Cifrado">
 <!ENTITY encryptionExplanation "Cardbook puede cifrar sus datos locales. Para hacerlo, usará una clave secreta guardada en el Administrador de Contraseñas. Si pierde esta clave, será imposible recuperar sus datos locales. Para una protección completa, se recomienda activar la funcionalidad de contraseña maestra de Thunderbird.">
 <!ENTITY localDataEncryptionEnabledLabel "Cifrar las tarjetas almacenadas localmente">
 <!ENTITY localDataEncryptionEnabledAccesskey "i">
 
-<!ENTITY customFieldRankLabel "Ubicación">
+<!ENTITY customFieldRankLabel "Rango">
 <!ENTITY customFieldCodeLabel "Nombre del campo">
 <!ENTITY customFieldLabelLabel "Etiqueta del campo">
-<!ENTITY customFieldsPersTitleLabel "Informaciones personales">
+<!ENTITY customFieldsPersTitleLabel "Información personal">
 <!ENTITY customFieldsPersTitleAccesskey "P">
-<!ENTITY customFieldsOrgTitleLabel "Informaciones profesionales">
+<!ENTITY customFieldsOrgTitleLabel "Información profesional">
 <!ENTITY customFieldsOrgTitleAccesskey "r">
 <!ENTITY addCustomFieldsLabel "Añadir">
 <!ENTITY addCustomFieldsAccesskey "A">
-<!ENTITY renameCustomFieldsLabel "Modificar">
-<!ENTITY renameCustomFieldsAccesskey "M">
+<!ENTITY renameCustomFieldsLabel "Editar">
+<!ENTITY renameCustomFieldsAccesskey "E">
 <!ENTITY deleteCustomFieldsLabel "Eliminar">
 <!ENTITY deleteCustomFieldsAccesskey "S">
 
 <!ENTITY orgWarn "El campo ORG puede contener un valor estructurado, compuesto de elementos separados por el carácter PUNTO Y COMA (por ejemplo: compañia;servicio;departamento). Los campos siguientes describen las etiquetas de estos elementos.">
-<!ENTITY orgRankLabel "Ubicación">
+<!ENTITY orgRankLabel "Rango">
 <!ENTITY orgLabelLabel "Etiqueta del campo">
 
-<!ENTITY listPanelLabel "Si su servidor no usa las categorías (como Google, Apple, Zimbra, etc…), las listas son una buena manera de enviar correos electrónicos a grupos. vCard 3.0 no toma en cuenta las listas de manera nativa, pero se puede habilitar de toda forma con campos personalizados, entonces para poder utilizar listas en vCard 3.0, tiene que definir estos campos.">
+<!ENTITY listPanelLabel "Si su servidor no admite categorías (como Google, Apple, Zimbra, etc…), las listas son una buena manera de enviar correos electrónicos a grupos. vCard 3.0 no admite listas de forma nativa, pero esto se puede lograr con campos personalizados, por lo que si desea utilizar listas en vCard 3.0, debe definir estos campos.">
 <!ENTITY listGroupboxLabel "Campos personalizados para las listas">
 <!ENTITY kindCustomLabel "Tipo:">
 <!ENTITY kindCustomAccesskey "T">
 <!ENTITY memberCustomLabel "Miembro:">
 <!ENTITY memberCustomAccesskey "M">
-<!ENTITY resetListLabel "Vaciar">
+<!ENTITY resetListLabel "Restaurar valores predeterminados">
 <!ENTITY resetListAccesskey "R">
 
 <!ENTITY syncGroupboxLabel "Sincronizaciones">
@@ -234,26 +234,26 @@
 <!ENTITY requestsTimeoutAccesskey "D">
 <!ENTITY multigetLabel "Para las consultas GET, agrupar los contactos por:">
 <!ENTITY multigetAccesskey "G">
-<!ENTITY discoveryGroupboxLabel "Descubrimiento de directorios">
-<!ENTITY discoveryWarn "A cada sincronización, un control sobre las URL siguientes se realizará para buscar los nuevos directorios o los que fueron eliminados.">
+<!ENTITY discoveryGroupboxLabel "Descubrimiento de libretas de direcciones">
+<!ENTITY discoveryWarn "En cada sincronización, se ejecutará una verificación en las URL siguientes para buscar libretas de direcciones nuevas o eliminadas.">
 <!ENTITY discoveryAccountsGroupboxLabel "Cuentas">
 <!ENTITY advancedSyncGroupboxLabel "Propiedades avanzadas">
 <!ENTITY decodeReportLabel "Descodificar las URL para las consultas REPORT">
 <!ENTITY decodeReportAccesskey "D">
 
 <!ENTITY miscEmailGroupboxLabel "Envío de correos electrónicos">
-<!ENTITY preferEmailPrefLabel "Preferir los corres electrónicos marcados con ">
+<!ENTITY preferEmailPrefLabel "Preferir direcciones de correo electrónico marcadas con ">
 <!ENTITY preferEmailPrefAccesskey "P">
-<!ENTITY preferEmailPrefWarn "Para esta opción, si no hay correos electrónicos de tipo « pref », todos los correos electrónicos se tomarán en cuenta.">
+<!ENTITY preferEmailPrefWarn "Si no se marca ninguna dirección, el mensaje se envía a todas las direcciones del contacto.">
 <!ENTITY warnEmptyEmailsLabel "Avisarme cuando trato de enviar un correo electrónico a un contacto que no tiene dirección de correo">
 <!ENTITY warnEmptyEmailsAccesskey "M">
-<!ENTITY useOnlyEmailLabel "Usar únicamente las direcciones de correo electrónico, sin los nombres">
+<!ENTITY useOnlyEmailLabel "Usar solo direcciones de correo electrónico, sin mostrar sus nombres">
 <!ENTITY useOnlyEmailAccesskey "U">
 <!ENTITY attachVCardWarn "Para asociar automáticamente una vCard a sus correos electrónicos, seleccione una vCard para cada cuenta de correo. Si está activada, CardBook adjuntará esta vCard a cada correo electrónico enviado desde esta cuenta.">
 <!ENTITY attachVCardGroupboxLabel "Asociar una vCard">
-<!ENTITY accountsVCardsEnabledLabel "Activo">
+<!ENTITY accountsVCardsEnabledLabel "Habilitado">
 <!ENTITY accountsVCardsMailLabel "Cuenta de correo">
-<!ENTITY accountsVCardsABNameLabel "Directorio">
+<!ENTITY accountsVCardsABNameLabel "Libreta de direcciones">
 <!ENTITY accountsVCardsFileNameLabel "Archivo adjunto">
 <!ENTITY accountsVCardsFnLabel "Contacto">
 <!ENTITY addVCardLabel "Añadir">
@@ -263,8 +263,8 @@
 <!ENTITY deleteVCardLabel "Eliminar">
 <!ENTITY deleteVCardAccesskey "S">
 
-<!ENTITY birthdayListWarn "Los cumpleaños se buscan únicamente en los directorios de CardBook.">
-<!ENTITY addressbooksGroupboxLabel "Directorios">
+<!ENTITY birthdayListWarn "Los cumpleaños solo se buscan en las libretas de direcciones de CardBook.">
+<!ENTITY addressbooksGroupboxLabel "Libretas de direcciones">
 <!ENTITY selectAllABsLabel "Seleccionar todo">
 <!ENTITY searchForLabel "Buscar:">
 <!ENTITY bdayLabel "Fecha de nacimiento">

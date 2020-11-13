@@ -325,6 +325,14 @@ if ("undefined" == typeof(cardbookCardParser)) {
 									this.categories = cardbookUtils.cleanCategories(this.categories);
 								}
 								break;
+							// for Google
+							case "X-CATEGORIES":
+								if (vCardDataArrayTrailer != "") {
+									let value = cardbookUtils.unescapeString(cardbookUtils.escapeString(vCardDataArrayTrailer));
+									this.categories = cardbookUtils.unescapeArray(value.split(","));
+									this.categories = cardbookUtils.cleanCategories(this.categories);
+								}
+								break;
 							case "NOTE":
 								this.note = this.formatNote(vCardDataArrayTrailer);
 								break;

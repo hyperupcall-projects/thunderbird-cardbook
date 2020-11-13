@@ -7,10 +7,10 @@
 <!ENTITY suffixnameLabel "Sufijo">
 <!ENTITY prefixnameLabel "Prefijo">
 <!ENTITY nicknameLabel "Apodo">
-<!ENTITY genderLabel "Género">
+<!ENTITY genderLabel "Sexo">
 <!ENTITY bdayLabel "Fecha de nacimiento">
 <!ENTITY birthplaceLabel "Lugar de nacimiento">
 <!ENTITY anniversaryLabel "Cumpleaños">
 <!ENTITY deathdateLabel "Fecha de deceso">
 <!ENTITY deathplaceLabel "Lugar de deceso">
-<!ENTITY uidLabel "Id del contacto">
+<!ENTITY uidLabel "ID de contacto">
