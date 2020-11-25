@@ -1,7 +1,7 @@
 <!ENTITY generalTabLabel "General">
 <!ENTITY CardBookTabLabel "Pestaña">
 <!ENTITY editionTabLabel "Edición">
-<!ENTITY IMPPsTabLabel "Comunicar">
+<!ENTITY IMPPsTabLabel "Llamadas">
 <!ENTITY customFieldsTabLabel "Campos personalizados">
 <!ENTITY listsTabLabel "Listas">
 <!ENTITY syncTabLabel "Sincronizaciones">
@@ -10,7 +10,7 @@
 <!ENTITY synclistTabLabel "Recordatorios de los cumpleaños">
 
 <!ENTITY integrationGroupboxLabel "Integración con Thunderbird">
-<!ENTITY autocompletionLabel "Sugestión de direcciones de correo electrónico realizada por CardBook">
+<!ENTITY autocompletionLabel "Autocompletado de direcciones de correo electrónico">
 <!ENTITY autocompletionAccesskey "e">
 <!ENTITY autocompletionTooltip "Extiende el autocompletado estándar de contactos en las libretas de direcciones de Thunderbird con un autocompletado de contactos en las libretas de direcciones de CardBook.">
 <!ENTITY autocompleteSortByPopularityLabel "Ordenar las direcciones de correo electrónico por popularidad">
@@ -94,13 +94,13 @@
 <!ENTITY localizeTargetOutAccesskey "H">
 <!ENTITY showNameAsLabel "Mostrar el nombre como">
 <!ENTITY showNameAsLFLabel "Apellidos Nombre">
-<!ENTITY showNameAsLFAccesskey "o">
+<!ENTITY showNameAsLFAccesskey "A">
 <!ENTITY showNameAsLFCommaLabel "Apellidos, Nombre">
-<!ENTITY showNameAsLFCommaAccesskey "f">
+<!ENTITY showNameAsLFCommaAccesskey "i">
 <!ENTITY showNameAsFLLabel "Nombre Apellidos">
-<!ENTITY showNameAsFLAccesskey "P">
+<!ENTITY showNameAsFLAccesskey "o">
 <!ENTITY showNameAsDSPLabel "Nombre mostrado">
-<!ENTITY showNameAsDSPAccesskey "f">
+<!ENTITY showNameAsDSPAccesskey "m">
 <!ENTITY adrFormulaCaption "Dirección">
 <!ENTITY adrFormulaLabel "Formato de las direcciones:">
 <!ENTITY adrFormulaAccesskey "F">
@@ -137,7 +137,7 @@
 <!ENTITY typesCategoryAdrLabel "Dirección">
 <!ENTITY typesCategoryAdrAccesskey "D">
 <!ENTITY typesCategoryEmailLabel "Correo electrónico">
-<!ENTITY typesCategoryEmailAccesskey "E">
+<!ENTITY typesCategoryEmailAccesskey "C">
 <!ENTITY typesCategoryImppLabel "IMPP">
 <!ENTITY typesCategoryImppAccesskey "I">
 <!ENTITY typesCategoryTelLabel "Teléfono">
@@ -154,9 +154,9 @@
 <!ENTITY resetTypeLabel "Vaciar">
 <!ENTITY resetTypeAccesskey "R">
 
-<!ENTITY IMPPGroupboxWarn "Este parámetro permite abrir directamente la dirección de mensajería instantánea usando el protocolo deseado.">
-<!ENTITY IMPPGroupboxLabel "Comunicaciones Internet">
-<!ENTITY preferIMPPPrefLabel "Preferir las comunicaciones Internet marcadas con ">
+<!ENTITY IMPPGroupboxWarn "Esta configuración permite llamadar por Internet utilizando el protocolo deseado.">
+<!ENTITY IMPPGroupboxLabel "Llamadas por Internet">
+<!ENTITY preferIMPPPrefLabel "Preferir las llamadas de Internet marcadas con">
 <!ENTITY preferIMPPPrefAccesskey "P">
 <!ENTITY preferIMPPPrefWarn "Si no se marca ninguna dirección, se propone una conexión a todas las direcciones del contacto.">
 <!ENTITY IMPPCodeLabel "Código">
@@ -166,8 +166,8 @@
 <!ENTITY addIMPPAccesskey "A">
 <!ENTITY renameIMPPLabel "Editar">
 <!ENTITY renameIMPPAccesskey "E">
-<!ENTITY deleteIMPPLabel "Eliminar">
-<!ENTITY deleteIMPPAccesskey "S">
+<!ENTITY deleteIMPPLabel "Borrar">
+<!ENTITY deleteIMPPAccesskey "B">
 <!ENTITY URLPhoneGroupboxLabel "Llamadas telefónicas por URL">
 <!ENTITY URLPhoneGroupboxWarn "Esta sección se aplica solamente si el protocolo URL para teléfonos está seleccionado. La URL tiene que incluir $1, refiriéndose al número de teléfono.">
 <!ENTITY URLPhoneURLLabel "URL:">
@@ -216,10 +216,10 @@
 <!ENTITY syncWarn "Sincronizar es el único método para guardar sus modificaciones en un servidor remoto.">
 <!ENTITY syncAfterChangeLabel "Sincronizar después de la edición">
 <!ENTITY syncAfterChangeAccesskey "c">
-<!ENTITY initialSyncLabel "Lanzar una sincronización al iniciar Thunderbird">
-<!ENTITY initialSyncAccesskey "L">
-<!ENTITY initialSyncDelayLabel "Tiempo antes de lanzar las primeras consultas (segundos):">
-<!ENTITY initialSyncDelayAccesskey "v">
+<!ENTITY initialSyncLabel "Sincronizar al inicio de Thunderbird">
+<!ENTITY initialSyncAccesskey "S">
+<!ENTITY initialSyncDelayLabel "Retraso de sincronización al inicio (segundos):">
+<!ENTITY initialSyncDelayAccesskey "R">
 <!ENTITY solveConflictsLabel "Si un contacto se ha modificado en el servidor y localmente:">
 <!ENTITY solveConflictsLocalLabel "Preferir la modificación local">
 <!ENTITY solveConflictsLocalAccesskey "L">
@@ -305,7 +305,7 @@
 <!ENTITY calendarEntryWholeDayLabel "Eventos del calendario de día entero">
 <!ENTITY calendarEntryWholeDayAccesskey "j">
 <!ENTITY calendarEntryAlarmLabel "Alarma(s) a n horas para los eventos del calendario (Ejemplo: 4,+1):">
-<!ENTITY calendarEntryAlarmTooltip "Especifique cuántos días antes del cumpleaños quiere recibir una alarma. Si el campo está vacío, entonces no se lanzará ninguna alarma. Si quiere varias alarmas, especifique una lista separada por comas.">
+<!ENTITY calendarEntryAlarmTooltip "Introduzca con cuántas horas antes del cumpleaños quiere recibir una alarma de Lightning. Si el campo está vacío, no habrá alarma. Si desea varias, introduzca las alarmas en una lista separada por comas.">
 <!ENTITY calendarEntryAlarmAccesskey "n">
 <!ENTITY calendarEntryCategoriesLabel "Categoría(s) para los eventos del calendario:">
 <!ENTITY calendarEntryCategoriesTooltip "Una o varias categorías separadas por comas. Si el campo está vacío, entonces no se colocará ninguna categoría.">

@@ -3182,7 +3182,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 	
 		enableCardCreation: function () {
 			wdw_cardbook.enableOrDisableElement(['cardbookToolbarAddContactButton', 'cardbookToolbarAddListButton', 'cardbookContactsMenuAddContact', 'cardbookContactsMenuAddList',
-													'addContactFromCards', 'addListFromCards', 'cardbookContactsMenuDuplicateCards', 'duplicateCardsFromCards'], false);
+													'addContactFromCards', 'addListFromCards'], false);
 		},
 	
 		enableCardModification: function () {
@@ -3215,7 +3215,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		
 		disableCardCreation: function () {
 			wdw_cardbook.enableOrDisableElement(['cardbookToolbarAddContactButton', 'cardbookToolbarAddListButton', 'cardbookContactsMenuAddContact', 'cardbookContactsMenuAddList', 'addContactFromCards',
-													'addListFromCards', 'cardbookContactsMenuDuplicateCards', 'duplicateCardsFromCards'], true);
+													'addListFromCards'], true);
 		},
 		
 		disableCardModification: function () {

@@ -22,7 +22,7 @@
 <!ENTITY telAccesskey "T">
 <!ENTITY emailLabel "Direcciones de correo electrónico">
 <!ENTITY emailAccesskey "E">
-<!ENTITY imppLabel "Comunicaciones de Internet">
+<!ENTITY imppLabel "Llamadas por Internet">
 <!ENTITY imppAccesskey "i">
 <!ENTITY urlLabel "URL">
 <!ENTITY urlAccesskey "U">

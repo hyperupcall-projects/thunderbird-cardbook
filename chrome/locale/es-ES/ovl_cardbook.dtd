@@ -23,8 +23,8 @@
 <!ENTITY editInCardBookMenuAccesskey "o">
 <!ENTITY deleteInCardBookMenuLabel "Eliminar contacto de CardBook">
 <!ENTITY deleteInCardBookMenuAccesskey "S">
-<!ENTITY IMPPMenuLabel "Conectar a">
-<!ENTITY IMPPMenuAccesskey "n">
+<!ENTITY IMPPMenuLabel "Llamar a">
+<!ENTITY IMPPMenuAccesskey "a">
 <!ENTITY findAllEmailsFromContactMessengerLabel "Buscar correos electrónicos relacionados con este contacto">
 <!ENTITY findAllEmailsFromContactMessengerAccesskey "c">
 <!ENTITY findEmailsFromEmailMessengerLabel "Buscar correos electrónicos relacionados con esta dirección de correo">

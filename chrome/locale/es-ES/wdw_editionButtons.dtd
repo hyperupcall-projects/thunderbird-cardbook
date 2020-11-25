@@ -18,8 +18,8 @@
 <!ENTITY closeEditionAccesskey "F">
 <!ENTITY buttonAppendToListLabel "Añadir">
 <!ENTITY buttonAppendToListAccesskey "J">
-<!ENTITY buttonRemoveFromListLabel "Eliminar">
-<!ENTITY buttonRemoveFromListAccesskey "P">
+<!ENTITY buttonRemoveFromListLabel "Borrar">
+<!ENTITY buttonRemoveFromListAccesskey "B">
 <!ENTITY buttonGuessFromListLabel "Adevinar">
 <!ENTITY buttonGuessFromListAccesskey "D">
 <!ENTITY loadTemplateLabel "Seleccionar un modelo">

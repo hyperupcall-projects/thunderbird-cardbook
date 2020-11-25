@@ -1206,6 +1206,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 						}
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					} else {
+						cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSearchRemote", aConnection.connUrl, status], "Error");
+						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 				}
 			};
@@ -1396,6 +1400,10 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 							cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerSyncHandleRemainingTotal[aConnection.connPrefId] = cardbookRepository.cardbookServerSyncHandleRemainingDone[aConnection.connPrefId];
 						}
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					} else {
+						cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSyncCards", aConnection.connUrl, status], "Error");
+						cardbookRepository.cardbookServerSyncError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 				}
