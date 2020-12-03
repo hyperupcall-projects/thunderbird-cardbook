@@ -465,15 +465,16 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				var url = cardbookRepository.cardbookOAuthData.YAHOO.ROOT_API;
 			} else if (type == 'APPLE') {
 				var url = cardbookRepository.APPLE_API;
-				wdw_addressbooksAdd.gCardDAVURLs.push(cardbookSynchronization.getSlashedUrl(url));
+				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookSynchronization.getSlashedUrl(url), true]); // [url, discovery]
 			} else {
 				var url = document.getElementById('remotePageURI').value;
 				if (cardbookSynchronization.getRootUrl(url) == "") {
 					cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "ValidatingURLFailedLabel");
 					return;
 				}
-				wdw_addressbooksAdd.gCardDAVURLs.push(cardbookSynchronization.getSlashedUrl(url)); 
-				wdw_addressbooksAdd.gCardDAVURLs.push(cardbookSynchronization.getWellKnownUrl(url));
+				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookSynchronization.getSlashedUrl(url), false]); // [url, discovery]
+				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookSynchronization.getSlashedUrl(url), true]);
+				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookSynchronization.getWellKnownUrl(url), true]);
 			}
 			
 			var dirPrefId = cardbookUtils.getUUID();
@@ -499,18 +500,22 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 		validateCardDAVURL: function (aDirPrefId, aUsername, aPassword, aType) {
 			cardbookPreferences.setId(aDirPrefId, aDirPrefId);
-			cardbookPreferences.setUrl(aDirPrefId, wdw_addressbooksAdd.gCardDAVURLs[0]);
+			cardbookPreferences.setUrl(aDirPrefId, wdw_addressbooksAdd.gCardDAVURLs[0][0]);
 			wdw_addressbooksAdd.gRunningDirPrefId.push(aDirPrefId);
-			cardbookPasswordManager.rememberPassword(aUsername, wdw_addressbooksAdd.gCardDAVURLs[0], aPassword, document.getElementById("rememberPasswordCheckbox").checked);
+			cardbookPasswordManager.rememberPassword(aUsername, wdw_addressbooksAdd.gCardDAVURLs[0][0], aPassword, document.getElementById("rememberPasswordCheckbox").checked);
 			
 			if (wdw_addressbooksAdd.gCardDAVURLs.length > 0) {
-				cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0]], "PRIORITY_INFO_MEDIUM");
+				cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
 				cardbookSynchronization.initMultipleOperations(aDirPrefId);
 				cardbookRepository.cardbookServerValidation[aDirPrefId] = {length: 0, user: aUsername};
 				cardbookRepository.cardbookServerSyncRequest[aDirPrefId]++;
-				var connection = {connUser: aUsername, connPrefId: aDirPrefId, connUrl: wdw_addressbooksAdd.gCardDAVURLs[0], connDescription: wdw_addressbooksAdd.gValidateDescription};
+				var connection = {connUser: aUsername, connPrefId: aDirPrefId, connUrl: wdw_addressbooksAdd.gCardDAVURLs[0][0], connDescription: wdw_addressbooksAdd.gValidateDescription};
 				var params = {aPrefIdType: aType};
-				cardbookSynchronization.discoverPhase1(connection, "GETDISPLAYNAME", params);
+				if (wdw_addressbooksAdd.gCardDAVURLs[0][1]) {
+					cardbookSynchronization.discoverPhase1(connection, "GETDISPLAYNAME", params);
+				} else {
+					cardbookSynchronization.validateWithoutDiscovery(connection, "GETDISPLAYNAME", params);
+				}
 				wdw_addressbooksAdd.waitForDiscoveryFinished(aDirPrefId, aUsername, aPassword, aType);
 			}
 		},
@@ -551,7 +556,11 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
 				var connection = {connUser: myUsername, connPrefId: dirPrefId, connUrl: myURL, connDescription: wdw_addressbooksAdd.gValidateDescription};
 				var params = {aPrefIdType: myType};
-				cardbookSynchronization.discoverPhase1(connection, "GETDISPLAYNAME", params);
+				if (myURL.endsWith(".well-known/carddav")) {
+					cardbookSynchronization.discoverPhase1(connection, "GETDISPLAYNAME", params);
+				} else {
+					cardbookSynchronization.validateWithoutDiscovery(connection, "GETDISPLAYNAME", params);
+				}
 				wdw_addressbooksAdd.waitForFindDiscoveryFinished(aRowId, dirPrefId, myUsername, myPassword, myType);
 			}
 		},
@@ -586,7 +595,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 								lTimerDiscovery.cancel();
 							}
 						} else if (cardbookRepository.cardbookServerDiscoveryRequest[aDirPrefId] !== cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] || cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] === 0) {
-							cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0]], "PRIORITY_INFO_MEDIUM");
+							cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
 						} else {
 							wdw_addressbooksAdd.gCardDAVURLs.shift();
 							if (cardbookRepository.cardbookServerValidation[aDirPrefId] && cardbookRepository.cardbookServerValidation[aDirPrefId].length == 0) {

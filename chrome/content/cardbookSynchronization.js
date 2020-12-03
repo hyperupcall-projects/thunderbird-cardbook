@@ -1405,6 +1405,96 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				request.propfind(["D:getcontenttype", "D:getetag"]);
 			}
 		},
+		
+		// only called at setup
+		validateWithoutDiscovery: function(aConnection, aOperationType, aParams) {
+			var listener_checkpropfind4 = {
+				onDAVQueryComplete: function(status, response, askCertificate) {
+					if (status == 0) {
+						if (askCertificate) {
+							var certificateExceptionAdded = false;
+							var certificateExceptionAdded = cardbookSynchronization.addCertificateException(aRootUrl);
+							if (certificateExceptionAdded) {
+								cardbookSynchronization.validateWithoutDiscovery(aConnection, aOperationType, aParams);
+							} else {
+								cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "validateWithoutDiscovery", aConnection.connUrl, status], "Error");
+								cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
+								cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+							}
+						} else {
+							cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "validateWithoutDiscovery", aConnection.connUrl, status], "Error");
+							cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
+							cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+						}
+						cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
+					} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
+						cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+						cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+						try {
+							let jsonResponses = response["multistatus"][0]["response"];
+							for (var prop in jsonResponses) {
+								var jsonResponse = jsonResponses[prop];
+								let href = decodeURIComponent(jsonResponse["href"][0]);
+								if (href[href.length - 1] != '/') {
+									href += '/';
+								}
+								let propstats = jsonResponse["propstat"];
+								for (var prop1 in propstats) {
+									var propstat = propstats[prop1];
+									if (cardbookSynchronization.isStatusCorrect(propstat["status"][0])) {
+										if (propstat["prop"] != null && propstat["prop"] !== undefined && propstat["prop"] != "") {
+											let prop2 = propstat["prop"][0];
+											if (prop2["resourcetype"] != null && prop2["resourcetype"] !== undefined && prop2["resourcetype"] != "") {
+												let rsrcType = prop2["resourcetype"][0];
+												cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : rsrcType found : " + rsrcType.toSource());
+												if (rsrcType["vcard-collection"] || rsrcType["addressbook"]) {
+													var displayName = "";
+													if (prop2["displayname"] != null && prop2["displayname"] !== undefined && prop2["displayname"] != "") {
+														displayName = prop2["displayname"][0];
+													}
+													cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : href found : " + href);
+													cardbookLog.updateStatusProgressInformationWithDebug2(aConnection.connDescription + " : displayName found : " + displayName);
+													if (href.indexOf(aRootUrl) >= 0 ) {
+														aConnection.connUrl = href;
+													} else {
+														aConnection.connUrl = aRootUrl + href;
+													}
+													cardbookRepository.cardbookServerValidation[aConnection.connPrefId]['length']++;
+													cardbookRepository.cardbookServerValidation[aConnection.connPrefId][aConnection.connUrl] = {}
+													cardbookRepository.cardbookServerValidation[aConnection.connPrefId][aConnection.connUrl].displayName = displayName;
+													cardbookRepository.cardbookServerValidation[aConnection.connPrefId][aConnection.connUrl].forget = false;
+													var aABConnection = {connPrefId: aConnection.connPrefId, connUser: aConnection.connUser, connUrl: aConnection.connUrl, connDescription: aConnection.connDescription};
+													cardbookSynchronization.discoverPhase4(aABConnection, aRootUrl, aOperationType, aParams);
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+						catch(e) {
+							cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.validateWithoutDiscovery error : " + e + " : " + response.toSource(), "Error");
+							cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
+						}
+						cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					} else {
+						cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "validateWithoutDiscovery", aConnection.connUrl, status], "Error");
+						cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					}
+				}
+			};
+			var aRootUrl = cardbookSynchronization.getRootUrl(aConnection.connUrl);
+			cardbookRepository.cardbookServerDiscoveryRequest[aConnection.connPrefId]++;
+			cardbookUtils.formatStringForOutput("synchronizationRequestDiscovery", [aConnection.connDescription, aConnection.connUrl]);
+			var request = new cardbookWebDAV(aConnection, listener_checkpropfind4, "", true);
+			request.propfind(["D:resourcetype", "D:displayname"], true);
+		},
 
 		// no errors to report in this function
 		discoverPhase4: function(aConnection, aRootUrl, aOperationType, aParams) {
