@@ -2621,7 +2621,7 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 				if (aAskUser && !cardbookRepository.importConflictChoicePersist && cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 					var message = cardbookRepository.strBundle.formatStringFromName("cardAlreadyExists", [myTargetPrefIdName, aNewCard.fn], 2);
 					var confirmMessage = cardbookRepository.strBundle.GetStringFromName("askUserPersistMessage");
-					var askUserResult = cardbookSynchronization.askUser(message, "keep", "overwrite", "duplicate", "merge", confirmMessage, false);
+					var askUserResult = cardbookSynchronization.askUser(message, "keep", "update", "duplicate", "merge", confirmMessage, false);
 					cardbookRepository.importConflictChoice = askUserResult.result;
 					cardbookRepository.importConflictChoicePersist = askUserResult.resultConfirm;
 					if (cardbookRepository.importConflictChoicePersist) {
@@ -2641,18 +2641,12 @@ if ("undefined" == typeof(cardbookSynchronization)) {
 					case "write":
 						cardbookRepository.saveCard({}, aNewCard, aActionId, true);
 						break;
-					case "overwrite":
-						if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
-							var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
-							cardbookRepository.currentAction[aActionId].total++;
-							cardbookRepository.deleteCards([myTargetCard], aActionId);
-						}
-						cardbookRepository.saveCard({}, aNewCard, aActionId, true);
-						break;
 					case "update":
 						if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 							var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
 							cardbookRepository.saveCard(myTargetCard, aNewCard, aActionId, true);
+						} else {
+							cardbookRepository.saveCard({}, aNewCard, aActionId, true);
 						}
 						break;
 					case "merge":
