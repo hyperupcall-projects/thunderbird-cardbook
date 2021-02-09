@@ -63,7 +63,7 @@ in the [ATN](https://addons.thunderbird.net/) [ecosystem](https://en.wikipedia.o
 stars, possibility to edit|remove|add standard and CardBook contacts)
 * [Free/Libre Open Source Software (FLOSS)](https://www.gnu.org/philosophy/floss-and-foss.en.html)
 * [Comparison of CalDAV and CardDAV client implementations](https://en.wikipedia.org/w/index.php?title=Comparison_of_CalDAV_and_CardDAV_implementations#Client_implementations)
-* [User Forum](https://cardbook.6660.eu/)
+* [User Forum](https://cardbook.icu/forum/forums/)
 * [@CardBook](https://twitter.com/CardBookAddon) twitter
 * *And many more…*
 
