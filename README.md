@@ -250,6 +250,7 @@ You are welcomed to contribute to this project by:
 * Timothe Litt
 * Christoph Mair
 * Guillaume Maudoux
+* Martin Meyers
 * Günther Palfinger
 * Boris Prüssmann
 * Michael Roland
