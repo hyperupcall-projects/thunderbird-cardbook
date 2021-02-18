@@ -63,7 +63,7 @@ in the [ATN](https://addons.thunderbird.net/) [ecosystem](https://en.wikipedia.o
 stars, possibility to edit|remove|add standard and CardBook contacts)
 * [Free/Libre Open Source Software (FLOSS)](https://www.gnu.org/philosophy/floss-and-foss.en.html)
 * [Comparison of CalDAV and CardDAV client implementations](https://en.wikipedia.org/w/index.php?title=Comparison_of_CalDAV_and_CardDAV_implementations#Client_implementations)
-* [User Forum](https://cardbook.icu/forum/forums/)
+* [User Forum](https://cardbook.6660.eu/)
 * [@CardBook](https://twitter.com/CardBookAddon) twitter
 * *And many more…*
 
@@ -98,13 +98,13 @@ Note: This feature does not currently work with Thunderbird 68+. See [Bug 155245
 ### Compatible and complementary add-ons
 
 [CategoryManager](https://addons.thunderbird.net/addon/categorymanager/),
-[ExQuilla for Microsoft Exchange](https://addons.thunderbird.net/addon/exquilla-exchange-web-services/), 
-[Lightning](https://addons.thunderbird.net/addon/lightning/), 
-[Mail Merge](https://addons.thunderbird.net/addon/mail-merge/), 
-[Mail Redirect](https://addons.thunderbird.net/addon/mailredirect/), 
-[MRC Compose](https://addons.thunderbird.net/addon/mrc-compose/), 
-[Security Settings from Address Book 2.0](https://addons.thunderbird.net/addon/security-settings-from-addr/), 
-[TbSync (Provider for Exchange ActiveSync)](https://addons.thunderbird.net/addon/tbsync/), 
+[Enigmail](https://addons.thunderbird.net/addon/enigmail/),
+[Lightning](https://addons.thunderbird.net/addon/lightning/),
+[Mail Merge](https://addons.thunderbird.net/addon/mail-merge/),
+[Mail Redirect](https://addons.thunderbird.net/addon/mailredirect/),
+[Phoenity Icons](https://addons.thunderbird.net/addon/phoenity-icons/),
+[Quicktext](https://addons.thunderbird.net/addon/quicktext/),
+[Simple Mail Redirection](https://addons.thunderbird.net/addon/simple-mail-redirection/)
 and more
 
 
@@ -242,7 +242,9 @@ You are welcomed to contribute to this project by:
 * [Alexander Bergmann](https://addons.thunderbird.net/user/tempuser/)
 * [John Bieling](https://github.com/jobisoft)
 * Sisim Biva
+* Patrick Brunschwig
 * [Günter Gersdorf](https://addons.thunderbird.net/user/guenter-gersdorf/)
+* Axel Grude
 * [R. Kent James](https://github.com/rkent)
 * Axel Liedtke
 * Timothe Litt
