@@ -2,8 +2,10 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 	var { NetUtil } = ChromeUtils.import("resource://gre/modules/NetUtil.jsm");
 	var { FileUtils } = ChromeUtils.import("resource://gre/modules/FileUtils.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+	
+	var loader = Services.scriptloader;
+	loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js", this);
 	
 	var wdw_imageEdition = {
 		
@@ -19,13 +21,13 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				if (Components.isSuccessCode(status)) {
 					wdw_imageEdition.addImageCard(aFile, wdw_cardEdition.workingCard, aExtension);
 				} else {
-					cardbookLog.updateStatusProgressInformation("cardbookSynchronization.writeImageToFile error : filename : " + aFile.path, "Error");
+					cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_imageEdition.writeImageToFile error : filename : " + aFile.path, "Error");
 				}
 			});
 		},
 
 		getEditionPhotoTempFile: function (aExtension) {
-			var myFile = cardbookUtils.getTempFile("cardbook");
+			var myFile = cardbookRepository.cardbookUtils.getTempFile("cardbook");
 			if (!myFile.exists() || !myFile.isDirectory()) {
 				// read and write permissions to owner and group, read-only for others.
 				myFile.create(Components.interfaces.nsIFile.DIRECTORY_TYPE, 0o774);
@@ -35,12 +37,12 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				// read and write permissions to owner and group, read-only for others.
 				myFile.create(Components.interfaces.nsIFile.DIRECTORY_TYPE, 0o774);
 			}
-			myFile.append(cardbookUtils.getUUID() + "." + aExtension);
+			myFile.append(cardbookRepository.cardbookUtils.getUUID() + "." + aExtension);
 			return myFile;
 		},
 
 		purgeEditionPhotoTempFile: function () {
-			var myFile = cardbookUtils.getTempFile("cardbook");
+			var myFile = cardbookRepository.cardbookUtils.getTempFile("cardbook");
 			myFile.append(wdw_imageEdition.windowId);
 			if (myFile.exists()) {
 				myFile.remove(true);
@@ -58,7 +60,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				wdw_imageEdition.resizeImageCard(aCard.photo.localURI, aDisplayDefault);
 			} else {
 				if (aDisplayDefault) {
-					wdw_imageEdition.resizeImageCard("chrome://cardbook/skin/missing_photo_200_214.png", aDisplayDefault);
+					wdw_imageEdition.resizeImageCard(cardbookRepository.defaultCardImage, aDisplayDefault);
 				} else {
 					document.getElementById('imageBox').setAttribute('hidden', 'true');
 				}
@@ -98,7 +100,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 					document.getElementById('photoExtensionTextBox').value = "";
 				}
 				if (aDisplayDefault) {
-					wdw_imageEdition.resizeImageCard("chrome://cardbook/skin/missing_photo_200_214.png", aDisplayDefault);
+					wdw_imageEdition.resizeImageCard(cardbookRepository.defaultCardImage, aDisplayDefault);
 				}
 			}
 		},
@@ -108,46 +110,46 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 		},
 
 		addImageCardFromFileNext: function (aFile) {
-			var myExtension = cardbookUtils.getFileNameExtension(aFile.leafName);
+			var myExtension = cardbookRepository.cardbookUtils.getFileNameExtension(aFile.leafName);
 			if (myExtension != "") {
 				var myCard = wdw_cardEdition.workingCard;
-				myExtension = cardbookUtils.formatExtension(myExtension, myCard.version);
+				myExtension = cardbookRepository.cardbookUtils.formatExtension(myExtension, myCard.version);
 				var targetFile = wdw_imageEdition.getEditionPhotoTempFile(myExtension);
 				var myFileURISpec = "file:///" + targetFile.path;
 				var myFileURI = Services.io.newURI(myFileURISpec, null, null);
 				var myFile1 = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
 				aFile.copyToFollowingLinks(myFile1.parent, myFile1.leafName);
-				cardbookUtils.formatStringForOutput("imageSavedToFile", [myFile1.path]);
+				cardbookRepository.cardbookUtils.formatStringForOutput("imageSavedToFile", [myFile1.path]);
 				wdw_imageEdition.addImageCard(myFile1, myCard, myExtension);
 			}
 		},
 
 		addImageCardFromUrl: function (aUrl) {
-			var myExtension = cardbookUtils.getFileExtension(aUrl);
+			var myExtension = cardbookRepository.cardbookUtils.getFileExtension(aUrl);
 			if (myExtension != "") {
 				var myCard = wdw_cardEdition.workingCard;
-				myExtension = cardbookUtils.formatExtension(myExtension, myCard.version);
+				myExtension = cardbookRepository.cardbookUtils.formatExtension(myExtension, myCard.version);
 				var targetFile = wdw_imageEdition.getEditionPhotoTempFile(myExtension);
 				try {
 					var listener_getimage = {
 						onDAVQueryComplete: function(status, response, askCertificate, etag) {
 							if (status > 199 && status < 400) {
-								cardbookUtils.formatStringForOutput("urlDownloaded", [aUrl]);
-								cardbookSynchronization.writeContentToFile(targetFile.path, response, "NOUTF8");
+								cardbookRepository.cardbookUtils.formatStringForOutput("urlDownloaded", [aUrl]);
+								cardbookRepository.cardbookUtils.writeContentToFile(targetFile.path, response, "NOUTF8");
 								wdw_imageEdition.addImageCard(targetFile, myCard, myExtension);
 							} else {
-								cardbookUtils.formatStringForOutput("imageErrorWithMessage", [status]);
+								cardbookRepository.cardbookUtils.formatStringForOutput("imageErrorWithMessage", [status]);
 							}
 						}
 					};
-					var aDescription = cardbookUtils.getPrefNameFromPrefId(myCard.dirPrefId);
+					var aDescription = cardbookRepository.cardbookUtils.getPrefNameFromPrefId(myCard.dirPrefId);
 					var aImageConnection = {connPrefId: myCard.dirPrefId, connUrl: aUrl, connDescription: aDescription};
 					var request = new cardbookWebDAV(aImageConnection, listener_getimage);
-					cardbookUtils.formatStringForOutput("serverCardGettingImage", [aImageConnection.connDescription, myCard.fn]);
+					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGettingImage", [aImageConnection.connDescription, myCard.fn]);
 					request.getimage();
 				}
 				catch(e) {
-					cardbookUtils.formatStringForOutput("imageErrorWithMessage", [e]);
+					cardbookRepository.cardbookUtils.formatStringForOutput("imageErrorWithMessage", [e]);
 				}
 			}
 		},
@@ -188,25 +190,27 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 						var myFile = data.data.QueryInterface(Components.interfaces.nsIFile);
 						wdw_imageEdition.addImageCardFromFileNext(myFile);
                     } else if (data.flavor === "text/unicode" || data.flavor === "text/plain") {
-                        var myText = data.data.QueryInterface(Components.interfaces.nsISupportsString).data;
-						if (myText.startsWith("https://") || myText.startsWith("http://")) {
-							wdw_imageEdition.addImageCardFromUrl(myText);
-						} else if (myText.startsWith("file:///")) {
-							var myFileURISpec = myText;
-							var myFileURI = Services.io.newURI(myFileURISpec, null, null);
-							var myFile = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
-							wdw_imageEdition.addImageCardFromFileNext(myFile);
-						} else if (myText.startsWith("/")) {
-							var myFileURISpec = "file://" + myText;
-							var myFileURI = Services.io.newURI(myFileURISpec, null, null);
-							var myFile = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
-							wdw_imageEdition.addImageCardFromFileNext(myFile);
+                        var myTextArray = data.data.QueryInterface(Components.interfaces.nsISupportsString).data.split("\n");
+                    	for (let myText of myTextArray) {
+							if (myText.startsWith("https://") || myText.startsWith("http://")) {
+								wdw_imageEdition.addImageCardFromUrl(myText);
+							} else if (myText.startsWith("file:///")) {
+								var myFileURISpec = myText;
+								var myFileURI = Services.io.newURI(myFileURISpec, null, null);
+								var myFile = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
+								wdw_imageEdition.addImageCardFromFileNext(myFile);
+							} else if (myText.startsWith("/")) {
+								var myFileURISpec = "file://" + myText;
+								var myFileURI = Services.io.newURI(myFileURISpec, null, null);
+								var myFile = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
+								wdw_imageEdition.addImageCardFromFileNext(myFile);
+							}
 						}
                     }
                 }
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_imageEdition.pasteImageCard error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_imageEdition.pasteImageCard error : " + e, "Error");
 			}
 		},
 
@@ -239,7 +243,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 			var myFileURI = Services.io.newURI(myFileURISpec, null, null);
 			var myFile1 = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
 			myFile1.copyToFollowingLinks(aFile.parent,aFile.leafName);
-			cardbookUtils.formatStringForOutput("imageSavedToFile", [aFile.path]);
+			cardbookRepository.cardbookUtils.formatStringForOutput("imageSavedToFile", [aFile.path]);
 		},
 
 		copyImageCard: function () {
@@ -247,27 +251,27 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 				cardbookClipboard.clipboardSetImage(document.getElementById('photolocalURITextBox').value);
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageCard error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageCard error : " + e, "Error");
 			}
 		},
 
 		copyImageLocationCard: function () {
 			try {
 				var myFileURISpec = document.getElementById('photolocalURITextBox').value;
-				var myExtension = cardbookUtils.getFileNameExtension(myFileURISpec);
+				var myExtension = cardbookRepository.cardbookUtils.getFileNameExtension(myFileURISpec);
 				var myFileURI = Services.io.newURI(myFileURISpec, null, null);
 				var myFile = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
 				
 				cardbookClipboard.clipboardSetText('text/unicode', myFile.path);
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageLocationCard error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageLocationCard error : " + e, "Error");
 			}
 		},
 
 		deleteImageCard: function () {
 			var myCard = cardbookRepository.cardbookCards[document.getElementById('dirPrefIdTextBox').value+"::"+document.getElementById('uidTextBox').value];
-			document.getElementById('defaultCardImage').src = "chrome://cardbook/skin/missing_photo_200_214.png";
+			document.getElementById('defaultCardImage').src = cardbookRepository.defaultCardImage;
 			document.getElementById('photolocalURITextBox').value = "";
 			document.getElementById('photoURITextBox').value = "";
 			wdw_cardEdition.workingCard.photo.URI = "";
@@ -277,7 +281,7 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 		},
 
 		imageCardContextShowing: function () {
-			if (document.getElementById('defaultCardImage').src == "chrome://cardbook/skin/missing_photo_200_214.png") {
+			if (document.getElementById('defaultCardImage').src == cardbookRepository.defaultCardImage) {
 				document.getElementById('saveImageCard').disabled=true;
 				document.getElementById('copyImageCard').disabled=true;
 				document.getElementById('deleteImageCard').disabled=true;

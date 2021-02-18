@@ -2,11 +2,7 @@ if ("undefined" == typeof(cardbookListConversion)) {
 	var { jsmime } = ChromeUtils.import("resource:///modules/jsmime.jsm");
 	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
-	if ("undefined" == typeof(cardbookPreferences)) {
-		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
-	}
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	function cardbookListConversion(aEmails, aIdentity) {
 		this.emailResult = [];
@@ -18,7 +14,7 @@ if ("undefined" == typeof(cardbookListConversion)) {
 		_verifyRecursivity: function (aList) {
 			for (var i = 0; i < this.recursiveList.length; i++) {
 				if (this.recursiveList[i] == aList) {
-					cardbookUtils.formatStringForOutput("errorInfiniteLoopRecursion", [this.recursiveList.toSource()], "Warning");
+					cardbookRepository.cardbookUtils.formatStringForOutput("errorInfiniteLoopRecursion", [this.recursiveList.toSource()], "Warning");
 					return false;
 				}
 			}
@@ -34,7 +30,7 @@ if ("undefined" == typeof(cardbookListConversion)) {
 				}
 			} else {
 				var listOfEmail = []
-				listOfEmail = cardbookUtils.getMimeEmailsFromCards([aCard], aOnlyEmail).join(", ");
+				listOfEmail = cardbookRepository.cardbookUtils.getMimeEmailsFromCards([aCard], aOnlyEmail).join(", ");
 				if (listOfEmail != "") {
 					this.emailResult.push(listOfEmail);
 				}
@@ -42,35 +38,35 @@ if ("undefined" == typeof(cardbookListConversion)) {
 		},
 		
 		_convert: function (aEmails, aIdentity) {
-			var memberCustom = cardbookPreferences.getStringPref("extensions.cardbook.memberCustom");
-			var useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
-			var addresses = {}, names = {}, fullAddresses = {};
-			MailServices.headerParser.parseHeadersWithArray(aEmails, addresses, names, fullAddresses);
-			for (var i = 0; i < addresses.value.length; i++) {
-				if (addresses.value[i].includes("@")) {
+			var memberCustom = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.memberCustom");
+			var useOnlyEmail = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
+			let addresses = MailServices.headerParser.parseEncodedHeaderW(aEmails);
+			for (let address of addresses) {
+				let fullAddress = MailServices.headerParser.makeMimeAddress(address.name, address.email);
+				if (address.email.includes("@")) {
 					if (useOnlyEmail) {
 						// we are forced to collect here because after the display name is removed
 						var resultEmailsCollections = [];
-						resultEmailsCollections = cardbookPreferences.getAllEmailsCollections();
+						resultEmailsCollections = cardbookRepository.cardbookPreferences.getAllEmailsCollections();
 						if (resultEmailsCollections && resultEmailsCollections.length != 0) {
-							ovl_collected.addCollectedContact(aIdentity, resultEmailsCollections, names.value[i], addresses.value[i]);
+							ovl_collected.addCollectedContact(aIdentity, resultEmailsCollections, address.name, address.email);
 						}
 						
-						this.emailResult.push(addresses.value[i]);
+						this.emailResult.push(address.email);
 					} else {
-						this.emailResult.push(MailServices.headerParser.makeMimeAddress(names.value[i], addresses.value[i]));
+						this.emailResult.push(MailServices.headerParser.makeMimeAddress(address.name, address.email));
 					}
 				// for Mail Merge compatibility
-				} else if (fullAddresses.value[i].includes("{{") && fullAddresses.value[i].includes("}}")) {
-					this.emailResult.push(fullAddresses.value[i]);
+				} else if (fullAddress.includes("{{") && fullAddress.includes("}}")) {
+					this.emailResult.push(fullAddress);
 				} else {
 					var found = false;
 					for (let j in cardbookRepository.cardbookCards) {
 						var myCard = cardbookRepository.cardbookCards[j];
-						if (myCard.isAList && myCard.fn == names.value[i]) {
+						if (myCard.isAList && myCard.fn == address.name) {
 							found = true;
-							this.recursiveList.push(names.value[i]);
-							let myMembers = cardbookUtils.getMembersFromCard(myCard);
+							this.recursiveList.push(address.name);
+							let myMembers = cardbookRepository.cardbookUtils.getMembersFromCard(myCard);
 							for (let email of myMembers.mails) {
 								this.emailResult.push([email.toLowerCase()]);
 							}
@@ -81,7 +77,7 @@ if ("undefined" == typeof(cardbookListConversion)) {
 						}
 					}
 					if (!found) {
-						this.emailResult.push(fullAddresses.value[i]);
+						this.emailResult.push(fullAddress);
 					}
 				}
 			}

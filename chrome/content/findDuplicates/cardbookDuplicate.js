@@ -27,7 +27,7 @@ if ("undefined" == typeof(cardbookDuplicate)) {
 			if (cacheDir.exists()) {
 				var params = {};
 				params["showError"] = true;
-				cardbookSynchronization.getFileDataAsync(cacheDir.path, cardbookDuplicate.loadDuplicateAsync, params);
+				cardbookRepository.cardbookSynchronization.getFileDataAsync(cacheDir.path, cardbookDuplicate.loadDuplicateAsync, params);
 			} else {
 				wdw_findDuplicates.load();
 			}
@@ -63,8 +63,8 @@ if ("undefined" == typeof(cardbookDuplicate)) {
 					}
 				}
 				myArray = cardbookRepository.arrayUnique(myArray);
-				cardbookSynchronization.writeFileDataAsync(cacheDir.path, myArray.join("\r\n"), function () {
-				cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Duplicate file written to : " + cacheDir.path);
+				cardbookRepository.cardbookSynchronization.writeFileDataAsync(cacheDir.path, myArray.join("\r\n"), function () {
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Duplicate file written to : " + cacheDir.path);
 				});
 			}
 		}

@@ -1,27 +1,25 @@
 if ("undefined" == typeof(cardbookRichContext)) {
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var cardbookRichContext = {
 
 		loadRichContext: function(aEvent) {
-			if (aEvent.target.inputField) {
-				var myTextbox = document.popupNode.parentNode.parentNode;
-				var myInputbox = document.getAnonymousElementByAttribute(myTextbox, "anonid", "moz-input-box");
-				var myMenu = myInputbox.menupopup;
-				var nodes = myMenu.querySelectorAll(".cardbookMenuItem");
+			if (aEvent.target.id == "textbox-contextmenu") {
+				var textbox = document.activeElement;
+				var menu = aEvent.target;
+				var nodes = menu.querySelectorAll(".cardbookMenuItem");
 				for (var node of nodes) {
 					node.remove();
 				}
 	
-				var myMenuSeparator = document.createXULElement("menuseparator");
-				myMenuSeparator.setAttribute("id", 'cardbookSeparator::' + aEvent.target.id);
-				myMenuSeparator.setAttribute("class", "cardbookMenuItem");
-				myMenu.appendChild(myMenuSeparator);
+				var menuSeparator = document.createXULElement("menuseparator");
+				menuSeparator.setAttribute("id", 'cardbookSeparator::' + textbox.id);
+				menuSeparator.setAttribute("class", "cardbookMenuItem");
+				menu.appendChild(menuSeparator);
 	
-				var myMenuItem = document.createXULElement("menuitem");
-				myMenuItem.setAttribute("id", 'cardbookToUpperCase::' + aEvent.target.id);
-				myMenuItem.addEventListener("command", function(aEvent) {
+				var menuItem = document.createXULElement("menuitem");
+				menuItem.setAttribute("id", 'cardbookToUpperCase::' + textbox.id);
+				menuItem.addEventListener("command", function(aEvent) {
 						var tmpArray = this.id.split('::');
 						var myTextbox = document.getElementById(tmpArray[1]);
 						var myTextboxValue = myTextbox.value;
@@ -34,24 +32,22 @@ if ("undefined" == typeof(cardbookRichContext)) {
 							}
 						}
 						myTextbox.value = result;
-						if (myTextbox.oninput) {
-							myTextbox.oninput();
-						}
+						myTextbox.dispatchEvent(new Event('input'));
 					}, false);
-				myMenuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("toUpperCase"));
-				myMenuItem.setAttribute("class", "cardbookMenuItem");
-				myMenu.appendChild(myMenuItem);
+				menuItem.setAttribute("label", cardbookRepository.extension.localeData.localizeMessage("toUpperCase"));
+				menuItem.setAttribute("class", "cardbookMenuItem");
+				menu.appendChild(menuItem);
 				if (aEvent.target.getAttribute("readonly") == "true") {
-					myMenuItem.disabled = true;
-				} else if (aEvent.target.selectionStart == aEvent.target.selectionEnd) {
-					myMenuItem.disabled = true;
+					menuItem.disabled = true;
+				} else if (textbox.selectionStart == textbox.selectionEnd) {
+					menuItem.disabled = true;
 				} else {
-					myMenuItem.disabled = false;
+					menuItem.disabled = false;
 				}
 				
-				var myMenuItem = document.createXULElement("menuitem");
-				myMenuItem.setAttribute("id", 'cardbookToLowerCase::' + aEvent.target.id);
-				myMenuItem.addEventListener("command", function(aEvent) {
+				var menuItem = document.createXULElement("menuitem");
+				menuItem.setAttribute("id", 'cardbookToLowerCase::' + textbox.id);
+				menuItem.addEventListener("command", function(aEvent) {
 						var tmpArray = this.id.split('::');
 						var myTextbox = document.getElementById(tmpArray[1]);
 						var myTextboxValue = myTextbox.value;
@@ -64,63 +60,82 @@ if ("undefined" == typeof(cardbookRichContext)) {
 							}
 						}
 						myTextbox.value = result;
-						if (myTextbox.oninput) {
-							myTextbox.oninput();
-						}
+						myTextbox.dispatchEvent(new Event('input'));
 					}, false);
-				myMenuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("toLowerCase"));
-				myMenuItem.setAttribute("class", "cardbookMenuItem");
-				myMenu.appendChild(myMenuItem);
+				menuItem.setAttribute("label", cardbookRepository.extension.localeData.localizeMessage("toLowerCase"));
+				menuItem.setAttribute("class", "cardbookMenuItem");
+				menu.appendChild(menuItem);
 				if (aEvent.target.getAttribute("readonly") == "true") {
-					myMenuItem.disabled = true;
-				} else if (aEvent.target.selectionStart == aEvent.target.selectionEnd) {
-					myMenuItem.disabled = true;
+					menuItem.disabled = true;
+				} else if (textbox.selectionStart == textbox.selectionEnd) {
+					menuItem.disabled = true;
 				} else {
-					myMenuItem.disabled = false;
+					menuItem.disabled = false;
 				}
 			}
 		},
 
-		loadCopyContext: function(aEvent) {
-			if (aEvent.target.inputField) {
-				var textbox = document.popupNode.parentNode.parentNode;
-				if (!textbox.getAttribute('fieldName')) {
-					return;
-				}
-				var inputbox = document.getAnonymousElementByAttribute(textbox, "anonid", "moz-input-box");
-				var menu = inputbox.menupopup;
-				while (menu.hasChildNodes()) {
-					menu.lastChild.remove();
-				}
+		// don't have found a better way to add a contextual menu to a html:textarea or html:input
+		fireBasicFieldContext: function(aEvent) {
+			var textbox = document.activeElement;
+			if (!textbox.getAttribute('fieldName')) {
+				return;
+			}
+			aEvent.stopImmediatePropagation();
+			var menu = document.getElementById("basicFieldContextMenu");
+			while (menu.hasChildNodes()) {
+				menu.lastChild.remove();
+			}
 
-				var menuItem = document.createXULElement("menuitem");
-				menuItem.setAttribute("id", 'cardbookCopyFieldValue::' + aEvent.target.id);
-				if (textbox.getAttribute('fieldLabel') != "") {
-					var fieldLabel = textbox.getAttribute('fieldLabel');
-				} else {
-					var fieldLabel = cardbookRepository.strBundle.GetStringFromName(textbox.getAttribute('fieldName') + "Label");
-				}
-				var message = cardbookRepository.strBundle.formatStringFromName("copyFieldValue", [fieldLabel], 1);
-				menuItem.addEventListener("command", function(aEvent) {
-						var tmpArray = this.id.split('::');
-						var textbox1 = document.getElementById(tmpArray[1]);
-						var fieldName = textbox1.getAttribute('fieldName');
-						if (cardbookRepository.dateFields.includes(fieldName)) {
-							wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", "");
-						} else if (cardbookRepository.newFields.includes(fieldName)) {
-							wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", "");
-						} else if (fieldName.startsWith("X-") || fieldName == 'org') {
-							wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", textbox1.value);
-						} else if (fieldName.startsWith("org.")) {
-							wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", textbox1.value, textbox1.getAttribute('allValue'));
-						} else {
-							wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", "");
-						}
-					}, false);
-				menuItem.setAttribute("label", message);
-				menu.appendChild(menuItem);
+			var menuItem = document.createXULElement("menuitem");
+			menuItem.setAttribute("id", 'cardbookCopyFieldValue::' + textbox.id);
+			if (textbox.getAttribute('fieldLabel')) {
+				var fieldLabel = textbox.getAttribute('fieldLabel');
 			} else {
+				var fieldLabel = cardbookRepository.extension.localeData.localizeMessage(textbox.getAttribute('fieldName') + "Label");
+			}
+			var message = cardbookRepository.extension.localeData.localizeMessage("copyFieldValue", [fieldLabel]);
+			menuItem.addEventListener("command", function(aEvent) {
+					var tmpArray = this.id.split('::');
+					var textbox1 = document.getElementById(tmpArray[1]);
+					var fieldName = textbox1.getAttribute('fieldName');
+					if (cardbookRepository.dateFields.includes(fieldName)) {
+						wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", "");
+					} else if (cardbookRepository.newFields.includes(fieldName)) {
+						wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", "");
+					} else if (fieldName.startsWith("X-") || fieldName == 'org') {
+						wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", textbox1.value);
+					} else if (fieldName.startsWith("org.")) {
+						wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", textbox1.value, textbox1.getAttribute('allValue'));
+					} else {
+						wdw_cardbook.copyFieldValue(fieldName, fieldLabel, "", "");
+					}
+				}, false);
+			menuItem.setAttribute("label", message);
+			menu.appendChild(menuItem);
+
+			var myPoint = document.elementFromPoint(event.clientX, event.clientY);
+			document.getElementById('basicFieldContextMenu').openPopup(myPoint, 'after_start', 0, 0, true);
+		},
+
+		// don't have found a better way to add a contextual menu to a html:textarea or html:input
+		fireListContext: function(aEvent) {
+			if (wdw_cardbook) {
 				aEvent.stopImmediatePropagation();
+				wdw_cardbook.setCurrentTypeFromEvent(aEvent);
+				var myPoint = document.elementFromPoint(aEvent.clientX, aEvent.clientY);
+				document.getElementById('listsContextMenu').openPopup(myPoint, 'after_start', 0, 0, true);
+			}
+		},
+
+		// don't have found a better way to add a contextual menu to a html:textarea or html:input
+		fireTypeContext: function(aEvent) {
+			if (wdw_cardbook) {
+				aEvent.stopImmediatePropagation();
+				var myType = event.target.id.split('_')[0];
+				wdw_cardbook.setCurrentTypeFromEvent(aEvent);
+				var myPoint = document.elementFromPoint(aEvent.clientX, aEvent.clientY);
+				document.getElementById(myType +'TreeContextMenu').openPopup(myPoint, 'after_start', 0, 0, true);
 			}
 		}
 	};

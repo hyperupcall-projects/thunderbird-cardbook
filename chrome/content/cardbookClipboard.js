@@ -11,8 +11,8 @@ if ("undefined" == typeof(cardbookClipboard)) {
 
 				// Thunderbird 52 and Linux
 				if (imgTools.decodeImageData) {
-					var myExtension = cardbookUtils.getFileNameExtension(aURISpec);
-					var imagedata = 'data:image/' + myExtension + ';base64,' + btoa(cardbookUtils.getFileBinary(myFileURI));
+					var myExtension = cardbookRepository.cardbookUtils.getFileNameExtension(aURISpec);
+					var imagedata = 'data:image/' + myExtension + ';base64,' + btoa(cardbookRepository.cardbookUtils.getFileBinary(myFileURI));
 					var channel = Services.io.newChannel2(imagedata, null, null, null, null, null, null, null);
 					var input = channel.open();
 					var container = {};
@@ -51,7 +51,7 @@ if ("undefined" == typeof(cardbookClipboard)) {
 				}
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageCard error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_imageEdition.copyImageCard error : " + e, "Error");
 			}
 		},
 
@@ -70,7 +70,7 @@ if ("undefined" == typeof(cardbookClipboard)) {
 			clipboard.setData(trans, null, clipid.kGlobalClipboard);
 			
 			if (aMessage) {
-				cardbookLog.updateStatusProgressInformation(aMessage);
+				cardbookRepository.cardbookLog.updateStatusProgressInformation(aMessage);
 			}
 		},
 
@@ -92,7 +92,7 @@ if ("undefined" == typeof(cardbookClipboard)) {
 
 		clipboardCanPaste: function(aType) {
             var flavors = cardbookClipboard.clipboardGetSupportedFlavors(aType);
-            return Services.clipboard.hasDataMatchingFlavors(flavors, flavors.length, Services.clipboard.kGlobalClipboard);
+            return Services.clipboard.hasDataMatchingFlavors(flavors, Services.clipboard.kGlobalClipboard);
 		},
 
 		clipboardGetData: function(aType) {
@@ -105,9 +105,8 @@ if ("undefined" == typeof(cardbookClipboard)) {
 
 			var flavor = {};
 			var data = {};
-			var len = {};
-			trans.getAnyTransferData(flavor, data, len);
-			return { flavor: flavor.value, data: data.value, length: len.value }; 
+			trans.getAnyTransferData(flavor, data);
+			return { flavor: flavor.value, data: data.value }; 
 		}
 	};
 };

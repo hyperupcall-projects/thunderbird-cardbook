@@ -1,14 +1,14 @@
 if ("undefined" == typeof(wdw_migrate)) {
 	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	try {
 		// import categories
 		let loader = Components.classes["@mozilla.org/moz/jssubscript-loader;1"].getService(Components.interfaces.mozIJSSubScriptLoader);
 		loader.loadSubScript("chrome://sendtocategory/content/category_tools.js");
 	} catch (e) {}
+	Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js", this);
 
 	var wdw_migrate = {
 
@@ -57,8 +57,12 @@ if ("undefined" == typeof(wdw_migrate)) {
 								  ["WebPage2", ["TYPE=HOME"], "url"] ];
 				for (var i = 0; i < myListMap.length; i++) {
 					var myMapData = aABCard.getProperty(myListMap[i][0],"");
+					var myPreferDisplayName = aABCard.getProperty("PreferDisplayName","1");
 					if (myMapData != "") {
 						myCard[myListMap[i][2]].push([[myMapData], myListMap[i][1], "", []]);
+						if (myListMap[i][2] == "email" && myPreferDisplayName == "0") {
+							cardbookRepository.cardbookPreferDisplayNameIndex[myMapData.toLowerCase()] = 1
+						}
 					}
 				}
 
@@ -81,7 +85,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 					for (var j = 1; j < myAdrMap[i][0].length; j++) {
 						myAdr.push(aABCard.getProperty(myAdrMap[i][0][j],""));
 					}
-					if (cardbookUtils.notNull(myAdr, "") != "") {
+					if (cardbookRepository.cardbookUtils.notNull(myAdr, "") != "") {
 						myCard.adr.push([myAdr, myAdrMap[i][1], "", []]);
 					}
 				}
@@ -90,21 +94,21 @@ if ("undefined" == typeof(wdw_migrate)) {
 				var month = aABCard.getProperty("BirthMonth", "");
 				var year = aABCard.getProperty("BirthYear", "");
 				if (day != "" || month != "" || year != "" ) {
-					myCard.bday = cardbookDates.convertDateStringToDateString(day, month, year, aDateFormat)
+					myCard.bday = cardbookRepository.cardbookDates.convertDateStringToDateString(day, month, year, aDateFormat)
 				}
 
 				var photoURI = aABCard.getProperty("PhotoURI", "");
 				var photoType = aABCard.getProperty("PhotoType", "");
 				if (photoType == "file") {
 					var myFileURI = Services.io.newURI(photoURI, null, null);
-					myCard.photo.extension = cardbookUtils.getFileExtension(photoURI);
-					myCard.photo.value = cardbookUtils.getFileBinary(myFileURI);
+					myCard.photo.extension = cardbookRepository.cardbookUtils.getFileExtension(photoURI);
+					myCard.photo.value = cardbookRepository.cardbookUtils.getFileBinary(myFileURI);
 				} else if (photoType == "web") {
-					myCard.photo.extension = cardbookUtils.getFileExtension(photoURI);
+					myCard.photo.extension = cardbookRepository.cardbookUtils.getFileExtension(photoURI);
 					myCard.photo.URI = photoURI;
 				}
 				wdw_migrate.getNotNullFn(myCard, aABCard);
-
+				
 				// import categories
 				try {
 					let catsArray = [];
@@ -113,29 +117,25 @@ if ("undefined" == typeof(wdw_migrate)) {
 					for (let cat of catsArray) {
 						finalcatArray = finalcatArray.concat(cat.split(" / "));
 					}
-					cardbookUtils.sortArrayByString(finalcatArray,1);
+					cardbookRepository.cardbookUtils.sortArrayByString(finalcatArray,1);
 					finalcatArray = cardbookRepository.arrayUnique(finalcatArray);
 					myCard.categories = JSON.parse(JSON.stringify(finalcatArray));
 				} catch (e) {}
 				
-				// for nested lists within the same address book, the standard address book creates
-				// one unusefull card for the nested lists
-				if (myCard.emails == "" || myCard.emails.join("").includes("@")) {
-					cardbookRepository.saveCard({}, myCard, "", true);
-	
-					var email = aABCard.getProperty("PrimaryEmail", "");
-					var emailValue = aABCard.getProperty("PopularityIndex", "0");
-					if (email != "" && emailValue != "0" && emailValue != " ") {
-						cardbookRepository.cardbookMailPopularityIndex[email] = emailValue;
-					}
+				cardbookRepository.saveCard({}, myCard, "", true);
+
+				var email = aABCard.getProperty("PrimaryEmail", "");
+				var emailValue = aABCard.getProperty("PopularityIndex", "0");
+				if (email != "" && emailValue != "0" && emailValue != " ") {
+					cardbookRepository.cardbookMailPopularityIndex[email] = emailValue;
 				}
 
-				cardbookRepository.cardbookServerSyncDone[aDirPrefIdTarget]++;
+				cardbookRepository.cardbookServerCardSyncDone[aDirPrefIdTarget]++;
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_migrate.translateStandardCards error : " + e, "Error");
-				cardbookRepository.cardbookServerSyncError[aDirPrefIdTarget]++;
-				cardbookRepository.cardbookServerSyncDone[aDirPrefIdTarget]++;
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_migrate.translateStandardCards error : " + e, "Error");
+				cardbookRepository.cardbookServerCardSyncError[aDirPrefIdTarget]++;
+				cardbookRepository.cardbookServerCardSyncDone[aDirPrefIdTarget]++;
 			}
 		},
 
@@ -151,8 +151,8 @@ if ("undefined" == typeof(wdw_migrate)) {
 
 		mayTheListBeResolved: function (aABList) {
 			try {
-				for (var i = 0; i < aABList.addressLists.length; i++) {
-					var myABCard = aABList.addressLists.queryElementAt(i, Components.interfaces.nsIAbCard);
+				for (let card of aABList.childCards) {
+					var myABCard = card.QueryInterface(Components.interfaces.nsIAbCard);
 					var myEmail = myABCard.primaryEmail;
 					var myName = myABCard.getProperty("DisplayName","");
 					if ((myName == myEmail) && wdw_migrate.allLists[myName]) {
@@ -164,7 +164,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				return true
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_migrate.mayTheListBeResolved error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_migrate.mayTheListBeResolved error : " + e, "Error");
 				return false;
 			}
 		},
@@ -187,8 +187,8 @@ if ("undefined" == typeof(wdw_migrate)) {
 								myCard[myMap[i][1]] = myList[myMap[i][0]];
 							}
 							var myTargetMembers = [];
-							for (var i = 0; i < myList.addressLists.length; i++) {
-								var myABCard = myList.addressLists.queryElementAt(i, Components.interfaces.nsIAbCard);
+							for (let card of myList.childCards) {
+								var myABCard = card.QueryInterface(Components.interfaces.nsIAbCard);
 								var myEmail = myABCard.primaryEmail;
 								var myLowerEmail = myEmail.toLowerCase();
 								var myName = myABCard.getProperty("DisplayName","");
@@ -204,10 +204,10 @@ if ("undefined" == typeof(wdw_migrate)) {
 								catch (e) {}
 							}
 
-							cardbookUtils.addMemberstoCard(myCard, myTargetMembers, "group");
+							cardbookRepository.cardbookUtils.addMemberstoCard(myCard, myTargetMembers, "group");
 							
 							cardbookRepository.saveCard({}, myCard, "", true);
-							cardbookRepository.cardbookServerSyncDone[aDirPrefIdTarget]++;
+							cardbookRepository.cardbookServerCardSyncDone[aDirPrefIdTarget]++;
 
 							wdw_migrate.allLists[listName].solved = true;
 							wdw_migrate.allLists[listName].uid = myCard.uid;
@@ -219,9 +219,9 @@ if ("undefined" == typeof(wdw_migrate)) {
 				}
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_migrate.translateStandardLists error : " + e, "Error");
-				cardbookRepository.cardbookServerSyncError[aDirPrefIdTarget]++;
-				cardbookRepository.cardbookServerSyncDone[aDirPrefIdTarget]++;
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_migrate.translateStandardLists error : " + e, "Error");
+				cardbookRepository.cardbookServerCardSyncError[aDirPrefIdTarget]++;
+				cardbookRepository.cardbookServerCardSyncDone[aDirPrefIdTarget]++;
 			}
 		},
 
@@ -250,45 +250,43 @@ if ("undefined" == typeof(wdw_migrate)) {
 				}
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_migrate.getNotNullFn error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_migrate.getNotNullFn error : " + e, "Error");
 			}
 		},
 
 		importCards: function (aDirPrefIdSource, aDirPrefIdTarget, aDirPrefIdTargetName, aVersion) {
-			var contactManager = MailServices.ab;
-			var contacts = contactManager.directories;
-			while ( contacts.hasMoreElements() ) {
-				var contact = contacts.getNext().QueryInterface(Components.interfaces.nsIAbDirectory);
-				if (contact.dirPrefId == aDirPrefIdSource) {
-					var abCardsEnumerator = contact.childCards;
+			for (let book of MailServices.ab.directories) {
+				if (book.dirPrefId == aDirPrefIdSource) {
+					var abCardsEnumerator = book.childCards;
 					while (abCardsEnumerator.hasMoreElements()) {
 						var myABCard = abCardsEnumerator.getNext();
 						myABCard = myABCard.QueryInterface(Components.interfaces.nsIAbCard);
 						if (!myABCard.isMailList) {
-							cardbookRepository.cardbookServerSyncTotal[aDirPrefIdTarget]++;
+							cardbookRepository.cardbookServerCardSyncTotal[aDirPrefIdTarget]++;
 							let myDateFormat = cardbookRepository.getDateFormat(aDirPrefIdTarget, aVersion);
 							Services.tm.currentThread.dispatch({ run: function() {
 								wdw_migrate.translateStandardCards(aDirPrefIdTarget, aDirPrefIdTargetName, myABCard, aVersion, myDateFormat);
 							}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 						}
 					}
-					var abCardsEnumerator = contact.childCards;
+    				var abCardsEnumerator = book.childCards;
 					while (abCardsEnumerator.hasMoreElements()) {
 						var myABCard = abCardsEnumerator.getNext();
 						myABCard = myABCard.QueryInterface(Components.interfaces.nsIAbCard);
 						if (myABCard.isMailList) {
-							var myABList = contactManager.getDirectory(myABCard.mailListURI);
+							var myABList = MailServices.ab.getDirectory(myABCard.mailListURI);
 							wdw_migrate.allLists[myABList.dirName] = {};
 							wdw_migrate.allLists[myABList.dirName].solved = false;
 							wdw_migrate.allLists[myABList.dirName].list = myABList;
-							cardbookRepository.cardbookServerSyncTotal[aDirPrefIdTarget]++;
+							cardbookRepository.cardbookServerCardSyncTotal[aDirPrefIdTarget]++;
 						}
 					}
 					wdw_migrate.translateStandardLists(aDirPrefIdTarget, aDirPrefIdTargetName, aVersion);
 					break;
 				}
 			}
-			cardbookMailPopularity.writeMailPopularity();
+			cardbookRepository.cardbookMailPopularity.writeMailPopularity();
+			cardbookRepository.cardbookPreferDisplayName.writePreferDisplayName();
 			cardbookRepository.writePossibleCustomFields();
 			cardbookRepository.cardbookDirResponse[aDirPrefIdTarget]++;
 		}

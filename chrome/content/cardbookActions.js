@@ -1,12 +1,6 @@
 if ("undefined" == typeof(cardbookActions)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
 
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js", this);
-
-	var EXPORTED_SYMBOLS = ["cardbookActions"];
 	var cardbookActions = {
 
 		mainContext: "CardBook",
@@ -24,12 +18,12 @@ if ("undefined" == typeof(cardbookActions)) {
 		},
 
 		saveCurrentUndoId: function () {
-			cardbookPreferences.setStringPref("extensions.cardbook.currentUndoId", cardbookRepository.currentUndoId);
+			cardbookRepository.cardbookPreferences.setStringPref("extensions.cardbook.currentUndoId", cardbookRepository.currentUndoId);
 		},
 
-		addUndoCardsAction: function (aActionCode, aActionMessage, aOldCards, aNewCards) {
+		addUndoCardsAction: function (aActionCode, aActionMessage, aOldCards, aNewCards, aOldCats, aNewCats) {
 			var myNextUndoId = cardbookRepository.currentUndoId + 1;
-			cardbookIndexedDB.addUndoItem(myNextUndoId, aActionCode, aActionMessage, aOldCards, aNewCards, false);
+			cardbookIndexedDB.addUndoItem(myNextUndoId, aActionCode, aActionMessage, aOldCards, aNewCards, aOldCats, aNewCats, false);
 		},
 
 		undo: function () {
@@ -70,7 +64,7 @@ if ("undefined" == typeof(cardbookActions)) {
 		},
 
 		initSyncActivity: function(aDirPrefId, aDirPrefName) {
-			var processName = cardbookRepository.strBundle.formatStringFromName("synchroRunning", [aDirPrefName], 1);
+			var processName = cardbookRepository.extension.localeData.localizeMessage("synchroRunning", [aDirPrefName]);
 			var process = cardbookActions.initProcess(processName, aDirPrefName, aDirPrefId, 'syncMail');
 			if (!cardbookActions.syncActivity[aDirPrefId]) {
 				cardbookActions.syncActivity[aDirPrefId] = {};
@@ -80,7 +74,7 @@ if ("undefined" == typeof(cardbookActions)) {
 
 		fetchSyncActivity: function(aDirPrefId, aCountDone, aCountTotal) {
 			if (cardbookActions.syncActivity[aDirPrefId] && cardbookActions.syncActivity[aDirPrefId].syncProcess) {
-				var processMessage = cardbookRepository.strBundle.formatStringFromName("synchroProcessed", [aCountDone, aCountTotal], 2);
+				var processMessage = cardbookRepository.extension.localeData.localizeMessage("synchroProcessed", [aCountDone, aCountTotal]);
 				cardbookActions.syncActivity[aDirPrefId].syncProcess.setProgress(processMessage, aCountDone, aCountTotal);
 			}
 		},
@@ -99,7 +93,7 @@ if ("undefined" == typeof(cardbookActions)) {
 					gActivityManager.removeActivity(cardbookActions.syncActivity[aDirPrefId].syncEvent.id);
 				}
 			}
-			var eventName = cardbookRepository.strBundle.formatStringFromName("synchroFinished", [aDirPrefName], 1);
+			var eventName = cardbookRepository.extension.localeData.localizeMessage("synchroFinished", [aDirPrefName]);
 			var event = cardbookActions.addEvent(eventName, "syncMail");
 			cardbookActions.syncActivity[aDirPrefId].syncEvent = event;
 		},
@@ -107,8 +101,8 @@ if ("undefined" == typeof(cardbookActions)) {
 		initCryptoActivity: function(aMode) {
 			cardbookActions.cryptoDone = 0;
 			cardbookActions.cryptoCount = 0;
-			var processName = cardbookRepository.strBundle.GetStringFromName(aMode + "Started");
-			var processTitle = cardbookRepository.strBundle.GetStringFromName("cardbookTitle");
+			var processName = cardbookRepository.extension.localeData.localizeMessage(aMode + "Started");
+			var processTitle = cardbookRepository.extension.localeData.localizeMessage("cardbookTitle");
 			var process = cardbookActions.initProcess(processName, processTitle, cardbookActions.mainContext, "editItem");
 			if (!cardbookActions.cryptoActivity[cardbookActions.mainContext]) {
 				cardbookActions.cryptoActivity[cardbookActions.mainContext] = {};
@@ -123,7 +117,7 @@ if ("undefined" == typeof(cardbookActions)) {
 		fetchCryptoActivity: function(aMode) {
 			cardbookActions.cryptoDone++;
 			if (cardbookActions.cryptoActivity[cardbookActions.mainContext] && cardbookActions.cryptoActivity[cardbookActions.mainContext].syncProcess) {
-				var processMessage = cardbookRepository.strBundle.formatStringFromName(aMode + "Processed", [cardbookActions.cryptoDone, cardbookActions.cryptoCount], 2);
+				var processMessage = cardbookRepository.extension.localeData.localizeMessage(aMode + "Processed", [cardbookActions.cryptoDone, cardbookActions.cryptoCount]);
 				cardbookActions.cryptoActivity[cardbookActions.mainContext].syncProcess.setProgress(processMessage, cardbookActions.cryptoDone, cardbookActions.cryptoCount);
 			}
 			if (cardbookActions.cryptoDone == cardbookActions.cryptoCount) {
@@ -145,13 +139,13 @@ if ("undefined" == typeof(cardbookActions)) {
 					gActivityManager.removeActivity(cardbookActions.cryptoActivity[cardbookActions.mainContext].syncEvent.id);
 				}
 			}
-			var eventName = cardbookRepository.strBundle.GetStringFromName(aMode + "Finished");
+			var eventName = cardbookRepository.extension.localeData.localizeMessage(aMode + "Finished");
 			var event = cardbookActions.addEvent(eventName, "syncMail");
 			cardbookActions.cryptoActivity[cardbookActions.mainContext].syncEvent = event;
 		},
 
 		addActivity: function(aMessageCode, aArray, aIcon) {
-			var eventName = cardbookRepository.strBundle.formatStringFromName(aMessageCode, aArray, aArray.length);
+			var eventName = cardbookRepository.extension.localeData.localizeMessage(aMessageCode, aArray);
 			cardbookActions.addEvent(eventName, aIcon);
 		},
 			
@@ -216,7 +210,7 @@ if ("undefined" == typeof(cardbookActions)) {
 					case "cardsDragged":
 					case "displayNameGenerated":
 					case "linePasted":
-						cardbookRepository.currentAction[aActionId].message = cardbookRepository.strBundle.GetStringFromName(myActionCode + 'Undo');
+						cardbookRepository.currentAction[aActionId].message = cardbookRepository.extension.localeData.localizeMessage(myActionCode + 'Undo');
 						break;
 					case "cardsImportedFromFile":
 					case "cardsImportedFromDir":
@@ -234,13 +228,13 @@ if ("undefined" == typeof(cardbookActions)) {
 					case "nodeRenamed":
 					case "nodeDeleted":
 					case "listCreatedFromNode":
-						cardbookRepository.currentAction[aActionId].message = cardbookRepository.strBundle.formatStringFromName(myActionCode + 'Undo', aArray, aArray.length);
+						cardbookRepository.currentAction[aActionId].message = cardbookRepository.extension.localeData.localizeMessage(myActionCode + 'Undo', aArray);
 						break;
 					case "cardsDeleted":
 						if (aArray && aArray.length == 1) {
-							cardbookRepository.currentAction[aActionId].message = cardbookRepository.strBundle.formatStringFromName(myActionCode + '1' + 'Undo', [aArray[0].fn], 1);
+							cardbookRepository.currentAction[aActionId].message = cardbookRepository.extension.localeData.localizeMessage(myActionCode + '1' + 'Undo', [aArray[0].fn]);
 						} else {
-							cardbookRepository.currentAction[aActionId].message = cardbookRepository.strBundle.GetStringFromName(myActionCode + '2' + 'Undo');
+							cardbookRepository.currentAction[aActionId].message = cardbookRepository.extension.localeData.localizeMessage(myActionCode + '2' + 'Undo');
 						}
 						break;
 				}
@@ -250,7 +244,7 @@ if ("undefined" == typeof(cardbookActions)) {
 		startAction: function (aActionCode, aArray, aRefreshAccount) {
 			cardbookRepository.currentActionId++;
 			if (!cardbookRepository.currentAction[cardbookRepository.currentActionId]) {
-				cardbookRepository.currentAction[cardbookRepository.currentActionId] = {actionCode : aActionCode, message : "", oldCards: [], newCards: [], total: 0, done: 0, files: [], refresh: ""};
+				cardbookRepository.currentAction[cardbookRepository.currentActionId] = {actionCode : aActionCode, message : "", oldCards: [], newCards: [], oldCats: [], newCats: [], totalCards: 0, doneCards: 0, totalCats: 0, doneCats: 0, files: [], refresh: ""};
 			}
 			if (aRefreshAccount) {
 				cardbookRepository.currentAction[cardbookRepository.currentActionId].refresh = aRefreshAccount;
@@ -265,7 +259,7 @@ if ("undefined" == typeof(cardbookActions)) {
 				var lTimerActions = cardbookActions.lTimerActionAll[aActionId];
 				lTimerActions.initWithCallback({ notify: function(lTimerActions) {
 					var myAction = cardbookRepository.currentAction[aActionId];
-					if (myAction.total == myAction.done) {
+					if (myAction.totalCards == myAction.doneCards && myAction.totalCats == myAction.doneCats) {
 						cardbookActions.endAction(aActionId);
 						lTimerActions.cancel();
 					}
@@ -280,19 +274,19 @@ if ("undefined" == typeof(cardbookActions)) {
 				if (myAction.files.length > 0) {
 					cardbookActions.addActivityFromUndo(aActionId);
 					if (myAction.actionCode != "undoActionDone" && myAction.actionCode != "redoActionDone") {
-						cardbookActions.addUndoCardsAction(myAction.actionCode, myAction.message, myAction.oldCards, myAction.newCards);
+						cardbookActions.addUndoCardsAction(myAction.actionCode, myAction.message, myAction.oldCards, myAction.newCards, myAction.oldCats, myAction.newCats);
 					}
 					if (myAction.refresh != "") {
-						cardbookUtils.notifyObservers(myAction.actionCode, "force::" + myAction.refresh);
+						cardbookRepository.cardbookUtils.notifyObservers(myAction.actionCode, "force::" + myAction.refresh);
 					} else {
-						cardbookUtils.notifyObservers(myAction.actionCode);
+						cardbookRepository.cardbookUtils.notifyObservers(myAction.actionCode);
 					}
 					cardbookRepository.reWriteFiles(myAction.files);
-					if (cardbookPreferences.getBoolPref("extensions.cardbook.syncAfterChange")) {
-						cardbookSynchronization.syncAccounts(myAction.files);
+					if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.syncAfterChange")) {
+						cardbookRepository.cardbookSynchronization.syncAccounts(myAction.files);
 					}
 				} else if (aForceRefresh == true) {
-					cardbookUtils.notifyObservers(myAction.actionCode, "force::" + myAction.refresh);
+					cardbookRepository.cardbookUtils.notifyObservers(myAction.actionCode, "force::" + myAction.refresh);
 				}
 			}
 		}

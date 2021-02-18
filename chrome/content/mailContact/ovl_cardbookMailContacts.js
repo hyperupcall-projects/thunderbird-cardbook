@@ -1,10 +1,7 @@
 if ("undefined" == typeof(ovl_cardbookMailContacts)) {
-	var { msg_search } = ChromeUtils.import("resource:///modules/gloda/msg_search.js");
 	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var ovl_cardbookMailContacts = {
 		knownContacts: false,
@@ -94,15 +91,15 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 			var isEmailRegistered = ovl_cardbookMailContacts.isEmailRegistered(myEmail);
 	
 			if (isEmailRegistered) {
-				var myCard = cardbookUtils.getCardFromEmail(myEmail);
+				var myCard = cardbookRepository.cardbookUtils.getCardFromEmail(myEmail);
 				var myOutCard = new cardbookCardParser();
-				cardbookUtils.cloneCard(myCard, myOutCard);
+				cardbookRepository.cardbookUtils.cloneCard(myCard, myOutCard);
 				if (myOutCard.isAList) {
 					var myType = "List";
 				} else {
 					var myType = "Contact";
 				}
-				if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
+				if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
 					cardbookWindowUtils.openEditionWindow(myOutCard, "View" + myType);
 				} else {
 					cardbookWindowUtils.openEditionWindow(myOutCard, "Edit" + myType);
@@ -116,7 +113,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 			var isEmailRegistered = ovl_cardbookMailContacts.isEmailRegistered(myEmail);
 	
 			if (isEmailRegistered) {
-				var myCard = cardbookUtils.getCardFromEmail(myEmail);
+				var myCard = cardbookRepository.cardbookUtils.getCardFromEmail(myEmail);
 				wdw_cardbook.deleteCardsAndValidate([myCard]);
 			}
 		},
@@ -132,12 +129,10 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 			}
 		},
 		
-		hideOrShowLightningEntries: function (addon) {
-			if (addon && addon.isActive) {
-				document.getElementById("findEventsFromEmailMessenger").removeAttribute('hidden');
-				if (ovl_cardbookMailContacts.knownContacts) {
-					document.getElementById("findAllEventsFromContactMessenger").removeAttribute('hidden');
-				}
+		hideOrShowLightningEntries: function () {
+			document.getElementById("findEventsFromEmailMessenger").removeAttribute('hidden');
+			if (ovl_cardbookMailContacts.knownContacts) {
+				document.getElementById("findAllEventsFromContactMessenger").removeAttribute('hidden');
 			}
 		},
 		
@@ -167,9 +162,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 
 			document.getElementById("findEventsFromEmailMessenger").setAttribute("hidden", true);
 			document.getElementById("findAllEventsFromContactMessenger").setAttribute("hidden", true);
-			AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID).then(addon => {
-				ovl_cardbookMailContacts.hideOrShowLightningEntries(addon);
-			});
+			ovl_cardbookMailContacts.hideOrShowLightningEntries();
 		}
 	};
 };
@@ -187,7 +180,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 		var rv = _original.apply(null, arguments);
 		
 		// Execute some action afterwards.
-		var exclusive = cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
+		var exclusive = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
 		ovl_cardbookMailContacts.hideOldAddressbook(exclusive);
 
 		var myEmailNode = arguments[0].closest("mail-emailaddress");
@@ -196,12 +189,12 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 		ovl_cardbookMailContacts.hideOrShowNewAddressbook(isEmailRegistered);
 
 		if (isEmailRegistered) {
-			var myCard = cardbookUtils.getCardFromEmail(myEmail);
+			var myCard = cardbookRepository.cardbookUtils.getCardFromEmail(myEmail);
 			document.getElementById("editInCardBookMenu").setAttribute("cardbookId", myCard.dirPrefId+"::"+myCard.uid);
-			if (cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
-				document.getElementById('editInCardBookMenu').label=cardbookRepository.strBundle.GetStringFromName("viewInCardBookMenuLabel");
+			if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
+				document.getElementById('editInCardBookMenu').label=cardbookRepository.extension.localeData.localizeMessage("viewInCardBookMenuLabel");
 			} else {
-				document.getElementById('editInCardBookMenu').label=cardbookRepository.strBundle.GetStringFromName("editInCardBookMenuLabel");
+				document.getElementById('editInCardBookMenu').label=cardbookRepository.extension.localeData.localizeMessage("editInCardBookMenuLabel");
 			}
 			
 			cardbookWindowUtils.addCardToIMPPMenuSubMenu(myCard, 'IMPPCardsMenuPopup');
@@ -210,7 +203,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 		}
 		var emailAddressPlaceHolder = document.getElementById("emailAddressPlaceHolder");
 		emailAddressPlaceHolder.setAttribute("label", MailServices.headerParser.makeMimeAddress(myEmailNode.getAttribute("displayName"), myEmailNode.getAttribute('emailAddress')));
-		
+
 		if (document.documentElement.getAttribute("windowtype") == "mail:messageWindow") {
 			document.getElementById('findEmailsFromEmailMessenger').setAttribute('hidden', 'true');
 			document.getElementById('findAllEmailsFromContactMessenger').setAttribute('hidden', 'true');
@@ -247,8 +240,8 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 		} catch (e) {}
 
 		// Execute some action afterwards.
-		var exclusive = cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
-		var showCondensedAddresses = cardbookPreferences.getBoolPref("mail.showCondensedAddresses");
+		var exclusive = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
+		var showCondensedAddresses = cardbookRepository.cardbookPreferences.getBoolPref("mail.showCondensedAddresses");
 		var myEmailAddress = arguments[1].getAttribute("emailAddress");
 		var isEmailRegistered = ovl_cardbookMailContacts.isEmailRegistered(myEmailAddress);
 		if (showCondensedAddresses) {
@@ -285,7 +278,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 				var rv = _original.apply(null, arguments);
 			}
 		} else {
-			var myAccount = cardbookUtils.getFirstAvailableAccount();
+			var myAccount = cardbookRepository.cardbookUtils.getFirstAvailableAccount();
 			if (myAccount != "-1") {
 				ovl_cardbookMailContacts.addToCardBook(myAccount, arguments[1]);
 			} else {
@@ -311,7 +304,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 		if (gContextMenu) {
 			gContextMenu.showItem("mailContext-addToCardBookMenu", gContextMenu.onMailtoLink && !gContextMenu.inThreadPane);
 			if (gContextMenu.onMailtoLink && !gContextMenu.inThreadPane) {
-				if (cardbookPreferences.getBoolPref("extensions.cardbook.exclusive")) {
+				if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.exclusive")) {
 					gContextMenu.showItem("mailContext-addemail", false);
 				}
 			}

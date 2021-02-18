@@ -30,7 +30,7 @@ function getSandboxForOrigin(username, url) {
 	}
 
 	if (!sandboxes.hasOwnProperty(origin)) {
-		let principal = Services.scriptSecurityManager.createCodebasePrincipal(uri, options);    
+		let principal = Services.scriptSecurityManager.createContentPrincipal(uri, options);    
 		sandboxes[origin] = Components.utils.Sandbox(principal, {
 			wantXrays: true,
 			wantGlobalProperties: ["XMLHttpRequest"],

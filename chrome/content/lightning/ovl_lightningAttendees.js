@@ -1,11 +1,19 @@
-if ("undefined" == typeof(ovl_lightningAttendees)) {
-	var ovl_lightningAttendees = {
-		onLoad: function() {
-			cardBookLightningObserver.register();
+var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
+
+var ovl_lightningAttendees = {
+	unloadAttendees: function () {
+		cardBookLightningObserver.unregister();
+	},
+
+	loadAttendees: function () {
+		cardBookLightningObserver.register();
+		setTimeout(function() {
 			cardbookAutocomplete.setLightningCompletion();
+			}, 50);
+		setTimeout(function() {
 			cardbookAutocomplete.loadCssRules();
-			window.removeEventListener('load', arguments.callee, true);
-		}
+			}, 500);
 	}
+
 };
-window.addEventListener("load", function(e) { ovl_lightningAttendees.onLoad(e); }, false);

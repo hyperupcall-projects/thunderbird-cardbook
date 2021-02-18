@@ -1,8 +1,6 @@
 if ("undefined" == typeof(cardbookTreeUtils)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var cardbookTreeUtils = {
 		
@@ -10,18 +8,22 @@ if ("undefined" == typeof(cardbookTreeUtils)) {
 			if (cardbookRepository.cardbookSearchMode === "SEARCH") {
 				return;
 			}
-			var columnStatesString = cardbookPreferences.getDisplayedColumns(aDirPrefId);
-			var columnStatesArray = columnStatesString.split(',');
-
 			cardbookTreeUtils.setAccountColumnsState();
+
+			var columnStatesString = cardbookRepository.cardbookPreferences.getDisplayedColumns(aDirPrefId);
+			var columnStatesArray = columnStatesString.split(',');
 			cardbookTreeUtils.setColumnsState(columnStatesArray);
+
+			var columnSortResource = cardbookRepository.cardbookPreferences.getSortResource(aDirPrefId);
+			var columnSortDirection = cardbookRepository.cardbookPreferences.getSortDirection(aDirPrefId);
+			cardbookTreeUtils.seColumnsSort(columnSortResource, columnSortDirection);
 		},
 
 		// this function is only there as a workaround for Thunderbird 60
 		// the dummy column for the scrollbar is no set in the correct ordinal
 		setAccountColumnsState: function () {
 			var colChildren = document.getElementById("accountsOrCatsTreecols").children;
-			var aColumnStatesArray = ["accountEnabled", "accountTypeCheckbox", "accountColor", "accountName", "accountStatusCheckbox", "dummyForScroll"];
+			var aColumnStatesArray = ["accountTypeCheckbox", "accountColor", "accountName", "accountStatusCheckbox", "dummyForScroll"];
 			var myHiddenOrdinal = aColumnStatesArray.length * 2 - 1;
 			for (let i = 0; i < colChildren.length; i++) {
 				var colChild = colChildren[i];
@@ -81,6 +83,7 @@ if ("undefined" == typeof(cardbookTreeUtils)) {
 						var myShownOrdinal = 1 + 2 * myIndex;
 						if (colChild.getAttribute("ordinal") != myShownOrdinal) {
 							colChild.setAttribute("ordinal", myShownOrdinal);
+							colChild.style.MozBoxOrdinalGroup = myShownOrdinal;
 						}
 						if (colChild.getAttribute("hidden") == "true") {
 							colChild.removeAttribute("hidden");
@@ -91,6 +94,7 @@ if ("undefined" == typeof(cardbookTreeUtils)) {
 					} else {
 						if (colChild.getAttribute("ordinal") != myHiddenOrdinal) {
 							colChild.setAttribute("ordinal", myHiddenOrdinal);
+							colChild.style.MozBoxOrdinalGroup = myHiddenOrdinal;
 						}
 						if (colChild.getAttribute("hidden") != "true") {
 							colChild.setAttribute("hidden", "true");
@@ -102,6 +106,11 @@ if ("undefined" == typeof(cardbookTreeUtils)) {
 			cardbookRepository.cardbookReorderMode = "NOREORDER";
 		},
   
+		seColumnsSort: function (aColumnSortResource, aColumnSortDirection) {
+			document.getElementById("cardsTree").setAttribute("sortDirection", aColumnSortDirection);
+			document.getElementById("cardsTree").setAttribute("sortResource", aColumnSortResource);
+		},
+
 		getColumnsState: function () {
 			var columnStates = [];
 			var colChildren = document.getElementById("cardsTreecols").children;
@@ -114,7 +123,7 @@ if ("undefined" == typeof(cardbookTreeUtils)) {
 					columnStates.push([colChild.id + ":" + colChild.getAttribute("width"), colChild.getAttribute("ordinal")]);
 				}
 			}
-			cardbookUtils.sortArrayByNumber(columnStates,1,1);
+			cardbookRepository.cardbookUtils.sortArrayByNumber(columnStates,1,1);
 			var result = [];
 			for (let i = 0; i < columnStates.length; i++) {
 				result.push(columnStates[i][0]);
@@ -129,7 +138,19 @@ if ("undefined" == typeof(cardbookTreeUtils)) {
 			var myTree = document.getElementById('accountsOrCatsTree');
 			if (myTree.currentIndex != -1) {
 				var myAccountId = myTree.view.getCellText(myTree.currentIndex, myTree.columns.getNamedColumn('accountRoot'));
-				cardbookPreferences.setDisplayedColumns(myAccountId, cardbookTreeUtils.getColumnsState());
+				cardbookRepository.cardbookPreferences.setDisplayedColumns(myAccountId, cardbookTreeUtils.getColumnsState());
+			}
+		},
+
+		saveColumnsSort: function () {
+			if (cardbookRepository.cardbookSearchMode === "SEARCH") {
+				return;
+			}
+			var myTree = document.getElementById('accountsOrCatsTree');
+			if (myTree.currentIndex != -1) {
+				var myAccountId = myTree.view.getCellText(myTree.currentIndex, myTree.columns.getNamedColumn('accountRoot'));
+				cardbookRepository.cardbookPreferences.setSortDirection(myAccountId, document.getElementById("cardsTree").getAttribute("sortDirection"));
+				cardbookRepository.cardbookPreferences.setSortResource(myAccountId, document.getElementById("cardsTree").getAttribute("sortResource"));
 			}
 		},
 

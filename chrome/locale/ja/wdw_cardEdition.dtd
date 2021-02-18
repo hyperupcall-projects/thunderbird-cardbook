@@ -1,7 +1,0 @@
-<!ENTITY existingDataGroupboxLabel "この連絡先に追加">
-<!ENTITY cardbookSwitchButtonTooltip "姓と名を入れ替える">
-<!ENTITY descriptionTextbox "説明">
-<!ENTITY categoriesTextboxLabel "新しいカテゴリーを追加">
-<!ENTITY typesTextboxLabel "新しいタイプを追加">
-<!ENTITY fieldsButtonLabel "既定のブラウザーに設定する">
-<!ENTITY preferDisplayNameCheckBoxLabel "メッセージヘッダーでは常に表示名を優先する">

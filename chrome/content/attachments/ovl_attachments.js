@@ -1,7 +1,6 @@
 if ("undefined" == typeof(ovl_attachments)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var ovl_attachments = {
 		
@@ -51,24 +50,24 @@ if ("undefined" == typeof(ovl_attachments)) {
 			var myExtension =  myFileArray[myFileArray.length-1];
 			if (myExtension.toLowerCase() == "vcf") {
 				var myFile = Services.dirsvc.get("TmpD", Components.interfaces.nsIFile);
-				var myUuid = cardbookUtils.getUUID();
+				var myUuid = cardbookRepository.cardbookUtils.getUUID();
 				var myFileName = myUuid + ".vcf";
 				myFile.append(myFileName);
 				var listener_loadFile = {
 					mFile : myFile,
 					myDirPrefId : aDirPrefId,
 					OnStartRunningUrl: function (aUrl) {
-						cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : start downloading attachment…");
+						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : start downloading attachment…");
 					},
 					OnStopRunningUrl: function (aUrl, aStatus) {
 						if (aStatus == 0) {
-							cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : attachment successfully downloaded");
+							cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : attachment successfully downloaded");
 							var myTopic = "cardsImportedFromFile";
 							var myActionId = cardbookActions.startAction(myTopic, [this.mFile.leafName]);
-							cardbookSynchronization.loadFile(this.mFile, this.myDirPrefId, this.myDirPrefId, "WINDOW", "IMPORTFILE", myActionId);
+							cardbookRepository.cardbookSynchronization.loadFile(this.mFile, this.myDirPrefId, this.myDirPrefId, "IMPORTFILE", myActionId);
 							cardbookActions.endAsyncAction(myActionId);
 						} else {
-							cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : attachment not successfully downloaded, status : " + aStatus);
+							cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : attachment not successfully downloaded, status : " + aStatus);
 						}
 					}
 				};

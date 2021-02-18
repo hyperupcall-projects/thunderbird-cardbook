@@ -1,11 +1,11 @@
 if ("undefined" == typeof(wdw_logEdition)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var wdw_logEdition = {
 		
 		load: function () {
+			i18n.updateDocument({ extension: cardbookRepository.extension });
 			var myLogArray = cardbookRepository.statusInformation;
 			var myTree = document.getElementById('logEditionTree');
 			var myTreeView = {

@@ -2,8 +2,7 @@ if ("undefined" == typeof(ovl_filters)) {
 	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
 	var { jsmime } = ChromeUtils.import("resource:///modules/jsmime.jsm");
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var ovl_filters = {
 		
@@ -33,10 +32,9 @@ if ("undefined" == typeof(ovl_filters)) {
 			var myActionId = cardbookActions.startAction(myTopic);
 			for (var i = 0; i < count; i++) {
 				let hdr = aMsgHdrs.queryElementAt(i, Components.interfaces.nsIMsgDBHdr);
-				var addresses = {}, names = {}, fullAddresses = {};
-				MailServices.headerParser.parseHeadersWithArray(hdr[aField], addresses, names, fullAddresses);
-				for (var j = 0; j < addresses.value.length; j++) {
-					cardbookUtils.addCardFromDisplayAndEmail(aActionValue, names.value[j], addresses.value[j], myCategory, myActionId);
+				let addresses = MailServices.headerParser.parseEncodedHeaderW(hdr[aField]);
+				for (let address of addresses) {
+					cardbookRepository.cardbookUtils.addCardFromDisplayAndEmail(aActionValue, address.name, address.email, myCategory, myActionId);
 				}
 			}
 			cardbookActions.endAction(myActionId);
@@ -56,10 +54,9 @@ if ("undefined" == typeof(ovl_filters)) {
 			var myActionId = cardbookActions.startAction(myTopic);
 			for (var i = 0; i < count; i++) {
 				let hdr = aMsgHdrs.queryElementAt(i, Components.interfaces.nsIMsgDBHdr);
-				var addresses = {}, names = {}, fullAddresses = {};
-				MailServices.headerParser.parseHeadersWithArray(hdr[aField], addresses, names, fullAddresses);
-				for (var j = 0; j < addresses.value.length; j++) {
-					var myEmail = addresses.value[j].toLowerCase();
+				let addresses = MailServices.headerParser.parseEncodedHeaderW(hdr[aField]);
+				for (let address of addresses) {
+					var myEmail = address.email.toLowerCase();
 					if (cardbookRepository.cardbookCardEmails[aActionValue]) {
 						if (cardbookRepository.cardbookCardEmails[aActionValue][myEmail]) {
 							for (let k = 0; k < cardbookRepository.cardbookCardEmails[aActionValue][myEmail].length; k++) {
@@ -86,7 +83,7 @@ if ("undefined" == typeof(ovl_filters)) {
 		},
 
 		_searchEmails: function(aSearchValue, aEmail) {
-			if (aSearchValue) {
+			if (aSearchValue && aSearchValue != "allAddressBooks") {
 				return cardbookRepository.isEmailInPrefIdRegistered(aSearchValue, aEmail);
 			} else {
 				return cardbookRepository.isEmailRegistered(aEmail);
@@ -94,22 +91,21 @@ if ("undefined" == typeof(ovl_filters)) {
 		},
 
 		_matchEmails: function(aMsgHdrEmails, aSearchValue, aSearchOp) {
-			var addresses = {}, names = {}, fullAddresses = {};
-			MailServices.headerParser.parseHeadersWithArray(aMsgHdrEmails, addresses, names, fullAddresses);
-			var matches = false;
-			
-			for (var i = 0; i < addresses.value.length; i++) {
+			let matches = false;
+			let addresses = MailServices.headerParser.parseEncodedHeaderW(aMsgHdrEmails);
+			let i = 0;
+			for (let address of addresses) {
 				switch (aSearchOp) {
 					case Components.interfaces.nsMsgSearchOp.IsInAB:
 					case Components.interfaces.nsMsgSearchOp.IsntInAB:
 						if (i === 0) {
-							if (ovl_filters._searchEmails(aSearchValue, addresses.value[i])) {
+							if (ovl_filters._searchEmails(aSearchValue, address.email)) {
 								matches = true;
 							} else {
 								matches = false;
 							}
 						} else {
-							if (ovl_filters._searchEmails(aSearchValue, addresses.value[i])) {
+							if (ovl_filters._searchEmails(aSearchValue, address.email)) {
 								matches = (matches && true);
 							} else {
 								matches = (matches && false);
@@ -119,6 +115,7 @@ if ("undefined" == typeof(ovl_filters)) {
 					default:
 						Components.utils.reportError("invalid search operator : " + aSearchOp);
 				}
+				i++
 			}
 			if (aSearchOp == Components.interfaces.nsMsgSearchOp.IsntInAB) {
 				return !matches;
@@ -130,7 +127,7 @@ if ("undefined" == typeof(ovl_filters)) {
 		onLoad: function () {
 			var searchFrom = {
 				id: "cardbook#searchFrom",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchFrom.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.searchFrom.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -138,12 +135,10 @@ if ("undefined" == typeof(ovl_filters)) {
 				getAvailable: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
-				getAvailableOperators: function (scope, length) {
+				getAvailableOperators: function (scope) {
 					if (!ovl_filters._isLocalSearch(scope)) {
-						length.value = 0;
 						return [];
 					}
-					length.value = 2;
 					return [Components.interfaces.nsMsgSearchOp.IsInAB, Components.interfaces.nsMsgSearchOp.IsntInAB];
 				},
 				match: function (aMsgHdr, aSearchValue, aSearchOp) {
@@ -154,7 +149,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var searchTo = {
 				id: "cardbook#searchTo",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchTo.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.searchTo.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -162,12 +157,10 @@ if ("undefined" == typeof(ovl_filters)) {
 				getAvailable: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
-				getAvailableOperators: function (scope, length) {
+				getAvailableOperators: function (scope) {
 					if (!ovl_filters._isLocalSearch(scope)) {
-						length.value = 0;
 						return [];
 					}
-					length.value = 2;
 					return [Components.interfaces.nsMsgSearchOp.IsInAB, Components.interfaces.nsMsgSearchOp.IsntInAB];
 				},
 				match: function (aMsgHdr, aSearchValue, aSearchOp) {
@@ -178,7 +171,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var searchCc = {
 				id: "cardbook#searchCc",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchCc.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.searchCc.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -186,12 +179,10 @@ if ("undefined" == typeof(ovl_filters)) {
 				getAvailable: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
-				getAvailableOperators: function (scope, length) {
+				getAvailableOperators: function (scope) {
 					if (!ovl_filters._isLocalSearch(scope)) {
-						length.value = 0;
 						return [];
 					}
-					length.value = 2;
 					return [Components.interfaces.nsMsgSearchOp.IsInAB, Components.interfaces.nsMsgSearchOp.IsntInAB];
 				},
 				match: function (aMsgHdr, aSearchValue, aSearchOp) {
@@ -202,7 +193,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var searchBcc = {
 				id: "cardbook#searchBcc",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchBcc.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.searchBcc.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -210,12 +201,10 @@ if ("undefined" == typeof(ovl_filters)) {
 				getAvailable: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
-				getAvailableOperators: function (scope, length) {
+				getAvailableOperators: function (scope) {
 					if (!ovl_filters._isLocalSearch(scope)) {
-						length.value = 0;
 						return [];
 					}
-					length.value = 2;
 					return [Components.interfaces.nsMsgSearchOp.IsInAB, Components.interfaces.nsMsgSearchOp.IsntInAB];
 				},
 				match: function (aMsgHdr, aSearchValue, aSearchOp) {
@@ -224,9 +213,9 @@ if ("undefined" == typeof(ovl_filters)) {
 			};
 			MailServices.filters.addCustomTerm(searchBcc);
 
-			var searchAll = {
-				id: "cardbook#searchAll",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchAll.name"),
+			var searchToOrCc = {
+				id: "cardbook#searchToOrCc",
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.searchToOrCc.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -234,12 +223,40 @@ if ("undefined" == typeof(ovl_filters)) {
 				getAvailable: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
-				getAvailableOperators: function (scope, length) {
+				getAvailableOperators: function (scope) {
 					if (!ovl_filters._isLocalSearch(scope)) {
-						length.value = 0;
 						return [];
 					}
-					length.value = 2;
+					return [Components.interfaces.nsMsgSearchOp.IsInAB, Components.interfaces.nsMsgSearchOp.IsntInAB];
+				},
+				// true && false => false
+				// true || false => true
+				match: function (aMsgHdr, aSearchValue, aSearchOp) {
+					if (aSearchOp == Components.interfaces.nsMsgSearchOp.IsntInAB) {
+						return (ovl_filters._matchEmails(aMsgHdr.recipients, aSearchValue, aSearchOp) &&
+								ovl_filters._matchEmails(aMsgHdr.ccList, aSearchValue, aSearchOp));
+					} else {
+						return (ovl_filters._matchEmails(aMsgHdr.recipients, aSearchValue, aSearchOp) ||
+								ovl_filters._matchEmails(aMsgHdr.ccList, aSearchValue, aSearchOp));
+					}
+				}
+			};
+			MailServices.filters.addCustomTerm(searchToOrCc);
+
+			var searchAll = {
+				id: "cardbook#searchAll",
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.searchAll.name"),
+				getEnabled: function (scope, op) {
+					return ovl_filters._isLocalSearch(scope);
+				},
+				needsBody: false,
+				getAvailable: function (scope, op) {
+					return ovl_filters._isLocalSearch(scope);
+				},
+				getAvailableOperators: function (scope) {
+					if (!ovl_filters._isLocalSearch(scope)) {
+						return [];
+					}
 					return [Components.interfaces.nsMsgSearchOp.IsInAB, Components.interfaces.nsMsgSearchOp.IsntInAB];
 				},
 				// true && false => false
@@ -262,7 +279,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var searchCorrespondents = {
 				id: "cardbook#searchCorrespondents",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.searchCorrespondents.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.searchCorrespondents.name"),
 				getEnabled: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
@@ -270,12 +287,10 @@ if ("undefined" == typeof(ovl_filters)) {
 				getAvailable: function (scope, op) {
 					return ovl_filters._isLocalSearch(scope);
 				},
-				getAvailableOperators: function (scope, length) {
+				getAvailableOperators: function (scope) {
 					if (!ovl_filters._isLocalSearch(scope)) {
-						length.value = 0;
 						return [];
 					}
-					length.value = 2;
 					return [Components.interfaces.nsMsgSearchOp.IsInAB, Components.interfaces.nsMsgSearchOp.IsntInAB];
 				},
 				// true && false => false
@@ -304,7 +319,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addFrom = {
 				id: "cardbook#addFrom",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addFrom.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.addFrom.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -317,7 +332,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addTo = {
 				id: "cardbook#addTo",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addTo.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.addTo.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -330,7 +345,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addCc = {
 				id: "cardbook#addCc",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addCc.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.addCc.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -343,7 +358,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addBcc = {
 				id: "cardbook#addBcc",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addBcc.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.addBcc.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -356,7 +371,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var addAll = {
 				id: "cardbook#addAll",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.addAll.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.addAll.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -372,7 +387,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeFrom = {
 				id: "cardbook#removeFrom",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeFrom.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.removeFrom.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -385,7 +400,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeTo = {
 				id: "cardbook#removeTo",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeTo.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.removeTo.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -398,7 +413,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeCc = {
 				id: "cardbook#removeCc",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeCc.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.removeCc.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -411,7 +426,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeBcc = {
 				id: "cardbook#removeBcc",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeBcc.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.removeBcc.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -424,7 +439,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 			var removeAll = {
 				id: "cardbook#removeAll",
-				name: cardbookRepository.strBundle.GetStringFromName("cardbook.removeAll.name"),
+				name: cardbookRepository.extension.localeData.localizeMessage("cardbook.removeAll.name"),
 				isValidForType: function(type, scope) {return true;},
 				validateActionValue: function(value, folder, type) { return null;},
 				allowDuplicates: true,
@@ -441,4 +456,4 @@ if ("undefined" == typeof(ovl_filters)) {
 	};
 };
 
-window.addEventListener("load", function(e) { ovl_filters.onLoad(e); }, false);
+window.document.addEventListener("DOMOverlayLoaded_cardbook@vigneau.philippe", function(e) { ovl_filters.onLoad(e); }, false);

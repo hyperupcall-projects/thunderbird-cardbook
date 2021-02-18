@@ -7,12 +7,13 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 	
 	// Override a function.
 	toggleAddressPicker = function(aFocus = true) {
+
 		let sidebarBox = document.getElementById("sidebar-box");
 		let sidebarSplitter = document.getElementById("sidebar-splitter");
 		let sidebar = document.getElementById("sidebar");
 		let sidebarAddrMenu = document.getElementById("menu_AddressSidebar");
 		let contactsButton = document.getElementById("button-contacts");
-
+		
 		if (sidebarBox.hidden) {
 			// Show contacts sidebar.
 			sidebarBox.hidden = false;
@@ -28,14 +29,14 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 			// bringing up the compose window loading the address book data sources.
 			// Only when we open composition with the sidebar shown, or when the user
 			// opens it, do we set and load the src URL for contacts sidebar.
-			if (sidebarUrl != "chrome://cardbook/content/contactsSidebar/wdw_cardbookContactsSidebar.xul") {
+			if (sidebarUrl != "chrome://cardbook/content/contactsSidebar/wdw_cardbookContactsSidebar.xhtml") {
 				// sidebarUrl not yet set, load contacts side bar and focus the search
 				// input if applicable: We pass "?focus" as a URL querystring, then via
-				// onload event of <page id="abContactsPanel">, in AbPanelLoad() of
+				// onload event of <window id="abContactsPanel">, in AbPanelLoad() of
 				// abContactsPanel.js, we do the focusing first thing to avoid timing
 				// issues when trying to focus from here while contacts side bar is still
 				// loading.
-				let url = "chrome://cardbook/content/contactsSidebar/wdw_cardbookContactsSidebar.xul";
+				let url = "chrome://cardbook/content/contactsSidebar/wdw_cardbookContactsSidebar.xhtml";
 				if (aFocus) {
 					url += "?focus";
 				}

@@ -1,8 +1,6 @@
 if ("undefined" == typeof(ovl_cardbookFindEvents)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var ovl_cardbookFindEvents = {
 
@@ -15,7 +13,7 @@ if ("undefined" == typeof(ovl_cardbookFindEvents)) {
 				var isEmailRegistered = cardbookRepository.isEmailRegistered(myEmail);
 			}
 			if (isEmailRegistered) {
-				var myCard = cardbookUtils.getCardFromEmail(myEmail);
+				var myCard = cardbookRepository.cardbookUtils.getCardFromEmail(myEmail);
 				ovl_cardbookFindEvents.findEvents(null, [myEmail], myEmail, "mailto:" + myEmail, myCard.fn);
 			} else {
 				var myDisplayName = myEmailNode.getAttribute('displayName');
@@ -33,7 +31,7 @@ if ("undefined" == typeof(ovl_cardbookFindEvents)) {
 			}
 	
 			if (isEmailRegistered) {
-				var myCard = cardbookUtils.getCardFromEmail(myEmail);
+				var myCard = cardbookRepository.cardbookUtils.getCardFromEmail(myEmail);
 				ovl_cardbookFindEvents.findEvents([myCard], null, myCard.fn, "mailto:" + myEmail, myCard.fn);
 			}
 		},
@@ -54,7 +52,7 @@ if ("undefined" == typeof(ovl_cardbookFindEvents)) {
 				listOfEmail = JSON.parse(JSON.stringify(aListOfSelectedEmails));
 			}
 			var myArgs = {listOfEmail: listOfEmail, displayName: aDisplayName, attendeeId: aAttendeeId, attendeeName: aAttendeeName};
-			var myWindow = window.openDialog("chrome://cardbook/content/lightning/wdw_cardbookEventContacts.xul", "", cardbookRepository.modalWindowParams, myArgs);
+			var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/lightning/wdw_cardbookEventContacts.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
 		}
 	};
 };

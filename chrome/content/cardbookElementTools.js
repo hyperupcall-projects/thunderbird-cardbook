@@ -1,9 +1,7 @@
 if ("undefined" == typeof(cardbookElementTools)) {
 	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { LocalizationSync } = ChromeUtils.import("resource://gre/modules/Localization.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var cardbookElementTools = {
 		
@@ -38,7 +36,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 		},
 
 		addCategoriesRow: function (aCategories) {
-			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
+			var panesView = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.panesView");
 			var aParent = document.getElementById('categories' + panesView + 'Row');
 
 			for (category of aCategories) {
@@ -50,12 +48,12 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				aLabel.setAttribute('id', category + 'Label');
 				aLabel.setAttribute('value', category);
 				aLabel.setAttribute('class', 'tagvalue cardbookCategoryClass');
-				aLabel.setAttribute('type', 'category_' + cardbookUtils.formatCategoryForCss(category));
+				aLabel.setAttribute('type', 'category_' + cardbookRepository.cardbookUtils.formatCategoryForCss(category));
 			}
 		},
 
 		addGroupbox: function (aType) {
-			var panesView = cardbookPreferences.getStringPref("extensions.cardbook.panesView");
+			var panesView = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.panesView");
 			var aParent = document.getElementById(panesView + 'Rows');
 
 			var aGroupbox = document.createXULElement('groupbox');
@@ -69,7 +67,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var aCaption = document.createXULElement('label');
 			aParent.appendChild(aCaption);
 			aCaption.setAttribute('id', aType + '_caption');
-			aCaption.setAttribute('value', cardbookRepository.strBundle.GetStringFromName(aType + "GroupboxLabel"));
+			aCaption.setAttribute('value', cardbookRepository.extension.localeData.localizeMessage(aType + "GroupboxLabel"));
 			aCaption.setAttribute('class', 'header');
 		},
 		
@@ -105,7 +103,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			}
 		},
 
-		addHBox: function (aType, aIndex, aParent) {
+		addHBox: function (aType, aIndex, aParent, aParameters) {
 			var aHBox = document.createXULElement('hbox');
 			aParent.appendChild(aHBox);
 			aHBox.setAttribute('id', aType + '_' + aIndex + '_hbox');
@@ -113,6 +111,10 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aHBox.setAttribute('align', 'center');
 			// dirty hack to have the lines not shrinked on Linux only with blue.css
 			aHBox.setAttribute('style', 'min-height:36px;');
+
+			for (var prop in aParameters) {
+				aHBox.setAttribute(prop, aParameters[prop]);
+			}
 			return aHBox;
 		},
 		
@@ -140,27 +142,39 @@ if ("undefined" == typeof(cardbookElementTools)) {
 		},
 
 		addKeyTextbox: function (aParent, aId, aValue, aParameters, aIndex) {
-			var myKexTextBox = cardbookElementTools.addTextbox(aParent, aId, aValue, aParameters);
+			var aKeyTextBox = cardbookElementTools.addTextbox(aParent, aId, aValue, aParameters);
 
-			if (aIndex == 0) {
-				function checkKeyTextBox(event) {
-					var myIdArray = this.id.split('_');
-					if (!document.getElementById(myIdArray[0] + '_1_addButton')) {
-						if (this.value == "") {
-							document.getElementById(myIdArray[0] + '_0_addButton').disabled = true;
-							document.getElementById(myIdArray[0] + '_0_removeButton').disabled = true;
-						} else {
-							document.getElementById(myIdArray[0] + '_0_addButton').disabled = false;
-							document.getElementById(myIdArray[0] + '_0_removeButton').disabled = false;
-						}
-					}
-				};
-				myKexTextBox.addEventListener("input", checkKeyTextBox, false);
-			}
+			function checkKeyTextBox(event) {
+				let idArray = this.id.split('_');
+				let type = idArray[0];
+				let index = idArray[1];
+				let prevIndex = parseInt(index) - 1;
+				let nextIndex = parseInt(index) + +1;
+				document.getElementById(type + "_" + index + "_removeButton").disabled = false;
+				if (this.value == "") {
+					document.getElementById(type + "_" + index + "_addButton").disabled = true;
+				} else {
+					document.getElementById(type + "_" + index + "_addButton").disabled = false;
+				}
+				document.getElementById(type + "_" + index + "_downButton").disabled = true;
+				document.getElementById(type + "_" + index + "_upButton").disabled = true;
+				if (document.getElementById(type + "_" + prevIndex + "_addButton")) {
+					document.getElementById(type + "_" + prevIndex + "_addButton").disabled = true;
+					document.getElementById(type + "_" + prevIndex + "_downButton").disabled = false;
+					document.getElementById(type + "_" + index + "_upButton").disabled = false;
+				}
+				if (document.getElementById(type + "_" + nextIndex + "_addButton")) {
+					document.getElementById(type + "_" + index + "_addButton").disabled = true;
+					document.getElementById(type + "_" + index + "_downButton").disabled = false;
+					document.getElementById(type + "_" + nextIndex + "_upButton").disabled = false;
+				}
+			};
+			aKeyTextBox.addEventListener("input", checkKeyTextBox, false);
+			return aKeyTextBox;
 		},
 
 		addTextbox: function (aParent, aId, aValue, aParameters) {
-			var aTextbox = document.createXULElement('textbox');
+			var aTextbox = document.createElementNS("http://www.w3.org/1999/xhtml","html:input");
 			aParent.appendChild(aTextbox);
 			aTextbox.setAttribute('id', aId);
 			aTextbox.setAttribute('value', aValue);
@@ -183,6 +197,38 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			return aDatepicker;
 		},
 
+		addKeyTextarea: function (aParent, aId, aValue, aParameters, aIndex) {
+			var aKeyTextArea = cardbookElementTools.addTextarea(aParent, aId, aValue, aParameters);
+
+			function checkKeyTextArea(event) {
+				let idArray = this.id.split('_');
+				let type = idArray[0];
+				let index = idArray[1];
+				let prevIndex = parseInt(index) - 1;
+				let nextIndex = parseInt(index) + +1;
+				document.getElementById(type + "_" + index + "_removeButton").disabled = false;
+				if (this.value == "") {
+					document.getElementById(type + "_" + index + "_addButton").disabled = true;
+				} else {
+					document.getElementById(type + "_" + index + "_addButton").disabled = false;
+				}
+				document.getElementById(type + "_" + index + "_downButton").disabled = true;
+				document.getElementById(type + "_" + index + "_upButton").disabled = true;
+				if (document.getElementById(type + "_" + prevIndex + "_addButton")) {
+					document.getElementById(type + "_" + prevIndex + "_addButton").disabled = true;
+					document.getElementById(type + "_" + prevIndex + "_downButton").disabled = false;
+					document.getElementById(type + "_" + index + "_upButton").disabled = false;
+				}
+				if (document.getElementById(type + "_" + nextIndex + "_addButton")) {
+					document.getElementById(type + "_" + index + "_addButton").disabled = true;
+					document.getElementById(type + "_" + index + "_downButton").disabled = false;
+					document.getElementById(type + "_" + nextIndex + "_upButton").disabled = false;
+				}
+			};
+			aKeyTextArea.addEventListener("input", checkKeyTextArea, false);
+			return aKeyTextArea;
+		},
+
 		addTextarea: function (aParent, aId, aValue, aParameters) {
 			var aTextarea = document.createElementNS("http://www.w3.org/1999/xhtml","html:textarea");
 			aParent.appendChild(aTextarea);
@@ -196,22 +242,17 @@ if ("undefined" == typeof(cardbookElementTools)) {
 		},
 
 		loadCountries: function (aPopup, aMenu, aDefaultValue, aAddEmptyCountries, aUseCodeValues) {
-			// const { L10nRegistry } = ChromeUtils.import("resource://gre/modules/L10nRegistry.jsm");
-			// var regionStrBundleTest = L10nRegistry.generateBundlesSync(["en-US", "fr"], ["toolkit/intl/regionNames.ftl"])
+			const loc = new Localization(["toolkit/intl/regionNames.ftl"], true);
 			var myResult = [];
-			var regionStrBundle = new LocalizationSync(["toolkit/intl/regionNames.ftl"]);
-			for (let bundle of regionStrBundle.bundles) {
-				for (let string of bundle._messages) {
-					if (aUseCodeValues) {
-						myResult.push([string[0].replace(/^region-name-/, '').toUpperCase(), string[1]]);
-					} else {
-						myResult.push([string[1], string[1]]);
-					}
+			for (let code of cardbookRepository.countriesList) {
+				let country = loc.formatValueSync("region-name-" + code);
+				if (aUseCodeValues) {
+					myResult.push([code.toUpperCase(), country]);
+				} else {
+					myResult.push([country, country]);
 				}
-				// first bundle
-				break;
 			}
-			cardbookUtils.sortMultipleArrayByString(myResult,1,1);
+			cardbookRepository.cardbookUtils.sortMultipleArrayByString(myResult,1,1);
 			cardbookElementTools.deleteRows(aPopup.id);
 			var defaultIndex = 0;
 			var j = 0;
@@ -242,7 +283,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				var j = 0;
 				var typeName = [ 'all', 'enabled', 'disabled', 'local', 'remote', 'search' ];
 				for (var i = 0; i < typeName.length; i++) {
-					var menuItem = document.getElementById(aMenuName).appendItem(cardbookRepository.strBundle.GetStringFromName(typeName[i] + "AccountsLabel"), typeName[i]);
+					var menuItem = document.getElementById(aMenuName).appendItem(cardbookRepository.extension.localeData.localizeMessage(typeName[i] + "AccountsLabel"), typeName[i]);
 					menuItem.setAttribute("type", "radio");
 					menuItem.setAttribute("checked", "false");
 					myPopup.appendChild(menuItem);
@@ -264,7 +305,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var typeName = [ 'include', 'exclude' ];
 			for (var i = 0; i < typeName.length; i++) {
 				var menuItem = document.createXULElement("menuitem");
-				menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName(typeName[i] + "Label"));
+				menuItem.setAttribute("label", cardbookRepository.extension.localeData.localizeMessage(typeName[i] + "Label"));
 				menuItem.setAttribute("value", typeName[i]);
 				menuItem.setAttribute("class", "menuitem-iconic");
 				menuItem.setAttribute("type", "radio");
@@ -310,7 +351,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var j = 0;
 			if (aAddAllMailAccounts) {
 				var menuItem = document.createXULElement("menuitem");
-				menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("allMailAccounts"));
+				menuItem.setAttribute("label", cardbookRepository.extension.localeData.localizeMessage("allMailAccounts"));
 				menuItem.setAttribute("value", "allMailAccounts");
 				menuItem.setAttribute("class", "menuitem-iconic");
 				menuItem.setAttribute("type", "radio");
@@ -321,23 +362,14 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				j++;
 			}
 			var sortedEmailAccounts = [];
-			var accounts = MailServices.accounts.accounts;
-			var accountsLength = (typeof accounts.Count === 'undefined') ? accounts.length : accounts.Count();
-			for (var i = 0; i < accountsLength; i++) {
-				var account = accounts.queryElementAt ? accounts.queryElementAt(i, Components.interfaces.nsIMsgAccount) : accounts.GetElementAt(i).QueryInterface(Components.interfaces.nsIMsgAccount);
-				if (!account.incomingServer) {
-					continue;
-				}
-				var identitiesLength = (typeof account.identities.Count === 'undefined') ? account.identities.length : account.identities.Count();
-				for (var k = 0; k < identitiesLength; k++) {
-					var identity = account.identities.queryElementAt ? account.identities.queryElementAt(k, Components.interfaces.nsIMsgIdentity) : account.identities.GetElementAt(k).QueryInterface(Components.interfaces.nsIMsgIdentity);
-					var mailAccountServer = account.incomingServer;
-					if (mailAccountServer.type == "pop3" || mailAccountServer.type == "imap") {
+			for (let account of MailServices.accounts.accounts) {
+				for (let identity of account.identities) {
+					if (account.incomingServer.type == "pop3" || account.incomingServer.type == "imap") {
 						sortedEmailAccounts.push([identity.email, identity.key]);
 					}
 				}
 			}
-			cardbookUtils.sortMultipleArrayByString(sortedEmailAccounts,0,1);
+			cardbookRepository.cardbookUtils.sortMultipleArrayByString(sortedEmailAccounts,0,1);
 			for (var i = 0; i < sortedEmailAccounts.length; i++) {
 				var menuItem = document.createXULElement("menuitem");
 				menuItem.setAttribute("label", sortedEmailAccounts[i][0]);
@@ -406,7 +438,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 				}
 			}
-			cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
+			cardbookRepository.cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
 			for (var i = 0; i < sortedAddressBooks.length; i++) {
 				var menuItem = document.createXULElement("menuitem");
 				menuItem.setAttribute("label", sortedAddressBooks[i][0]);
@@ -426,11 +458,11 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			cardbookElementTools.deleteRows(aPopup.id);
 			var sortedAddressBooks = [];
 			for (let account of cardbookRepository.cardbookAccounts) {
-				if (account[1] && account[5] && cardbookUtils.isMyAccountRemote(account[6])) {
+				if (account[1] && account[5] && cardbookRepository.cardbookUtils.isMyAccountRemote(account[6])) {
 					sortedAddressBooks.push([account[0], account[4], cardbookRepository.getABIconType(account[6])]);
 				}
 			}
-			cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
+			cardbookRepository.cardbookUtils.sortMultipleArrayByString(sortedAddressBooks,0,1);
 			for (var i = 0; i < sortedAddressBooks.length; i++) {
 				var menuItem = document.createXULElement("menuitem");
 				menuItem.setAttribute("label", sortedAddressBooks[i][0]);
@@ -438,7 +470,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				menuItem.setAttribute("ABtype", sortedAddressBooks[i][2]);
 				menuItem.setAttribute("class", "menuitem-iconic");
 				menuItem.addEventListener("command", function(aEvent) {
-					cardbookSynchronization.syncAccount(this.value);
+					cardbookRepository.cardbookSynchronization.syncAccount(this.value);
 					aEvent.stopPropagation();
 				}, false);
 				aPopup.appendChild(menuItem);
@@ -462,7 +494,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			if (!(aInclRestrictionList && aInclRestrictionList[aDefaultPrefId])) {
 				if (aAddAllCats) {
 					var menuItem = document.createXULElement("menuitem");
-					menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("allCategories"));
+					menuItem.setAttribute("label", cardbookRepository.extension.localeData.localizeMessage("allCategories"));
 					menuItem.setAttribute("value", "allCategories");
 					menuItem.setAttribute("class", "menuitem-iconic");
 					menuItem.setAttribute("type", "radio");
@@ -474,7 +506,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				}
 				if (aAddOnlyCats) {
 					var menuItem = document.createXULElement("menuitem");
-					menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("onlyCategories"));
+					menuItem.setAttribute("label", cardbookRepository.extension.localeData.localizeMessage("onlyCategories"));
 					menuItem.setAttribute("value", "onlyCategories");
 					menuItem.setAttribute("class", "menuitem-iconic");
 					menuItem.setAttribute("type", "radio");
@@ -486,7 +518,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 				}
 				if (aAddNoCats) {
 					var menuItem = document.createXULElement("menuitem");
-					menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName("noCategory"));
+					menuItem.setAttribute("label", cardbookRepository.extension.localeData.localizeMessage("noCategory"));
 					menuItem.setAttribute("value", "noCategory");
 					menuItem.setAttribute("class", "menuitem-iconic");
 					menuItem.setAttribute("type", "radio");
@@ -512,7 +544,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 					}
 				}
 			}
-			cardbookUtils.sortMultipleArrayByString(sortedCategories,0,1);
+			cardbookRepository.cardbookUtils.sortMultipleArrayByString(sortedCategories,0,1);
 			for (var i = 0; i < sortedCategories.length; i++) {
 				var menuItem = document.createXULElement("menuitem");
 				menuItem.setAttribute("label", sortedCategories[i][0]);
@@ -538,7 +570,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			for (let card of cardbookRepository.cardbookDisplayCards[aDirPrefId].cards) {
 				sortedContacts.push([card.fn, card.uid, card.isAList]);
 			}
-			cardbookUtils.sortMultipleArrayByString(sortedContacts,0,1);
+			cardbookRepository.cardbookUtils.sortMultipleArrayByString(sortedContacts,0,1);
 			for (var i = 0; i < sortedContacts.length; i++) {
 				var menuItem = document.createXULElement("menuitem");
 				menuItem.setAttribute("label", sortedContacts[i][0]);
@@ -628,12 +660,12 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			} else {
 				aPrefButton.removeAttribute('haspref');
 			}
-			aPrefButton.setAttribute('tooltiptext', cardbookRepository.strBundle.GetStringFromName("prefLabel"));
+			aPrefButton.setAttribute('tooltiptext', cardbookRepository.extension.localeData.localizeMessage("prefLabel"));
 
 			function firePrefCheckBox(event) {
 				var myIdArray = this.id.split('_');
 				if (document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_prefWeightBoxLabel') &&
-					document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_prefWeightBox')) { 
+					document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_prefWeightBox')) {
 					var myPrefWeightBoxLabel = document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_prefWeightBoxLabel');
 					var myPrefWeightBox = document.getElementById(myIdArray[0] + '_' + myIdArray[1] + '_prefWeightBox');
 					if (this.getAttribute('haspref')) {
@@ -653,6 +685,38 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			};
 			aPrefButton.addEventListener("command", firePrefCheckBox, false);
 			return aPrefButton;
+		},
+
+		addKeyButton: function (aParent, aType, aIndex, aKeyType, aCardFn, aCardDirPrefId) {
+			var aKeyButton = document.createXULElement('button');
+			aParent.appendChild(aKeyButton);
+			aKeyButton.setAttribute('id', aType + '_' + aIndex + '_PrefImage');
+			aKeyButton.setAttribute('class', 'cardbookKeyClass');
+			if (cardbookRepository.cardbookUtils.getPrefBooleanFromTypes(aKeyType.types)) {
+				aKeyButton.setAttribute('haspref', 'true');
+			} else {
+				aKeyButton.removeAttribute('haspref');
+			}
+			let keyValue = aKeyType.value ? aKeyType.value : aKeyType.URI;
+			aKeyButton.setAttribute('keyValue', keyValue);
+			aKeyButton.setAttribute('cardFn', aCardFn);
+			aKeyButton.setAttribute('cardDirPrefId', aCardDirPrefId);
+
+			function fireKeyCheckBox(event) {
+				let confirmTitle = cardbookRepository.extension.localeData.localizeMessage("confirmTitle");
+				let confirmMsg = cardbookRepository.extension.localeData.localizeMessage("importKeyFromCards.label");
+				if (Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
+					wdw_cardbook.importKeyFromValue(
+						this.getAttribute('keyValue'),
+						{
+							'dirPrefId': this.getAttribute('cardDirPrefId'),
+							'fn': this.getAttribute('cardFn')
+						}
+					);
+				}
+			};
+			aKeyButton.addEventListener("command", fireKeyCheckBox, false);
+			return aKeyButton;
 		},
 
 		addMenuTypelist: function (aParent, aType, aIndex, aCheckedArray) {
@@ -677,12 +741,12 @@ if ("undefined" == typeof(cardbookElementTools)) {
 
 			cardbookElementTools.deleteRows(aType + '_' + aIndex + '_MenupopupType');
 			var myDirPrefId = wdw_cardEdition.workingCard.dirPrefId;
-			var ABType = cardbookPreferences.getType(myDirPrefId);
+			var ABType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
 			var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
 			if (cardbookRepository.cardbookCoreTypes[ABTypeFormat].addnew == true) {
-				var aTextbox = document.createXULElement('textbox');
+				var aTextbox = document.createElementNS("http://www.w3.org/1999/xhtml","html:input");
 				aTextbox.setAttribute('id', aType + '_' + aIndex + '_TextboxType');
-				aTextbox.setAttribute('placeholder', cardbookRepository.strBundle.GetStringFromName("typeAddNew"));
+				aTextbox.setAttribute('placeholder', cardbookRepository.extension.localeData.localizeMessage("typeAddNew"));
 				aMenupopup.appendChild(aTextbox);
 				aTextbox.addEventListener("keydown", function(aEvent) {
 					cardbookWindowUtils.panelTextboxKeydown(aEvent, 'type', aType + '_' + aIndex + '_MenupopupType');
@@ -691,11 +755,12 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var aMenuseparator = document.createXULElement('menuseparator');
 			aMenupopup.appendChild(aMenuseparator);
 			
-			var sourceList = cardbookTypes.getTypesFromDirPrefId(aType, myDirPrefId);
-			var checkedCode = cardbookTypes.whichCodeTypeShouldBeChecked(aType, myDirPrefId, aCheckedArray, sourceList);
+			var sourceList = cardbookRepository.cardbookTypes.getTypesFromDirPrefId(aType, myDirPrefId);
+			cardbookRepository.cardbookUtils.sortMultipleArrayByString(sourceList,0,1)
+			var checkedCode = cardbookRepository.cardbookTypes.whichCodeTypeShouldBeChecked(aType, myDirPrefId, aCheckedArray, sourceList);
 			if (checkedCode.isAPg && !checkedCode.isAlreadyThere) {
 				sourceList.push([checkedCode.result, checkedCode.result]);
-				cardbookUtils.sortMultipleArrayByString(sourceList,0,1);
+				cardbookRepository.cardbookUtils.sortMultipleArrayByString(sourceList,0,1);
 			}
 			var myCheckedLabel = "";
 			for (let type of sourceList) {
@@ -734,7 +799,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			for (var i = 0; i < caseOperators.length; i++) {
 				var menuItem = document.createXULElement("menuitem");
 				menuItem.setAttribute('id', aType + '_' + aIndex + '_menuitemCase_' + i);
-				menuItem.setAttribute("label", cardbookRepository.strBundle.GetStringFromName(caseOperators[i][1]));
+				menuItem.setAttribute("label", cardbookRepository.extension.localeData.localizeMessage(caseOperators[i][1]));
 				menuItem.setAttribute("value", caseOperators[i][0]);
 				menuItem.setAttribute("class", "menuitem-iconic");
 				menuItem.setAttribute("type", "radio");
@@ -761,7 +826,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aMenupopup.setAttribute('id', aType + '_' + aIndex + '_menupopupObj');
 			cardbookElementTools.deleteRows(aMenupopup.id);
 			var defaultIndex = 0;
-			var myColumns = cardbookUtils.getAllAvailableColumns("search");
+			var myColumns = cardbookRepository.cardbookUtils.getAllAvailableColumns("search");
 			for (var i = 0; i < myColumns.length; i++) {
 				var menuItem = document.createXULElement("menuitem");
 				menuItem.setAttribute('id', aType + '_' + aIndex + '_menuitemObj_' + i);
@@ -823,6 +888,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			var aEditButton = document.createXULElement('button');
 			aParent.appendChild(aEditButton);
 			aEditButton.setAttribute('id', aType + '_' + aIndex + '_' + aButtonName + 'Button');
+			aEditButton.setAttribute('class', 'small-button');
 			if (aButtonType == "add") {
 				aEditButton.setAttribute('label', '+');
 			} else if (aButtonType == "remove") {
@@ -840,8 +906,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			} else if (aButtonType == "link") {
 				aEditButton.setAttribute('label', '↔');
 			}
-			aEditButton.setAttribute('class', 'small-button');
-			aEditButton.setAttribute('tooltiptext', cardbookRepository.strBundle.GetStringFromName(aButtonType + "EntryTooltip"));
+			aEditButton.setAttribute('tooltiptext', cardbookRepository.extension.localeData.localizeMessage(aButtonType + "EntryTooltip"));
 			// aEditButton.addEventListener("click", aFunction, false);
 			aEditButton.addEventListener("command", aFunction, false);
 		}

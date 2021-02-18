@@ -1,7 +1,6 @@
 if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var wdw_cardbookEventContacts = {
 		allEvents: [],
@@ -209,20 +208,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 				// wdw_cardbookEventContacts.loadEvents();
 			};
 		
-			event = cal.createEvent();
-			var calendar = cal.view.getCompositeCalendar(window).defaultCalendar;
-			var refDate = cal.dtz.now();
-			
-			var attendee = cal.createAttendee();
-			attendee.id = wdw_cardbookEventContacts.attendeeId;
-			attendee.commonName = wdw_cardbookEventContacts.attendeeName;
-			attendee.isOrganizer = false;
-			attendee.role = "REQ-PARTICIPANT";
-			attendee.userType = "INDIVIDUAL";
-			event.addAttendee(attendee);
-			
-			setDefaultItemValues(event, calendar, null, null, refDate, null);
-			openEventDialog(event, event.calendar, "new", onNewEvent, null);
+			cardbookLightning.createLightningEvent([[wdw_cardbookEventContacts.attendeeId, wdw_cardbookEventContacts.attendeeName]], onNewEvent);
 		},
 
 		chooseActionForKey: function (aEvent) {
@@ -243,7 +229,7 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 					setTimeout(refreshTreeInternalFunc, 0);
 				},
 				
-				onGetResult: function (aCalendar, aStatus, aItemType, aDetail, aCount, aItems) {
+				onGetResult: function (aCalendar, aStatus, aItemType, aDetail, aItems) {
 					refreshListener.mEventArray = refreshListener.mEventArray.concat(aItems);
 				}
 			};
@@ -287,10 +273,11 @@ if ("undefined" == typeof(wdw_cardbookEventContacts)) {
 		},
 
 		load: function () {
+			i18n.updateDocument({ extension: cardbookRepository.extension });
 			wdw_cardbookEventContacts.emailArray = window.arguments[0].listOfEmail;
 			wdw_cardbookEventContacts.attendeeId = window.arguments[0].attendeeId;
 			wdw_cardbookEventContacts.attendeeName = window.arguments[0].attendeeName;
-			document.title = cardbookRepository.strBundle.formatStringFromName("eventContactsWindowLabel", [window.arguments[0].displayName], 1);
+			document.title = cardbookRepository.extension.localeData.localizeMessage("eventContactsWindowLabel", [window.arguments[0].displayName]);
 
 			wdw_cardbookEventContacts.loadEvents();
 		},

@@ -1,15 +1,13 @@
 if ("undefined" == typeof(wdw_newToken)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
-	var EXPORTED_SYMBOLS = ["wdw_newToken"];
 	var wdw_newToken = {
 
 		load: function () {
-			var myWindowTitle = cardbookRepository.strBundle.formatStringFromName("newTokenTitle", [window.arguments[0].operationMail], 1);
+			var myWindowTitle = cardbookRepository.extension.localeData.localizeMessage("newTokenTitle", [window.arguments[0].operationMail]);
 			document.getElementById('wdw_newToken').setAttribute("title", myWindowTitle);
-			var myWindowDescription = cardbookRepository.strBundle.formatStringFromName("newTokenDescription", [window.arguments[0].operationMail], 1);
+			var myWindowDescription = cardbookRepository.extension.localeData.localizeMessage("newTokenDescription", [window.arguments[0].operationMail]);
 			document.getElementById('dialogMessage').textContent = myWindowDescription;
 			var a = 1;
 		},

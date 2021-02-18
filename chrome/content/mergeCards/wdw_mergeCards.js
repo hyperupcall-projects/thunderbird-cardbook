@@ -1,7 +1,6 @@
 if ("undefined" == typeof(wdw_mergeCards)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var wdw_mergeCards = {
 		arrayField: {},
@@ -115,7 +114,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 		},
 
 		createTextBox: function (aRow, aName, aValue, aSelected, aDisabled, aArrayValue) {
-			var aTextbox = document.createXULElement('textbox');
+			var aTextbox = document.createElementNS("http://www.w3.org/1999/xhtml","html:input");
 			aRow.appendChild(aTextbox);
 			aTextbox.setAttribute('id', aName);
 			aTextbox.setAttribute('value', aValue);
@@ -196,7 +195,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			var aLabel = document.createXULElement('label');
 			aRow.appendChild(aLabel);
 			aLabel.setAttribute('id', aName);
-			aLabel.setAttribute('value', cardbookRepository.strBundle.GetStringFromName(aValue));
+			aLabel.setAttribute('value', cardbookRepository.extension.localeData.localizeMessage(aValue));
 		},
 
 		createCustomLabel: function (aRow, aName, aValue) {
@@ -249,7 +248,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 				var selected = true;
 				for (let j = 0; j < listOfCards.length; j++) {
 					wdw_mergeCards.createCheckBox3(aRow, 'dirPrefId' + 'Checkbox' + j, selected);
-					wdw_mergeCards.createTextBox(aRow, 'dirPrefId' + 'Textbox' + j, cardbookUtils.getPrefNameFromPrefId(listOfCards[j]['dirPrefId']), selected, true);
+					wdw_mergeCards.createTextBox(aRow, 'dirPrefId' + 'Textbox' + j, cardbookRepository.cardbookUtils.getPrefNameFromPrefId(listOfCards[j]['dirPrefId']), selected, true);
 					if (selected) {
 						wdw_mergeCards.setAddressBookProperties(listOfCards[j]['dirPrefId']);
 					}
@@ -266,7 +265,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 		},
 
 		setReadOnlyMode: function (aDirPrefId) {
-			if (cardbookPreferences.getReadOnly(aDirPrefId)) {
+			if (cardbookRepository.cardbookPreferences.getReadOnly(aDirPrefId)) {
 				document.getElementById('viewResultEditionLabel').disabled=true;
 				document.getElementById('createEditionLabel').disabled=true;
 				document.getElementById('createAndReplaceEditionLabel').disabled=true;
@@ -294,7 +293,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 		},
 
 		setVersion: function (aDirPrefId) {
-			wdw_mergeCards.version = cardbookPreferences.getVCardVersion(aDirPrefId);
+			wdw_mergeCards.version = cardbookRepository.cardbookPreferences.getVCardVersion(aDirPrefId);
 		},
 
 		addRowFromArray: function (aListOfCards, aField) {
@@ -328,6 +327,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 		},
 		
 		load: function () {
+			i18n.updateDocument({ extension: cardbookRepository.extension });
 			wdw_mergeCards.setHideCreate();
 			wdw_mergeCards.setContactOrList();
 			
@@ -378,7 +378,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 						wdw_mergeCards.createCustomLabel(aRow, prefixRow + 'Label', cardbookRepository.customFields[i][j][1]);
 						var selected = true;
 						for (let k = 0; k < listOfCards.length; k++) {
-							var customValue = cardbookUtils.getCardValueByField(listOfCards[k], cardbookRepository.customFields[i][j][0], false);
+							var customValue = cardbookRepository.cardbookUtils.getCardValueByField(listOfCards[k], cardbookRepository.customFields[i][j][0], false);
 							if (customValue != "") {
 								wdw_mergeCards.createCheckBox1(aRow, prefixRow + 'Checkbox' + k, selected);
 								wdw_mergeCards.createTextBox(aRow, prefixRow + 'Textbox' + k, customValue, selected, false);
@@ -440,7 +440,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 							for (let k = 0; k < listOfCards.length; k++) {
 								if (listOfCards[k][i][j]) {
 									if (i == "tel") {
-										arrayOfValues.push(cardbookUtils.formatTelForSearching(listOfCards[k][i][j][0][0]));
+										arrayOfValues.push(cardbookRepository.cardbookUtils.formatTelForSearching(listOfCards[k][i][j][0][0]));
 									} else {
 										arrayOfValues.push(listOfCards[k][i][j][0].join(","));
 									}
@@ -460,11 +460,11 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 									var aPgType = listOfCards[k][i][j][3];
 									var aPgName = listOfCards[k][i][j][2];
 									var myInputTypes = [];
-									myInputTypes = cardbookUtils.getOnlyTypesFromTypes(aInputTypes);
+									myInputTypes = cardbookRepository.cardbookUtils.getOnlyTypesFromTypes(aInputTypes);
 									var aPrefImage = document.createXULElement('image');
 									aHbox.appendChild(aPrefImage);
 									aPrefImage.setAttribute('id', i + '_' + j + '_' + k + '_PrefImage');
-									if (cardbookUtils.getPrefBooleanFromTypes(aInputTypes)) {
+									if (cardbookRepository.cardbookUtils.getPrefBooleanFromTypes(aInputTypes)) {
 										aPrefImage.setAttribute('class', 'cardbookPrefStarClass');
 										aPrefImage.setAttribute('haspref', 'true');
 									} else {
@@ -483,56 +483,56 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 											}
 										}
 										if (!found) {
-											myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(i, listOfCards[k].dirPrefId, myInputTypes));
+											myDisplayedTypes.push(cardbookRepository.cardbookTypes.whichLabelTypeShouldBeChecked(i, listOfCards[k].dirPrefId, myInputTypes));
 										}
 									} else {
-										myDisplayedTypes.push(cardbookTypes.whichLabelTypeShouldBeChecked(i, listOfCards[k].dirPrefId, myInputTypes));
+										myDisplayedTypes.push(cardbookRepository.cardbookTypes.whichLabelTypeShouldBeChecked(i, listOfCards[k].dirPrefId, myInputTypes));
 									}
 									if (i == "impp") {
-										var serviceCode = cardbookTypes.getIMPPCode(aInputTypes);
-										var serviceProtocol = cardbookTypes.getIMPPProtocol(aCardValue);
+										var serviceCode = cardbookRepository.cardbookTypes.getIMPPCode(aInputTypes);
+										var serviceProtocol = cardbookRepository.cardbookTypes.getIMPPProtocol(aCardValue);
 										var myValue = aCardValue.join(" ");
 										if (serviceCode != "") {
 											var serviceLine = [];
-											serviceLine = cardbookTypes.getIMPPLineForCode(serviceCode)
+											serviceLine = cardbookRepository.cardbookTypes.getIMPPLineForCode(serviceCode)
 											if (serviceLine[0]) {
 												myDisplayedTypes = myDisplayedTypes.concat(serviceLine[1]);
-												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookRepository.cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
 												var myRegexp = new RegExp("^" + serviceLine[2] + ":");
 												myValue = myValue.replace(myRegexp, "");
 												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][i][j]);
 											} else {
 												myDisplayedTypes = myDisplayedTypes.concat(serviceCode);
-												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookRepository.cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
 												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][i][j]);
 											}
 										} else if (serviceProtocol != "") {
 											var serviceLine = [];
-											serviceLine = cardbookTypes.getIMPPLineForProtocol(serviceProtocol)
+											serviceLine = cardbookRepository.cardbookTypes.getIMPPLineForProtocol(serviceProtocol)
 											if (serviceLine[0]) {
 												myDisplayedTypes = myDisplayedTypes.concat(serviceLine[1]);
-												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookRepository.cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
 												var myRegexp = new RegExp("^" + serviceLine[2] + ":");
 												myValue = myValue.replace(myRegexp, "");
 												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][i][j]);
 											} else {
 												myDisplayedTypes = myDisplayedTypes.concat(serviceCode);
-												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookRepository.cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
 												wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][i][j]);
 											}
 										} else {
-											wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+											wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookRepository.cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
 											wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox1', myValue, selected, true, listOfCards[k][i][j]);
 										}
 									} else {
-										wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
+										wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox0', cardbookRepository.cardbookUtils.formatTypesForDisplay(myDisplayedTypes), selected, true);
 										if (i == "adr") {
 											var re = /[\n\u0085\u2028\u2029]|\r\n?/;
-											var myAdrResult = cardbookUtils.formatAddress(aCardValue);
+											var myAdrResult = cardbookRepository.cardbookUtils.formatAddress(aCardValue);
 											var myAdrResultArray = myAdrResult.split(re);
 											wdw_mergeCards.createMultilineTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox1', myAdrResult, selected, true, myAdrResultArray.length);
 										} else {
-											wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox1', cardbookUtils.cleanArray(aCardValue).join(" "), selected, true);
+											wdw_mergeCards.createTextBox(aHbox, i + '_' + j + '_' + k + '_Textbox1', cardbookRepository.cardbookUtils.cleanArray(aCardValue).join(" "), selected, true);
 										}
 									}
 								} else {
@@ -548,7 +548,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					var arrayOfValues = [];
 					var processedValues = [];
 					for (let card of listOfCards) {
-						var myEvents = cardbookUtils.getEventsFromCard(card.note.split("\n"), card.others);
+						var myEvents = cardbookRepository.cardbookUtils.getEventsFromCard(card.note.split("\n"), card.others);
 						if (length < myEvents.result.length) {
 							length = myEvents.result.length;
 						}
@@ -573,7 +573,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 								var aPrefImage = document.createXULElement('image');
 								aHbox.appendChild(aPrefImage);
 								aPrefImage.setAttribute('id', i + '_' + j + '_' + k + '_PrefImage');
-								if (arrayOfValues[k][j][2] && cardbookUtils.getPrefBooleanFromTypes(arrayOfValues[k][j][2].split(";"))) {
+								if (arrayOfValues[k][j][2] && cardbookRepository.cardbookUtils.getPrefBooleanFromTypes(arrayOfValues[k][j][2].split(";"))) {
 									aPrefImage.setAttribute('class', 'cardbookPrefStarClass');
 									aPrefImage.setAttribute('haspref', 'true');
 								} else {
@@ -595,7 +595,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					var arrayOfValues = [];
 					var processedValues = [];
 					for (let card of listOfCards) {
-						var myMails = cardbookUtils.getMembersFromCard(card).mails;
+						var myMails = cardbookRepository.cardbookUtils.getMembersFromCard(card).mails;
 						if (length < myMails.length) {
 							length = myMails.length;
 						}
@@ -630,7 +630,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					var arrayOfValues = [];
 					var processedValues = [];
 					for (let card of listOfCards) {
-						var myContacts = cardbookUtils.getMembersFromCard(card).uids;
+						var myContacts = cardbookRepository.cardbookUtils.getMembersFromCard(card).uids;
 						if (length < myContacts.length) {
 							length = myContacts.length;
 						}
@@ -750,7 +750,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					var length = 0
 					var arrayOfValues = [];
 					for (let card of listOfCards) {
-						var myEvents = cardbookUtils.getEventsFromCard(card.note.split("\n"), card.others);
+						var myEvents = cardbookRepository.cardbookUtils.getEventsFromCard(card.note.split("\n"), card.others);
 						if (length < myEvents.result.length) {
 							length = myEvents.result.length;
 						}
@@ -761,8 +761,8 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 							if (document.getElementById(i + '_' + j + '_' + k + '_Checkbox0')) {
 								var myCheckBox = document.getElementById(i + '_' + j + '_' + k + '_Checkbox0');
 								if (myCheckBox.checked) {
-									var myPGNextNumber = cardbookTypes.rebuildAllPGs(aCard);
-									cardbookUtils.addEventstoCard(aCard, [arrayOfValues[k][j]], myPGNextNumber, dateFormat);
+									var myPGNextNumber = cardbookRepository.cardbookTypes.rebuildAllPGs(aCard);
+									cardbookRepository.cardbookUtils.addEventstoCard(aCard, [arrayOfValues[k][j]], myPGNextNumber, dateFormat);
 								}
 							}
 						}
@@ -775,7 +775,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					var length = 0
 					var arrayOfValues = [];
 					for (let card of listOfCards) {
-						var myMails = cardbookUtils.getMembersFromCard(card).mails;
+						var myMails = cardbookRepository.cardbookUtils.getMembersFromCard(card).mails;
 						if (length < myMails.length) {
 							length = myMails.length;
 						}
@@ -796,7 +796,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					var length = 0
 					var arrayOfValues = [];
 					for (let card of listOfCards) {
-						var myContacts = cardbookUtils.getMembersFromCard(card).uids;
+						var myContacts = cardbookRepository.cardbookUtils.getMembersFromCard(card).uids;
 						if (length < myContacts.length) {
 							length = myContacts.length;
 						}
@@ -813,7 +813,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 						}
 					}
 				}
-				cardbookUtils.addMemberstoCard(aCard, myMembers);
+				cardbookRepository.cardbookUtils.addMemberstoCard(aCard, myMembers);
 			}
 			for (let i of [ 'photo' ]) {
 				for (let j = 0; j < listOfCards.length; j++) {
@@ -821,7 +821,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 						var myCheckBox = document.getElementById(i + 'Checkbox' + j);
 						if (myCheckBox.checked) {
 							aCard[i].localURI = wdw_mergeCards.arrayField[i + 'Textbox' + j];
-							aCard[i].extension = cardbookUtils.getFileNameExtension(aCard[i].localURI);
+							aCard[i].extension = cardbookRepository.cardbookUtils.getFileNameExtension(aCard[i].localURI);
 						}
 					}
 				}
@@ -836,7 +836,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			} else {
 				var myViewResultArgs = {cardIn: myOutCard, cardOut: {}, editionMode: "ViewResult", cardEditionAction: ""};
 			}
-			var myWindow = window.openDialog("chrome://cardbook/content/cardEdition/wdw_cardEdition.xul", "", cardbookRepository.modalWindowParams, myViewResultArgs);
+			var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/cardEdition/wdw_cardEdition.xhtml", "", cardbookRepository.modalWindowParams, myViewResultArgs);
 			if (myViewResultArgs.cardEditionAction == "CREATE" || myViewResultArgs.cardEditionAction == "CREATEANDREPLACE") {
 				window.arguments[0].action = myViewResultArgs.cardEditionAction;
 				window.arguments[0].cardsOut = [myViewResultArgs.cardOut];
@@ -857,8 +857,8 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 		save: function () {
 			var myOutCard = new cardbookCardParser();
 			wdw_mergeCards.calculateResult(myOutCard);
-			var myDirPrefIdType = cardbookPreferences.getType(myOutCard.dirPrefId);
-			cardbookUtils.cachePutMediaCard(myOutCard, "photo", myDirPrefIdType);
+			var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myOutCard.dirPrefId);
+			cardbookRepository.cardbookUtils.cachePutMediaCard(myOutCard, "photo", myDirPrefIdType);
 			window.arguments[0].cardsOut = [myOutCard];
 			close();
 		},

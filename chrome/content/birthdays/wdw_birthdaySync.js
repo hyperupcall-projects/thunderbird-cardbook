@@ -1,7 +1,6 @@
 if ("undefined" == typeof(wdw_birthdaySync)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var wdw_birthdaySync = {
 		lTimerSync : null,
@@ -10,6 +9,7 @@ if ("undefined" == typeof(wdw_birthdaySync)) {
 		} },
 		
 		syncAllBirthdays: function () {
+			i18n.updateDocument({ extension: cardbookRepository.extension });
 			cardbookBirthdaysUtils.syncWithLightning();
 			wdw_birthdaySync.do_refresh();
 			
@@ -23,13 +23,13 @@ if ("undefined" == typeof(wdw_birthdaySync)) {
 		},
 
 		do_refresh: function () {
-			var maxDaysUntilNextBirthday = cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForWriting");
+			var maxDaysUntilNextBirthday = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForWriting");
 
 			// if there are no birthdays in the configured timespan
 			if (cardbookBirthdaysUtils.lBirthdayList.length == 0) {
 				var today = new Date();
 				today = new Date(today.getTime() + maxDaysUntilNextBirthday * 24*60*60*1000);
-				var noBirthdaysFoundMessage = cardbookRepository.strBundle.formatStringFromName("noBirthdaysFoundMessage", [cardbookDates.convertDateToDateString(today, 'YYYYMMDD')], 1);
+				var noBirthdaysFoundMessage = cardbookRepository.extension.localeData.localizeMessage("noBirthdaysFoundMessage", [cardbookRepository.cardbookDates.convertDateToDateString(today, 'YYYYMMDD')]);
 				var treeView = {
 					rowCount : 1,
 					getCellText : function(row,column){
@@ -37,13 +37,14 @@ if ("undefined" == typeof(wdw_birthdaySync)) {
 					}
 				}
 				document.getElementById('syncListTree').view = treeView;
-				document.title=cardbookRepository.strBundle.formatStringFromName("syncListWindowLabelEnded", [0,0], 2);
+				document.title = cardbookRepository.extension.localeData.localizeMessage("syncListWindowLabelEnded", [0,0]);
 			} else {
 				var totalRecordsToInsert = cardbookBirthdaysUtils.lBirthdayList.length * cardbookBirthdaysUtils.lCalendarList.length;
-				var totalRecordsInserted = cardbookBirthdaysUtils.lBirthdaySyncResult.length - cardbookBirthdaysUtils.lCalendarList.length;
+				var totalRecordsInserted = 0;
 				
 				var lBirthdaySyncResultGrouped = [];
 				for (var i=0; i<cardbookBirthdaysUtils.lBirthdaySyncResult.length; i++) {
+					totalRecordsInserted += cardbookBirthdaysUtils.lBirthdaySyncResult[i][1] + cardbookBirthdaysUtils.lBirthdaySyncResult[i][2] + cardbookBirthdaysUtils.lBirthdaySyncResult[i][3];
 					var jfound = -1;
 					for (var j=0; j<lBirthdaySyncResultGrouped.length; j++) {
 						if (cardbookBirthdaysUtils.lBirthdaySyncResult[i][4] == lBirthdaySyncResultGrouped[j][4] && jfound == -1) {
@@ -72,9 +73,9 @@ if ("undefined" == typeof(wdw_birthdaySync)) {
 				document.getElementById('syncListTree').view = treeView;
 				if (totalRecordsToInsert != totalRecordsInserted) {
 					var lTotalDisplayed = (totalRecordsInserted<0?'0':totalRecordsInserted.toString());
-					document.title=cardbookRepository.strBundle.formatStringFromName("syncListWindowLabelRunning", [lTotalDisplayed, totalRecordsToInsert.toString()], 2);
+					document.title=cardbookRepository.extension.localeData.localizeMessage("syncListWindowLabelRunning", [lTotalDisplayed, totalRecordsToInsert.toString()]);
 				} else {
-					document.title=cardbookRepository.strBundle.formatStringFromName("syncListWindowLabelEnded", [totalRecordsInserted.toString(), totalRecordsToInsert.toString()], 2);
+					document.title=cardbookRepository.extension.localeData.localizeMessage("syncListWindowLabelEnded", [totalRecordsInserted.toString(), totalRecordsToInsert.toString()]);
 				}
 			}
 		}

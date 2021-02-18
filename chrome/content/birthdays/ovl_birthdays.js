@@ -1,15 +1,13 @@
 if ("undefined" == typeof(ovl_birthdays)) {
-	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var ovl_birthdays = {
 		lTimerPopup : null,
 		lPopupShowed : 0,
 		lEventTimerPopup : { notify: function(lTimerPopup) {
-			if (cardbookPreferences.getBoolPref("extensions.cardbook.showPeriodicPopup")) {
-				var popupTime = cardbookPreferences.getStringPref("extensions.cardbook.periodicPopupIime");
+			if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.showPeriodicPopup")) {
+				var popupTime = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.periodicPopupIime");
 				var dateOfToday = new Date();
 				var dateOfTodayHour = (dateOfToday.getHours()<10?'0':'') + dateOfToday.getHours();
 				var dateOfTodayMin = (dateOfToday.getMinutes()<10?'0':'') + dateOfToday.getMinutes();
@@ -40,39 +38,31 @@ if ("undefined" == typeof(ovl_birthdays)) {
 		} },
 	
 		onLoad: function() {
-			if (cardbookPreferences.getBoolPref("extensions.cardbook.showPopupOnStartup")) {
+			if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.showPopupOnStartup")) {
 				ovl_birthdays.onShowPopup();
 			}
 			
-			if (cardbookPreferences.getBoolPref("extensions.cardbook.syncWithLightningOnStartup")) {
-				AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID).then(addon => {
-					ovl_birthdays.displaySyncListAddon(addon);
-				});
+			if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.syncWithLightningOnStartup")) {
+				cardbookBirthdaysUtils.syncWithLightning();
 			}
 		},
 	
 		displayBirthdayList: function() {
 			if (cardbookRepository.cardbookBirthdayPopup == 0) {
 				cardbookRepository.cardbookBirthdayPopup++;
-				Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/birthdays/wdw_birthdayList.xul", "", cardbookRepository.modalWindowParams);
+				Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/birthdays/wdw_birthdayList.xhtml", "", cardbookRepository.modalWindowParams);
 				cardbookRepository.cardbookBirthdayPopup--;
 			}
 		},
 	
-		displaySyncListAddon: function(addon) {
-			if (addon && addon.isActive) {
-				cardbookBirthdaysUtils.syncWithLightning();
-			}
-		},
-	
 		displaySyncList: function() {
-			Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/birthdays/wdw_birthdaySync.xul", "", cardbookRepository.modalWindowParams);
+			Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/birthdays/wdw_birthdaySync.xhtml", "", cardbookRepository.modalWindowParams);
 		},
 	
 		onShowPopup: function() {
-			var maxDaysUntilNextBirthday = cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForSearching");
+			var maxDaysUntilNextBirthday = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForSearching");
 			cardbookBirthdaysUtils.loadBirthdays(maxDaysUntilNextBirthday);
-			var lshowPopupEvenIfNoBirthday = cardbookPreferences.getBoolPref("extensions.cardbook.showPopupEvenIfNoBirthday");
+			var lshowPopupEvenIfNoBirthday = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.showPopupEvenIfNoBirthday");
 			if ((cardbookBirthdaysUtils.lBirthdayList.length>0) || lshowPopupEvenIfNoBirthday) {
 				ovl_birthdays.displayBirthdayList();
 			}

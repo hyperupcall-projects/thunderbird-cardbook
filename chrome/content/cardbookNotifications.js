@@ -1,7 +1,6 @@
 if ("undefined" == typeof(cardbookNotifications)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var cardbookNotifications = {
 		setNotification: function(aNotificationBox, aReasonCode, aValueArray, aPriority) {
@@ -16,9 +15,9 @@ if ("undefined" == typeof(cardbookNotifications)) {
 				if (!existingBox) {
 					aNotificationBox.removeAllNotifications();
 					if (aValueArray && aValueArray.length > 0) {
-						var myReason = cardbookRepository.strBundle.formatStringFromName(aReasonCode, aValueArray, aValueArray.length);
+						var myReason = cardbookRepository.extension.localeData.localizeMessage(aReasonCode, aValueArray);
 					} else {
-						var myReason = cardbookRepository.strBundle.GetStringFromName(aReasonCode);
+						var myReason = cardbookRepository.extension.localeData.localizeMessage(aReasonCode);
 					}
 					if (aPriority) {
 						var myPriority = aNotificationBox[aPriority];

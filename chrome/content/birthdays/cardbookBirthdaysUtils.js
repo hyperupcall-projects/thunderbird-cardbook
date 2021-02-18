@@ -1,21 +1,7 @@
 if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-	try {
-		var { cal } = ChromeUtils.import("resource://calendar/modules/calUtils.jsm");
-	} catch (e) {}
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
-
-	if ("undefined" == typeof(cardbookPreferences)) {
-		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
-	}
-	if ("undefined" == typeof(cardbookLog)) {
-		XPCOMUtils.defineLazyModuleGetter(this, "cardbookLog", "chrome://cardbook/content/cardbookLog.js");
-	}
-	if ("undefined" == typeof(cardbookUtils)) {
-		XPCOMUtils.defineLazyModuleGetter(this, "cardbookUtils", "chrome://cardbook/content/cardbookUtils.js");
-	}
+	var { cal } = ChromeUtils.import("resource:///modules/calendar/calUtils.jsm");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var cardbookBirthdaysUtils = {
 		lBirthdayList : [],
@@ -28,7 +14,7 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 		},
 		
 		getCalendars: function () {
-			var myCalendar = cardbookPreferences.getStringPref("extensions.cardbook.calendarsNameList");
+			var myCalendar = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.calendarsNameList");
 			var calendarManager = Components.classes["@mozilla.org/calendar/manager;1"].getService(Components.interfaces.calICalendarManager);
 			var lCalendars = calendarManager.getCalendars({});
 
@@ -40,24 +26,20 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 		},
 
 		syncWithLightning: function () {
-			var maxDaysUntilNextBirthday = cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForWriting");
+			var maxDaysUntilNextBirthday = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForWriting");
 			cardbookBirthdaysUtils.loadBirthdays(maxDaysUntilNextBirthday);
 
 			cardbookBirthdaysUtils.getCalendars();
 			
 			if (cardbookBirthdaysUtils.lBirthdayList.length != 0) {
 				cardbookBirthdaysUtils.lBirthdaySyncResult = [];
-				AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID).then(addon => {
-					cardbookBirthdaysUtils.doSyncWithLightning(addon);
-				});
+				cardbookBirthdaysUtils.doSyncWithLightning();
 			}
 		},
 
-		doSyncWithLightning: function (addon) {
-			if (addon && addon.isActive) {
-				for (var i = 0; i < cardbookBirthdaysUtils.lCalendarList.length; i++) {
-					cardbookBirthdaysUtils.syncCalendar(cardbookBirthdaysUtils.lCalendarList[i]);
-				}
+		doSyncWithLightning: function () {
+			for (var i = 0; i < cardbookBirthdaysUtils.lCalendarList.length; i++) {
+				cardbookBirthdaysUtils.syncCalendar(cardbookBirthdaysUtils.lCalendarList[i]);
 			}
 		},
 
@@ -67,25 +49,54 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 
 			// if calendar is not found, then abort
 			if (aCalendar == 0) {
-				errorTitle = cardbookRepository.strBundle.GetStringFromName("calendarNotFoundTitle");
-				errorMsg = cardbookRepository.strBundle.formatStringFromName("calendarNotFoundMessage", [aCalendar.name], 1);
+				cardbookBirthdaysUtils.lBirthdaySyncResult.push([aCalendar.name, 0, cardbookBirthdaysUtils.lBirthdayList.length, 0, aCalendar.id]);
+				errorTitle = cardbookRepository.extension.localeData.localizeMessage("calendarNotFoundTitle");
+				errorMsg = cardbookRepository.extension.localeData.localizeMessage("calendarNotFoundMessage", [aCalendar.name]);
 				Services.prompt.alert(null, errorTitle, errorMsg);
 				return;
 			}
 
 			// check if calendar is writable - if not, abort
 			if (!(cardbookBirthdaysUtils.isCalendarWritable(aCalendar))) {
-				errorTitle = cardbookRepository.strBundle.GetStringFromName("calendarNotWritableTitle");
-				errorMsg = cardbookRepository.strBundle.formatStringFromName("calendarNotWritableMessage", [aCalendar.name], 1);
+				cardbookBirthdaysUtils.lBirthdaySyncResult.push([aCalendar.name, 0, cardbookBirthdaysUtils.lBirthdayList.length, 0, aCalendar.id]);
+				errorTitle = cardbookRepository.extension.localeData.localizeMessage("calendarNotWritableTitle");
+				errorMsg = cardbookRepository.extension.localeData.localizeMessage("calendarNotWritableMessage", [aCalendar.name]);
 				Services.prompt.alert(null, errorTitle, errorMsg);
 				return;
 			}
 
 			cardbookBirthdaysUtils.lBirthdaySyncResult.push([aCalendar.name, 0, 0, 0, aCalendar.id]);
-			cardbookBirthdaysUtils.syncBirthdays(aCalendar);
+			cardbookBirthdaysUtils.getCalendarItems(aCalendar);
 		},
 
-		syncBirthdays: function (aCalendar1) {
+		getCalendarItems: function (aCalendar) {
+			// prepare Listener
+			var getListener = {
+				mCalendar : aCalendar,
+				mItems : [],
+				mStatus : true,
+				onGetResult: function(aCalendar, aStatus, aItemType, aDetail, aItems) {
+					if (!Components.isSuccessCode(aStatus)) {
+						this.mStatus = false;
+					} else {
+						this.mItems = this.mItems.concat(aItems);
+					}
+				},
+				onOperationComplete: function (aCalendar, aStatus, aOperationType, aId, aDetail) {
+					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : aStatus : " + this.mStatus);
+					if (this.mStatus) {
+						cardbookBirthdaysUtils.syncBirthdays(this.mCalendar, this.mItems);
+					} else {
+						cardbookBirthdaysUtils.lBirthdaySyncResult.push([this.mCalendar.name, 0, cardbookBirthdaysUtils.lBirthdayList.length, 0, this.mCalendar.id]);
+					}
+				}
+			}
+
+			var calICalendar = Components.interfaces.calICalendar;
+			aCalendar.getItems(calICalendar.ITEM_FILTER_TYPE_EVENT, 0, null, null, getListener);
+		},
+
+		syncBirthdays: function (aCalendar, aItems) {
 			var date_of_today = new Date();
 			for (var i = 0; i < cardbookBirthdaysUtils.lBirthdayList.length; i++) {
 				var ldaysUntilNextBirthday = cardbookBirthdaysUtils.lBirthdayList[i][0];
@@ -124,58 +135,32 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				}
 				var lBirthdayDateNextString = lYear + "" + lMonth + "" + lDay;
 
-				var lBirthdayId = cardbookUtils.getUUID();
-
-				var leventEntryTitle = cardbookPreferences.getStringPref("extensions.cardbook.eventEntryTitle");
+				var leventEntryTitle = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.eventEntryTitle");
 				if (cardbookBirthdaysUtils.lBirthdayList[i][3] != "?") {
-					var lEventDate = cardbookDates.convertDateStringToDate(cardbookBirthdaysUtils.lBirthdayList[i][3], cardbookBirthdaysUtils.lBirthdayList[i][7]);
+					var lEventDate = cardbookRepository.cardbookDates.convertDateStringToDate(cardbookBirthdaysUtils.lBirthdayList[i][3], cardbookBirthdaysUtils.lBirthdayList[i][7]);
 					var lBirthdayTitle = leventEntryTitle.replace("%1$S", lBirthdayDisplayName).replace("%2$S", lBirthdayAge).replace("%3$S", lEventDate.getFullYear()).replace("%4$S", lBirthdayName).replace("%S", lBirthdayDisplayName).replace("%S", lBirthdayAge);
 				} else {
 					var lBirthdayTitle = leventEntryTitle.replace("%1$S", lBirthdayDisplayName).replace("%2$S", lBirthdayAge).replace("%3$S", "?").replace("%4$S", lBirthdayName).replace("%S", lBirthdayDisplayName).replace("%S", lBirthdayAge);
 				}
-
-				// prepare Listener
-				var getListener = {
-					mBirthdayId : lBirthdayId,
-					mBirthdayName : lBirthdayName,
-					mBirthdayAge : lBirthdayAge,
-					mBirthdayDateString : lBirthdayDateString,
-					mBirthdayDateNextString : lBirthdayDateNextString,
-					mBirthdayTitle : lBirthdayTitle,
-					mBirthdayResultGetCount : 0,
-					mCalendar : aCalendar1,
-					onGetResult: function(aCalendar, aStatus, aItemType, aDetail, aCount, aItems) {
-						cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : aCount : " + aCount);
-						for (let i=0; i < aCount; i++) {
-							var summary = aItems[i].getProperty("SUMMARY");
-							if (summary == this.mBirthdayTitle) {
-								cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : found : " + this.mBirthdayTitle + ", against : " + summary);
-								this.mBirthdayResultGetCount++;
-								break;
-							} else {
-								cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : not found : " + this.mBirthdayTitle + ", against : " + summary);
-							}
-						}
-					},
-	
-					onOperationComplete: function (aCalendar, aStatus, aOperationType, aId, aDetail) {
-						if (this.mBirthdayResultGetCount === 0) {
-							cardbookBirthdaysUtils.addNewCalendarEntry(this.mCalendar, this.mBirthdayId, this.mBirthdayName, this.mBirthdayAge, this.mBirthdayDateString, this.mBirthdayDateNextString, this.mBirthdayTitle);
-						} else {
-							cardbookUtils.formatStringForOutput("syncListExistingEntry", [this.mCalendar.name, this.mBirthdayName]);
-							cardbookBirthdaysUtils.lBirthdaySyncResult.push([this.mCalendar.name, 1, 0, 0, this.mCalendar.id]);
-						}
+				var found = false;
+				for (let item of aItems) {
+					var summary = item.getProperty("SUMMARY");
+					if (summary == lBirthdayTitle) {
+						found = true;
+						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(aCalendar.name + " : debug mode : found : " + lBirthdayTitle + ", against : " + summary);
+						break;
+					} else {
+						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(aCalendar.name + " : debug mode : not found : " + lBirthdayTitle + ", against : " + summary);
 					}
 				}
-	
-				var calICalendar = Components.interfaces.calICalendar;
-				var startRange = new Date(lBirthdayDate.getTime() - (24 * 60 * 60 * 1000));
-				var endRange = new Date(lBirthdayDate.getTime() + (24 * 60 * 60 * 1000));
-				var startRangeDT = Components.classes["@mozilla.org/calendar/datetime;1"].createInstance(Components.interfaces.calIDateTime);
-				startRangeDT.nativeTime = startRange.getTime() * 1000;
-				var endRangeDT = Components.classes["@mozilla.org/calendar/datetime;1"].createInstance(Components.interfaces.calIDateTime);
-				endRangeDT.nativeTime = endRange.getTime() * 1000;
-				aCalendar1.getItems(calICalendar.ITEM_FILTER_TYPE_EVENT, 0, startRangeDT, endRangeDT, getListener);
+				if (!found) {
+					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(aCalendar.name + " : debug mode : add : " + lBirthdayTitle);
+					var lBirthdayId = cardbookRepository.cardbookUtils.getUUID();
+					cardbookBirthdaysUtils.addNewCalendarEntry(aCalendar, lBirthdayId, lBirthdayName, lBirthdayAge, lBirthdayDateString, lBirthdayDateNextString, lBirthdayTitle);
+				} else {
+					cardbookRepository.cardbookUtils.formatStringForOutput("syncListExistingEntry", [aCalendar.name, lBirthdayName]);
+					cardbookBirthdaysUtils.lBirthdaySyncResult.push([aCalendar.name, 1, 0, 0, aCalendar.id]);
+				}
 			}
 		},
 
@@ -184,12 +169,15 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 			var iCalString = "BEGIN:VCALENDAR\n";
 			iCalString += "BEGIN:VEVENT\n";
 
-			var calendarEntryCategories = cardbookPreferences.getStringPref("extensions.cardbook.calendarEntryCategories");
+			var calendarEntryCategories = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.calendarEntryCategories");
 			if (calendarEntryCategories !== "") {
 				iCalString += "CATEGORIES:" + calendarEntryCategories + "\n";
 			}
 			
 			iCalString += "TRANSP:TRANSPARENT\n";
+			if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.repeatingEvent")) {
+				iCalString += "RRULE:FREQ=YEARLY\n";
+			}
 
 			var dtstart = "DTSTART:";
 			var dtend = "DTEND:";
@@ -197,12 +185,11 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				dtstart = "DTSTART;TZID=" + cal.dtz.defaultTimezone.tzid + ":";
 				dtend = "DTEND;TZID=" + cal.dtz.defaultTimezone.tzid + ":";
 			}
-			var eventEntryWholeDay = cardbookPreferences.getBoolPref("extensions.cardbook.eventEntryWholeDay");
-			if (eventEntryWholeDay) {
+			if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.eventEntryWholeDay")) {
 				iCalString += dtstart + aDate + "\n";
 				iCalString += dtend + aNextDate + "\n";
 			} else {
-				var eventEntryTime = cardbookPreferences.getStringPref("extensions.cardbook.eventEntryTime");
+				var eventEntryTime = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.eventEntryTime");
 				var EmptyParamRegExp1 = new RegExp("(.*)([^0-9])(.*)", "ig");
 				if (eventEntryTime.replace(EmptyParamRegExp1, "$1")!=eventEntryTime) {
 					var eventEntryTimeHour = eventEntryTime.replace(EmptyParamRegExp1, "$1");
@@ -222,7 +209,7 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 			}
 
 			// set Alarms
-			var lcalendarEntryAlarm = cardbookPreferences.getStringPref("extensions.cardbook.calendarEntryAlarm");
+			var lcalendarEntryAlarm = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.calendarEntryAlarm");
 			var lcalendarEntryAlarmArray = lcalendarEntryAlarm.split(',');
 			for (var i = 0; i < lcalendarEntryAlarmArray.length; i++) {
 				// default before alarm before event
@@ -255,12 +242,12 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				mBirthdayName : aBirthdayName,
 				mCalendar : aCalendar2,
 				onOperationComplete: function (aCalendar, aStatus, aOperationType, aId, aDetail) {
-					cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : created operation finished : " + this.mBirthdayId + " : " + this.mBirthdayName);
+					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.mCalendar.name + " : debug mode : created operation finished : " + this.mBirthdayId + " : " + this.mBirthdayName);
 					if (aStatus == 0) {
-						cardbookUtils.formatStringForOutput("syncListCreatedEntry", [this.mCalendar.name, this.mBirthdayName]);
+						cardbookRepository.cardbookUtils.formatStringForOutput("syncListCreatedEntry", [this.mCalendar.name, this.mBirthdayName]);
 						cardbookBirthdaysUtils.lBirthdaySyncResult.push([this.mCalendar.name, 0, 0, 1, this.mCalendar.id]);
 					} else {
-						cardbookUtils.formatStringForOutput("syncListErrorEntry", [this.mCalendar.name, this.mBirthdayName], "Error");
+						cardbookRepository.cardbookUtils.formatStringForOutput("syncListErrorEntry", [this.mCalendar.name, this.mBirthdayName], "Error");
 						cardbookBirthdaysUtils.lBirthdaySyncResult.push([this.mCalendar.name, 0, 1, 0, this.mCalendar.id]);
 					}
 				}
@@ -302,12 +289,12 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 			var lAge;
 			var ldaysUntilNextBirthday;
 			var lDateOfBirthOld = aDateOfBirth;
-			var lDateOfBirth = cardbookDates.convertDateStringToDate(aDateOfBirth, aDateFormat);
+			var lDateOfBirth = cardbookRepository.cardbookDates.convertDateStringToDate(aDateOfBirth, aDateFormat);
 
 			endDate.setUTCDate(date_of_today.getUTCDate()+parseInt(aNumberOfDays));
 			while (dateRef < endDate) {
 				lnextBirthday = this.calcDateOfNextBirthday(dateRef,lDateOfBirth);
-				if (lDateOfBirth.getFullYear() == cardbookDates.defaultYear) {
+				if (lDateOfBirth.getFullYear() == cardbookRepository.cardbookDates.defaultYear) {
 					lAge = "?";
 					lDateOfBirthOld = "?";
 				} else {
@@ -325,52 +312,56 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 					}
 				}
 				dateRef.setMonth(dateRef.getMonth() + 12);
+				// for repeating events one event is enough
+				if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.repeatingEvent")) {
+					return;
+				}
 			}
 		},
 	
 		loadBirthdays: function (lnumberOfDays) {
-			var myContact = cardbookPreferences.getStringPref("extensions.cardbook.addressBooksNameList");
-			var useOnlyEmail = cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
+			var myContact = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.addressBooksNameList");
+			var useOnlyEmail = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
 			var search = {};
 			for (var field of cardbookRepository.dateFields) {
-				search[field] = cardbookPreferences.getBoolPref("extensions.cardbook.birthday." + field, true);
+				search[field] = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.birthday." + field, true);
 			}
-			search.events = cardbookPreferences.getBoolPref("extensions.cardbook.birthday.events", true);
-			var eventInNoteEventPrefix = cardbookRepository.strBundle.GetStringFromName("eventInNoteEventPrefix");
-			var deathSuffix = cardbookRepository.strBundle.GetStringFromName("deathSuffix");
+			search.events = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.birthday.events", true);
+			var eventInNoteEventPrefix = cardbookRepository.extension.localeData.localizeMessage("eventInNoteEventPrefix");
+			var deathSuffix = cardbookRepository.extension.localeData.localizeMessage("deathSuffix");
 			cardbookBirthdaysUtils.lBirthdayList = [];
 			
 			for (let i in cardbookRepository.cardbookCards) {
 				var myCard = cardbookRepository.cardbookCards[i];
 				var myDirPrefId = myCard.dirPrefId;
 				if (myContact.includes(myDirPrefId) || myContact === "allAddressBooks") {
-					var dateFormat = cardbookRepository.getDateFormat(myDirPrefId, cardbookPreferences.getVCardVersion(myDirPrefId));
-					var myDirPrefName = cardbookUtils.getPrefNameFromPrefId(myDirPrefId);
+					var dateFormat = cardbookRepository.getDateFormat(myDirPrefId, cardbookRepository.cardbookPreferences.getVCardVersion(myDirPrefId));
+					var myDirPrefName = cardbookRepository.cardbookUtils.getPrefNameFromPrefId(myDirPrefId);
 					for (let field of cardbookRepository.dateFields) {
 						if (myCard[field] && myCard[field] != "" && search[field]) {
 							var myFieldValue = myCard[field];
-							var isDate = cardbookDates.convertDateStringToDate(myFieldValue, dateFormat);
+							var isDate = cardbookRepository.cardbookDates.convertDateStringToDate(myFieldValue, dateFormat);
 							if (isDate != "WRONGDATE") {
-								listOfEmail = cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
+								listOfEmail = cardbookRepository.cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
 								if (field == "deathdate") {
-									cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myFieldValue, myCard.fn + ' ' + deathSuffix, lnumberOfDays, myFieldValue, listOfEmail, myDirPrefId, cardbookUtils.getName(myCard) + ' ' + deathSuffix);
+									cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myFieldValue, myCard.fn + ' ' + deathSuffix, lnumberOfDays, myFieldValue, listOfEmail, myDirPrefId, cardbookRepository.cardbookUtils.getName(myCard) + ' ' + deathSuffix);
 								} else {
-									cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myFieldValue, myCard.fn, lnumberOfDays, myFieldValue, listOfEmail, myDirPrefId, cardbookUtils.getName(myCard));
+									cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myFieldValue, myCard.fn, lnumberOfDays, myFieldValue, listOfEmail, myDirPrefId, cardbookRepository.cardbookUtils.getName(myCard));
 								}
 							} else {
-								cardbookUtils.formatStringForOutput("dateEntry1Wrong", [myDirPrefName, myCard.fn, myFieldValue, dateFormat], "Warning");
+								cardbookRepository.cardbookUtils.formatStringForOutput("dateEntry1Wrong", [myDirPrefName, myCard.fn, myFieldValue, dateFormat], "Warning");
 							}
 						}
 					}
 					if (search.events) {
-						var myEvents = cardbookUtils.getEventsFromCard(myCard.note.split("\n"), myCard.others);
+						var myEvents = cardbookRepository.cardbookUtils.getEventsFromCard(myCard.note.split("\n"), myCard.others);
 						for (let j = 0; j < myEvents.result.length; j++) {
-							var isDate = cardbookDates.convertDateStringToDate(myEvents.result[j][0], dateFormat);
+							var isDate = cardbookRepository.cardbookDates.convertDateStringToDate(myEvents.result[j][0], dateFormat);
 							if (isDate != "WRONGDATE") {
-								listOfEmail = cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
+								listOfEmail = cardbookRepository.cardbookUtils.getMimeEmailsFromCards([myCard], useOnlyEmail);
 								cardbookBirthdaysUtils.getAllBirthdaysByName(dateFormat, myEvents.result[j][0], myEvents.result[j][1], lnumberOfDays, myEvents.result[j][0], listOfEmail, myDirPrefId, myEvents.result[j][1]);
 							} else {
-								cardbookUtils.formatStringForOutput("dateEntry1Wrong", [myDirPrefName, myCard.fn, myEvents.result[j][0], dateFormat], "Warning");
+								cardbookRepository.cardbookUtils.formatStringForOutput("dateEntry1Wrong", [myDirPrefName, myCard.fn, myEvents.result[j][0], dateFormat], "Warning");
 							}
 						}
 					}

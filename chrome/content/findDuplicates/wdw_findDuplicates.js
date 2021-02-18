@@ -1,7 +1,6 @@
 if ("undefined" == typeof(wdw_findDuplicates)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var wdw_findDuplicates = {
 		
@@ -10,28 +9,34 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		gHideForgotten: true,
 
 		createCssTextBoxRules: function (aStyleSheet, aDirPrefId, aColor, aColorProperty) {
-			var ruleString = ".cardbookFindDuplicatesClass textbox[findDuplicates=color_" + aDirPrefId + "] {-moz-appearance: none !important; " + aColorProperty + ": " + aColor + " !important; border: 1px !important;}";
+			var ruleString = ".cardbookFindDuplicatesClass input[findDuplicates=color_" + aDirPrefId + "] {-moz-appearance: none !important; " + aColorProperty + ": " + aColor + " !important; border: 1px !important;}";
 			var ruleIndex = aStyleSheet.insertRule(ruleString, aStyleSheet.cssRules.length);
 		},
 
 		loadCssRules: function () {
-			for (var prop in document.styleSheets) {
-				var styleSheet = document.styleSheets[prop];
-				if (styleSheet.href == "chrome://cardbook/skin/findDuplicates.css") {
-					cardbookRepository.deleteCssAllRules(styleSheet);
-					for (var i = 0; i < wdw_findDuplicates.gResultsDirPrefId.length; i++) {
-						var dirPrefId = wdw_findDuplicates.gResultsDirPrefId[i];
-						var color = cardbookPreferences.getColor(dirPrefId)
-						var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(color);
-						if (cardbookRepository.useColor == "text") {
-							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, "color");
-							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, oppositeColor, "background-color");
-						} else if (cardbookRepository.useColor == "background") {
-							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, "background-color");
-							wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, oppositeColor, "color");
+			var myStyleSheet = "chrome://cardbook/content/skin/cardbookFindDuplicates.css";
+			var myStyleSheetRuleName = "cardbookFindDuplicates";
+			for (let styleSheet of InspectorUtils.getAllStyleSheets(window.document, false)) {
+				for (let rule of styleSheet.cssRules) {
+					// difficult to find as the sheet as no href 
+					if (rule.cssText.includes(myStyleSheetRuleName)) {
+						cardbookRepository.deleteCssAllRules(styleSheet);
+						cardbookRepository.createMarkerRule(styleSheet, myStyleSheetRuleName);
+						for (var i = 0; i < wdw_findDuplicates.gResultsDirPrefId.length; i++) {
+							var dirPrefId = wdw_findDuplicates.gResultsDirPrefId[i];
+							var color = cardbookRepository.cardbookPreferences.getColor(dirPrefId)
+							var oppositeColor = cardbookRepository.getTextColorFromBackgroundColor(color);
+							if (cardbookRepository.useColor == "text") {
+								wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, "color");
+								wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, oppositeColor, "background-color");
+							} else if (cardbookRepository.useColor == "background") {
+								wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, color, "background-color");
+								wdw_findDuplicates.createCssTextBoxRules(styleSheet, dirPrefId, oppositeColor, "color");
+							}
 						}
+						cardbookRepository.reloadCss(myStyleSheet);
+						return;
 					}
-					cardbookRepository.reloadCss(styleSheet.href);
 				}
 			}
 		},
@@ -54,7 +59,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 					myResultSure.push(myCleanEmail);
 				}
 				for (var i = 0; i < aCard.tel.length; i++) {
-					var myTel = cardbookUtils.formatTelForSearching(aCard.tel[i][0][0]);
+					var myTel = cardbookRepository.cardbookUtils.formatTelForSearching(aCard.tel[i][0][0]);
 					if (myTel != "") {
 						myResultSure.push(myTel);
 					}
@@ -64,7 +69,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				return {resultTry : myResultTry, resultSure : myResultSure};
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.generateCardArray error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.generateCardArray error : " + e, "Error");
 			}
 		},
 
@@ -95,7 +100,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				return false;
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCardArrayTry error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCardArrayTry error : " + e, "Error");
 			}
 		},
 
@@ -112,7 +117,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				return false;
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCardArraySure error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCardArraySure error : " + e, "Error");
 			}
 		},
 
@@ -150,7 +155,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 					}
 					if (myTmpResult.length > 1) {
 						// necessary to sort for the excluded duplicates
-						cardbookUtils.sortCardsTreeArrayByString(myTmpResult, "uid", 1);
+						cardbookRepository.cardbookUtils.sortCardsTreeArrayByString(myTmpResult, "uid", 1);
 						wdw_findDuplicates.gResults.push(myTmpResult);
 						myTmpResultDirPrefId = myTmpResultDirPrefId.concat(myTmpResult);
 					}
@@ -161,7 +166,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				wdw_findDuplicates.gResultsDirPrefId = cardbookRepository.arrayUnique(wdw_findDuplicates.gResultsDirPrefId);
 			}
 			catch (e) {
-				cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCards error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_findDuplicates.compareCards error : " + e, "Error");
 			}
 		},
 		
@@ -183,7 +188,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		createTextbox: function (aRow, aName, aValue, aDirPrefId) {
-			var aTextbox = document.createXULElement('textbox');
+			var aTextbox = document.createElementNS("http://www.w3.org/1999/xhtml","html:input");
 			aRow.appendChild(aTextbox);
 			aTextbox.setAttribute('id', aName);
 			aTextbox.setAttribute('value', aValue);
@@ -199,7 +204,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 			function fireButton(event) {
 				var myId = this.id.replace(/Merge$/, "");
 				var myArgs = {cardsIn: wdw_findDuplicates.gResults[myId], cardsOut: [], hideCreate: false, action: ""};
-				var myWindow = window.openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xul", "", cardbookRepository.modalWindowParams, myArgs);
+				var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
 				var myTopic = "cardsMerged";
 				var myActionId = cardbookActions.startAction(myTopic);
 				switch (myArgs.action) {
@@ -292,9 +297,9 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		displayResults: function () {
 			cardbookElementTools.deleteRows('fieldsVbox');
 			var aListRows = document.getElementById('fieldsVbox');
-			var buttonMergeLabel = cardbookRepository.strBundle.GetStringFromName("mergeCardsLabel");
-			var buttonForgetLabel = cardbookRepository.strBundle.GetStringFromName("forgetCardsLabel");
-			var buttonDeleteLabel = cardbookRepository.strBundle.GetStringFromName("deleteCardsLabel");
+			var buttonMergeLabel = cardbookRepository.extension.localeData.localizeMessage("mergeCardsLabel");
+			var buttonForgetLabel = cardbookRepository.extension.localeData.localizeMessage("forgetCardsLabel");
+			var buttonDeleteLabel = cardbookRepository.extension.localeData.localizeMessage("deleteCardsLabel");
 
 			var myShownCount = 0;
 			for (var i = 0; i < wdw_findDuplicates.gResults.length; i++) {
@@ -330,20 +335,20 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 
 		showLabels: function (aCount) {
 			if (aCount == 0) {
-				document.getElementById('noContactsFoundDesc').value = cardbookRepository.strBundle.GetStringFromName("noContactsDuplicated");
+				document.getElementById('noContactsFoundDesc').value = cardbookRepository.extension.localeData.localizeMessage("noContactsDuplicated");
 				document.getElementById('noContactsFoundDesc').hidden = false;
 				document.getElementById('numberContactsFoundDesc').hidden = true;
 			} else {
 				document.getElementById('noContactsFoundDesc').hidden = true;
-				document.getElementById('numberContactsFoundDesc').value = cardbookRepository.strBundle.formatStringFromName("numberLines", [aCount], 1);
+				document.getElementById('numberContactsFoundDesc').value = cardbookRepository.extension.localeData.localizeMessage("numberLines", [aCount]);
 				document.getElementById('numberContactsFoundDesc').hidden = false;
 			}
 			if (wdw_findDuplicates.gHideForgotten) {
-				document.getElementById('hideOrShowForgottenLabel').setAttribute('label', cardbookRepository.strBundle.GetStringFromName("showForgottenLabel"));
-				document.getElementById('hideOrShowForgottenLabel').setAttribute('accesskey', cardbookRepository.strBundle.GetStringFromName("showForgottenAccesskey"));
+				document.getElementById('hideOrShowForgottenLabel').setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("showForgottenLabel"));
+				document.getElementById('hideOrShowForgottenLabel').setAttribute('accesskey', cardbookRepository.extension.localeData.localizeMessage("showForgottenAccesskey"));
 			} else {
-				document.getElementById('hideOrShowForgottenLabel').setAttribute('label', cardbookRepository.strBundle.GetStringFromName("hideForgottenLabel"));
-				document.getElementById('hideOrShowForgottenLabel').setAttribute('accesskey', cardbookRepository.strBundle.GetStringFromName("hideForgottenAccesskey"));
+				document.getElementById('hideOrShowForgottenLabel').setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("hideForgottenLabel"));
+				document.getElementById('hideOrShowForgottenLabel').setAttribute('accesskey', cardbookRepository.extension.localeData.localizeMessage("hideForgottenAccesskey"));
 			}				
 		},
 
@@ -375,6 +380,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		load: function () {
+			i18n.updateDocument({ extension: cardbookRepository.extension });
 			wdw_findDuplicates.compareCards(window.arguments[0].dirPrefId);
 			wdw_findDuplicates.loadCssRules();
 			wdw_findDuplicates.displayResults();

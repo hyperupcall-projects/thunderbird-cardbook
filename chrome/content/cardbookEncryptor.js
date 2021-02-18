@@ -1,19 +1,29 @@
 if ("undefined" == typeof(cardbookEncryptor)) {
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
-	if ("undefined" == typeof(cardbookPreferences)) {
-		XPCOMUtils.defineLazyModuleGetter(this, "cardbookPreferences", "chrome://cardbook/content/preferences/cardbookPreferences.js");
-	}
-
-	var EXPORTED_SYMBOLS = ["cardbookEncryptor"];
 	var cardbookEncryptor = {
 		VERSION: 2,
 		encryptionPrefix: "chrome://cardbook/encryption",
 
 		IV_PREFIX_SIZE: 8,
 		IV_COUNTER_SIZE: 8,
+
+		encryptCategory: async function (aCategory) {
+			var [encrypted, iv] = await this.encryptString(JSON.stringify(aCategory));
+			return {
+				cbid:      aCategory.cbid,
+				cacheuri:  aCategory.cacheuri,
+				encrypted,
+				iv,
+				encryptionVersion: this.VERSION
+			};
+		},
+
+		decryptCategory: async function (aCategory) {
+			var decryptedCategory = JSON.parse(await this.decryptString(aCategory.encrypted, aCategory.iv));
+			return decryptedCategory;
+		},
 
 		encryptCard: async function (aCard) {
 			var [encrypted, iv] = await this.encryptString(JSON.stringify(aCard));
@@ -130,7 +140,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 
 		storeKey: function (key, version) {
 			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"].createInstance(Components.interfaces.nsILoginInfo);
-			newLogin.init(this.getLoginName(version), null, cardbookRepository.strBundle.GetStringFromName("keyDescription"), "", key, "", "");
+			newLogin.init(this.getLoginName(version), null, cardbookRepository.extension.localeData.localizeMessage("keyDescription"), "", key, "", "");
 			var modified = false;
 			try {
 				var foundLogin = this.getStoredLogin(version);
@@ -146,7 +156,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		localizeLogin: function (version) {
-			var correctLogins = Services.logins.findLogins(this.getLoginName(version), null, cardbookRepository.strBundle.GetStringFromName("keyDescription"));
+			var correctLogins = Services.logins.findLogins(this.getLoginName(version), null, cardbookRepository.extension.localeData.localizeMessage("keyDescription"));
 			if (correctLogins.length > 0) {
 				return;
 			}
@@ -157,7 +167,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				var baseLogin = uncorrectLogins[0];
 			}
 			var newLogin = Components.classes["@mozilla.org/login-manager/loginInfo;1"].createInstance(Components.interfaces.nsILoginInfo);
-			newLogin.init(baseLogin.hostname, null, cardbookRepository.strBundle.GetStringFromName("keyDescription"), "", baseLogin.password, "", "");
+			newLogin.init(baseLogin.hostname, null, cardbookRepository.extension.localeData.localizeMessage("keyDescription"), "", baseLogin.password, "", "");
 			Services.logins.modifyLogin(baseLogin, newLogin);
 		},
 
@@ -201,11 +211,11 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		saveCount: function() {
-			cardbookPreferences.setStringPref("extensions.cardbook.localDataEncryption.counter", JSON.stringify(Array.from(this.counter)));
+			cardbookRepository.cardbookPreferences.setStringPref("extensions.cardbook.localDataEncryption.counter", JSON.stringify(Array.from(this.counter)));
 		},
 
 		loadCount: function() {
-			var counter = cardbookPreferences.getStringPref("extensions.cardbook.localDataEncryption.counter", "");
+			var counter = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.localDataEncryption.counter", "");
 			if (counter) {
 				try {
 					counter = JSON.parse(counter);

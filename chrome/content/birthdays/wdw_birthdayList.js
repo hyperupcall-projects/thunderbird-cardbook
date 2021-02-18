@@ -1,9 +1,7 @@
 if ("undefined" == typeof(wdw_birthdayList)) {
 	var { MailServices } = ChromeUtils.import("resource:///modules/MailServices.jsm");
 	var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-	var { AddonManager } = ChromeUtils.import("resource://gre/modules/AddonManager.jsm");
-	var { XPCOMUtils } = ChromeUtils.import("resource://gre/modules/XPCOMUtils.jsm");
-	XPCOMUtils.defineLazyModuleGetter(this, "cardbookRepository", "chrome://cardbook/content/cardbookRepository.js", "cardbookRepository");
+	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var wdw_birthdayList = {
 		
@@ -33,54 +31,51 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 			}
 		},
 
-		enableSyncList: function(addon) {
-			if (addon && addon.isActive) {
-				document.getElementById('syncLightningMenuItemLabel').disabled = false;
-			} else {
-				document.getElementById('syncLightningMenuItemLabel').disabled = true;
-			}
-		},
-
 		setupWindow: function () {
-			AddonManager.getAddonByID(cardbookRepository.LIGHTNING_ID).then(addon => {
-				wdw_birthdayList.enableSyncList(addon);
-			});
+			document.getElementById('syncLightningMenuItemLabel').disabled = false;
 		},
 	
 		loadCssRules: function () {
-			for (var prop in document.styleSheets) {
-				var styleSheet = document.styleSheets[prop];
-				if (styleSheet.href == "chrome://cardbook/skin/cardbookBirthday.css") {
-					cardbookRepository.deleteCssAllRules(styleSheet);
-					var createSearchRules = 0;
-					for (var i in cardbookBirthdaysUtils.lBirthdayAccountList) {
-						createSearchRules++;
-					}
-					for (var i in cardbookBirthdaysUtils.lBirthdayAccountList) {
-						var dirPrefId = i;
-						var color = cardbookPreferences.getColor(dirPrefId)
-						if (createSearchRules > 1) {
-							cardbookRepository.createCssCardRules(styleSheet, dirPrefId, color);
+			var myStyleSheet = "chrome://cardbook/content/skin/cardbookBirthday.css";
+			var myStyleSheetRuleName = "cardbookBirthday";
+			for (let styleSheet of InspectorUtils.getAllStyleSheets(window.document, false)) {
+				for (let rule of styleSheet.cssRules) {
+					// difficult to find as the sheet as no href 
+					if (rule.cssText.includes(myStyleSheetRuleName)) {
+						cardbookRepository.deleteCssAllRules(styleSheet);
+						cardbookRepository.createMarkerRule(styleSheet, myStyleSheetRuleName);
+						var createSearchRules = 0;
+						for (var i in cardbookBirthdaysUtils.lBirthdayAccountList) {
+							createSearchRules++;
 						}
+						for (var i in cardbookBirthdaysUtils.lBirthdayAccountList) {
+							var dirPrefId = i;
+							var color = cardbookRepository.cardbookPreferences.getColor(dirPrefId)
+							if (createSearchRules > 1) {
+								cardbookRepository.createCssCardRules(styleSheet, dirPrefId, color);
+							}
+						}
+						cardbookRepository.reloadCss(myStyleSheet);
+						return;
 					}
-					cardbookRepository.reloadCss(styleSheet.href);
 				}
 			}
 		},
 
 		displayAllBirthdays: function () {
+			i18n.updateDocument({ extension: cardbookRepository.extension });
 			wdw_birthdayList.setupWindow();
 			
-			var maxDaysUntilNextBirthday = cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForSearching");
+			var maxDaysUntilNextBirthday = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.numberOfDaysForSearching");
 			cardbookBirthdaysUtils.loadBirthdays(maxDaysUntilNextBirthday);
-			cardbookUtils.sortArrayByNumber(cardbookBirthdaysUtils.lBirthdayList,0,1);
+			cardbookRepository.cardbookUtils.sortArrayByNumber(cardbookBirthdaysUtils.lBirthdayList,0,1);
 			wdw_birthdayList.loadCssRules();
 
 			// if there are no birthdays in the configured timespan
 			if (cardbookBirthdaysUtils.lBirthdayList.length == 0) {
 				var today = new Date();
 				today = new Date(today.getTime() + maxDaysUntilNextBirthday *24*60*60*1000);
-				var noBirthdaysFoundMessage = cardbookRepository.strBundle.formatStringFromName("noBirthdaysFoundMessage", [cardbookDates.convertDateToDateString(today, 'YYYYMMDD')], 1);
+				var noBirthdaysFoundMessage = cardbookRepository.extension.localeData.localizeMessage("noBirthdaysFoundMessage", [cardbookRepository.cardbookDates.convertDateToDateString(today, 'YYYYMMDD')]);
 				var treeView = {
 					rowCount : 1,
 					getCellText : function(row,column){
@@ -102,7 +97,7 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 						if (column.id == "daysleft") return cardbookBirthdaysUtils.lBirthdayList[row][0];
 						else if (column.id == "name") return cardbookBirthdaysUtils.lBirthdayList[row][1];
 						else if (column.id == "age") return cardbookBirthdaysUtils.lBirthdayList[row][2];
-						else if (column.id == "dateofbirth") return cardbookDates.getFormattedDateForDateString(cardbookBirthdaysUtils.lBirthdayList[row][3], cardbookBirthdaysUtils.lBirthdayList[row][7], cardbookRepository.dateDisplayedFormat);
+						else if (column.id == "dateofbirth") return cardbookRepository.cardbookDates.getFormattedDateForDateString(cardbookBirthdaysUtils.lBirthdayList[row][3], cardbookBirthdaysUtils.lBirthdayList[row][7], cardbookRepository.dateDisplayedFormat);
 						else if (column.id == "dateofbirthfound") return cardbookBirthdaysUtils.lBirthdayList[row][4];
 						else if (column.id == "email") return cardbookBirthdaysUtils.lBirthdayList[row][5];
 						else return cardbookBirthdaysUtils.lBirthdayList[row][5];
@@ -110,12 +105,12 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 				}
 			}
 			document.getElementById('birthdayListTree').view = treeView;
-			document.title=cardbookRepository.strBundle.formatStringFromName("birthdaysListWindowLabel", [cardbookBirthdaysUtils.lBirthdayList.length.toString()], 1);
+			document.title=cardbookRepository.extension.localeData.localizeMessage("birthdaysListWindowLabel", [cardbookBirthdaysUtils.lBirthdayList.length.toString()]);
 			wdw_birthdayList.buttonShowing();
 		},
 	
 		displaySyncList: function() {
-			Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/birthdays/wdw_birthdaySync.xul", "", cardbookRepository.modalWindowParams);
+			Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/birthdays/wdw_birthdaySync.xhtml", "", cardbookRepository.modalWindowParams);
 		},
 
 		buttonShowing: function () {
@@ -140,8 +135,8 @@ if ("undefined" == typeof(wdw_birthdayList)) {
 					var myEmail = myTree.view.getCellText(k, myTree.columns.getNamedColumn('email'));
 					var myName = myTree.view.getCellText(k, myTree.columns.getNamedColumn('name'));
 					if (myEmail == "") {
-						var errorTitle = cardbookRepository.strBundle.GetStringFromName("warningTitle");
-						var errorMsg = cardbookRepository.strBundle.formatStringFromName("noEmailFoundMessage", [myName], 1);
+						var errorTitle = cardbookRepository.extension.localeData.localizeMessage("warningTitle");
+						var errorMsg = cardbookRepository.extension.localeData.localizeMessage("noEmailFoundMessage", [myName]);
 						Services.prompt.alert(null, errorTitle, errorMsg);
 					} else {
 						var msgComposeType = Components.interfaces.nsIMsgCompType;

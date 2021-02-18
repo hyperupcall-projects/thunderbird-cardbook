@@ -52,8 +52,8 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 		this.logDescription = connection.connDescription;
 		this.target = target;
 		this.etag = etag;
-		var requestsTimeout = cardbookPreferences.getStringPref("extensions.cardbook.requestsTimeout");
-		this.addonVersion = cardbookPreferences.getStringPref("extensions.cardbook.addonVersion");
+		var requestsTimeout = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.requestsTimeout");
+		this.addonVersion = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.addonVersion");
 		this.timeout = requestsTimeout * 1000;
 	
 		this.requestJSONResponse = false;
@@ -163,7 +163,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			}
 
 			var HA1 = this.getMd5(this.username + ":" + this.unquotes(tokens.realm) + ":" + this.password);
-			var shortUrl = this.url.replace(cardbookSynchronization.getRootUrl(this.url), '');
+			var shortUrl = this.url.replace(cardbookRepository.cardbookSynchronization.getRootUrl(this.url), '');
 			if (this.unquotes(tokens.qop) == 'auth-int') {
 				var HA2 = this.getMd5(aMethod + ':' + shortUrl + ':' + this.getMd5(aBody));
 			} else {
@@ -198,13 +198,13 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			} else {
 				if (!this.username) {
 					if (this.prefId) {
-						this.username = cardbookPreferences.getUser(this.prefId);
+						this.username = cardbookRepository.cardbookPreferences.getUser(this.prefId);
 					} else {
 						this.username = "";
 					}
 				}
 				if (this.username) {
-					this.password = cardbookPasswordManager.getNotNullPassword(this.username, this.prefId, this.url);
+					this.password = cardbookRepository.cardbookPasswordManager.getNotNullPassword(this.username, this.prefId, this.url);
 				}
 				aHeader["Authorization"] = "Basic " + this.b64EncodeUnicode(this.username + ':' + this.password);
 			}
@@ -314,7 +314,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 				}
 			}
 			
-			cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Connection status : Failed : " + errName);
+			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Connection status : Failed : " + errName);
 			this.dumpSecurityInfo(aChannel);
 			// XXX: errType goes unused
 		},
@@ -325,23 +325,23 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 				let secInfo = channel.securityInfo;
 				
 				// Print general connection security state
-				cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Security Information :");
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Security Information :");
 				if (secInfo instanceof Components.interfaces.nsITransportSecurityInfo) {
 					secInfo.QueryInterface(Components.interfaces.nsITransportSecurityInfo);
-					cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Security state of connection :");
+					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Security state of connection :");
 					
 					// Check security state flags
 					if ((secInfo.securityState & Components.interfaces.nsIWebProgressListener.STATE_IS_SECURE) == Components.interfaces.nsIWebProgressListener.STATE_IS_SECURE) {
-						cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Secure connection");
+						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Secure connection");
 					} else if ((secInfo.securityState & Components.interfaces.nsIWebProgressListener.STATE_IS_INSECURE) == Components.interfaces.nsIWebProgressListener.STATE_IS_INSECURE) {
-						cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Insecure connection");
+						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Insecure connection");
 					} else if ((secInfo.securityState & Components.interfaces.nsIWebProgressListener.STATE_IS_BROKEN) == Components.interfaces.nsIWebProgressListener.STATE_IS_BROKEN) {
-						cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Unknown");
-						cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Security description : " + secInfo.shortSecurityDescription);
-						cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Security error message : " + secInfo.errorMessage);
+						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Unknown");
+						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Security description : " + secInfo.shortSecurityDescription);
+						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : Security error message : " + secInfo.errorMessage);
 					}
 				} else {
-					cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : No security info available for this channel");
+					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(this.logDescription + " : debug mode : No security info available for this channel");
 				}
 			}
 			catch(e) {
@@ -366,17 +366,17 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 				httpChannel.timeout = this.timeout;
 			}
 			
-			cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : method : ", method);
+			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : method : ", method);
 			if (headers) {
-				cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : headers : ", cardbookUtils.cleanWebObject(headers));
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : headers : ", cardbookRepository.cardbookUtils.cleanWebObject(headers));
 			}
 			if (aCleanBody) {
-				cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : body : ", aCleanBody);
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : body : ", aCleanBody);
 			} else {
-				cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : body : ", body);
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : body : ", body);
 			}
-			cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : username : ", this.username);
-			cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : url : ", this.url);
+			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : username : ", this.username);
+			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : url : ", this.url);
 
 			// httpChannel.open(method, this.url, true, this.username, this.password);
 			httpChannel.open(method, this.url, true);
@@ -432,7 +432,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			catch(e) {
 				// var errorTitle = "sendHTTPRequest error";
 				// Services.prompt.alert(null, errorTitle, e);
-				cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : 666 error : ", e);
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : 666 error : ", e);
 				if (this.target && this.target.onDAVQueryComplete) {
 					this.target.onDAVQueryComplete(666, "", this.askCertificate, "", 0);
 				}
@@ -444,10 +444,11 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			var headers = {};
 			var response = null;
 			if (!this.hideResponse) {
-				cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : response text : ", aResult);
-				cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : response code : ", aStatus);
-				cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : response etag : ", aChannel.getResponseHeader("etag"));
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : response text : ", aResult);
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : response code : ", aStatus);
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : response etag : ", aChannel.getResponseHeader("etag"));
 			}
+
 			if (status !== 499 && status !== 0 && status !== 408) {
 				if (aResultLength > 0) {
 					var responseText = aResult;
@@ -478,12 +479,17 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 					headers.accept = parameters.accept;
 				}
 				this.sendHTTPRequest(operation, null, headers);
-			} else if (operation == "GETIMAGE") {
-				var headers = {};
+			} else if (operation == "GETIMAGE" || operation == "GETKEY") {
 				if (parameters.accept !== null) {
 					headers.accept = parameters.accept;
 				}
 				this.sendHTTPRequest("GET", null, headers, null, null, true);
+			} else if (operation == "GETLABELS" || operation == "GETCONTACT") {
+				var headers = {"Content-Type": "application/atom+xml; charset=UTF-8; type=feed"};
+				if (parameters.accept !== null) {
+					headers.accept = parameters.accept;
+				}
+				this.sendHTTPRequest("GET", null, headers, null, null, false);
 			} else if (operation == "PUT") {
 				if (this.etag && this.etag != "0") {
 					this.sendHTTPRequest(operation, parameters.data, { "Content-Type": parameters.contentType,
@@ -492,20 +498,27 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 					this.sendHTTPRequest(operation, parameters.data, { "Content-Type": parameters.contentType,
 																		"If-None-Match": "*" });
 				}
+			} else if (operation == "POST") {
+				if (this.etag && this.etag != "0") {
+					this.sendHTTPRequest(operation, parameters.data, { "If-Match": this.etag });
+				} else {
+					this.sendHTTPRequest(operation, parameters.data, {});
+				}
 			} else if (operation == "PROPFIND") {
 				let headers = { "depth": (parameters.deep ? "1": "0"), "Content-Type": "application/xml; charset=utf-8"};
 				let query = this._buildPropfindRequest(parameters.props);
 				this.sendHTTPRequest(operation, query, headers);
-		   } else if (operation == "REPORTMULTIGET") {
+			} else if (operation == "REPORTMULTIGET") {
 				let headers = { "depth": (parameters.deep ? "1": "0"), "Content-Type": "application/xml; charset=utf-8"};
 				let query = this._buildMultigetRequest(parameters.props);
 				this.sendHTTPRequest("REPORT", query, headers);
-		   } else if (operation == "REPORTQUERY") {
+			} else if (operation == "REPORTQUERY") {
 				let headers = { "depth": (parameters.deep ? "1": "0"), "Content-Type": "application/xml; charset=utf-8"};
 				let query = this._buildQueryRequest(parameters.props);
 				this.sendHTTPRequest("REPORT", query, headers);
 			} else if (operation == "DELETE") {
-				this.sendHTTPRequest(operation, null, {});
+				this.sendHTTPRequest(operation, null, { "Content-Type": parameters.contentType,
+																		"If-Match": this.etag });
 			}
 		},
 	
@@ -517,8 +530,24 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			this.load("GETIMAGE", {accept: accept});
 		},
 	
+		getlabels: function(accept) {
+			this.load("GETLABELS", {accept: accept});
+		},
+	
+		getContact: function(accept) {
+			this.load("GETCONTACT", {accept: accept});
+		},
+	
+		getkey: function(accept) {
+			this.load("GETKEY", {accept: accept});
+		},
+	
 		put: function(data, contentType) {
 			this.load("PUT", {data: data, contentType: contentType});
+		},
+	
+		post: function(data) {
+			this.load("POST", {data: data});
 		},
 	
 		propfind: function(props, deep) {
@@ -548,7 +577,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			for (var param in aParams) {
 				paramsArray.push(param + "=" + encodeURIComponent(aParams[param]));
 			}
-			this.sendHTTPRequest(aType, paramsArray.join("&"), aHeaders, cardbookUtils.cleanWebArray(paramsArray));
+			this.sendHTTPRequest(aType, paramsArray.join("&"), aHeaders, cardbookRepository.cardbookUtils.cleanWebArray(paramsArray));
 		},
 		
 		yahooToken: function(aType, aParams, aHeaders, aClientId, aClientSecret) {
@@ -558,18 +587,18 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 				paramsArray.push(param + "=" + encodeURIComponent(aParams[param]));
 			}
 			aHeaders["Authorization"] = "Basic " + this.b64EncodeUnicode(aClientId + ':' + aClientSecret);
-			this.sendHTTPRequest(aType, paramsArray.join("&"), aHeaders, cardbookUtils.cleanWebArray(paramsArray));
+			this.sendHTTPRequest(aType, paramsArray.join("&"), aHeaders, cardbookRepository.cardbookUtils.cleanWebArray(paramsArray));
 		},
 		
-		delete: function() {
-			this.load("DELETE");
+		delete: function(contentType) {
+			this.load("DELETE", {contentType: contentType});
 		},
 		
 		_buildMultigetRequest: function(props) {
 			var query = "<?xml version=\"1.0\" encoding=\"utf-8\"?>";
 			query += "<C:addressbook-multiget xmlns:D=\"DAV:\" xmlns:C=\"urn:ietf:params:xml:ns:carddav\">";
 			
-			var version = cardbookPreferences.getVCardVersion(this.prefId);
+			var version = cardbookRepository.cardbookPreferences.getVCardVersion(this.prefId);
 			query += "<D:prop><D:getetag/><C:address-data Content-Type='text/vcard' version='" + version + "'/></D:prop>";
 			for (var i = 0; i < props.length; i++) {
 				this.reportLength++;
@@ -609,7 +638,7 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 		_formatRelativeHref: function(aString) {
 			var decodeReport = true;
 			try {
-				decodeReport = cardbookPreferences.getBoolPref("extensions.cardbook.decodeReport");
+				decodeReport = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.decodeReport");
 			} catch (e) {
 				decodeReport = true;
 			}
@@ -626,12 +655,8 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 				}
 				return "/" + relativeHrefArray.join("/");
 			}
-			cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : can not parse relative href : ", aString);
+			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : can not parse relative href : ", aString);
 			return "";
 		}
 	};
-
-	var loader = Services.scriptloader;
-	loader.loadSubScript("chrome://cardbook/content/cardbookPasswordManager.js", {});
-	loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.js", {});
 };
