@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook möchte auf ihren Account $P1$ zugreifen, um Kontakte herunterzuladen. Zugangsdaten sowie Kontaktdaten werden ausschließlich zwischen Ihrem Computer und Google ausgetauscht, es werden keine Daten an Drittseiten weitergeleitet.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Anwendung: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Client-Identifikation: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Umfang: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "يرغب CardBook في الوصول إلى حسابك $P1$ لاسترداد جهات الاتصال. يتم نقل بيانات الاعتماد وبيانات الاتصال فقط بين جهاز الكمبيوتر الخاص بك وGoogle ، ولا توجد مواقع تابعة لأطراف أخرى.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "تطبيق: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "تعريف العميل: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "الهدف: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

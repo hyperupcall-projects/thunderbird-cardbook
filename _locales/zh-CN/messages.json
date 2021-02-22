@@ -73,7 +73,7 @@
 		"message": "将通讯录设为只读模式"
 	},
 	"createCategoryFromAccountsOrCats": {
-		"message": "??Create Category??"
+		"message": "新建分类"
 	},
 	"editCategoryFromAccountsOrCats": {
 		"message": "编辑类别"
@@ -294,7 +294,7 @@
         }
 	},
 	"synchroCardsDeletedOnDisk": {
-		"message": "$P1$ : 已从磁盘删除的联系人 : $P2$",
+		"message": "$P1$ : 联系人已从本地删除 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -305,7 +305,7 @@
         }
 	},
 	"synchroCardsDeletedOnDiskUpdatedOnServer": {
-		"message": "$P1$ : 已从磁盘删除和服务器更新的联系人 : $P2$",
+		"message": "$P1$ : 联系人已从本地删除并在服务器更新 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -316,7 +316,7 @@
         }
 	},
 	"synchroCardsNewOnDisk": {
-		"message": "$P1$ : 磁盘的新联系人 : $P2$",
+		"message": "$P1$ : 联系人已在本地新建 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -327,7 +327,7 @@
         }
 	},
 	"synchroCardsUpdatedOnDisk": {
-		"message": "$P1$ : 已在磁盘更新的磁盘 : $P2$",
+		"message": "$P1$ : 联系人已在本地更新 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -338,7 +338,7 @@
         }
 	},
 	"synchroCardsUpdatedOnBoth": {
-		"message": "$P1$ : 已在磁盘和服务器更新的联系人 : $P2$",
+		"message": "$P1$ : 联系人已在本地更新并在服务器更新 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -349,7 +349,7 @@
         }
 	},
 	"synchroCardsUpdatedOnDiskDeletedOnServer": {
-		"message": "$P1$ : 已从磁盘更新和服务器删除的联系人 : $P2$",
+		"message": "$P1$ : 联系人已在本地更新并在服务器删除 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -360,7 +360,7 @@
         }
 	},
 	"synchroCategoriesUpToDate": {
-		"message": "??$P1$ : Categories up to date : $P2$??",
+		"message": "$P1$ : 类型已更新: $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -371,7 +371,7 @@
         }
 	},
 	"synchroCategoriesNewOnServer": {
-		"message": "??$P1$ : Categories new on server : $P2$??",
+		"message": "$P1$ : 类型已在服务器新建 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -382,7 +382,7 @@
         }
 	},
 	"synchroCategoriesUpdatedOnServer": {
-		"message": "??$P1$ : Categories updated on server : $P2$??",
+		"message": "$P1$ : 类型已在服务器更新 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -393,7 +393,7 @@
         }
 	},
 	"synchroCategoriesDeletedOnServer": {
-		"message": "??$P1$ : Categories deleted from server : $P2$??",
+		"message": "$P1$ : 类型已从服务器删除 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -404,7 +404,7 @@
         }
 	},
 	"synchroCategoriesDeletedOnDisk": {
-		"message": "??$P1$ : Categories deleted locally : $P2$??",
+		"message": "$P1$ : 类型已在本地删除 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -415,7 +415,7 @@
         }
 	},
 	"synchroCategoriesDeletedOnDiskUpdatedOnServer": {
-		"message": "??$P1$ : Categories deleted locally and updated on server : $P2$??",
+		"message": "$P1$ : 类型已在本地删除并在服务器更新 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -426,7 +426,7 @@
         }
 	},
 	"synchroCategoriesNewOnDisk": {
-		"message": "??$P1$ : Categories new locally : $P2$??",
+		"message": "$P1$ : 类型已在本地新建 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -437,7 +437,7 @@
         }
 	},
 	"synchroCategoriesUpdatedOnDisk": {
-		"message": "??$P1$ : Categories updated locally : $P2$??",
+		"message": "$P1$ : 类型已在本地更新 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -448,7 +448,7 @@
         }
 	},
 	"synchroCategoriesUpdatedOnBoth": {
-		"message": "??$P1$ : Categories updated locally and on server : $P2$??",
+		"message": "$P1$ : 类型已在本地和服务器更新 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -459,7 +459,7 @@
         }
 	},
 	"synchroCategoriesUpdatedOnDiskDeletedOnServer": {
-		"message": "??$P1$ : Categories updated locally and deleted from server : $P2$??",
+		"message": "$P1$ : 类型已在本地更新并在服务器删除 : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -686,7 +686,7 @@
 		"message": "已完成全部导入"
 	},
 	"cardDeletedOnDisk": {
-		"message": "$P1$ : 已从磁盘删除联系人 $P2$ ",
+		"message": "$P1$ : 联系人 $P2$ 已在本地删除",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -697,7 +697,7 @@
         }
 	},
 	"cardUpdatedOnDisk": {
-		"message": "$P1$ : 已在磁盘更新联系人 $P2$ ",
+		"message": "$P1$ : 联系人 $P2$ 已在本地更新",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -719,7 +719,7 @@
         }
 	},
 	"cardDeletedOnDiskUpdatedOnServer": {
-		"message": "$P1$ : 从磁盘删除和服务器更新联系人 $P2$",
+		"message": "$P1$ : 联系人 $P2$ 已在本地删除并在服务器更新",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -730,7 +730,7 @@
         }
 	},
 	"cardUpdatedOnBoth": {
-		"message": "$P1$ : 在磁盘和服务器更新联系人 $P2$",
+		"message": "$P1$ : 联系人 $P2$ 已在本地和服务器更新",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -777,7 +777,7 @@
         }
 	},
 	"cardNewOnDisk": {
-		"message": "$P1$ : 磁盘上的新联系人 $P2$",
+		"message": "$P1$ : 联系人 $P2$ 已在本地新建",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -788,7 +788,7 @@
         }
 	},
 	"cardUpdatedOnDiskDeletedOnServer": {
-		"message": "$P1$ : 在磁盘更新和服务器删除的联系人 $P2$",
+		"message": "$P1$ : 联系人 $P2$ 已在本地更新并在服务器删除",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1107,7 +1107,7 @@
         }
 	},
 	"serverSendingGetCardLabels": {
-		"message": "??$P1$ : Contact $P2$ : sending contact labels obtention request …??",
+		"message": "$P1$ : 联系人 $P2$ : 正在发送联系人标签获取请求 …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1118,7 +1118,7 @@
         }
 	},
 	"serverGetCardLabelsOK": {
-		"message": "??$P1$ : Contact $P2$ : labels obtained??",
+		"message": "$P1$ : 联系人 $P2$ : 标签已获取",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1129,7 +1129,7 @@
         }
 	},
 	"serverGetCardLabelsFailed": {
-		"message": "??$P1$ : Contact $P2$ : labels failed to be obtained on server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : 联系人 $P2$ : 标签从服务器获取失败 (网址 : $P3$, 状态 : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1146,7 +1146,7 @@
         }
 	},
 	"serverSendingPutCardLabels": {
-		"message": "??$P1$ : Contact $P2$ : sending contact labels update request …??",
+		"message": "$P1$ : 联系人 $P2$ : 正在发送联系人标签更新请求 …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1157,7 +1157,7 @@
         }
 	},
 	"serverPutCardLabelsOK": {
-		"message": "??$P1$ : Contact $P2$ : labels updated??",
+		"message": "$P1$ : 联系人 $P2$ : 标签已更新",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1168,7 +1168,7 @@
         }
 	},
 	"serverPutCardLabelsFailed": {
-		"message": "??$P1$ : Contact $P2$ : labels failed to be updated on server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : 联系人 $P2$ : 标签从服务器更新失败 (网址 : $P3$, 状态 : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1185,7 +1185,7 @@
         }
 	},
 	"categoryDeletedOnDisk": {
-		"message": "??$P1$ : Category $P2$ deleted locally??",
+		"message": "$P1$ : 类别 $P2$ 已在本地删除",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1196,7 +1196,7 @@
         }
 	},
 	"categoryUpdatedOnDisk": {
-		"message": "??$P1$ : Category $P2$ updated locally??",
+		"message": "$P1$ : 类别 $P2$ 已在本地更新",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1207,7 +1207,7 @@
         }
 	},
 	"categoryAlreadyGetFromCache": {
-		"message": "??$P1$ : Category $P2$ already retrieved from cache??",
+		"message": "$P1$ : 已从缓存检索类别 $P2$ ",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1218,7 +1218,7 @@
         }
 	},
 	"categoryDeletedOnDiskUpdatedOnServer": {
-		"message": "??$P1$ : Category $P2$ deleted locally and updated on server??",
+		"message": "$P1$ : 类型 $P2$ 已在本地删除并在服务器更新",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1229,7 +1229,7 @@
         }
 	},
 	"categoryUpdatedOnBoth": {
-		"message": "??$P1$ : Category $P2$ updated locally and on server??",
+		"message": "$P1$ : 类型 $P2$ 已在本地和服务器更新",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1240,7 +1240,7 @@
         }
 	},
 	"categoryUpdatedOnServer": {
-		"message": "??$P1$ : Category $P2$ updated on server (etag found : $P3$, etag in cache : $P4$)??",
+		"message": "$P1$ : 在服务器更新类别 $P2$ (已发现标签 : $P3$, 缓存中的标签 : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1257,7 +1257,7 @@
         }
 	},
 	"categoryNewOnServer": {
-		"message": "??$P1$ : Found a new category on server??",
+		"message": "$P1$ : 已在服务器找到一个新类别",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1265,7 +1265,7 @@
         }
 	},
 	"categoryLoadedFromCacheDB": {
-		"message": "??$P1$ : Category $P2$ loaded from cache (IndexedDB)??",
+		"message": "$P1$ : 从缓存加载的类别 $P2$ (IndexedDB)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1276,7 +1276,7 @@
         }
 	},
 	"categoryNewOnDisk": {
-		"message": "??$P1$ : Category $P2$ new locally??",
+		"message": "$P1$ : 已重命名目录 $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1287,7 +1287,7 @@
         }
 	},
 	"categoryUpdatedOnDiskDeletedOnServer": {
-		"message": "??$P1$ : Category $P2$ updated locally and deleted from server??",
+		"message": "$P1$ : 已在本地更新并在服务器删除类别 $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1298,7 +1298,7 @@
         }
 	},
 	"categoryDeletedOnServer": {
-		"message": "??$P1$ : Category $P2$ deleted from server??",
+		"message": "$P1$ : 已从服务器删除类别 $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1309,13 +1309,13 @@
         }
 	},
 	"categoryAskUserTitle": {
-		"message": "??Category Modification Conflict??"
+		"message": "类别修改冲突"
 	},
 	"categorykeepAskUserLabel": {
-		"message": "??Keep the category??"
+		"message": "保留类别"
 	},
 	"categorydeleteAskUserLabel": {
-		"message": "??Delete the category??"
+		"message": "删除类别"
 	},
 	"categorylocalAskUserLabel": {
 		"message": "优先本地修改"
@@ -1324,7 +1324,7 @@
 		"message": "优先远程修改"
 	},
 	"serverCategoryDeletedFromServer": {
-		"message": "??$P1$ : Category $P2$ deleted from server??",
+		"message": "$P1$ : 已从服务器删除类别 $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1335,7 +1335,7 @@
         }
 	},
 	"serverCategoryNotExistServer": {
-		"message": "??$P1$ : Category $P2$ does not exist on server??",
+		"message": "$P1$ : 服务器上不存在类别 $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1346,7 +1346,7 @@
         }
 	},
 	"serverCategoryDeleteFailed": {
-		"message": "??$P1$ : Category $P2$ failed to be deleted from server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : 从服务器删除类别 $P2$ 失败 (网址: $P3$, 状态 : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1363,7 +1363,7 @@
         }
 	},
 	"serverCategorySendingDeletion": {
-		"message": "??$P1$ : Category $P2$ : sending deletion requests …??",
+		"message": "$P1$ : 类别 $P2$ : 发送删除请求 …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1374,7 +1374,7 @@
         }
 	},
 	"serverCategoryUpdatedOnServerWithEtag": {
-		"message": "??$P1$ : Category $P2$ updated on server (etag : $P3$)??",
+		"message": "$P1$ : 已在服务器更新类别 $P2$ (etag : $P3$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1388,7 +1388,7 @@
         }
 	},
 	"serverCategoryUpdatedOnServerWithoutEtag": {
-		"message": "??$P1$ : Category $P2$ updated on server (no etag in response)??",
+		"message": "$P1$ : 已在服务器更新类别 $P2$ (无响应的标签)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1399,7 +1399,7 @@
         }
 	},
 	"serverCategoryUpdateFailed": {
-		"message": "??$P1$ : Category $P2$ failed to be updated on server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : 从服务器更新类别 $P2$ 失败 (url : $P3$, 状态 : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1416,7 +1416,7 @@
         }
 	},
 	"serverCategorySendingUpdate": {
-		"message": "??$P1$ : Category $P2$ : sending update requests …??",
+		"message": "$P1$ : 类别 $P2$ : 发送更新请求 …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1427,7 +1427,7 @@
         }
 	},
 	"serverCategoryCreatedOnServerWithEtag": {
-		"message": "??$P1$ : Category $P2$ created on server (etag : $P3$)??",
+		"message": "$P1$ : 已在服务器新建类别 $P2$ (etag : $P3$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1441,7 +1441,7 @@
         }
 	},
 	"serverCategoryCreatedOnServerWithoutEtag": {
-		"message": "??$P1$ : Category $P2$ created on server (no etag in response)??",
+		"message": "$P1$ : 已在服务器新建类别 $P2$ (无响应的标签)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1452,7 +1452,7 @@
         }
 	},
 	"serverCategoryCreateFailed": {
-		"message": "??$P1$ : Category $P2$ failed to be created on server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : 在服务器新建类别 $P2$ 失败 (网址: $P3$, 状态 : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1469,7 +1469,7 @@
         }
 	},
 	"serverCategorySendingCreate": {
-		"message": "??$P1$ : Category $P2$ : sending create requests …??",
+		"message": "$P1$ : 类别 $P2$ : 发送创建请求 …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1480,7 +1480,7 @@
         }
 	},
 	"synchronizationSearchingCategories": {
-		"message": "??$P1$ : Searching categories …??",
+		"message": "$P1$ : 搜索类别中 …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3056,7 +3056,7 @@
 		"message": "组织编辑"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "新建分类"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "编辑类别"
@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook 想访问你的 $P1$ 账号以获取联系人。认证信息和联系人数据仅在你的电脑和 Google 之间传输，第三方站点无法获取。",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "应用程序: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "客户端身份标识: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "范围: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

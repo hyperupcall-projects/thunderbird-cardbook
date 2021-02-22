@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "Pro získání kontaktů potřebuje CardBook přístup k vašemu účtu $P1$. Přístupové údaje a data kontaktů se přenáší pouze mezi vaším počítačem a Googlem, nedostanou je žádné třetí strany.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Aplikace: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Identifikace klienta: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Rozsah: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

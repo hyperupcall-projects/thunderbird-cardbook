@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook vraagt om toegang tot de contactpersonen van uw account $P1$. Autorisaties en contactgegevens worden slechts uitgewisseld tussen uw computer en Google, er zijn geen derde partijen bij betrokken.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Toepassing: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Client-identificatie: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Bereik: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

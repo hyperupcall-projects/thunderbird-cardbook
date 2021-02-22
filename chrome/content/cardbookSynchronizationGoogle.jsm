@@ -17,7 +17,7 @@ var cardbookSynchronizationGoogle = {
 
 	requestNewRefreshTokenForGoogleCarddav: function (aConnection, aCallback, aOperationType, aParams) {
 		cardbookRepository.cardbookRefreshTokenRequest[aConnection.connPrefId]++;
-		var myArgs = {operationType: aOperationType, operationMail: aConnection.connUser, dirPrefId: aConnection.connPrefId};
+		var myArgs = {email: aConnection.connUser, dirPrefId: aConnection.connPrefId, clientID: cardbookRepository.cardbookOAuthData.GOOGLE.CLIENT_ID, scopeURL: cardbookRepository.cardbookOAuthData.GOOGLE.SCOPE_CONTACTS};
 		var wizard = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.xhtml", "", "chrome,resizable,scrollbars=no,status=no", myArgs);
 		wizard.addEventListener("load", function onloadListener() {
 			var browser = wizard.document.getElementById("browser");
@@ -131,7 +131,7 @@ var cardbookSynchronizationGoogle = {
 
 	requestNewRefreshTokenForGoogleClassic: function (aConnection, aCallback, aParams, aFollowAction) {
 		cardbookRepository.cardbookRefreshTokenRequest[aConnection.connPrefId]++;
-		var myArgs = {operationMail: aConnection.connUser, dirPrefId: aConnection.connPrefId};
+		var myArgs = {email: aConnection.connUser, dirPrefId: aConnection.connPrefId, clientID: cardbookRepository.cardbookOAuthData.GOOGLE.CLIENT_ID, scopeURL: cardbookRepository.cardbookOAuthData.GOOGLE.SCOPE_LABELS};
 		var wizard = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.xhtml", "", "chrome,resizable,scrollbars=no,status=no", myArgs);
 		wizard.addEventListener("load", function onloadListener() {
 			var browser = wizard.document.getElementById("browser");
@@ -235,7 +235,7 @@ var cardbookSynchronizationGoogle = {
 
 	googleSyncCards: function(aConnection, aPrefIdType, aValue) {
 		var listener_propfind = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -252,16 +252,16 @@ var cardbookSynchronizationGoogle = {
 						cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
-				} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+				} else if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
 						var length = cardbookSynchronization.getCardsNumber(aConnection.connPrefId);
 						cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aConnection.connPrefId] = length;
-						if (response["multistatus"][0] && response["multistatus"][0]["response"]) {
-							let jsonResponses = response["multistatus"][0]["response"];
+						if (responseJSON["multistatus"][0] && responseJSON["multistatus"][0]["response"]) {
+							let jsonResponses = responseJSON["multistatus"][0]["response"];
 							for (var prop in jsonResponses) {
 								var jsonResponse = jsonResponses[prop];
 								let href = decodeURIComponent(jsonResponse["href"][0]);
@@ -338,7 +338,7 @@ var cardbookSynchronizationGoogle = {
 
 	googleSyncLabels: function(aConnection) {
 		var listener_getLabels = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: function(status, responseXML, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -355,11 +355,11 @@ var cardbookSynchronizationGoogle = {
 						cardbookRepository.cardbookServerCatSyncError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
-				} else if (response && (status > 199 && status < 400)) {
+				} else if (responseXML && (status > 199 && status < 400)) {
 					try {
 						cardbookRepository.cardbookServerSyncHandleRemainingCatTotal[aConnection.connPrefId] = cardbookSynchronizationGoogle.getCategoriesNumber(aConnection.connPrefId);
 						let listOfCategories = [];
-						let nodes =  response.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "entry");
+						let nodes =  responseXML.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "entry");
 						// first get a list of categories to avoid pushing existing categories
 						for (let entry of nodes) {
 							let title = entry.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "title")[0].textContent.trim();
@@ -697,13 +697,13 @@ var cardbookSynchronizationGoogle = {
 
 	serverUpdateCategory: function(aConnection, aCategory) {
 		var listener_update = {
-			onDAVQueryComplete: function(status, response, askCertificate, etag) {
+			onDAVQueryComplete: function(status, responseXML, askCertificate, etag) {
 				if (status > 199 && status < 400) {
 					if (cardbookRepository.cardbookCategories[aCategory.dirPrefId+"::"+aCategory.uid]) {
 						let myOldCategory = cardbookRepository.cardbookCategories[aCategory.dirPrefId+"::"+aCategory.uid];
 						cardbookRepository.removeCategoryFromRepository(myOldCategory, true, aConnection.connPrefId);
 					}
-					let nodes =  response.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "entry");
+					let nodes =  responseXML.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "entry");
 					for (let entry of nodes) {
 						let id = entry.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "id")[0].textContent.trim();
 						let tmpArray = id.split("/");
@@ -746,13 +746,13 @@ var cardbookSynchronizationGoogle = {
 
 	serverCreateCategory: function(aConnection, aCategory) {
 		var listener_create = {
-			onDAVQueryComplete: function(status, response, askCertificate, etag) {
+			onDAVQueryComplete: function(status, responseXML, askCertificate, etag) {
 				if (status > 199 && status < 400) {
 					if (cardbookRepository.cardbookCategories[aCategory.dirPrefId+"::"+aCategory.uid]) {
 						let myOldCategory = cardbookRepository.cardbookCategories[aCategory.dirPrefId+"::"+aCategory.uid];
 						cardbookRepository.removeCategoryFromRepository(myOldCategory, true, aConnection.connPrefId);
 					}
-					let nodes =  response.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "entry");
+					let nodes =  responseXML.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "entry");
 					for (let entry of nodes) {
 						let id = entry.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "id")[0].textContent.trim();
 						let tmpArray = id.split("/");
@@ -792,10 +792,10 @@ var cardbookSynchronizationGoogle = {
 
 	serverGetCardLabels: function(aConnection, aParams) {
 		var listener_get = {
-			onDAVQueryComplete: function(status, response, askCertificate, etag) {
+			onDAVQueryComplete: function(status, responseXML, askCertificate, etag) {
 				if (status > 199 && status < 400) {
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverGetCardLabelsOK", [aConnection.connDescription, aParams.aNewCard.fn]);
-					let nodes =  response.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "entry");
+					let nodes =  responseXML.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "entry");
 					let listOfCategories = [];
 					for (let entry of nodes) {
 						let id = entry.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "id")[0].textContent.trim();
@@ -807,7 +807,7 @@ var cardbookSynchronizationGoogle = {
 						// 1/ new contacts from Cardbook
 						// 2/ new or updated contacts from Google 
 						if (aParams.aActionType == "GET") {
-							let groups = response.getElementsByTagNameNS("http://schemas.google.com/contact/2008", "groupMembershipInfo");
+							let groups = responseXML.getElementsByTagNameNS("http://schemas.google.com/contact/2008", "groupMembershipInfo");
 							if (aParams.aWhyGet == "UPDATEDONSERVER") {
 								aParams.aNewCard.categories = [];
 							}
@@ -977,7 +977,7 @@ var cardbookSynchronizationGoogle = {
 							cardbookActions.fetchSyncActivity(aPrefId, cardbookRepository.cardbookServerCardSyncDone[aPrefId], cardbookRepository.cardbookServerCardSyncTotal[aPrefId]);
 						}
 						if (request == response) {
-							if (cardbookRepository.cardbookServerSyncParams[aPrefId].length && cardbookRepository.cardbookAccessTokenRequest[aPrefId] == 1) {
+							if (cardbookRepository.cardbookServerSyncParams[aPrefId].length && cardbookRepository.cardbookAccessTokenRequest[aPrefId] == 1 && "test1" == "test") {
 								let currentConnection = cardbookRepository.cardbookServerSyncParams[aPrefId][0];
 								let connection = {connUser: currentConnection.connUser, connPrefId: currentConnection.connPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: currentConnection.connDescription};
 								let params = {aPrefIdType: "GOOGLE"};

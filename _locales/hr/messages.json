@@ -1,6 +1,6 @@
 {
 	"extName": {
-		"message": "Kontakti (CardBook)"
+		"message": "CardBook"
 	},
 	"extDesc": {
 		"message": "vCard kontakti"
@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "??CardBook would like to access your $P1$ account to retrieve contacts. Credentials and contact data are only transferred between your computer and Google, no third party sites are involved.??",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Aplikacija: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Identifikacija klijenta: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Opseg: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

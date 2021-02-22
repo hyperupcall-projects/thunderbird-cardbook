@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "O CardBook gostaria de aceder à tua conta $P1$ para obter contactos. As credenciais e os dados dos contactos são apenas transferidos entre o teu computador e o Google, websites de terceiros não estão envolvidos.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Aplicação: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Identificação do cliente: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Âmbito: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

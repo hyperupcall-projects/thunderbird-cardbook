@@ -1,6 +1,6 @@
 {
 	"extName": {
-		"message": "Névjegyzék (CardBook)"
+		"message": "CardBook"
 	},
 	"extDesc": {
 		"message": "vCard névjegyzék"
@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "A Névjegyzék szeretné elérni a(z) $P1$ fiókját, hogy hozzájutni a névjegyek adataihoz. A hitelesítő adatok és a névjegyek adatai csak a számítógép és a Google között kerülnek továbbításra, harmadik fél webhelyei nem vesznek részt.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Alkalmazás: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Kliens azonosítása: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Hatókör: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

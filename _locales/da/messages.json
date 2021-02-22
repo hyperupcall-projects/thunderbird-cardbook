@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook vil gerne tilgå din konto $P1$ for at hente kontakter. Akkreditiver og kontaktdata bliver kun overført mellem din computer og Google. Ingen tredjepartssteder er involveret.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Program: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Klient-ID: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Scope: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

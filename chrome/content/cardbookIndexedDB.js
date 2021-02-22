@@ -348,7 +348,7 @@ var cardbookIndexedDB = {
 				cardbookRepository.cardbookServerCatSyncDone[aDirPrefId]++;
 				return;
 			}
-			if (!category.deleted) {
+			if (!category.deleted && category.name != cardbookRepository.cardbookUncategorizedCards) {
 				cardbookRepository.addCategoryToRepository(category, false, aDirPrefId);
 				cardbookRepository.cardbookUtils.formatStringForOutput("categoryLoadedFromCacheDB", [aDirPrefName, category.name]);
 			} else {

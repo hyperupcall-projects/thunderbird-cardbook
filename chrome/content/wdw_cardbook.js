@@ -2436,12 +2436,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myNewNodeName = myArgs.type;
 					var myActionId = cardbookActions.startAction(myTopic, [aNodeName], aDirPrefId + "::" + aNodeType + "::" + myNewNodeName);
 					if (nameChanged) {
+						var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aNodeId].cards));
+						var allDirPrefIds = cardbookRepository.arrayUnique(Array.from(myCards, item => item.dirPrefId));
 						if (uncategorized) {
 							cardbookRepository.renameUncategorized(aNodeName, myNewNodeName);
 							cardbookRepository.cardbookUtils.notifyObservers(myTopic, "force::" + aDirPrefId + "::" + aNodeType + "::" + myNewNodeName);
 						} else {
-							var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aNodeId].cards));
-							var allDirPrefIds = cardbookRepository.arrayUnique(Array.from(myCards, item => item.dirPrefId));
 							var length = myCards.length;
 							for (var i = 0; i < length; i++) {
 								var myCard = myCards[i];
@@ -2460,31 +2460,31 @@ if ("undefined" == typeof(wdw_cardbook)) {
 								cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
 							}
 						}
+						if (aNodeType == "categories") {
+							function saveCat(aDirPrefId1) {
+								var oldCat = cardbookRepository.cardbookCategories[aDirPrefId1+"::"+aNodeName];
+								var newCat = new cardbookCategoryParser();
+								cardbookRepository.cardbookUtils.cloneCategory(oldCat, newCat);
+								newCat.cbid = aDirPrefId+"::"+myNewNodeName;
+								newCat.name = myNewNodeName;
+								if (newCat.uid == aNodeName) {
+									newCat.uid = myNewNodeName;
+								}
+								cardbookRepository.saveCategory(oldCat, newCat, myActionId);
+							}
+							if (allDirPrefIds.length) {
+								for (let dirPrefId of allDirPrefIds) {
+									saveCat(dirPrefId);
+								}
+							} else {
+								saveCat(aDirPrefId);
+							}
+						}
 						if (aNodeName in cardbookRepository.cardbookNodeColors) {
 							cardbookRepository.cardbookNodeColors[myNewNodeName] = cardbookRepository.cardbookNodeColors[aNodeName];
 							delete cardbookRepository.cardbookNodeColors[aNodeName];
 							cardbookRepository.saveNodeColors();
 							wdw_cardbook.loadCssRules();
-						}
-					}
-					if (aNodeType == "categories") {
-						function saveCat(aDirPrefId1) {
-							var oldCat = cardbookRepository.cardbookCategories[aDirPrefId1+"::"+aNodeName];
-							var newCat = new cardbookCategoryParser();
-							cardbookRepository.cardbookUtils.cloneCategory(oldCat, newCat);
-							newCat.cbid = aDirPrefId+"::"+myNewNodeName;
-							newCat.name = myNewNodeName;
-							if (newCat.uid == aNodeName) {
-								newCat.uid = myNewNodeName;
-							}
-							cardbookRepository.saveCategory(oldCat, newCat, myActionId);
-						}
-						if (allDirPrefIds.length) {
-							for (let dirPrefId of allDirPrefIds) {
-								saveCat(dirPrefId);
-							}
-						} else {
-							saveCat(aDirPrefId);
 						}
 					}
 					if (colorChanged) {

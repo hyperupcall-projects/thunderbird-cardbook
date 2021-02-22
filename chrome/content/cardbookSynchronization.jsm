@@ -423,15 +423,13 @@ var cardbookSynchronization = {
 	
 	handleWrongPassword: function(aConnection, aStatus, aResponse) {
 		if (aStatus == 401) {
-			if (!aResponse) {
-				return false;
-			// Owncloud bug ?
-			} else if (aResponse && aResponse.error && aResponse.error[0] && aResponse.error[0].message && aResponse.error[0].message[0] == "No basic authentication headers were found") {
+			let type = cardbookRepository.cardbookPreferences.getType(aConnection.connPrefId);
+			if (type == "GOOGLE" || type == "YAHOO") {
 				return false;
 			}
 			cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationUnauthorized", [aConnection.connDescription], "Warning");
 			// first register the problem
-			var myPwdGetId = aConnection.connUser + "::" + cardbookSynchronization.getRootUrl(aConnection.connUrl);
+			let myPwdGetId = aConnection.connUser + "::" + cardbookSynchronization.getRootUrl(aConnection.connUrl);
 			if (!cardbookRepository.cardbookServerChangedPwd[myPwdGetId]) {
 				cardbookRepository.cardbookServerChangedPwd[myPwdGetId] = {dirPrefIdList: [aConnection.connPrefId], openWindow: false, pwdChanged: false};
 			} else {
@@ -442,7 +440,7 @@ var cardbookSynchronization = {
 			// else finish ok : the sync would be done again if the password is changed
 			if (!cardbookRepository.cardbookServerChangedPwd[myPwdGetId].openWindow) {
 				cardbookRepository.cardbookServerChangedPwd[myPwdGetId].openWindow = true;
-				var newPwd = cardbookRepository.cardbookPasswordManager.getChangedPassword(aConnection.connUser, aConnection.connPrefId);
+				let newPwd = cardbookRepository.cardbookPasswordManager.getChangedPassword(aConnection.connUser, aConnection.connPrefId);
 				if (newPwd != "") {
 					cardbookRepository.cardbookServerChangedPwd[myPwdGetId].pwdChanged = true;
 				}
@@ -668,7 +666,7 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerSyncAgain[aConnection.connPrefId] = true;
 						cardbookRepository.cardbookUtils.formatStringForOutput("serverCardUpdatedOnServerWithoutEtag", [aConnection.connDescription, aModifiedCard.fn]);
 					}
-					if (aPrefIdType == "GOOGLE") {
+					if (aPrefIdType == "GOOGLE" && "test1" == "test") {
 						let connection = {connUser: aConnection.connUser, connPrefId: aConnection.connPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: aConnection.connDescription};
 						let params = {aNewCard: aModifiedCard, aActionType: "PUT"};
 						cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
@@ -797,14 +795,14 @@ var cardbookSynchronization = {
 
 	serverMultiGet: function(aConnection, aPrefIdType) {
 		var listener_multiget = {
-			onDAVQueryComplete: function(status, response, askCertificate, etagDummy, length) {
-				if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+			onDAVQueryComplete: function(status, responseJSON, askCertificate, etagDummy, length) {
+				if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] + length;
 					cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
-				} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
-						let jsonResponses = response["multistatus"][0]["response"];
+						let jsonResponses = responseJSON["multistatus"][0]["response"];
 						for (var prop in jsonResponses) {
 							var jsonResponse = jsonResponses[prop];
 							try {
@@ -846,7 +844,7 @@ var cardbookSynchronization = {
 												}
 												continue;
 											}
-											if (aPrefIdType == "GOOGLE") {
+											if (aPrefIdType == "GOOGLE" && "test1" == "test") {
 												let whyGet = "NEWONSERVER";
 												if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+myCard.uid]) {
 													whyGet = "UPDATEDONSERVER";
@@ -1127,7 +1125,7 @@ var cardbookSynchronization = {
 
 	serverSearchRemote: function(aConnection, aValue, aPrefIdType) {
 		var listener_reportQuery = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -1145,19 +1143,19 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 				} else if (status == 401) {
-					if (!cardbookSynchronization.handleWrongPassword(aConnection, status, response)) {
+					if (!cardbookSynchronization.handleWrongPassword(aConnection, status, responseJSON)) {
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSearchRemote", aConnection.connUrl, status], "Error");
 					}
 					cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+				} else if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
-						if (response["multistatus"][0] && response["multistatus"][0]["response"]) {
-							let jsonResponses = response["multistatus"][0]["response"];
+						if (responseJSON["multistatus"][0] && responseJSON["multistatus"][0]["response"]) {
+							let jsonResponses = responseJSON["multistatus"][0]["response"];
 							for (var prop in jsonResponses) {
 								var jsonResponse = jsonResponses[prop];
 								try {
@@ -1235,7 +1233,7 @@ var cardbookSynchronization = {
 	
 	serverSyncCards: function(aConnection, aPrefIdType, aValue) {
 		var listener_propfind = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -1253,21 +1251,21 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 				} else if (status == 401) {
-					if (!cardbookSynchronization.handleWrongPassword(aConnection, status, response)) {
+					if (!cardbookSynchronization.handleWrongPassword(aConnection, status, responseJSON)) {
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "serverSyncCards", aConnection.connUrl, status], "Error");
 					}
 					cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+				} else if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
 						var length = cardbookSynchronization.getCardsNumber(aConnection.connPrefId);
 						cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aConnection.connPrefId] = length;
-						if (response["multistatus"][0] && response["multistatus"][0]["response"]) {
-							let jsonResponses = response["multistatus"][0]["response"];
+						if (responseJSON["multistatus"][0] && responseJSON["multistatus"][0]["response"]) {
+							let jsonResponses = responseJSON["multistatus"][0]["response"];
 							for (var prop in jsonResponses) {
 								var jsonResponse = jsonResponses[prop];
 								let href = decodeURIComponent(jsonResponse["href"][0]);
@@ -1344,7 +1342,7 @@ var cardbookSynchronization = {
 	// only called at setup
 	validateWithoutDiscovery: function(aConnection, aOperationType, aParams) {
 		var listener_checkpropfind4 = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -1362,14 +1360,14 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
-				} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+				} else if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
-						let jsonResponses = response["multistatus"][0]["response"];
+						let jsonResponses = responseJSON["multistatus"][0]["response"];
 						for (var prop in jsonResponses) {
 							var jsonResponse = jsonResponses[prop];
 							let href = decodeURIComponent(jsonResponse["href"][0]);
@@ -1411,7 +1409,7 @@ var cardbookSynchronization = {
 						}
 					}
 					catch(e) {
-						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.validateWithoutDiscovery error : " + e + " : " + response.toSource(), "Error");
+						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.validateWithoutDiscovery error : " + e + " : " + responseJSON.toSource(), "Error");
 						cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
@@ -1495,7 +1493,7 @@ var cardbookSynchronization = {
 
 	discoverPhase3: function(aConnection, aRootUrl, aOperationType, aParams) {
 		var listener_checkpropfind3 = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -1513,14 +1511,14 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
-				} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+				} else if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
-						let jsonResponses = response["multistatus"][0]["response"];
+						let jsonResponses = responseJSON["multistatus"][0]["response"];
 						for (var prop in jsonResponses) {
 							var jsonResponse = jsonResponses[prop];
 							let href = decodeURIComponent(jsonResponse["href"][0]);
@@ -1571,14 +1569,14 @@ var cardbookSynchronization = {
 						}
 					}
 					catch(e) {
-						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase3 error : " + e + " : " + response.toSource(), "Error");
+						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase3 error : " + e + " : " + responseJSON.toSource(), "Error");
 						cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 				} else {
 					// only if it is not an initial setup
-					if (aOperationType == "GETDISPLAYNAME" || !cardbookSynchronization.handleWrongPassword(aConnection, status, response)) {
+					if (aOperationType == "GETDISPLAYNAME" || !cardbookSynchronization.handleWrongPassword(aConnection, status, responseJSON)) {
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "discoverPhase3", aConnection.connUrl, status], "Error");
 					}
 					cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
@@ -1596,7 +1594,7 @@ var cardbookSynchronization = {
 
 	discoverPhase2: function(aConnection, aRootUrl, aOperationType, aParams) {
 		var listener_checkpropfind2 = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -1614,14 +1612,14 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
-				} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+				} else if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
-						let jsonResponses = response["multistatus"][0]["response"];
+						let jsonResponses = responseJSON["multistatus"][0]["response"];
 						for (var prop in jsonResponses) {
 							var jsonResponse = jsonResponses[prop];
 							let propstats = jsonResponse["propstat"];
@@ -1648,14 +1646,14 @@ var cardbookSynchronization = {
 						}
 					}
 					catch(e) {
-						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase2 error : " + e + " : " + response.toSource(), "Error");
+						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase2 error : " + e + " : " + responseJSON.toSource(), "Error");
 						cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 				} else {
 					// only if it is not an initial setup
-					if (aOperationType == "GETDISPLAYNAME" || !cardbookSynchronization.handleWrongPassword(aConnection, status, response)) {
+					if (aOperationType == "GETDISPLAYNAME" || !cardbookSynchronization.handleWrongPassword(aConnection, status, responseJSON)) {
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "discoverPhase2", aConnection.connUrl, status], "Error");
 					}
 					cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
@@ -1673,7 +1671,7 @@ var cardbookSynchronization = {
 
 	discoverPhase1: function(aConnection, aOperationType, aParams) {
 		var listener_checkpropfind1 = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -1691,14 +1689,14 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
-				} else if (response && response["parsererror"] && response["parsererror"][0]["sourcetext"] && response["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, response["parsererror"][0]["sourcetext"][0]], "Error");
+				} else if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
-				} else if (response && response["multistatus"] && (status > 199 && status < 400)) {
+				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
-						let jsonResponses = response["multistatus"][0]["response"];
+						let jsonResponses = responseJSON["multistatus"][0]["response"];
 						for (var prop in jsonResponses) {
 							var jsonResponse = jsonResponses[prop];
 							let propstats = jsonResponse["propstat"];
@@ -1721,14 +1719,14 @@ var cardbookSynchronization = {
 						}
 					}
 					catch(e) {
-						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase1 error : " + e + " : " + response.toSource(), "Error");
+						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.discoverPhase1 error : " + e + " : " + responseJSON.toSource(), "Error");
 						cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerDiscoveryResponse[aConnection.connPrefId]++;
 				} else {
 					// only if it is not an initial setup
-					if (aOperationType == "GETDISPLAYNAME" || !cardbookSynchronization.handleWrongPassword(aConnection, status, response)) {
+					if (aOperationType == "GETDISPLAYNAME" || !cardbookSynchronization.handleWrongPassword(aConnection, status, responseJSON)) {
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "discoverPhase1", aConnection.connUrl, status], "Error");
 					}
 					cardbookRepository.cardbookServerDiscoveryError[aConnection.connPrefId]++;
@@ -1842,8 +1840,13 @@ var cardbookSynchronization = {
 						cardbookSynchronization.initMultipleOperations(aPrefId);
 						cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 						var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
-						cardbookRepository.cardbookServerSyncParams[aPrefId] = [ connection, myPrefIdType ];
-						cardbookRepository.cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, params, cardbookSynchronizationGoogle.googleSyncLabels);
+						cardbookRepository.cardbookSynchronizationGoogle.getNewAccessTokenForGoogleCarddav(connection, "GOOGLE", params);
+						// test cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
+						// test cardbookSynchronization.initMultipleOperations(aPrefId);
+						// test cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
+						// test var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
+						// test cardbookRepository.cardbookServerSyncParams[aPrefId] = [ connection, myPrefIdType ];
+						// test cardbookRepository.cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, params, cardbookSynchronizationGoogle.googleSyncLabels);
 					} else if (myPrefIdType == "YAHOO") {
 						cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
 						cardbookSynchronization.initMultipleOperations(aPrefId);
@@ -2585,6 +2588,9 @@ var cardbookSynchronization = {
 			// conversion ?
 			if (cardbookRepository.cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, aTargetVersion, aDateFormatSource, aDateFormatTarget)) {
 				cardbookRepository.writePossibleCustomFields();
+			}
+			if (myTargetPrefId != aCard.dirPrefId) {
+				cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 			}
 
 			var myNodeType = "";

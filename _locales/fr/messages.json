@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook souhaite accéder à votre compte $P1$ afin de récupérer les contacts. Les identifiants de connexion et les données des contacts sont uniquement transférés entre Google et votre ordinateur, aucun site tiers n’est impliqué.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Application : $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Identification client : $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Étendue : $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

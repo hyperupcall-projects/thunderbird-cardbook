@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook solicita acceder a su cuenta $P1$ para recuperar los contactos. Las credenciales y los datos de contacto solo se transfieren entre su computadora y Google, no hay sitios de terceros involucrados.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Aplicación: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Identificación del cliente: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Alcance: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

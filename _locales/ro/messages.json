@@ -1,6 +1,6 @@
 {
 	"extName": {
-		"message": "Contacte (CardBook)"
+		"message": "CardBook"
 	},
 	"extDesc": {
 		"message": "Carte de adrese vCard"
@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook ar dori să acceseze contul tău $P1$ pentru a prelua contactele. Datele de autentificare și de contact sunt transferate numai între computerul tău și Google, nu sunt implicate site-uri terțe.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Aplicație: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Identificare client: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Domeniu: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

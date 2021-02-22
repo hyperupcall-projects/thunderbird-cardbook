@@ -1,6 +1,6 @@
 {
 	"extName": {
-		"message": "연락처(CardBook)"
+		"message": "CardBook"
 	},
 	"extDesc": {
 		"message": "가상 카드(vCard) 주소록"
@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook이 연락처를 받아오기 위해 귀하의 $P1$ 계정에 접근하고자 합니다. 로그인 정보와 연락처 데이터는 귀하의 컴퓨터와 Google 사이에만 전송되며 제 3 사이트는 연결되지 않습니다.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "애플리케이션: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "클라이언트 인증: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "영역: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

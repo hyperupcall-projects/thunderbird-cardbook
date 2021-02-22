@@ -91,6 +91,12 @@ var cardbookUtils = {
 		let myAdrFormula = aAdrFormula ||
 							cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.adrFormula") ||
 							cardbookRepository.defaultAdrFormula;
+		// maybe a country code (Google uses them)
+		let lcRegionCode = aAddress[6].toLowerCase();
+		if (cardbookRepository.countriesList.includes(lcRegionCode)) {
+			const loc = new Localization(["toolkit/intl/regionNames.ftl"], true);
+			aAddress[6] = loc.formatValueSync("region-name-" + lcRegionCode);
+		}
 		result = cardbookUtils.getStringFromFormula(myAdrFormula, aAddress);
 		var re = /[\n\u0085\u2028\u2029]|\r\n?/;
 		var myAdrResultArray = result.split(re);
@@ -104,7 +110,6 @@ var cardbookUtils = {
 				var country = aCard.adr[i][0][6].toUpperCase();
 				if (country != "") {
 					const loc = new Localization(["toolkit/intl/regionNames.ftl"], true);
-					var regionStrBundle = Services.strings.createBundle("resource://gre/localization/" + cardbookRepository.getLang() + "/toolkit/intl/regionNames.ftl")
 					var lcRegionCode = country.toLowerCase();
 					// maybe a country code
 					if (cardbookRepository.countriesList.includes(lcRegionCode)) {

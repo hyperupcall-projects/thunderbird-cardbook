@@ -17,7 +17,7 @@ var cardbookSynchronizationYahoo = {
 
 	requestNewRefreshTokenForYahoo: function (aConnection, aCallback, aOperationType, aParams) {
 		cardbookRepository.cardbookRefreshTokenRequest[aConnection.connPrefId]++;
-		var myArgs = {operationType: aOperationType, operationMail: aConnection.connUser, dirPrefId: aConnection.connPrefId};
+		var myArgs = {email: aConnection.connUser, dirPrefId: aConnection.connPrefId, clientID: cardbookRepository.cardbookOAuthData.YAHOO.CLIENT_ID};
 		var wizard = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.xhtml", "", "chrome,resizable,scrollbars=no,status=no", myArgs);
 		wizard.addEventListener("load", function onloadListener() {
 			var browser = wizard.document.getElementById("browser");

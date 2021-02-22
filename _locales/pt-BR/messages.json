@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "Cardbook gostaria de acessar sua conta $P1$ para buscar contatos. Dados de contatos e credenciais só são transferidas entre o computador e Google, nenhuma outra parte está envolvida.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Application: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Client Identification: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Escopo: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBook by chcel získať prístup k vášmu účtu $P1$ pre získanie kontaktov. Poverovacie údaje a kontaktné údaje sa prenášajú iba medzi vašim počítačom a spoločnosťou Google, nie sú zapojené žiadne weby tretích strán.n",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Aplikácia: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Identifikácia klienta: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Rozsah: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

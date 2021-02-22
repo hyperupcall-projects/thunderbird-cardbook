@@ -1,6 +1,6 @@
 {
 	"extName": {
-		"message": "連絡先（CardBook）"
+		"message": "CardBook"
 	},
 	"extDesc": {
 		"message": "vCardアドレス帳"
@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "CardBookは、連絡先の情報を読み取るためにあなたのアカウント $P1$ へアクセスします。資格情報と連絡先の情報はあなたのコンピュータとGoogleの間でのみ転送され、サードパーティのサイトは関与しません。",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "アプリケーション: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "クライアント識別: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "スコープ: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"

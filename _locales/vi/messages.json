@@ -1,6 +1,6 @@
 {
 	"extName": {
-		"message": "Danh bạ (CardBook)"
+		"message": "CardBook"
 	},
 	"extDesc": {
 		"message": "Sổ Địa Chỉ Thẻ Ảo (vCard)"
@@ -3247,8 +3247,32 @@
             }
         }
 	},
-	"newTokenDescription": {
+	"warnDescription": {
 		"message": "??CardBook would like to access your $P1$ account to retrieve contacts. Credentials and contact data are only transferred between your computer and Google, no third party sites are involved.??",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"applicationName": {
+		"message": "Ứng dụng: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"clientID": {
+		"message": "Nhận dạng máy khách: $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"scopeURL": {
+		"message": "Phạm vi: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"
