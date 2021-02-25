@@ -1893,13 +1893,12 @@ var cardbookRepository = {
 				var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aNewCard.dirPrefId);
 				var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(aNewCard.dirPrefId);
 				aNewCard.cardurl = "";
+				cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
-					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.addCardToRepository(aNewCard, true, cardbookRepository.cardbookUtils.getFileCacheNameFromCard(aNewCard, myDirPrefIdType));
 				} else if (myDirPrefIdType === "FILE") {
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
-					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.addCardToRepository(aNewCard, true);
 				} else {
 					cardbookRepository.cardbookUtils.addTagCreated(aNewCard);
@@ -1908,13 +1907,12 @@ var cardbookRepository = {
 				cardbookRepository.cardbookUtils.formatStringForOutput("cardCreated", [myDirPrefIdName, aNewCard.fn]);
 			// New card
 			} else {
+				cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
-					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.addCardToRepository(aNewCard, true, cardbookRepository.cardbookUtils.getFileCacheNameFromCard(aNewCard, myDirPrefIdType));
 				} else if (myDirPrefIdType === "FILE") {
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
-					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.addCardToRepository(aNewCard, true);
 				} else {
 					cardbookRepository.cardbookUtils.addTagCreated(aNewCard);

@@ -2584,9 +2584,6 @@ var cardbookSynchronization = {
 			if (cardbookRepository.cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, aTargetVersion, aDateFormatSource, aDateFormatTarget)) {
 				cardbookRepository.writePossibleCustomFields();
 			}
-			if (myTargetPrefId != aCard.dirPrefId) {
-				cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
-			}
 
 			var myNodeType = "";
 			var myNodeName = "";
