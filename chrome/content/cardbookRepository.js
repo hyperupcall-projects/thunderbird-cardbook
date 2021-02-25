@@ -533,8 +533,8 @@ var cardbookRepository = {
 	getShortSearchString: function(aCard) {
 		var lResult = "";
 		var sep = "|";
-		for (let i = 0; i < cardbookRepository.autocompleteRestrictSearchFields.length; i++) {
-			lResult = lResult + cardbookRepository.cardbookUtils.getCardValueByField(aCard, cardbookRepository.autocompleteRestrictSearchFields[i], false).join() + sep;
+		for (let field of cardbookRepository.autocompleteRestrictSearchFields) {
+			lResult = lResult + cardbookRepository.cardbookUtils.getCardValueByField(aCard, field, false).join() + sep;
 		}
 		lResult = lResult.slice(0, -1);
 		return cardbookRepository.makeSearchString(lResult);

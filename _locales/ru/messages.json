@@ -2879,9 +2879,6 @@
 	"addedCardsGroupboxLabel": {
 		"message": "Выбранные элементы"
 	},
-	"mailPopularityGroupboxLabel": {
-		"message": "Почта"
-	},
 	"addEntryTooltip": {
 		"message": "Добавить запись"
 	},
@@ -4095,11 +4092,11 @@
 	"listTabAccesskey": {
 		"message": "С"
 	},
-	"mailPopularityTab.conf.label": {
-		"message": "Рейтинг email"
+	"listTab.conf.label": {
+		"message": "Списки"
 	},
-	"mailPopularityTab.conf.accesskey": {
-		"message": "Р"
+	"listTab.conf.accesskey": {
+		"message": "C"
 	},
 	"technicalTab.conf.label": {
 		"message": "Тех.данные"
@@ -4121,6 +4118,12 @@
 	},
 	"advancedTab1Label": {
 		"message": "Дополнительно"
+	},
+	"popularityLabel": {
+		"message": "Популярность:"
+	},
+	"memberOfLabel": {
+		"message": "Присутствует на:"
 	},
 	"localizeEditingGroupboxLabel": {
 		"message": "Использовать для показа местополжения"
@@ -5090,9 +5093,6 @@
 	},
 	"generalTabLabel": {
 		"message": "Основные"
-	},
-	"mailPopularityTabLabel": {
-		"message": "Рейтинг email"
 	},
 	"technicalTabLabel": {
 		"message": "Технические данные"

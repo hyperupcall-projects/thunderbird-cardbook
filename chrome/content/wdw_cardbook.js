@@ -44,7 +44,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		showCorrectTabs: function () {
-			for (let i of [ "mailPopularityTab", "technicalTab", "vcardTab", "keyTab" ]) {
+			for (let i of [ "listTab", "technicalTab", "vcardTab", "keyTab" ]) {
 				let node = document.getElementById(i);
 				if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook." + i + "View")) {
 					node.removeAttribute("hidden");
@@ -267,7 +267,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		
 		displayCard: function (aCard) {
 			wdw_cardbook.clearCard();
-			cardbookWindowUtils.displayCard(aCard, true, true);
+			cardbookWindowUtils.displayCard(aCard, true);
 			document.getElementById('vcardTextBox').value = cardbookRepository.cardbookUtils.cardToVcardData(aCard, false);
 			document.getElementById('vcardTextBox').setAttribute('readonly', 'true');
 			cardbookElementTools.addCategoriesRow(cardbookRepository.cardbookUtils.sortArrayByString(aCard.categories,1));
@@ -476,44 +476,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		editCard: function () {
-			var listOfSelectedCard = cardbookWindowUtils.getCardsFromCards();
+			let listOfSelectedCard = cardbookWindowUtils.getCardsFromCards();
 			if (listOfSelectedCard.length == 1) {
-				var myCard = cardbookWindowUtils.getCardsFromCards()[0];
-				var myOutCard = new cardbookCardParser();
-				cardbookRepository.cardbookUtils.cloneCard(myCard, myOutCard);
-				if (myOutCard.isAList) {
-					var myType = "List";
-				} else {
-					var myType = "Contact";
-				}
-				if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
-					cardbookWindowUtils.openEditionWindow(myOutCard, "View" + myType);
-				} else {
-					cardbookWindowUtils.openEditionWindow(myOutCard, "Edit" + myType);
-				}
+				cardbookWindowUtils.editCardFromCard(listOfSelectedCard[0]);
 			}
-		},
-
-		editCardFromCard: function (aCard) {
-			if (aCard) {
-				var myOutCard = new cardbookCardParser();
-				cardbookRepository.cardbookUtils.cloneCard(aCard, myOutCard);
-				if (myOutCard.isAList) {
-					var myType = "List";
-				} else {
-					var myType = "Contact";
-				}
-				if (cardbookRepository.cardbookPreferences.getReadOnly(aCard.dirPrefId)) {
-					cardbookWindowUtils.openEditionWindow(myOutCard, "View" + myType);
-				} else {
-					cardbookWindowUtils.openEditionWindow(myOutCard, "Edit" + myType);
-				}
-			}
-		},
-
-		editCardFromList: function () {
-			var myCardToDisplay = cardbookRepository.cardbookCards[wdw_cardbook.currentIndex];
-			wdw_cardbook.editCardFromCard(myCardToDisplay)
 		},
 
 		mergeCards: function () {
@@ -1136,8 +1102,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					wdw_cardbook.openIMPPFromTree();
 				} else if (wdw_cardbook.currentType == "tel") {
 					wdw_cardbook.openTelFromTree();
-				} else if (wdw_cardbook.currentType == "fn") {
-					wdw_cardbook.editCardFromList();
 				}
 			}
 			aEvent.stopPropagation();

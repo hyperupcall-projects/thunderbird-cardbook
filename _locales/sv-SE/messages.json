@@ -2879,9 +2879,6 @@
 	"addedCardsGroupboxLabel": {
 		"message": "Markerade objekt"
 	},
-	"mailPopularityGroupboxLabel": {
-		"message": "Mejlanvändning"
-	},
 	"addEntryTooltip": {
 		"message": "Ny fält"
 	},
@@ -3901,7 +3898,7 @@
 		"message": "Anpassade fält"
 	},
 	"listsTabLabel": {
-		"message": "Grupper"
+		"message": "Listor"
 	},
 	"syncTabLabel": {
 		"message": "Synk."
@@ -4095,11 +4092,11 @@
 	"listTabAccesskey": {
 		"message": "L"
 	},
-	"mailPopularityTab.conf.label": {
-		"message": "Mejl räknare"
+	"listTab.conf.label": {
+		"message": "Listor"
 	},
-	"mailPopularityTab.conf.accesskey": {
-		"message": "M"
+	"listTab.conf.accesskey": {
+		"message": "L"
 	},
 	"technicalTab.conf.label": {
 		"message": "Teknisk"
@@ -4121,6 +4118,12 @@
 	},
 	"advancedTab1Label": {
 		"message": "Avancerad"
+	},
+	"popularityLabel": {
+		"message": "Popularitet:"
+	},
+	"memberOfLabel": {
+		"message": "Medlem av:"
 	},
 	"localizeEditingGroupboxLabel": {
 		"message": "Hitta med"
@@ -5090,9 +5093,6 @@
 	},
 	"generalTabLabel": {
 		"message": "Allmänt"
-	},
-	"mailPopularityTabLabel": {
-		"message": "Mejl räknare"
 	},
 	"technicalTabLabel": {
 		"message": "Teknisk"

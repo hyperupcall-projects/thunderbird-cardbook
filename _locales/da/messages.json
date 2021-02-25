@@ -2879,9 +2879,6 @@
 	"addedCardsGroupboxLabel": {
 		"message": "Valgte elementer"
 	},
-	"mailPopularityGroupboxLabel": {
-		"message": "Mailpopularitet"
-	},
 	"addEntryTooltip": {
 		"message": "Tilføj indgang"
 	},
@@ -4095,11 +4092,11 @@
 	"listTabAccesskey": {
 		"message": "s"
 	},
-	"mailPopularityTab.conf.label": {
-		"message": "Mailpopularitet"
+	"listTab.conf.label": {
+		"message": "Lister"
 	},
-	"mailPopularityTab.conf.accesskey": {
-		"message": "M"
+	"listTab.conf.accesskey": {
+		"message": "L"
 	},
 	"technicalTab.conf.label": {
 		"message": "Teknisk"
@@ -4121,6 +4118,12 @@
 	},
 	"advancedTab1Label": {
 		"message": "Avanceret"
+	},
+	"popularityLabel": {
+		"message": "Popularitet:"
+	},
+	"memberOfLabel": {
+		"message": "Medlem af:"
 	},
 	"localizeEditingGroupboxLabel": {
 		"message": "Lokaliser med"
@@ -5090,9 +5093,6 @@
 	},
 	"generalTabLabel": {
 		"message": "Generelt"
-	},
-	"mailPopularityTabLabel": {
-		"message": "Mailpopularitet"
 	},
 	"technicalTabLabel": {
 		"message": "Teknisk"

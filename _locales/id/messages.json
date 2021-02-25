@@ -2879,9 +2879,6 @@
 	"addedCardsGroupboxLabel": {
 		"message": "Item yang dipilih"
 	},
-	"mailPopularityGroupboxLabel": {
-		"message": "Popularitas Akun"
-	},
 	"addEntryTooltip": {
 		"message": "Tambahkan entri"
 	},
@@ -4095,11 +4092,11 @@
 	"listTabAccesskey": {
 		"message": "D"
 	},
-	"mailPopularityTab.conf.label": {
-		"message": "Popularitas Akun"
+	"listTab.conf.label": {
+		"message": "Daftar"
 	},
-	"mailPopularityTab.conf.accesskey": {
-		"message": "P"
+	"listTab.conf.accesskey": {
+		"message": "D"
 	},
 	"technicalTab.conf.label": {
 		"message": "Teknis"
@@ -4121,6 +4118,12 @@
 	},
 	"advancedTab1Label": {
 		"message": "Canggih"
+	},
+	"popularityLabel": {
+		"message": "Kepopuleran:"
+	},
+	"memberOfLabel": {
+		"message": "Anggota dari:"
 	},
 	"localizeEditingGroupboxLabel": {
 		"message": "Cari dengan"
@@ -5090,9 +5093,6 @@
 	},
 	"generalTabLabel": {
 		"message": "Utama"
-	},
-	"mailPopularityTabLabel": {
-		"message": "Popularitas Akun"
 	},
 	"technicalTabLabel": {
 		"message": "Teknis"

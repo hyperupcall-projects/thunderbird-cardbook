@@ -2879,9 +2879,6 @@
 	"addedCardsGroupboxLabel": {
 		"message": "Itens selecionados"
 	},
-	"mailPopularityGroupboxLabel": {
-		"message": "Popularidade do email"
-	},
 	"addEntryTooltip": {
 		"message": "Adicionar entrada"
 	},
@@ -4095,11 +4092,11 @@
 	"listTabAccesskey": {
 		"message": "L"
 	},
-	"mailPopularityTab.conf.label": {
-		"message": "Popularidade do email"
+	"listTab.conf.label": {
+		"message": "Listas"
 	},
-	"mailPopularityTab.conf.accesskey": {
-		"message": "M"
+	"listTab.conf.accesskey": {
+		"message": "L"
 	},
 	"technicalTab.conf.label": {
 		"message": "Técnico"
@@ -4121,6 +4118,12 @@
 	},
 	"advancedTab1Label": {
 		"message": "Avançado"
+	},
+	"popularityLabel": {
+		"message": "Popularidade:"
+	},
+	"memberOfLabel": {
+		"message": "Membro de:"
 	},
 	"localizeEditingGroupboxLabel": {
 		"message": "Localizar"
@@ -5090,9 +5093,6 @@
 	},
 	"generalTabLabel": {
 		"message": "Geral"
-	},
-	"mailPopularityTabLabel": {
-		"message": "Popularidade do email"
 	},
 	"technicalTabLabel": {
 		"message": "Técnico"

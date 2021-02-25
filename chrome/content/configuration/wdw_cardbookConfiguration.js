@@ -11,7 +11,7 @@ Preferences.addAll([
 	{ id: "extensions.cardbook.useColor", type: "string" },
 	{ id: "extensions.cardbook.debugMode", type: "bool" },
 	{ id: "extensions.cardbook.statusInformationLineNumber", type: "string" },
-	{ id: "extensions.cardbook.mailPopularityTabView", type: "bool" },
+	{ id: "extensions.cardbook.listTabView", type: "bool" },
 	{ id: "extensions.cardbook.technicalTabView", type: "bool" },
 	{ id: "extensions.cardbook.vcardTabView", type: "bool" },
 	{ id: "extensions.cardbook.keyTabView", type: "bool" },

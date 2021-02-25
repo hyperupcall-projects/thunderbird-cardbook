@@ -732,10 +732,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		createBoxesForNames: function (aType, aURL, aName, aVersionList, aUsername, aActionType, aSourceDirPrefId, aSourceCollected) {
 			var aListRows = document.getElementById('namesRows');
 			var aId = aListRows.childNodes.length - 1;
-			var aRow = document.createXULElement('row');
-			aListRows.appendChild(aRow);
-			aRow.setAttribute('id', 'namesRow' + aId);
-			aRow.setAttribute('flex', '1');
+			var aRow = cardbookElementTools.addGridRow(aListRows, 'namesRow' + aId, {flex: '1'});
 
 			var aCheckbox = document.createXULElement('checkbox');
 			aRow.appendChild(aCheckbox);
@@ -887,10 +884,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		createBoxesForFinds: function (aType, aUsername, aPassword, aVCardVersion, aUrl, aABName) {
 			var aListRows = document.getElementById('findRows');
 			var aId = aListRows.childNodes.length - 1;
-			var aRow = document.createXULElement('row');
-			aListRows.appendChild(aRow);
-			aRow.setAttribute('id', 'findRows' + aId);
-			aRow.setAttribute('flex', '1');
+			var aRow = cardbookElementTools.addGridRow(aListRows, 'findRows' + aId, {flex: '1'});
 			
 			var aButton = document.createXULElement('button');
 			aRow.appendChild(aButton);

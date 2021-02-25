@@ -2879,9 +2879,6 @@
 	"addedCardsGroupboxLabel": {
 		"message": "Вибрані елементи"
 	},
-	"mailPopularityGroupboxLabel": {
-		"message": "Популярність пошти"
-	},
 	"addEntryTooltip": {
 		"message": "Додати запис"
 	},
@@ -4095,11 +4092,11 @@
 	"listTabAccesskey": {
 		"message": "С"
 	},
-	"mailPopularityTab.conf.label": {
-		"message": "Популярність пошти"
+	"listTab.conf.label": {
+		"message": "Списки"
 	},
-	"mailPopularityTab.conf.accesskey": {
-		"message": "П"
+	"listTab.conf.accesskey": {
+		"message": "C"
 	},
 	"technicalTab.conf.label": {
 		"message": "Технічний"
@@ -4121,6 +4118,12 @@
 	},
 	"advancedTab1Label": {
 		"message": "Додатково"
+	},
+	"popularityLabel": {
+		"message": "Популярність:"
+	},
+	"memberOfLabel": {
+		"message": "Член:"
 	},
 	"localizeEditingGroupboxLabel": {
 		"message": "Показати на карті з"
@@ -5090,9 +5093,6 @@
 	},
 	"generalTabLabel": {
 		"message": "Загальні"
-	},
-	"mailPopularityTabLabel": {
-		"message": "Популярність пошти"
 	},
 	"technicalTabLabel": {
 		"message": "Технічний"

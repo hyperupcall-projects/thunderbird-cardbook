@@ -2879,9 +2879,6 @@
 	"addedCardsGroupboxLabel": {
 		"message": "Kijelölt elemek"
 	},
-	"mailPopularityGroupboxLabel": {
-		"message": "Üzenet népszerűség"
-	},
 	"addEntryTooltip": {
 		"message": "Bejegyzés létrehozása"
 	},
@@ -4095,11 +4092,11 @@
 	"listTabAccesskey": {
 		"message": "L"
 	},
-	"mailPopularityTab.conf.label": {
-		"message": "Üzenet népszerűség"
+	"listTab.conf.label": {
+		"message": "Listák"
 	},
-	"mailPopularityTab.conf.accesskey": {
-		"message": "Ü"
+	"listTab.conf.accesskey": {
+		"message": "L"
 	},
 	"technicalTab.conf.label": {
 		"message": "Műszaki"
@@ -4121,6 +4118,12 @@
 	},
 	"advancedTab1Label": {
 		"message": "Speciális"
+	},
+	"popularityLabel": {
+		"message": "Népszerűség:"
+	},
+	"memberOfLabel": {
+		"message": "Tagja valaminek:"
 	},
 	"localizeEditingGroupboxLabel": {
 		"message": "Térkép"
@@ -5090,9 +5093,6 @@
 	},
 	"generalTabLabel": {
 		"message": "Általános"
-	},
-	"mailPopularityTabLabel": {
-		"message": "Üzenet népszerűség"
 	},
 	"technicalTabLabel": {
 		"message": "Műszaki"

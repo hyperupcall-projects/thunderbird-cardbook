@@ -2879,9 +2879,6 @@
 	"addedCardsGroupboxLabel": {
 		"message": "Pasirinkti elementai"
 	},
-	"mailPopularityGroupboxLabel": {
-		"message": "Pašto populiarumas"
-	},
 	"addEntryTooltip": {
 		"message": "Įdėti lauką"
 	},
@@ -4095,11 +4092,11 @@
 	"listTabAccesskey": {
 		"message": "S"
 	},
-	"mailPopularityTab.conf.label": {
-		"message": "Pašto populiarumas"
+	"listTab.conf.label": {
+		"message": "Sąrašai"
 	},
-	"mailPopularityTab.conf.accesskey": {
-		"message": "P"
+	"listTab.conf.accesskey": {
+		"message": "S"
 	},
 	"technicalTab.conf.label": {
 		"message": "Techninis"
@@ -4121,6 +4118,12 @@
 	},
 	"advancedTab1Label": {
 		"message": "Išplėstinė"
+	},
+	"popularityLabel": {
+		"message": "Populiarumas:"
+	},
+	"memberOfLabel": {
+		"message": "Narys:"
 	},
 	"localizeEditingGroupboxLabel": {
 		"message": "Rasti naudojant"
@@ -5090,9 +5093,6 @@
 	},
 	"generalTabLabel": {
 		"message": "Bendrasis"
-	},
-	"mailPopularityTabLabel": {
-		"message": "Pašto populiarumas"
 	},
 	"technicalTabLabel": {
 		"message": "Techninis"
