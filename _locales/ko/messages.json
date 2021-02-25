@@ -2254,7 +2254,7 @@
         }
 	},
 	"numberContactsModified": {
-		"message": "접촉 수 : $P1$ (로컬에서 수정 됨: $P2$)",
+		"message": "연락처 수 : $P1$ (로컬에서 수정 됨: $P2$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3607,7 +3607,7 @@
 		"message": "표시"
 	},
 	"remotePage.validatebutton.label": {
-		"message": "유효성을 검사하다"
+		"message": "유효성 검사"
 	},
 	"locationSearchPage.wizard.description": {
 		"message": "저장된 검색의 정의."

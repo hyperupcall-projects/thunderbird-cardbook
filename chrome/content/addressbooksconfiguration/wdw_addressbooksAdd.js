@@ -667,7 +667,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						} else if (cardbookRepository.cardbookRefreshTokenResponse[aPrefId] !== cardbookRepository.cardbookRefreshTokenRequest[aPrefId]) {
 							cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [aUrl], "PRIORITY_INFO_MEDIUM");
 						} else {
-							if (aType == "GOOGLE" && cardbookRepository.cardbookRefreshTokenResponse[aPrefId] !== 2 && "test1" == "test") {
+							if (aType == "GOOGLE" && cardbookRepository.cardbookRefreshTokenResponse[aPrefId] !== 2) {
 								cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 								var connection = {connUser: aUsername, connPrefId: aPrefId, connDescription: wdw_addressbooksAdd.gValidateDescription};
 								cardbookRepository.cardbookSynchronizationGoogle.requestNewRefreshTokenForGoogleClassic(connection, null, null, null);

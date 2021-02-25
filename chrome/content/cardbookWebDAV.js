@@ -474,18 +474,16 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 	
 		load: function(operation, parameters) {
 			if (operation == "GET") {
-				var headers = {};
+				let headers = {};
 				if (parameters.accept !== null) {
 					headers.accept = parameters.accept;
 				}
 				this.sendHTTPRequest(operation, null, headers);
 			} else if (operation == "GETIMAGE" || operation == "GETKEY") {
-				if (parameters.accept !== null) {
-					headers.accept = parameters.accept;
-				}
+				let headers = {};
 				this.sendHTTPRequest("GET", null, headers, null, null, true);
 			} else if (operation == "GETLABELS" || operation == "GETCONTACT") {
-				var headers = {"Content-Type": "application/atom+xml; charset=UTF-8; type=feed"};
+				let headers = {"Content-Type": "application/atom+xml; charset=UTF-8; type=feed"};
 				if (parameters.accept !== null) {
 					headers.accept = parameters.accept;
 				}
@@ -526,8 +524,8 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			this.load("GET", {accept: accept});
 		},
 	
-		getimage: function(accept) {
-			this.load("GETIMAGE", {accept: accept});
+		getimage: function() {
+			this.load("GETIMAGE");
 		},
 	
 		getlabels: function(accept) {
@@ -538,8 +536,8 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			this.load("GETCONTACT", {accept: accept});
 		},
 	
-		getkey: function(accept) {
-			this.load("GETKEY", {accept: accept});
+		getkey: function() {
+			this.load("GETKEY");
 		},
 	
 		put: function(data, contentType) {

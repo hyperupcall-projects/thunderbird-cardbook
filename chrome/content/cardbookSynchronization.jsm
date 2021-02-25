@@ -666,7 +666,7 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerSyncAgain[aConnection.connPrefId] = true;
 						cardbookRepository.cardbookUtils.formatStringForOutput("serverCardUpdatedOnServerWithoutEtag", [aConnection.connDescription, aModifiedCard.fn]);
 					}
-					if (aPrefIdType == "GOOGLE" && "test1" == "test") {
+					if (aPrefIdType == "GOOGLE") {
 						let connection = {connUser: aConnection.connUser, connPrefId: aConnection.connPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: aConnection.connDescription};
 						let params = {aNewCard: aModifiedCard, aActionType: "PUT"};
 						cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
@@ -844,7 +844,7 @@ var cardbookSynchronization = {
 												}
 												continue;
 											}
-											if (aPrefIdType == "GOOGLE" && "test1" == "test") {
+											if (aPrefIdType == "GOOGLE") {
 												let whyGet = "NEWONSERVER";
 												if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+myCard.uid]) {
 													whyGet = "UPDATEDONSERVER";
@@ -1840,13 +1840,8 @@ var cardbookSynchronization = {
 						cardbookSynchronization.initMultipleOperations(aPrefId);
 						cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
 						var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
-						cardbookRepository.cardbookSynchronizationGoogle.getNewAccessTokenForGoogleCarddav(connection, "GOOGLE", params);
-						// test cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
-						// test cardbookSynchronization.initMultipleOperations(aPrefId);
-						// test cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
-						// test var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
-						// test cardbookRepository.cardbookServerSyncParams[aPrefId] = [ connection, myPrefIdType ];
-						// test cardbookRepository.cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, params, cardbookSynchronizationGoogle.googleSyncLabels);
+						cardbookRepository.cardbookServerSyncParams[aPrefId] = [ connection, myPrefIdType ];
+						cardbookRepository.cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, params, cardbookSynchronizationGoogle.googleSyncLabels);
 					} else if (myPrefIdType == "YAHOO") {
 						cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
 						cardbookSynchronization.initMultipleOperations(aPrefId);

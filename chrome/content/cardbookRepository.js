@@ -6,7 +6,7 @@ var { ExtensionParent } = ChromeUtils.import("resource://gre/modules/ExtensionPa
 var EXPORTED_SYMBOLS = ["cardbookRepository"];
 var cardbookRepository = {
 	cardbookCatDatabase : {},
-	cardbookCatDatabaseVersion : "2",
+	cardbookCatDatabaseVersion : "3",
 	cardbookCatDatabaseName : "CardBookCat",
 	cardbookDatabase : {},
 	cardbookDatabaseVersion : "7",
@@ -906,7 +906,7 @@ var cardbookRepository = {
 	addCardToRepository: function (aCard, aMode, aFileName) {
 		try {
 			// needed only once when using > 55.2
-			if (cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId) == "GOOGLE" && !aCard.created && !aCard.updated && "test1" == "test") {
+			if (cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId) == "GOOGLE" && !aCard.created && !aCard.updated) {
 				for (let category of aCard.categories) {
 					if (!cardbookRepository.cardbookCategories[aCard.dirPrefId+"::"+category]) {
 						cardbookRepository.cardbookUtils.addTagUpdated(aCard);

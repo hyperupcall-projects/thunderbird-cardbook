@@ -73,7 +73,7 @@
 		"message": "Permissões de leitura (somente) na agenda"
 	},
 	"createCategoryFromAccountsOrCats": {
-		"message": "??Create Category??"
+		"message": "Criar Categoria"
 	},
 	"editCategoryFromAccountsOrCats": {
 		"message": "Editar categoria"
@@ -250,7 +250,7 @@
         }
 	},
 	"synchroCardsUpToDate": {
-		"message": "$P1$ : Contatos atualizados até a data: $P2$",
+		"message": "$P1$ : Contatos atualizados até a data : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -294,7 +294,7 @@
         }
 	},
 	"synchroCardsDeletedOnDisk": {
-		"message": "$P1$ : Contatos apagados no disco : $P2$",
+		"message": "$P1$ : Contatos removidos localmente : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -305,7 +305,7 @@
         }
 	},
 	"synchroCardsDeletedOnDiskUpdatedOnServer": {
-		"message": "$P1$ : Contatos apagados no disco e atualizados no servidor : $P2$",
+		"message": "$P1$ : Contatos removidos localmente e atualizados no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -316,7 +316,7 @@
         }
 	},
 	"synchroCardsNewOnDisk": {
-		"message": "$P1$ : Novos contactos no disco : $P2$",
+		"message": "$P1$ : Novos contatos localmente : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -327,7 +327,7 @@
         }
 	},
 	"synchroCardsUpdatedOnDisk": {
-		"message": "$P1$ : Contatos atualizados no disco : $P2$",
+		"message": "$P1$ : Contatos atualizados localmente : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -338,7 +338,7 @@
         }
 	},
 	"synchroCardsUpdatedOnBoth": {
-		"message": "$P1$ : Contatos atualizados no disco e servidor : $P2$",
+		"message": "$P1$ : Contatos atualizados localmente e no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -349,7 +349,7 @@
         }
 	},
 	"synchroCardsUpdatedOnDiskDeletedOnServer": {
-		"message": "$P1$ : Contatos atualizados no disco e apagados no servidor : $P2$",
+		"message": "$P1$ : Contatos atualizados localmente e apagados no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -360,7 +360,7 @@
         }
 	},
 	"synchroCategoriesUpToDate": {
-		"message": "??$P1$ : Categories up to date : $P2$??",
+		"message": "$P1$ : Categorias atualizadas : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -371,7 +371,7 @@
         }
 	},
 	"synchroCategoriesNewOnServer": {
-		"message": "??$P1$ : Categories new on server : $P2$??",
+		"message": "$P1$ : Novas categorias no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -382,7 +382,7 @@
         }
 	},
 	"synchroCategoriesUpdatedOnServer": {
-		"message": "??$P1$ : Categories updated on server : $P2$??",
+		"message": "$P1$ : Categorias atualizadas no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -393,7 +393,7 @@
         }
 	},
 	"synchroCategoriesDeletedOnServer": {
-		"message": "??$P1$ : Categories deleted from server : $P2$??",
+		"message": "$P1$ : Categorias removidas no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -404,7 +404,7 @@
         }
 	},
 	"synchroCategoriesDeletedOnDisk": {
-		"message": "??$P1$ : Categories deleted locally : $P2$??",
+		"message": "$P1$ : Categorias removidas localmente : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -415,7 +415,7 @@
         }
 	},
 	"synchroCategoriesDeletedOnDiskUpdatedOnServer": {
-		"message": "??$P1$ : Categories deleted locally and updated on server : $P2$??",
+		"message": "$P1$ : Categorias removidas localmente e atualizadas no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -426,7 +426,7 @@
         }
 	},
 	"synchroCategoriesNewOnDisk": {
-		"message": "??$P1$ : Categories new locally : $P2$??",
+		"message": "$P1$ : Novas categorias locais : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -437,7 +437,7 @@
         }
 	},
 	"synchroCategoriesUpdatedOnDisk": {
-		"message": "??$P1$ : Categories updated locally : $P2$??",
+		"message": "$P1$ : Categorias atualizadas localmente : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -448,7 +448,7 @@
         }
 	},
 	"synchroCategoriesUpdatedOnBoth": {
-		"message": "??$P1$ : Categories updated locally and on server : $P2$??",
+		"message": "$P1$ : Categorias atualizadas localmente e no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -459,7 +459,7 @@
         }
 	},
 	"synchroCategoriesUpdatedOnDiskDeletedOnServer": {
-		"message": "??$P1$ : Categories updated locally and deleted from server : $P2$??",
+		"message": "$P1$ : Categorias atualizadas localmente e apagadas no servidor : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -686,7 +686,7 @@
 		"message": "Todas as importações concluidas"
 	},
 	"cardDeletedOnDisk": {
-		"message": "$P1$ : Contato $P2$ apagado do disco",
+		"message": "$P1$ : Contato $P2$ apagado localmente",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -697,7 +697,7 @@
         }
 	},
 	"cardUpdatedOnDisk": {
-		"message": "$P1$ : Contato $P2$ atualizado no disco",
+		"message": "$P1$ : Contato $P2$ atualizado localmente",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -719,7 +719,7 @@
         }
 	},
 	"cardDeletedOnDiskUpdatedOnServer": {
-		"message": "$P1$ : Contato $P2$ apagado do disco e atualizado no servidor",
+		"message": "$P1$ : Contato $P2$ apagado localmente e atualizado no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -730,7 +730,7 @@
         }
 	},
 	"cardUpdatedOnBoth": {
-		"message": "$P1$ : Contato $P2$ atualizado no disco e no servidor",
+		"message": "$P1$ : Contato $P2$ atualizado localmente e no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -777,7 +777,7 @@
         }
 	},
 	"cardNewOnDisk": {
-		"message": "$P1$ : Contato $P2$ novo no disco",
+		"message": "$P1$ : Contato $P2$ novo localmente",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -788,7 +788,7 @@
         }
 	},
 	"cardUpdatedOnDiskDeletedOnServer": {
-		"message": "$P1$ : Contato $P2$ atualizado no disco e apagado no servidor",
+		"message": "$P1$ : Contato $P2$ atualizado localmente e apagado no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -821,7 +821,7 @@
         }
 	},
 	"cardAskUserTitle": {
-		"message": "Conflitos nas modificações do contato"
+		"message": "Conflito na Alteração de Contato"
 	},
 	"askUserPersistMessage": {
 		"message": "Aplicar esta opção a outros contatos já existentes"
@@ -830,7 +830,7 @@
 		"message": "Manter o contato"
 	},
 	"cardupdateAskUserLabel": {
-		"message": "Re-escrever o contato"
+		"message": "Substituir o contato"
 	},
 	"cardduplicateAskUserLabel": {
 		"message": "Duplicar o contato"
@@ -1107,7 +1107,7 @@
         }
 	},
 	"serverSendingGetCardLabels": {
-		"message": "??$P1$ : Contact $P2$ : sending contact labels obtention request …??",
+		"message": "$P1$ : Contato $P2$ : enviando solicitação para descritores dos contatos …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1118,7 +1118,7 @@
         }
 	},
 	"serverGetCardLabelsOK": {
-		"message": "??$P1$ : Contact $P2$ : labels obtained??",
+		"message": "$P1$ : Contato $P2$ : descritores recuperados",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1129,7 +1129,7 @@
         }
 	},
 	"serverGetCardLabelsFailed": {
-		"message": "??$P1$ : Contact $P2$ : labels failed to be obtained on server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : Contato $P2$ falha ao obter descritores no servidor (url : $P3$, status : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1146,7 +1146,7 @@
         }
 	},
 	"serverSendingPutCardLabels": {
-		"message": "??$P1$ : Contact $P2$ : sending contact labels update request …??",
+		"message": "$P1$ : Contato $P2$ : enviando solicitação para atualizar descritores dos contatos …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1157,7 +1157,7 @@
         }
 	},
 	"serverPutCardLabelsOK": {
-		"message": "??$P1$ : Contact $P2$ : labels updated??",
+		"message": "$P1$ : Contato $P2$ : descritores atualizados",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1168,7 +1168,7 @@
         }
 	},
 	"serverPutCardLabelsFailed": {
-		"message": "??$P1$ : Contact $P2$ : labels failed to be updated on server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : Contato $P2$ falha ao atualizar descritores no servidor (url : $P3$, status : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1185,7 +1185,7 @@
         }
 	},
 	"categoryDeletedOnDisk": {
-		"message": "??$P1$ : Category $P2$ deleted locally??",
+		"message": "$P1$ : Categoria $P2$ apagada localmente",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1196,7 +1196,7 @@
         }
 	},
 	"categoryUpdatedOnDisk": {
-		"message": "??$P1$ : Category $P2$ updated locally??",
+		"message": "$P1$ : Categoria $P2$ atualizada localmente",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1207,7 +1207,7 @@
         }
 	},
 	"categoryAlreadyGetFromCache": {
-		"message": "??$P1$ : Category $P2$ already retrieved from cache??",
+		"message": "$P1$ : Categoria $P2$ já recuperada do cache",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1218,7 +1218,7 @@
         }
 	},
 	"categoryDeletedOnDiskUpdatedOnServer": {
-		"message": "??$P1$ : Category $P2$ deleted locally and updated on server??",
+		"message": "$P1$ : Categoria $P2$ apagada localmente e atualizada no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1229,7 +1229,7 @@
         }
 	},
 	"categoryUpdatedOnBoth": {
-		"message": "??$P1$ : Category $P2$ updated locally and on server??",
+		"message": "$P1$ : Categoria $P2$ atualizado localmente e no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1240,7 +1240,7 @@
         }
 	},
 	"categoryUpdatedOnServer": {
-		"message": "??$P1$ : Category $P2$ updated on server (etag found : $P3$, etag in cache : $P4$)??",
+		"message": "$P1$ : Categoria $P2$ atualizado no servidor (etag encontrada : $P3$, etag na cache : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1257,7 +1257,7 @@
         }
 	},
 	"categoryNewOnServer": {
-		"message": "??$P1$ : Found a new category on server??",
+		"message": "$P1$ : Encontrada nova categoria no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1265,7 +1265,7 @@
         }
 	},
 	"categoryLoadedFromCacheDB": {
-		"message": "??$P1$ : Category $P2$ loaded from cache (IndexedDB)??",
+		"message": "$P1$ : Categoria $P2$ carregada do cache (IndexedDB)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1276,7 +1276,7 @@
         }
 	},
 	"categoryNewOnDisk": {
-		"message": "??$P1$ : Category $P2$ new locally??",
+		"message": "$P1$ : Categoria $P2$ nova localmente",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1287,7 +1287,7 @@
         }
 	},
 	"categoryUpdatedOnDiskDeletedOnServer": {
-		"message": "??$P1$ : Category $P2$ updated locally and deleted from server??",
+		"message": "$P1$ : Categoria $P2$ atualizada localmente e apagada no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1298,7 +1298,7 @@
         }
 	},
 	"categoryDeletedOnServer": {
-		"message": "??$P1$ : Category $P2$ deleted from server??",
+		"message": "$P1$ : Categoria $P2$ apagada no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1309,13 +1309,13 @@
         }
 	},
 	"categoryAskUserTitle": {
-		"message": "??Category Modification Conflict??"
+		"message": "Conflito na Alteração de Categoria"
 	},
 	"categorykeepAskUserLabel": {
-		"message": "??Keep the category??"
+		"message": "Manter a categoria"
 	},
 	"categorydeleteAskUserLabel": {
-		"message": "??Delete the category??"
+		"message": "Remover a categoria"
 	},
 	"categorylocalAskUserLabel": {
 		"message": "Preferir alterações locais"
@@ -1324,7 +1324,7 @@
 		"message": "Preferir alterações remotas"
 	},
 	"serverCategoryDeletedFromServer": {
-		"message": "??$P1$ : Category $P2$ deleted from server??",
+		"message": "$P1$ : Categoria $P2$ apagada no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1335,7 +1335,7 @@
         }
 	},
 	"serverCategoryNotExistServer": {
-		"message": "??$P1$ : Category $P2$ does not exist on server??",
+		"message": "$P1$ : Categoria $P2$ não existe no servidor",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1346,7 +1346,7 @@
         }
 	},
 	"serverCategoryDeleteFailed": {
-		"message": "??$P1$ : Category $P2$ failed to be deleted from server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : Categoria $P2$ não foi apagada no servidor (url : $P3$, status : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1363,7 +1363,7 @@
         }
 	},
 	"serverCategorySendingDeletion": {
-		"message": "??$P1$ : Category $P2$ : sending deletion requests …??",
+		"message": "$P1$ : Categoria $P2$ : enviando pedido para remoção …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1374,7 +1374,7 @@
         }
 	},
 	"serverCategoryUpdatedOnServerWithEtag": {
-		"message": "??$P1$ : Category $P2$ updated on server (etag : $P3$)??",
+		"message": "$P1$ : Categoria $P2$ atualizada no servidor (etag : $P3$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1388,7 +1388,7 @@
         }
 	},
 	"serverCategoryUpdatedOnServerWithoutEtag": {
-		"message": "??$P1$ : Category $P2$ updated on server (no etag in response)??",
+		"message": "$P1$ : Categoria $P2$ atualizada no servidor (sem etag na resposta)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1399,7 +1399,7 @@
         }
 	},
 	"serverCategoryUpdateFailed": {
-		"message": "??$P1$ : Category $P2$ failed to be updated on server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : Categoria $P2$ não foi atualizada no servidor (url : $P3$, status : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1416,7 +1416,7 @@
         }
 	},
 	"serverCategorySendingUpdate": {
-		"message": "??$P1$ : Category $P2$ : sending update requests …??",
+		"message": "$P1$ : Categoria $P2$ : enviando pedido para atualização …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1427,7 +1427,7 @@
         }
 	},
 	"serverCategoryCreatedOnServerWithEtag": {
-		"message": "??$P1$ : Category $P2$ created on server (etag : $P3$)??",
+		"message": "$P1$ : Categoria $P2$ criada no servidor (etag : $P3$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1441,7 +1441,7 @@
         }
 	},
 	"serverCategoryCreatedOnServerWithoutEtag": {
-		"message": "??$P1$ : Category $P2$ created on server (no etag in response)??",
+		"message": "$P1$ : Categoria $P2$ criada no servidor (sem etag na resposta)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1452,7 +1452,7 @@
         }
 	},
 	"serverCategoryCreateFailed": {
-		"message": "??$P1$ : Category $P2$ failed to be created on server (url : $P3$, status : $P4$)??",
+		"message": "$P1$ : Categoria $P2$ não foi criada no servidor (url : $P3$, status : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1469,7 +1469,7 @@
         }
 	},
 	"serverCategorySendingCreate": {
-		"message": "??$P1$ : Category $P2$ : sending create requests …??",
+		"message": "$P1$ : Categoria $P2$ : enviando pedido para criação …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1480,7 +1480,7 @@
         }
 	},
 	"synchronizationSearchingCategories": {
-		"message": "??$P1$ : Searching categories …??",
+		"message": "$P1$ : Procurando categorias …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3056,7 +3056,7 @@
 		"message": "Editor da organização"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Criar Categoria"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Editor de categoria"
@@ -5343,7 +5343,7 @@
 	"eventsTree.calendarname.tooltip2": {
 		"message": "Ordenar por nome da agenda"
 	},
-	"createEventLabel": {        
+	"createEventLabel": {
 		"message": "Novo evento"
 	},
 	"createEventAccesskey": {
