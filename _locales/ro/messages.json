@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Aniversare"
 	},
+	"helpTabLabel": {
+		"message": "Ajutor"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Integrare în Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "Tradu"
+	},
+	"websiteLabel": {
+		"message": "Site web:"
+	},
+	"documentationLabel": {
+		"message": "Documentație"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "Suport pentru depanare"
+	},
+	"contributeLabel": {
+		"message": "Contribuie"
 	},
 	"categoriesPicker.label": {
 		"message": "Filtru categorie:"

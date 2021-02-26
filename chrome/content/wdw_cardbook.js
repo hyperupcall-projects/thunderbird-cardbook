@@ -1517,7 +1517,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		sortTrees: function (aEvent) {
+			console.log("test sortTrees");
 			if (aEvent.button != 0) {
+			console.log("test sortTrees");
 				return;
 			}
 			var target = aEvent.originalTarget;
@@ -3258,6 +3260,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 	
 		cardsTreeContextShowing: function (aEvent) {
+			console.log("test cardsTreeContextShowing");
 			if (cardbookWindowUtils.displayColumnsPicker()) {
 				wdw_cardbook.selectCard(aEvent);
 				wdw_cardbook.cardsTreeContextShowingNext();

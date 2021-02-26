@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "الذكرى السنوية"
 	},
+	"helpTabLabel": {
+		"message": "مساعدة"
+	},
 	"integrationGroupboxLabel": {
 		"message": "إندماج مع Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "ترجم"
+	},
+	"websiteLabel": {
+		"message": "موقع الوِب:"
+	},
+	"documentationLabel": {
+		"message": "التوثيق"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "دعم التنقيح"
+	},
+	"contributeLabel": {
+		"message": "ساهِم"
 	},
 	"categoriesPicker.label": {
 		"message": "مُرشِّح التصنيف:"

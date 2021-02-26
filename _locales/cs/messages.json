@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Narozeniny"
 	},
+	"helpTabLabel": {
+		"message": "Nápověda"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Integrace do Thunderbirdu"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "Přeložit"
+	},
+	"websiteLabel": {
+		"message": "Webový server:"
+	},
+	"documentationLabel": {
+		"message": "Dokumentace"
+	},
+	"sourceCodeLabel": {
+		"message": "Zdrojový kód"
+	},
+	"supportLabel": {
+		"message": "Podpora ladění"
+	},
+	"contributeLabel": {
+		"message": "Přispět"
 	},
 	"categoriesPicker.label": {
 		"message": "Filtr kategorií:"

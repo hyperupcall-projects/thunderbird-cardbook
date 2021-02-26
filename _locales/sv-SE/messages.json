@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Födelsedag"
 	},
+	"helpTabLabel": {
+		"message": "Hjälp"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Integration i Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "Översätt"
+	},
+	"websiteLabel": {
+		"message": "Webbplats:"
+	},
+	"documentationLabel": {
+		"message": "Dokumentation"
+	},
+	"sourceCodeLabel": {
+		"message": "Källkod"
+	},
+	"supportLabel": {
+		"message": "Felsökningshjälp"
+	},
+	"contributeLabel": {
+		"message": "Bidra"
 	},
 	"categoriesPicker.label": {
 		"message": "Grupp Filter:"

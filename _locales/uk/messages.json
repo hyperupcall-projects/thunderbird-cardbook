@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Річниця"
 	},
+	"helpTabLabel": {
+		"message": "Допомога"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Інтеграція в Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "к"
+	},
+	"translateLabel": {
+		"message": "Перекласти"
+	},
+	"websiteLabel": {
+		"message": "Сайт:"
+	},
+	"documentationLabel": {
+		"message": "Документація"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "Допомога зі зневадженням"
+	},
+	"contributeLabel": {
+		"message": "Посприяти"
 	},
 	"categoriesPicker.label": {
 		"message": "Категорія фільтра:"

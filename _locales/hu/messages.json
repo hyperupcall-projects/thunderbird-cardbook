@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Évforduló"
 	},
+	"helpTabLabel": {
+		"message": "Súgó"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Thunderbird integráció"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "Fordítás"
+	},
+	"websiteLabel": {
+		"message": "Webhely:"
+	},
+	"documentationLabel": {
+		"message": "Dokumentáció"
+	},
+	"sourceCodeLabel": {
+		"message": "Forráskód"
+	},
+	"supportLabel": {
+		"message": "Hibakeresési támogatás"
+	},
+	"contributeLabel": {
+		"message": "Támogatás"
 	},
 	"categoriesPicker.label": {
 		"message": "Kategória szűrő:"

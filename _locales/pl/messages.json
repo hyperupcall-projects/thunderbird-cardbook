@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Urodziny"
 	},
+	"helpTabLabel": {
+		"message": "Pomoc"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Integracja z Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "K"
+	},
+	"translateLabel": {
+		"message": "Przetłumacz"
+	},
+	"websiteLabel": {
+		"message": "Witryna:"
+	},
+	"documentationLabel": {
+		"message": "Dokumentacja"
+	},
+	"sourceCodeLabel": {
+		"message": "Kod źródłowy"
+	},
+	"supportLabel": {
+		"message": "Pomoc debugowania"
+	},
+	"contributeLabel": {
+		"message": "Wspomóż"
 	},
 	"categoriesPicker.label": {
 		"message": "Filtr kategorii:"

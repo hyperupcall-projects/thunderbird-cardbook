@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "기념일"
 	},
+	"helpTabLabel": {
+		"message": "도움말"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Thunderbird 통합 기능"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "번역 돌리기"
+	},
+	"websiteLabel": {
+		"message": "웹 사이트:"
+	},
+	"documentationLabel": {
+		"message": "문서"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "디버깅 지원"
+	},
+	"contributeLabel": {
+		"message": "기여하기"
 	},
 	"categoriesPicker.label": {
 		"message": "카테고리 필터:"

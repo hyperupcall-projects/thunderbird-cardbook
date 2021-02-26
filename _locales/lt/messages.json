@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Jubiliejus"
 	},
+	"helpTabLabel": {
+		"message": "Žinynas"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Integracija į „Thunderbird“"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "Išversti"
+	},
+	"websiteLabel": {
+		"message": "Svetainė:"
+	},
+	"documentationLabel": {
+		"message": "Dokumentacija"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "Derinimo palaikymas"
+	},
+	"contributeLabel": {
+		"message": "Paremti"
 	},
 	"categoriesPicker.label": {
 		"message": "Kategorijos filtras:"

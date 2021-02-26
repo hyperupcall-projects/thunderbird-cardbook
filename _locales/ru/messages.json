@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Дни рождения"
 	},
+	"helpTabLabel": {
+		"message": "Помощь"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Интеграция в Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "к"
+	},
+	"translateLabel": {
+		"message": "Перевести"
+	},
+	"websiteLabel": {
+		"message": "Веб-сайт:"
+	},
+	"documentationLabel": {
+		"message": "Документация"
+	},
+	"sourceCodeLabel": {
+		"message": "Исходный код"
+	},
+	"supportLabel": {
+		"message": "Помощь по отладке"
+	},
+	"contributeLabel": {
+		"message": "Внести вклад"
 	},
 	"categoriesPicker.label": {
 		"message": "Фильтр категорий:"

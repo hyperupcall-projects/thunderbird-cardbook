@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Επέτειος"
 	},
+	"helpTabLabel": {
+		"message": "Βοήθεια"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Ενσωμάτωση στο Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "θ"
+	},
+	"translateLabel": {
+		"message": "Μετάφραση"
+	},
+	"websiteLabel": {
+		"message": "Ιστοσελίδα:"
+	},
+	"documentationLabel": {
+		"message": "Τεκμηρίωση"
+	},
+	"sourceCodeLabel": {
+		"message": "Πηγαίος κώδικας"
+	},
+	"supportLabel": {
+		"message": "Υποστήριξη αποσφαλμάτωσης"
+	},
+	"contributeLabel": {
+		"message": "Συνεισφορά"
 	},
 	"categoriesPicker.label": {
 		"message": "Φίλτρο κατηγοριών:"

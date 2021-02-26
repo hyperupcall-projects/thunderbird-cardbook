@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Ngày kỷ niệm"
 	},
+	"helpTabLabel": {
+		"message": "Trợ giúp"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Tích hợp trong Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "Dịch"
+	},
+	"websiteLabel": {
+		"message": "Trang web:"
+	},
+	"documentationLabel": {
+		"message": "Tài liệu"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "Hỗ trợ gỡ lỗi"
+	},
+	"contributeLabel": {
+		"message": "Đóng góp"
 	},
 	"categoriesPicker.label": {
 		"message": "Danh mục Thanh lọc:"

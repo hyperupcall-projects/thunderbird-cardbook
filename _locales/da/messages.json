@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Mærkedag"
 	},
+	"helpTabLabel": {
+		"message": "Hjælp"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Integration i Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "e"
+	},
+	"translateLabel": {
+		"message": "Oversæt"
+	},
+	"websiteLabel": {
+		"message": "Websted:"
+	},
+	"documentationLabel": {
+		"message": "Dokumentation"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "Hjælp til debugging"
+	},
+	"contributeLabel": {
+		"message": "Bidrag"
 	},
 	"categoriesPicker.label": {
 		"message": "Kategorifilter:"

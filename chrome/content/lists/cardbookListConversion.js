@@ -34,15 +34,15 @@ if ("undefined" == typeof(cardbookListConversion)) {
 		},
 		
 		_convert: function (aEmails, aIdentity, aOnlyEmail) {
-			var memberCustom = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.memberCustom");
-			var useOnlyEmail = aOnlyEmail || cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
+			let memberCustom = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.memberCustom");
+			let useOnlyEmail = aOnlyEmail || cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
 			let addresses = MailServices.headerParser.parseEncodedHeaderW(aEmails);
 			for (let address of addresses) {
 				let fullAddress = MailServices.headerParser.makeMimeAddress(address.name, address.email);
 				if (address.email.includes("@")) {
 					if (useOnlyEmail) {
 						// we are forced to collect here because after the display name is removed
-						var resultEmailsCollections = [];
+						let resultEmailsCollections = [];
 						resultEmailsCollections = cardbookRepository.cardbookPreferences.getAllEmailsCollections();
 						if (resultEmailsCollections && resultEmailsCollections.length != 0) {
 							ovl_collected.addCollectedContact(aIdentity, resultEmailsCollections, address.name, address.email);
@@ -56,9 +56,9 @@ if ("undefined" == typeof(cardbookListConversion)) {
 				} else if (fullAddress.includes("{{") && fullAddress.includes("}}")) {
 					this.emailResult.push(fullAddress);
 				} else {
-					var found = false;
+					let found = false;
 					for (let j in cardbookRepository.cardbookCards) {
-						var myCard = cardbookRepository.cardbookCards[j];
+						let myCard = cardbookRepository.cardbookCards[j];
 						if (myCard.isAList && myCard.fn == address.name) {
 							found = true;
 							if (!this.recursiveList.includes(address.name)) {

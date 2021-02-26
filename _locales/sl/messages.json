@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Obletnice"
 	},
+	"helpTabLabel": {
+		"message": "Pomoč"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Vgradnja v Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "K"
+	},
+	"translateLabel": {
+		"message": "Prevedi"
+	},
+	"websiteLabel": {
+		"message": "Spletna stran:"
+	},
+	"documentationLabel": {
+		"message": "Dokumentacija"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "Podpora za razhroščevanje"
+	},
+	"contributeLabel": {
+		"message": "Prispevaj"
 	},
 	"categoriesPicker.label": {
 		"message": "Filter kategorij:"

@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Ulang Tahun"
 	},
+	"helpTabLabel": {
+		"message": "Bantuan"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Integrasi di Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "k"
+	},
+	"translateLabel": {
+		"message": "Terjemahkan"
+	},
+	"websiteLabel": {
+		"message": "Situs web:"
+	},
+	"documentationLabel": {
+		"message": "Dokumentasi"
+	},
+	"sourceCodeLabel": {
+		"message": "??Source code??"
+	},
+	"supportLabel": {
+		"message": "Dukungan Debugging"
+	},
+	"contributeLabel": {
+		"message": "Berkontribusi"
 	},
 	"categoriesPicker.label": {
 		"message": "Filter Kategori:"

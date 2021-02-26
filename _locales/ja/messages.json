@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "記念日"
 	},
+	"helpTabLabel": {
+		"message": "ヘルプ"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Thunderbirdへの統合"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "G"
+	},
+	"translateLabel": {
+		"message": "翻訳"
+	},
+	"websiteLabel": {
+		"message": "ウェブサイト:"
+	},
+	"documentationLabel": {
+		"message": "ドキュメント"
+	},
+	"sourceCodeLabel": {
+		"message": "ソースコード"
+	},
+	"supportLabel": {
+		"message": "デバッグに関するサポート情報"
+	},
+	"contributeLabel": {
+		"message": "寄付"
 	},
 	"categoriesPicker.label": {
 		"message": "カテゴリーフィルタ："

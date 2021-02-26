@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "周年纪念日"
 	},
+	"helpTabLabel": {
+		"message": "帮助"
+	},
 	"integrationGroupboxLabel": {
 		"message": "与 Thunderbird 集成"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "g"
+	},
+	"translateLabel": {
+		"message": "翻译"
+	},
+	"websiteLabel": {
+		"message": "网站："
+	},
+	"documentationLabel": {
+		"message": "文档"
+	},
+	"sourceCodeLabel": {
+		"message": "源代码"
+	},
+	"supportLabel": {
+		"message": "调试技术支持"
+	},
+	"contributeLabel": {
+		"message": "捐助"
 	},
 	"categoriesPicker.label": {
 		"message": "类别筛选器"

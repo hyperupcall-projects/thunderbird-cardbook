@@ -3909,6 +3909,9 @@
 	"birthdaylistTabLabel": {
 		"message": "Geboortedata"
 	},
+	"helpTabLabel": {
+		"message": "Help"
+	},
 	"integrationGroupboxLabel": {
 		"message": "Integratie in Thunderbird"
 	},
@@ -4808,6 +4811,24 @@
 	},
 	"calendarEntryCategoriesAccesskey": {
 		"message": "C"
+	},
+	"translateLabel": {
+		"message": "Vertalen"
+	},
+	"websiteLabel": {
+		"message": "Website:"
+	},
+	"documentationLabel": {
+		"message": "Documentatie"
+	},
+	"sourceCodeLabel": {
+		"message": "Broncode"
+	},
+	"supportLabel": {
+		"message": "Ondersteuning bij debugging"
+	},
+	"contributeLabel": {
+		"message": "Bijdragen"
 	},
 	"categoriesPicker.label": {
 		"message": "Categorie filter:"

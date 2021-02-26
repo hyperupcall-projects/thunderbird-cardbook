@@ -83,3 +83,6 @@ radio[pane=cardbook-emailPane] > .radio-check {
 radio[pane=cardbook-birthdaylistPane] > .radio-check {
 	list-style-image: url("chrome://cardbook/content/skin/icons/smiley.svg");
 }
+radio[pane=cardbook-helpPane] > .radio-check {
+	list-style-image: url("chrome://cardbook/content/skin/icons/help.svg");
+}
