@@ -1517,9 +1517,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		sortTrees: function (aEvent) {
-			console.log("test sortTrees");
 			if (aEvent.button != 0) {
-			console.log("test sortTrees");
 				return;
 			}
 			var target = aEvent.originalTarget;
@@ -2404,6 +2402,26 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					if (nameChanged) {
 						var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aNodeId].cards));
 						var allDirPrefIds = cardbookRepository.arrayUnique(Array.from(myCards, item => item.dirPrefId));
+						if (aNodeType == "categories") {
+							function saveCat(aDirPrefId1) {
+								var oldCat = cardbookRepository.cardbookCategories[aDirPrefId1+"::"+aNodeName];
+								var newCat = new cardbookCategoryParser();
+								cardbookRepository.cardbookUtils.cloneCategory(oldCat, newCat);
+								newCat.cbid = aDirPrefId+"::"+myNewNodeName;
+								newCat.name = myNewNodeName;
+								if (newCat.uid == aNodeName) {
+									newCat.uid = myNewNodeName;
+								}
+								cardbookRepository.saveCategory(oldCat, newCat, myActionId);
+							}
+							if (allDirPrefIds.length) {
+								for (let dirPrefId of allDirPrefIds) {
+									saveCat(dirPrefId);
+								}
+							} else {
+								saveCat(aDirPrefId);
+							}
+						}
 						if (uncategorized) {
 							cardbookRepository.renameUncategorized(aNodeName, myNewNodeName);
 							cardbookRepository.cardbookUtils.notifyObservers(myTopic, "force::" + aDirPrefId + "::" + aNodeType + "::" + myNewNodeName);
@@ -2424,26 +2442,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 									cardbookRepository.renameOrgFromCard(myOutCard, aNodeId, myNewNodeName);
 								}
 								cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
-							}
-						}
-						if (aNodeType == "categories") {
-							function saveCat(aDirPrefId1) {
-								var oldCat = cardbookRepository.cardbookCategories[aDirPrefId1+"::"+aNodeName];
-								var newCat = new cardbookCategoryParser();
-								cardbookRepository.cardbookUtils.cloneCategory(oldCat, newCat);
-								newCat.cbid = aDirPrefId+"::"+myNewNodeName;
-								newCat.name = myNewNodeName;
-								if (newCat.uid == aNodeName) {
-									newCat.uid = myNewNodeName;
-								}
-								cardbookRepository.saveCategory(oldCat, newCat, myActionId);
-							}
-							if (allDirPrefIds.length) {
-								for (let dirPrefId of allDirPrefIds) {
-									saveCat(dirPrefId);
-								}
-							} else {
-								saveCat(aDirPrefId);
 							}
 						}
 						if (aNodeName in cardbookRepository.cardbookNodeColors) {
@@ -3260,7 +3258,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 	
 		cardsTreeContextShowing: function (aEvent) {
-			console.log("test cardsTreeContextShowing");
 			if (cardbookWindowUtils.displayColumnsPicker()) {
 				wdw_cardbook.selectCard(aEvent);
 				wdw_cardbook.cardsTreeContextShowingNext();

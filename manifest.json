@@ -1,6 +1,6 @@
 {
 	"name": "__MSG_extName__",
-	"version": "56.4",
+	"version": "56.5",
 	"description": "__MSG_extDesc__",
 	"author": "Philippe VIGNEAU",
 	"default_locale": "en-US",

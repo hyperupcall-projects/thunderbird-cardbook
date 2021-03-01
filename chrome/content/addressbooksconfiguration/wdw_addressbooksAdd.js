@@ -31,6 +31,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		gAutoconfigURL: "https://gitlab.com/CardBook/CardBook/raw/master/autoconfig/",
 		gSearchDefinition: {},
 		gFirstFirstStepDone: false,
+		gFirstSecondStepDone: false,
 		
 		lTimerRefreshTokenAll : {},
 		lTimerDiscoveryAll : {},
@@ -1283,6 +1284,13 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		},
 
 		cancelWizard: function () {
+			console.debug(window.arguments[0].action);
+			console.debug(wdw_addressbooksAdd.gFirstFirstStepDone);
+			console.debug(wdw_addressbooksAdd.gFirstSecondStepDone);
+			if (window.arguments[0].action == "first" && !wdw_addressbooksAdd.gFirstSecondStepDone) {
+				wdw_addressbooksAdd.namesAdvance();
+				return;
+			}
 			for (var dirPrefId of wdw_addressbooksAdd.gRunningDirPrefId) {
 				cardbookRepository.cardbookPreferences.delBranch(dirPrefId);
 				cardbookRepository.cardbookSynchronization.finishMultipleOperations(dirPrefId);

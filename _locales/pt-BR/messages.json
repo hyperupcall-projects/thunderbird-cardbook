@@ -3253,7 +3253,7 @@
         }
 	},
 	"applicationName": {
-		"message": "Application: $P1$",
+		"message": "Programa: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3261,7 +3261,7 @@
         }
 	},
 	"clientID": {
-		"message": "Client Identification: $P1$",
+		"message": "Identificação do Cliente: $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -4822,7 +4822,7 @@
 		"message": "Documentação"
 	},
 	"sourceCodeLabel": {
-		"message": "Source Code"
+		"message": "Código Fonte"
 	},
 	"supportLabel": {
 		"message": "Suporte para depuração"
