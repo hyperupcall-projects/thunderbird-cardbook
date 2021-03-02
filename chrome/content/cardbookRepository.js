@@ -697,6 +697,12 @@ var cardbookRepository = {
 				delete cardbookRepository.cardbookCards[i];
 			}
 		}
+		for (let i in cardbookRepository.cardbookCategories) {
+			let myCategory = cardbookRepository.cardbookCategories[i];
+			if (myCategory.dirPrefId == aAccountId) {
+				delete cardbookRepository.cardbookCategories[i];
+			}
+		}
 	},
 
 	emptyComplexSearchFromRepository: function(aAccountId) {
@@ -714,15 +720,21 @@ var cardbookRepository = {
 		if (cardbookRepository.cardbookDisplayCards[aAccountId]) {
 			cardbookRepository.cardbookDisplayCards[aAccountId] = {modified: 0, cards: []};
 		}
+		for (let i in cardbookRepository.cardbookCategories) {
+			let myCategory = cardbookRepository.cardbookCategories[i];
+			if (myCategory.dirPrefId == aAccountId) {
+				delete cardbookRepository.cardbookCategories[i];
+			}
+		}
 		cardbookRepository.setEmptyContainer(aAccountId);
 	},
 
 	removeAccountFromComplexSearch: function (aDirPrefId) {
 		if (cardbookRepository.cardbookDisplayCards[aDirPrefId]) {
-			for (var i in cardbookRepository.cardbookComplexSearch) {
-				if (cardbookRepository.cardbookDisplayCards[i].cards.length != 0) {
+			for (var dirPrefId in cardbookRepository.cardbookComplexSearch) {
+				if (cardbookRepository.cardbookDisplayCards[dirPrefId].cards.length != 0) {
 					for (let card of cardbookRepository.cardbookDisplayCards[aDirPrefId].cards) {
-						cardbookRepository.removeCardFromDisplayAndCat(card, i, false);
+						cardbookRepository.removeCardFromDisplayAndCat(card, dirPrefId, false);
 					}
 				}
 			}
@@ -868,7 +880,8 @@ var cardbookRepository = {
 		try {
 			cardbookRepository.removeCategoryFromDisplay(aCategory, aDirPrefId);
 			for (var dirPrefId in cardbookRepository.cardbookComplexSearch) {
-				if (cardbookRepository.cardbookDisplayCards[dirPrefId+"::categories::"+aCategory.name] &&
+				if (cardbookRepository.cardbookPreferences.getEnabled(aDirPrefId) &&
+					cardbookRepository.cardbookDisplayCards[dirPrefId+"::categories::"+aCategory.name] &&
 					cardbookRepository.cardbookDisplayCards[dirPrefId+"::categories::"+aCategory.name].cards.length == 0 &&
 					cardbookRepository.cardbookCategories[dirPrefId+"::"+aCategory.name]) {
 					let otherCat = cardbookRepository.cardbookCategories[dirPrefId+"::"+aCategory.name];
@@ -925,7 +938,7 @@ var cardbookRepository = {
 			cardbookRepository.addCardToDisplayAndCat(aCard, aCard.dirPrefId);
 			cardbookRepository.addCardToOrg(aCard, aCard.dirPrefId);
 			for (var dirPrefId in cardbookRepository.cardbookComplexSearch) {
-				if (cardbookRepository.isMyCardFound(aCard, dirPrefId)) {
+				if (cardbookRepository.cardbookPreferences.getEnabled(dirPrefId) && cardbookRepository.isMyCardFound(aCard, dirPrefId)) {
 					cardbookRepository.addCardToDisplayAndCat(aCard, dirPrefId);
 				}
 			}
@@ -941,7 +954,7 @@ var cardbookRepository = {
 			cardbookRepository.addCategoryToCache(aCategory, aMode, aDirPrefId);
 			cardbookRepository.addCategoryToDisplay(aCategory, aDirPrefId);
 			for (var dirPrefId in cardbookRepository.cardbookComplexSearch) {
-				if (!cardbookRepository.cardbookCategories[dirPrefId+"::"+aCategory.name]) {
+				if (cardbookRepository.cardbookPreferences.getEnabled(dirPrefId) && !cardbookRepository.cardbookCategories[dirPrefId+"::"+aCategory.name]) {
 					var newCat = new cardbookCategoryParser(aCategory.name, dirPrefId);
 					cardbookRepository.addCategoryToList(newCat);
 					cardbookRepository.addCategoryToCache(newCat, aMode, dirPrefId);
@@ -1016,7 +1029,7 @@ var cardbookRepository = {
 				cardbookRepository.cardbookFileCacheCategories[aDirPrefId] = {};
 			}
 			cardbookRepository.cardbookFileCacheCategories[aDirPrefId][aCategory.href] = aCategory;
-			if (aAddCardToCache) {
+			if (aAddCardToCache && aCategory.name != cardbookRepository.cardbookUncategorizedCards) {
 				cardbookIndexedDB.addCategory(myDirPrefIdName, aCategory);
 			}
 		}
@@ -1134,13 +1147,27 @@ var cardbookRepository = {
 		
 	removeCardFromDisplayAndCat: function(aCard, aDirPrefId, aCacheDeletion) {
 		if (cardbookRepository.cardbookDisplayCards[aDirPrefId]) {
+			let ABType = cardbookRepository.cardbookPreferences.getType(aDirPrefId);
 			cardbookRepository.cardbookDisplayCards[aDirPrefId].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.filter(child => child.dirPrefId + child.uid != aCard.dirPrefId + aCard.uid);
 			cardbookRepository.removeCardFromDisplayModified(aCard, aDirPrefId);
-			
-			function deleteProcess(aId, aCategory) {
+			function deleteProcess(aId, aCategoryName) {
 				if (cardbookRepository.cardbookDisplayCards[aId]) {
 					cardbookRepository.cardbookDisplayCards[aId].cards = cardbookRepository.cardbookDisplayCards[aId].cards.filter(child => child.dirPrefId + child.uid != aCard.dirPrefId + aCard.uid);
-					if (cardbookRepository.cardbookDisplayCards[aId].cards.length != 0) {
+					if (cardbookRepository.cardbookDisplayCards[aId].cards.length == 0 && ABType == "SEARCH") {
+						let category = cardbookRepository.cardbookCategories[aDirPrefId+"::"+aCategoryName];
+						cardbookRepository.removeCategoryFromRepository(category, true, aDirPrefId);
+					} else {
+						cardbookRepository.removeCardFromDisplayModified(aCard, aId);
+					}
+				}
+			}
+			function deleteProcessUncategorized(aId) {
+				if (cardbookRepository.cardbookDisplayCards[aId]) {
+					cardbookRepository.cardbookDisplayCards[aId].cards = cardbookRepository.cardbookDisplayCards[aId].cards.filter(child => child.dirPrefId + child.uid != aCard.dirPrefId + aCard.uid);
+					if (cardbookRepository.cardbookDisplayCards[aId].cards.length == 0) {
+						let category = cardbookRepository.cardbookCategories[aDirPrefId+"::"+cardbookRepository.cardbookUncategorizedCards];
+						cardbookRepository.removeCategoryFromRepository(category, true, aDirPrefId);
+					} else {
 						cardbookRepository.removeCardFromDisplayModified(aCard, aId);
 					}
 				}
@@ -1150,8 +1177,7 @@ var cardbookRepository = {
 					deleteProcess(aDirPrefId+"::categories::"+category, category);
 				}
 			} else {
-				let uncategorizedCards = cardbookRepository.cardbookUncategorizedCards;
-				deleteProcess(aDirPrefId+"::categories::"+uncategorizedCards, uncategorizedCards);
+				deleteProcessUncategorized(aDirPrefId+"::categories::"+cardbookRepository.cardbookUncategorizedCards);
 			}
 		}
 		if (cardbookRepository.cardbookSearchMode === "SEARCH") {

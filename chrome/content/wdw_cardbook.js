@@ -647,7 +647,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var confirmMsg = aMessage;
 				} else {
 					var confirmMsg = PluralForm.get(cardsCount, cardbookRepository.extension.localeData.localizeMessage("selectedCardsDeletionConfirmMessagePF", cardsCount));
-					confirmMsg = confirmMsg.replace("%1", cardsCount);
 				}
 				if (Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
 					var myTopic = "cardsDeleted";
@@ -1984,7 +1983,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			cardbookRepository.cardbookUtils.notifyObservers("addressbookModified", aDirPrefId);
 
 			cardbookRepository.emptyComplexSearchFromRepository(aDirPrefId);
-			cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(aDirPrefId, true);
+			cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(aDirPrefId);
 		},
 
 		removeAddressbook: function () {
@@ -2073,16 +2072,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 			wdw_cardbook.setNoComplexSearchMode();
 			wdw_cardbook.setNoSearchMode();
+			cardbookRepository.enableOrDisableAccountFromCollected(aDirPrefId, aValue);
+			cardbookRepository.enableOrDisableAccountFromRestrictions(aDirPrefId, aValue);
 			if (!aValue) {
 				cardbookRepository.cardbookSynchronization.removePeriodicSync(aDirPrefId);
-				cardbookRepository.enableOrDisableAccountFromCollected(aDirPrefId, !aValue);
-				cardbookRepository.enableOrDisableAccountFromRestrictions(aDirPrefId, !aValue);
 				cardbookRepository.removeAccountFromVCards(aDirPrefId);
 				cardbookRepository.removeAccountFromBirthday(aDirPrefId);
 				cardbookRepository.removeAccountFromDiscovery(aDirPrefId);
-			} else {
-				cardbookRepository.enableOrDisableAccountFromCollected(aDirPrefId, aValue);
-				cardbookRepository.enableOrDisableAccountFromRestrictions(aDirPrefId, aValue);
 			}
 			var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
 			var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(aDirPrefId);
@@ -2099,7 +2095,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			wdw_cardbook.loadCssRules();
 			if (aValue) {
 				if (myDirPrefIdType == "SEARCH") {
-					cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(aDirPrefId, true);
+					cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(aDirPrefId);
 				} else {
 					cardbookRepository.cardbookSynchronization.loadAccount(aDirPrefId, true, false);
 				}
@@ -2401,8 +2397,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myActionId = cardbookActions.startAction(myTopic, [aNodeName], aDirPrefId + "::" + aNodeType + "::" + myNewNodeName);
 					if (nameChanged) {
 						var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aNodeId].cards));
-						var allDirPrefIds = cardbookRepository.arrayUnique(Array.from(myCards, item => item.dirPrefId));
-						if (aNodeType == "categories") {
+						var allDirPrefIds = Array.from(myCards, item => item.dirPrefId);
+						// aDirPrefId might be a complex search
+						allDirPrefIds.push(aDirPrefId);
+						allDirPrefIds = cardbookRepository.arrayUnique(allDirPrefIds);
+						if (aNodeType == "categories" && !uncategorized) {
 							function saveCat(aDirPrefId1) {
 								var oldCat = cardbookRepository.cardbookCategories[aDirPrefId1+"::"+aNodeName];
 								var newCat = new cardbookCategoryParser();
@@ -2488,8 +2487,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				let removeValidation = true;
 				if (cardsCount != 0) {
 					var message = aNodeType != "categories" ? "nodeDeletionsConfirmMessagePF" : "catDeletionsConfirmMessagePF";
-					var confirmMsg = PluralForm.get(cardsCount, cardbookRepository.extension.localeData.localizeMessage(message, cardsCount));
-					confirmMsg = confirmMsg.replace("%1", cardsCount).replace("%2", aNodeName);
+					var confirmMsg = PluralForm.get(cardsCount, cardbookRepository.extension.localeData.localizeMessage(message, [cardsCount, aNodeName]));
 					removeValidation = Services.prompt.confirm(window, confirmTitle, confirmMsg);
 				}
 				if (removeValidation) {

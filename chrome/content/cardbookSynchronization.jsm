@@ -997,6 +997,7 @@ var cardbookSynchronization = {
 						case "keep":
 							cardbookRepository.cardbookServerCreatedCardRequest[aConnection.connPrefId]++;
 							var aCreateConnection = JSON.parse(JSON.stringify(aConnection));
+							cardbookRepository.cardbookUtils.nullifyEtag(aCard);
 							cardbookSynchronization.serverCreateCard(aCreateConnection, aCard, aPrefIdType);
 							break;
 						case "delete":
@@ -2112,37 +2113,37 @@ var cardbookSynchronization = {
 		var result = [];
 		result = cardbookRepository.cardbookPreferences.getAllComplexSearchIds();
 		for (let i = 0; i < result.length; i++) {
-			cardbookSynchronization.loadComplexSearchAccount(result[i], false);
+			cardbookSynchronization.loadComplexSearchAccount(result[i]);
 		}
 		if (result.length == 0) {
 			cardbookRepository.cardbookUtils.notifyObservers("complexSearchInitLoaded");
 		}
 	},
 
-	loadComplexSearchAccount: function (aDirPrefId, aReload) {
+	loadComplexSearchAccount: function (aDirPrefId) {
 		cardbookSynchronization.initMultipleOperations(aDirPrefId);
-		var myFile = cardbookRepository.getRuleFile(aDirPrefId);
+		let myFile = cardbookRepository.getRuleFile(aDirPrefId);
+		let myPrefName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
 		cardbookRepository.cardbookComplexSearchRequest[aDirPrefId]++;
 		if (myFile.exists() && myFile.isFile()) {
-			if (aReload) {
+			if (!cardbookRepository.initialSync) {
 				cardbookRepository.cardbookComplexSearchReloadRequest[aDirPrefId]++;
 			}
 			var params = {};
 			params["showError"] = true;
 			params["aDirPrefId"] = aDirPrefId;
-			params["aReload"] = aReload;
+			params["aDirPrefName"] = myPrefName;
 			cardbookSynchronization.getFileDataAsync(myFile.path, cardbookSynchronization.loadComplexSearchAccountFinished, params);
 		} else {
 			cardbookRepository.cardbookComplexSearchResponse[aDirPrefId]++;
 		}
-		var myPrefName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
 		cardbookSynchronization.waitForComplexSearchFinished(aDirPrefId, myPrefName);
 	},
 	
 	loadComplexSearchAccountFinished: function (aData, aParams) {
 		cardbookSynchronization.parseRule(aData, aParams.aDirPrefId);
 		cardbookRepository.cardbookComplexSearchResponse[aParams.aDirPrefId]++;
-		if (aParams.aReload) {
+		if (!cardbookRepository.initialSync) {
 			cardbookSynchronization.loadComplexSearchCards(aParams.aDirPrefId);
 		}
 	},

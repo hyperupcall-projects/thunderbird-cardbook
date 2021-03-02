@@ -1118,7 +1118,7 @@
         }
 	},
 	"serverGetCardLabelsOK": {
-		"message": "$P1$ : Contact $P2$ : Catégories obtainues",
+		"message": "$P1$ : Contact $P2$ : Catégories obtenues",
         "placeholders": {
             "P1": {
                 "content": "$1"
