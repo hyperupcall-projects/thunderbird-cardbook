@@ -383,7 +383,7 @@ var cardbookSynchronization = {
 					cardbookRepository.cardbookUtils.formatStringForOutput("synchroCardsUpdatedOnDisk", [aPrefName, cardbookRepository.cardbookServerSyncUpdatedCardOnDisk[aPrefId]]);
 					cardbookRepository.cardbookUtils.formatStringForOutput("synchroCardsUpdatedOnBoth", [aPrefName, cardbookRepository.cardbookServerSyncUpdatedCardOnBoth[aPrefId]]);
 					cardbookRepository.cardbookUtils.formatStringForOutput("synchroCardsUpdatedOnDiskDeletedOnServer", [aPrefName, cardbookRepository.cardbookServerSyncUpdatedCardOnDiskDeletedCardOnServer[aPrefId]]);
-					cardbookRepository.cardbookUtils.formatStringForOutput("synchroModifGetOKFromServer", [aPrefName, cardbookRepository.cardbookServerGetCardResponse[aPrefId]]);
+					cardbookRepository.cardbookUtils.formatStringForOutput("synchroModifGetOKFromServer", [aPrefName, cardbookRepository.cardbookServerGetCardResponse[aPrefId] - cardbookRepository.cardbookServerGetCardError[aPrefId]]);
 					cardbookRepository.cardbookUtils.formatStringForOutput("synchroModifGetKOFromServer", [aPrefName, cardbookRepository.cardbookServerGetCardError[aPrefId]]);
 					var error = cardbookRepository.cardbookServerCreatedCatError[aPrefId] + cardbookRepository.cardbookServerUpdatedCatError[aPrefId] + cardbookRepository.cardbookServerDeletedCatError[aPrefId] +
 								cardbookRepository.cardbookServerCreatedCardError[aPrefId] + cardbookRepository.cardbookServerUpdatedCardError[aPrefId] + cardbookRepository.cardbookServerDeletedCardError[aPrefId];
@@ -998,7 +998,17 @@ var cardbookSynchronization = {
 							cardbookRepository.cardbookServerCreatedCardRequest[aConnection.connPrefId]++;
 							var aCreateConnection = JSON.parse(JSON.stringify(aConnection));
 							cardbookRepository.cardbookUtils.nullifyEtag(aCard);
-							cardbookSynchronization.serverCreateCard(aCreateConnection, aCard, aPrefIdType);
+							// Google requires a fresh uid
+							if (aPrefIdType == "GOOGLE") {
+								let myNewCard = new cardbookCardParser();
+								cardbookRepository.cardbookUtils.cloneCard(aCard, myNewCard);
+								cardbookRepository.cardbookUtils.setCardUUID(myNewCard);
+								cardbookRepository.removeCardFromRepository(aCard, true);
+								cardbookRepository.addCardToRepository(myNewCard, true);
+								cardbookSynchronization.serverCreateCard(aCreateConnection, myNewCard, aPrefIdType);
+							} else {
+								cardbookSynchronization.serverCreateCard(aCreateConnection, aCard, aPrefIdType);
+							}
 							break;
 						case "delete":
 							cardbookRepository.removeCardFromRepository(aCard, true);
