@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "Adres URL jest nieprawidłowy"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Wymagany jest prawidłowy adres e-mail"
+	},
 	"ValidationFailedLabel": {
 		"message": "Weryfikacja zakończyła się niepowodzeniem"
 	},

@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URL er misdannet"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "En gyldig mailadresse kræves"
+	},
 	"ValidationFailedLabel": {
 		"message": "Validering mislykkedes"
 	},

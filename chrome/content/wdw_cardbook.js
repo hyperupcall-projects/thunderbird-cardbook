@@ -2030,7 +2030,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							wdw_cardbook.setNoComplexSearchMode();
 							wdw_cardbook.setNoSearchMode();
 							if (myParentAccountType !== "SEARCH") {
-								cardbookRepository.cardbookSynchronization.removePeriodicSync(myParentAccountId);
+								cardbookRepository.cardbookSynchronization.removePeriodicSync(myParentAccountId, myParentAccountName);
 								cardbookRepository.removeAccountFromComplexSearch(myParentAccountId);
 								cardbookRepository.removeAccountFromRepository(myParentAccountId);
 							} else {
@@ -2074,10 +2074,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			wdw_cardbook.setNoSearchMode();
 			cardbookRepository.enableOrDisableAccountFromCollected(aDirPrefId, aValue);
 			cardbookRepository.enableOrDisableAccountFromRestrictions(aDirPrefId, aValue);
+			cardbookRepository.enableOrDisableAccountFromBirthday(aDirPrefId, aValue);
+			cardbookRepository.enableOrDisableAccountFromVCards(aDirPrefId, aValue);
 			if (!aValue) {
-				cardbookRepository.cardbookSynchronization.removePeriodicSync(aDirPrefId);
-				cardbookRepository.removeAccountFromVCards(aDirPrefId);
-				cardbookRepository.removeAccountFromBirthday(aDirPrefId);
 				cardbookRepository.removeAccountFromDiscovery(aDirPrefId);
 			}
 			var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
@@ -2093,6 +2092,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			wdw_cardbook.clearAccountOrCat();
 			wdw_cardbook.setNoSearchMode();
 			wdw_cardbook.loadCssRules();
+			cardbookRepository.cardbookSynchronization.setPeriodicSyncs(aDirPrefId);
 			if (aValue) {
 				if (myDirPrefIdType == "SEARCH") {
 					cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(aDirPrefId);

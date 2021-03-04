@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "El formato de la URL es incorrecto"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Una dirección de correo válida es obligatoria"
+	},
 	"ValidationFailedLabel": {
 		"message": "Validación fallida"
 	},

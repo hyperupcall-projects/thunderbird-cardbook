@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URL 주소가 잘못되었습니다"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "유효한 이메일이 필요합니다"
+	},
 	"ValidationFailedLabel": {
 		"message": "인증 실패"
 	},

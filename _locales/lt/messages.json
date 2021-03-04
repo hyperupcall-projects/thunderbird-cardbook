@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URL yra netinkamai suformatuotas"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Reikalingas teisingas el. paštas"
+	},
 	"ValidationFailedLabel": {
 		"message": "Patvirtinimas nepavyko"
 	},

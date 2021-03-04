@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "Adresa URL este incorectă"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Este necesară o adresă de e-mail validă"
+	},
 	"ValidationFailedLabel": {
 		"message": "Validarea a esuat"
 	},

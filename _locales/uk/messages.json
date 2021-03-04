@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "Уніфікований покажчик інформаційного ресурсу «URL» неправильно"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Необхідна дійсна адреса е-пошти"
+	},
 	"ValidationFailedLabel": {
 		"message": "Перевірка не вдалася"
 	},

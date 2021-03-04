@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URL je neispravan"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Potrebna je ispravna e-adresa"
+	},
 	"ValidationFailedLabel": {
 		"message": "Provjera valjanosti nije uspjela"
 	},

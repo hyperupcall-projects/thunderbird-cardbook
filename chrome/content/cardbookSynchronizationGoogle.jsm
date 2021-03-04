@@ -920,6 +920,8 @@ var cardbookSynchronizationGoogle = {
 						cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 						cardbookRepository.addCardToRepository(aParams.aNewCard, true, aParams.aNewCard.uid);
 						cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, aParams.aNewCard.fn]);
+						// don't have received the etag so force resync
+						cardbookRepository.cardbookServerSyncAgain[aConnection.connPrefId] = true;
 					} else {
 						cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 						// if aCard and aCard have the same cached medias
@@ -993,7 +995,7 @@ var cardbookSynchronizationGoogle = {
 										cardbookSynchronizationGoogle.getNewAccessTokenForGoogleCarddav(connection, "GOOGLE", params);
 										}, waitTime);
 								}
-							} else {				
+							} else {
 								cardbookSynchronization.finishSync(aPrefId, aPrefName, myPrefIdType);
 								if (cardbookRepository.cardbookServerSyncAgain[aPrefId]) {
 									cardbookRepository.cardbookUtils.formatStringForOutput("synchroForcedToResync", [aPrefName]);

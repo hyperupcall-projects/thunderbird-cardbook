@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "Webcím formátuma hibás"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Érvényes e-mail cím szükséges"
+	},
 	"ValidationFailedLabel": {
 		"message": "Ellenőrzése nem sikerült"
 	},

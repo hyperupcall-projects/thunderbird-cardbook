@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "Alamat URL salah"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Surel harus valid"
+	},
 	"ValidationFailedLabel": {
 		"message": "Validasi gagal"
 	},

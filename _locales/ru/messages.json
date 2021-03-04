@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URL не верен"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Введите действующий адрес эл. почты"
+	},
 	"ValidationFailedLabel": {
 		"message": "Ошибка при проверке"
 	},

@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "Địa chỉ URL không đúng định dạng"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Yêu cầu thư điện tử hợp lệ"
+	},
 	"ValidationFailedLabel": {
 		"message": "Xác thực không thành công"
 	},

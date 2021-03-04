@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URL je napačno oblikovan"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Vnesite veljaven e-poštni naslov"
+	},
 	"ValidationFailedLabel": {
 		"message": "Preverjanje veljavnosti je spodletelo"
 	},

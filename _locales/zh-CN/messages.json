@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URL 异常"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "需要有效的电子邮件地址"
+	},
 	"ValidationFailedLabel": {
 		"message": "验证失败"
 	},

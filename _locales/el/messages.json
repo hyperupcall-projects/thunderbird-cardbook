@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "Η διεύθυνση Παγκόσμιο εντοπισμό πόρων είναι εσφαλμένη"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Απαιτείται έγκυρο email"
+	},
 	"ValidationFailedLabel": {
 		"message": "Η επικύρωση απέτυχε"
 	},

@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URLが不正です"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "有効なメールアドレスが必要です"
+	},
 	"ValidationFailedLabel": {
 		"message": "検証に失敗しました"
 	},

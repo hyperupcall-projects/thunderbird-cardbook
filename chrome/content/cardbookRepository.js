@@ -741,6 +741,14 @@ var cardbookRepository = {
 		}
 	},
 
+	// only used from the import of Thunderbird standard address books
+	addAccountToCollected: function (aDirPrefId) {
+		var allEmailsCollections = [];
+		allEmailsCollections = cardbookRepository.cardbookPreferences.getAllEmailsCollections();
+		var newId = allEmailsCollections.length + 1;
+		cardbookRepository.cardbookPreferences.setEmailsCollection(newId.toString(), "true::allMailAccounts::" + aDirPrefId + "::");
+	},
+
 	removeAccountFromCollected: function (aDirPrefId) {
 		var result = [];
 		var allEmailsCollections = [];
@@ -750,14 +758,6 @@ var cardbookRepository = {
 		for (var i = 0; i < result.length; i++) {
 			cardbookRepository.cardbookPreferences.setEmailsCollection(i.toString(), result[i].join("::"));
 		}
-	},
-
-	// only used from the import of Thunderbird standard address books
-	addAccountToCollected: function (aDirPrefId) {
-		var allEmailsCollections = [];
-		allEmailsCollections = cardbookRepository.cardbookPreferences.getAllEmailsCollections();
-		var newId = allEmailsCollections.length + 1;
-		cardbookRepository.cardbookPreferences.setEmailsCollection(newId.toString(), "true::allMailAccounts::" + aDirPrefId + "::");
 	},
 
 	enableOrDisableAccountFromCollected: function (aDirPrefId, aValue) {
@@ -778,22 +778,17 @@ var cardbookRepository = {
 	},
 
 	removeAccountFromRestrictions: function (aDirPrefId) {
-		var result = [];
-		var allRestrictions = [];
+		let allRestrictions = [];
 		allRestrictions = cardbookRepository.cardbookPreferences.getAllRestrictions();
-		function filterAccount(element) {
-			return (element[3] != aDirPrefId);
-		}
-		result = allRestrictions.filter(filterAccount);
+		allRestrictions = allRestrictions.filter(element => element[3] != aDirPrefId);
 		cardbookRepository.cardbookPreferences.delRestrictions();
-		for (var i = 0; i < result.length; i++) {
-			cardbookRepository.cardbookPreferences.setRestriction(i.toString(), result[i].join("::"));
+		for (let i = 0; i < allRestrictions.length; i++) {
+			cardbookRepository.cardbookPreferences.setRestriction(i.toString(), allRestrictions[i].join("::"));
 		}
 	},
 
 	enableOrDisableAccountFromRestrictions: function (aDirPrefId, aValue) {
-		var result = [];
-		var allRestrictions = [];
+		let allRestrictions = [];
 		allRestrictions = cardbookRepository.cardbookPreferences.getAllRestrictions();
 		function filterAccount(element) {
 			if (element[3] == aDirPrefId) {
@@ -801,35 +796,49 @@ var cardbookRepository = {
 			}
 			return true;
 		}
-		result = allRestrictions.filter(filterAccount);
+		allRestrictions = allRestrictions.filter(filterAccount);
 		cardbookRepository.cardbookPreferences.delRestrictions();
-		for (var i = 0; i < result.length; i++) {
-			cardbookRepository.cardbookPreferences.setRestriction(i.toString(), result[i].join("::"));
+		for (let i = 0; i < allRestrictions.length; i++) {
+			cardbookRepository.cardbookPreferences.setRestriction(i.toString(), allRestrictions[i].join("::"));
 		}
 	},
 
 	removeAccountFromVCards: function (aDirPrefId) {
-		var result = [];
-		var allVCards = [];
+		let allVCards = [];
+		allVCards = cardbookRepository.cardbookPreferences.getAllVCards();
+		allVCards = allVCards.filter(element => element[2] != aDirPrefId);
+		cardbookRepository.cardbookPreferences.delVCards();
+		for (let i = 0; i < allVCards.length; i++) {
+			cardbookRepository.cardbookPreferences.setVCard(i.toString(), allVCards[i].join("::"));
+		}
+	},
+
+	enableOrDisableAccountFromVCards: function (aDirPrefId, aValue) {
+		let allVCards = [];
 		allVCards = cardbookRepository.cardbookPreferences.getAllVCards();
 		function filterAccount(element) {
-			return (element[2] != aDirPrefId);
+			if (element[2] == aDirPrefId) {
+				element[0] = aValue;
+			}
+			return true;
 		}
-		result = allVCards.filter(filterAccount);
-		cardbookRepository.cardbookPreferences.delVCards();
-		for (var i = 0; i < result.length; i++) {
-			cardbookRepository.cardbookPreferences.setVCard(i.toString(), result[i].join("::"));
+		allVCards = allVCards.filter(filterAccount);
+		for (let i = 0; i < allVCards.length; i++) {
+			cardbookRepository.cardbookPreferences.setRestriction(i.toString(), allVCards[i].join("::"));
 		}
 	},
 
 	removeAccountFromBirthday: function (aDirPrefId) {
-		var addressBooks = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.addressBooksNameList");
-		var addressBooksList = [];
-		addressBooksList = addressBooks.split(',');
-		function filterAccount(element) {
-			return (element != aDirPrefId);
+		cardbookRepository.enableOrDisableAccountFromBirthday(aDirPrefId, false);
+	},
+
+	enableOrDisableAccountFromBirthday: function (aDirPrefId, aValue) {
+		let addressBooks = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.addressBooksNameList");
+		let addressBooksList = [];
+		addressBooksList = addressBooks.split(',').filter(element => element != aDirPrefId);
+		if (aValue && aValue === true && addressBooksList[0] != "allAddressBooks") {
+			addressBooksList.push(aDirPrefId);
 		}
-		addressBooksList = addressBooksList.filter(filterAccount);
 		cardbookRepository.cardbookPreferences.setStringPref("extensions.cardbook.addressBooksNameList", addressBooksList.join(','));
 	},
 

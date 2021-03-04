@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "URL má nesprávny tvar"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Vyžaduje sa platná e-mailová adresa"
+	},
 	"ValidationFailedLabel": {
 		"message": "Overenie zlyhalo"
 	},

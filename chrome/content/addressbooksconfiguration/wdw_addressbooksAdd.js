@@ -31,8 +31,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		gAutoconfigURL: "https://gitlab.com/CardBook/CardBook/raw/master/autoconfig/",
 		gSearchDefinition: {},
 		gFirstFirstStepDone: false,
-		gGoogleValidationString: "@gmail.com",
-		gYahooValidationString: "@yahoo.com",
 		
 		lTimerRefreshTokenAll : {},
 		lTimerDiscoveryAll : {},
@@ -342,13 +340,17 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			}
 		},
 
+		isValidAddress: function (aEmail) {
+			return aEmail.includes("@", 1) && !aEmail.endsWith("@");;
+		},
+
 		validateEmail: function () {
 			let canValidate = true;
 			let type = document.getElementById('remotePageType').value;
 			let username = document.getElementById('remotePageUsername').value;
 			let validateEmailButton = document.getElementById('validateEmailButton');
-			if (type == 'GOOGLE') {
-				canValidate = username.endsWith(wdw_addressbooksAdd.gGoogleValidationString);
+			if (type == 'GOOGLE' || type == 'YAHOO') {
+				canValidate = wdw_addressbooksAdd.isValidAddress(username);
 				if (canValidate) {
 					validateEmailButton.setAttribute('label', '✔');
 				} else {
@@ -360,14 +362,12 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 		changeEmail: function () {
 			let type = document.getElementById('remotePageType').value;
-			let remotePageUsername = document.getElementById('remotePageUsername');
-			let remotePageUsernameValue = remotePageUsername.value;
-			if (type == 'GOOGLE' && !remotePageUsernameValue.endsWith(wdw_addressbooksAdd.gGoogleValidationString)) {
-				remotePageUsername.value = remotePageUsernameValue + wdw_addressbooksAdd.gGoogleValidationString;
-			} else if (type == 'YAHOO' && !remotePageUsernameValue.endsWith(wdw_addressbooksAdd.gYahooValidationString)) {
-				remotePageUsername.value = remotePageUsernameValue + wdw_addressbooksAdd.gYahooValidationString;
+			let username = document.getElementById('remotePageUsername').value;
+			if (type == 'GOOGLE' || type == 'YAHOO') {
+				if (!wdw_addressbooksAdd.isValidAddress(username)) {
+					cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "ValidatingEmailFailedLabel");
+				}
 			}
-			remotePageUsername.dispatchEvent(new Event('input'));
 		},
 
 		remotePageSelect: function () {

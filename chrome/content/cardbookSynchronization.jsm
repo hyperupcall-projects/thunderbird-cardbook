@@ -1764,12 +1764,14 @@ var cardbookSynchronization = {
 		return params.exceptionAdded;
 	},
 
-	setPeriodicSyncs: function () {
-		for (let account of cardbookRepository.cardbookAccounts) {
-			if (account[5] && cardbookRepository.cardbookUtils.isMyAccountRemote(account[6])
-				&& cardbookRepository.cardbookPreferences.getDBCached(account[4])) {
-				var dirPrefId = account[4];
-				var dirPrefName = account[0];
+	setPeriodicSyncs: function (aDirPrefId) {
+		for (let account of cardbookRepository.cardbookAccounts.filter(child => aDirPrefId == child[4] || true)) {
+			let dirPrefName = account[0];
+			let dirPrefId = account[4];
+			let enabled = account[5];
+			let dirPrefType = account[6];
+			if (enabled && cardbookRepository.cardbookUtils.isMyAccountRemote(dirPrefType)
+				&& cardbookRepository.cardbookPreferences.getDBCached(dirPrefId)) {
 				var autoSync = cardbookRepository.cardbookPreferences.getAutoSyncEnabled(dirPrefId);
 				var autoSyncInterval = cardbookRepository.cardbookPreferences.getAutoSyncInterval(dirPrefId);
 				if ((!cardbookRepository.autoSync[dirPrefId]) ||
@@ -1779,15 +1781,14 @@ var cardbookSynchronization = {
 						cardbookSynchronization.addPeriodicSync(dirPrefId, dirPrefName, autoSyncInterval);
 					}
 				}
+			} else {
+				cardbookSynchronization.removePeriodicSync(dirPrefId, dirPrefName);
 			}
 		}
 	},
 
 	removePeriodicSync: function(aDirPrefId, aDirPrefName) {
 		if (cardbookRepository.autoSyncId[aDirPrefId]) {
-			if (!aDirPrefName) {
-				aDirPrefName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
-			}
 			cardbookRepository.cardbookUtils.formatStringForOutput("periodicSyncDeleting", [aDirPrefName, aDirPrefId]);
 			cardbookRepository.autoSyncId[aDirPrefId].cancel();
 			delete cardbookRepository.autoSyncId[aDirPrefId];

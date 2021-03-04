@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "عنوان URL غير صحيح"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "مطلوب بريد إلكتروني صالح"
+	},
 	"ValidationFailedLabel": {
 		"message": "فشل التحقق"
 	},

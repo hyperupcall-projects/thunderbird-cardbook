@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "l'URL est malformée"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Adresse électronique valide requise"
+	},
 	"ValidationFailedLabel": {
 		"message": "Validation en erreur"
 	},

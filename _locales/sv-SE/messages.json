@@ -143,6 +143,9 @@
 	"ValidatingURLFailedLabel": {
 		"message": "Webbadress är felformaterad"
 	},
+	"ValidatingEmailFailedLabel": {
+		"message": "Giltig e-postadress krävs"
+	},
 	"ValidationFailedLabel": {
 		"message": "Validering misslyckades"
 	},
