@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Sestavi novo sporočilo (skrita kopija/skp)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Oblika za dostavo"
+	},
+	"PreferMailFormat.label": {
+		"message": "Raje prejema sporočila, oblikovana kot:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "b"
+	},
+	"Unknown.label": {
+		"message": "vseeno"
+	},
+	"PlainText.label": {
+		"message": "golo besedilo"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "??Public keys??"
 	},

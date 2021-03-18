@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Skriv en ny meddelelse (blind kopi / bcc)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Leveringsformat"
+	},
+	"PreferMailFormat.label": {
+		"message": "Foretrækker meddelelser i formatet:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "r"
+	},
+	"Unknown.label": {
+		"message": "Ukendt"
+	},
+	"PlainText.label": {
+		"message": "Ren tekst"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "Offentlige nøgler"
 	},

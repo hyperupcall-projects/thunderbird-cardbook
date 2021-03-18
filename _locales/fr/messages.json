@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Écrire un nouveau message (copie cachée / bcc)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Format de distribution"
+	},
+	"PreferMailFormat.label": {
+		"message": "Préfère recevoir les messages au format :"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "v"
+	},
+	"Unknown.label": {
+		"message": "Inconnu"
+	},
+	"PlainText.label": {
+		"message": "Texte simple (sans HTML)"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "Clés publiques"
 	},

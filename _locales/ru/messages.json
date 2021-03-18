@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Создать сообщение (скрытую копию)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Формат доставки"
+	},
+	"PreferMailFormat.label": {
+		"message": "Предпочитает получать почту в формате:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "р"
+	},
+	"Unknown.label": {
+		"message": "Неизвестно"
+	},
+	"PlainText.label": {
+		"message": "Простой текст"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "Открытые ключи"
 	},

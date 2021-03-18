@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Tulis pesan baru (Salinan Buta / Bcc)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Format Pengiriman"
+	},
+	"PreferMailFormat.label": {
+		"message": "Memilih menerima pesan dalam format:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "v"
+	},
+	"Unknown.label": {
+		"message": "Tidak diketahui"
+	},
+	"PlainText.label": {
+		"message": "Teks Biasa"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "??Public keys??"
 	},

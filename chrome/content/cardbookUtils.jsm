@@ -1886,6 +1886,27 @@ var cardbookUtils = {
 		return uidResult;
 	},
 
+	// 2 : HTML, 1 : PlainText, 0 : Unknown
+	getMailFormatFromCard: function (aCard) {
+		let prefer = "X-MOZILLA-HTML";
+		for (let other of aCard.others) {
+			let localDelim1 = other.indexOf(":",0);
+			if (localDelim1 >= 0) {
+				let header = other.substr(0,localDelim1).toUpperCase();
+				let trailer = other.substr(localDelim1+1, other.length).toUpperCase();
+				if (header == cardbookRepository.defaultEmailFormat) {
+					if (trailer == "TRUE") {
+						return 2;
+					} else if (trailer == "FALSE") {
+						return 1;
+					}
+					break;
+				}
+			}
+		}
+		return 0;
+	},
+
 	getMembersFromCard: function (aCard) {
 		let result = { mails: [], uids: [], kind: "" };
 		if (aCard.version == "4.0") {
@@ -1907,7 +1928,7 @@ var cardbookUtils = {
 			for (let other of aCard.others) {
 				var localDelim1 = other.indexOf(":",0);
 				if (localDelim1 >= 0) {
-					var header = other.substr(0,localDelim1);
+					var header = other.substr(0,localDelim1).toUpperCase();
 					var trailer = other.substr(localDelim1+1,other.length);
 					if (header == kindCustom) {
 						result.kind = trailer;
@@ -1941,7 +1962,7 @@ var cardbookUtils = {
 			for (var i = 0; i < aCard.others.length; i++) {
 				localDelim1 = aCard.others[i].indexOf(":",0);
 				if (localDelim1 >= 0) {
-					var header = aCard.others[i].substr(0,localDelim1);
+					var header = aCard.others[i].substr(0,localDelim1).toUpperCase();
 					var trailer = aCard.others[i].substr(localDelim1+1,aCard.others[i].length);
 					if (header == kindCustom || header == memberCustom) {
 						aCard.others.splice(i, 1);

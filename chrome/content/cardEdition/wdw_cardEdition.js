@@ -479,8 +479,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('keyReadOnlyHbox').setAttribute('hidden', 'true');
 				document.getElementById('keyReadWriteHbox').removeAttribute('hidden');
 				document.getElementById('keyReadWriteToolsVbox').removeAttribute('hidden');
-				document.getElementById('categoriesReadOnlyGroupbox').setAttribute('hidden', 'true');
-				document.getElementById('categoriesReadWriteGroupbox').removeAttribute('hidden');
+				document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('PreferMailFormatReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('createEditionLabel').setAttribute('hidden', 'false');
 				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'false');
 				document.getElementById('saveEditionLabel').setAttribute('hidden', 'true');
@@ -498,6 +498,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('keyReadOnlyHbox').setAttribute('hidden', 'true');
 				document.getElementById('keyReadWriteHbox').removeAttribute('hidden');
 				document.getElementById('keyReadWriteToolsVbox').removeAttribute('hidden');
+				document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('PreferMailFormatReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('createEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'false');
 				document.getElementById('saveEditionLabel').setAttribute('hidden', 'true');
@@ -519,6 +521,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('keyReadOnlyHbox').removeAttribute('hidden');
 				document.getElementById('keyReadWriteHbox').setAttribute('hidden', 'true');
 				document.getElementById('keyReadWriteToolsVbox').setAttribute('hidden', 'true');
+				document.getElementById('PreferMailFormatReadOnlyGroupbox').removeAttribute('hidden');
+				document.getElementById('PreferMailFormatReadWriteGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('defaultCardImage').removeAttribute('context');
 				document.getElementById('defaultCardImage').removeAttribute('ondblclick');
 				document.getElementById('createEditionLabel').setAttribute('hidden', 'true');
@@ -547,6 +551,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('keyReadOnlyHbox').setAttribute('hidden', 'true');
 				document.getElementById('keyReadWriteHbox').removeAttribute('hidden');
 				document.getElementById('keyReadWriteToolsVbox').removeAttribute('hidden');
+				document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('PreferMailFormatReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('createEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
@@ -565,6 +571,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('keyReadOnlyHbox').setAttribute('hidden', 'true');
 				document.getElementById('keyReadWriteHbox').removeAttribute('hidden');
 				document.getElementById('keyReadWriteToolsVbox').removeAttribute('hidden');
+				document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('PreferMailFormatReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('createEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
@@ -584,6 +592,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('keyReadOnlyHbox').setAttribute('hidden', 'true');
 				document.getElementById('keyReadWriteHbox').removeAttribute('hidden');
 				document.getElementById('keyReadWriteToolsVbox').removeAttribute('hidden');
+				document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('PreferMailFormatReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('createEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
@@ -1443,6 +1453,13 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				othersTemp3 = othersTemp2.split(re);
 			}
 			aCard.others = othersTemp1.concat(othersTemp3);
+
+			aCard.others = aCard.others.filter(element => !element.toUpperCase().startsWith(cardbookRepository.defaultEmailFormat));
+			if (document.getElementById('PreferMailFormatPopup').value == "1") {
+				aCard.others.push(cardbookRepository.defaultEmailFormat + ":FALSE");
+			} else if (document.getElementById('PreferMailFormatPopup').value == "2") {
+				aCard.others.push(cardbookRepository.defaultEmailFormat + ":TRUE");
+			}
 
 			var myPGNextNumber = cardbookRepository.cardbookTypes.rebuildAllPGs(aCard);
 			var myEvents = cardbookWindowUtils.getAllEvents(true);

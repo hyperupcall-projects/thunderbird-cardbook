@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Napiši novu poruku (nevidljiva kopija / bcc)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Oblik isporuke"
+	},
+	"PreferMailFormat.label": {
+		"message": "Preferira primati poruke oblikovane kao:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "v"
+	},
+	"Unknown.label": {
+		"message": "Nepoznato"
+	},
+	"PlainText.label": {
+		"message": "Obični tekst"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "??Public keys??"
 	},

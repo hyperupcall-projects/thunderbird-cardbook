@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "إكتب رسالة جديدة (نسخة مخفية / ن.ك.م)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "نسق التسليم"
+	},
+	"PreferMailFormat.label": {
+		"message": "يفضل استقبال الرسائل المنسقة ك‍:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "س"
+	},
+	"Unknown.label": {
+		"message": "مجهول"
+	},
+	"PlainText.label": {
+		"message": "نص صِرْف"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "مفاتيح عمومية"
 	},

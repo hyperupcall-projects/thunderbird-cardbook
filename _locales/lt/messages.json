@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Rašyti naują laišką (Nematoma kopija)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Siunčiamo laiško tipas"
+	},
+	"PreferMailFormat.label": {
+		"message": "Laiškus pageidauja gauti šiuo formatu:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "v"
+	},
+	"Unknown.label": {
+		"message": "Nežinoma"
+	},
+	"PlainText.label": {
+		"message": "Paprastas tekstas"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "??Public keys??"
 	},

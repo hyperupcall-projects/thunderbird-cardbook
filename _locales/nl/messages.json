@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Nieuw bericht aanmaken (blind copy / bcc)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Afleveropmaak"
+	},
+	"PreferMailFormat.label": {
+		"message": "Verkiest berichten te ontvangen opgesteld als:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "k"
+	},
+	"Unknown.label": {
+		"message": "Onbekend"
+	},
+	"PlainText.label": {
+		"message": "Platte tekst"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "Publieke sleutels"
 	},

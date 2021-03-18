@@ -795,6 +795,30 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				}
 			}
 
+			if (aCard.isAList) {
+				if (aReadOnly) {
+					document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
+				} else {
+					document.getElementById('PreferMailFormatReadWriteGroupbox').setAttribute('hidden', 'true');
+				}
+			} else {
+				let mailFormat = cardbookRepository.cardbookUtils.getMailFormatFromCard(aCard);
+				if (aReadOnly) {
+					if (mailFormat == "1") {
+						document.getElementById('PreferMailFormatReadOnlyGroupbox').removeAttribute('hidden');
+						document.getElementById('PreferMailFormatTextbox').value = cardbookRepository.extension.localeData.localizeMessage("PlainText.label");
+					} else if (mailFormat == "2") {
+						document.getElementById('PreferMailFormatReadOnlyGroupbox').removeAttribute('hidden');
+						document.getElementById('PreferMailFormatTextbox').value = cardbookRepository.extension.localeData.localizeMessage("HTML.label");
+					} else {
+						document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
+					}
+				} else {
+					document.getElementById('PreferMailFormatReadWriteGroupbox').removeAttribute('hidden');
+					document.getElementById("PreferMailFormatPopup").value = mailFormat;
+				}
+			}
+
 			var myRemainingOthers = [];
 			myRemainingOthers = cardbookWindowUtils.constructCustom(aReadOnly, 'pers', aCard.others);
 			

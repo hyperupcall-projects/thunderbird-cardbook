@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Új üzenet létrehozása (rejtett másolatok)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Kézbesítési formátum"
+	},
+	"PreferMailFormat.label": {
+		"message": "Az üzeneteket a következő formátumban szereti megkapni:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "k"
+	},
+	"Unknown.label": {
+		"message": "Ismeretlen"
+	},
+	"PlainText.label": {
+		"message": "Normál szöveg"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "Nyilvános kulcsok"
 	},

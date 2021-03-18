@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Scrie un mesaj nou (copie ascunsă/ bcc)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Format de trimitere"
+	},
+	"PreferMailFormat.label": {
+		"message": "Preferă să primească mesaje în format:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "r"
+	},
+	"Unknown.label": {
+		"message": "Necunoscut"
+	},
+	"PlainText.label": {
+		"message": "Text"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "Chei publice"
 	},

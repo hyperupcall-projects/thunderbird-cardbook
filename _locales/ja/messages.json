@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "新しいメッセージを作成（Bcc）"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "送信形式"
+	},
+	"PreferMailFormat.label": {
+		"message": "使用メール形式:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "v"
+	},
+	"Unknown.label": {
+		"message": "不明"
+	},
+	"PlainText.label": {
+		"message": "テキスト"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "公開鍵"
 	},

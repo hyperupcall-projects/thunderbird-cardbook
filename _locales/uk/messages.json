@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Написати лист «прихована копія»"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Формат доставки"
+	},
+	"PreferMailFormat.label": {
+		"message": "Вважає за краще отримувати пошту у форматі:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "в"
+	},
+	"Unknown.label": {
+		"message": "Невідомо"
+	},
+	"PlainText.label": {
+		"message": "Звичайний текст"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "??Public keys??"
 	},

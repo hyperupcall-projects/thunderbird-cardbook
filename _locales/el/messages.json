@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Γράψτε ένα νέο μήνυμα (Κρυφ. κοιν)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Μορφή παράδοσης"
+	},
+	"PreferMailFormat.label": {
+		"message": "Προτιμώμενη μορφή ληφθέντων μηνυμάτων:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "μ"
+	},
+	"Unknown.label": {
+		"message": "Άγνωστη"
+	},
+	"PlainText.label": {
+		"message": "Απλό κείμενο"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "??Public keys??"
 	},

@@ -5217,6 +5217,24 @@
 	"bccEmailCardFromCardsLabel": {
 		"message": "Napísať novú správu (skrytá kópia - bcc)"
 	},
+	"PreferMailFormatGroupbox.label": {
+		"message": "Doručiť vo formáte"
+	},
+	"PreferMailFormat.label": {
+		"message": "Preferuje príjem správ vo formáte:"
+	},
+	"PreferMailFormat.accesskey": {
+		"message": "v"
+	},
+	"Unknown.label": {
+		"message": "Nie je známe"
+	},
+	"PlainText.label": {
+		"message": "Iba text"
+	},
+	"HTML.label": {
+		"message": "HTML"
+	},
 	"publicKeysFromCards.label": {
 		"message": "Verejné kľúče"
 	},
