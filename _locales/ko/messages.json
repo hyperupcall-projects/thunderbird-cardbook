@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "중복된 연락처가 없습니다"
 	},
+	"targetCategoryLabel": {
+		"message": "결과"
+	},
+	"sourceCategoryLabel": {
+		"message": "소스"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Google은 vCard 표준을 준수하지 않기 때문에 실험 단계입니다."
 	},
@@ -4426,7 +4432,7 @@
 		"message": "S"
 	},
 	"URLPhoneBackgroundLabel": {
-		"message": "배경에서 실행"
+		"message": "백그라운드에서 실행"
 	},
 	"URLPhoneBackgroundAccesskey": {
 		"message": "S"
@@ -4825,7 +4831,7 @@
 		"message": "문서"
 	},
 	"sourceCodeLabel": {
-		"message": "??Source code??"
+		"message": "소스 코드"
 	},
 	"supportLabel": {
 		"message": "디버깅 지원"
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "C"
+	},
+	"moreEditionLabel": {
+		"message": "더 보기"
+	},
+	"moreEditionAccesskey": {
+		"message": "m"
+	},
+	"lessEditionLabel": {
+		"message": "줄이기"
+	},
+	"lessEditionAccesskey": {
+		"message": "l"
+	},
+	"mergeAllEditionLabel": {
+		"message": "모두 병합하기"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "추가"

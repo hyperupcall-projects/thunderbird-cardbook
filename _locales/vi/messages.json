@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Không tìm thấy địa chỉ liên hệ trùng lặp."
 	},
+	"targetCategoryLabel": {
+		"message": "kết quả"
+	},
+	"sourceCategoryLabel": {
+		"message": "nguồn"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Google sử dụng là thử nghiệm, bởi vì Google không tôn trọng các chuẩn Thẻ Ảo."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "g"
+	},
+	"moreEditionLabel": {
+		"message": "Xem thêm"
+	},
+	"moreEditionAccesskey": {
+		"message": "t"
+	},
+	"lessEditionLabel": {
+		"message": "Xem ít hơn"
+	},
+	"lessEditionAccesskey": {
+		"message": "h"
+	},
+	"mergeAllEditionLabel": {
+		"message": "??Merge All??"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Mới"

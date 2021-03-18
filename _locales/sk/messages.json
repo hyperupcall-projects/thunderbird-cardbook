@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Neboli nájdené žiadne zdvojené kontakty."
 	},
+	"targetCategoryLabel": {
+		"message": "výsledkov"
+	},
+	"sourceCategoryLabel": {
+		"message": "zdroj"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Používanie Google je experimentálne, pretože Google nerešpektuje štandardy vCard."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "A"
+	},
+	"moreEditionLabel": {
+		"message": "Zobraziť viac"
+	},
+	"moreEditionAccesskey": {
+		"message": "v"
+	},
+	"lessEditionLabel": {
+		"message": "Zobraziť menej"
+	},
+	"lessEditionAccesskey": {
+		"message": "m"
+	},
+	"mergeAllEditionLabel": {
+		"message": "Zlúčiť všetko"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "Z"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Pridať"

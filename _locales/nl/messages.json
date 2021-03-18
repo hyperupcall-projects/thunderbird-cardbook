@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Geen dubbele contactpersonen gevonden."
 	},
+	"targetCategoryLabel": {
+		"message": "resultaten weergeven"
+	},
+	"sourceCategoryLabel": {
+		"message": "bron"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Gebruik van Google is experimenteel, Google ondersteunt geen vCard-standaards."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "S"
+	},
+	"moreEditionLabel": {
+		"message": "Meer tonen"
+	},
+	"moreEditionAccesskey": {
+		"message": "e"
+	},
+	"lessEditionLabel": {
+		"message": "Minder tonen"
+	},
+	"lessEditionAccesskey": {
+		"message": "i"
+	},
+	"mergeAllEditionLabel": {
+		"message": "Alle samenvoegen"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "A"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Afdrukken"

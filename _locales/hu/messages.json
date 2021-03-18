@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Ismétlődő névjegyek nem található."
 	},
+	"targetCategoryLabel": {
+		"message": "találat"
+	},
+	"sourceCategoryLabel": {
+		"message": "forrás"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "A Google használata kísérleti, mert a Google nem tartja be a vCard szabványokat."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "B"
+	},
+	"moreEditionLabel": {
+		"message": "Több megjelenítése"
+	},
+	"moreEditionAccesskey": {
+		"message": "T"
+	},
+	"lessEditionLabel": {
+		"message": "Kevesebb megjelenítése"
+	},
+	"lessEditionAccesskey": {
+		"message": "K"
+	},
+	"mergeAllEditionLabel": {
+		"message": "Az összes egyesítése"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "A"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Hozzáad"

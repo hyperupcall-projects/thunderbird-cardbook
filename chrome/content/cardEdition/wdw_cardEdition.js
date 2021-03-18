@@ -330,6 +330,31 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		searchAvailableCards: function (aSelectedList) {
+			function addCardFromLongSearch(aCard) {
+				for (let added of wdw_cardEdition.cardbookeditlists.addedCards) {
+					if (added[0] == aCard.uid) {
+						return;
+					}
+				}
+				if (aCard.uid != document.getElementById('uidTextBox').value) {
+					wdw_cardEdition.cardbookeditlists.availableCards.push([aCard.uid, aCard.fn, aCard.lastname, aCard.firstname, cardbookRepository.cardbookUtils.getName(aCard), "CARD"]);
+				}
+			}
+			function addCardFromCategories(aCard) {
+				for (let available of wdw_cardEdition.cardbookeditlists.availableCards) {
+					if (available[0] == aCard.uid) {
+						return;
+					}
+				}
+				for (let added of wdw_cardEdition.cardbookeditlists.addedCards) {
+					if (added[0] == aCard.uid) {
+						return;
+					}
+				}
+				if (aCard.uid != document.getElementById('uidTextBox').value) {
+					wdw_cardEdition.cardbookeditlists.availableCards.push([aCard.uid, aCard.fn, aCard.lastname, aCard.firstname, cardbookRepository.cardbookUtils.getName(aCard), "CARD"]);
+				}
+			}
 			var listOfUid = [];
 			if (!aSelectedList) {
 				var myTree = document.getElementById('availableCardsTree');
@@ -342,18 +367,18 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			var myCurrentDirPrefId = document.getElementById('dirPrefIdTextBox').value;
 			if (myCurrentDirPrefId != "") {
 				for (var i in cardbookRepository.cardbookCardLongSearch[myCurrentDirPrefId]) {
+					// cards
 					if (i.includes(searchValue) || searchValue == "") {
 						for (let card of cardbookRepository.cardbookCardLongSearch[myCurrentDirPrefId][i]) {
-							if (card.dirPrefId == myCurrentDirPrefId) {
-								var found = false;
-								for (var k = 0; k < wdw_cardEdition.cardbookeditlists.addedCards.length; k++) {
-									if (wdw_cardEdition.cardbookeditlists.addedCards[k][0] == card.uid) {
-										found = true;
-										break;
-									}
-								}
-								if (!found && card.uid != document.getElementById('uidTextBox').value) {
-									wdw_cardEdition.cardbookeditlists.availableCards.push([card.uid, card.fn, card.lastname, card.firstname, cardbookRepository.cardbookUtils.getName(card), "CARD"]);
+							addCardFromLongSearch(card);
+						}
+					}
+					// categories
+					if (searchValue) {
+						for (let category of cardbookRepository.cardbookAccountsCategories[myCurrentDirPrefId]) {
+							if (category.toUpperCase().includes(searchValue)) {
+								for (let card of cardbookRepository.cardbookDisplayCards[myCurrentDirPrefId+"::categories::"+category].cards) {
+									addCardFromCategories(card);
 								}
 							}
 						}

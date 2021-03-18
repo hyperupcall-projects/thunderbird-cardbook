@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Дублирющихся контактов не найдено."
 	},
+	"targetCategoryLabel": {
+		"message": "результатов"
+	},
+	"sourceCategoryLabel": {
+		"message": "источник"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Использование Google в экспериментальной стадии, т.к. Google не руководствуется стандартами vCard."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "З"
+	},
+	"moreEditionLabel": {
+		"message": "Показать больше"
+	},
+	"moreEditionAccesskey": {
+		"message": "б"
+	},
+	"lessEditionLabel": {
+		"message": "Показать меньше"
+	},
+	"lessEditionAccesskey": {
+		"message": "м"
+	},
+	"mergeAllEditionLabel": {
+		"message": "??Merge All??"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Добавить"

@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Nėra pasikartojančių kontaktų."
 	},
+	"targetCategoryLabel": {
+		"message": "rezultatų"
+	},
+	"sourceCategoryLabel": {
+		"message": "išteklius"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Naudojimasis Google yra eksperimentinis, nes Google nesilaiko vCard standartų."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "Uždaryti"
+	},
+	"moreEditionLabel": {
+		"message": "Rodyti daugiau"
+	},
+	"moreEditionAccesskey": {
+		"message": "d"
+	},
+	"lessEditionLabel": {
+		"message": "Rodyti mažiau"
+	},
+	"lessEditionAccesskey": {
+		"message": "m"
+	},
+	"mergeAllEditionLabel": {
+		"message": "??Merge All??"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Pridėti"

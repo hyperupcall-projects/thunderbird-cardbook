@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Nie znaleziono powielonych wizytówek."
 	},
+	"targetCategoryLabel": {
+		"message": "wyników"
+	},
+	"sourceCategoryLabel": {
+		"message": "położenie"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Używanie Google jest w fazie testów (Google nie przestrzega standardów vCard)."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "k"
+	},
+	"moreEditionLabel": {
+		"message": "Więcej"
+	},
+	"moreEditionAccesskey": {
+		"message": "W"
+	},
+	"lessEditionLabel": {
+		"message": "Mniej"
+	},
+	"lessEditionAccesskey": {
+		"message": "M"
+	},
+	"mergeAllEditionLabel": {
+		"message": "??Merge All??"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Dodaj"

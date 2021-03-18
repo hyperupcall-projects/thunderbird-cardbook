@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Podvojenih stikov ni bilo najdenih."
 	},
+	"targetCategoryLabel": {
+		"message": "rezultatov"
+	},
+	"sourceCategoryLabel": {
+		"message": "pot"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Uporaba Googla je preskusna, ker Google ne spoštuje standarda vCard."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "Z"
+	},
+	"moreEditionLabel": {
+		"message": "Prikaži več"
+	},
+	"moreEditionAccesskey": {
+		"message": "v"
+	},
+	"lessEditionLabel": {
+		"message": "Prikaži manj"
+	},
+	"lessEditionAccesskey": {
+		"message": "m"
+	},
+	"mergeAllEditionLabel": {
+		"message": "??Merge All??"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Dodaj"

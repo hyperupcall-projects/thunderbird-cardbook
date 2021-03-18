@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Inga dubbletter av kontakter har hitats."
 	},
+	"targetCategoryLabel": {
+		"message": "resultat"
+	},
+	"sourceCategoryLabel": {
+		"message": "källa"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Google-funktionerna är experimentella, eftersom Google inte stödjer vCard-standarden korrekt."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "t"
+	},
+	"moreEditionLabel": {
+		"message": "Visa mer"
+	},
+	"moreEditionAccesskey": {
+		"message": "e"
+	},
+	"lessEditionLabel": {
+		"message": "Visa mindre"
+	},
+	"lessEditionAccesskey": {
+		"message": "i"
+	},
+	"mergeAllEditionLabel": {
+		"message": "??Merge All??"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Lägg till"

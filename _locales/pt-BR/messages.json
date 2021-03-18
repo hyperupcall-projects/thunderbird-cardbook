@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Nenhum contato duplicado foi encontrado"
 	},
+	"targetCategoryLabel": {
+		"message": "resultados"
+	},
+	"sourceCategoryLabel": {
+		"message": "origem"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "O uso do Google é experimental porque o Google não respeita os standards de vCard."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "F"
+	},
+	"moreEditionLabel": {
+		"message": "Mostrar mais"
+	},
+	"moreEditionAccesskey": {
+		"message": "a"
+	},
+	"lessEditionLabel": {
+		"message": "Mostrar menos"
+	},
+	"lessEditionAccesskey": {
+		"message": "e"
+	},
+	"mergeAllEditionLabel": {
+		"message": "Mesclar Todos"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Adicionar"

@@ -359,8 +359,17 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 
 		panelMenulistKeydown: function (aEvent, aType, aMenupopupName) {
 			let myMenupopup = document.getElementById(aMenupopupName);
+			let myMenulist = document.getElementById(aMenupopupName.replace("Menupopup", "Menulist"));
 			let myTextbox = document.getElementById(aMenupopupName.replace("Menupopup", "Textbox"));
 			switch (aEvent.key) {
+				case "Escape":
+					myMenupopup.hidePopup();
+					setTimeout(function() {
+							myMenulist.focus();
+						}, 0);
+					aEvent.stopImmediatePropagation();
+					aEvent.preventDefault();
+					return;
 				case "ArrowDown":
 				case "ArrowUp":
 					myMenupopup.openPopup(myMenupopup, "after_start", 0, 0, false, false);
@@ -411,6 +420,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					setTimeout(function() {
 							myMenulist.focus();
 						}, 0);
+					aEvent.stopImmediatePropagation();
 					aEvent.preventDefault();
 					return;
 				case "Enter":

@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "未找到重复联系人"
 	},
+	"targetCategoryLabel": {
+		"message": "结果"
+	},
+	"sourceCategoryLabel": {
+		"message": "来源"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Google 的使用是实验性的，因为 Google 不遵守 vCard 标准。"
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "C"
+	},
+	"moreEditionLabel": {
+		"message": "显示更多"
+	},
+	"moreEditionAccesskey": {
+		"message": "m"
+	},
+	"lessEditionLabel": {
+		"message": "显示更少"
+	},
+	"lessEditionAccesskey": {
+		"message": "l"
+	},
+	"mergeAllEditionLabel": {
+		"message": "合并全部"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "添加"

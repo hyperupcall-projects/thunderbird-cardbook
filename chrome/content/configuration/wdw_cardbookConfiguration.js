@@ -1729,7 +1729,7 @@ var wdw_cardbookConfiguration = {
 			document.getElementById('URLPhoneGroupbox').hidden = true;
 		} else {
 			document.getElementById('URLPhoneGroupbox').hidden = false;
-			if (wdw_cardbookConfiguration.allIMPPs['tel'].length == 1 && wdw_cardbookConfiguration.allIMPPs['tel'][0][2] == "url") {
+			if (wdw_cardbookConfiguration.allIMPPs['tel'].length == 1 && wdw_cardbookConfiguration.allIMPPs['tel'][0][2].toLowerCase() == "url") {
 				document.getElementById('URLPhoneURLLabel').disabled = false;
 				document.getElementById('URLPhoneURLTextBox').disabled = false;
 				document.getElementById('URLPhoneUserLabel').disabled = false;

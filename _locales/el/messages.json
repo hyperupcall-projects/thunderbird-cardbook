@@ -126,6 +126,12 @@
 	"noContactsDuplicated": {
 		"message": "Δεν βρέθηκαν διπλές επαφές."
 	},
+	"targetCategoryLabel": {
+		"message": "αποτελέσματα"
+	},
+	"sourceCategoryLabel": {
+		"message": "πηγή"
+	},
 	"serverWarningGoogleLabel": {
 		"message": "Η χρήση της Γκούγκλαρε είναι πειραματική, επειδή η Γκούγκλαρε δεν σέβεται τα πρότυπα εικονική κάρτα."
 	},
@@ -5567,6 +5573,24 @@
 	},
 	"closeEditionAccesskey": {
 		"message": "Κ"
+	},
+	"moreEditionLabel": {
+		"message": "Εμφάνιση περισσότερων"
+	},
+	"moreEditionAccesskey": {
+		"message": "π"
+	},
+	"lessEditionLabel": {
+		"message": "Εμφάνιση λιγότερων"
+	},
+	"lessEditionAccesskey": {
+		"message": "λ"
+	},
+	"mergeAllEditionLabel": {
+		"message": "??Merge All??"
+	},
+	"mergeAllEditionAccesskey": {
+		"message": "M"
 	},
 	"buttonAppendToListLabel": {
 		"message": "Νέα"
