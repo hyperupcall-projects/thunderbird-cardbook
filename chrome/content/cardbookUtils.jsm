@@ -1888,19 +1888,20 @@ var cardbookUtils = {
 
 	// 2 : HTML, 1 : PlainText, 0 : Unknown
 	getMailFormatFromCard: function (aCard) {
-		let prefer = "X-MOZILLA-HTML";
-		for (let other of aCard.others) {
-			let localDelim1 = other.indexOf(":",0);
-			if (localDelim1 >= 0) {
-				let header = other.substr(0,localDelim1).toUpperCase();
-				let trailer = other.substr(localDelim1+1, other.length).toUpperCase();
-				if (header == cardbookRepository.defaultEmailFormat) {
-					if (trailer == "TRUE") {
-						return 2;
-					} else if (trailer == "FALSE") {
-						return 1;
+		if (aCard) {
+			for (let other of aCard.others) {
+				let localDelim1 = other.indexOf(":",0);
+				if (localDelim1 >= 0) {
+					let header = other.substr(0,localDelim1).toUpperCase();
+					let trailer = other.substr(localDelim1+1, other.length).toUpperCase();
+					if (header == cardbookRepository.defaultEmailFormat) {
+						if (trailer == "TRUE") {
+							return 2;
+						} else if (trailer == "FALSE") {
+							return 1;
+						}
+						break;
 					}
-					break;
 				}
 			}
 		}
