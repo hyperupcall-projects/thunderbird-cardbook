@@ -495,7 +495,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					case "CREATEANDREPLACE":
 						cardbookRepository.deleteCards(myArgs.cardsIn, myActionId);
 					case "CREATE":
-						cardbookRepository.saveCard({}, myArgs.cardsOut[0], myActionId, true);
+						cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], myActionId, true);
 						break;
 				}
 				cardbookActions.endAction(myActionId);
@@ -520,7 +520,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				myOutCard.fn = myOutCard.fn + " " + cardbookRepository.extension.localeData.localizeMessage("fnDuplicatedMessage");
 				myOutCard.cardurl = "";
 				cardbookRepository.cardbookUtils.setCardUUID(myOutCard);
-				cardbookRepository.saveCard({}, myOutCard, myActionId, false);
+				cardbookRepository.saveCardFromUpdate({}, myOutCard, myActionId, false);
 			}
 			cardbookActions.endAction(myActionId);
 		},
@@ -595,7 +595,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 														[myOutCard.prefixname, myOutCard.firstname, myOutCard.othername, myOutCard.lastname, myOutCard.suffixname, myOutCard.nickname],
 														[myOutCard.org, myOutCard.title, myOutCard.role]);
 					if (myFn != myOutCard.fn && myOutCard.fn != "") {
-						cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
+						cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, false);
 						counter++;
 					}
 				}
@@ -2355,7 +2355,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myOutCard = new cardbookCardParser();
 					cardbookRepository.cardbookUtils.cloneCard(myCard, myOutCard);
 					cardbookRepository.addCategoryToCard(myOutCard, aCategory);
-					cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
+					cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, false);
 				}
 			}
 			cardbookActions.endAction(myActionId);
@@ -2375,7 +2375,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myOutCard = new cardbookCardParser();
 					cardbookRepository.cardbookUtils.cloneCard(myCard, myOutCard);
 					cardbookRepository.removeCategoryFromCard(myOutCard, aCategoryName);
-					cardbookRepository.saveCard(myCard, myOutCard, myActionId, true);
+					cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, true);
 				}
 			}
 			cardbookActions.endAction(myActionId);
@@ -2450,7 +2450,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 								} else if (aNodeType == "org") {
 									cardbookRepository.renameOrgFromCard(myOutCard, aNodeId, myNewNodeName);
 								}
-								cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
+								cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, false);
 							}
 						}
 						if (aNodeName in cardbookRepository.cardbookNodeColors) {
@@ -2522,7 +2522,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						} else if (aNodeType == "org") {
 							cardbookRepository.removeOrgFromCard(myOutCard, aNodeId);
 						}
-						cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
+						cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, false);
 					}
 					if (aNodeType == "categories") {
 						function delCat(aDirPrefId1) {
@@ -2652,7 +2652,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 				for (var i in myDirPrefIds) {
 					cardbookRepository.cardbookUtils.addMemberstoCard(myDirPrefIds[i].list, myDirPrefIds[i].members, "group");
-					cardbookRepository.saveCard({}, myDirPrefIds[i].list, myActionId, true);
+					cardbookRepository.saveCardFromUpdate({}, myDirPrefIds[i].list, myActionId, true);
 				}
 				cardbookActions.endAction(myActionId);
 			}
@@ -2695,11 +2695,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					if (aNodeType == "categories") {
 						cardbookRepository.removeCategoryFromCard(myOutCard, aNodeName);
 					}
-					cardbookRepository.saveCard(myCard, myOutCard, myActionId, true);
+					cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, true);
 				}
 				for (var i in myDirPrefIds) {
 					cardbookRepository.cardbookUtils.addMemberstoCard(myDirPrefIds[i].list, myDirPrefIds[i].members, "group");
-					cardbookRepository.saveCard({}, myDirPrefIds[i].list, myActionId, true);
+					cardbookRepository.saveCardFromUpdate({}, myDirPrefIds[i].list, myActionId, true);
 				}
 				cardbookActions.endAction(myActionId);
 			}
@@ -2728,7 +2728,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 								var myOutCard = new cardbookCardParser();
 								cardbookRepository.cardbookUtils.cloneCard(myTargetCard, myOutCard);
 								cardbookRepository.addCategoryToCard(myOutCard, myCategoryName);
-								cardbookRepository.saveCard(myTargetCard, myOutCard, myActionId, true);
+								cardbookRepository.saveCardFromUpdate(myTargetCard, myOutCard, myActionId, true);
 								cardbookRepository.cardbookUtils.formatStringForOutput("cardAddedToCategory", [myDirPrefIdName, myOutCard.fn, myCategoryName]);
 							}
 						}
@@ -2745,7 +2745,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 										var myOutCard = new cardbookCardParser();
 										cardbookRepository.cardbookUtils.cloneCard(myTargetCard, myOutCard);
 										cardbookRepository.addCategoryToCard(myOutCard, myCategoryName);
-										cardbookRepository.saveCard(myTargetCard, myOutCard, myActionId, true);
+										cardbookRepository.saveCardFromUpdate(myTargetCard, myOutCard, myActionId, true);
 										cardbookRepository.cardbookUtils.formatStringForOutput("cardAddedToCategory", [myDirPrefIdName, myOutCard.fn, myCategoryName]);
 									}
 								}
@@ -2898,7 +2898,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 				
 				cardbookRepository.cardbookTypes.rebuildAllPGs(myOutCard);
-				cardbookRepository.saveCard(myCard, myOutCard, myActionId, false);
+				cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, false);
 				cardbookRepository.cardbookLog.updateStatusProgressInformation(cardbookRepository.extension.localeData.localizeMessage("linePastedToCard", [myOutCard.fn]));
 			}
 			cardbookActions.endAction(myActionId);

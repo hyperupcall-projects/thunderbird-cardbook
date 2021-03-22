@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "r"
 	},
+	"custom.print.label": {
+		"message": "Bidang Khusus"
+	},
+	"custom.print.accesskey": {
+		"message": "B"
+	},
 	"categories.print.label": {
 		"message": "Kategori"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "Acara"
+	},
+	"event.print.accesskey": {
+		"message": "A"
 	},
 	"note.print.label": {
 		"message": "Catatan"

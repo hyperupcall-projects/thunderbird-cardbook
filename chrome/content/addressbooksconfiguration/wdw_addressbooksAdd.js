@@ -856,11 +856,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			} else {
 				aCheckbox1.setAttribute('disabled', true);
 			}
-			var aCheckbox2 = document.createXULElement('checkbox');
-			aRow.appendChild(aCheckbox2);                                              
-			aCheckbox2.setAttribute('checked', false);
-			aCheckbox2.setAttribute('id', 'urnuuidCheckbox' + aId);
-			aCheckbox2.setAttribute("aria-labelledby", "namesPageUrnuuidLabel");
 		},
 
 		loadNames: function () {
@@ -1192,7 +1187,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						var aAddressbookVCard = document.getElementById('vCardVersionPageName' + i).value;
 						var aAddressbookDBCached = document.getElementById('DBCachedCheckbox' + i).checked;
 						var aAddressbookURL = document.getElementById('URLTextbox' + i).value;
-						var aAddressbookUrnuuid = document.getElementById('urnuuidCheckbox' + i).checked;
 						var aAddressbookUsername = aCheckbox.getAttribute('username');
 						var aAddressbookValidationType = aCheckbox.getAttribute('validationType');
 						var aAddressbookActionType = aCheckbox.getAttribute('actionType');
@@ -1205,13 +1199,13 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 							}
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, url: aAddressbookURL, name: aAddressbookName, username: aAddressbookUsername, color: aAddressbookColor,
 																	vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId,
-																	urnuuid: aAddressbookUrnuuid, DBcached: aAddressbookDBCached, firstAction: false});
+																	DBcached: aAddressbookDBCached, firstAction: false});
 						} else if (myType == "LOCALDB") {
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, name: aAddressbookName, username: "", color: aAddressbookColor, vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId,
-																		urnuuid: aAddressbookUrnuuid, DBcached: true, firstAction: false});
+																		DBcached: true, firstAction: false});
 						} else if (myType == "FILE" || myType == "DIRECTORY") {
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, actionType: aAddressbookActionType, file: wdw_addressbooksAdd.gFile, name: aAddressbookName, username: "",
-																	color: aAddressbookColor, vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId, urnuuid: aAddressbookUrnuuid, DBcached: false, firstAction: false});
+																	color: aAddressbookColor, vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId, DBcached: false, firstAction: false});
 						} else if (myType == "STANDARD") {
 							if (window.arguments[0].action == "first") {
 								var aFirstAction = true;
@@ -1221,7 +1215,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 							wdw_addressbooksAdd.gFinishParams.push({type: "STANDARD", sourceDirPrefId: aAddressbookSourceDirPrefId,
 																name: aAddressbookName, username: "", color: aAddressbookColor, vcard: aAddressbookVCard, readonly: false,
 																dirPrefId: aAddressbookId, collected: aAddressbookSourceCollected,
-																urnuuid: aAddressbookUrnuuid, DBcached: true, firstAction: aFirstAction});
+																DBcached: true, firstAction: aFirstAction});
 						}
 					}
 					i++;
@@ -1240,7 +1234,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				var myAccount = wdw_addressbooksAdd.gFinishParams[i];
 				if (window.arguments[0].action == "search" && window.arguments[0].dirPrefId) {
 					wdw_cardbook.modifySearchAddressbook(myAccount.dirPrefId, myAccount.name, myAccount.color, myAccount.vcard, myAccount.readonly,
-													myAccount.urnuuid, myAccount.searchDef);
+													false, myAccount.searchDef);
 				} else {
 					if (myAccount.type === "SEARCH") {
 						var myFile = cardbookRepository.getRuleFile(myAccount.dirPrefId);
@@ -1250,7 +1244,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
 						cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, myAccount.searchDef, "UTF8");
 						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myFile.path, myAccount.username, myAccount.color,
-																	myAccount.enabled, true, myAccount.vcard, false, myAccount.urnuuid,
+																	myAccount.enabled, true, myAccount.vcard, false, false,
 																	myAccount.DBcached, false, "0", true);
 						cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(myAccount.dirPrefId);
 					} else  if (cardbookRepository.cardbookUtils.isMyAccountRemote(myAccount.type)) {
@@ -1263,7 +1257,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 							cardbookRepository.addAccountToCollected(myAccount.dirPrefId);
 						}
 						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, "LOCALDB", "", myAccount.username, myAccount.color,
-																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	true, true, myAccount.vcard, myAccount.readonly, false,
 																	myAccount.DBcached, true, "60", true);
 						cardbookRepository.cardbookSynchronization.initMultipleOperations(myAccount.dirPrefId);
 						cardbookRepository.cardbookDirRequest[myAccount.dirPrefId]++;
@@ -1276,11 +1270,11 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						}
 					} else if (myAccount.type === "LOCALDB") {
 						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, "", myAccount.username, myAccount.color,
-																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	true, true, myAccount.vcard, myAccount.readonly, false,
 																	myAccount.DBcached, true, "60", true);
 					} else if (myAccount.type === "FILE") {
 						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myAccount.file.path, myAccount.username, myAccount.color,
-																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	true, true, myAccount.vcard, myAccount.readonly, false,
 																	myAccount.DBcached, true, "60", true);
 						cardbookRepository.cardbookSynchronization.initMultipleOperations(myAccount.dirPrefId);
 						cardbookRepository.cardbookFileRequest[myAccount.dirPrefId]++;
@@ -1326,7 +1320,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 							}
 						}
 						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myDir.path, myAccount.username, myAccount.color,
-																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
+																	true, true, myAccount.vcard, myAccount.readonly, false,
 																	myAccount.DBcached, true, "60", true);
 						cardbookRepository.cardbookSynchronization.initMultipleOperations(myAccount.dirPrefId);
 						cardbookRepository.cardbookDirRequest[myAccount.dirPrefId]++;

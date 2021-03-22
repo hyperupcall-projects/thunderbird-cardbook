@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "о"
 	},
+	"custom.print.label": {
+		"message": "Пользовательсткие поля"
+	},
+	"custom.print.accesskey": {
+		"message": "П"
+	},
 	"categories.print.label": {
 		"message": "Категории"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "События"
+	},
+	"event.print.accesskey": {
+		"message": "C"
 	},
 	"note.print.label": {
 		"message": "Заметка"

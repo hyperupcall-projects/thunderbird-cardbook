@@ -350,31 +350,15 @@ var cardbookRepository = {
 	currentUndoId : 0,
 
 	loadCustoms: function () {
-		// for file opened with version <= 19.6
-		var typeList = [ 'Name', 'Org' ];
-		var numberList = [ '1', '2' ];
-		for (var i in typeList) {
-			var myTargetNumber = 0;
-			for (var j in numberList) {
-				try {
-					var mySourceField = "extensions.cardbook.customs.customField" + numberList[j] + typeList[i];
-					var mySourceValue = cardbookRepository.cardbookPreferences.getStringPref(mySourceField);
-					if (typeList[i] === "Name") {
-						var myTargetType = "pers";
-					} else {
-						var myTargetType = "org";
-					}
-					if (mySourceValue != "") {
-						cardbookRepository.cardbookPreferences.setCustomFields(myTargetType, myTargetNumber, mySourceValue);
-						myTargetNumber++;
-					}
-					Services.prefs.deleteBranch(mySourceField);
-				}
-				catch (e) {}
-			}
-		}
-		cardbookRepository.customFields = {};
 		cardbookRepository.customFields = cardbookRepository.cardbookPreferences.getAllCustomFields();
+		// for file opened with version <= 57.3
+		if (cardbookRepository.customFields.pers.length) {
+			for (let customLine of cardbookRepository.customFields.pers) {
+				cardbookRepository.cardbookPreferences.setCustomFields('personal', customLine[2], customLine[0] + ":" + customLine[1]);
+			}
+			cardbookRepository.cardbookPreferences.delCustomFields("pers");
+			cardbookRepository.customFields = cardbookRepository.cardbookPreferences.getAllCustomFields();
+		}
 		cardbookRepository.loadPossibleCustomFields();
 	},
 
@@ -382,8 +366,8 @@ var cardbookRepository = {
 		for (let myCode in cardbookRepository.possibleCustomFields) {
 			cardbookRepository.possibleCustomFields[myCode].label = cardbookRepository.extension.localeData.localizeMessage(myCode.replace(/^X-/, "").replace(/-/g, "").toLowerCase() + "Label");
 			let found = false;
-			for (let j = 0; j < cardbookRepository.customFields.pers.length; j++) {
-				if (cardbookRepository.customFields.pers[j][0] == myCode) {
+			for (let j = 0; j < cardbookRepository.customFields.personal.length; j++) {
+				if (cardbookRepository.customFields.personal[j][0] == myCode) {
 					found = true;
 					break;
 				}
@@ -393,10 +377,10 @@ var cardbookRepository = {
 	},
 
 	writePossibleCustomFields: function () {
-		let myCount = cardbookRepository.customFields.pers.length;
+		let myCount = cardbookRepository.customFields.personal.length;
 		for (let myCode in cardbookRepository.possibleCustomFields) {
 			if (cardbookRepository.possibleCustomFields[myCode].add && !cardbookRepository.possibleCustomFields[myCode].added) {
-				cardbookRepository.cardbookPreferences.setCustomFields('pers', myCount, myCode + ":" + cardbookRepository.possibleCustomFields[myCode].label);
+				cardbookRepository.cardbookPreferences.setCustomFields('personal', myCount, myCode + ":" + cardbookRepository.possibleCustomFields[myCode].label);
 				cardbookRepository.possibleCustomFields[myCode].added = true;
 				myCount++;
 			}
@@ -1325,7 +1309,7 @@ var cardbookRepository = {
 				var myOutCard = new cardbookCardParser();
 				cardbookRepository.cardbookUtils.cloneCard(card, myOutCard);
 				cardbookRepository.removeCategoryFromCard(myOutCard, aCategoryName);
-				cardbookRepository.saveCard(card, myOutCard, null, false);
+				cardbookRepository.saveCardFromUpdate(card, myOutCard, null, false);
 			}
 		}
 	},
@@ -1853,6 +1837,16 @@ var cardbookRepository = {
 		}
 	},
 
+	saveCardFromUpdate: function(aOldCard, aNewCard, aActionId, aCheckCategory) {
+		cardbookRepository.cardbookUtils.setCalculatedFields(aNewCard);
+		cardbookRepository.saveCard(aOldCard, aNewCard, aActionId, aCheckCategory);
+	},
+
+	saveCardFromMove: function(aOldCard, aNewCard, aActionId, aCheckCategory) {
+		cardbookRepository.cardbookUtils.setCalculatedFieldsWithoutRev(aNewCard);
+		cardbookRepository.saveCard(aOldCard, aNewCard, aActionId, aCheckCategory);
+	},
+
 	saveCard: function(aOldCard, aNewCard, aActionId, aCheckCategory) {
 		try {
 			if (cardbookRepository.cardbookPreferences.getReadOnly(aNewCard.dirPrefId) || !cardbookRepository.cardbookPreferences.getEnabled(aNewCard.dirPrefId)) {
@@ -1886,7 +1880,6 @@ var cardbookRepository = {
 				}
 			}
 
-			cardbookRepository.cardbookUtils.setCalculatedFields(aNewCard);
 			// Existing card
 			if (aOldCard.dirPrefId && cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid] && aOldCard.dirPrefId == aNewCard.dirPrefId) {
 				var myCard = cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid];

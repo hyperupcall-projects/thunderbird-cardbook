@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "Ε"
 	},
+	"custom.print.label": {
+		"message": "Προσαρμοσμένα πεδία"
+	},
+	"custom.print.accesskey": {
+		"message": "Π"
+	},
 	"categories.print.label": {
 		"message": "Κατηγορίες"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "ν"
+	},
+	"event.print.label": {
+		"message": "Συμβάντα"
+	},
+	"event.print.accesskey": {
+		"message": "Σ"
 	},
 	"note.print.label": {
 		"message": "Σημειώσεις"

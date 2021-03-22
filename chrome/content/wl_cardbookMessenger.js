@@ -728,7 +728,7 @@ function onLoad(wasAlreadyOpen) {
 															<column flex="1"/>
 														</columns>
 											
-														<rows id="persRows">
+														<rows id="personalRows">
 															<row id="lastnameRow" align="center">
 																<label id="lastnameLabel" value="__MSG_lastnameLabel__" control="lastnameTextBox" class="header"/>
 																<html:input id="lastnameTextBox" fieldName="lastname"/>

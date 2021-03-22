@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "o"
 	},
+	"custom.print.label": {
+		"message": "Câmpuri personalizate"
+	},
+	"custom.print.accesskey": {
+		"message": "i"
+	},
 	"categories.print.label": {
 		"message": "Categorii"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "Evenimente"
+	},
+	"event.print.accesskey": {
+		"message": "E"
 	},
 	"note.print.label": {
 		"message": "Notițe"

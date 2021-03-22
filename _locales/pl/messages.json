@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "s"
 	},
+	"custom.print.label": {
+		"message": "Własne pola"
+	},
+	"custom.print.accesskey": {
+		"message": "W"
+	},
 	"categories.print.label": {
 		"message": "Kategorie"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "R"
+	},
+	"event.print.label": {
+		"message": "Wydarzenia"
+	},
+	"event.print.accesskey": {
+		"message": "W"
 	},
 	"note.print.label": {
 		"message": "Notatki"

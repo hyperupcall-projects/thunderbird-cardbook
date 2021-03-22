@@ -2554,7 +2554,6 @@ var cardbookSynchronization = {
 								}
 							}
 							myCard.version = cardbookRepository.cardbookPreferences.getVCardVersion(aParams.aPrefId);
-							cardbookRepository.cardbookUtils.setCalculatedFields(myCard);
 							if (myCard.fn == "") {
 								cardbookRepository.cardbookUtils.getDisplayedName(myCard, myCard.dirPrefId,
 																	[myCard.prefixname, myCard.firstname, myCard.othername, myCard.lastname, myCard.suffixname, myCard.nickname],
@@ -2650,17 +2649,17 @@ var cardbookSynchronization = {
 					aNewCard.cardurl = "";
 					aNewCard.fn = aNewCard.fn + " " + cardbookRepository.extension.localeData.localizeMessage("fnDuplicatedMessage");
 					cardbookRepository.cardbookUtils.setCardUUID(aNewCard);
-					cardbookRepository.saveCard({}, aNewCard, aActionId, true);
+					cardbookRepository.saveCardFromUpdate({}, aNewCard, aActionId, true);
 					break;
 				case "write":
-					cardbookRepository.saveCard({}, aNewCard, aActionId, true);
+					cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
 					break;
 				case "update":
 					if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 						var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
-						cardbookRepository.saveCard(myTargetCard, aNewCard, aActionId, true);
+						cardbookRepository.saveCardFromMove(myTargetCard, aNewCard, aActionId, true);
 					} else {
-						cardbookRepository.saveCard({}, aNewCard, aActionId, true);
+						cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
 					}
 					break;
 				case "merge":
@@ -2668,11 +2667,11 @@ var cardbookSynchronization = {
 					var myArgs = {cardsIn: [myTargetCard, aNewCard], cardsOut: [], hideCreate: false, action: ""};
 					var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
 					if (myArgs.action == "CREATE") {
-						cardbookRepository.saveCard({}, myArgs.cardsOut[0], aActionId, true);
+						cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
 					} else if (myArgs.action == "CREATEANDREPLACE") {
 						cardbookRepository.currentAction[aActionId].totalCards = cardbookRepository.currentAction[aActionId].totalCards + myArgs.cardsIn.length;
 						cardbookRepository.deleteCards(myArgs.cardsIn, aActionId);
-						cardbookRepository.saveCard({}, myArgs.cardsOut[0], aActionId, true);
+						cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
 					}
 					break;
 			}

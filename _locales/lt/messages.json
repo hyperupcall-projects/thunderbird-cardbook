@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "o"
 	},
+	"custom.print.label": {
+		"message": "Pasirinktiniai laukai"
+	},
+	"custom.print.accesskey": {
+		"message": "a"
+	},
 	"categories.print.label": {
 		"message": "Kategorijos"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "T"
+	},
+	"event.print.label": {
+		"message": "Įvykius"
+	},
+	"event.print.accesskey": {
+		"message": "v"
 	},
 	"note.print.label": {
 		"message": "Pastabos"

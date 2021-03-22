@@ -413,7 +413,7 @@
         }
 	},
 	"synchroCategoriesDeletedOnDisk": {
-		"message": "$P1$ : Catégories supprimées s : $P2$",
+		"message": "$P1$ : Catégories supprimées localement : $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "o"
 	},
+	"custom.print.label": {
+		"message": "Champs personnalisés"
+	},
+	"custom.print.accesskey": {
+		"message": "h"
+	},
 	"categories.print.label": {
 		"message": "Catégories"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "Évènements"
+	},
+	"event.print.accesskey": {
+		"message": "v"
 	},
 	"note.print.label": {
 		"message": "Notes"

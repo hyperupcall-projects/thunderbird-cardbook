@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "B"
 	},
+	"custom.print.label": {
+		"message": "Benutzerdefinierte Felder"
+	},
+	"custom.print.accesskey": {
+		"message": "e"
+	},
 	"categories.print.label": {
 		"message": "Kategorien"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "Termine"
+	},
+	"event.print.accesskey": {
+		"message": "T"
 	},
 	"note.print.label": {
 		"message": "Notizen"

@@ -42,7 +42,7 @@ if ("undefined" == typeof(ovl_collected)) {
 						var myNewCard = new cardbookCardParser();
 						cardbookRepository.cardbookUtils.cloneCard(myCard, myNewCard);
 						myNewCard.fn = aDisplayName;
-						cardbookRepository.saveCard(myCard, myNewCard, myActionId, true);
+						cardbookRepository.saveCardFromUpdate(myCard, myNewCard, myActionId, true);
 					}
 				}
 			}

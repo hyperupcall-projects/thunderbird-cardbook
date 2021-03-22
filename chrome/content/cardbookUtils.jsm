@@ -1428,7 +1428,7 @@ var cardbookUtils = {
 		for (let field of cardbookRepository.allColumns.org) {
 			tmpArray.push([cardbookRepository.extension.localeData.localizeMessage(field + "Label"), field]);
 		}
-		for (let type of ["pers", "org"]) {
+		for (let type of ["personal", "org"]) {
 			for (let field of cardbookRepository.customFields[type]) {
 				tmpArray.push([field[1], field[0]]);
 			}

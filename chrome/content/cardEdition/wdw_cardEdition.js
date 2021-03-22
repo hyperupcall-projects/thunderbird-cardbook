@@ -752,7 +752,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					}
 				}
 			}
-			for (let type of ['pers', 'org']) {
+			for (let type of ['personal', 'org']) {
 				for (let i = 0; i < cardbookRepository.customFields[type].length; i++) {
 					if (isElementInPref(cardbookRepository.customFields[type][i][0]) || document.getElementById('customField' + i + type + 'TextBox').value) {
 						document.getElementById('customField' + i + type + 'Row').removeAttribute('hidden');

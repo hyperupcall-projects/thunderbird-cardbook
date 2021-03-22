@@ -129,7 +129,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 					aCard.others.push(cardbookRepository.defaultEmailFormat + ":TRUE");
 				}
 
-				cardbookRepository.saveCard({}, myCard, "", true);
+				cardbookRepository.saveCardFromUpdate({}, myCard, "", true);
 
 				var email = aABCard.getProperty("PrimaryEmail", "");
 				var emailValue = aABCard.getProperty("PopularityIndex", "0");
@@ -213,7 +213,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 
 							cardbookRepository.cardbookUtils.addMemberstoCard(myCard, myTargetMembers, "group");
 							
-							cardbookRepository.saveCard({}, myCard, "", true);
+							cardbookRepository.saveCardFromUpdate({}, myCard, "", true);
 							cardbookRepository.cardbookServerCardSyncDone[aDirPrefIdTarget]++;
 
 							wdw_migrate.allLists[listName].solved = true;

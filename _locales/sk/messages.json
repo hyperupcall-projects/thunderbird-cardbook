@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "Z"
 	},
+	"custom.print.label": {
+		"message": "Vlastné polia"
+	},
+	"custom.print.accesskey": {
+		"message": "V"
+	},
 	"categories.print.label": {
 		"message": "Kategórie"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "Udalosti"
+	},
+	"event.print.accesskey": {
+		"message": "d"
 	},
 	"note.print.label": {
 		"message": "Poznámky"

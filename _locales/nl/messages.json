@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "o"
 	},
+	"custom.print.label": {
+		"message": "Eigen rubrieken"
+	},
+	"custom.print.accesskey": {
+		"message": "E"
+	},
 	"categories.print.label": {
 		"message": "Categorieën"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "Gebeurtenissen"
+	},
+	"event.print.accesskey": {
+		"message": "G"
 	},
 	"note.print.label": {
 		"message": "Notities"

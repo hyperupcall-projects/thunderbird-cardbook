@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "p"
 	},
+	"custom.print.label": {
+		"message": "Tùy biến"
+	},
+	"custom.print.accesskey": {
+		"message": "T"
+	},
 	"categories.print.label": {
 		"message": "Danh mục"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "Sự kiện"
+	},
+	"event.print.accesskey": {
+		"message": "S"
 	},
 	"note.print.label": {
 		"message": "Lưu ý"

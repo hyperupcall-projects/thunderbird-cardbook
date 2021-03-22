@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "A"
 	},
+	"custom.print.label": {
+		"message": "Anpassade fält"
+	},
+	"custom.print.accesskey": {
+		"message": "f"
+	},
 	"categories.print.label": {
 		"message": "Grupper"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "L"
+	},
+	"event.print.label": {
+		"message": "Händelser"
+	},
+	"event.print.accesskey": {
+		"message": "H"
 	},
 	"note.print.label": {
 		"message": "Anteckningar"

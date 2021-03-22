@@ -5469,6 +5469,12 @@
 	"org.print.accesskey": {
 		"message": "o"
 	},
+	"custom.print.label": {
+		"message": "Prilagodi polja"
+	},
+	"custom.print.accesskey": {
+		"message": "P"
+	},
 	"categories.print.label": {
 		"message": "Kategorije"
 	},
@@ -5504,6 +5510,12 @@
 	},
 	"url.print.accesskey": {
 		"message": "U"
+	},
+	"event.print.label": {
+		"message": "Događaje"
+	},
+	"event.print.accesskey": {
+		"message": "D"
 	},
 	"note.print.label": {
 		"message": "Napomene"

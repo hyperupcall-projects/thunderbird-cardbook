@@ -126,7 +126,7 @@ var cardbookIndexedDB = {
 			if (card) {
 				aCard.etag = card.etag;
 			}
-			cardbookRepository.saveCard({}, aCard, aActionId, false);
+			cardbookRepository.saveCardFromMove({}, aCard, aActionId, false);
 			cardbookRepository.cardbookUtils.notifyObservers(cardbookRepository.currentAction[aActionId].actionCode);
 		};
 		
@@ -681,7 +681,7 @@ var cardbookIndexedDB = {
 					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : executing undo " + cardbookRepository.currentUndoId + " updating myCardToCreate.cbid : " + myCardToCreate.cbid);
 					cardbookRepository.cardbookUtils.addTagUpdated(myCardToCreate);
 					myCardToCreate.etag = myCardToDelete.etag;
-					cardbookRepository.saveCard(myCardToDelete, myCardToCreate, myActionId, false);
+					cardbookRepository.saveCardFromMove(myCardToDelete, myCardToCreate, myActionId, false);
 				}
 			}
 			for (let myCatToDelete of item.newCats) {
@@ -768,7 +768,7 @@ var cardbookIndexedDB = {
 					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : executing redo " + cardbookRepository.currentUndoId + " updating myCardToCreate.cbid : " + myCardToCreate.cbid);
 					cardbookRepository.cardbookUtils.addTagUpdated(myCardToCreate);
 					myCardToCreate.etag = myCardToDelete.etag;
-					cardbookRepository.saveCard(myCardToDelete, myCardToCreate, myActionId, false);
+					cardbookRepository.saveCardFromMove(myCardToDelete, myCardToCreate, myActionId, false);
 				}
 			}
 			for (let myCatToDelete of item.oldCats) {
