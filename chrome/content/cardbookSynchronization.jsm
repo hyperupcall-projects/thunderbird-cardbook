@@ -95,8 +95,8 @@ var cardbookSynchronization = {
 		cardbookRepository.cardbookServerGetCardForMergeResponse[aPrefId] = 0;
 		cardbookRepository.cardbookServerGetCardForMergeError[aPrefId] = 0;
 		cardbookRepository.cardbookServerMultiGetArray[aPrefId] = [];
-		cardbookRepository.cardbookServerMultiGetGoogleArray[aPrefId] = {};	
-		cardbookRepository.cardbookServerMultiPutGoogleArray[aPrefId] = {};	
+		cardbookRepository.cardbookServerMultiGetGoogleArray[aPrefId] = {};
+		cardbookRepository.cardbookServerMultiPutGoogleArray[aPrefId] = {};
 		cardbookRepository.cardbookServerSyncParams[aPrefId] = [];
 		cardbookRepository.cardbookServerMultiGetRequest[aPrefId] = 0;
 		cardbookRepository.cardbookServerMultiGetResponse[aPrefId] = 0;
@@ -695,7 +695,7 @@ var cardbookSynchronization = {
 						}
 						setTimeout(function() {
 								cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, params, cardbookRepository.cardbookSynchronizationGoogle.serverGetCardLabels);
-						}, 4000);
+						}, 2000);
 					} else {
 						cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 						// if aCard and aCard have the same cached medias
