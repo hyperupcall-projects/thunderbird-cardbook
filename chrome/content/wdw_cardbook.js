@@ -1024,8 +1024,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					if (myDirPrefIdType !== "SEARCH") {
 							if (myDirPrefIdEnabled) {
 								if (!myDirPrefIdReadOnly) {
-									cardbookRepository.importConflictChoicePersist = false;
-									cardbookRepository.importConflictChoice = "update";
+									cardbookRepository.importConflictChoice[myDirPrefId] = "update";
 									var dataArray = myText.split("@@@@@");
 									if (dataArray.length) {
 										var myTopic = "cardsPasted";
@@ -1733,8 +1732,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 			var myDirPrefIdVCardVersion = cardbookRepository.cardbookPreferences.getVCardVersion(myDirPrefId);
 			var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId, myDirPrefIdVCardVersion);
-			cardbookRepository.importConflictChoicePersist = false;
-			cardbookRepository.importConflictChoice = "update";
+			cardbookRepository.importConflictChoice[myDirPrefId] = "update";
 			aEvent.preventDefault();
 			var myTopic = "cardsDragged";
 			var myActionId = cardbookActions.startAction(myTopic);

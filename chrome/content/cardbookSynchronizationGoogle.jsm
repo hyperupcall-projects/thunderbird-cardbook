@@ -215,6 +215,12 @@ var cardbookSynchronizationGoogle = {
 						cardbookSynchronizationGoogle.requestNewRefreshTokenForGoogleClassic(aConnection, cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic, aParams, aFollowAction);
 					} else {
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "getNewAccessTokenForGoogleClassic", aConnection.connUrl, status], "Error");
+						if (aParams.aActionType == "GET") {
+							cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
+							cardbookRepository.cardbookServerGetCardResponse[aConnection.connPrefId]++;
+						} else if (aParams.aActionType == "PUT") {
+							cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
+						}
 						cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 						cardbookRepository.cardbookAccessTokenError[aConnection.connPrefId]++;
 					}
@@ -462,8 +468,7 @@ var cardbookSynchronizationGoogle = {
 					var conflictResult = "keep";
 				} else {
 					var message = cardbookRepository.extension.localeData.localizeMessage("categoryDeletedOnDiskUpdatedOnServer", [aCatConnection.connDescription, myCacheCat.name]);
-					var askUserResult = cardbookSynchronization.askUser("category", message, "keep", "delete");
-					var conflictResult = askUserResult.result;
+					var conflictResult = cardbookSynchronization.askUser("category", aCatConnection.connPrefId, message, "keep", "delete");
 				}
 				
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCatConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -509,8 +514,7 @@ var cardbookSynchronizationGoogle = {
 					var conflictResult = "remote";
 				} else {
 					var message = cardbookRepository.extension.localeData.localizeMessage("categoryUpdatedOnBoth", [aCatConnection.connDescription, myCacheCat.name]);
-					var askUserResult = cardbookSynchronization.askUser("category", message, "local", "remote");
-					var conflictResult = askUserResult.result;
+					var conflictResult = cardbookSynchronization.askUser("category", aCatConnection.connPrefId, message, "local", "remote");
 				}
 				
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCatConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -630,8 +634,7 @@ var cardbookSynchronizationGoogle = {
 							var conflictResult = "delete";
 						} else {
 							var message = cardbookRepository.extension.localeData.localizeMessage("categoryUpdatedOnDiskDeletedOnServer", [aConnection.connDescription, aCategory.name]);
-							var askUserResult = cardbookSynchronization.askUser("category", message, "keep", "delete");
-							var conflictResult = askUserResult.result;
+							var conflictResult = cardbookSynchronization.askUser("category", aConnection.connPrefId, message, "keep", "delete");
 						}
 						
 						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);

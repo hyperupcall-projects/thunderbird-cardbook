@@ -4,7 +4,12 @@ var { AppConstants } = ChromeUtils.import("resource://gre/modules/AppConstants.j
 var { OS } = ChromeUtils.import("resource://gre/modules/osfile.jsm");
 
 var loader = Services.scriptloader;
-loader.loadSubScript("chrome://cardbook/content/cardbookIndexedDB.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIndexedDB.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCard.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCat.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBUndo.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js", this);
+
 loader.loadSubScript("chrome://cardbook/content/birthdays/cardbookBirthdaysUtils.js", this);
 loader.loadSubScript("chrome://cardbook/content/birthdays/ovl_birthdays.js", this);
 loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js", this);
@@ -116,6 +121,8 @@ var cardbookSynchronization = {
 		cardbookRepository.cardbookImageGetResponse[aPrefId] = 0;
 		cardbookRepository.cardbookImageGetError[aPrefId] = 0;
 		cardbookRepository.cardbookServerNotPushed[aPrefId] = 0;
+		cardbookRepository.importConflictChoice[aPrefId] = "";
+		cardbookRepository.importConflictChoicePersist[aPrefId] = false;
 	},
 
 	finishMultipleOperations: function(aPrefId) {
@@ -450,12 +457,22 @@ var cardbookSynchronization = {
 		return false;
 	},
 
-	askUser: function(aType, aMessage, aButton1, aButton2, aButton3, aButton4, aConfirmMessage, aConfirmValue) {
-		var myArgs = {type: aType, message: aMessage, button1: aButton1, button2: aButton2, button3: aButton3, button4: aButton4,
-						confirmMessage: aConfirmMessage, confirmValue: aConfirmValue,
-						result: "cancel", resultConfirm: false};
-		Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/wdw_cardbookAskUser.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
-		return {result: myArgs.result, resultConfirm: myArgs.resultConfirm};
+	askUser: function(aType, aDirPrefId, aMessage, aButton1, aButton2, aButton3, aButton4) {
+		if (cardbookRepository.importConflictChoicePersist[aDirPrefId] == true) {
+			return cardbookRepository.importConflictChoice[aDirPrefId];
+		} else {
+			let confirmMessage = cardbookRepository.extension.localeData.localizeMessage("askUserPersistMessage");
+			let myArgs = {type: aType, dirPrefId: aDirPrefId, message: aMessage, button1: aButton1, button2: aButton2, button3: aButton3, button4: aButton4,
+							confirmMessage: confirmMessage, confirmValue: false,
+							result: "cancel", resultConfirm: false};
+			Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/wdw_cardbookAskUser.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
+			cardbookRepository.importConflictChoicePersist[aDirPrefId] = myArgs.resultConfirm;
+			cardbookRepository.importConflictChoice[aDirPrefId] = myArgs.result;
+			if (cardbookRepository.importConflictChoicePersist[aDirPrefId] == true) {
+				cardbookRepository.cardbookUtils.notifyObservers("importConflictChoicePersist", aDirPrefId);
+			}
+			return cardbookRepository.importConflictChoice[aDirPrefId];
+		}
 	},
 	
 	getSlashedUrl: function (aUrl) {
@@ -997,8 +1014,7 @@ var cardbookSynchronization = {
 						var conflictResult = "delete";
 					} else {
 						var message = cardbookRepository.extension.localeData.localizeMessage("cardUpdatedOnDiskDeletedOnServer", [aConnection.connDescription, aCard.fn]);
-						var askUserResult = cardbookSynchronization.askUser("card", message, "keep", "delete");
-						var conflictResult = askUserResult.result;
+						var conflictResult = cardbookSynchronization.askUser("card", aConnection.connPrefId, message, "keep", "delete");
 					}
 					
 					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -1078,8 +1094,7 @@ var cardbookSynchronization = {
 					var conflictResult = "keep";
 				} else {
 					var message = cardbookRepository.extension.localeData.localizeMessage("cardDeletedOnDiskUpdatedOnServer", [aCardConnection.connDescription, myCacheCard.fn]);
-					var askUserResult = cardbookSynchronization.askUser("card", message, "keep", "delete");
-					var conflictResult = askUserResult.result;
+					var conflictResult = cardbookSynchronization.askUser("card", aCardConnection.connPrefId, message, "keep", "delete");
 				}
 				
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCardConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -1107,8 +1122,7 @@ var cardbookSynchronization = {
 					var conflictResult = "remote";
 				} else {
 					var message = cardbookRepository.extension.localeData.localizeMessage("cardUpdatedOnBoth", [aCardConnection.connDescription, myCacheCard.fn]);
-					var askUserResult = cardbookSynchronization.askUser("card", message, "local", "remote", "merge");
-					var conflictResult = askUserResult.result;
+					var conflictResult = cardbookSynchronization.askUser("card", aCardConnection.connPrefId, message, "local", "remote", "merge");
 				}
 				
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCardConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -2021,10 +2035,10 @@ var cardbookSynchronization = {
 						var myPrefIdType = cardbookRepository.cardbookPreferences.getType(aPrefId);
 						if (cardbookRepository.cardbookDBCardRequest[aPrefId] == 0 && cardbookRepository.cardbookUtils.isMyAccountRemote(myPrefIdType)) {
 							cardbookRepository.cardbookDBCardRequest[aPrefId]++;
-							cardbookIndexedDB.loadCards(aPrefId, aPrefName, cardbookIndexedDB.cardsComplete);
+							cardbookIDBCard.loadCards(aPrefId, aPrefName, cardbookIDBCard.cardsComplete);
 						} else if (cardbookRepository.cardbookDBCardRequest[aPrefId] == 0 && myPrefIdType === "LOCALDB") {
 							cardbookRepository.cardbookDBCardRequest[aPrefId]++;
-							cardbookIndexedDB.loadCards(aPrefId, aPrefName, cardbookIndexedDB.cardsComplete);
+							cardbookIDBCard.loadCards(aPrefId, aPrefName, cardbookIDBCard.cardsComplete);
 						} else if (cardbookRepository.cardbookFileRequest[aPrefId] == 0 && myPrefIdType == "FILE") {
 							cardbookRepository.cardbookFileRequest[aPrefId]++;
 							var myPrefUrl = cardbookRepository.cardbookPreferences.getUrl(aPrefId);
@@ -2252,7 +2266,7 @@ var cardbookSynchronization = {
 				|| (myPrefType == "DIRECTORY")) {
 				cardbookSynchronization.initMultipleOperations(aDirPrefId);
 				cardbookRepository.cardbookDBCatRequest[aDirPrefId]++;
-				cardbookIndexedDB.loadCategories(aDirPrefId, myPrefName, cardbookIndexedDB.catsComplete);
+				cardbookIDBCat.loadCategories(aDirPrefId, myPrefName, cardbookIDBCat.catsComplete);
 				cardbookSynchronization.waitForLoadFinished(aDirPrefId, myPrefName, aSync, aRunBirthdaysAfterLoad);
 			}
 		}
@@ -2427,8 +2441,7 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerCardSyncTotal[aParams.aPrefId]++;
 					}
 				}
-				cardbookRepository.importConflictChoicePersist = false;
-				cardbookRepository.importConflictChoice = "write";
+				cardbookRepository.importConflictChoice[aParams.aPrefId] = "write";
 				var cardContent = "";
 				for (let i = 0; i < fileContentArrayLength; i++) {
 					if (fileContentArray[i].toUpperCase().startsWith("BEGIN:VCARD")) {
@@ -2540,8 +2553,7 @@ var cardbookSynchronization = {
 					} else {
 						var start = 0;
 					}
-					cardbookRepository.importConflictChoicePersist = false;
-					cardbookRepository.importConflictChoice = "write";
+					cardbookRepository.importConflictChoice[aParams.aPrefId] = "write";
 					var fileContentArrayLength = fileContentArray.length
 					cardbookRepository.cardbookServerCardSyncTotal[aParams.aPrefId] = fileContentArrayLength - start;
 					for (var i = start; i < fileContentArrayLength; i++) {
@@ -2631,49 +2643,45 @@ var cardbookSynchronization = {
 				}
 			}
 
-			if (aAskUser && !cardbookRepository.importConflictChoicePersist && cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
+			if (aAskUser && cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 				var message = cardbookRepository.extension.localeData.localizeMessage("cardAlreadyExists", [myTargetPrefIdName, aNewCard.fn]);
-				var confirmMessage = cardbookRepository.extension.localeData.localizeMessage("askUserPersistMessage");
-				var askUserResult = cardbookSynchronization.askUser("card", message, "keep", "update", "duplicate", "merge", confirmMessage, false);
-				cardbookRepository.importConflictChoice = askUserResult.result;
-				cardbookRepository.importConflictChoicePersist = askUserResult.resultConfirm;
-				if (cardbookRepository.importConflictChoicePersist) {
-					cardbookRepository.cardbookUtils.notifyObservers("importConflictChoicePersist");
-				}
-			}
-			switch (cardbookRepository.importConflictChoice) {
-				case "cancel":
-				case "keep":
-					break;
-				case "duplicate":
-					aNewCard.cardurl = "";
-					aNewCard.fn = aNewCard.fn + " " + cardbookRepository.extension.localeData.localizeMessage("fnDuplicatedMessage");
-					cardbookRepository.cardbookUtils.setCardUUID(aNewCard);
-					cardbookRepository.saveCardFromUpdate({}, aNewCard, aActionId, true);
-					break;
-				case "write":
-					cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
-					break;
-				case "update":
-					if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
-						var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
-						cardbookRepository.saveCardFromMove(myTargetCard, aNewCard, aActionId, true);
-					} else {
+				var conflictResult = cardbookSynchronization.askUser("card", myTargetPrefId, message, "keep", "update", "duplicate", "merge");
+				switch (conflictResult) {
+					case "cancel":
+					case "keep":
+						break;
+					case "duplicate":
+						aNewCard.cardurl = "";
+						aNewCard.fn = aNewCard.fn + " " + cardbookRepository.extension.localeData.localizeMessage("fnDuplicatedMessage");
+						cardbookRepository.cardbookUtils.setCardUUID(aNewCard);
+						cardbookRepository.saveCardFromUpdate({}, aNewCard, aActionId, true);
+						break;
+					case "write":
 						cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
-					}
-					break;
-				case "merge":
-					var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
-					var myArgs = {cardsIn: [myTargetCard, aNewCard], cardsOut: [], hideCreate: false, action: ""};
-					var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
-					if (myArgs.action == "CREATE") {
-						cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
-					} else if (myArgs.action == "CREATEANDREPLACE") {
-						cardbookRepository.currentAction[aActionId].totalCards = cardbookRepository.currentAction[aActionId].totalCards + myArgs.cardsIn.length;
-						cardbookRepository.deleteCards(myArgs.cardsIn, aActionId);
-						cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
-					}
-					break;
+						break;
+					case "update":
+						if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
+							var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
+							cardbookRepository.saveCardFromMove(myTargetCard, aNewCard, aActionId, true);
+						} else {
+							cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
+						}
+						break;
+					case "merge":
+						var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
+						var myArgs = {cardsIn: [myTargetCard, aNewCard], cardsOut: [], hideCreate: false, action: ""};
+						var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
+						if (myArgs.action == "CREATE") {
+							cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
+						} else if (myArgs.action == "CREATEANDREPLACE") {
+							cardbookRepository.currentAction[aActionId].totalCards = cardbookRepository.currentAction[aActionId].totalCards + myArgs.cardsIn.length;
+							cardbookRepository.deleteCards(myArgs.cardsIn, aActionId);
+							cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
+						}
+						break;
+				}
+			} else {
+				cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
 			}
 
 			// inside same account to a category

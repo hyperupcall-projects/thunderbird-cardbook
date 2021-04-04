@@ -2,7 +2,11 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 var loader = Services.scriptloader;
-loader.loadSubScript("chrome://cardbook/content/cardbookIndexedDB.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIndexedDB.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCard.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCat.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBUndo.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js", this);
 
 var cardbookSynchro = {
 
@@ -16,10 +20,10 @@ var cardbookSynchro = {
 
 			// once openDB is finished, it will fire an event
 			// and then load the cache and maybe sync the accounts
-			cardbookIndexedDB.openCatDB();
+			cardbookIDBCat.openCatDB();
 
 			// query for some undos
-			cardbookIndexedDB.openUndoDB();
+			cardbookIDBUndo.openUndoDB();
 			
 			cardbookRepository.firstLoad = true;
 		}

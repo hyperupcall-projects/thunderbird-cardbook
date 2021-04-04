@@ -27,7 +27,7 @@ var cardBookObserver = {
 				if (this.catDBOpen && this.DBOpen && this.undoDBOpen) {
 					cardbookIndexedDB.upgradeDBs();
 				}
-				cardbookIndexedDB.openDB();
+				cardbookIDBCard.openCardDB();
 				break;
 			case "cardbook.DBOpen":
 				this.DBOpen = true;
