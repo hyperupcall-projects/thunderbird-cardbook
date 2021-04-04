@@ -196,7 +196,7 @@ var cardbookIDBCat = {
 	encryptCategories: async function() {
 		var db = cardbookRepository.cardbookCatDatabase.db;
 		var categoriesTransaction = db.transaction(["categories"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookCatDatabase,
 			categoriesTransaction.objectStore("categories"),
 			async category => {
@@ -215,7 +215,7 @@ var cardbookIDBCat = {
 	decryptCategories: async function() {
 		var db = cardbookRepository.cardbookCatDatabase.db;
 		var categoriesTransaction = db.transaction(["categories"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookCatDatabase,
 			categoriesTransaction.objectStore("categories"),
 			async category => {
@@ -236,7 +236,7 @@ var cardbookIDBCat = {
 	upgradeCategories: async function() {
 		var db = cardbookRepository.cardbookCatDatabase.db;
 		var categoriesTransaction = db.transaction(["categories"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookCatDatabase,
 			categoriesTransaction.objectStore("categories"),
 			async category => {

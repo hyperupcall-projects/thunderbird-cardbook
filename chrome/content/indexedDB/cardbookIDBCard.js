@@ -201,7 +201,7 @@ var cardbookIDBCard = {
 	encryptCards: async function() {
 		var db = cardbookRepository.cardbookDatabase.db;
 		var cardsTransaction = db.transaction(["cards"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookDatabase,
 			cardsTransaction.objectStore("cards"),
 			async card => {
@@ -220,7 +220,7 @@ var cardbookIDBCard = {
 	decryptCards: async function() {
 		var db = cardbookRepository.cardbookDatabase.db;
 		var cardsTransaction = db.transaction(["cards"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookDatabase,
 			cardsTransaction.objectStore("cards"),
 			async card => {
@@ -241,7 +241,7 @@ var cardbookIDBCard = {
 	upgradeCards: async function() {
 		var db = cardbookRepository.cardbookDatabase.db;
 		var cardsTransaction = db.transaction(["cards"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookDatabase,
 			cardsTransaction.objectStore("cards"),
 			async card => {

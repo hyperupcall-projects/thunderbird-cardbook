@@ -5,6 +5,7 @@ loader.loadSubScript("chrome://cardbook/content/cardbookWebDAV.js", this);
 
 var EXPORTED_SYMBOLS = ["cardbookSynchronizationGoogle"];
 var cardbookSynchronizationGoogle = {
+	skippedLabels: [],
 
 	getGoogleOAuthURLForGoogleCarddav: function (aEmail) {
 		return cardbookRepository.cardbookOAuthData.GOOGLE.OAUTH_URL +
@@ -380,6 +381,8 @@ var cardbookSynchronizationGoogle = {
 							let groupId = tmpArray[tmpArray.length - 1];
 							let title = entry.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "title")[0].textContent.trim();
 							if (title.startsWith("System Group:") || title == "Starred in Android") {
+								let idArray = id.split("/");
+								cardbookSynchronizationGoogle.skippedLabels.push(idArray[idArray.length-1]);
 								continue;
 							}
 							let linkNodes = entry.getElementsByTagNameNS("http://www.w3.org/2005/Atom", "link");
@@ -817,13 +820,28 @@ var cardbookSynchronizationGoogle = {
 								aParams.aNewCard.categories = [];
 							}
 							let categoriesFound = false;
+							let serverCats = [];
+							let cardCats = [];
 							for (let group of groups) {
 								let href = group.getAttribute("href").replace("http://","https://").replace("/base/","/full/");
+								let hrefArray = href.split("/");
+								let id = hrefArray[hrefArray.length-1];
+								if (!cardbookSynchronizationGoogle.skippedLabels.includes(id)) {
+									serverCats.push(id);
+								}
 								if (cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href] && !aParams.aNewCard.categories.includes(cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].name)) {
 									categoriesFound = true;
 									cardbookRepository.addCategoryToCard(aParams.aNewCard, cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].name);
 								}
 							}
+							for (let href in cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId]) {
+								if (aParams.aNewCard.categories.includes(cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].name)) {
+									cardCats.push(cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].uid);
+								}
+							}
+							cardbookRepository.cardbookUtils.sortArrayByString(serverCats,1);
+							cardbookRepository.cardbookUtils.sortArrayByString(cardCats,1);
+							
 							if (!categoriesFound && aParams.aWhyGet == "NEWONSERVER" && aParams.aNewCard.categories.length) {
 								let stopAddCat = false;
 								// at first sync there might be categories not yet pushed to Google
@@ -848,8 +866,19 @@ var cardbookSynchronizationGoogle = {
 									cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, aParams.aNewCard.fn]);
 									cardbookRepository.cardbookServerSyncAgain[aConnection.connPrefId] = true;
 								} else {
-									let entryWithCats = cardbookSynchronizationGoogle.updateCatEntryForServer(aConnection.connPrefId, aConnection.connUser, aParams.aNewCard, entry, true);
-									cardbookRepository.cardbookServerMultiPutGoogleArray[aConnection.connPrefId][uid] = {entry: entryWithCats, params: aParams};
+									if (serverCats.join(":") != cardCats.join(":")) {
+										let entryWithCats = cardbookSynchronizationGoogle.updateCatEntryForServer(aConnection.connPrefId, aConnection.connUser, aParams.aNewCard, entry, true);
+										cardbookRepository.cardbookServerMultiPutGoogleArray[aConnection.connPrefId][uid] = {entry: entryWithCats, params: aParams};
+									} else {
+										if (cardbookRepository.cardbookCards[aParams.aNewCard.dirPrefId+"::"+aParams.aNewCard.uid]) {
+											let aOldCard = cardbookRepository.cardbookCards[aParams.aNewCard.dirPrefId+"::"+aParams.aNewCard.uid];
+											cardbookRepository.removeCardFromRepository(aOldCard, true);
+										}
+										cardbookRepository.cardbookServerGetCardResponse[aConnection.connPrefId]++;
+										cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
+										cardbookRepository.addCardToRepository(aParams.aNewCard, true);
+										cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, aParams.aNewCard.fn]);
+									}
 								}
 							} else {
 								if (cardbookRepository.cardbookCards[aParams.aNewCard.dirPrefId+"::"+aParams.aNewCard.uid]) {
@@ -875,9 +904,16 @@ var cardbookSynchronizationGoogle = {
 					cardbookRepository.cardbookServerGetCardError[aConnection.connPrefId] = cardbookRepository.cardbookServerGetCardError[aConnection.connPrefId] + length;
 				}
 				if (cardbookRepository.cardbookServerMultiGetRequest[aConnection.connPrefId]-1 == cardbookRepository.cardbookServerMultiGetResponse[aConnection.connPrefId]) {
-					let connection = {connUser: aConnection.connUser, connPrefId: aConnection.connPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: aConnection.connDescription};
-					cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
-					cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, null, cardbookRepository.cardbookSynchronizationGoogle.serverPutAllCardsLabels);
+					let doit = false
+					for (let id in cardbookRepository.cardbookServerMultiPutGoogleArray[aConnection.connPrefId]) {
+						doit = true;
+						break;
+					}
+					if (doit) {
+						let connection = {connUser: aConnection.connUser, connPrefId: aConnection.connPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: aConnection.connDescription};
+						cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
+						cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, null, cardbookRepository.cardbookSynchronizationGoogle.serverPutAllCardsLabels);
+					}
 				}
 				cardbookRepository.cardbookServerMultiGetResponse[aConnection.connPrefId]++;
 			}
@@ -917,23 +953,38 @@ var cardbookSynchronizationGoogle = {
 						let tmpArray = id.split("/");
 						let uid = tmpArray[tmpArray.length - 1];
 						let etag = entry.getAttribute('gd:etag').replace(/^\"/, "").replace(/\.\"$/, "").trim();
+						let groups = responseXML.getElementsByTagNameNS("http://schemas.google.com/contact/2008", "groupMembershipInfo");
+						if (aParams.aWhyGet == "UPDATEDONSERVER") {
+							aParams.aNewCard.categories = [];
+						}
+						let categoriesFound = false;
+						let serverCats = [];
+						let cardCats = [];
+						for (let group of groups) {
+							let href = group.getAttribute("href").replace("http://","https://").replace("/base/","/full/");
+							let hrefArray = href.split("/");
+							let id = hrefArray[hrefArray.length-1];
+							if (!cardbookSynchronizationGoogle.skippedLabels.includes(id)) {
+								serverCats.push(id);
+							}
+							if (cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href] && !aParams.aNewCard.categories.includes(cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].name)) {
+								categoriesFound = true;
+								cardbookRepository.addCategoryToCard(aParams.aNewCard, cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].name);
+							}
+						}
+						for (let href in cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId]) {
+							if (aParams.aNewCard.categories.includes(cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].name)) {
+								cardCats.push(cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].uid);
+							}
+						}
+						cardbookRepository.cardbookUtils.sortArrayByString(serverCats,1);
+						cardbookRepository.cardbookUtils.sortArrayByString(cardCats,1);
+
 						// new or updated contacts on Google server
 						// there two cases : 
 						// 1/ new contacts from Cardbook
 						// 2/ new or updated contacts from Google 
 						if (aParams.aActionType == "GET") {
-							let groups = responseXML.getElementsByTagNameNS("http://schemas.google.com/contact/2008", "groupMembershipInfo");
-							if (aParams.aWhyGet == "UPDATEDONSERVER") {
-								aParams.aNewCard.categories = [];
-							}
-							let categoriesFound = false;
-							for (let group of groups) {
-								let href = group.getAttribute("href").replace("http://","https://").replace("/base/","/full/");
-								if (cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href] && !aParams.aNewCard.categories.includes(cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].name)) {
-									categoriesFound = true;
-									cardbookRepository.addCategoryToCard(aParams.aNewCard, cardbookRepository.cardbookFileCacheCategories[aConnection.connPrefId][href].name);
-								}
-							}
 							if (!categoriesFound && aParams.aWhyGet == "NEWONSERVER" && aParams.aNewCard.categories.length) {
 								let stopAddCat = false;
 								// at first sync there might be categories not yet pushed to Google
@@ -958,8 +1009,19 @@ var cardbookSynchronizationGoogle = {
 									cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, aParams.aNewCard.fn]);
 									cardbookRepository.cardbookServerSyncAgain[aConnection.connPrefId] = true;
 								} else {
-									cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
-									cardbookSynchronizationGoogle.serverPutCardLabels(aConnection, aParams, uid, etag, entry);
+									if (serverCats.join(":") != cardCats.join(":")) {
+										let entryWithCats = cardbookSynchronizationGoogle.updateCatEntryForServer(aConnection.connPrefId, aConnection.connUser, aParams.aNewCard, entry, true);
+										cardbookRepository.cardbookServerMultiPutGoogleArray[aConnection.connPrefId][uid] = {entry: entryWithCats, params: aParams};
+									} else {
+										if (cardbookRepository.cardbookCards[aParams.aNewCard.dirPrefId+"::"+aParams.aNewCard.uid]) {
+											let aOldCard = cardbookRepository.cardbookCards[aParams.aNewCard.dirPrefId+"::"+aParams.aNewCard.uid];
+											cardbookRepository.removeCardFromRepository(aOldCard, true);
+										}
+										cardbookRepository.cardbookServerGetCardResponse[aConnection.connPrefId]++;
+										cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
+										cardbookRepository.addCardToRepository(aParams.aNewCard, true);
+										cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, aParams.aNewCard.fn]);
+									}
 								}
 							} else {
 								if (cardbookRepository.cardbookCards[aParams.aNewCard.dirPrefId+"::"+aParams.aNewCard.uid]) {
@@ -973,8 +1035,19 @@ var cardbookSynchronizationGoogle = {
 							}
 						// updated contacts on CardBook : PUT
 						} else {
-							cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
-							cardbookSynchronizationGoogle.serverPutCardLabels(aConnection, aParams, uid, etag, entry);
+							if (serverCats.join(":") != cardCats.join(":")) {
+								cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
+								cardbookSynchronizationGoogle.serverPutCardLabels(aConnection, aParams, uid, etag, entry);
+							} else {
+								cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
+								// if aCard and aCard have the same cached medias
+								cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aParams.aNewCard);
+								if (cardbookRepository.cardbookCards[aParams.aNewCard.dirPrefId+"::"+aParams.aNewCard.uid]) {
+									let aOldCard = cardbookRepository.cardbookCards[aParams.aNewCard.dirPrefId+"::"+aParams.aNewCard.uid];
+									cardbookRepository.removeCardFromRepository(aOldCard, true);
+								}
+								cardbookRepository.addCardToRepository(aParams.aNewCard, true);
+							}
 						}
 					}
 				} else {

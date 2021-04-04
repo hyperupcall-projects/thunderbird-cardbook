@@ -379,7 +379,7 @@ var cardbookIDBUndo = {
 	encryptUndos: async function() {
 		var undoDB = cardbookRepository.cardbookActionsDatabase.db;
 		var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookActionsDatabase,
 			undoTransaction.objectStore("cardUndos"),
 			async item => {
@@ -398,7 +398,7 @@ var cardbookIDBUndo = {
 	decryptUndos: async function() {
 		var undoDB = cardbookRepository.cardbookActionsDatabase.db;
 		var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookActionsDatabase,
 			undoTransaction.objectStore("cardUndos"),
 			async item => {
@@ -419,7 +419,7 @@ var cardbookIDBUndo = {
 	upgradeUndos: async function() {
 		var undoDB = cardbookRepository.cardbookActionsDatabase.db;
 		var undoTransaction = undoDB.transaction(["cardUndos"], "readonly");
-		return this.migrateItems(
+		return cardbookIndexedDB.migrateItems(
 			cardbookRepository.cardbookActionsDatabase,
 			undoTransaction.objectStore("cardUndos"),
 			async item => {

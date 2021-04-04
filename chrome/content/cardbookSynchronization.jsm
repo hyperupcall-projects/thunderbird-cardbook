@@ -695,7 +695,7 @@ var cardbookSynchronization = {
 						}
 						setTimeout(function() {
 								cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, params, cardbookRepository.cardbookSynchronizationGoogle.serverGetCardLabels);
-						}, 2000);
+						}, 4000);
 					} else {
 						cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 						// if aCard and aCard have the same cached medias
