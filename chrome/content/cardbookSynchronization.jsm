@@ -95,6 +95,8 @@ var cardbookSynchronization = {
 		cardbookRepository.cardbookServerGetCardForMergeResponse[aPrefId] = 0;
 		cardbookRepository.cardbookServerGetCardForMergeError[aPrefId] = 0;
 		cardbookRepository.cardbookServerMultiGetArray[aPrefId] = [];
+		cardbookRepository.cardbookServerMultiGetGoogleArray[aPrefId] = {};	
+		cardbookRepository.cardbookServerMultiPutGoogleArray[aPrefId] = {};	
 		cardbookRepository.cardbookServerSyncParams[aPrefId] = [];
 		cardbookRepository.cardbookServerMultiGetRequest[aPrefId] = 0;
 		cardbookRepository.cardbookServerMultiGetResponse[aPrefId] = 0;
@@ -822,9 +824,9 @@ var cardbookSynchronization = {
 		var listener_multiget = {
 			onDAVQueryComplete: function(status, responseJSON, askCertificate, etagDummy, length) {
 				if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
-					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 					cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] + length;
 					cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
+					cardbookRepository.cardbookUtils.formatStringForOutput("unableToParseResponse", [aConnection.connDescription, responseJSON["parsererror"][0]["sourcetext"][0]], "Error");
 				} else if (responseJSON && responseJSON["multistatus"] && (status > 199 && status < 400)) {
 					try {
 						let jsonResponses = responseJSON["multistatus"][0]["response"];
@@ -874,10 +876,8 @@ var cardbookSynchronization = {
 												if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+myCard.uid]) {
 													whyGet = "UPDATEDONSERVER";
 												}
-												let connection = {connUser: aConnection.connUser, connPrefId: aConnection.connPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: aConnection.connDescription};
 												let params = {aNewCard: myCard, aActionType: "GET", aWhyGet: whyGet};
-												cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
-												cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, params, cardbookRepository.cardbookSynchronizationGoogle.serverGetCardLabels);
+												cardbookRepository.cardbookServerMultiGetGoogleArray[aConnection.connPrefId][myCard.uid] = {params: params};
 											} else {
 												if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+myCard.uid]) {
 													let myOldCard = cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+myCard.uid];
@@ -897,21 +897,17 @@ var cardbookSynchronization = {
 										}
 									} else {
 										cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
-										cardbookRepository.cardbookServerGetCardResponse[aConnection.connPrefId]++;
-										cardbookRepository.cardbookServerGetCardError[aConnection.connPrefId]++;
+										cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
 										cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetFailed", [aConnection.connDescription, aConnection.connUrl, status], "Error");
 									}
 								}
-							}
-							catch(e) {
-								cardbookRepository.cardbookServerGetCardResponse[aConnection.connPrefId]++;
-								cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
+							} catch(e) {
+								cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] + length;
 								cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
 								cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverMultiGet error : " + e, "Error");
 							}
 						}
-					}
-					catch(e) {
+					} catch(e) {
 						cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] + length;
 						cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
 						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverMultiGet error : " + e, "Error");
@@ -919,6 +915,11 @@ var cardbookSynchronization = {
 				} else {
 					cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] + length;
 					cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
+				}
+				if (aPrefIdType == "GOOGLE" && (cardbookRepository.cardbookServerMultiGetRequest[aConnection.connPrefId]-1 == cardbookRepository.cardbookServerMultiGetResponse[aConnection.connPrefId])) {
+					let connection = {connUser: aConnection.connUser, connPrefId: aConnection.connPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: aConnection.connDescription};
+					cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
+					cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, null, cardbookRepository.cardbookSynchronizationGoogle.serverGetAllCardsLabels);
 				}
 				cardbookRepository.cardbookServerMultiGetResponse[aConnection.connPrefId]++;
 			}
