@@ -131,7 +131,7 @@ var cardbookIDBUndo = {
 				if (aMode) {
 					cardbookActions.fetchCryptoActivity(aMode);
 				}
-				cardbookRepository.cardbookActionsDatabase.onerror();
+				cardbookRepository.cardbookActionsDatabase.onerror(e);
 			};
 		};
 
@@ -139,7 +139,7 @@ var cardbookIDBUndo = {
 			if (aMode) {
 				cardbookActions.fetchCryptoActivity(aMode);
 			}
-			cardbookRepository.cardbookActionsDatabase.onerror();
+			cardbookRepository.cardbookActionsDatabase.onerror(e);
 		};
 	},
 

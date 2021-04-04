@@ -9,6 +9,21 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		IV_PREFIX_SIZE: 8,
 		IV_COUNTER_SIZE: 8,
 
+		encryptMailPop: async function (aMailPop) {
+			var [encrypted, iv] = await this.encryptString(JSON.stringify(aMailPop));
+			return {
+				mailPopId:      aMailPop.mailPopId,
+				encrypted,
+				iv,
+				encryptionVersion: this.VERSION
+			};
+		},
+
+		decryptMailPop: async function (aMailPop) {
+			var decryptedMailPop = JSON.parse(await this.decryptString(aMailPop.encrypted, aMailPop.iv));
+			return decryptedMailPop;
+		},
+
 		encryptCategory: async function (aCategory) {
 			var [encrypted, iv] = await this.encryptString(JSON.stringify(aCategory));
 			return {
@@ -30,6 +45,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 			return {
 				cbid:      aCard.cbid,
 				cacheuri:  aCard.cacheuri,
+				dirPrefId: aCard.dirPrefId,
 				encrypted,
 				iv,
 				encryptionVersion: this.VERSION

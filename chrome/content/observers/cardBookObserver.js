@@ -6,6 +6,7 @@ var cardBookObserver = {
 	DBOpen: false,
 	catDBOpen: false,
 	undoDBOpen: false,
+	mailPopDBOpen: false,
 	
 	register: function() {
 		cardBookObserverRepository.registerAll(this);
@@ -22,9 +23,18 @@ var cardBookObserver = {
 					ovl_cardbook.reloadCardBookQFB();
 				}
 				break;
+			case "cardbook.mailPopDBOpen":
+				console.log("test0 observer cardbookIDBMailPop.loadMailPop");
+				this.mailPopDBOpen = true;
+				if (this.mailPopDBOpen && this.catDBOpen && this.DBOpen && this.undoDBOpen) {
+					cardbookIndexedDB.upgradeDBs();
+				}
+				console.log("test1 observer cardbookIDBMailPop.loadMailPop");
+				cardbookIDBMailPop.loadMailPop();
+				break;
 			case "cardbook.catDBOpen":
 				this.catDBOpen = true;
-				if (this.catDBOpen && this.DBOpen && this.undoDBOpen) {
+				if (this.mailPopDBOpen && this.catDBOpen && this.DBOpen && this.undoDBOpen) {
 					cardbookIndexedDB.upgradeDBs();
 				}
 				cardbookIDBCard.openCardDB();
@@ -34,14 +44,14 @@ var cardBookObserver = {
 				if (!("undefined" == typeof(ovl_cardbook))) {
 					ovl_cardbook.reloadCardBookQFB();
 				}
-				if (this.catDBOpen && this.DBOpen && this.undoDBOpen) {
+				if (this.mailPopDBOpen && this.catDBOpen && this.DBOpen && this.undoDBOpen) {
 					cardbookIndexedDB.upgradeDBs();
 				}
 				cardbookRepository.cardbookSynchronization.loadComplexSearchAccounts();
 				break;
 			case "cardbook.undoDBOpen":
 				this.undoDBOpen = true;
-				if (this.catDBOpen && this.DBOpen && this.undoDBOpen) {
+				if (this.mailPopDBOpen && this.catDBOpen && this.DBOpen && this.undoDBOpen) {
 					cardbookIndexedDB.upgradeDBs();
 				}
 				break;

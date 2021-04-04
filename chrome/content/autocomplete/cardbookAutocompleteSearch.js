@@ -62,7 +62,7 @@ cardbookAutocompleteResult.prototype = {
 		// need to collect popularity for lists
 		// when CardBook collects popularities lists are still splitted into emails
 		if (!this.listUpdated && this.getTypeAt(aIndex) == "CB_LIST") {
-			cardbookRepository.cardbookMailPopularity.updateMailPopularity(this.getEmailToUse(aIndex));
+			cardbookIDBMailPop.updateMailPop(this.getEmailToUse(aIndex));
 			// this function getFinalCompleteValueAt is called many times so to update only once we need this variable
 			this.listUpdated = true;
 			var myEmail = this.getValueAt(aIndex);

@@ -6,6 +6,7 @@ loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIndexedDB.js",
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCard.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCat.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBUndo.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBMailPop.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js", this);
 
 var cardbookSynchro = {
@@ -24,7 +25,10 @@ var cardbookSynchro = {
 
 			// query for some undos
 			cardbookIDBUndo.openUndoDB();
-			
+
+			// mail popularity
+			cardbookIDBMailPop.openMailPopDB();
+
 			cardbookRepository.firstLoad = true;
 		}
 		}
@@ -42,7 +46,6 @@ if (cookieBehavior == 2) {
 	Services.prefs.setIntPref("network.cookie.cookieBehavior", 1);
 }
 
-cardbookRepository.cardbookMailPopularity.loadMailPopularity();
 cardbookRepository.cardbookPreferDisplayName.loadPreferDisplayName();
 
 cardbookSynchro.runBackgroundSync();

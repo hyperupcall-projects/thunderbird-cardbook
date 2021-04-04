@@ -89,7 +89,7 @@ var cardbookIDBCard = {
 			if (aMode) {
 				cardbookActions.fetchCryptoActivity(aMode);
 			}
-			cardbookRepository.cardbookDatabase.onerror();
+			cardbookRepository.cardbookDatabase.onerror(e);
 		};
 	},
 

@@ -79,7 +79,8 @@ var cardbookIndexedDB = {
 		Promise.all([
 			cardbookIDBCat.encryptCategories(),
 			cardbookIDBCard.encryptCards(),
-			cardbookIDBUndo.encryptUndos()
+			cardbookIDBUndo.encryptUndos(),
+			cardbookIDBMailPop.encryptMailPops()
 		]);
 	},
 
@@ -88,7 +89,8 @@ var cardbookIndexedDB = {
 		Promise.all([
 			cardbookIDBCat.decryptCategories(),
 			cardbookIDBCard.decryptCards(),
-			cardbookIDBUndo.decryptUndos()
+			cardbookIDBUndo.decryptUndos(),
+			cardbookIDBMailPop.decryptMailPops()
 		]);
 	},
 
@@ -99,7 +101,8 @@ var cardbookIndexedDB = {
 			Promise.all([
 				cardbookIDBCat.upgradeCategories(),
 				cardbookIDBCard.upgradeCards(),
-				cardbookIDBUndo.upgradeUndos()
+				cardbookIDBUndo.upgradeUndos(),
+				cardbookIDBMailPop.upgradeMailPops()
 			]).then(() => {
 				cardbookRepository.cardbookPreferences.setStringPref("extensions.cardbook.localDataEncryption.validatedVersion", String(cardbookEncryptor.VERSION));
 			});
