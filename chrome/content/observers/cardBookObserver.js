@@ -24,12 +24,10 @@ var cardBookObserver = {
 				}
 				break;
 			case "cardbook.mailPopDBOpen":
-				console.log("test0 observer cardbookIDBMailPop.loadMailPop");
 				this.mailPopDBOpen = true;
 				if (this.mailPopDBOpen && this.catDBOpen && this.DBOpen && this.undoDBOpen) {
 					cardbookIndexedDB.upgradeDBs();
 				}
-				console.log("test1 observer cardbookIDBMailPop.loadMailPop");
 				cardbookIDBMailPop.loadMailPop();
 				break;
 			case "cardbook.catDBOpen":

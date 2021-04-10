@@ -55,7 +55,6 @@ var cardBookObserverRepository = {
 		Services.obs.addObserver(aObserver, "cardbook.DBOpen", false);
 		Services.obs.addObserver(aObserver, "cardbook.undoDBOpen", false);
 		Services.obs.addObserver(aObserver, "cardbook.mailPopDBOpen", false);
-		console.log("test register cardbook.mailPopDBOpen");
 		Services.obs.addObserver(aObserver, "cardbook.complexSearchInitLoaded", false);
 		Services.obs.addObserver(aObserver, "cardbook.complexSearchLoaded", false);
 		Services.obs.addObserver(aObserver, "cardbook.accountsLoaded", false);

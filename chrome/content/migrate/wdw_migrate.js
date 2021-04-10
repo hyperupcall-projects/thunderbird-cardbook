@@ -124,9 +124,9 @@ if ("undefined" == typeof(wdw_migrate)) {
 				
 				var PreferMailFormat = aABCard.getProperty("PreferMailFormat", "");
 				if (PreferMailFormat == "1") {
-					aCard.others.push(cardbookRepository.defaultEmailFormat + ":FALSE");
+					myCard.others.push(cardbookRepository.defaultEmailFormat + ":FALSE");
 				} else if (PreferMailFormat == "2") {
-					aCard.others.push(cardbookRepository.defaultEmailFormat + ":TRUE");
+					myCard.others.push(cardbookRepository.defaultEmailFormat + ":TRUE");
 				}
 
 				cardbookRepository.saveCardFromUpdate({}, myCard, "", true);
@@ -134,7 +134,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				var email = aABCard.getProperty("PrimaryEmail", "").toLowerCase();
 				var emailValue = parseInt(aABCard.getProperty("PopularityIndex", "0"));
 				if (email != "" && emailValue != "0" && emailValue != " ") {
-					cardbookIDBMailPop.updateMailPop(email, emailValue);
+					cardbookRepository.addMailPop(email, emailValue);
 				}
 
 				cardbookRepository.cardbookServerCardSyncDone[aDirPrefIdTarget]++;
@@ -294,7 +294,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 			}
 			cardbookRepository.cardbookPreferDisplayName.writePreferDisplayName();
 			cardbookRepository.writePossibleCustomFields();
-			cardbookRepository.cardbookDirResponse[aDirPrefIdTarget]++;
+			cardbookRepository.cardbookDBCardResponse[aDirPrefIdTarget]++;
 		}
 		
 	};

@@ -102,6 +102,8 @@ var cardbookRepository = {
 
 	supportedVersion: ["3.0", "4.0"],
 
+	filtersInitialized: false,
+
 	logins: {},
 
 	preferEmailPref: true,
@@ -131,6 +133,8 @@ var cardbookRepository = {
 	cardbookComplexSearch: {},
 
 	cardbookMailPopularityIndex: {},
+	cardbookMailPopularityLastIndex: 1,
+
 	cardbookPreferDisplayNameIndex: {},
 	cardbookDuplicateIndex: {},
 
@@ -1298,15 +1302,17 @@ var cardbookRepository = {
 			var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aDirPrefId+"::categories::"+aCategoryName].cards));
 			var length = myCards.length;
 			for (let card of myCards) {
-				// as it is possible to remove a category from a virtual folder
-				// should avoid to modify cards belonging to a read-only address book
-				if (cardbookRepository.cardbookPreferences.getReadOnly(card.dirPrefId)) {
-					continue;
-				}
 				var myOutCard = new cardbookCardParser();
 				cardbookRepository.cardbookUtils.cloneCard(card, myOutCard);
 				cardbookRepository.removeCategoryFromCard(myOutCard, aCategoryName);
-				cardbookRepository.saveCardFromUpdate(card, myOutCard, null, false);
+				// if aOldCard and aNewCard have the same cached medias
+				cardbookRepository.cardbookUtils.setCalculatedFields(myOutCard);
+				cardbookRepository.cardbookUtils.changeMediaFromFileToContent(myOutCard);
+				if (!myOutCard.created) {
+					cardbookRepository.cardbookUtils.addTagUpdated(myOutCard);
+				}
+				cardbookRepository.removeCardFromRepository(card, true);
+				cardbookRepository.addCardToRepository(myOutCard, true);
 			}
 		}
 	},
@@ -2072,6 +2078,10 @@ var cardbookRepository = {
 		cacheDir.append(aPrefId);
 		cacheDir.append(aPrefId + ".rul");
 		return cacheDir;
+	},
+
+	addMailPop: function (aEmail, aValue) {
+		cardbookIDBMailPop.updateMailPop(aEmail, aValue);
 	},
 
 	getTextColorFromBackgroundColor: function (aHexBackgroundColor) {

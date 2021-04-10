@@ -65,7 +65,6 @@ let JSMs = [
 	"chrome://cardbook/content/cardbookDirTree.js",
 	"chrome://cardbook/content/cardbookDiscovery.jsm",
 	"chrome://cardbook/content/cardbookElementTools.js",
-	"chrome://cardbook/content/indexedDB/cardbookEncryptor.js",
 	"chrome://cardbook/content/cardbookHttpRequest.jsm",
 	"chrome://cardbook/content/indexedDB/cardbookEncryptor.js",
 	"chrome://cardbook/content/indexedDB/cardbookIndexedDB.js",

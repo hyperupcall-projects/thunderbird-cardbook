@@ -48,7 +48,6 @@ var cardbookIDBMailPop = {
 							let email = lineArray[0];
 							let count = lineArray[1];
 							if (email && count) {
-								cardbookRepository.cardbookMailPopularityIndex[email] = count;
 								cardbookIDBMailPop.addMailPop( {email: email, count: count} );
 							}
 						}
@@ -94,107 +93,50 @@ var cardbookIDBMailPop = {
 	},
 
 	updateMailPop: async function(aEmail, aCount) {
-			console.log("test start aEmail : " + aEmail.toSource());
-			if (aCount !== undefined) {
-				console.log("test start aCount : " + aCount.toSource());
-			}
 		aEmail = aEmail.toLowerCase();
-		var db = cardbookRepository.cardbookMailPopDatabase.db;
-		var transaction = db.transaction(["mailPop"], "readonly");
-		var store = transaction.objectStore("mailPop");
-		var cursorRequest = store.getAll();
+		aCount = parseInt(aCount);
 
-		const handleMailPop = async mailPop => {
-			console.log("test start handleMailPop mailPop : " + mailPop.toSource());
-			if (aCount && aCount == mailPop.count) {
-				console.log("test handleMailPop mailPopId et mailPop.count == aCount");
-				return;
-			}
-			let newCount;
-			if (aCount) {
-				console.log("test handleMailPop mailPopId avec aCount");
-				newCount = aCount;
-				cardbookRepository.cardbookMailPopularityIndex[mailPop.email] = newCount;
-				mailPop.count = newCount;
-				console.log("test handleMailPop mailPopId avec aCount mailPop : " + mailPop.toSource());
-				cardbookIDBMailPop.addMailPop(mailPop);
-			} else if (aCount == 0) {
-				console.log("test handleMailPop mailPopId avec aCount == 0");
-				if (cardbookRepository.cardbookMailPopularityIndex[mailPop.email]) {
-					delete cardbookRepository.cardbookMailPopularityIndex[mailPop.email];
-				}
-				cardbookIDBMailPop.removeMailPop(mailPop.email);
+		if (aCount && cardbookRepository.cardbookMailPopularityIndex[aEmail] && aCount == cardbookRepository.cardbookMailPopularityIndex[aEmail].count) {
+			return;
+		}
+		let mailPop;
+		if (aCount) {
+			if (cardbookRepository.cardbookMailPopularityIndex[aEmail]) {
+				mailPop = {email: aEmail, count: aCount, mailPopId: cardbookRepository.cardbookMailPopularityIndex[aEmail].mailPopId};
 			} else {
-				console.log("test handleMailPop mailPopId sans aCount");
-				if (mailPop.count) {
-					newCount = mailPop.count++;
-				} else {
-					newCount = 1;
-				}
-				console.log("test handleMailPop mailPopId sans aCount mailPop : " + mailPop.toSource());
-				cardbookRepository.cardbookMailPopularityIndex[mailPop.email] = newCount;
-				mailPop.count = newCount;
-				cardbookIDBMailPop.addMailPop(mailPop);
+				mailPop = {email: aEmail, count: aCount};
 			}
-		};
-
-		cursorRequest.onsuccess = async function(e) {
-			var result = e.target.result;
-			var found = false;
-			if (result) {
-				for (var mailPop of result) {
-					if ('encrypted' in mailPop) {
-						mailPop = await cardbookEncryptor.decryptMailPop(mailPop);
-					}
-					if (mailPop.email == aEmail) {
-						handleMailPop(mailPop);
-						found = true;
-						break;
-					};
-				}
+			cardbookIDBMailPop.addMailPop(mailPop);
+		} else if (aCount == 0) {
+			cardbookIDBMailPop.removeMailPop(aEmail);
+		} else {
+			if (cardbookRepository.cardbookMailPopularityIndex[aEmail]) {
+				mailPop = {email: aEmail, count: cardbookRepository.cardbookMailPopularityIndex[aEmail].count + 1, mailPopId: cardbookRepository.cardbookMailPopularityIndex[aEmail].mailPopId};
+			} else {
+				mailPop = {email: aEmail, count: 1};
 			}
-			if (!found) {
-				handleMailPop({email : aEmail});
-			}
-		};
-
-		cursorRequest.onerror = function(e) {
-			cardbookRepository.cardbookMailPopDatabase.onerror(e);
-		};
+			cardbookIDBMailPop.addMailPop(mailPop);
+		}
 	},
 
 	// add or override the mail popularity to the cache
 	addMailPop: async function(aMailPop, aMode) {
-			console.log("test start addMailPop aMailPop : " + aMailPop.toSource());
 		if (aMailPop.count == "0") {
 			return
 		}
 		aMailPop.email = aMailPop.email.toLowerCase();
+		aMailPop.count = parseInt(aMailPop.count);
 		var db = cardbookRepository.cardbookMailPopDatabase.db;
 		if (!aMailPop.mailPopId) {
-			var maxTransaction = db.transaction(["mailPop"], "readonly");
-			var maxStore = maxTransaction.objectStore("mailPop");
-			var maxRequest = await maxStore.openKeyCursor(null, 'prev');
-			maxRequest.onsuccess = function(e) {
-				if (maxRequest.result && maxRequest.result.key) {
-					aMailPop.mailPopId = maxRequest.result.key + 1;
-				} else {
-					aMailPop.mailPopId = 1;
-				}
-				console.log("test addMailPop aMailPop.mailPopId : " + aMailPop.mailPopId.toSource());
-			};
-			maxRequest.onerror = function(e) {
-				cardbookRepository.cardbookMailPopDatabase.onerror(e);
-			};
+			aMailPop.mailPopId = cardbookIDBMailPop.getMailPopId();
 		}
-
 		var storedMailPop = cardbookIndexedDB.encryptionEnabled ? (await cardbookEncryptor.encryptMailPop(aMailPop)) : aMailPop;
 		var transaction = db.transaction(["mailPop"], "readwrite");
 		var store = transaction.objectStore("mailPop");
-			console.log("test start addMailPop storedMailPop : " + storedMailPop.toSource());
 		var cursorRequest = store.put(storedMailPop);
 
 		cursorRequest.onsuccess = function(e) {
+			cardbookIDBMailPop.addMailPopToIndex(aMailPop);
 			if (cardbookIndexedDB.encryptionEnabled) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity " + aMailPop.email + " written to encrypted MailPopDB");
 			} else {
@@ -213,43 +155,33 @@ var cardbookIDBMailPop = {
 	// delete the mail popularity
 	removeMailPop: function(aEmail) {
 		aEmail = aEmail.toLowerCase();
-		console.log("test start removeMailPop aEmail : " + aEmail.toSource());
+		if (cardbookRepository.cardbookMailPopularityIndex[aEmail]) {
+			var mailPopId = cardbookRepository.cardbookMailPopularityIndex[aEmail].mailPopId;
+		} else {
+			return;
+		}
 		var db = cardbookRepository.cardbookMailPopDatabase.db;
 		var transaction = db.transaction(["mailPop"], "readwrite");
 		var store = transaction.objectStore("mailPop");
-		var cursorRequest = store.getAll();
-
-		cursorRequest.onsuccess = async function(e) {
-			var result = e.target.result;
-			console.log("test start removeMailPop aEmail : " + aEmail.toSource());
-			if (result) {
-				for (var mailPop of result) {
-					if (mailPop.email == aEmail) {
-						console.log("test removeMailPop mail found");
-						var cursorDelete = store.delete(mailPop.mailPopId);
-						cursorDelete.onsuccess = async function(e) {
-							console.log("test removeMailPop mail deleted");
-							if (cardbookIndexedDB.encryptionEnabled) {
-								cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity " + aEmail + " deleted from encrypted MailPopDB");
-							} else {
-								cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity " + aEmail + " deleted from MailPopDB");
-							}
-						};
-						cursorDelete.onerror = function(e) {
-							cardbookRepository.cardbookMailPopDatabase.onerror(e);
-						};
-						break;
-					};
-				}
+		var cursorDelete = store.delete(mailPopId);
+		
+		cursorDelete.onsuccess = async function(e) {
+			if (cardbookRepository.cardbookMailPopularityIndex[aEmail]) {
+				delete cardbookRepository.cardbookMailPopularityIndex[aEmail];
+			}
+			if (cardbookIndexedDB.encryptionEnabled) {
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity " + aEmail + " deleted from encrypted MailPopDB");
+			} else {
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : Mail popularity " + aEmail + " deleted from MailPopDB");
 			}
 		};
-
-		cursorRequest.onerror = cardbookRepository.cardbookMailPopDatabase.onerror;
+		cursorDelete.onerror = function(e) {
+			cardbookRepository.cardbookMailPopDatabase.onerror(e);
+		};
 	},
 
 	// once the DB is open, this is the second step 
 	loadMailPop: function() {
-		console.log("test loadMailPop inside");
 		var db = cardbookRepository.cardbookMailPopDatabase.db;
 		var transaction = db.transaction(["mailPop"], "readonly");
 		var store = transaction.objectStore("mailPop");
@@ -257,13 +189,10 @@ var cardbookIDBMailPop = {
 	
 		const handleMailPop = async mailPop => {
 			try {
-				console.log("test0 loadMailPop mailPop : " + mailPop.toSource());
-				mailPop = await openMailPopDB.checkMailPop(mailPop);
-				console.log("test1 loadMailPop mailPop : " + mailPop.toSource());
+				mailPop = await cardbookIDBMailPop.checkMailPop(mailPop);
 			} catch(e) {}
-			console.log("test loadMailPop mailPop : " + mailPop.toSource());
 			if (mailPop.email && mailPop.count) {
-				cardbookRepository.cardbookMailPopularityIndex[mailPop.email] = mailPop.count;
+				cardbookIDBMailPop.addMailPopToIndex(mailPop);
 			}
 		};
 
@@ -281,9 +210,21 @@ var cardbookIDBMailPop = {
 		};
 	},
 
+	getMailPopId: function() {
+		cardbookRepository.cardbookMailPopularityLastIndex++;
+		return cardbookRepository.cardbookMailPopularityLastIndex;
+	},
+	
+	addMailPopToIndex: function(aMailPop) {
+		cardbookRepository.cardbookMailPopularityIndex[aMailPop.email] = {count: aMailPop.count, mailPopId: aMailPop.mailPopId};
+		if (aMailPop.mailPopId > cardbookRepository.cardbookMailPopularityLastIndex) {
+			cardbookRepository.cardbookMailPopularityLastIndex = aMailPop.mailPopId;
+		}
+	},
+	
 	// when all mail pop were loaded from the cache
 	// tells that it is finished
-	mailPopsComplete: function(aDirPrefId) {
+	mailPopsComplete: function() {
 		return;
 	},
 	

@@ -2199,7 +2199,10 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				cardbookElementTools.addCaptionWithLabel(null, aOrigBox, " ");
 				cardbookElementTools.addCaptionWithLabel(null, aOrigBox, email);
 				let aRow = cardbookElementTools.addGridRow(aOrigBox, 'mailPopularity_' + i + '_row', {align: 'center', flex: '1', class: 'indent'});
-				let mailPopularityValue = cardbookRepository.cardbookMailPopularityIndex[email] || "0";
+				let mailPopularityValue = 0;
+				if (cardbookRepository.cardbookMailPopularityIndex[email.toLowerCase()]) {
+					mailPopularityValue = cardbookRepository.cardbookMailPopularityIndex[email.toLowerCase()].count;
+				}
 				if (aReadOnly) {
 					cardbookElementTools.addLabel(aRow, 'pop_' + i + '_Textbox', popLabel, null, {readonly: 'true'});
 					cardbookElementTools.addLabel(aRow, 'popularity_' + i + '_Textbox', mailPopularityValue, null, {readonly: 'true'});

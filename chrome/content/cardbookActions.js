@@ -273,7 +273,7 @@ if ("undefined" == typeof(cardbookActions)) {
 				var myAction = cardbookRepository.currentAction[aActionId];
 				if (myAction.files.length > 0) {
 					cardbookActions.addActivityFromUndo(aActionId);
-					if (myAction.actionCode != "undoActionDone" && myAction.actionCode != "redoActionDone") {
+					if (myAction.actionCode != "undoActionDone" && myAction.actionCode != "redoActionDone"  && myAction.actionCode != "syncMyPhoneExplorer") {
 						cardbookActions.addUndoCardsAction(myAction.actionCode, myAction.message, myAction.oldCards, myAction.newCards, myAction.oldCats, myAction.newCats);
 					}
 					if (myAction.refresh != "") {

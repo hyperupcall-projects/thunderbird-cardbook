@@ -10,7 +10,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		IV_COUNTER_SIZE: 8,
 
 		encryptMailPop: async function (aMailPop) {
-			var [encrypted, iv] = await this.encryptString(JSON.stringify(aMailPop));
+			var [encrypted, iv] = await cardbookEncryptor.encryptString(JSON.stringify(aMailPop));
 			return {
 				mailPopId:      aMailPop.mailPopId,
 				encrypted,
@@ -20,7 +20,7 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 		},
 
 		decryptMailPop: async function (aMailPop) {
-			var decryptedMailPop = JSON.parse(await this.decryptString(aMailPop.encrypted, aMailPop.iv));
+			var decryptedMailPop = JSON.parse(await cardbookEncryptor.decryptString(aMailPop.encrypted, aMailPop.iv));
 			return decryptedMailPop;
 		},
 
@@ -280,11 +280,12 @@ if ("undefined" == typeof(cardbookEncryptor)) {
 				};
 			}
 			try {
-				return this.crypto.subtle.decrypt(
+				var result = this.crypto.subtle.decrypt(
 					algorithm,
 					key.key,
 					aEncrypted
 				);
+				return result;
 			}
 			catch(e) {
 				throw new Error("mismatched secret key: you need to clear all encrypted local data.");
