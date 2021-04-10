@@ -1116,7 +1116,7 @@
         }
 	},
 	"serverSendingGetLabels": {
-		"message": "$P1$ : sender kontaktmærkaters erhvervelsesforespørgsel …",
+		"message": "$P1$ : sender forespørgsel for at erhverve kontaktmærkater …",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -5281,7 +5281,7 @@
 		"message": "Leveringsformat"
 	},
 	"PreferMailFormat.label": {
-		"message": "Foretrækker meddelelser i formatet:"
+		"message": "Foretrækker at modtage meddelelser formateret som:"
 	},
 	"PreferMailFormat.accesskey": {
 		"message": "r"

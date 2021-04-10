@@ -72,6 +72,7 @@ let JSMs = [
 	"chrome://cardbook/content/indexedDB/cardbookIDBCat.js",
 	"chrome://cardbook/content/indexedDB/cardbookIDBUndo.js",
 	"chrome://cardbook/content/indexedDB/cardbookIDBMailPop.js",
+	"chrome://cardbook/content/indexedDB/cardbookIDBSearch.js",
 	"chrome://cardbook/content/cardbookInit.js",
 	"chrome://cardbook/content/cardbookLog.jsm",
 	"chrome://cardbook/content/cardbookPreferDisplayName.jsm",

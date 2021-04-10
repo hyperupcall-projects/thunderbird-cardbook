@@ -45,13 +45,10 @@ var cardBookObserver = {
 				if (this.mailPopDBOpen && this.catDBOpen && this.DBOpen && this.undoDBOpen) {
 					cardbookIndexedDB.upgradeDBs();
 				}
-				cardbookRepository.cardbookSynchronization.loadComplexSearchAccounts();
+				cardbookIDBSearch.openSearchDB();
 				break;
-			case "cardbook.undoDBOpen":
-				this.undoDBOpen = true;
-				if (this.mailPopDBOpen && this.catDBOpen && this.DBOpen && this.undoDBOpen) {
-					cardbookIndexedDB.upgradeDBs();
-				}
+			case "cardbook.searchDBOpen":
+				cardbookRepository.cardbookSynchronization.loadComplexSearchAccounts();
 				break;
 			case "cardbook.complexSearchInitLoaded":
 				cardbookRepository.cardbookSynchronization.loadAccounts();

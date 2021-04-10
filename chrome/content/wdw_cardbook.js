@@ -1966,7 +1966,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 		},
 
-		modifySearchAddressbook: function (aDirPrefId, aName, aColor, aVCard, aReadOnly, aUrnuuid, aSearchDef) {
+		modifySearchAddressbook: function (aDirPrefId, aName, aColor, aVCard, aReadOnly, aUrnuuid, aSearch) {
 			cardbookRepository.cardbookPreferences.setName(aDirPrefId, aName);
 			cardbookRepository.cardbookPreferences.setColor(aDirPrefId, aColor);
 			cardbookRepository.cardbookPreferences.setVCardVersion(aDirPrefId, aVCard);
@@ -1980,18 +1980,14 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					break;
 				}
 			}
-			var myFile = cardbookRepository.getRuleFile(aDirPrefId);
-			if (myFile.exists()) {
-				myFile.remove(true);
-			}
-			myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
-			cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, aSearchDef, "UTF8");
+			aSearch.dirPrefId = aDirPrefId;
+			cardbookRepository.addSearch(aSearch);
 			cardbookRepository.cardbookUtils.formatStringForOutput("addressbookModified", [aName]);
 			cardbookActions.addActivity("addressbookModified", [aName], "editItem");
 			cardbookRepository.cardbookUtils.notifyObservers("addressbookModified", aDirPrefId);
 
 			cardbookRepository.emptyComplexSearchFromRepository(aDirPrefId);
-			cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(aDirPrefId);
+			cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(aDirPrefId, aSearch);
 		},
 
 		removeAddressbook: function () {
@@ -2043,6 +2039,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 								cardbookRepository.removeAccountFromRepository(myParentAccountId);
 							} else {
 								cardbookRepository.removeComplexSearchFromRepository(myParentAccountId);
+								cardbookRepository.removeSearch(myParentAccountId);
 							}
 							// cannot be launched from cardbookRepository
 							cardbookIndexedDB.removeAccount(myParentAccountId, myParentAccountName);

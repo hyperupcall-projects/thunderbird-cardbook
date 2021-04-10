@@ -9,6 +9,7 @@ var cardbookRepository = {
 	cardbookDatabase: {},
 	cardbookActionsDatabase: {},
 	cardbookMailPopDatabase: {},
+	cardbookSearchDatabase: {},
 	
 	extension: ExtensionParent.GlobalManager.getExtension("cardbook@vigneau.philippe"),
 	
@@ -1469,28 +1470,26 @@ var cardbookRepository = {
 			}
 		};
 
-		for (var i = 0; i < cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules.length; i++) {
-			var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0];
+		for (let rule of cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules) {
+			var myCaseOperator = rule.case;
 			if (myCaseOperator.startsWith("d")) {
 				var myDiacritic = true;
-				var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0].substr(1);
-				var myValue = cardbookRepository.normalizeString(cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][3]);
+				var myCaseOperator = rule.case.substr(1);
+				var myValue = cardbookRepository.normalizeString(rule.value);
 			} else {
 				var myDiacritic = false;
-				var myCaseOperator = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][0];
-				var myValue = cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][3];
+				var myCaseOperator = rule.case;
+				var myValue = rule.value;
 			}
 		
-			buildRegExp(aCard, myCaseOperator, cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][1],
-								cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2], myValue,
-								myDiacritic);
+			buildRegExp(aCard, myCaseOperator, rule.field, rule.term, myValue, myDiacritic);
 			function searchArray(element) {
 				return element.search(myRegexp) != -1;
 			};
 			if (myField.length == 0) {
-				if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2] == "IsEmpty") {
+				if (rule.term == "IsEmpty") {
 					var found = true;
-				} else if (cardbookRepository.cardbookComplexSearch[aComplexSearchDirPrefId].rules[i][2] == "IsntEmpty") {
+				} else if (rule.term == "IsntEmpty") {
 					var found = true;
 				} else {
 					var found = false;
@@ -1846,7 +1845,11 @@ var cardbookRepository = {
 	},
 
 	saveCardFromMove: function(aOldCard, aNewCard, aActionId, aCheckCategory) {
-		cardbookRepository.cardbookUtils.setCalculatedFieldsWithoutRev(aNewCard);
+		if (aNewCard.rev) {
+			cardbookRepository.cardbookUtils.setCalculatedFieldsWithoutRev(aNewCard);
+		} else {
+			cardbookRepository.cardbookUtils.setCalculatedFields(aNewCard);
+		}
 		cardbookRepository.saveCard(aOldCard, aNewCard, aActionId, aCheckCategory);
 	},
 
@@ -2073,15 +2076,17 @@ var cardbookRepository = {
 		}
 	},
 
-	getRuleFile: function (aPrefId) {
-		var cacheDir = cardbookRepository.getLocalDirectory();
-		cacheDir.append(aPrefId);
-		cacheDir.append(aPrefId + ".rul");
-		return cacheDir;
-	},
-
 	addMailPop: function (aEmail, aValue) {
 		cardbookIDBMailPop.updateMailPop(aEmail, aValue);
+	},
+
+	addSearch: function (aSearch) {
+		cardbookIDBSearch.addSearch(aSearch);
+	},
+
+	removeSearch: function (aDirPrefId) {
+		// test remove from variable
+		cardbookIDBSearch.removeSearch(aDirPrefId);
 	},
 
 	getTextColorFromBackgroundColor: function (aHexBackgroundColor) {
@@ -2256,6 +2261,7 @@ loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCard.js", t
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCat.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBUndo.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBMailPop.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBSearch.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js", this);
 loader.loadSubScript("chrome://cardbook/content/cardbookCategoryParser.js", this);
 loader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js", this);

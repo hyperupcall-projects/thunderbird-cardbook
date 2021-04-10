@@ -1,5 +1,4 @@
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-// var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 var cardbookIDBMailPop = {
 	cardbookMailPopDatabaseVersion: "1",
@@ -220,12 +219,6 @@ var cardbookIDBMailPop = {
 		if (aMailPop.mailPopId > cardbookRepository.cardbookMailPopularityLastIndex) {
 			cardbookRepository.cardbookMailPopularityLastIndex = aMailPop.mailPopId;
 		}
-	},
-	
-	// when all mail pop were loaded from the cache
-	// tells that it is finished
-	mailPopsComplete: function() {
-		return;
 	},
 	
 	encryptMailPops: async function() {

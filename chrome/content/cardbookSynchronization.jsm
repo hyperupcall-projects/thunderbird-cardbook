@@ -9,6 +9,7 @@ loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCard.js", t
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCat.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBUndo.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBMailPop.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBSearch.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js", this);
 
 loader.loadSubScript("chrome://cardbook/content/birthdays/cardbookBirthdaysUtils.js", this);
@@ -2149,39 +2150,36 @@ var cardbookSynchronization = {
 		
 		var result = [];
 		result = cardbookRepository.cardbookPreferences.getAllComplexSearchIds();
-		for (let i = 0; i < result.length; i++) {
-			cardbookSynchronization.loadComplexSearchAccount(result[i]);
+		for (let dirPrefId of result) {
+			cardbookSynchronization.loadComplexSearchAccount(dirPrefId);
 		}
 		if (result.length == 0) {
 			cardbookRepository.cardbookUtils.notifyObservers("complexSearchInitLoaded");
 		}
 	},
 
-	loadComplexSearchAccount: function (aDirPrefId) {
+	loadComplexSearchAccount: function (aDirPrefId, aSearch) {
 		cardbookSynchronization.initMultipleOperations(aDirPrefId);
-		let myFile = cardbookRepository.getRuleFile(aDirPrefId);
-		let myPrefName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
 		cardbookRepository.cardbookComplexSearchRequest[aDirPrefId]++;
-		if (myFile.exists() && myFile.isFile()) {
-			if (!cardbookRepository.initialSync) {
-				cardbookRepository.cardbookComplexSearchReloadRequest[aDirPrefId]++;
-			}
-			var params = {};
-			params["showError"] = true;
-			params["aDirPrefId"] = aDirPrefId;
-			params["aDirPrefName"] = myPrefName;
-			cardbookSynchronization.getFileDataAsync(myFile.path, cardbookSynchronization.loadComplexSearchAccountFinished, params);
+		if (aSearch && aSearch.rules && aSearch.rules.length) {
+			cardbookRepository.cardbookComplexSearchReloadRequest[aDirPrefId]++;
+			cardbookRepository.cardbookComplexSearch[aDirPrefId] = {}
+			cardbookRepository.cardbookComplexSearch[aDirPrefId].searchAB = aSearch.searchAB;
+			cardbookRepository.cardbookComplexSearch[aDirPrefId].matchAll = aSearch.matchAll;
+			cardbookRepository.cardbookComplexSearch[aDirPrefId].rules = JSON.parse(JSON.stringify(aSearch.rules));
+			cardbookSynchronization.loadComplexSearchAccountFinished(aDirPrefId);
 		} else {
-			cardbookRepository.cardbookComplexSearchResponse[aDirPrefId]++;
+			cardbookIDBSearch.loadSearch(aDirPrefId, cardbookRepository.cardbookSynchronization.loadComplexSearchAccountFinished);
 		}
+		
+		let myPrefName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
 		cardbookSynchronization.waitForComplexSearchFinished(aDirPrefId, myPrefName);
 	},
 	
-	loadComplexSearchAccountFinished: function (aData, aParams) {
-		cardbookSynchronization.parseRule(aData, aParams.aDirPrefId);
-		cardbookRepository.cardbookComplexSearchResponse[aParams.aDirPrefId]++;
+	loadComplexSearchAccountFinished: function (aDirPrefId) {
+		cardbookRepository.cardbookComplexSearchResponse[aDirPrefId]++;
 		if (!cardbookRepository.initialSync) {
-			cardbookSynchronization.loadComplexSearchCards(aParams.aDirPrefId);
+			cardbookSynchronization.loadComplexSearchCards(aDirPrefId);
 		}
 	},
 	
@@ -2195,28 +2193,6 @@ var cardbookSynchronization = {
 			}
 		}
 		cardbookRepository.cardbookComplexSearchReloadResponse[aComplexSearchDirPrefId]++;
-	},
-
-	parseRule: function (aData, aDirPrefId) {
-		if (aData) {
-			cardbookRepository.cardbookComplexSearch[aDirPrefId] = {}
-			var relative = aData.match("^searchAB:([^:]*):searchAll:([^:]*)(.*)");
-			if (!relative) {
-				return;
-			}
-			cardbookRepository.cardbookComplexSearch[aDirPrefId].searchAB = relative[1];
-			if (relative[2] == "true") {
-				cardbookRepository.cardbookComplexSearch[aDirPrefId].matchAll = true;
-			} else {
-				cardbookRepository.cardbookComplexSearch[aDirPrefId].matchAll = false;
-			}
-			var tmpRuleArray = relative[3].split(/:case:/);
-			cardbookRepository.cardbookComplexSearch[aDirPrefId].rules = [];
-			for (var i = 1; i < tmpRuleArray.length; i++) {
-				var relative = tmpRuleArray[i].match("([^:]*):field:([^:]*):term:([^:]*):value:([^:]*)");
-				cardbookRepository.cardbookComplexSearch[aDirPrefId].rules.push([relative[1], relative[2], relative[3], relative[4]]);
-			}
-		}
 	},
 
 	loadAccounts: function () {
@@ -2620,6 +2596,8 @@ var cardbookSynchronization = {
 			if (cardbookRepository.cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, aTargetVersion, aDateFormatSource, aDateFormatTarget)) {
 				cardbookRepository.writePossibleCustomFields();
 			}
+			// convert photos to local
+			cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
 
 			var myNodeType = "";
 			var myNodeName = "";

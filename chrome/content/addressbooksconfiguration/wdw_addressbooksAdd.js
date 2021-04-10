@@ -36,20 +36,20 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		lTimerDiscoveryAll : {},
 		
 		initSearchDefinition: function () {
-			if (window.arguments[0].dirPrefId && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId] && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].searchAB) {
-				wdw_addressbooksAdd.gSearchDefinition['searchAB'] = cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].searchAB;
+			if (window.arguments[0].dirPrefId && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId]) {
+				wdw_addressbooksAdd.gSearchDefinition.searchAB = cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].searchAB;
 			} else {
-				wdw_addressbooksAdd.gSearchDefinition['searchAB'] = true;
+				wdw_addressbooksAdd.gSearchDefinition.searchAB = true;
 			}
-			if (window.arguments[0].dirPrefId && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId] && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].matchAll) {
-				wdw_addressbooksAdd.gSearchDefinition['matchAll'] = cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].matchAll;
+			if (window.arguments[0].dirPrefId && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId]) {
+				wdw_addressbooksAdd.gSearchDefinition.matchAll = cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].matchAll;
 			} else {
-				wdw_addressbooksAdd.gSearchDefinition['matchAll'] = 'and';
+				wdw_addressbooksAdd.gSearchDefinition.matchAll = true;
 			}
-			if (window.arguments[0].dirPrefId && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId] && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].rules) {
-				wdw_addressbooksAdd.gSearchDefinition['rules'] = JSON.parse(JSON.stringify(cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].rules));
+			if (window.arguments[0].dirPrefId && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId]) {
+				wdw_addressbooksAdd.gSearchDefinition.rules = JSON.parse(JSON.stringify(cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].rules));
 			} else {
-				wdw_addressbooksAdd.gSearchDefinition['rules'] = [["","","",""]];
+				wdw_addressbooksAdd.gSearchDefinition.rules = [{case: "", field: "", term: "", value: ""}];
 			}
 		},
 		
@@ -465,7 +465,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			wdw_addressbooksAdd.constructComplexSearch();
 			document.getElementById('addressbook-wizard').canAdvance = false;
 			function checkTerms() {
-				if (cardbookComplexSearch.getSearch() != "") {
+				if (cardbookComplexSearch.getSearch().rules.length) {
 					document.getElementById('addressbook-wizard').canAdvance = true;
 				} else {
 					document.getElementById('addressbook-wizard').canAdvance = false;
@@ -479,20 +479,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 		searchPageAdvance: function () {
 			let mySearch = cardbookComplexSearch.getSearch();
-
-			var relative = mySearch.match("^searchAB:([^:]*):searchAll:([^:]*)(.*)");
-			wdw_addressbooksAdd.gSearchDefinition.searchAB = relative[1];
-			if (relative[2] == "true") {
-				wdw_addressbooksAdd.gSearchDefinition.matchAll = true;
-			} else {
-				wdw_addressbooksAdd.gSearchDefinition.matchAll = false;
-			}
-			var tmpRuleArray = relative[3].split(/:case:/);
-			wdw_addressbooksAdd.gSearchDefinition.rules = [];
-			for (let tmpRule of tmpRuleArray) {
-				var relative = tmpRule.match("([^:]*):field:([^:]*):term:([^:]*):value:([^:]*)");
-				wdw_addressbooksAdd.gSearchDefinition.rules.push([relative[1], relative[2], relative[3], relative[4]]);
-			}
+			wdw_addressbooksAdd.gSearchDefinition.searchAB = mySearch.searchAB;
+			wdw_addressbooksAdd.gSearchDefinition.matchAll = mySearch.matchAll;
+			wdw_addressbooksAdd.gSearchDefinition.rules = JSON.parse(JSON.stringify(mySearch.rules));
 		},
 
 		showPassword: function (aCheckBox) {
@@ -1155,7 +1144,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		prepareSearchAllContactsAddressbook: function () {
 			var dirPrefId = cardbookRepository.cardbookUtils.getUUID();
 			var myName = cardbookRepository.extension.localeData.localizeMessage("allContacts");
-			wdw_addressbooksAdd.gFinishParams.push({type: "SEARCH", searchDef:"searchAB:allAddressBooks:searchAll:true:case:dig:field:version:term:IsntEmpty:value:",
+			wdw_addressbooksAdd.gFinishParams.push({type: "SEARCH", search: { searchAB: "allAddressBooks", matchAll: true, rules: [ { case: "dig", field: "version", term: "IsntEmpty", value: "" } ] },
 														name: myName, username: "", color: "", vcard: "", enabled: true,
 														dirPrefId: dirPrefId, DBcached: false, firstAction: false});
 		},
@@ -1169,7 +1158,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				var dirPrefId = cardbookRepository.cardbookUtils.getUUID();
 				var enabled = true;
 			}
-			wdw_addressbooksAdd.gFinishParams.push({type: "SEARCH", searchDef: cardbookComplexSearch.getSearch(), name: name, username: "", color: "", vcard: "", enabled: enabled,
+			wdw_addressbooksAdd.gFinishParams.push({type: "SEARCH", search: cardbookComplexSearch.getSearch(), name: name, username: "", color: "", vcard: "", enabled: enabled,
 														dirPrefId: dirPrefId, DBcached: false, firstAction: false});
 		},
 
@@ -1234,19 +1223,15 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				var myAccount = wdw_addressbooksAdd.gFinishParams[i];
 				if (window.arguments[0].action == "search" && window.arguments[0].dirPrefId) {
 					wdw_cardbook.modifySearchAddressbook(myAccount.dirPrefId, myAccount.name, myAccount.color, myAccount.vcard, myAccount.readonly,
-													false, myAccount.searchDef);
+													false, myAccount.search);
 				} else {
 					if (myAccount.type === "SEARCH") {
-						var myFile = cardbookRepository.getRuleFile(myAccount.dirPrefId);
-						if (myFile.exists()) {
-							myFile.remove(true);
-						}
-						myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
-						cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, myAccount.searchDef, "UTF8");
-						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myFile.path, myAccount.username, myAccount.color,
+						myAccount.search.dirPrefId = myAccount.dirPrefId;
+						cardbookRepository.addSearch(myAccount.search);
+						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, "", myAccount.username, myAccount.color,
 																	myAccount.enabled, true, myAccount.vcard, false, false,
 																	myAccount.DBcached, false, "0", true);
-						cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(myAccount.dirPrefId);
+						cardbookRepository.cardbookSynchronization.loadComplexSearchAccount(myAccount.dirPrefId, myAccount.search);
 					} else  if (cardbookRepository.cardbookUtils.isMyAccountRemote(myAccount.type)) {
 						cardbookRepository.addAccountToRepository(myAccount.dirPrefId, myAccount.name, myAccount.type, myAccount.url, myAccount.username, myAccount.color,
 																	true, true, myAccount.vcard, myAccount.readonly, myAccount.urnuuid,
