@@ -35,14 +35,12 @@ var cardbookIDBSearch = {
 				let ABlist = [];
 				dirIterator.forEach(entry => {
 					if (entry.isDir) {
-						console.debug(entry);
 						ABlist.push(entry.name);
 					}
 				}).then( async function read() {
 					for (let name of ABlist) {
 						let myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 						myFile.initWithPath(cacheDir.path);
-						console.debug(name);
 						myFile.append(name);
 						myFile.append(name + ".rul");
 						if (myFile.exists()) {

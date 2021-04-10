@@ -227,7 +227,7 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 			// finalize iCalString
 			iCalString += "END:VEVENT\n";
 			iCalString += "END:VCALENDAR\n";
-console.debug(iCalString);	
+
 			// create event Object out of iCalString
 			var event = Components.classes["@mozilla.org/calendar/event;1"].createInstance(Components.interfaces.calIEvent);
 			event.icalString = iCalString;
