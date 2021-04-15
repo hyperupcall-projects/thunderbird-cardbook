@@ -880,6 +880,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (cardbookRepository.cardbookUtils.getFileNameExtension(aFile.leafName).toLowerCase() == "csv") {
 					cardbookRepository.cardbookSynchronization.loadCSVFile(aFile, myDirPrefId, myTarget, "IMPORTFILE", myActionId);
 				} else {
+					// we presume we've got one contact per file
+					cardbookRepository.cardbookServerCardSyncTotal[myDirPrefId]++;
 					cardbookRepository.cardbookSynchronization.loadFile(aFile, myDirPrefId, myTarget, "IMPORTFILE", myActionId);
 				}
 				cardbookRepository.cardbookSynchronization.waitForImportFinished(myDirPrefId, myDirPrefIdName);
@@ -1039,16 +1041,16 @@ if ("undefined" == typeof(wdw_cardbook)) {
 												}
 												if (myDirPrefId == myCard.dirPrefId) {
 													if (myNodeType == "categories" && myCard.categories.includes(myNodeName)) {
-														cardbookRepository.importConflictChoice = "duplicate";
+														cardbookRepository.importConflictChoice[myDirPrefId] = "duplicate";
 														var askUser = false;
 													} else if (myNodeType == "org" && orgNode == myCard.org) {
-														cardbookRepository.importConflictChoice = "duplicate";
+														cardbookRepository.importConflictChoice[myDirPrefId] = "duplicate";
 														var askUser = false;
 													} else if (!cardbookRepository.possibleNodes.includes(myNodeType)) {
-														cardbookRepository.importConflictChoice = "duplicate";
+														cardbookRepository.importConflictChoice[myDirPrefId] = "duplicate";
 														var askUser = false;
 													} else {
-														cardbookRepository.importConflictChoice = "update";
+														cardbookRepository.importConflictChoice[myDirPrefId] = "update";
 														var askUser = false;
 													}
 												} else {
@@ -1058,7 +1060,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 												Services.tm.currentThread.dispatch({ run: function() {
 													cardbookRepository.cardbookSynchronization.importCard(myCard, myTarget, askUser, myDirPrefIdVCardVersion, mySourceDateFormat, myDirPrefIdDateFormat,
 														myActionId);
-													if (myDirPrefId != myCard.dirPrefId) {
+													if (myDirPrefId != myCard.dirPrefId && cardbookRepository.importConflictChoice[myDirPrefId] != "cancel") {
 														if (wdw_cardbook.cutAndPaste != "") {
 															cardbookRepository.currentAction[myActionId].totalCards++;
 															cardbookRepository.asyncDeleteCards([myCard], myActionId);
@@ -1092,8 +1094,19 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		bulkOperation: function () {
-			var myArgs = {};
-			openDialog("chrome://cardbook/content/wdw_bulkOperation.xhtml", "", cardbookRepository.windowParams, myArgs);
+			if (cardbookWindowUtils.getBroadcasterOnCardBook()) {
+				var windowsList = Services.wm.getEnumerator("CardBook:bulkWindow");
+				var found = false;
+				while (windowsList.hasMoreElements()) {
+					var myWindow = windowsList.getNext();
+					myWindow.focus();
+					found = true;
+					break;
+				}
+				if (!found) {
+					var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/wdw_bulkOperation.xhtml", "", cardbookRepository.windowParams);
+				}
+			}
 		},
 
 		chooseActionTreeForClick: function (aEvent) {
@@ -1750,7 +1763,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							} else if (!cardbookRepository.possibleNodes.includes(myNodeType)) {
 								continue;
 							} else {
-								cardbookRepository.importConflictChoice = "update";
+								cardbookRepository.importConflictChoice[myDirPrefId] = "update";
 								var askUser = false;
 							}
 						} else {
@@ -1760,7 +1773,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						Services.tm.currentThread.dispatch({ run: function() {
 							cardbookRepository.cardbookSynchronization.importCard(myCard, myTarget, askUser, myDirPrefIdVCardVersion, mySourceDateFormat, myDirPrefIdDateFormat,
 																myActionId);
-							if (myDirPrefId != myCard.dirPrefId) {
+							if (myDirPrefId != myCard.dirPrefId && cardbookRepository.importConflictChoice[myDirPrefId] != "cancel") {
 								if (!aEvent.ctrlKey) {
 									cardbookRepository.currentAction[myActionId].totalCards++;
 									cardbookRepository.asyncDeleteCards([myCard], myActionId);
@@ -1772,6 +1785,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						var myFile = myFile1.QueryInterface(Components.interfaces.nsIFile);
 						if (cardbookRepository.cardbookUtils.getFileExtension(myFile.path).toLowerCase() == "vcf" ) {
 							var myDirPrefId = cardbookRepository.cardbookUtils.getAccountId(myTarget);
+							// we presume we've got one contact per file
+							cardbookRepository.cardbookServerCardSyncTotal[myDirPrefId]++;
 							cardbookRepository.cardbookSynchronization.loadFile(myFile, myDirPrefId, myTarget, "IMPORTFILE", myActionId);
 						}
 					}

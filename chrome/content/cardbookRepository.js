@@ -953,14 +953,6 @@ var cardbookRepository = {
 			cardbookRepository.addCategoryToList(aCategory);
 			cardbookRepository.addCategoryToCache(aCategory, aMode, aDirPrefId);
 			cardbookRepository.addCategoryToDisplay(aCategory, aDirPrefId);
-			for (var dirPrefId in cardbookRepository.cardbookComplexSearch) {
-				if (cardbookRepository.cardbookPreferences.getEnabled(dirPrefId) && !cardbookRepository.cardbookCategories[dirPrefId+"::"+aCategory.name]) {
-					var newCat = new cardbookCategoryParser(aCategory.name, dirPrefId);
-					cardbookRepository.addCategoryToList(newCat);
-					cardbookRepository.addCategoryToCache(newCat, aMode, dirPrefId);
-					cardbookRepository.addCategoryToDisplay(newCat, dirPrefId);
-				}
-			}
 		}
 		catch (e) {
 			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookRepository.addCategoryToRepository error : " + e, "Error");
@@ -2085,7 +2077,6 @@ var cardbookRepository = {
 	},
 
 	removeSearch: function (aDirPrefId) {
-		// test remove from variable
 		cardbookIDBSearch.removeSearch(aDirPrefId);
 	},
 

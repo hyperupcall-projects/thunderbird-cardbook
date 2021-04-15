@@ -179,16 +179,16 @@ if ("undefined" == typeof(cardbookBirthdaysUtils)) {
 				iCalString += "RRULE:FREQ=YEARLY\n";
 			}
 
-			var dtstart = "DTSTART:";
-			var dtend = "DTEND:";
-			if (cal.dtz.defaultTimezone.tzid) {
-				dtstart = "DTSTART;TZID=" + cal.dtz.defaultTimezone.tzid + ":";
-				dtend = "DTEND;TZID=" + cal.dtz.defaultTimezone.tzid + ":";
-			}
+			var dtstart;
+			var dtend;
 			if (cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.eventEntryWholeDay")) {
+				dtstart = "DTSTART;VALUE=DATE:";
+				dtend = "DTEND;VALUE=DATE:";
 				iCalString += dtstart + aDate + "\n";
 				iCalString += dtend + aNextDate + "\n";
 			} else {
+				dtstart = "DTSTART;TZID=" + cal.dtz.defaultTimezone.tzid + ":";
+				dtend = "DTEND;TZID=" + cal.dtz.defaultTimezone.tzid + ":";
 				var eventEntryTime = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.eventEntryTime");
 				var EmptyParamRegExp1 = new RegExp("(.*)([^0-9])(.*)", "ig");
 				if (eventEntryTime.replace(EmptyParamRegExp1, "$1")!=eventEntryTime) {
