@@ -100,9 +100,8 @@ if ("undefined" == typeof(wdw_migrate)) {
 				var photoURI = aABCard.getProperty("PhotoURI", "");
 				var photoType = aABCard.getProperty("PhotoType", "");
 				if (photoType == "file") {
-					var myFileURI = Services.io.newURI(photoURI, null, null);
 					myCard.photo.extension = cardbookRepository.cardbookUtils.getFileExtension(photoURI);
-					myCard.photo.value = cardbookRepository.cardbookUtils.getFileBinary(myFileURI);
+					myCard.photo.value = cardbookRepository.cardbookUtils.getFileBinary(photoURI);
 				} else if (photoType == "web") {
 					myCard.photo.extension = cardbookRepository.cardbookUtils.getFileExtension(photoURI);
 					myCard.photo.URI = photoURI;

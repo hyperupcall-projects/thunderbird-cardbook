@@ -1809,6 +1809,14 @@
             }
         }
 	},
+	"fileNotFound": {
+		"message": "파일 $P1$가 존재하지 않습니다.",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"fileEmpty": {
 		"message": "파일 $P1$이(가) 비어 있습니다",
         "placeholders": {

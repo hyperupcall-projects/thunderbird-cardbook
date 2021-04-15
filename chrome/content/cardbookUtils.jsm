@@ -646,10 +646,11 @@ var cardbookUtils = {
 		}
 	},
 
-	getFileBinary: function (aFileURI) {
+	getFileBinary: function (aFileURISpec) {
 		var content = "";
 		var data = "";
-		var file = aFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
+		var myFileURI = Services.io.newURI(aFileURISpec, null, null);
+		var file = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
 
 		if (file.exists() && file.isReadable()) {
 			var fstream = Components.classes["@mozilla.org/network/file-input-stream;1"].createInstance(Components.interfaces.nsIFileInputStream);
@@ -659,6 +660,8 @@ var cardbookUtils = {
 			data = bStream.readBytes(bStream.available());
 			bStream.close();
 			fstream.close();
+		} else {
+			cardbookRepository.cardbookLog.updateStatusProgressInformation(cardbookRepository.extension.localeData.localizeMessage("fileNotFound", [aFileURISpec]), "Error");
 		}
 		return data;
 	},
@@ -670,8 +673,7 @@ var cardbookUtils = {
 				if (aCard[aType].URI) {
 					result.push(";VALUE=URI:" + aCard[aType].URI);
 				} else if (aCard[aType].localURI) {
-					var myFileURI = Services.io.newURI(aCard[aType].localURI, null, null);
-					var content = btoa(cardbookUtils.getFileBinary(myFileURI));
+					var content = btoa(cardbookUtils.getFileBinary(aCard[aType].localURI));
 					if (aCard.version === "4.0") {
 						if (aCard[aType].extension != "") {
 							result.push(":data:image/" + aCard[aType].extension.toUpperCase() + ";base64," + content);
@@ -1636,8 +1638,7 @@ var cardbookUtils = {
 					if (aCard[media][field]) {
 						var myFileURISpec = aCard[media][field].replace("VALUE=uri:","");
 						if (myFileURISpec.indexOf("file:///") === 0) {
-							var myFileURI = Services.io.newURI(myFileURISpec, null, null);
-							aCard[media].value = cardbookUtils.getFileBinary(myFileURI);
+							aCard[media].value = cardbookUtils.getFileBinary(myFileURISpec);
 							aCard[media][field] = "";
 						}
 					}
@@ -2347,11 +2348,11 @@ var cardbookUtils = {
 								var myFileURIPath = aCard[aField].URI;
 							}
 							var myBaseURI = Services.io.newURI(myBaseURIPath, null, null);
-							var myFileURI = Services.io.newURI(myFileURIPath, null, myBaseURI);
+							var myFileURISpec = myFileURIPath;
 						} else {
-							var myFileURI = Services.io.newURI(aCard[aField].URI, null, null);
+							var myFileURISpec = aCard[aField].URI;
 						}
-						var fileContent = cardbookUtils.getFileBinary(myFileURI);
+						var fileContent = cardbookUtils.getFileBinary(myFileURISpec);
 						cardbookUtils.writeContentToFile(cacheDir.path, fileContent, "NOUTF8");
 						aCard[aField].localURI = "file:///" + cacheDir.path;
 						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " " + aField + " written to cache");
