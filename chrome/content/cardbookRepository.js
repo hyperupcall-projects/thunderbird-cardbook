@@ -79,6 +79,12 @@ var cardbookRepository = {
 										"url" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["blogtype", "BLOG", "PG"], ["homepagetype", "HOMEPAGE", "PG"], ["profiletype", "PROFILE", "PG"] ],
 										"impp" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
 										"addnew" : true },
+						"GOOGLE2": { "adr" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"] ],
+										"email" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"] ],
+										"tel" : [ ["hometype", "home"], ["worktype", "work"], ["celltype", "mobile"], ["pagertype", "pager"], ["workfaxtype", "workFax"], ["homefaxtype", "homeFax"], ["othertype", "other"], ["maintype", "main"] ],
+ 										"url" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"], ["blogtype", "blog"], ["homepagetype", "homePage"], ["profiletype", "profile"] ],
+										"impp" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"] ],
+										"addnew" : true },
 						"APPLE": { "adr" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
 									"email" : [ ["hometype", "HOME;HOME,INTERNET"], ["worktype", "WORK;WORK,INTERNET"], ["othertype", "OTHER;OTHER,INTERNET"] ],
 									"tel" : [ ["hometype", "HOME;HOME,VOICE"], ["worktype", "WORK;WORK,VOICE"], ["celltype", "CELL;CELL,VOICE"], ["faxtype", "FAX;FAX,VOICE"], ["pagertype", "PAGER"],
@@ -218,6 +224,9 @@ var cardbookRepository = {
 	cardbookServerUpdatedCardRequest: {},
 	cardbookServerUpdatedCardResponse: {},
 	cardbookServerUpdatedCardError: {},
+	cardbookServerUpdatedCardPhotoRequest: {},
+	cardbookServerUpdatedCardPhotoResponse: {},
+	cardbookServerUpdatedCardPhotoError: {},
 	cardbookServerUpdatedCatRequest: {},
 	cardbookServerUpdatedCatResponse: {},
 	cardbookServerUpdatedCatError: {},
@@ -309,11 +318,42 @@ var cardbookRepository = {
 							LABEL_URL:                  "https://www.google.com/m8/feeds/groups/",
 							LABELS_URL:                 "https://www.google.com/m8/feeds/groups/default/full?max-results=1000",
 							CONTACT_URL:                "https://www.google.com/m8/feeds/contacts/",
-							CONTACTS_URL:               "https://www.google.com/m8/feeds/contacts/default/full?max-results=10000",
 							BATCH:                      "https://www.google.com/m8/feeds/contacts/default/full/batch",
 							OAUTH_URL:                  "https://accounts.google.com/o/oauth2/auth",
 							TOKEN_REQUEST_URL:          "https://accounts.google.com/o/oauth2/token",
 							TOKEN_REQUEST_TYPE:         "POST",
+							TOKEN_REQUEST_GRANT_TYPE:   "authorization_code",
+							REFRESH_REQUEST_URL:        "https://accounts.google.com/o/oauth2/token",
+							REFRESH_REQUEST_TYPE:       "POST",
+							REFRESH_REQUEST_GRANT_TYPE: "refresh_token",
+							ROOT_API:                   "https://www.googleapis.com"},
+						"GOOGLE2": {
+							EMAIL_TYPE:                 "@gmail.com",
+							VCARD_VERSIONS:             [ "3.0" ],
+							CLIENT_ID:                  "779554755808-957jloa2c3c8n0rrm1a5304fkik7onf0.apps.googleusercontent.com",
+							CLIENT_SECRET:              "h3NUkhofCKAW2E1X_NKSn4C_",
+							REDIRECT_URI:               "urn:ietf:wg:oauth:2.0:oob",
+							REDIRECT_TITLE:             "Success code=",
+							RESPONSE_TYPE:              "code",
+							SCOPE_CONTACTS:             "https://www.googleapis.com/auth/contacts",
+							AUTH_PREFIX_CONTACTS:       "chrome://cardbook/oauth/people",
+							LABELS:                     "contactGroups",
+							LABELS_URL:                 "https://people.googleapis.com/v1/contactGroups",
+							LABELS_URL_SIZE:            "1000",
+							CONTACTS_URL:               "https://people.googleapis.com/v1/people/me/connections",
+							CONTACTS_URL_SIZE:          "1000",
+							CONTACT_URL:                "https://people.googleapis.com/v1/people",
+							BATCH_GET_URL:              "https://people.googleapis.com/v1/people:batchGet",
+							BATCH_GET_URL_SIZE:         "50",
+							SYNC_PERSON_FIELDS:         "metadata,memberships",
+							GET_PERSON_FIELDS:          "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,metadata,names,nicknames,organizations,phoneNumbers,photos,urls,userDefined",
+							UPDATE_PERSON_FIELDS:       "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,names,nicknames,organizations,phoneNumbers,urls,userDefined",
+							CREATE_PERSON_FIELDS:       "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,metadata,names,nicknames,organizations,phoneNumbers,urls,userDefined",
+							UPDATEPHOTO_PERSON_FIELDS:  "metadata",
+							DELETEPHOTO_PERSON_FIELDS:  "metadata",
+							OAUTH_URL:                  "https://accounts.google.com/o/oauth2/auth",
+							TOKEN_REQUEST_URL:          "https://accounts.google.com/o/oauth2/token",
+							TOKEN_REQUEST_TYPE:         "POST",                                                                      
 							TOKEN_REQUEST_GRANT_TYPE:   "authorization_code",
 							REFRESH_REQUEST_URL:        "https://accounts.google.com/o/oauth2/token",
 							REFRESH_REQUEST_TYPE:       "POST",
@@ -919,7 +959,8 @@ var cardbookRepository = {
 	addCardToRepository: function (aCard, aMode) {
 		try {
 			// needed only once when using > 55.2
-			if (cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId) == "GOOGLE" && !aCard.created && !aCard.updated) {
+			if ((cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId) == "GOOGLE" || cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId) == "GOOGLE2")
+					&& !aCard.created && !aCard.updated) {
 				for (let category of aCard.categories) {
 					if (!cardbookRepository.cardbookCategories[aCard.dirPrefId+"::"+category]) {
 						cardbookRepository.cardbookUtils.addTagUpdated(aCard);
@@ -1810,7 +1851,7 @@ var cardbookRepository = {
 				}
 				var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(myDirPrefId);
 				var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
-				if (myDirPrefIdType === "GOOGLE") {
+				if (myDirPrefIdType == "GOOGLE" || myDirPrefIdType == "GOOGLE2") {
 					if (aListOfCategories[i].created) {
 						cardbookRepository.removeCategoryFromRepository(aListOfCategories[i], true, myDirPrefId);
 					} else {
@@ -2197,6 +2238,7 @@ var cardbookRepository = {
 			case "APPLE":
 			case "CARDDAV":
 			case "GOOGLE":
+			case "GOOGLE2":
 			case "YAHOO":
 				return "remote";
 				break;
@@ -2240,6 +2282,7 @@ loader.loadSubScript("chrome://cardbook/content/preferences/cardbookPreferences.
 loader.loadSubScript("chrome://cardbook/content/cardbookUtils.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookSynchronization.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookSynchronizationGoogle.jsm", cardbookRepository);
+loader.loadSubScript("chrome://cardbook/content/cardbookSynchronizationGoogle2.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookSynchronizationYahoo.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookLog.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookPasswordManager.jsm", cardbookRepository);

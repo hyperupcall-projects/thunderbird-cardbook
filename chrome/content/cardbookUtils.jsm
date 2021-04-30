@@ -91,16 +91,27 @@ var cardbookUtils = {
 		let myAdrFormula = aAdrFormula ||
 							cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.adrFormula") ||
 							cardbookRepository.defaultAdrFormula;
+		let addressArray = JSON.parse(JSON.stringify(aAddress));
 		// maybe a country code (Google uses them)
-		let lcRegionCode = aAddress[6].toLowerCase();
+		let lcRegionCode = addressArray[6].toLowerCase();
 		if (cardbookRepository.countriesList.includes(lcRegionCode)) {
 			const loc = new Localization(["toolkit/intl/regionNames.ftl"], true);
-			aAddress[6] = loc.formatValueSync("region-name-" + lcRegionCode);
+			addressArray[6] = loc.formatValueSync("region-name-" + lcRegionCode);
 		}
-		result = cardbookUtils.getStringFromFormula(myAdrFormula, aAddress);
+		result = cardbookUtils.getStringFromFormula(myAdrFormula, addressArray);
 		var re = /[\n\u0085\u2028\u2029]|\r\n?/;
 		var myAdrResultArray = result.split(re);
 		return cardbookUtils.cleanArray(myAdrResultArray).join("\n");
+	},
+
+	getCountryCodeFromCountryName: function (aName) {
+		const loc = new Localization(["toolkit/intl/regionNames.ftl"], true);
+		for (let code of cardbookRepository.countriesList) {
+			if (loc.formatValueSync("region-name-" + code).toLowerCase() == aName.toLowerCase()) {
+				return code.toUpperCase();
+			}
+		}
+		return aName;
 	},
 
 	getCardRegion: function (aCard) {
@@ -1598,7 +1609,7 @@ var cardbookUtils = {
 
 	prepareCardForCreation: function(aCard, aPrefType, aUrl) {
 		aUrl = cardbookRepository.cardbookSynchronization.getSlashedUrl(aUrl);
-		if (aPrefType === "GOOGLE") {
+		if (aPrefType == "GOOGLE") {
 			aCard.cardurl = aUrl + aCard.uid;
 		} else {
 			aCard.cardurl = aUrl + aCard.uid + ".vcf";
@@ -1616,7 +1627,7 @@ var cardbookUtils = {
 				mediaFile.create(Components.interfaces.nsIFile.DIRECTORY_TYPE, 0o774);
 			}
 			var fileName = aUid.replace(/^urn:uuid:/i, "") + "." + aEtag + "." + aType + "." + aExtension.toLowerCase();
-			fileName = fileName.replace(/([\\\/\:\*\?\"\<\>\|]+)/g, '-');
+			fileName = fileName.replace(/([\\\/\:\*\?\"\<\>\|\=\#]+)/g, '-');
 			mediaFile.append(fileName);
 			// bug on windows (with Apple photo)
 			if ((AppConstants.platform == "win") && (mediaFile.path.length > 259)) {
@@ -1665,11 +1676,10 @@ var cardbookUtils = {
 	},
 
 	getFileNameExtension: function (aFileName) {
-		var myFileArray = aFileName.split(".");
-		if (myFileArray.length == 1) {
-			var myExtension = "";
-		} else {
-			var myExtension = myFileArray[myFileArray.length-1];
+		let myFileArray = aFileName.split(".");
+		let myExtension = "";
+		if (myFileArray.length != 1) {
+			myExtension = myFileArray[myFileArray.length - 1];
 		}
 		return myExtension;
 	},
@@ -1729,11 +1739,13 @@ var cardbookUtils = {
 		} else if (aPrefIdType === "DIRECTORY") {
 			let myDirPrefIdUrl = cardbookRepository.cardbookPreferences.getUrl(aCard.dirPrefId);
 			aCard.cacheuri = cardbookUtils.getFileNameForCard(myDirPrefIdUrl, aCard.fn, aCard.uid);
+		} else if (aPrefIdType === "GOOGLE2") {
+			aCard.cacheuri = aCard.cardurl;
 		} else {
 			if (aCard.cardurl) {
 				aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.cardurl);
 			} else {
-				if (aPrefIdType === "GOOGLE") {
+				if (aPrefIdType == "GOOGLE") {
 					aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.uid);
 				} else {
 					aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.uid) + ".vcf";
@@ -2302,34 +2314,26 @@ var cardbookUtils = {
 				if (!cacheDir.exists()) {
 					var myFileURI = Services.io.newURI(aCard[aField].localURI, null, null);
 					var myFile1 = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
-					myFile1.copyToFollowingLinks(cacheDir.parent,cacheDir.leafName);
+					if (myFile1.path.replace(/^(\/*)/, "/") != cacheDir.path.replace(/^(\/*)/, "/")) {
+						myFile1.copyToFollowingLinks(cacheDir.parent,cacheDir.leafName);
+					}
 					aCard[aField].localURI = "file:///" + cacheDir.path;
 				}
 			} else if (aCard[aField].URI) {
 				if (!cacheDir.exists()) {
+					var myType = cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId);
+					var myUser = cardbookRepository.cardbookPreferences.getUser(aCard.dirPrefId);
 					if (aCard[aField].URI.startsWith("http")) {
-						var listener_getimage = {
-							onDAVQueryComplete: function(status, response, askCertificate, etag) {
-								if (status > 199 && status < 400) {
-									cardbookUtils.formatStringForOutput("serverCardGetImageOK", [aImageConnection.connDescription, aCard.fn]);
-									var cacheDir = cardbookUtils.getMediaCacheFile(aCard.uid, aCard.dirPrefId, aCard.etag, aField, aCard[aField].extension);
-									cardbookUtils.writeContentToFile(cacheDir.path, response, "NOUTF8");
-									aCard[aField].localURI = "file:///" + cacheDir.path;
-								} else {
-									cardbookRepository.cardbookImageGetError[aCard.dirPrefId]++;
-									cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aImageConnection.connDescription, aCard.fn, aImageConnection.connUrl, status], "Error");
-								}
-								cardbookRepository.cardbookImageGetResponse[aCard.dirPrefId]++;
-							}
-						};
-						var aDescription = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
-						var aImageConnection = {connPrefId: aCard.dirPrefId, connUrl: aCard[aField].URI, connDescription: aDescription};
-						var request = new cardbookWebDAV(aImageConnection, listener_getimage);
-						cardbookUtils.formatStringForOutput("serverCardGettingImage", [aImageConnection.connDescription, aCard.fn]);
-						cardbookRepository.cardbookImageGetRequest[aCard.dirPrefId]++;
-						request.getimage();
+						let aDescription = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
+						if (myType == "GOOGLE2") {
+							let aImageConnection = {connPrefId: aCard.dirPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE2.REFRESH_REQUEST_URL,
+													connUser: myUser, connDescription: aDescription, card: aCard, field: aField};
+							cardbookRepository.cardbookSynchronizationGoogle2.getNewAccessTokenForGooglePeople(aImageConnection, cardbookRepository.cardbookUtils.getImageFromWeb);
+						} else {
+							let aImageConnection = {connPrefId: aCard.dirPrefId, connDescription: aDescription, card: aCard, field: aField};
+							cardbookUtils.getImageFromWeb(aImageConnection);
+						}
 					} else if (aCard[aField].URI.startsWith("file")) {
-						var myType = cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId);
 						if (myType == "FILE" || myType == "DIRECTORY") {
 							var myBaseURIPath = "file:///" + cardbookRepository.cardbookPreferences.getUrl(aCard.dirPrefId);
 							if (myType == "DIRECTORY") {
@@ -2371,6 +2375,34 @@ var cardbookUtils = {
 		}
 	},
 
+	getImageFromWeb: function (aImageConnection) {
+		var listener_getimage = {
+			onDAVQueryComplete: function(status, response, askCertificate, etag) {
+				if (status > 199 && status < 400) {
+					let newCard = new cardbookCardParser();
+					cardbookUtils.cloneCard(aImageConnection.card, newCard);
+					if (cardbookRepository.cardbookCards[aImageConnection.card.dirPrefId+"::"+aImageConnection.card.uid]) {
+						cardbookRepository.removeCardFromRepository(aImageConnection.card, true);
+					}
+					cardbookUtils.formatStringForOutput("serverCardGetImageOK", [aImageConnection.connDescription, newCard.fn]);
+					var cacheDir = cardbookUtils.getMediaCacheFile(newCard.uid, newCard.dirPrefId,newCard.etag, aImageConnection.field, newCard[aImageConnection.field].extension);
+					cardbookUtils.writeContentToFile(cacheDir.path, response, "NOUTF8");
+					newCard[aImageConnection.field].localURI = "file:///" + cacheDir.path;
+					newCard[aImageConnection.field].URI = "";
+					cardbookRepository.addCardToRepository(newCard, true);
+				} else {
+					cardbookRepository.cardbookImageGetError[aImageConnection.card.dirPrefId]++;
+					cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aImageConnection.connDescription, aImageConnection.card.fn, aImageConnection.connUrl, status], "Error");
+				}
+				cardbookRepository.cardbookImageGetResponse[aImageConnection.card.dirPrefId]++;
+			}
+		};
+		aImageConnection.connUrl = aImageConnection.card[aImageConnection.field].URI;
+		var request = new cardbookWebDAV(aImageConnection, listener_getimage);
+		cardbookUtils.formatStringForOutput("serverCardGettingImage", [aImageConnection.connDescription, aImageConnection.card.fn]);
+		cardbookRepository.cardbookImageGetRequest[aImageConnection.connPrefId]++;
+		request.getimage();
+	},
 
 	writeContentToFile: function (aFileName, aContent, aConvertion) {
 		try {
@@ -2407,16 +2439,16 @@ var cardbookUtils = {
 		}
 	},
 
-	cleanWebArray: function (aArray) {
-		var cleanArrayArray = [];
-		for (var i = 0; i < aArray.length; i++) {
-			if (aArray[i].startsWith("refresh_token=")) {
-				cleanArrayArray.push("refresh_token=*****");
+	cleanRefreshToken: function (aString) {
+		let cleanArray = [];
+		for (let param of aString.split("&")) {
+			if (param.startsWith("refresh_token=")) {
+				cleanArray.push("refresh_token=*****");
 			} else {
-				cleanArrayArray.push(aArray[i]);
+				cleanArray.push(param);
 			}
 		}
-		return cleanArrayArray.join('&');
+		return cleanArray.join('&');
 	},
 
 	cleanWebObject: function (aObject) {

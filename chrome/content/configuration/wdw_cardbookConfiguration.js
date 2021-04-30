@@ -1416,7 +1416,7 @@ var wdw_cardbookConfiguration = {
 	},
 
 	loadTypes: function () {
-		var ABTypes = [ 'CARDDAV' , 'GOOGLE', 'APPLE', 'YAHOO' ];
+		var ABTypes = [ 'CARDDAV', 'GOOGLE2', 'APPLE', 'YAHOO' ];
 		for (var i in ABTypes) {
 			var myABType = ABTypes[i];
 			wdw_cardbookConfiguration.allTypes[myABType] = {};
@@ -1530,7 +1530,7 @@ var wdw_cardbookConfiguration = {
 
 	validateTypes: function () {
 		Services.prefs.deleteBranch(cardbookRepository.cardbookPreferences.prefCardBookCustomTypes);
-		var ABTypes = [ 'CARDDAV', 'GOOGLE', 'APPLE', 'YAHOO' ];
+		var ABTypes = [ 'CARDDAV', 'GOOGLE2', 'APPLE', 'YAHOO' ];
 		for (var i in ABTypes) {
 			var myABType = ABTypes[i];
 			for (var j in cardbookRepository.multilineFields) {

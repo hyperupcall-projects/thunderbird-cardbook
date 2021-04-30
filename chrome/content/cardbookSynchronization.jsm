@@ -106,6 +106,9 @@ var cardbookSynchronization = {
 		cardbookRepository.cardbookServerUpdatedCardRequest[aPrefId] = 0;
 		cardbookRepository.cardbookServerUpdatedCardResponse[aPrefId] = 0;
 		cardbookRepository.cardbookServerUpdatedCardError[aPrefId] = 0;
+		cardbookRepository.cardbookServerUpdatedCardPhotoRequest[aPrefId] = 0;
+		cardbookRepository.cardbookServerUpdatedCardPhotoResponse[aPrefId] = 0;
+		cardbookRepository.cardbookServerUpdatedCardPhotoError[aPrefId] = 0;
 		cardbookRepository.cardbookServerUpdatedCatRequest[aPrefId] = 0;
 		cardbookRepository.cardbookServerUpdatedCatResponse[aPrefId] = 0;
 		cardbookRepository.cardbookServerUpdatedCatError[aPrefId] = 0;
@@ -149,6 +152,7 @@ var cardbookSynchronization = {
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerMultiGetRequest : ", cardbookRepository.cardbookServerMultiGetRequest[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedCatRequest : ", cardbookRepository.cardbookServerUpdatedCatRequest[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedCardRequest : ", cardbookRepository.cardbookServerUpdatedCardRequest[aPrefId]);
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedCardPhotoRequest : ", cardbookRepository.cardbookServerUpdatedCardPhotoRequest[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerCreatedCatRequest : ", cardbookRepository.cardbookServerCreatedCatRequest[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerCreatedCardRequest : ", cardbookRepository.cardbookServerCreatedCardRequest[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDeletedCatRequest : ", cardbookRepository.cardbookServerDeletedCatRequest[aPrefId]);
@@ -170,6 +174,7 @@ var cardbookSynchronization = {
 					cardbookRepository.cardbookServerMultiGetRequest[aPrefId] +
 					cardbookRepository.cardbookServerUpdatedCatRequest[aPrefId] +
 					cardbookRepository.cardbookServerUpdatedCardRequest[aPrefId] +
+					cardbookRepository.cardbookServerUpdatedCardPhotoRequest[aPrefId] +
 					cardbookRepository.cardbookServerCreatedCatRequest[aPrefId] +
 					cardbookRepository.cardbookServerCreatedCardRequest[aPrefId] +
 					cardbookRepository.cardbookServerDeletedCardRequest[aPrefId] +
@@ -191,6 +196,7 @@ var cardbookSynchronization = {
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerMultiGetRequest : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetRequest));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedCatRequest : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCatRequest));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedCardRequest : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardRequest));
+			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedCardPhotoRequest : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardPhotoRequest));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerCreatedCatRequest : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCatRequest));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerCreatedCardRequest : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCardRequest));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDeletedCatRequest : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedCatRequest));
@@ -211,6 +217,7 @@ var cardbookSynchronization = {
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetRequest) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCatRequest) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardRequest) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardPhotoRequest) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCatRequest) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCardRequest) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedCatRequest) +
@@ -237,6 +244,7 @@ var cardbookSynchronization = {
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerMultiGetResponse : ", cardbookRepository.cardbookServerMultiGetResponse[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedCatResponse : ", cardbookRepository.cardbookServerUpdatedCatResponse[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedCardResponse : ", cardbookRepository.cardbookServerUpdatedCardResponse[aPrefId]);
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerUpdatedCardPhotoResponse : ", cardbookRepository.cardbookServerUpdatedCardPhotoResponse[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerCreatedCatResponse : ", cardbookRepository.cardbookServerCreatedCatResponse[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerCreatedCardResponse : ", cardbookRepository.cardbookServerCreatedCardResponse[aPrefId]);
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aPrefName + " : debug mode : cardbookRepository.cardbookServerDeletedCatResponse : ", cardbookRepository.cardbookServerDeletedCatResponse[aPrefId]);
@@ -258,6 +266,7 @@ var cardbookSynchronization = {
 					cardbookRepository.cardbookServerMultiGetResponse[aPrefId] +
 					cardbookRepository.cardbookServerUpdatedCatResponse[aPrefId] +
 					cardbookRepository.cardbookServerUpdatedCardResponse[aPrefId] +
+					cardbookRepository.cardbookServerUpdatedCardPhotoResponse[aPrefId] +
 					cardbookRepository.cardbookServerCreatedCatResponse[aPrefId] +
 					cardbookRepository.cardbookServerCreatedCardResponse[aPrefId] +
 					cardbookRepository.cardbookServerDeletedCatResponse[aPrefId] +
@@ -279,6 +288,7 @@ var cardbookSynchronization = {
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerMultiGetResponse : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetResponse));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedCatResponse : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCatResponse));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedCardResponse : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardResponse));
+			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerUpdatedCardPhotoResponse : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardPhotoResponse));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerCreatedCatResponse : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCatResponse));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerCreatedCardResponse : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCardResponse));
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1("Total : debug mode : cardbookRepository.cardbookServerDeletedCatResponse : ", cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedCatResponse));
@@ -299,6 +309,7 @@ var cardbookSynchronization = {
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetResponse) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCatResponse) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardResponse) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardPhotoResponse) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCatResponse) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCardResponse) +
 					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedCatResponse) +
@@ -378,7 +389,7 @@ var cardbookSynchronization = {
 				if (errorNum === 0) {
 					cardbookActions.finishSyncActivityOK(aPrefId, aPrefName);
 					cardbookRepository.cardbookUtils.formatStringForOutput("synchroFinishedResult", [aPrefName]);
-					if (aPrefType == "GOOGLE") {
+					if (aPrefType == "GOOGLE" || aPrefType == "GOOGLE2") {
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchroCategoriesUpToDate", [aPrefName, cardbookRepository.cardbookServerSyncNotUpdatedCat[aPrefId]]);
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchroCategoriesNewOnServer", [aPrefName, cardbookRepository.cardbookServerSyncNewCatOnServer[aPrefId]]);
 						cardbookRepository.cardbookUtils.formatStringForOutput("synchroCategoriesUpdatedOnServer", [aPrefName, cardbookRepository.cardbookServerSyncUpdatedCatOnServer[aPrefId]]);
@@ -431,17 +442,29 @@ var cardbookSynchronization = {
 			cardbookRepository.cardbookUtils.formatStringForOutput("synchroDBCardsKO", [aPrefName, cardbookRepository.cardbookServerCardSyncError[aPrefId]]);
 		}
 	},
-	
+
 	finishImport: function(aPrefId, aPrefName) {
 		cardbookRepository.cardbookUtils.formatStringForOutput("importFinishedResult", [aPrefName]);
 		cardbookRepository.cardbookUtils.formatStringForOutput("importCardsOK", [aPrefName, cardbookRepository.cardbookServerCardSyncDone[aPrefId] - cardbookRepository.cardbookServerCardSyncError[aPrefId]]);
 		cardbookRepository.cardbookUtils.formatStringForOutput("importCardsKO", [aPrefName, cardbookRepository.cardbookServerCardSyncError[aPrefId]]);
 	},
-	
+
+	encodeParams: function(params) {
+		let paramsArray = [];
+		if (params) {
+			for (let param in params) {
+				if (params.hasOwnProperty(param)) {
+					paramsArray.push(encodeURIComponent(param) + "=" + encodeURIComponent(params[param]));
+				}
+			}
+		}
+		return paramsArray.join("&");
+	},
+
 	handleWrongPassword: function(aConnection, aStatus, aResponse) {
 		if (aStatus == 401) {
 			let type = cardbookRepository.cardbookPreferences.getType(aConnection.connPrefId);
-			if (type == "GOOGLE" || type == "YAHOO") {
+			if (type == "GOOGLE" || type == "GOOGLE2" || type == "YAHOO") {
 				return false;
 			}
 			cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationUnauthorized", [aConnection.connDescription], "Warning");
@@ -674,7 +697,7 @@ var cardbookSynchronization = {
 		if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookRepository.cardbookPreferences.getMaxModifsPushed()) {
 			var request = new cardbookWebDAV(aConnection, listener_delete, aCard.etag);
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardSendingDeletion", [aConnection.connDescription, aCard.fn]);
-			request.delete(null, "text/vcard; charset=utf-8");
+			request.delete();
 		} else {
 			cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 			cardbookRepository.cardbookServerDeletedCardResponse[aConnection.connPrefId]++;
@@ -1890,6 +1913,13 @@ var cardbookSynchronization = {
 						var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
 						cardbookRepository.cardbookServerSyncParams[aPrefId] = [ connection, myPrefIdType ];
 						cardbookRepository.cardbookSynchronizationGoogle.getNewAccessTokenForGoogleClassic(connection, params, cardbookSynchronizationGoogle.googleSyncLabels);
+					} else if (myPrefIdType == "GOOGLE2") {
+						cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
+						cardbookSynchronization.initMultipleOperations(aPrefId);
+						cardbookRepository.cardbookServerSyncRequest[aPrefId]++;
+						var connection = {connUser: myPrefIdUser, connPrefId: aPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE2.REFRESH_REQUEST_URL, connDescription: myPrefIdName};
+						cardbookRepository.cardbookServerSyncParams[aPrefId] = [ connection, myPrefIdType ]; 
+						cardbookRepository.cardbookSynchronizationGoogle2.getNewAccessTokenForGooglePeople(connection, cardbookSynchronizationGoogle2.googleSyncLabelsInit);
 					} else if (myPrefIdType == "YAHOO") {
 						cardbookActions.initSyncActivity(aPrefId, myPrefIdName);
 						cardbookSynchronization.initMultipleOperations(aPrefId);
@@ -1930,6 +1960,8 @@ var cardbookSynchronization = {
 					}
 					if (myPrefIdType == "GOOGLE") {
 						cardbookSynchronizationGoogle.waitForGoogleSyncFinished(aPrefId, myPrefIdName);
+					} else if (myPrefIdType == "GOOGLE2") {
+						cardbookSynchronizationGoogle2.waitForGoogleSyncFinished(aPrefId, myPrefIdName);
 					} else {
 						cardbookSynchronization.waitForSyncFinished(aPrefId, myPrefIdName);
 					}
@@ -2665,7 +2697,11 @@ var cardbookSynchronization = {
 						break;
 				}
 			} else {
-				cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
+				let myTargetCard = {};
+				if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
+					myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
+				}
+				cardbookRepository.saveCardFromMove(myTargetCard, aNewCard, aActionId, true);
 			}
 
 			// inside same account to a category

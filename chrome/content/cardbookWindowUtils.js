@@ -207,7 +207,16 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 
 		openConfigurationWindow: function() {
 			try {
-				openTab("contentTab", {contentPage: "chrome://cardbook/content/configuration/wdw_cardbookConfiguration.xhtml",
+				var tabmail = document.getElementById("tabmail");
+				if (!tabmail) {
+					// Try opening new tabs in an existing 3pane window
+					let mail3PaneWindow = Services.wm.getMostRecentWindow("mail:3pane");
+					if (mail3PaneWindow) {
+						tabmail = mail3PaneWindow.document.getElementById("tabmail");
+						mail3PaneWindow.focus();
+					}
+				}
+				tabmail.openTab("contentTab", {contentPage: "chrome://cardbook/content/configuration/wdw_cardbookConfiguration.xhtml",
 										onLoad(aEvent, aBrowser) {
 											document.getElementById('contentTabToolbox' + aBrowser.id.replace('contentTabBrowser','')).hidden = true;
 										}
@@ -1054,7 +1063,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			let myPrefButton = document.getElementById(aType + '_' + aIndex + '_PrefImage');
 			if (document.getElementById('versionTextBox').value === "4.0") {
 				if (myPrefButton.getAttribute('haspref')) {
-					if (document.getElementById(aType + '_' + aIndex + '_prefWeightBox')) {
+					if (document.getElementById(aType + '_' + aIndex + '_prefWeightBox').value) {
 						result.push("PREF=" + document.getElementById(aType + '_' + aIndex + '_prefWeightBox').value);
 					} else {
 						result.push("PREF=1");
@@ -1089,7 +1098,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					var ABType = cardbookRepository.cardbookPreferences.getType(wdw_cardEdition.workingCard.dirPrefId);
 					var ABTypeFormat = cardbookRepository.getABTypeFormat(ABType);
 					for (var i = 0; i < cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType].length; i++) {
-						if (myValue == cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][0]) {
+						if (myValue.toUpperCase() == cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][0].toUpperCase()) {
 							var prefPossibility = cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][1].split(";")[0];
 							if (cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][2] && cardbookRepository.cardbookCoreTypes[ABTypeFormat][aType][i][2] == "PG") {
 								myTypes = [prefPossibility, "PG"];

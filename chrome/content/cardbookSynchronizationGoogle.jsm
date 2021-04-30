@@ -693,7 +693,7 @@ var cardbookSynchronizationGoogle = {
 		if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookRepository.cardbookPreferences.getMaxModifsPushed()) {
 			var request = new cardbookWebDAV(aConnection, listener_delete, aCategory.etag);
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCategorySendingDeletion", [aConnection.connDescription, aCategory.name]);
-			request.delete(null, "text/vcard; charset=utf-8");
+			request.delete();
 		} else {
 			cardbookRepository.cardbookServerCatSyncDone[aConnection.connPrefId]++;
 			cardbookRepository.cardbookServerDeletedCatResponse[aConnection.connPrefId]++;

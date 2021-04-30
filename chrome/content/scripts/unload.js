@@ -81,6 +81,7 @@ let JSMs = [
 	"chrome://cardbook/content/cardbookRichContext.js",
 	"chrome://cardbook/content/cardbookSynchro.js",
 	"chrome://cardbook/content/cardbookSynchronization.jsm",
+	"chrome://cardbook/content/cardbookSynchronizationGoogle2.jsm",
 	"chrome://cardbook/content/cardbookSynchronizationGoogle.jsm",
 	"chrome://cardbook/content/cardbookSynchronizationYahoo.jsm",
 	"chrome://cardbook/content/cardbookTreeCols.js",
