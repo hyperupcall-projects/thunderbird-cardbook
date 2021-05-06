@@ -685,6 +685,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 
 		calculateResult: function (aCard) {
 			listOfCards = window.arguments[0].cardsIn;
+			aCard.etag = "0";
 			aCard.version = wdw_mergeCards.version;
 			aCard.dirPrefId = listOfCards[0].dirPrefId;
 			for (let i of [ 'dirPrefId' ]) {

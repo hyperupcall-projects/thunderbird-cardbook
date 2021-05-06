@@ -537,7 +537,7 @@ var cardbookRepository = {
 		lResult = lResult + aCard.fn + sep;
 		lResult = lResult + aCard.nickname + sep;
 		lResult = lResult + aCard.bday + sep;
-		// lResult = lResult + aCard.categories.join();
+		lResult = lResult + aCard.categories.join(sep) + sep;
 		for (let i = 0; i < aCard.adr.length; i++) {
 			lResult = lResult + aCard.adr[i][0].join() + sep;
 		}
@@ -1027,7 +1027,7 @@ var cardbookRepository = {
 			cardbookRepository.cardbookUtils.cachePutMediaCard(aCard, "logo", myDirPrefIdType);
 			cardbookRepository.cardbookUtils.cachePutMediaCard(aCard, "sound", myDirPrefIdType);
 
-			cardbookRepository.cardbookUtils.setCacheURIFromCard(aCard, myDirPrefIdType)
+			cardbookRepository.cardbookUtils.setCacheURIFromCard(aCard, myDirPrefIdType);
 			
 			if (myDirPrefIdType === "DIRECTORY") {
 				if (aAddCardToCache) {
@@ -1968,8 +1968,8 @@ var cardbookRepository = {
 				var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aNewCard.dirPrefId);
 				var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(aNewCard.dirPrefId);
 				aNewCard.cardurl = "";
-				cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB" || myDirPrefIdType === "FILE") {
+					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookRepository.addCardToRepository(aNewCard, true);
 				} else {
@@ -1979,8 +1979,8 @@ var cardbookRepository = {
 				cardbookRepository.cardbookUtils.formatStringForOutput("cardCreated", [myDirPrefIdName, aNewCard.fn]);
 			// New card
 			} else {
-				cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB" || myDirPrefIdType === "FILE") {
+					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookRepository.addCardToRepository(aNewCard, true);
 				} else {

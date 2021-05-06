@@ -1739,13 +1739,11 @@ var cardbookUtils = {
 		} else if (aPrefIdType === "DIRECTORY") {
 			let myDirPrefIdUrl = cardbookRepository.cardbookPreferences.getUrl(aCard.dirPrefId);
 			aCard.cacheuri = cardbookUtils.getFileNameForCard(myDirPrefIdUrl, aCard.fn, aCard.uid);
-		} else if (aPrefIdType === "GOOGLE2") {
-			aCard.cacheuri = aCard.cardurl;
 		} else {
 			if (aCard.cardurl) {
 				aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.cardurl);
 			} else {
-				if (aPrefIdType == "GOOGLE") {
+				if (aPrefIdType == "GOOGLE" || aPrefIdType == "GOOGLE2") {
 					aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.uid);
 				} else {
 					aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.uid) + ".vcf";
@@ -2316,8 +2314,8 @@ var cardbookUtils = {
 					var myFile1 = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
 					if (myFile1.path.replace(/^(\/*)/, "/") != cacheDir.path.replace(/^(\/*)/, "/")) {
 						myFile1.copyToFollowingLinks(cacheDir.parent,cacheDir.leafName);
+						aCard[aField].localURI = "file:///" + cacheDir.path;
 					}
-					aCard[aField].localURI = "file:///" + cacheDir.path;
 				}
 			} else if (aCard[aField].URI) {
 				if (!cacheDir.exists()) {

@@ -626,9 +626,9 @@ var cardbookSynchronizationGoogle2 = {
 							let card = cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid];
 							let aCardConnection = {accessToken: aConnection.accessToken, connPrefId: aConnection.connPrefId, connUrl: card.href, connDescription: aConnection.connDescription,
 													connUser: aConnection.connUser};
-							cardbookSynchronizationGoogle2.compareServerCardWithCache(aCardConnection, card.href, card.etag, uid);
-							if (cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][card.href]) {
-								delete cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][card.href];
+							cardbookSynchronizationGoogle2.compareServerCardWithCache(aCardConnection, uid, card.etag, uid);
+							if (cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid]) {
+								delete cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid];
 								cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aCardConnection.connPrefId]--;
 							}
 						}
@@ -955,7 +955,6 @@ var cardbookSynchronizationGoogle2 = {
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardUpdatedOnServerWithEtag", [aConnection.connDescription, aModifiedCard.fn, etag]);
 					cardbookRepository.cardbookUtils.addEtag(aModifiedCard, etag);
 					cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
-					cardbookRepository.cardbookUtils.setCacheURIFromValue(aModifiedCard, cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + aModifiedCard.uid)
 					// if aCard and aCard have the same cached medias
 					cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aCard);
 					aModifiedCard.photo = JSON.parse(JSON.stringify(aCard.photo));
@@ -998,6 +997,7 @@ var cardbookSynchronizationGoogle2 = {
 				if (status > 199 && status < 400) {
 					cardbookRepository.cardbookServerSyncAgain[aConnection.connPrefId] = true;
 					let responseJSON = JSON.parse(response);
+					cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aCard);
 					if (cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+aCard.uid]) {
 						var myOldCard = cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+aCard.uid];
 						cardbookRepository.removeCardFromRepository(myOldCard, true);
@@ -1006,9 +1006,7 @@ var cardbookSynchronizationGoogle2 = {
 					let etag = responseJSON.metadata.sources[0].etag;
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardCreatedOnServerWithEtag", [aConnection.connDescription, newCard.fn, etag]);
 					cardbookRepository.cardbookUtils.addEtag(newCard, etag);
-					cardbookRepository.cardbookUtils.setCacheURIFromValue(newCard, cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + newCard.uid);
 					// if aCard and aCard have the same cached medias
-					cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aCard);
 					newCard.photo = JSON.parse(JSON.stringify(aCard.photo));
 					if (aCard.photo.value) {
 						cardbookRepository.cardbookUtils.addTagUpdated(newCard);
@@ -1247,8 +1245,8 @@ var cardbookSynchronizationGoogle2 = {
 		let events = cardbookRepository.cardbookUtils.getEventsFromCard(aCard.note.split("\n"), aCard.others);
 		for (let event of events.result) {
 			let isDate = cardbookRepository.cardbookDates.convertDateStringToDate(event[0], dateFormat);
-			let dateSplitted = cardbookDates.splitDateIntoComponents(isDate);
 			if (isDate != "WRONGDATE") {
+				let dateSplitted = cardbookDates.splitDateIntoComponents(isDate);
 				resultEvents.push([event[1], dateSplitted]);
 			}
 		}
@@ -1346,7 +1344,7 @@ var cardbookSynchronizationGoogle2 = {
 		aCard.cardurl = href;
 		aCard.etag = aGoogleContact.metadata.sources[0].etag;
 		aCard.version = cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0];
-		cardbookRepository.cardbookUtils.setCacheURIFromValue(aCard, href);
+		cardbookRepository.cardbookUtils.setCacheURIFromCard(aCard, "GOOGLE2");
 		if (aGoogleContact.names && aGoogleContact.names[0]) {
 			let name = aGoogleContact.names[0];
 			aCard.fn = name.displayName;

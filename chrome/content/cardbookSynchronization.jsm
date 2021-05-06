@@ -2491,7 +2491,7 @@ var cardbookSynchronization = {
 											cardbookRepository.addCardToRepository(myCard, false);
 										}
 									} else {
-										cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
+										cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
 																				aParams.aActionId);
 									}
 									cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
@@ -2599,7 +2599,7 @@ var cardbookSynchronization = {
 							}
 							continue;
 						}
-						cardbookSynchronization.importCard(myCard, aParams.aTarget, true, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
+						cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
 																aParams.aActionId);
 						myCard = null;
 						cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
@@ -2619,7 +2619,7 @@ var cardbookSynchronization = {
 		}
 	},
 
-	importCard: function (aCard, aTarget, aAskUser, aTargetVersion, aDateFormatSource, aDateFormatTarget, aActionId) {
+	importCard: function (aCard, aTarget, aTargetVersion, aDateFormatSource, aDateFormatTarget, aActionId) {
 		try {
 			var myTargetPrefId = cardbookRepository.cardbookUtils.getAccountId(aTarget);
 			var myTargetPrefIdName = cardbookRepository.cardbookPreferences.getName(myTargetPrefId);
@@ -2659,7 +2659,7 @@ var cardbookSynchronization = {
 				}
 			}
 
-			if (aAskUser && cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
+			if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 				var message = cardbookRepository.extension.localeData.localizeMessage("cardAlreadyExists", [myTargetPrefIdName, aNewCard.fn]);
 				var conflictResult = cardbookSynchronization.askUser("card", myTargetPrefId, message, "keep", "update", "duplicate", "merge");
 				switch (conflictResult) {
