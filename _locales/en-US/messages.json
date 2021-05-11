@@ -4019,6 +4019,12 @@
 	"autocompleteShowAddressbookAccesskey": {
 		"message": "S"
 	},
+	"autocompleteShowEmailTypeLabel": {
+		"message": "Show email type"
+	},
+	"autocompleteShowEmailTypeAccesskey": {
+		"message": "S"
+	},
 	"autocompleteWithColorLabel": {
 		"message": "Use address book color"
 	},

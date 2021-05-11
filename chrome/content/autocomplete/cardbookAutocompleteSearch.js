@@ -248,6 +248,7 @@ cardbookAutocompleteSearch.prototype = {
 
 		this.sortUsePopularity = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteSortByPopularity");
 		this.showAddressbookComments = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteShowAddressbook");
+		this.showEmailTypeComments = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteShowEmailType");
 		this.useOnlyEmail = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
 		this.proposeConcatEmails = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.proposeConcatEmails");
 		this.autocompleteWithColor = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.autocompleteWithColor");
@@ -335,11 +336,40 @@ cardbookAutocompleteSearch.prototype = {
 									if (myMinPopularity > myCurrentPopularity) {
 										myMinPopularity = myCurrentPopularity;
 									}
+									var myEmailType = "";
+									if (this.showEmailTypeComments) {
+										var myInputTypes = [];
+										myInputTypes = cardbookRepository.cardbookUtils.getOnlyTypesFromTypes(card.email[l][1]);
+										var myDisplayedTypes = [];
+										if (card.email[l][3].length != 0 && card.email[l][2] != "") {
+											let found = false;
+											for (var m = 0; m < card.email[l][3].length; m++) {
+												let tmpArray = card.email[l][3][m].split(":");
+												if (tmpArray[0] == "X-ABLABEL") {
+													myDisplayedTypes.push(tmpArray[1]);
+													found = true;
+													break;
+												}
+											}
+											if (!found) {
+												myDisplayedTypes.push( myInputTypes.join() );
+											}
+										} else {
+											myDisplayedTypes.push( myInputTypes.join() );
+										}
+										myEmailType = cardbookRepository.cardbookUtils.formatTypesForDisplay(myDisplayedTypes);
+										if (myEmailType != "") {
+											myEmailType = '('+myEmailType+')';
+											if (myComment != "") {
+												myEmailType += ' ';
+											}
+										}
+									}
 									if (this.useOnlyEmail) {
-										this.addResult(card.email[l][0][0], myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
+										this.addResult(card.email[l][0][0], myEmailType+myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
 									} else {
 										var myCurrentEmail = MailServices.headerParser.makeMimeAddress(card.fn, card.email[l][0][0]);
-										this.addResult(myCurrentEmail, myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
+										this.addResult(myCurrentEmail, myEmailType+myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
 									}
 								}
 								// add Lists
