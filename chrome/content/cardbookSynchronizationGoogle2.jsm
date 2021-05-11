@@ -1411,12 +1411,14 @@ var cardbookSynchronizationGoogle2 = {
 		}
 		if (aGoogleContact.memberships) {
 			for (let membership of aGoogleContact.memberships) {
-				let catId = membership.contactGroupMembership.contactGroupId;
-				for (let i in cardbookRepository.cardbookCategories) {
-					let myCategory = cardbookRepository.cardbookCategories[i];
-					if (myCategory.uid == catId) {
-						aCard.categories.push(myCategory.name);
-						break;
+				if (membership.contactGroupMembership && membership.contactGroupMembership.contactGroupId) {
+					let catId = membership.contactGroupMembership.contactGroupId;
+					for (let i in cardbookRepository.cardbookCategories) {
+						let myCategory = cardbookRepository.cardbookCategories[i];
+						if (myCategory.uid == catId) {
+							aCard.categories.push(myCategory.name);
+							break;
+						}
 					}
 				}
 			}
