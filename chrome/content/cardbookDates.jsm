@@ -150,6 +150,7 @@ var cardbookDates = {
 	},
 
 	lPad: function (aValue) {
+		aValue = "" + aValue;
 		if (aValue.length == 1) {
 			aValue = "0" + aValue;
 		}
