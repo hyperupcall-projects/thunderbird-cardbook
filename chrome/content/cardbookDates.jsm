@@ -84,16 +84,16 @@ var cardbookDates = {
 				return aDateString;
 			} else if (myDate.getFullYear() == cardbookDates.defaultYear) {
 				if (aTargetDateFormat == "0") {
-					var formatter = new Services.intl.DateTimeFormat(undefined, { month: "long", day: "numeric", timeZone: "UTC"});
+					var formatter = new Services.intl.DateTimeFormat(undefined, { month: "long", day: "numeric"});
 				} else {
-					var formatter = new Services.intl.DateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC"});
+					var formatter = new Services.intl.DateTimeFormat(undefined, { month: "short", day: "numeric"});
 				}
 				return formatter.format(myDate);
 			} else {
 				if (aTargetDateFormat == "0") {
-					var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
+					var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long"});
 				} else {
-					var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
+					var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short"});
 				}
 				return formatter.format(myDate);
 			}
