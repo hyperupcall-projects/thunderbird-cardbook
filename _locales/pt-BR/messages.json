@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Chave"
 	},
-	"photolocalURILabel": {
-		"message": "Imagem local"
-	},
-	"logolocalURILabel": {
-		"message": "Logotipo local"
-	},
-	"soundlocalURILabel": {
-		"message": "Som local"
-	},
 	"photoURILabel": {
 		"message": "Fotografia"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Copiar imagem"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Copiar localização da imagem"
 	},
 	"deleteImageCardLabel": {
 		"message": "Apagar imagem"

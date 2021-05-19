@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Klíč"
 	},
-	"photolocalURILabel": {
-		"message": "Místní fotka"
-	},
-	"logolocalURILabel": {
-		"message": "místní logo"
-	},
-	"soundlocalURILabel": {
-		"message": "Místní zvuk"
-	},
 	"photoURILabel": {
 		"message": "Fotka"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Kopírovat obrázek"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Kopírovat adresu obrázku"
 	},
 	"deleteImageCardLabel": {
 		"message": "Smazat obrázek"

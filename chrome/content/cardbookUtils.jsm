@@ -531,7 +531,7 @@ var cardbookUtils = {
 		return lTemp;
 	},
 	
-	cardToVcardData: function (vCard, aMediaConversion) {
+	cardToVcardData: async function (vCard, aMediaConversion) {
 		if (vCard.uid == "") {
 			return "";
 		}
@@ -592,9 +592,13 @@ var cardbookUtils = {
 		vCardData = this.appendToVcardData2(vCardData,"TZ",false,this.escapeStrings(vCard.tz));
 		vCardData = this.appendToVcardData3(vCardData,"KEY",cardbookUtils.getKeyContentForCard(vCard));
 
-		vCardData = this.appendToVcardData3(vCardData,"PHOTO",cardbookUtils.getMediaContentForCard(vCard, "photo", aMediaConversion));
-		vCardData = this.appendToVcardData3(vCardData,"LOGO",cardbookUtils.getMediaContentForCard(vCard, "logo", aMediaConversion));
-		vCardData = this.appendToVcardData3(vCardData,"SOUND",cardbookUtils.getMediaContentForCard(vCard, "sound", aMediaConversion));
+		for (let media of cardbookRepository.allColumns.media) {
+			// always convert
+			await cardbookUtils.cacheGetMediaCard(vCard, media, true)
+				.then( content => {
+					vCardData = this.appendToVcardData3(vCardData, media.toUpperCase(), content);
+				}).catch( () => {} );
+		}
 		
 		if (cardbookRepository.cardbookPreferences.getType(vCard.dirPrefId) == "GOOGLE") {
 			vCardData = this.appendToVcardData2(vCardData,"X-CATEGORIES",false,this.unescapeArrayComma(this.escapeArrayComma(vCard.categories)).join(","));
@@ -604,24 +608,23 @@ var cardbookUtils = {
 		}
 
 		vCardData = this.appendToVcardData2(vCardData,"END:VCARD",true,"");
-
 		return vCardData;
 	},
 
-	getvCardForEmail: function(aCard) {
+	getvCardForEmail: async function(aCard) {
 		var myTempCard = new cardbookCardParser();
 		cardbookUtils.cloneCard(aCard, myTempCard);
 		myTempCard.rev = "";
-		var cardContent = cardbookUtils.cardToVcardData(myTempCard, true);
+		var cardContent = await cardbookUtils.cardToVcardData(myTempCard, true);
 		myTempCard = null;
 		return cardContent;
 	},
 
-	getvCardForServer: function(aCard) {
-		return cardbookUtils.cardToVcardData(aCard, true);
+	getvCardForServer: async function(aCard) {
+		return await cardbookUtils.cardToVcardData(aCard, true);
 	},
 
-	addCardFromDisplayAndEmail: function (aDirPrefId, aDisplayName, aEmail, aCategory, aActionId) {
+	addCardFromDisplayAndEmail: async function (aDirPrefId, aDisplayName, aEmail, aCategory, aActionId) {
 		if (!aDisplayName) {
 			if (!aEmail) {
 				return;
@@ -651,10 +654,46 @@ var cardbookUtils = {
 			if (aCategory) {
 				cardbookRepository.addCategoryToCard(myNewCard, aCategory);
 			}
-			cardbookRepository.saveCard({}, myNewCard, aActionId, true);
+			await cardbookRepository.saveCardFromUpdate({}, myNewCard, aActionId, true);
 		} else {
 			cardbookUtils.formatStringForOutput("addressbookReadOnly", [myDirPrefIdName]);
 		}
+	},
+
+	getImageFromURI: async function (aCardName, aDirname, aImageURI) {
+		return new Promise(function (resolve, reject) {
+			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGettingImage", [aDirname, aCardName]);
+			var xhr = new XMLHttpRequest();
+			xhr.open("GET", aImageURI, true);
+			xhr.responseType = "arraybuffer";
+			
+			xhr.addEventListener("load", function () {
+				if (xhr.status === 200) {
+					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageOK", [aDirname, aCardName]);
+					let uInt8Array = new Uint8Array(this.response);
+					let i = uInt8Array.length;
+					let binaryString = new Array(i);
+					while (i--) {
+						binaryString[i] = String.fromCharCode(uInt8Array[i]);
+					}
+					let data = binaryString.join('');
+					let base64 = btoa(data);
+					resolve(base64);
+				} else {
+					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aDirname, aCardName, aImageURI, xhr.status]);
+					reject();
+				}
+			}, false);
+			xhr.addEventListener("error", function () {
+				cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aDirname, aCardName, aImageURI, xhr.status]);
+				reject();
+			}, false);
+			xhr.addEventListener("timeout", function () {
+				cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aDirname, aCardName, aImageURI, xhr.status]);
+				reject();
+			}, false);
+			xhr.send();
+		});
 	},
 
 	getFileBinary: function (aFileURISpec) {
@@ -675,42 +714,6 @@ var cardbookUtils = {
 			cardbookRepository.cardbookLog.updateStatusProgressInformation(cardbookRepository.extension.localeData.localizeMessage("fileNotFound", [aFileURISpec]), "Error");
 		}
 		return data;
-	},
-
-	getMediaContentForCard: function(aCard, aType, aMediaConversion) {
-		try {
-			let result = [];
-			if (aMediaConversion) {
-				if (aCard[aType].URI) {
-					result.push(";VALUE=URI:" + aCard[aType].URI);
-				} else if (aCard[aType].localURI) {
-					var content = btoa(cardbookUtils.getFileBinary(aCard[aType].localURI));
-					if (aCard.version === "4.0") {
-						if (aCard[aType].extension != "") {
-							result.push(":data:image/" + aCard[aType].extension.toUpperCase() + ";base64," + content);
-						} else {
-							result.push(":base64," + content);
-						}
-					} else if (aCard.version === "3.0") {
-						if (aCard[aType].extension != "") {
-							result.push(";ENCODING=B;TYPE=" + aCard[aType].extension.toUpperCase() + ":" + content);
-						} else {
-							result.push(";ENCODING=B:" + content);
-						}
-					}
-				}
-			} else {
-				if (aCard[aType].URI) {
-					result.push(";VALUE=URI:" + aCard[aType].URI);
-				} else if (aCard[aType].localURI) {
-					result.push(";VALUE=URI:" + aCard[aType].localURI);
-				}
-			}
-			return result;
-		}
-		catch (e) {
-			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookUtils.getMediaContentForCard error : " + e, "Error");
-		}
 	},
 
 	getKeyContentForCard: function(aCard) {
@@ -1007,9 +1010,9 @@ var cardbookUtils = {
 		targetCard.member = JSON.parse(JSON.stringify(sourceCard.member));
 		targetCard.kind = sourceCard.kind;
 
-		targetCard.photo = JSON.parse(JSON.stringify(sourceCard.photo));
-		targetCard.logo = JSON.parse(JSON.stringify(sourceCard.logo));
-		targetCard.sound = JSON.parse(JSON.stringify(sourceCard.sound));
+		for (let media of cardbookRepository.allColumns.media) {
+			targetCard[media] = JSON.parse(JSON.stringify(sourceCard[media]));
+		}
 
 		targetCard.version = sourceCard.version;
 		targetCard.class1 = sourceCard.class1;
@@ -1459,15 +1462,15 @@ var cardbookUtils = {
 		return tmpArray;
 	},
 
-	getDataForUpdatingFile: function(aList, aMediaConversion) {
+	getDataForUpdatingFile: async function(aList, aMediaConversion) {
 		var dataForExport = "";
 		var k = 0;
 		for (var i = 0; i < aList.length; i++) {
 			if (k === 0) {
-				dataForExport = cardbookUtils.cardToVcardData(aList[i], aMediaConversion);
+				dataForExport = await cardbookUtils.cardToVcardData(aList[i], aMediaConversion);
 				k = 1;
 			} else {
-				dataForExport = dataForExport + "\r\n" + cardbookUtils.cardToVcardData(aList[i], aMediaConversion);
+				dataForExport = dataForExport + "\r\n" + await cardbookUtils.cardToVcardData(aList[i], aMediaConversion);
 			}
 		}
 		return dataForExport;
@@ -1613,51 +1616,6 @@ var cardbookUtils = {
 			aCard.cardurl = aUrl + aCard.uid;
 		} else {
 			aCard.cardurl = aUrl + aCard.uid + ".vcf";
-		}
-	},
-
-	getMediaCacheFile: function (aUid, aDirPrefId, aEtag, aType, aExtension) {
-		try {
-			aEtag = cardbookUtils.cleanEtag(aEtag);
-			var mediaFile = cardbookRepository.getLocalDirectory();
-			mediaFile.append(aDirPrefId);
-			mediaFile.append("mediacache");
-			if (!mediaFile.exists() || !mediaFile.isDirectory()) {
-				// read and write permissions to owner and group, read-only for others.
-				mediaFile.create(Components.interfaces.nsIFile.DIRECTORY_TYPE, 0o774);
-			}
-			var fileName = aUid.replace(/^urn:uuid:/i, "") + "." + aEtag + "." + aType + "." + aExtension.toLowerCase();
-			fileName = fileName.replace(/([\\\/\:\*\?\"\<\>\|\=\#]+)/g, '-');
-			mediaFile.append(fileName);
-			// bug on windows (with Apple photo)
-			if ((AppConstants.platform == "win") && (mediaFile.path.length > 259)) {
-				mediaFile.initWithPath(mediaFile.path.substring(0, 259));
-			}
-			return mediaFile;
-		}
-		catch (e) {
-			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookUtils.getMediaCacheFile error : " + e, "Error");
-		}
-	},
-
-	changeMediaFromFileToContent: function (aCard) {
-		try {
-			let mediaFields = [ 'photo', 'logo', 'sound' ];
-			let fields = [ 'localURI', 'URI' ];
-			for (let media of mediaFields) {
-				for (let field of fields) {
-					if (aCard[media][field]) {
-						var myFileURISpec = aCard[media][field].replace("VALUE=uri:","");
-						if (myFileURISpec.indexOf("file:///") === 0) {
-							aCard[media].value = cardbookUtils.getFileBinary(myFileURISpec);
-							aCard[media][field] = "";
-						}
-					}
-				}
-			}
-		}
-		catch (e) {
-			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookUtils.changeMediaFromFileToContent error : " + e, "Error");
 		}
 	},
 
@@ -2105,7 +2063,7 @@ var cardbookUtils = {
 		var result = [];
 		for (var i in cardbookRepository.allColumns) {
 			for (var j = 0; j < cardbookRepository.allColumns[i].length; j++) {
-				if (i != "arrayColumns" && i != "categories" && i != "calculated" && i != "technicalForTree") {
+				if (!["arrayColumns", "categories", "calculated", "technicalForTree", "media"].includes(i)) {
 					result.push([cardbookRepository.allColumns[i][j], cardbookRepository.extension.localeData.localizeMessage(cardbookRepository.allColumns[i][j] + "Label")]);
 				} else if (i == "calculated" && aMode == "search") {
 					result.push([cardbookRepository.allColumns[i][j], cardbookRepository.extension.localeData.localizeMessage(cardbookRepository.allColumns[i][j] + "Label")]);
@@ -2287,119 +2245,169 @@ var cardbookUtils = {
 		return aTargetArray;
 	},
 
-	cachePutMediaCard: function(aCard, aField, aPrefIdType) {
+	getExtensionFromValue: function (aValue, aVersion) {
+		let extension;
+		let value = aValue.replace(/\\\\n/g,"");
+		let localDelim0 = value.indexOf(",",0);
+		if (localDelim0 >= 0) {
+			// 4.0
+			// FROM : PHOTO:data:image/jpeg;base64,R0lGODlhCw…
+			let trailerTmp = aString.substr(localDelim0+1, value.length);
+			let headerTmpArray = [];
+			headerTmpArray = headerTmp.toLowerCase().split(";");
+			for (let i = 0; i < headerTmpArray.length; i++) {
+				if (headerTmpArray[i].indexOf("data:image",0) >= 0) {
+					extension = headerTmpArray[i].replace(/data:image\//g,"").replace(/\s/g,"");
+				}
+			}
+		} else {
+			// 3.0
+			// FROM : PHOTO;ENCODING=b;TYPE=image/jpeg:R0lGODlhCw…
+			// FROM : PHOTO;X-ABCROP-RECTANGLE=ABClipRect_1&0&0&583&583&AbGQEWkRV74gSDvD5j4+wg==;VALUE=uri:https://p44-contacts.icloud.com:443/10151953909/wbs/01a57d0472c3cf027a6d20bb7d690688f17da8fb13
+			// FROM : PHOTO;ENCODING=B;TYPE=JPEG;VALUE=BINARY:/9j/4AAQSkZ
+			// 3.0 and 4.0
+			// FROM : PHOTO:http://www.example.com/pub/photos/jqpublic.gif
+			// 4.0
+			// FROM : KEY;MEDIATYPE=application/pgp-keys:http://example.com/key.pgp
+			let localDelim1 = aString.indexOf(":",0);
+			if (localDelim1 >= 0) {
+				var headerTmp = aString.substr(0,localDelim1);
+				var headerTmpArray = [];
+				headerTmpArray = headerTmp.toUpperCase().split(";");
+				if ((trailerTmp.search(/^http/i) >= 0) || (trailerTmp.search(/^file/i) >= 0)) {
+					extension = cardbookRepository.cardbookUtils.getFileExtension(trailerTmp);
+				} else {
+					for (let i = 0; i < headerTmpArray.length; i++) {
+						if (headerTmpArray[i].indexOf("TYPE=",0) >= 0) {
+							extension = headerTmpArray[i].replace("TYPE=","").replace("IMAGE/","").replace(/\s/g,"");
+						}
+					}
+				}
+				extension = cardbookUtils.formatExtension(record.extension, this.version);
+			}
+		}
+		return extension;
+	},
+
+	cacheGetMediaCard: async function(aCard, aType, aMediaConversion) {
+		return new Promise( async function(resolve, reject) {
+			var result = [];
+			if (aMediaConversion) {
+				if (aCard[aType].value) {
+					if (aCard.version === "4.0") {
+						if (aCard[aType].extension != "") {
+							let myExtension = cardbookRepository.cardbookUtils.formatExtension(aCard[aType].extension, aCard[aType].version);
+							result.push(":data:image/" + myExtension + ";base64," + aCard[aType].value);
+						} else {
+							result.push(":base64," + aCard[aType].value);
+						}
+					} else if (aCard.version === "3.0") {
+						if (aCard[aType].extension != "") {
+							let myExtension = cardbookRepository.cardbookUtils.formatExtension(aCard[aType].extension, aCard[aType].version);
+							result.push(";ENCODING=B;TYPE=" + myExtension + ":" + aCard[aType].value);
+						} else {
+							result.push(";ENCODING=B:" + aCard[aType].value);
+						}
+					}
+				} else {
+					let dirname = cardbookRepository.cardbookPreferences.getName(aCard.dirPrefId);
+					await cardbookIDBImage.getImage(aType, dirname, aCard.cbid, aCard.fn)
+					.then( image => {
+						if (image) {
+							if (aCard.version === "4.0") {
+								if (aCard[aType].extension != "") {
+									let myExtension = cardbookRepository.cardbookUtils.formatExtension(aCard[aType].extension, aCard.version);
+									result.push(":data:image/" + myExtension + ";base64," + image.content);
+								} else {
+									result.push(":base64," + image.content);
+								}
+							} else if (aCard.version === "3.0") {
+								if (aCard[aType].extension != "") {
+									let myExtension = cardbookRepository.cardbookUtils.formatExtension(aCard[aType].extension, aCard.version);
+									result.push(";ENCODING=B;TYPE=" + myExtension + ":" + image.content);
+								} else {
+									result.push(";ENCODING=B:" + image.content);
+								}
+							}
+						} else {
+							reject([]);
+						}
+					})
+					.catch( () => { reject([]); });
+				}
+			}
+			resolve(result);
+		});
+	},
+
+	cachePutMediaCard: async function(aCard, aField) {
 		try {
 			var myPrefName = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
-
-			var cacheDir = cardbookUtils.getMediaCacheFile(aCard.uid, aCard.dirPrefId, aCard.etag, aField, aCard[aField].extension);
-			if (aCard[aField].value) {
-				if (aPrefIdType === "FILE" || aPrefIdType === "DIRECTORY") {
-					if (!(cacheDir.exists() && cacheDir.isFile())) {
-						cardbookUtils.writeContentToFile(cacheDir.path, aCard[aField].value, "NOUTF8");
-						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " " + aField + " written to cache");
-					}
-					aCard[aField].localURI = "file:///" + cacheDir.path;
-					aCard[aField].value = "";
-					aCard[aField].extension = cardbookUtils.getFileNameExtension(cacheDir.leafName);
-				} else {
-					cardbookUtils.writeContentToFile(cacheDir.path, aCard[aField].value, "NOUTF8");
-					aCard[aField].localURI = "file:///" + cacheDir.path;
-					aCard[aField].value = "";
-					aCard[aField].extension = cardbookUtils.getFileNameExtension(cacheDir.leafName);
-					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " " + aField + " written to cache");
-				}
+			if (aCard[aField].value != "") {
+				await cardbookIDBImage.addImage( aField, myPrefName, 
+															{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: aCard[aField].value},
+															aCard.fn)
+						.then( () => {
+							aCard[aField].value = ""
+						});
 			} else if (aCard[aField].localURI) {
-				if (!cacheDir.exists()) {
-					var myFileURI = Services.io.newURI(aCard[aField].localURI, null, null);
-					var myFile1 = myFileURI.QueryInterface(Components.interfaces.nsIFileURL).file;
-					if (myFile1.path.replace(/^(\/*)/, "/") != cacheDir.path.replace(/^(\/*)/, "/")) {
-						myFile1.copyToFollowingLinks(cacheDir.parent,cacheDir.leafName);
-						aCard[aField].localURI = "file:///" + cacheDir.path;
-					}
-				}
-			} else if (aCard[aField].URI) {
-				if (!cacheDir.exists()) {
-					var myType = cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId);
-					var myUser = cardbookRepository.cardbookPreferences.getUser(aCard.dirPrefId);
-					if (aCard[aField].URI.startsWith("http")) {
-						let aDescription = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
-						if (myType == "GOOGLE2") {
-							let aImageConnection = {connPrefId: aCard.dirPrefId, connUrl: cardbookRepository.cardbookOAuthData.GOOGLE2.REFRESH_REQUEST_URL,
-													connUser: myUser, connDescription: aDescription, card: aCard, field: aField};
-							cardbookRepository.cardbookSynchronizationGoogle2.getNewAccessTokenForGooglePeople(aImageConnection, cardbookRepository.cardbookUtils.getImageFromWeb);
-						} else {
-							let aImageConnection = {connPrefId: aCard.dirPrefId, connDescription: aDescription, card: aCard, field: aField};
-							cardbookUtils.getImageFromWeb(aImageConnection);
-						}
-					} else if (aCard[aField].URI.startsWith("file")) {
-						if (myType == "FILE" || myType == "DIRECTORY") {
-							var myBaseURIPath = "file:///" + cardbookRepository.cardbookPreferences.getUrl(aCard.dirPrefId);
-							if (myType == "DIRECTORY") {
-								if (AppConstants.platform == "win") {
-									var mySep = "\\";
-								} else {
-									var mySep = "/";
-								}
-								if (myBaseURIPath[myBaseURIPath.length - 1] != mySep) {
-									myBaseURIPath += mySep;
-								}
-							}
-							if (aCard[aField].URI.startsWith("file://") && !aCard[aField].URI.startsWith("file:///")) {
-								var myFileURIPath = aCard[aField].URI.replace("file://", "");
-							} else {
-								var myFileURIPath = aCard[aField].URI;
-							}
-							var myBaseURI = Services.io.newURI(myBaseURIPath, null, null);
-							var myFileURISpec = myFileURIPath;
-						} else {
-							var myFileURISpec = aCard[aField].URI;
-						}
-						var fileContent = cardbookUtils.getFileBinary(myFileURISpec);
-						cardbookUtils.writeContentToFile(cacheDir.path, fileContent, "NOUTF8");
-						aCard[aField].localURI = "file:///" + cacheDir.path;
-						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(myPrefName + " : debug mode : Contact " + aCard.fn + " " + aField + " written to cache");
-					}
+				let imageFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
+				imageFile.initWithPath(aCard[aField].localURI.replace("file://", ""));
+				if (imageFile.exists() && imageFile.isFile()) {
+					let base64 = await cardbookRepository.cardbookUtils.getImageFromURI(aCard.fn, myPrefName, "file://" + imageFile.path);
+					let filenameArray = imageFile.leafName.split(".");
+					let uid = filenameArray[0];
+					let extension =  filenameArray[filenameArray.length-1];
+					await cardbookIDBImage.addImage( aField, myPrefName,
+																{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: base64},
+																aCard.fn)
+						.then( () => {
+							aCard[aField].localURI = null;
+						});
 				} else {
-					aCard[aField].localURI = "file:///" + cacheDir.path;
-					aCard[aField].value = "";
-					aCard[aField].extension = cardbookUtils.getFileNameExtension(cacheDir.leafName);
+					aCard[aField].localURI = null;
 				}
+			} else if (aCard[aField].URI != "") {
+				let base64 = await cardbookRepository.cardbookUtils.getImageFromURI(aCard.fn, myPrefName, aCard[aField].URI);
+				let filenameArray = aCard[aField].URI.split(".");
+				let uid = filenameArray[0];
+				let extension =  filenameArray[filenameArray.length-1];
+				await cardbookIDBImage.addImage( aField, myPrefName,
+															{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: base64},
+															aCard.fn);
 			}
 		}
 		catch(e) {
 			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookUtils.cachePutMediaCard error : " + e, "Error");
-			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookUtils.cachePutMediaCard aPrefIdType : " + aPrefIdType, "Error");
 			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookUtils.cachePutMediaCard aCard : " + aCard.toSource(), "Error");
 		}
 	},
 
-	getImageFromWeb: function (aImageConnection) {
-		var listener_getimage = {
-			onDAVQueryComplete: function(status, response, askCertificate, etag) {
-				if (status > 199 && status < 400) {
-					let newCard = new cardbookCardParser();
-					cardbookUtils.cloneCard(aImageConnection.card, newCard);
-					if (cardbookRepository.cardbookCards[aImageConnection.card.dirPrefId+"::"+aImageConnection.card.uid]) {
-						cardbookRepository.removeCardFromRepository(aImageConnection.card, true);
+	changeMediaFromFileToContent: async function (aCard) {
+		try {
+			let dirname = cardbookRepository.cardbookPreferences.getName(aCard.dirPrefId);
+			for (let media of cardbookRepository.allColumns.media) {
+				if (aCard[media].value == "") {
+					if (aCard[media].URI != "") {
+						let base64 = await cardbookRepository.cardbookUtils.getImageFromURI(aCard.fn, myPrefName, aCard[aField].URI);
+						let filenameArray = aCard[media].URI.split(".");
+						let uid = filenameArray[0];
+						let extension =  filenameArray[filenameArray.length-1];
+						aCard[media].value = base64;
+						aCard[media].extension = extension;
+					} else {
+						await cardbookIDBImage.getImage(media, dirname, aCard.cbid, aCard.fn)
+							.then( image => {
+								aCard[media].value = image.content;
+							})
+							.catch( () => {} );
 					}
-					cardbookUtils.formatStringForOutput("serverCardGetImageOK", [aImageConnection.connDescription, newCard.fn]);
-					var cacheDir = cardbookUtils.getMediaCacheFile(newCard.uid, newCard.dirPrefId,newCard.etag, aImageConnection.field, newCard[aImageConnection.field].extension);
-					cardbookUtils.writeContentToFile(cacheDir.path, response, "NOUTF8");
-					newCard[aImageConnection.field].localURI = "file:///" + cacheDir.path;
-					newCard[aImageConnection.field].URI = "";
-					cardbookRepository.addCardToRepository(newCard, true);
-				} else {
-					cardbookRepository.cardbookImageGetError[aImageConnection.card.dirPrefId]++;
-					cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aImageConnection.connDescription, aImageConnection.card.fn, aImageConnection.connUrl, status], "Error");
 				}
-				cardbookRepository.cardbookImageGetResponse[aImageConnection.card.dirPrefId]++;
 			}
-		};
-		aImageConnection.connUrl = aImageConnection.card[aImageConnection.field].URI;
-		var request = new cardbookWebDAV(aImageConnection, listener_getimage);
-		cardbookUtils.formatStringForOutput("serverCardGettingImage", [aImageConnection.connDescription, aImageConnection.card.fn]);
-		cardbookRepository.cardbookImageGetRequest[aImageConnection.connPrefId]++;
-		request.getimage();
+		}
+		catch (e) {
+			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookUtils.changeMediaFromFileToContent error : " + e, "Error");
+		}
 	},
 
 	writeContentToFile: function (aFileName, aContent, aConvertion) {

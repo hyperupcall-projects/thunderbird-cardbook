@@ -324,7 +324,7 @@ cardbookAutocompleteSearch.prototype = {
 								var myMinPopularity = 0;
 								var first = true;
 								for (var l = 0; l < card.email.length; l++) {
-									var myCurrentPopularity = 0;
+									let myCurrentPopularity = 0;
 									if (cardbookRepository.cardbookMailPopularityIndex[card.email[l][0][0].toLowerCase()] && cardbookRepository.cardbookMailPopularityIndex[card.email[l][0][0].toLowerCase()].count) {
 										myCurrentPopularity = parseInt(cardbookRepository.cardbookMailPopularityIndex[card.email[l][0][0].toLowerCase()].count);
 										if (first) {
@@ -344,6 +344,7 @@ cardbookAutocompleteSearch.prototype = {
 								}
 								// add Lists
 								if (card.isAList) {
+									let myCurrentPopularity = 0;
 									if (cardbookRepository.cardbookMailPopularityIndex[card.fn.toLowerCase()] && cardbookRepository.cardbookMailPopularityIndex[card.fn.toLowerCase()].count) {
 										myCurrentPopularity = cardbookRepository.cardbookMailPopularityIndex[card.fn.toLowerCase()].count;
 									}

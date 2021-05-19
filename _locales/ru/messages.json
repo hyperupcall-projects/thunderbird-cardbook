@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Ключ"
 	},
-	"photolocalURILabel": {
-		"message": "Локальное фото"
-	},
-	"logolocalURILabel": {
-		"message": "Локальный логотип"
-	},
-	"soundlocalURILabel": {
-		"message": "Локальный звук"
-	},
 	"photoURILabel": {
 		"message": "Фотография"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Копировать изображение"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Копировать ссылку на изображение"
 	},
 	"deleteImageCardLabel": {
 		"message": "Удалить изображение"

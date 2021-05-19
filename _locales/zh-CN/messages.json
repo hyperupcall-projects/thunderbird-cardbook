@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "键"
 	},
-	"photolocalURILabel": {
-		"message": "本地照片"
-	},
-	"logolocalURILabel": {
-		"message": "本地徽标"
-	},
-	"soundlocalURILabel": {
-		"message": "本地声音"
-	},
 	"photoURILabel": {
 		"message": "照片"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "复制图像"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "复制图像路径"
 	},
 	"deleteImageCardLabel": {
 		"message": "删除图像"

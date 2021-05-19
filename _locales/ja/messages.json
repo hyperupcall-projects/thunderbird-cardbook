@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "キー"
 	},
-	"photolocalURILabel": {
-		"message": "顔写真のローカルファイルURI"
-	},
-	"logolocalURILabel": {
-		"message": "ロゴのローカルファイルURI"
-	},
-	"soundlocalURILabel": {
-		"message": "音のローカルファイルURI"
-	},
 	"photoURILabel": {
 		"message": "顔写真"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "画像をコピー"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "画像のURLをコピー"
 	},
 	"deleteImageCardLabel": {
 		"message": "画像を削除"

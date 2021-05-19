@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Kulcs"
 	},
-	"photolocalURILabel": {
-		"message": "Helyi fotó"
-	},
-	"logolocalURILabel": {
-		"message": "Helyi embléma"
-	},
-	"soundlocalURILabel": {
-		"message": "Helyi hang"
-	},
 	"photoURILabel": {
 		"message": "Fénykép"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Kép másolása"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Kép címének másolása"
 	},
 	"deleteImageCardLabel": {
 		"message": "Kép törlése"

@@ -8,6 +8,7 @@ loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIndexedDB.js",
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCard.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCat.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBUndo.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBImage.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBMailPop.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBSearch.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js", this);
@@ -679,13 +680,13 @@ var cardbookSynchronization = {
 
 	serverDeleteCard: function(aConnection, aCard, aPrefIdType) {
 		var listener_delete = {
-			onDAVQueryComplete: function(status, response, askCertificate) {
+			onDAVQueryComplete: async function(status, response, askCertificate) {
 				if (status > 199 && status < 400) {
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardDeletedFromServer", [aConnection.connDescription, aCard.fn]);
-					cardbookRepository.removeCardFromRepository(aCard, true);
+					await cardbookRepository.removeCardFromRepository(aCard, true);
 				} else if (status == 404) {
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardNotExistServer", [aConnection.connDescription, aCard.fn]);
-					cardbookRepository.removeCardFromRepository(aCard, true);
+					await cardbookRepository.removeCardFromRepository(aCard, true);
 				} else {
 					cardbookRepository.cardbookServerDeletedCardError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardDeleteFailed", [aConnection.connDescription, aCard.fn, aConnection.connUrl, status], "Error");
@@ -705,9 +706,9 @@ var cardbookSynchronization = {
 		}
 	},
 
-	serverUpdateCard: function(aConnection, aCard, aModifiedCard, aPrefIdType) {
+	serverUpdateCard: async function(aConnection, aCard, aModifiedCard, aPrefIdType) {
 		var listener_update = {
-			onDAVQueryComplete: function(status, response, askCertificate, etag) {
+			onDAVQueryComplete: async function(status, response, askCertificate, etag) {
 				if (status > 199 && status < 400) {
 					if (etag) {
 						cardbookRepository.cardbookUtils.formatStringForOutput("serverCardUpdatedOnServerWithEtag", [aConnection.connDescription, aModifiedCard.fn, etag]);
@@ -729,11 +730,10 @@ var cardbookSynchronization = {
 						}, 2000);
 					} else {
 						cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
-						// if aCard and aCard have the same cached medias
-						cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aModifiedCard);
-						cardbookRepository.removeCardFromRepository(aCard, true);
+						await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aModifiedCard);
+						await cardbookRepository.removeCardFromRepository(aCard, true);
 						cardbookRepository.cardbookUtils.setCacheURIFromValue(aModifiedCard, cardbookRepository.cardbookUtils.getFileNameFromUrl(aConnection.connUrl))
-						cardbookRepository.addCardToRepository(aModifiedCard, true);
+						await cardbookRepository.addCardToRepository(aModifiedCard, true);
 					}
 				} else {
 					cardbookRepository.cardbookUtils.addTagUpdated(aModifiedCard);
@@ -747,7 +747,7 @@ var cardbookSynchronization = {
 		if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookRepository.cardbookPreferences.getMaxModifsPushed()) {
 			cardbookRepository.cardbookUtils.nullifyTagModification(aModifiedCard);
 			var request = new cardbookWebDAV(aConnection, listener_update, aModifiedCard.etag);
-			var cardContent = cardbookRepository.cardbookUtils.getvCardForServer(aModifiedCard, true);
+			var cardContent = await cardbookRepository.cardbookUtils.getvCardForServer(aModifiedCard, true);
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardSendingUpdate", [aConnection.connDescription, aModifiedCard.fn]);
 			request.put(cardContent, "text/vcard; charset=utf-8");
 		} else {
@@ -757,15 +757,14 @@ var cardbookSynchronization = {
 		}
 	},
 
-	serverCreateCard: function(aConnection, aCard, aPrefIdType) {
+	serverCreateCard: async function(aConnection, aCard, aPrefIdType) {
 		var listener_create = {
-			onDAVQueryComplete: function(status, response, askCertificate, etag) {
+			onDAVQueryComplete: async function(status, response, askCertificate, etag) {
 				if (status > 199 && status < 400) {
 					if (cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+aCard.uid]) {
-						// if aCard and aCard have the same cached medias
-						cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aCard);
+						await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aCard);
 						var myOldCard = cardbookRepository.cardbookCards[aCard.dirPrefId+"::"+aCard.uid];
-						cardbookRepository.removeCardFromRepository(myOldCard, true);
+						await cardbookRepository.removeCardFromRepository(myOldCard, true);
 					}
 					if (etag) {
 						cardbookRepository.cardbookUtils.formatStringForOutput("serverCardCreatedOnServerWithEtag", [aConnection.connDescription, aCard.fn, etag]);
@@ -779,7 +778,7 @@ var cardbookSynchronization = {
 					}
 					cardbookRepository.cardbookUtils.nullifyTagModification(aCard);
 					cardbookRepository.cardbookUtils.setCacheURIFromValue(aCard, cardbookRepository.cardbookUtils.getFileNameFromUrl(aConnection.connUrl))
-					cardbookRepository.addCardToRepository(aCard, true);
+					await cardbookRepository.addCardToRepository(aCard, true);
 				} else {
 					cardbookRepository.cardbookServerCreatedCardError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardCreateFailed", [aConnection.connDescription, aCard.fn, aConnection.connUrl, status], "Error");
@@ -792,7 +791,7 @@ var cardbookSynchronization = {
 			cardbookRepository.cardbookUtils.prepareCardForCreation(aCard, aPrefIdType, aConnection.connUrl);
 			aConnection.connUrl = aCard.cardurl;
 			var request = new cardbookWebDAV(aConnection, listener_create, aCard.etag);
-			var cardContent = cardbookRepository.cardbookUtils.getvCardForServer(aCard, true);
+			var cardContent = await cardbookRepository.cardbookUtils.getvCardForServer(aCard, true);
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardSendingCreate", [aConnection.connDescription, aCard.fn]);
 			request.put(cardContent, "text/vcard; charset=utf-8");
 		} else {
@@ -804,15 +803,14 @@ var cardbookSynchronization = {
 
 	serverGetForMerge: function(aConnection, aEtag, aCacheCard, aPrefIdType) {
 		var listener_get = {
-			onDAVQueryComplete: function(status, response, askCertificate, etag) {
+			onDAVQueryComplete: async function(status, response, askCertificate, etag) {
 				if (status > 199 && status < 400) {
 					try {
 						var myCard = new cardbookCardParser(response, aConnection.connUrl, etag, aConnection.connPrefId);
-						var photoTmpFile = cardbookRepository.cardbookUtils.getTempFile("CardBookPhotoTemp." + myCard.photo.extension);
-						cardbookRepository.cardbookUtils.writeContentToFile(photoTmpFile.path, myCard.photo.value, "NOUTF8");
-						myCard.photo.value = "";
-						myCard.photo.URI = "";
-						myCard.photo.localURI = "file:///" + photoTmpFile.path;
+						// setting new id from storing temporary photo into DB
+						myCard.uid = cardbookRepository.cardbookUtils.getUUID();
+						myCard.cbid = aConnection.connPrefId+"::"+cardbookRepository.cardbookUtils.getUUID();
+						await cardbookRepository.cardbookUtils.cachePutMediaCard(myCard, "photo");
 					}
 					catch (e) {
 						cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
@@ -839,6 +837,9 @@ var cardbookSynchronization = {
 						cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 						cardbookRepository.cardbookServerGetCardForMergeResponse[aConnection.connPrefId]++;
 					}
+					// remove the temporary photo
+					cardbookRepository.cacheDeleteMediaCard(myCard, aConnection.connDescription);
+
 				} else {
 					cardbookRepository.cardbookServerGetCardForMergeError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerGetCardForMergeResponse[aConnection.connPrefId]++;
@@ -853,7 +854,7 @@ var cardbookSynchronization = {
 
 	serverMultiGet: function(aConnection, aPrefIdType) {
 		var listener_multiget = {
-			onDAVQueryComplete: function(status, responseJSON, askCertificate, etagDummy, length) {
+			onDAVQueryComplete: async function(status, responseJSON, askCertificate, etagDummy, length) {
 				if (responseJSON && responseJSON["parsererror"] && responseJSON["parsererror"][0]["sourcetext"] && responseJSON["parsererror"][0]["sourcetext"][0]) {
 					cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] + length;
 					cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
@@ -912,10 +913,10 @@ var cardbookSynchronization = {
 											} else {
 												if (cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+myCard.uid]) {
 													let myOldCard = cardbookRepository.cardbookCards[myCard.dirPrefId+"::"+myCard.uid];
-													cardbookRepository.removeCardFromRepository(myOldCard, true);
+													await cardbookRepository.removeCardFromRepository(myOldCard, true);
 												}
 												cardbookRepository.cardbookUtils.setCacheURIFromValue(myCard, cardbookRepository.cardbookUtils.getFileNameFromUrl(aConnection.connUrl + href))
-												cardbookRepository.addCardToRepository(myCard, true);
+												await cardbookRepository.addCardToRepository(myCard, true);
 												cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, myCard.fn]);
 												cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 												cardbookRepository.cardbookServerGetCardResponse[aConnection.connPrefId]++;
@@ -1025,7 +1026,7 @@ var cardbookSynchronization = {
 		}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
 	},
 
-	handleRemainingCardCache: function (aPrefIdType, aConnection) {
+	handleRemainingCardCache: async function (aPrefIdType, aConnection) {
 		if (cardbookRepository.cardbookCardsFromCache[aConnection.connPrefId]) {
 			for (var i in cardbookRepository.cardbookCardsFromCache[aConnection.connPrefId]) {
 				var aCard = cardbookRepository.cardbookCardsFromCache[aConnection.connPrefId][i];
@@ -1063,15 +1064,15 @@ var cardbookSynchronization = {
 								let myNewCard = new cardbookCardParser();
 								cardbookRepository.cardbookUtils.cloneCard(aCard, myNewCard);
 								cardbookRepository.cardbookUtils.setCardUUID(myNewCard);
-								cardbookRepository.removeCardFromRepository(aCard, true);
-								cardbookRepository.addCardToRepository(myNewCard, true);
+								await cardbookRepository.removeCardFromRepository(aCard, true);
+								await cardbookRepository.addCardToRepository(myNewCard, true);
 								cardbookSynchronization.serverCreateCard(aCreateConnection, myNewCard, aPrefIdType);
 							} else {
 								cardbookSynchronization.serverCreateCard(aCreateConnection, aCard, aPrefIdType);
 							}
 							break;
 						case "delete":
-							cardbookRepository.removeCardFromRepository(aCard, true);
+							await cardbookRepository.removeCardFromRepository(aCard, true);
 							cardbookRepository.cardbookServerGetCardRequest[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerGetCardResponse[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
@@ -1084,7 +1085,7 @@ var cardbookSynchronization = {
 					// "DELETEDONSERVER";
 					cardbookRepository.cardbookServerCardSyncTotal[aConnection.connPrefId]++;
 					cardbookRepository.cardbookUtils.formatStringForOutput("cardDeletedOnServer", [aConnection.connDescription, aCard.fn]);
-					cardbookRepository.removeCardFromRepository(aCard, true);
+					await cardbookRepository.removeCardFromRepository(aCard, true);
 					cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncDeletedCardOnServer[aConnection.connPrefId]++;
 				}
@@ -1093,7 +1094,7 @@ var cardbookSynchronization = {
 		}
 	},
 
-	compareServerCardWithCache: function (aCardConnection, aConnection, aPrefIdType, aUrl, aEtag, aFileName) {
+	compareServerCardWithCache: async function (aCardConnection, aConnection, aPrefIdType, aUrl, aEtag, aFileName) {
 		if (cardbookRepository.cardbookFileCacheCards[aCardConnection.connPrefId] && cardbookRepository.cardbookFileCacheCards[aCardConnection.connPrefId][aFileName]) {
 			var myCacheCard = cardbookRepository.cardbookFileCacheCards[aCardConnection.connPrefId][aFileName];
 			var myServerCard = new cardbookCardParser();
@@ -1135,7 +1136,7 @@ var cardbookSynchronization = {
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCardConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
 				switch (conflictResult) {
 					case "keep":
-						cardbookRepository.removeCardFromRepository(myCacheCard, true);
+						await cardbookRepository.removeCardFromRepository(myCacheCard, true);
 						cardbookRepository.cardbookServerMultiGetArray[aCardConnection.connPrefId].push(aUrl);
 						break;
 					case "delete":
@@ -1194,7 +1195,7 @@ var cardbookSynchronization = {
 
 	serverSearchRemote: function(aConnection, aValue, aPrefIdType) {
 		var listener_reportQuery = {
-			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
+			onDAVQueryComplete: async function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -1262,7 +1263,7 @@ var cardbookSynchronization = {
 													continue;
 												}
 												cardbookRepository.cardbookUtils.setCacheURIFromValue(myCard, cardbookRepository.cardbookUtils.getFileNameFromUrl(aConnection.connUrl + href))
-												cardbookRepository.addCardToRepository(myCard, false);
+												await cardbookRepository.addCardToRepository(myCard, false);
 												cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, myCard.fn]);
 											} else {
 												cardbookRepository.cardbookServerGetCardError[aConnection.connPrefId]++;
@@ -1303,7 +1304,7 @@ var cardbookSynchronization = {
 	
 	serverSyncCards: function(aConnection, aPrefIdType, aValue) {
 		var listener_propfind = {
-			onDAVQueryComplete: function(status, responseJSON, askCertificate) {
+			onDAVQueryComplete: async function(status, responseJSON, askCertificate) {
 				if (status == 0) {
 					if (askCertificate) {
 						var certificateExceptionAdded = false;
@@ -1372,7 +1373,7 @@ var cardbookSynchronization = {
 													if (aPrefIdType == "YAHOO") {
 														aCardConnection.accessToken = aConnection.accessToken;
 													}
-													cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aPrefIdType, myUrl, etag, myFileName);
+													await cardbookSynchronization.compareServerCardWithCache(aCardConnection, aConnection, aPrefIdType, myUrl, etag, myFileName);
 													if (cardbookRepository.cardbookCardsFromCache[aConnection.connPrefId][myFileName]) {
 														delete cardbookRepository.cardbookCardsFromCache[aConnection.connPrefId][myFileName];
 														cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aConnection.connPrefId]--;
@@ -1384,7 +1385,7 @@ var cardbookSynchronization = {
 								}
 							}
 						}
-						cardbookSynchronization.handleRemainingCardCache(aPrefIdType, aConnection);
+						await cardbookSynchronization.handleRemainingCardCache(aPrefIdType, aConnection);
 					}
 					catch(e) {
 						cardbookRepository.cardbookLog.updateStatusProgressInformation(aConnection.connDescription + " : cardbookSynchronization.serverSyncCards error : " + e, "Error");
@@ -2475,7 +2476,7 @@ var cardbookSynchronization = {
 						cardContent = cardContent + "\r\n" + fileContentArray[i];
 						try {
 							var myCard = new cardbookCardParser(cardContent, "", "", aParams.aPrefId);
-							Services.tm.currentThread.dispatch({ run: function() {
+							Services.tm.currentThread.dispatch({ run: async function() {
 								if (myCard.version == "") {
 									if (aParams.aImportMode.startsWith("NOIMPORT")) {
 										cardbookRepository.cardbookServerCardSyncError[aParams.aPrefId]++;
@@ -2485,13 +2486,13 @@ var cardbookSynchronization = {
 									if (aParams.aImportMode.startsWith("NOIMPORT")) {
 										if (aParams.aPrefIdType === "DIRECTORY") {
 											cardbookRepository.cardbookUtils.setCacheURIFromValue(myCard, aParams.aFile.leafName)
-											cardbookRepository.addCardToRepository(myCard, false);
+											await cardbookRepository.addCardToRepository(myCard, false);
 										} else if (aParams.aPrefIdType === "FILE") {
 											myCard.cardurl = "";
-											cardbookRepository.addCardToRepository(myCard, false);
+											await cardbookRepository.addCardToRepository(myCard, false);
 										}
 									} else {
-										cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
+										await cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
 																				aParams.aActionId);
 									}
 									cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
@@ -2548,7 +2549,7 @@ var cardbookSynchronization = {
 		cardbookSynchronization.getFileDataAsync(aFile.path, cardbookSynchronization.loadCSVFileAsync, params);
 	},
 
-	loadCSVFileAsync: function (aContent, aParams) {
+	loadCSVFileAsync: async function (aContent, aParams) {
 		try {
 			if (aContent) {
 				var result = cardbookRepository.cardbookUtils.CSVToArray(aContent);
@@ -2599,7 +2600,7 @@ var cardbookSynchronization = {
 							}
 							continue;
 						}
-						cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
+						await cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
 																aParams.aActionId);
 						myCard = null;
 						cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
@@ -2619,7 +2620,7 @@ var cardbookSynchronization = {
 		}
 	},
 
-	importCard: function (aCard, aTarget, aTargetVersion, aDateFormatSource, aDateFormatTarget, aActionId) {
+	importCard: async function (aCard, aTarget, aTargetVersion, aDateFormatSource, aDateFormatTarget, aActionId) {
 		try {
 			var myTargetPrefId = cardbookRepository.cardbookUtils.getAccountId(aTarget);
 			var myTargetPrefIdName = cardbookRepository.cardbookPreferences.getName(myTargetPrefId);
@@ -2632,9 +2633,8 @@ var cardbookSynchronization = {
 			if (cardbookRepository.cardbookUtils.convertVCard(aNewCard, myTargetPrefIdName, aTargetVersion, aDateFormatSource, aDateFormatTarget)) {
 				cardbookRepository.writePossibleCustomFields();
 			}
-			// convert photos to local
-			cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
-
+			await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
+			
 			var myNodeType = "";
 			var myNodeName = "";
 			var mySepPosition = aTarget.indexOf("::",0);
@@ -2670,17 +2670,17 @@ var cardbookSynchronization = {
 						aNewCard.cardurl = "";
 						aNewCard.fn = aNewCard.fn + " " + cardbookRepository.extension.localeData.localizeMessage("fnDuplicatedMessage");
 						cardbookRepository.cardbookUtils.setCardUUID(aNewCard);
-						cardbookRepository.saveCardFromUpdate({}, aNewCard, aActionId, true);
+						await cardbookRepository.saveCardFromUpdate({}, aNewCard, aActionId, true);
 						break;
 					case "write":
-						cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
+						await cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
 						break;
 					case "update":
 						if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 							var myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
-							cardbookRepository.saveCardFromMove(myTargetCard, aNewCard, aActionId, true);
+							await cardbookRepository.saveCardFromMove(myTargetCard, aNewCard, aActionId, true);
 						} else {
-							cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
+							await cardbookRepository.saveCardFromMove({}, aNewCard, aActionId, true);
 						}
 						break;
 					case "merge":
@@ -2688,11 +2688,11 @@ var cardbookSynchronization = {
 						var myArgs = {cardsIn: [myTargetCard, aNewCard], cardsOut: [], hideCreate: false, action: ""};
 						var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
 						if (myArgs.action == "CREATE") {
-							cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
+							await cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
 						} else if (myArgs.action == "CREATEANDREPLACE") {
 							cardbookRepository.currentAction[aActionId].totalCards = cardbookRepository.currentAction[aActionId].totalCards + myArgs.cardsIn.length;
-							cardbookRepository.deleteCards(myArgs.cardsIn, aActionId);
-							cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
+							await cardbookRepository.deleteCards(myArgs.cardsIn, aActionId);
+							await cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], aActionId, true);
 						}
 						break;
 				}
@@ -2701,7 +2701,7 @@ var cardbookSynchronization = {
 				if (cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid]) {
 					myTargetCard = cardbookRepository.cardbookCards[myTargetPrefId+"::"+aNewCard.uid];
 				}
-				cardbookRepository.saveCardFromMove(myTargetCard, aNewCard, aActionId, true);
+				await cardbookRepository.saveCardFromMove(myTargetCard, aNewCard, aActionId, true);
 			}
 
 			// inside same account to a category
@@ -2718,10 +2718,9 @@ var cardbookSynchronization = {
 		}
 	},
 
-	writeCardsToFile: function (aFileName, aListofCard, aMediaConversion) {
+	writeCardsToFile: async function (aFileName, aListofCard, aMediaConversion) {
 		try {
-			var output = cardbookRepository.cardbookUtils.getDataForUpdatingFile(aListofCard, aMediaConversion);
-
+			var output = await cardbookRepository.cardbookUtils.getDataForUpdatingFile(aListofCard, aMediaConversion);
 			cardbookRepository.cardbookUtils.writeContentToFile(aFileName, output, "UTF8");
 		}
 		catch (e) {
@@ -2743,8 +2742,9 @@ var cardbookSynchronization = {
 						myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
 					}
 					// then write the files one by one to avoid freeze
-					Services.tm.currentThread.dispatch({ run: function() {
-							cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, cardbookRepository.cardbookUtils.cardToVcardData(myCard, aMediaConversion), "UTF8");
+					Services.tm.currentThread.dispatch({ run: async function() {
+						let content = await cardbookRepository.cardbookUtils.cardToVcardData(myCard, aMediaConversion);
+						cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, content, "UTF8");
 					}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 				}
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);

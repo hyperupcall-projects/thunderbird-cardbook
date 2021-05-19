@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Cheie"
 	},
-	"photolocalURILabel": {
-		"message": "Poză locală"
-	},
-	"logolocalURILabel": {
-		"message": "Siglă locală"
-	},
-	"soundlocalURILabel": {
-		"message": "Sunet local"
-	},
 	"photoURILabel": {
 		"message": "Poză"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Copiază imaginea"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Copiază locația imaginii"
 	},
 	"deleteImageCardLabel": {
 		"message": "Șterge imaginea"

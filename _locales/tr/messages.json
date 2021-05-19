@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Anahtar"
 	},
-	"photolocalURILabel": {
-		"message": "Yerel fotoğraf"
-	},
-	"logolocalURILabel": {
-		"message": "Yerel logo"
-	},
-	"soundlocalURILabel": {
-		"message": "Yerel ses"
-	},
 	"photoURILabel": {
 		"message": "Fotoğraf"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Resmi kopyala"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Resim konumunu kopyala"
 	},
 	"deleteImageCardLabel": {
 		"message": "Resmi sil"

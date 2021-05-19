@@ -10,6 +10,7 @@ var cardbookRepository = {
 	cardbookActionsDatabase: {},
 	cardbookMailPopDatabase: {},
 	cardbookSearchDatabase: {},
+	cardbookImageDatabase: {},
 	
 	extension: ExtensionParent.GlobalManager.getExtension("cardbook@vigneau.philippe"),
 	
@@ -47,6 +48,7 @@ var cardbookRepository = {
 					"note": ["note"],
 					"calculated": ["age", "ABName"],
 					"technical": ["version", "rev", "uid"],
+					"media": [ 'photo', 'logo', 'sound' ],
 					"technicalForTree": ["cardIcon", "name", "dirPrefId", "cbid", "class1", "etag", "geo", "mailer",
 											"prodid", "tz", "sortstring", "kind"] },
 
@@ -893,7 +895,7 @@ var cardbookRepository = {
 		}
 	},
 
-	removeCardFromRepository: function (aCard, aCacheDeletion) {
+	removeCardFromRepository: async function (aCard, aCacheDeletion) {
 		try {
 			cardbookRepository.removeCardFromLongSearch(aCard);
 			cardbookRepository.removeCardFromShortSearch(aCard);
@@ -906,7 +908,7 @@ var cardbookRepository = {
 				}
 			}
 			if (aCacheDeletion) {
-				cardbookRepository.removeCardFromCache(aCard);
+				await cardbookRepository.removeCardFromCache(aCard);
 			}
 			cardbookRepository.removeCardFromList(aCard);
 			aCard = null;
@@ -956,7 +958,7 @@ var cardbookRepository = {
 		}
 	},
 
-	addCardToRepository: function (aCard, aMode) {
+	addCardToRepository: async function (aCard, aMode) {
 		try {
 			// needed only once when using > 55.2
 			if ((cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId) == "GOOGLE" || cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId) == "GOOGLE2")
@@ -975,7 +977,7 @@ var cardbookRepository = {
 			cardbookRepository.addCardToLongSearch(aCard);
 			cardbookRepository.addCardToShortSearch(aCard);
 			cardbookRepository.addCardToList(aCard);
-			cardbookRepository.addCardToCache(aCard, aMode);
+			await cardbookRepository.addCardToCache(aCard, aMode);
 			cardbookRepository.addCardToDisplayAndCat(aCard, aCard.dirPrefId);
 			cardbookRepository.addCardToOrg(aCard, aCard.dirPrefId);
 			for (var dirPrefId in cardbookRepository.cardbookComplexSearch) {
@@ -1016,20 +1018,25 @@ var cardbookRepository = {
 		delete cardbookRepository.cardbookCategories[aCategory.cbid];
 	},
 		
-	addCardToCache: function(aCard, aAddCardToCache) {
+	addCardToCache: async function(aCard, aAddCardToCache) {
 		try {
 			var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aCard.dirPrefId);
 			var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId);
 			var myDirPrefIdUrl = cardbookRepository.cardbookPreferences.getUrl(aCard.dirPrefId);
 			var myDirPrefIdDBCached = cardbookRepository.cardbookPreferences.getDBCached(aCard.dirPrefId);
 
-			cardbookRepository.cardbookUtils.cachePutMediaCard(aCard, "photo", myDirPrefIdType);
-			cardbookRepository.cardbookUtils.cachePutMediaCard(aCard, "logo", myDirPrefIdType);
-			cardbookRepository.cardbookUtils.cachePutMediaCard(aCard, "sound", myDirPrefIdType);
-
+			var mediaAdded = false;
+			for (let media of cardbookRepository.allColumns.media) {
+				var addMedia = aAddCardToCache || (aCard[media].value && aCard[media].value != "") || (aCard[media].localURI && aCard[media].localURI != "");
+				if (addMedia) {
+					await cardbookRepository.cardbookUtils.cachePutMediaCard(aCard, media);
+					mediaAdded = true;
+				}
+			}
 			cardbookRepository.cardbookUtils.setCacheURIFromCard(aCard, myDirPrefIdType);
 			
-			if (myDirPrefIdType === "DIRECTORY") {
+			let addCard = aAddCardToCache || mediaAdded;
+			if (myDirPrefIdType == "DIRECTORY") {
 				if (aAddCardToCache) {
 					var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 					myFile.initWithPath(myDirPrefIdUrl);
@@ -1037,14 +1044,14 @@ var cardbookRepository = {
 					cardbookRepository.cardbookSynchronization.writeCardsToFile(myFile.path, [aCard], true);
 					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(myDirPrefIdName + " : debug mode : Contact " + aCard.fn + " written to directory");
 				}
-			} else {
+			} else if (myDirPrefIdType != "FILE") {
 				if (cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId]) {
 					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri] = aCard;
 				} else {
 					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId] = {};
 					cardbookRepository.cardbookFileCacheCards[aCard.dirPrefId][aCard.cacheuri] = aCard;
 				}
-				if (myDirPrefIdDBCached && aAddCardToCache) {
+				if (myDirPrefIdDBCached && addCard) {
 					cardbookIDBCard.addCard(myDirPrefIdName, aCard);
 				}
 			}
@@ -1071,15 +1078,15 @@ var cardbookRepository = {
 		}
 	},
 
-	removeCardFromCache: function(aCard) {
+	removeCardFromCache: async function(aCard) {
 		try {
-			cardbookRepository.cacheDeleteMediaCard(aCard);
-			
 			var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aCard.dirPrefId);
 			var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(aCard.dirPrefId);
 			var myDirPrefIdUrl = cardbookRepository.cardbookPreferences.getUrl(aCard.dirPrefId);
 			var myDirPrefIdDBCached = cardbookRepository.cardbookPreferences.getDBCached(aCard.dirPrefId);
 
+			await cardbookRepository.cacheDeleteMediaCard(aCard, myDirPrefIdName);
+			
 			if (myDirPrefIdType === "DIRECTORY") {
 				var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 				myFile.initWithPath(myDirPrefIdUrl);
@@ -1115,16 +1122,12 @@ var cardbookRepository = {
 		}
 	},
 
-	cacheDeleteMediaCard: function(aCard) {
+	cacheDeleteMediaCard: async function(aCard, aDirPrefName) {
 		try {
-			let myPrefName = cardbookRepository.cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
-			let mediaName = [ 'photo', 'logo', 'sound' ];
-			for (let media of mediaName) {
-				let cacheDir = cardbookRepository.cardbookUtils.getMediaCacheFile(aCard.uid, aCard.dirPrefId, aCard.etag, media, aCard[media].extension);
-				if (cacheDir.exists() && cacheDir.isFile()) {
-					cacheDir.remove(true);
-					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2(myPrefName + " : Contact " + aCard.fn + " " + [media] + " deleted from cache");
-				}
+			for (let media of cardbookRepository.allColumns.media) {
+				await cardbookIDBImage.removeImage( media, aDirPrefName,
+														{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[media].extension, content: aCard[media].value},
+														aCard.fn);
 			}
 		}
 		catch(e) {
@@ -1331,7 +1334,7 @@ var cardbookRepository = {
 		cardbookRepository.addCategoryToCard(aCard, aNewCategoryName);
 	},
 
-	removeCardsFromCategory: function(aDirPrefId, aCategoryName) {
+	removeCardsFromCategory: async function(aDirPrefId, aCategoryName) {
 		if (cardbookRepository.cardbookDisplayCards[aDirPrefId+"::categories::"+aCategoryName]) {
 			var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aDirPrefId+"::categories::"+aCategoryName].cards));
 			var length = myCards.length;
@@ -1339,14 +1342,13 @@ var cardbookRepository = {
 				var myOutCard = new cardbookCardParser();
 				cardbookRepository.cardbookUtils.cloneCard(card, myOutCard);
 				cardbookRepository.removeCategoryFromCard(myOutCard, aCategoryName);
-				// if aOldCard and aNewCard have the same cached medias
 				cardbookRepository.cardbookUtils.setCalculatedFields(myOutCard);
-				cardbookRepository.cardbookUtils.changeMediaFromFileToContent(myOutCard);
+				await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(myOutCard);
 				if (!myOutCard.created) {
 					cardbookRepository.cardbookUtils.addTagUpdated(myOutCard);
 				}
-				cardbookRepository.removeCardFromRepository(card, true);
-				cardbookRepository.addCardToRepository(myOutCard, true);
+				await cardbookRepository.removeCardFromRepository(card, true);
+				await cardbookRepository.addCardToRepository(myOutCard, true);
 			}
 		}
 	},
@@ -1778,11 +1780,12 @@ var cardbookRepository = {
 		}
 	},
 
-	addCardToAction: function (aActionId, aType, aCard) {
+	addCardToAction: async function (aActionId, aType, aCard) {
 		let action = cardbookRepository.currentAction[aActionId];
 		let tempCard = new cardbookCardParser();
 		cardbookRepository.cardbookUtils.cloneCard(aCard, tempCard);
-		cardbookRepository.cardbookUtils.changeMediaFromFileToContent(tempCard);
+		tempCard.cacheuri = aCard.cacheuri;
+		await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(tempCard);
 		action[aType].push(tempCard);
 		cardbookRepository.currentAction[aActionId].files.push(tempCard.dirPrefId);
 		if (aType == "newCards") {
@@ -1872,21 +1875,21 @@ var cardbookRepository = {
 		}
 	},
 
-	saveCardFromUpdate: function(aOldCard, aNewCard, aActionId, aCheckCategory) {
+	saveCardFromUpdate: async function(aOldCard, aNewCard, aActionId, aCheckCategory) {
 		cardbookRepository.cardbookUtils.setCalculatedFields(aNewCard);
-		cardbookRepository.saveCard(aOldCard, aNewCard, aActionId, aCheckCategory);
+		await cardbookRepository.saveCard(aOldCard, aNewCard, aActionId, aCheckCategory);
 	},
 
-	saveCardFromMove: function(aOldCard, aNewCard, aActionId, aCheckCategory) {
+	saveCardFromMove: async function(aOldCard, aNewCard, aActionId, aCheckCategory) {
 		if (aNewCard.rev) {
 			cardbookRepository.cardbookUtils.setCalculatedFieldsWithoutRev(aNewCard);
 		} else {
 			cardbookRepository.cardbookUtils.setCalculatedFields(aNewCard);
 		}
-		cardbookRepository.saveCard(aOldCard, aNewCard, aActionId, aCheckCategory);
+		await cardbookRepository.saveCard(aOldCard, aNewCard, aActionId, aCheckCategory);
 	},
 
-	saveCard: function(aOldCard, aNewCard, aActionId, aCheckCategory) {
+	saveCard: async function(aOldCard, aNewCard, aActionId, aCheckCategory) {
 		try {
 			if (cardbookRepository.cardbookPreferences.getReadOnly(aNewCard.dirPrefId) || !cardbookRepository.cardbookPreferences.getEnabled(aNewCard.dirPrefId)) {
 				if (aActionId && cardbookRepository.currentAction[aActionId]) {
@@ -1923,44 +1926,42 @@ var cardbookRepository = {
 			if (aOldCard.dirPrefId && cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid] && aOldCard.dirPrefId == aNewCard.dirPrefId) {
 				var myCard = cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid];
 				if (aActionId && cardbookRepository.currentAction[aActionId]) {
-					cardbookRepository.addCardToAction(aActionId, "oldCards", myCard);
+					await cardbookRepository.addCardToAction(aActionId, "oldCards", myCard);
 				}
 				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB" || myDirPrefIdType === "FILE") {
-					// if aOldCard and aNewCard have the same cached medias
-					cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
-					cardbookRepository.removeCardFromRepository(myCard, true);
+					await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
+					await cardbookRepository.removeCardFromRepository(myCard, true);
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
-					cardbookRepository.addCardToRepository(aNewCard, true);
+					await cardbookRepository.addCardToRepository(aNewCard, true);
 				} else {
-					// if aOldCard and aNewCard have the same cached medias
-					cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
+					await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
 					if (!aNewCard.created) {
 						cardbookRepository.cardbookUtils.addTagUpdated(aNewCard);
 					}
-					cardbookRepository.removeCardFromRepository(myCard, true);
-					cardbookRepository.addCardToRepository(aNewCard, true);
+					await cardbookRepository.removeCardFromRepository(myCard, true);
+					await cardbookRepository.addCardToRepository(aNewCard, true);
 				}
 				cardbookRepository.cardbookUtils.formatStringForOutput("cardUpdated", [myDirPrefIdName, aNewCard.fn]);
 			// Moved card
 			} else if (aOldCard.dirPrefId && aOldCard.dirPrefId != "" && cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid] && aOldCard.dirPrefId != aNewCard.dirPrefId) {
 				var myCard = cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid];
 				if (aActionId && cardbookRepository.currentAction[aActionId]) {
-					cardbookRepository.addCardToAction(aActionId, "oldCards", myCard);
+					await cardbookRepository.addCardToAction(aActionId, "oldCards", myCard);
 				}
 				var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(myCard.dirPrefId);
 				var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myCard.dirPrefId);
 				if (myDirPrefIdType === "FILE") {
-					cardbookRepository.removeCardFromRepository(myCard, false);
+					await cardbookRepository.removeCardFromRepository(myCard, false);
 				} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
-					cardbookRepository.removeCardFromRepository(myCard, true);
+					await cardbookRepository.removeCardFromRepository(myCard, true);
 				} else {
 					if (myCard.created) {
-						cardbookRepository.removeCardFromRepository(myCard, true);
+						await cardbookRepository.removeCardFromRepository(myCard, true);
 					} else {
 						cardbookRepository.cardbookUtils.addTagDeleted(myCard);
-						cardbookRepository.addCardToCache(myCard, true);
-						cardbookRepository.removeCardFromRepository(myCard, false);
+						await cardbookRepository.addCardToCache(myCard, true);
+						await cardbookRepository.removeCardFromRepository(myCard, false);
 					}
 				}
 				cardbookRepository.cardbookUtils.formatStringForOutput("cardDeleted", [myDirPrefIdName, myCard.fn]);
@@ -1968,30 +1969,30 @@ var cardbookRepository = {
 				var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aNewCard.dirPrefId);
 				var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(aNewCard.dirPrefId);
 				aNewCard.cardurl = "";
+				cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB" || myDirPrefIdType === "FILE") {
-					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
-					cardbookRepository.addCardToRepository(aNewCard, true);
+					await cardbookRepository.addCardToRepository(aNewCard, true);
 				} else {
 					cardbookRepository.cardbookUtils.addTagCreated(aNewCard);
-					cardbookRepository.addCardToRepository(aNewCard, true);
+					await cardbookRepository.addCardToRepository(aNewCard, true);
 				}
 				cardbookRepository.cardbookUtils.formatStringForOutput("cardCreated", [myDirPrefIdName, aNewCard.fn]);
 			// New card
 			} else {
+				cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB" || myDirPrefIdType === "FILE") {
-					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
-					cardbookRepository.addCardToRepository(aNewCard, true);
+					await cardbookRepository.addCardToRepository(aNewCard, true);
 				} else {
 					cardbookRepository.cardbookUtils.addTagCreated(aNewCard);
-					cardbookRepository.addCardToRepository(aNewCard, true);
+					await cardbookRepository.addCardToRepository(aNewCard, true);
 				}
 				cardbookRepository.cardbookUtils.formatStringForOutput("cardCreated", [myDirPrefIdName, aNewCard.fn]);
 			}
 			
 			if (aActionId && cardbookRepository.currentAction[aActionId]) {
-				cardbookRepository.addCardToAction(aActionId, "newCards", aNewCard);
+				await cardbookRepository.addCardToAction(aActionId, "newCards", aNewCard);
 			}
 			aOldCard = null;
 		}
@@ -2000,7 +2001,7 @@ var cardbookRepository = {
 		}
 	},
 
-	deleteCards: function (aListOfCards, aActionId) {
+	deleteCards: async function (aListOfCards, aActionId) {
 		try {
 			for (let card of aListOfCards) {
 				var myDirPrefId = card.dirPrefId;
@@ -2011,21 +2012,21 @@ var cardbookRepository = {
 					continue;
 				}
 				if (aActionId && cardbookRepository.currentAction[aActionId]) {
-					cardbookRepository.addCardToAction(aActionId, "oldCards", card);
+					await cardbookRepository.addCardToAction(aActionId, "oldCards", card);
 				}
 				var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(myDirPrefId);
 				var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
 				if (myDirPrefIdType === "FILE") {
-					cardbookRepository.removeCardFromRepository(card, false);
+					await cardbookRepository.removeCardFromRepository(card, false);
 				} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
-					cardbookRepository.removeCardFromRepository(card, true);
+					await cardbookRepository.removeCardFromRepository(card, true);
 				} else {
 					if (card.created) {
-						cardbookRepository.removeCardFromRepository(card, true);
+						await cardbookRepository.removeCardFromRepository(card, true);
 					} else {
 						cardbookRepository.cardbookUtils.addTagDeleted(card);
-						cardbookRepository.addCardToCache(card, true);
-						cardbookRepository.removeCardFromRepository(card, false);
+						await cardbookRepository.addCardToCache(card, true);
+						await cardbookRepository.removeCardFromRepository(card, false);
 					}
 				}
 				cardbookRepository.cardbookUtils.formatStringForOutput("cardDeleted", [myDirPrefIdName, card.fn]);
@@ -2050,23 +2051,23 @@ var cardbookRepository = {
 						}
 						continue;
 					}
-					Services.tm.currentThread.dispatch({ run: function() {
+					Services.tm.currentThread.dispatch({ run: async function() {
 						if (aActionId && cardbookRepository.currentAction[aActionId]) {
-							cardbookRepository.addCardToAction(aActionId, "oldCards", card);
+							await cardbookRepository.addCardToAction(aActionId, "oldCards", card);
 						}
 						var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(myDirPrefId);
 						var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
 						if (myDirPrefIdType === "FILE") {
-							cardbookRepository.removeCardFromRepository(card, false);
+							await cardbookRepository.removeCardFromRepository(card, false);
 						} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
-							cardbookRepository.removeCardFromRepository(card, true);
+							await cardbookRepository.removeCardFromRepository(card, true);
 						} else {
 							if (card.created) {
-								cardbookRepository.removeCardFromRepository(card, true);
+								await cardbookRepository.removeCardFromRepository(card, true);
 							} else {
 								cardbookRepository.cardbookUtils.addTagDeleted(card);
-								cardbookRepository.addCardToCache(card, true);
-								cardbookRepository.removeCardFromRepository(card, false);
+								await cardbookRepository.addCardToCache(card, true);
+								await cardbookRepository.removeCardFromRepository(card, false);
 							}
 						}
 						cardbookRepository.cardbookUtils.formatStringForOutput("cardDeleted", [myDirPrefIdName, card.fn]);
@@ -2294,6 +2295,7 @@ loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIndexedDB.js",
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCard.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBCat.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBUndo.js", this);
+loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBImage.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBMailPop.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBSearch.js", this);
 loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js", this);

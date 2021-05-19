@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "مفتاح"
 	},
-	"photolocalURILabel": {
-		"message": "الصورة المحلِّية"
-	},
-	"logolocalURILabel": {
-		"message": "الشِعار المحلي"
-	},
-	"soundlocalURILabel": {
-		"message": "الصوت المحلي"
-	},
 	"photoURILabel": {
 		"message": "صورة"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "نسخ صورة"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "نسخ موقع الصورة"
 	},
 	"deleteImageCardLabel": {
 		"message": "حذف الصورة"

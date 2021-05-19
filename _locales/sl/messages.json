@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Ključ"
 	},
-	"photolocalURILabel": {
-		"message": "Krajevna fotografija"
-	},
-	"logolocalURILabel": {
-		"message": "Krajevni logotip"
-	},
-	"soundlocalURILabel": {
-		"message": "Krajevni zvok"
-	},
 	"photoURILabel": {
 		"message": "Fotografija"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Kopiraj sliko"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Kopiraj mesto slike"
 	},
 	"deleteImageCardLabel": {
 		"message": "Izbriši sliko"

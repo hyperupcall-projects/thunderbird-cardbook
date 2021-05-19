@@ -317,16 +317,23 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			return false;
 		},
 
-		addRowFromPhoto: function (aListOfCards, aField) {
-			for (let i = 0; i < aListOfCards.length; i++) {
-				if (aListOfCards[i][aField].localURI != "") {
-					return true;
+		addRowFromPhoto: async function (aListOfCards, aField) {
+			let result = false;
+			for (let card of aListOfCards) {
+				let dirname = cardbookRepository.cardbookPreferences.getName(card.dirPrefId);
+				await cardbookIDBImage.getImage(aField, dirname, card.cbid, card.fn)
+					.then( image => {
+						result = true;
+					})
+					.catch( () => { } );
+				if (result) {
+					break;
 				}
 			}
-			return false;
+			return result;
 		},
 		
-		load: function () {
+		load: async function () {
 			i18n.updateDocument({ extension: cardbookRepository.extension });
 			wdw_mergeCards.setHideCreate();
 			wdw_mergeCards.setContactOrList();
@@ -335,20 +342,22 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			var aListRows = document.getElementById('fieldsVbox');
 			wdw_mergeCards.createAddressbook(aListRows, listOfCards);
 			for (let i of [ 'photo' ]) {
-				if (wdw_mergeCards.addRowFromPhoto(listOfCards, i)) {
+				if (await wdw_mergeCards.addRowFromPhoto(listOfCards, i)) {
 					var aRow = wdw_mergeCards.createRow(aListRows, i + 'Row');
 					wdw_mergeCards.createLabel(aRow, i + 'Label', i + 'Label');
 					var selected = true;
 					for (let j = 0; j < listOfCards.length; j++) {
-						// to do create photo temp file
-						if (listOfCards[j][i].localURI != "") {
-							wdw_mergeCards.createCheckBox1(aRow, i + 'Checkbox' + j, selected);
-							wdw_mergeCards.createImageBox(aRow, i + 'Textbox' + j, listOfCards[j][i].localURI, selected, false);
-							selected = false;
-						} else {
-							wdw_mergeCards.createHbox(aRow);
-							wdw_mergeCards.createHbox(aRow);
-						}
+						let dirname = cardbookRepository.cardbookPreferences.getName(listOfCards[j].dirPrefId);
+						await cardbookIDBImage.getImage(i, dirname, listOfCards[j].cbid, listOfCards[j].fn)
+							.then( image => {
+								let content = 'data:image/' + image.extension + ';base64,' + image.content;
+								wdw_mergeCards.createCheckBox1(aRow, i + 'Checkbox' + j, selected);
+								wdw_mergeCards.createImageBox(aRow, i + 'Textbox' + j, content, selected, false);
+								selected = false;
+							}).catch( () => {
+								wdw_mergeCards.createHbox(aRow);
+								wdw_mergeCards.createHbox(aRow);
+							});
 					}
 				}
 			}
@@ -822,8 +831,8 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					if (document.getElementById(i + 'Checkbox' + j)) {
 						var myCheckBox = document.getElementById(i + 'Checkbox' + j);
 						if (myCheckBox.checked) {
-							aCard[i].localURI = wdw_mergeCards.arrayField[i + 'Textbox' + j];
-							aCard[i].extension = cardbookRepository.cardbookUtils.getFileNameExtension(aCard[i].localURI);
+							aCard[i].value = wdw_mergeCards.arrayField[i + 'Textbox' + j];
+							aCard[i].extension = cardbookRepository.cardbookUtils.getExtensionFromValue(aCard[i].value, aCard[i].version);
 						}
 					}
 				}
@@ -859,8 +868,6 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 		save: function () {
 			var myOutCard = new cardbookCardParser();
 			wdw_mergeCards.calculateResult(myOutCard);
-			var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myOutCard.dirPrefId);
-			cardbookRepository.cardbookUtils.cachePutMediaCard(myOutCard, "photo", myDirPrefIdType);
 			window.arguments[0].cardsOut = [myOutCard];
 			close();
 		},
