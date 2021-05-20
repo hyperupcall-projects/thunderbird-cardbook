@@ -157,9 +157,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		canDropOnContactBox: function (aEvent) {
+			console.log("test canDropOnContactBox");
 			if (cardbookRepository.cardbookSearchMode != "SEARCH" && cardbookRepository.cardbookComplexSearchMode != "SEARCH") {
 				var myDirPrefId = cardbookRepository.cardbookUtils.getAccountId(wdw_cardbook.currentAccountId);
+				console.log(myDirPrefId);
 				if (cardbookRepository.cardbookPreferences.getEnabled(myDirPrefId) && !cardbookRepository.cardbookPreferences.getReadOnly(myDirPrefId)) {
+					console.log("test preventDefault");
 					aEvent.preventDefault();
 				}
 			}
@@ -1027,7 +1030,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					if (myDirPrefIdType !== "SEARCH") {
 							if (myDirPrefIdEnabled) {
 								if (!myDirPrefIdReadOnly) {
-									cardbookRepository.importConflictChoice[myDirPrefId] = "update";
+									var choice = cardbookRepository.importConflictChoiceImportValues.join("::");
+									if (!cardbookRepository.importConflictChoice[myDirPrefId]) {
+										cardbookRepository.importConflictChoice[myDirPrefId] = {};
+										cardbookRepository.importConflictChoicePersist[myDirPrefId] = {};
+									}
+									cardbookRepository.importConflictChoice[myDirPrefId][choice] = "update";
 									var dataArray = myText.split("@@@@@");
 									if (dataArray.length) {
 										var myTopic = "cardsPasted";
@@ -1042,26 +1050,29 @@ if ("undefined" == typeof(wdw_cardbook)) {
 												}
 												if (myDirPrefId == myCard.dirPrefId) {
 													if (myNodeType == "categories" && myCard.categories.includes(myNodeName)) {
-														cardbookRepository.importConflictChoice[myDirPrefId] = "duplicate";
-														cardbookRepository.importConflictChoicePersist[myDirPrefId] = true;
+														cardbookRepository.importConflictChoice[myDirPrefId][choice] = "duplicate";
+														cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = true;
 													} else if (myNodeType == "org" && orgNode == myCard.org) {
-														cardbookRepository.importConflictChoice[myDirPrefId] = "duplicate";
-														cardbookRepository.importConflictChoicePersist[myDirPrefId] = true;
+														cardbookRepository.importConflictChoice[myDirPrefId][choice] = "duplicate";
+														cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = true;
 													} else if (!cardbookRepository.possibleNodes.includes(myNodeType)) {
-														cardbookRepository.importConflictChoice[myDirPrefId] = "duplicate";
-														cardbookRepository.importConflictChoicePersist[myDirPrefId] = true;
+														cardbookRepository.importConflictChoice[myDirPrefId][choice] = "duplicate";
+														cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = true;
 													} else {
-														cardbookRepository.importConflictChoice[myDirPrefId] = "update";
-														cardbookRepository.importConflictChoicePersist[myDirPrefId] = true;
+														cardbookRepository.importConflictChoice[myDirPrefId][choice] = "update";
+														cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = true;
 													}
 												} else {
-													cardbookRepository.importConflictChoicePersist[myDirPrefId] = false;
+													cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = false;
 												}
 												var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId, myCard.version);
 												Services.tm.currentThread.dispatch({ run: async function() {
 													await cardbookRepository.cardbookSynchronization.importCard(myCard, myTarget, myDirPrefIdVCardVersion, mySourceDateFormat, myDirPrefIdDateFormat,
 														myActionId);
-													if (myDirPrefId != myCard.dirPrefId && cardbookRepository.importConflictChoice[myDirPrefId] != "cancel") {
+													if (myDirPrefId != myCard.dirPrefId && 
+														cardbookRepository.importConflictChoice[myDirPrefId] &&
+														cardbookRepository.importConflictChoice[myDirPrefId][choice] &&
+														cardbookRepository.importConflictChoice[myDirPrefId][choice] != "cancel") {
 														if (wdw_cardbook.cutAndPaste != "") {
 															cardbookRepository.currentAction[myActionId].totalCards++;
 															cardbookRepository.asyncDeleteCards([myCard], myActionId);
@@ -1641,6 +1652,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			var listOfUid = [];
 			var myCount = 0;
 			var useOnlyEmail = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
+			console.log("test aTreeChildren.id : " + aTreeChildren.id.toSource());
 			if (aTreeChildren.id == "cardsTreeChildren") {
 				var myTree = document.getElementById('cardsTree');
 				var numRanges = myTree.view.selection.getRangeCount();
@@ -1651,17 +1663,22 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					for (var j = start.value; j <= end.value; j++){
 						var myId = myTree.view.getCellText(j, myTree.columns.getNamedColumn('cbid'));
 						listOfUid.push(myId);
+						console.log("test myId : " + myId.toSource());
 						var myCard = cardbookRepository.cardbookCards[myId];
-						var vCard = encodeURIComponent(await cardbookRepository.cardbookUtils.getvCardForEmail(myCard));
-						var emails = cardbookRepository.cardbookUtils.getMimeEmailsFromCardsAndLists([myCard], useOnlyEmail);
-						aEvent.dataTransfer.mozSetDataAt("text/vcard", vCard, myCount);
-						aEvent.dataTransfer.mozSetDataAt("text/unicode", emails.notEmptyResults.join(" , "), myCount);
-						aEvent.dataTransfer.mozSetDataAt("text/x-moz-address", emails.notEmptyResults.join(" , "), myCount);
-						aEvent.dataTransfer.mozSetDataAt("text/x-moz-cardbook-id", myId, myCount);
-						aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-dest-filename", myCard.fn + ".vcf", myCount);
-						aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-url","data:text/vcard," + vCard, myCount);
-						aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise", new CardBookDataProvider(), myCount);
-						myCount++;
+						var vCard = await cardbookRepository.cardbookUtils.getvCardForEmail(myCard);
+						vCard = encodeURIComponent(vCard);
+						if (vCard) {
+							console.log("test vCard : " + vCard.toSource());
+							var emails = cardbookRepository.cardbookUtils.getMimeEmailsFromCardsAndLists([myCard], useOnlyEmail);
+							aEvent.dataTransfer.mozSetDataAt("text/vcard", vCard, myCount);
+							aEvent.dataTransfer.mozSetDataAt("text/unicode", emails.notEmptyResults.join(" , "), myCount);
+							aEvent.dataTransfer.mozSetDataAt("text/x-moz-address", emails.notEmptyResults.join(" , "), myCount);
+							aEvent.dataTransfer.mozSetDataAt("text/x-moz-cardbook-id", myId, myCount);
+							aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-dest-filename", myCard.fn + ".vcf", myCount);
+							aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-url","data:text/vcard," + vCard, myCount);
+							aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise", new CardBookDataProvider(), myCount);
+							myCount++;
+						}
 					}
 				}
 			} else if (aTreeChildren.id == "accountsOrCatsTreeChildren") {
@@ -1674,7 +1691,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				for (let card of cardbookRepository.cardbookDisplayCards[myAccountPrefId].cards) {
 					var myId = card.cbid;
 					listOfUid.push(myId);
-					var vCard = encodeURIComponent(await cardbookRepository.cardbookUtils.getvCardForEmail(card));
+					var vCard = await cardbookRepository.cardbookUtils.getvCardForEmail(card);
+					vCard = encodeURIComponent(vCard);
 					var emails = cardbookRepository.cardbookUtils.getMimeEmailsFromCardsAndLists([card], useOnlyEmail);
 					aEvent.dataTransfer.mozSetDataAt("text/vcard", vCard, myCount);
 					aEvent.dataTransfer.mozSetDataAt("text/unicode", emails.notEmptyResults.join(" , "), myCount);
@@ -1749,7 +1767,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 			var myDirPrefIdVCardVersion = cardbookRepository.cardbookPreferences.getVCardVersion(myDirPrefId);
 			var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId, myDirPrefIdVCardVersion);
-			cardbookRepository.importConflictChoice[myDirPrefId] = "update";
+			var choice = cardbookRepository.importConflictChoiceImportValues.join("::");
+			if (!cardbookRepository.importConflictChoice[myDirPrefId]) {
+				cardbookRepository.importConflictChoice[myDirPrefId] = {};
+				cardbookRepository.importConflictChoicePersist[myDirPrefId] = {};
+			}
+			cardbookRepository.importConflictChoice[myDirPrefId][choice] = "update";
 			aEvent.preventDefault();
 			var myTopic = "cardsDragged";
 			var myActionId = cardbookActions.startAction(myTopic);
@@ -1767,17 +1790,20 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							} else if (!cardbookRepository.possibleNodes.includes(myNodeType)) {
 								continue;
 							} else {
-								cardbookRepository.importConflictChoice[myDirPrefId] = "update";
-								cardbookRepository.importConflictChoicePersist[myDirPrefId] = true;
+								cardbookRepository.importConflictChoice[myDirPrefId][choice] = "update";
+								cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = true;
 							}
 						} else {
-							cardbookRepository.importConflictChoicePersist[myDirPrefId] = false;
+							cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = false;
 						}
 						var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId, myCard.version);
 						Services.tm.currentThread.dispatch({ run: async function() {
 							await cardbookRepository.cardbookSynchronization.importCard(myCard, myTarget, myDirPrefIdVCardVersion, mySourceDateFormat, myDirPrefIdDateFormat,
 																myActionId);
-							if (myDirPrefId != myCard.dirPrefId && cardbookRepository.importConflictChoice[myDirPrefId] != "cancel") {
+							if (myDirPrefId != myCard.dirPrefId &&
+								cardbookRepository.importConflictChoice[myDirPrefId] &&
+								cardbookRepository.importConflictChoice[myDirPrefId][choice] &&
+								cardbookRepository.importConflictChoice[myDirPrefId][choice] != "cancel") {
 								if (!aEvent.ctrlKey) {
 									cardbookRepository.currentAction[myActionId].totalCards++;
 									cardbookRepository.asyncDeleteCards([myCard], myActionId);
