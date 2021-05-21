@@ -268,7 +268,7 @@ var cardbookSynchronizationGoogle2 = {
 					var conflictResult = "keep";
 				} else {
 					var message = cardbookRepository.extension.localeData.localizeMessage("categoryDeletedOnDiskUpdatedOnServer", [aCatConnection.connDescription, myCacheCat.name]);
-					var conflictResult = cardbookRepository.cardbookSynchronization.askUser("category", aCatConnection.connPrefId, message, "keep", "delete");
+					var conflictResult = cardbookRepository.cardbookSynchronization.askUser("category", aCatConnection.connPrefId, message, cardbookRepository.importConflictChoiceSync1Values);
 				}
 				
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCatConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -299,7 +299,7 @@ var cardbookSynchronizationGoogle2 = {
 						myCacheCat.etag = aCategory.etag;
 						cardbookSynchronizationGoogle2.serverDeleteCategory(aCatConnection, myCacheCat);
 						break;
-					case "cancel":
+					default:
 						cardbookRepository.cardbookServerCatSyncDone[aCatConnection.connPrefId]++;
 						break;
 				}
@@ -314,7 +314,7 @@ var cardbookSynchronizationGoogle2 = {
 					var conflictResult = "remote";
 				} else {
 					var message = cardbookRepository.extension.localeData.localizeMessage("categoryUpdatedOnBoth", [aCatConnection.connDescription, myCacheCat.name]);
-					var conflictResult = cardbookRepository.cardbookSynchronization.askUser("category", aCatConnection.connPrefId, message, "local", "remote");
+					var conflictResult = cardbookRepository.cardbookSynchronization.askUser("category", aCatConnection.connPrefId, message, cardbookRepository.importConflictChoiceSync3Values);
 				}
 				
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCatConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -350,7 +350,7 @@ var cardbookSynchronizationGoogle2 = {
 						cardbookRepository.updateCategoryFromRepository(aCategory, myCacheCat, aCatConnection.connPrefId);
 						cardbookRepository.cardbookServerCatSyncDone[aCatConnection.connPrefId]++;
 						break;
-					case "cancel":
+					default:
 						cardbookRepository.cardbookServerCatSyncDone[aCatConnection.connPrefId]++;
 						break;
 				}
@@ -434,7 +434,7 @@ var cardbookSynchronizationGoogle2 = {
 							var conflictResult = "delete";
 						} else {
 							var message = cardbookRepository.extension.localeData.localizeMessage("categoryUpdatedOnDiskDeletedOnServer", [aConnection.connDescription, aCategory.name]);
-							var conflictResult = cardbookRepository.cardbookSynchronization.askUser("category", aConnection.connPrefId, message, "keep", "delete");
+							var conflictResult = cardbookRepository.cardbookSynchronization.askUser("category", aConnection.connPrefId, message, cardbookRepository.importConflictChoiceSync1Values);
 						}
 						
 						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -451,7 +451,7 @@ var cardbookSynchronizationGoogle2 = {
 								cardbookRepository.removeCategoryFromRepository(aCategory, true, aConnection.connPrefId);
 								cardbookRepository.cardbookServerCatSyncDone[aConnection.connPrefId]++;
 								break;
-							case "cancel":
+							default:
 								cardbookRepository.cardbookServerCatSyncDone[aConnection.connPrefId]++;
 								break;
 						}
@@ -692,7 +692,7 @@ var cardbookSynchronizationGoogle2 = {
 					var conflictResult = "keep";
 				} else {
 					var message = cardbookRepository.extension.localeData.localizeMessage("cardDeletedOnDiskUpdatedOnServer", [aCardConnection.connDescription, myCacheCard.fn]);
-					var conflictResult = cardbookRepository.cardbookSynchronization.askUser("card", aCardConnection.connPrefId, message, "keep", "delete");
+					var conflictResult = cardbookRepository.cardbookSynchronization.askUser("card", aCardConnection.connPrefId, message, cardbookRepository.importConflictChoiceSync1Values);
 				}
 				
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCardConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -705,7 +705,7 @@ var cardbookSynchronizationGoogle2 = {
 						cardbookRepository.cardbookServerDeletedCardRequest[aCardConnection.connPrefId]++;
 						cardbookSynchronizationGoogle2.serverDeleteCard(aCardConnection, myCacheCard);
 						break;
-					case "cancel":
+					default:
 						cardbookRepository.cardbookServerCardSyncDone[aCardConnection.connPrefId]++;
 						break;
 				}
@@ -720,7 +720,7 @@ var cardbookSynchronizationGoogle2 = {
 					var conflictResult = "remote";
 				} else {
 					var message = cardbookRepository.extension.localeData.localizeMessage("cardUpdatedOnBoth", [aCardConnection.connDescription, myCacheCard.fn]);
-					var conflictResult = cardbookRepository.cardbookSynchronization.askUser("card", aCardConnection.connPrefId, message, "local", "remote", "merge");
+					var conflictResult = cardbookRepository.cardbookSynchronization.askUser("card", aCardConnection.connPrefId, message, cardbookRepository.importConflictChoiceSync2Values);
 				}
 				
 				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aCardConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -736,7 +736,7 @@ var cardbookSynchronizationGoogle2 = {
 						cardbookRepository.cardbookServerGetCardForMergeRequest[aCardConnection.connPrefId]++;
 						cardbookSynchronizationGoogle2.serverGetForMerge(aCardConnection, aEtag, myCacheCard);
 						break;
-					case "cancel":
+					default:
 						cardbookRepository.cardbookServerCardSyncDone[aCardConnection.connPrefId]++;
 						break;
 				}
@@ -779,7 +779,7 @@ var cardbookSynchronizationGoogle2 = {
 						var conflictResult = "delete";
 					} else {
 						var message = cardbookRepository.extension.localeData.localizeMessage("cardUpdatedOnDiskDeletedOnServer", [aConnection.connDescription, aCard.fn]);
-						var conflictResult = cardbookRepository.cardbookSynchronization.askUser("card", aConnection.connPrefId, message, "keep", "delete");
+						var conflictResult = cardbookRepository.cardbookSynchronization.askUser("card", aConnection.connPrefId, message, cardbookRepository.importConflictChoiceSync1Values);
 					}
 					
 					cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(aConnection.connDescription + " : debug mode : conflict resolution : ", conflictResult);
@@ -796,7 +796,7 @@ var cardbookSynchronizationGoogle2 = {
 							cardbookRepository.cardbookServerGetCardResponse[aConnection.connPrefId]++;
 							cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 							break;
-						case "cancel":
+						default:
 							cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId]++;
 							break;
 					}

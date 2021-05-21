@@ -253,6 +253,10 @@ var cardbookRepository = {
 	// while importing, dragging, copying or duplicating
 	importConflictChoice: {},
 	importConflictChoicePersist: {},
+	importConflictChoiceImportValues: ["keep", "update", "duplicate", "merge"],
+	importConflictChoiceSync1Values: ["keep", "delete"],
+	importConflictChoiceSync2Values: ["local", "remote", "merge"],
+	importConflictChoiceSync3Values: ["local", "remote"],
 	
 	cardbookServerChangedPwd: {},
 	
