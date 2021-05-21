@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "키"
 	},
-	"photolocalURILabel": {
-		"message": "로컬 사진"
-	},
-	"logolocalURILabel": {
-		"message": "로컬 로고"
-	},
-	"soundlocalURILabel": {
-		"message": "로컬 소리"
-	},
 	"photoURILabel": {
 		"message": "사진"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "이미지 복사"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "이미지 주소 복사"
 	},
 	"deleteImageCardLabel": {
 		"message": "이미지 삭제"

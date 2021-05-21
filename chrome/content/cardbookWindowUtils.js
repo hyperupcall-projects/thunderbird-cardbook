@@ -249,7 +249,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			}
 		},
 
-		openEditionWindowSave: function(aOrigCard, aOutCard, aMode) {
+		openEditionWindowSave: async function(aOrigCard, aOutCard, aMode) {
 			try {
 				switch (aMode) {
 					// case "EditList":
@@ -268,7 +268,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					var myTopic = "cardCreated";
 				}
 				var myActionId = cardbookActions.startAction(myTopic, [aOutCard.fn]);
-				cardbookRepository.saveCardFromUpdate(aOrigCard, aOutCard, myActionId, true);
+				await cardbookRepository.saveCardFromUpdate(aOrigCard, aOutCard, myActionId, true);
 				cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
@@ -580,7 +580,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 									pers: [ 'lastname', 'firstname', 'othername', 'prefixname', 'suffixname', 'nickname', 'bday', 'gender', 'birthplace', 'anniversary', 'deathdate', 'deathplace' ],
 									categories: [ 'categories' ],
 									note: [ 'note' ],
-									misc: [ 'mailer', 'geo', 'sortstring', 'class1', 'tz', 'agent', 'key', 'photolocalURI', 'photoURI', 'logolocalURI', 'logoURI', 'soundlocalURI', 'soundURI' ],
+									misc: [ 'mailer', 'geo', 'sortstring', 'class1', 'tz', 'agent', 'key', 'photoURI', 'logoURI', 'soundURI' ],
 									tech: [ 'dirPrefId', 'version', 'prodid', 'uid', 'cardurl', 'rev', 'etag' ],
 									others: [ 'others' ],
 									vcard: [ 'vcard' ],
@@ -834,7 +834,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			cardbookWindowUtils.constructOrg(aReadOnly, aCard.org, aCard.title, aCard.role);
 			myRemainingOthers = cardbookWindowUtils.constructCustom(aReadOnly, 'org', myRemainingOthers);
             
-			var fieldArray = [ [ "photo", "localURI" ] , [ "photo", "URI" ], [ "logo", "localURI" ] , [ "logo", "URI" ], [ "sound", "localURI" ] , [ "sound", "URI" ] ];
+			var fieldArray = [ [ "photo", "URI" ], [ "logo", "URI" ], [ "sound", "URI" ] ];
 			for (var field of fieldArray) {
 				if (document.getElementById(field[0] + field[1] + 'TextBox')) {
 					document.getElementById(field[0] + field[1] + 'TextBox').value = aCard[field[0]][field[1]];
@@ -916,7 +916,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			var fieldArray = [ "fn", "lastname", "firstname", "othername", "prefixname", "suffixname", "nickname", "gender",
 								"bday", "birthplace", "anniversary", "deathdate", "deathplace", "mailer", "geo", "sortstring", "class1", "tz",
 								"agent", "prodid", "uid", "version", "dirPrefId", "cardurl", "rev", "etag", "others", "vcard",
-								"photolocalURI", "logolocalURI", "soundlocalURI", "photoURI", "logoURI", "soundURI" ];
+								"photoURI", "logoURI", "soundURI" ];
 			for (var i = 0; i < fieldArray.length; i++) {
 				if (document.getElementById(fieldArray[i] + 'TextBox')) {
 					document.getElementById(fieldArray[i] + 'TextBox').value = "";
@@ -1230,9 +1230,9 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					var keyResult = document.getElementById(type + '_' + i + '_valueBox').value;
 					if (keyResult != "" || !aRemoveNull) {
 						if ((keyResult.search(/^http/i) >= 0) || (keyResult.search(/^file/i) >= 0)) {
-							result.push({types: keyTypes, value: "", localURI: "", URI: keyResult, extension: ""});
+							result.push({types: keyTypes, value: "", URI: keyResult, extension: ""});
 						} else {
-							result.push({types: keyTypes, value: keyResult, localURI: "", URI: "", extension: ""});
+							result.push({types: keyTypes, value: keyResult, URI: "", extension: ""});
 						}
 					}
 					i++;
@@ -1329,7 +1329,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				cardbookWindowUtils.loadDynamicKeysTypes(aDirPrefId, aType, i+start, aKeyType[i], aVersion);
 			}
 			if (aKeyType.length == 0) {
-				cardbookWindowUtils.loadDynamicKeysTypes(aDirPrefId, aType, start, {types: [], value: "", localURI: "", URI: "", extension: ""}, aVersion);
+				cardbookWindowUtils.loadDynamicKeysTypes(aDirPrefId, aType, start, {types: [], value: "", URI: "", extension: ""}, aVersion);
 			}
 		},
 
@@ -1990,7 +1990,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					return;
 				}
 				var myNextIndex = 1+ 1*aIndex;
-				cardbookWindowUtils.loadDynamicKeysTypes(aDirPrefId, aType, myNextIndex, {types: [], value: "", localURI: "", URI: "", extension: ""}, aVersion);
+				cardbookWindowUtils.loadDynamicKeysTypes(aDirPrefId, aType, myNextIndex, {types: [], value: "", URI: "", extension: ""}, aVersion);
 			};
 			cardbookElementTools.addEditButton(aHBox, aType, aIndex, 'add', 'add', fireAddButton);
 

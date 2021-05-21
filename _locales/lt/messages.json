@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Raktas"
 	},
-	"photolocalURILabel": {
-		"message": "Vietinė nuotrauka"
-	},
-	"logolocalURILabel": {
-		"message": "Vietinis logotipas"
-	},
-	"soundlocalURILabel": {
-		"message": "Vietinis garsas"
-	},
 	"photoURILabel": {
 		"message": "Nuotrauka"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Kopijuoti paveikslą"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Kopijuoti paveikslo adresą"
 	},
 	"deleteImageCardLabel": {
 		"message": "Pašalinti vaizdą"

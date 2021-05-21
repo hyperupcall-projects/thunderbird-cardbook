@@ -7,7 +7,6 @@ if ("undefined" == typeof(cardbookClipboard)) {
 		clipboardSetImage: function (aURISpec) {
 			try {
 				var imgTools = Components.classes["@mozilla.org/image/tools;1"].getService(Components.interfaces.imgITools);
-
 				// Thunderbird 52 and Linux
 				if (imgTools.decodeImageData) {
 					var myExtension = cardbookRepository.cardbookUtils.getFileNameExtension(aURISpec);
@@ -36,7 +35,7 @@ if ("undefined" == typeof(cardbookClipboard)) {
 					NetUtil.asyncFetch(myChannel, function (inputStream, status) {
 						if (!Components.isSuccessCode(status)) {
 							return;
-						}
+						}							
 						var buffer = NetUtil.readInputStreamToString(inputStream, inputStream.available());
 						var container = imgTools.decodeImageFromBuffer(buffer, buffer.length, myChannel.contentType);
 						var wrapped = Components.classes["@mozilla.org/supports-interface-pointer;1"].createInstance(Components.interfaces.nsISupportsInterfacePointer);

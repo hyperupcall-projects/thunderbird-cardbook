@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Key"
 	},
-	"photolocalURILabel": {
-		"message": "Local foto"
-	},
-	"logolocalURILabel": {
-		"message": "Local logo"
-	},
-	"soundlocalURILabel": {
-		"message": "Local sound"
-	},
 	"photoURILabel": {
 		"message": "Foto"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Kopiera bild"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Kopiera bildadress"
 	},
 	"deleteImageCardLabel": {
 		"message": "Ta bort bild"

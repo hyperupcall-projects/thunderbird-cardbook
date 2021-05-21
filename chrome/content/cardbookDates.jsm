@@ -84,16 +84,16 @@ var cardbookDates = {
 				return aDateString;
 			} else if (myDate.getFullYear() == cardbookDates.defaultYear) {
 				if (aTargetDateFormat == "0") {
-					var formatter = new Services.intl.DateTimeFormat(undefined, { month: "long", day: "numeric"});
+					var formatter = new Services.intl.DateTimeFormat(undefined, { month: "long", day: "numeric", timeZone: "UTC"});
 				} else {
-					var formatter = new Services.intl.DateTimeFormat(undefined, { month: "short", day: "numeric"});
+					var formatter = new Services.intl.DateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC"});
 				}
 				return formatter.format(myDate);
 			} else {
 				if (aTargetDateFormat == "0") {
-					var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long"});
+					var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "long", timeZone: "UTC"});
 				} else {
-					var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short"});
+					var formatter = new Services.intl.DateTimeFormat(undefined, {dateStyle: "short", timeZone: "UTC"});
 				}
 				return formatter.format(myDate);
 			}
@@ -237,7 +237,7 @@ var cardbookDates = {
 					var myYear = aDateString.slice(0, 4);
 					var myMonth = aDateString.slice(5, 7);
 					var myDay = aDateString.slice(8, 10);
-					var myDate = new Date(myYear, myMonth-1, myDay);
+					var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
 					if (isNaN(myDate)) {
 						return "WRONGDATE";
 					} else {
@@ -248,7 +248,7 @@ var cardbookDates = {
 						var myYear = aDateString.slice(0, 4);
 						var myMonth = aDateString.slice(5, 7);
 						var myDay = aDateString.slice(8, 10);
-						var myDate = new Date(myYear, myMonth-1, myDay);
+						var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
 						if (isNaN(myDate)) {
 							return "WRONGDATE";
 						} else {
@@ -258,7 +258,7 @@ var cardbookDates = {
 						var myYear = aDateString.slice(0, 4);
 						var myMonth = aDateString.slice(4, 6);
 						var myDay = aDateString.slice(6, 8);
-						var myDate = new Date(myYear, myMonth-1, myDay);
+						var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
 						if (isNaN(myDate)) {
 							return "WRONGDATE";
 						} else {
@@ -272,7 +272,7 @@ var cardbookDates = {
 						var myYear = aDateString.slice(0, 4);
 						var myMonth = aDateString.slice(4, 6);
 						var myDay = aDateString.slice(6, 8);
-						var myDate = new Date(myYear, myMonth-1, myDay);
+						var myDate = new Date(Date.UTC(myYear, myMonth-1, myDay));
 						if (isNaN(myDate)) {
 							return "WRONGDATE";
 						} else {
@@ -325,12 +325,12 @@ var cardbookDates = {
 			if (aYear == "") {
 				aYear = cardbookDates.defaultYear;
 			}
-			return aYear + aMonth + aDay;
+			return "" + aYear + aMonth + aDay;
 		} else {
 			if (aYear == "") {
 				aYear = "--";
 			}
-			return aYear + aMonth + aDay;
+			return "" + aYear + aMonth + aDay;
 		}
 	},
 

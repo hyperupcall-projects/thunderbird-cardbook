@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Κλειδί"
 	},
-	"photolocalURILabel": {
-		"message": "Τοπική φωτογραφία"
-	},
-	"logolocalURILabel": {
-		"message": "Τοπικό λογότυπο"
-	},
-	"soundlocalURILabel": {
-		"message": "Τοπικός ήχος"
-	},
 	"photoURILabel": {
 		"message": "Φωτογραφία"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Αντιγραφή εικόνας"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Αντιγραφή τοποθεσίας εικόνας"
 	},
 	"deleteImageCardLabel": {
 		"message": "Διαγράψτε την εικόνα"

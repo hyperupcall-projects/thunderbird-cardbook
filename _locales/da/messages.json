@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Nøgle"
 	},
-	"photolocalURILabel": {
-		"message": "Lokalt foto"
-	},
-	"logolocalURILabel": {
-		"message": "Lokalt logo"
-	},
-	"soundlocalURILabel": {
-		"message": "Lokal lyd"
-	},
 	"photoURILabel": {
 		"message": "Foto"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Kopier billede"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Kopier billedadresse"
 	},
 	"deleteImageCardLabel": {
 		"message": "Slet billede"

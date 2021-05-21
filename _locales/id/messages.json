@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Kunci"
 	},
-	"photolocalURILabel": {
-		"message": "Foto lokal"
-	},
-	"logolocalURILabel": {
-		"message": "Logo lokal"
-	},
-	"soundlocalURILabel": {
-		"message": "Suara lokal"
-	},
 	"photoURILabel": {
 		"message": "Foto"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Salin Gambar"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Salin Lokasi Gambar"
 	},
 	"deleteImageCardLabel": {
 		"message": "Hapus Gambar"

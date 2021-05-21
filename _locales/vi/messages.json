@@ -5222,15 +5222,6 @@
 	"keyLabel": {
 		"message": "Chìa khóa"
 	},
-	"photolocalURILabel": {
-		"message": "Ảnh địa phương"
-	},
-	"logolocalURILabel": {
-		"message": "Biểu trưng địa phương"
-	},
-	"soundlocalURILabel": {
-		"message": "Âm thanh địa phương"
-	},
 	"photoURILabel": {
 		"message": "Ảnh"
 	},
@@ -5737,9 +5728,6 @@
 	},
 	"copyImageCardLabel": {
 		"message": "Sao chép Ảnh"
-	},
-	"copyImageLocationCardLabel": {
-		"message": "Sao chép địa chỉ Ảnh"
 	},
 	"deleteImageCardLabel": {
 		"message": "Xóa Ảnh"
