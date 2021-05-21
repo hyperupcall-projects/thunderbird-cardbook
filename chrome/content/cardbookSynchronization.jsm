@@ -364,6 +364,42 @@ var cardbookSynchronization = {
 		}
 	},
 
+	getError: function(aPrefId) {
+		if (aPrefId) {
+			return cardbookRepository.cardbookServerUpdatedCardPhotoError[aPrefId] +
+				cardbookRepository.cardbookAccessTokenError[aPrefId] +
+				cardbookRepository.cardbookRefreshTokenError[aPrefId] +
+				cardbookRepository.cardbookServerCardSyncError[aPrefId] +
+				cardbookRepository.cardbookServerCatSyncError[aPrefId] +
+				cardbookRepository.cardbookServerCreatedCardError[aPrefId] +
+				cardbookRepository.cardbookServerCreatedCatError[aPrefId] +
+				cardbookRepository.cardbookServerDeletedCardError[aPrefId] +
+				cardbookRepository.cardbookServerDeletedCatError[aPrefId] +
+				cardbookRepository.cardbookServerGetCardError[aPrefId] +
+				cardbookRepository.cardbookServerGetCardForMergeError[aPrefId] +
+				cardbookRepository.cardbookServerMultiGetError[aPrefId] +
+				cardbookRepository.cardbookServerUpdatedCardError[aPrefId] +
+				cardbookRepository.cardbookServerUpdatedCardPhotoError[aPrefId] +
+				cardbookRepository.cardbookServerUpdatedCatError[aPrefId];
+		} else {
+			return cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardPhotoError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookAccessTokenError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookRefreshTokenError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCardSyncError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCatSyncError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCardError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerCreatedCatError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedCardError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerDeletedCatError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerGetCardError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerGetCardForMergeError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerMultiGetError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCardPhotoError[aPrefId]) +
+					cardbookRepository.cardbookUtils.sumElements(cardbookRepository.cardbookServerUpdatedCatError[aPrefId]);
+		}
+	},
+
 	getModifsPushed: function(aPrefId) {
 		return cardbookRepository.cardbookServerUpdatedCardRequest[aPrefId] +
 				cardbookRepository.cardbookServerCreatedCardRequest[aPrefId] +

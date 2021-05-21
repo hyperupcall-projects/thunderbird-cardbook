@@ -1398,8 +1398,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			aCard.note = document.getElementById('noteTextBox').value.trim();
 
 			for (let media of cardbookRepository.allColumns.media) {
-				aCard[media] = {};
-				aCard[media].types = [];
+				aCard[media] = {types: [], value: "", URI: "", extension: ""};
 				aCard[media].value = document.getElementById(media + 'URITextBox').value;
 				aCard[media].extension = document.getElementById(media + 'ExtensionTextBox').value;
 			}

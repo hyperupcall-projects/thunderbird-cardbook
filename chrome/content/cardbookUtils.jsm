@@ -2245,50 +2245,6 @@ var cardbookUtils = {
 		return aTargetArray;
 	},
 
-	getExtensionFromValue: function (aValue, aVersion) {
-		let extension;
-		let value = aValue.replace(/\\\\n/g,"");
-		let localDelim0 = value.indexOf(",",0);
-		if (localDelim0 >= 0) {
-			// 4.0
-			// FROM : PHOTO:data:image/jpeg;base64,R0lGODlhCw…
-			let trailerTmp = aString.substr(localDelim0+1, value.length);
-			let headerTmpArray = [];
-			headerTmpArray = headerTmp.toLowerCase().split(";");
-			for (let i = 0; i < headerTmpArray.length; i++) {
-				if (headerTmpArray[i].indexOf("data:image",0) >= 0) {
-					extension = headerTmpArray[i].replace(/data:image\//g,"").replace(/\s/g,"");
-				}
-			}
-		} else {
-			// 3.0
-			// FROM : PHOTO;ENCODING=b;TYPE=image/jpeg:R0lGODlhCw…
-			// FROM : PHOTO;X-ABCROP-RECTANGLE=ABClipRect_1&0&0&583&583&AbGQEWkRV74gSDvD5j4+wg==;VALUE=uri:https://p44-contacts.icloud.com:443/10151953909/wbs/01a57d0472c3cf027a6d20bb7d690688f17da8fb13
-			// FROM : PHOTO;ENCODING=B;TYPE=JPEG;VALUE=BINARY:/9j/4AAQSkZ
-			// 3.0 and 4.0
-			// FROM : PHOTO:http://www.example.com/pub/photos/jqpublic.gif
-			// 4.0
-			// FROM : KEY;MEDIATYPE=application/pgp-keys:http://example.com/key.pgp
-			let localDelim1 = aString.indexOf(":",0);
-			if (localDelim1 >= 0) {
-				var headerTmp = aString.substr(0,localDelim1);
-				var headerTmpArray = [];
-				headerTmpArray = headerTmp.toUpperCase().split(";");
-				if ((trailerTmp.search(/^http/i) >= 0) || (trailerTmp.search(/^file/i) >= 0)) {
-					extension = cardbookRepository.cardbookUtils.getFileExtension(trailerTmp);
-				} else {
-					for (let i = 0; i < headerTmpArray.length; i++) {
-						if (headerTmpArray[i].indexOf("TYPE=",0) >= 0) {
-							extension = headerTmpArray[i].replace("TYPE=","").replace("IMAGE/","").replace(/\s/g,"");
-						}
-					}
-				}
-				extension = cardbookUtils.formatExtension(record.extension, this.version);
-			}
-		}
-		return extension;
-	},
-
 	cacheGetMediaCard: async function(aCard, aType, aMediaConversion) {
 		return new Promise( async function(resolve, reject) {
 			var result = [];
@@ -2388,8 +2344,8 @@ var cardbookUtils = {
 			let dirname = cardbookRepository.cardbookPreferences.getName(aCard.dirPrefId);
 			for (let media of cardbookRepository.allColumns.media) {
 				if (aCard[media].value == "") {
-					if (aCard[media].URI != "") {
-						let base64 = await cardbookRepository.cardbookUtils.getImageFromURI(aCard.fn, myPrefName, aCard[aField].URI);
+					if (aCard[media].URI && aCard[media].URI != "") {
+						let base64 = await cardbookRepository.cardbookUtils.getImageFromURI(aCard.fn, dirname, aCard[media].URI);
 						let filenameArray = aCard[media].URI.split(".");
 						let uid = filenameArray[0];
 						let extension =  filenameArray[filenameArray.length-1];

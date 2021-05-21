@@ -157,12 +157,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		canDropOnContactBox: function (aEvent) {
-			console.log("test canDropOnContactBox");
 			if (cardbookRepository.cardbookSearchMode != "SEARCH" && cardbookRepository.cardbookComplexSearchMode != "SEARCH") {
 				var myDirPrefId = cardbookRepository.cardbookUtils.getAccountId(wdw_cardbook.currentAccountId);
-				console.log(myDirPrefId);
 				if (cardbookRepository.cardbookPreferences.getEnabled(myDirPrefId) && !cardbookRepository.cardbookPreferences.getReadOnly(myDirPrefId)) {
-					console.log("test preventDefault");
 					aEvent.preventDefault();
 				}
 			}
@@ -1652,7 +1649,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			var listOfUid = [];
 			var myCount = 0;
 			var useOnlyEmail = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.useOnlyEmail");
-			console.log("test aTreeChildren.id : " + aTreeChildren.id.toSource());
 			if (aTreeChildren.id == "cardsTreeChildren") {
 				var myTree = document.getElementById('cardsTree');
 				var numRanges = myTree.view.selection.getRangeCount();
@@ -1663,22 +1659,20 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					for (var j = start.value; j <= end.value; j++){
 						var myId = myTree.view.getCellText(j, myTree.columns.getNamedColumn('cbid'));
 						listOfUid.push(myId);
-						console.log("test myId : " + myId.toSource());
 						var myCard = cardbookRepository.cardbookCards[myId];
-						var vCard = await cardbookRepository.cardbookUtils.getvCardForEmail(myCard);
-						vCard = encodeURIComponent(vCard);
-						if (vCard) {
-							console.log("test vCard : " + vCard.toSource());
-							var emails = cardbookRepository.cardbookUtils.getMimeEmailsFromCardsAndLists([myCard], useOnlyEmail);
-							aEvent.dataTransfer.mozSetDataAt("text/vcard", vCard, myCount);
-							aEvent.dataTransfer.mozSetDataAt("text/unicode", emails.notEmptyResults.join(" , "), myCount);
-							aEvent.dataTransfer.mozSetDataAt("text/x-moz-address", emails.notEmptyResults.join(" , "), myCount);
-							aEvent.dataTransfer.mozSetDataAt("text/x-moz-cardbook-id", myId, myCount);
-							aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-dest-filename", myCard.fn + ".vcf", myCount);
-							aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-url","data:text/vcard," + vCard, myCount);
-							aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise", new CardBookDataProvider(), myCount);
-							myCount++;
-						}
+						// event can't await
+						// cardbookRepository.cardbookUtils.getvCardForEmail(myCard).then( content => {
+						// 	let vCard = encodeURIComponent(content);
+						// 	aEvent.dataTransfer.mozSetDataAt("text/vcard", vCard, myCount);
+						// 	aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-url","data:text/vcard," + vCard, myCount);
+						// });
+						var emails = cardbookRepository.cardbookUtils.getMimeEmailsFromCardsAndLists([myCard], useOnlyEmail);
+						aEvent.dataTransfer.mozSetDataAt("text/unicode", emails.notEmptyResults.join(" , "), myCount);
+						aEvent.dataTransfer.mozSetDataAt("text/x-moz-address", emails.notEmptyResults.join(" , "), myCount);
+						aEvent.dataTransfer.mozSetDataAt("text/x-moz-cardbook-id", myId, myCount);
+						aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-dest-filename", myCard.fn + ".vcf", myCount);
+						aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise", new CardBookDataProvider(), myCount);
+						myCount++;
 					}
 				}
 			} else if (aTreeChildren.id == "accountsOrCatsTreeChildren") {
@@ -1691,15 +1685,17 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				for (let card of cardbookRepository.cardbookDisplayCards[myAccountPrefId].cards) {
 					var myId = card.cbid;
 					listOfUid.push(myId);
-					var vCard = await cardbookRepository.cardbookUtils.getvCardForEmail(card);
-					vCard = encodeURIComponent(vCard);
+					// event can't await
+					// cardbookRepository.cardbookUtils.getvCardForEmail(card).then( content => {
+					// 	let vCard = encodeURIComponent(content);
+					// 	aEvent.dataTransfer.mozSetDataAt("text/vcard", vCard, myCount);
+					// 	aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-url","data:text/vcard," + vCard, myCount);
+					// });
 					var emails = cardbookRepository.cardbookUtils.getMimeEmailsFromCardsAndLists([card], useOnlyEmail);
-					aEvent.dataTransfer.mozSetDataAt("text/vcard", vCard, myCount);
 					aEvent.dataTransfer.mozSetDataAt("text/unicode", emails.notEmptyResults.join(" , "), myCount);
 					aEvent.dataTransfer.mozSetDataAt("text/x-moz-address", emails.notEmptyResults.join(" , "), myCount);
 					aEvent.dataTransfer.mozSetDataAt("text/x-moz-cardbook-id", myId, myCount);
 					aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-dest-filename", card.fn + ".vcf", myCount);
-					aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise-url","data:text/vcard," + vCard, myCount);
 					aEvent.dataTransfer.mozSetDataAt("application/x-moz-file-promise", new CardBookDataProvider(), myCount);
 					myCount++;
 				}

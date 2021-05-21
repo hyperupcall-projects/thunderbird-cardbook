@@ -156,7 +156,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			aTextbox.setAttribute('rows', aLength);
 		},
 
-		createImageBox: function (aRow, aName, aValue, aSelected) {
+		createImageBox: function (aRow, aName, aValue, aExtension, aSelected) {
 			var aVbox = wdw_mergeCards.createVbox(aRow);
 			aVbox.setAttribute("width", "170px");
 			var aHbox = wdw_mergeCards.createHbox(aVbox);
@@ -168,7 +168,9 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 			var aImage = document.createXULElement('image');
 			aHbox.appendChild(aImage);
 			aImage.setAttribute('id', aName + "Displayed");
-			wdw_mergeCards.arrayField[aName] = aValue;
+			wdw_mergeCards.arrayField[aName] = {};
+			wdw_mergeCards.arrayField[aName].value = aValue;
+			wdw_mergeCards.arrayField[aName].extension = aExtension;
 
 			aImage.src = "";
 			aImageForSizing.src = "";
@@ -188,7 +190,7 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 				myImage.setAttribute("height", heightFound);
 				myImage.setAttribute("src", this.src);
 			}, false);
-			aImageForSizing.src = aValue;
+			aImageForSizing.src = 'data:image/' + aExtension + ';base64,' + aValue;
 		},
 
 		createLabel: function (aRow, aName, aValue) {
@@ -320,12 +322,16 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 		addRowFromPhoto: async function (aListOfCards, aField) {
 			let result = false;
 			for (let card of aListOfCards) {
-				let dirname = cardbookRepository.cardbookPreferences.getName(card.dirPrefId);
-				await cardbookIDBImage.getImage(aField, dirname, card.cbid, card.fn)
-					.then( image => {
-						result = true;
-					})
-					.catch( () => { } );
+				if (card[aField].value != "") {
+					return true;
+				} else {
+					let dirname = cardbookRepository.cardbookPreferences.getName(card.dirPrefId);
+					await cardbookIDBImage.getImage(aField, dirname, card.cbid, card.fn)
+						.then( image => {
+							result = true;
+						})
+						.catch( () => { } );
+				}
 				if (result) {
 					break;
 				}
@@ -348,16 +354,21 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					var selected = true;
 					for (let j = 0; j < listOfCards.length; j++) {
 						let dirname = cardbookRepository.cardbookPreferences.getName(listOfCards[j].dirPrefId);
-						await cardbookIDBImage.getImage(i, dirname, listOfCards[j].cbid, listOfCards[j].fn)
+						if (listOfCards[j][i].value != "") {
+							wdw_mergeCards.createCheckBox1(aRow, i + 'Checkbox' + j, selected);
+							wdw_mergeCards.createImageBox(aRow, i + 'Textbox' + j, listOfCards[j][i].value, listOfCards[j][i].extension, selected, false);
+							selected = false;
+						} else {
+							await cardbookIDBImage.getImage(i, dirname, listOfCards[j].cbid, listOfCards[j].fn)
 							.then( image => {
-								let content = 'data:image/' + image.extension + ';base64,' + image.content;
 								wdw_mergeCards.createCheckBox1(aRow, i + 'Checkbox' + j, selected);
-								wdw_mergeCards.createImageBox(aRow, i + 'Textbox' + j, content, selected, false);
+								wdw_mergeCards.createImageBox(aRow, i + 'Textbox' + j, image.content, image.extension, selected, false);
 								selected = false;
 							}).catch( () => {
 								wdw_mergeCards.createHbox(aRow);
 								wdw_mergeCards.createHbox(aRow);
 							});
+						}
 					}
 				}
 			}
@@ -831,8 +842,8 @@ if ("undefined" == typeof(wdw_mergeCards)) {
 					if (document.getElementById(i + 'Checkbox' + j)) {
 						var myCheckBox = document.getElementById(i + 'Checkbox' + j);
 						if (myCheckBox.checked) {
-							aCard[i].value = wdw_mergeCards.arrayField[i + 'Textbox' + j];
-							aCard[i].extension = cardbookRepository.cardbookUtils.getExtensionFromValue(aCard[i].value, aCard[i].version);
+							aCard[i].value = wdw_mergeCards.arrayField[i + 'Textbox' + j].value;
+							aCard[i].extension = wdw_mergeCards.arrayField[i + 'Textbox' + j].extension;
 						}
 					}
 				}
