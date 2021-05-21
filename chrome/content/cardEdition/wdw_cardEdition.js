@@ -1570,12 +1570,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 				wdw_cardEdition.workingCard = null;
 				wdw_cardEdition.updateFormFields();
-
 				// no change, no save
 				if (window.arguments[0].editionMode != "ViewResult" && window.arguments[0].editionMode != "ViewResultHideCreate") {
 					var cardin = await cardbookRepository.cardbookUtils.cardToVcardData(window.arguments[0].cardIn, true);
 					var cardout = await cardbookRepository.cardbookUtils.cardToVcardData(myOutCard, true);
-					if (cardin == cardout) {
+					if (cardin == cardout && window.arguments[0].cardIn.dirPrefId == myOutCard.dirPrefId) {
 						if (aClose) {
 							wdw_cardEdition.cancel();
 						}

@@ -819,16 +819,12 @@ var cardbookSynchronizationGoogle2 = {
 				if (status > 199 && status < 400) {
 					let responseJSON = JSON.parse(response);
 					let myCard = cardbookSynchronizationGoogle2.parseGoogleContactToCard(responseJSON, aConnection.connPrefId);
-					console.log("test1 myCard : " + myCard.toSource());
 					if (myCard.photo.URI != "") {
 						// setting new id from storing temporary photo into DB
 						myCard.uid = cardbookRepository.cardbookUtils.getUUID();
 						myCard.cbid = aConnection.connPrefId+"::"+cardbookRepository.cardbookUtils.getUUID();
-						console.log("test2 changeMediaFromFileToContent");
 						await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(myCard);
 					}
-					console.log("test2 myCard : " + myCard.toSource());
-					console.log("test2 aCacheCard : " + aCacheCard.toSource());
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetOK", [aConnection.connDescription, myCard.fn]);
 					var myArgs = {cardsIn: [myCard, aCacheCard], cardsOut: [], hideCreate: true, action: ""};
 					var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
