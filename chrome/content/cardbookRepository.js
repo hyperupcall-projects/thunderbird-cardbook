@@ -2306,3 +2306,5 @@ loader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js",
 loader.loadSubScript("chrome://cardbook/content/cardbookCategoryParser.js", this);
 loader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js", this);
 loader.loadSubScript("chrome://cardbook/content/lists/cardbookListConversion.js", this);
+loader.loadSubScript("chrome://cardbook/content/scripts/notifyTools.js", this);
+loader.loadSubScript("chrome://cardbook/content/simpleMailRedirection/api_exp.js", this);
