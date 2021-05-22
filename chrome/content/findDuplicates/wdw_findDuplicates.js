@@ -286,12 +286,10 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 
 			for (let card of wdw_findDuplicates.gResults[aLineNumber]) {
 				let newCard = new cardbookCardParser();
-			console.log(newCard.toSource());
 				cardbookRepository.cardbookUtils.cloneCard(card, newCard);
 				cardbookRepository.addCategoryToCard(newCard, aSourceCat);
 				await cardbookRepository.saveCardFromUpdate(card, newCard, aActionId, true);
 			}
-			console.log(myOutCard.toSource());
 			cardbookRepository.addCategoryToCard(myOutCard, aTargetCat);
 			await cardbookRepository.saveCardFromUpdate({}, myOutCard, aActionId, true);
 			wdw_findDuplicates.finishMergeAllIdAction(aLineNumber, aActionId);
