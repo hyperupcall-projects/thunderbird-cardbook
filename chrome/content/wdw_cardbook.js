@@ -2366,6 +2366,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							cardbookRepository.cardbookNodeColors[myArgs.type] = myArgs.color;
 							cardbookRepository.saveNodeColors();
 						}
+						let value = parseInt(myArgs.mailpop) || 0;
+						cardbookIDBMailPop.updateMailPop(myArgs.type, value);
 						wdw_cardbook.addCategoryToSelectedCards(myArgs.type, true);
 					}
 				};
@@ -2508,11 +2510,16 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						cardbookRepository.saveNodeColors();
 						wdw_cardbook.loadCssRules();
 					}
+					if (nameChanged) {
+						cardbookIDBMailPop.updateMailPop(aNodeName, 0);
+					}
+					let value = parseInt(myArgs.mailpop) || 0;
+					cardbookIDBMailPop.updateMailPop(myArgs.type, value);
 					if (nameChanged && !uncategorized) {
 						cardbookActions.endAction(myActionId, true);
 					}
 				};
-				var myArgs = {type: aNodeName, id: aNodeId, context: myContext, typeAction: "", validationList: myValidationList, 
+				var myArgs = {type: aNodeName, id: aNodeId, context: myContext, typeAction: "", validationList: myValidationList, mailpop: "",
 								color: cardbookRepository.cardbookNodeColors[aNodeName], oldColor: cardbookRepository.cardbookNodeColors[aNodeName],
 								onSaved};
 				var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xhtml", "", cardbookRepository.colorPickableModalDialogParams, myArgs);
@@ -2609,9 +2616,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						cardbookRepository.saveNodeColors();
 						wdw_cardbook.loadCssRules();
 					}
+					let value = parseInt(myArgs.mailpop) || 0;
+					cardbookIDBMailPop.updateMailPop(myArgs.type, value);
 					cardbookActions.endAction(myActionId, true);
 				};
-				var myArgs = {type: "", id: "", context: myContext, typeAction: "", validationList: myValidationList, color: "", oldColor: "", onSaved};
+				var myArgs = {type: "", id: "", context: myContext, typeAction: "", validationList: myValidationList, color: "", oldColor: "", mailpop: "", onSaved};
 				var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xhtml", "", cardbookRepository.colorPickableModalDialogParams, myArgs);
 			}
 			catch (e) {

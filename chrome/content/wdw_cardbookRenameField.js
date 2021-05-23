@@ -55,8 +55,13 @@ function onLoadDialog () {
 	} else {
 		document.getElementById('colorRow').hidden = true;
 	}
-	if ('mailpop' in window.arguments[0]) {
-		document.getElementById('mailPopTextBox').value = window.arguments[0].mailpop;
+	if (window.arguments[0].context == "CreateCat" || window.arguments[0].context == "EditCat") {
+		let lowerCat = window.arguments[0].type.toLowerCase();
+		if (cardbookRepository.cardbookMailPopularityIndex[lowerCat] && cardbookRepository.cardbookMailPopularityIndex[lowerCat].count) {
+			document.getElementById('mailPopTextBox').value = cardbookRepository.cardbookMailPopularityIndex[lowerCat].count;
+		} else {
+			document.getElementById('mailPopTextBox').value = 0;
+		}
 	} else {
 		document.getElementById('mailPopRow').hidden = true;
 	}
@@ -69,6 +74,9 @@ function onAcceptDialog () {
 		window.arguments[0].type = document.getElementById('typeTextBox').value.trim();
 		if (document.getElementById('colorRow').getAttribute("hidden") != "true") {
 			window.arguments[0].color = document.getElementById('useColorCheck').checked ? document.getElementById('colorInput').value : '';
+		}
+		if (document.getElementById('mailPopRow').getAttribute("hidden") != "true") {
+			window.arguments[0].mailpop = document.getElementById('mailPopTextBox').value;
 		}
 		window.arguments[0].typeAction="SAVE";
 		if (typeof window.arguments[0].onSaved == "function") {

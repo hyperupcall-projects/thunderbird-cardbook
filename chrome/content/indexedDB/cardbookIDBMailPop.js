@@ -99,14 +99,14 @@ var cardbookIDBMailPop = {
 			return;
 		}
 		let mailPop;
-		if (aCount && aCount != 0) {
+		if (aCount != 0) {
 			if (cardbookRepository.cardbookMailPopularityIndex[aEmail]) {
 				mailPop = {email: aEmail, count: aCount, mailPopId: cardbookRepository.cardbookMailPopularityIndex[aEmail].mailPopId};
 			} else {
 				mailPop = {email: aEmail, count: aCount};
 			}
 			cardbookIDBMailPop.addMailPop(mailPop);
-		} else if (aCount && aCount == 0) {
+		} else if (aCount == 0) {
 			cardbookIDBMailPop.removeMailPop(aEmail);
 		} else {
 			if (cardbookRepository.cardbookMailPopularityIndex[aEmail]) {
