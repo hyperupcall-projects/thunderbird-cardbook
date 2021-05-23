@@ -3130,13 +3130,10 @@
 		"message": "Редактор організації"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Додати нову категорію"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Редактор категорій"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Додати нову категорію"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "??Edit Node??"
@@ -3154,9 +3151,6 @@
 		"message": "Категорія:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Категорія:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Категорія:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {

@@ -3130,13 +3130,10 @@
 		"message": "Chỉnh sửa Tổ chức"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Thêm danh mục mới"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Chỉnh sửa Danh mục"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Thêm danh mục mới"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "??Edit Node??"
@@ -3154,9 +3151,6 @@
 		"message": "Danh mục:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Danh mục:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Danh mục:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {

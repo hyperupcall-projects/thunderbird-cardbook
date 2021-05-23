@@ -3130,13 +3130,10 @@
 		"message": "Organisationsredaktör"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Lägg till en ny kategori"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Kategorier redaktör"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Lägg till en ny kategori"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "??Edit Node??"
@@ -3154,9 +3151,6 @@
 		"message": "Kategori:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategori:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategori:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {

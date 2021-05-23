@@ -2369,7 +2369,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						wdw_cardbook.addCategoryToSelectedCards(myArgs.type, true);
 					}
 				};
-				var myArgs = {type: "", context: "AddCat", typeAction: "", validationList: myValidationList, color: "", onSaved};
+				var myArgs = {type: "", context: "CreateCat", typeAction: "", validationList: myValidationList, color: "",  mailpop: "", onSaved};
 				var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xhtml", "", cardbookRepository.colorPickableModalDialogParams, myArgs);
 			}
 		},

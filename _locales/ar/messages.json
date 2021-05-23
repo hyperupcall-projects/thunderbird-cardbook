@@ -3130,13 +3130,10 @@
 		"message": "محرِّر المنظّمة"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "تصنيف جديد"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "عدل التصنيف"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "تصنيف جديد"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "عدل العقدة"
@@ -3154,9 +3151,6 @@
 		"message": "تصنيف:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "تصنيف:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "تصنيف:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {

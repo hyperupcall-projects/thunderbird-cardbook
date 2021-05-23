@@ -3135,9 +3135,6 @@
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Rediger kategori"
 	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Tilføj en ny kategori"
-	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "Rediger knude"
 	},
@@ -3154,9 +3151,6 @@
 		"message": "Kategori:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategori:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategori:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {

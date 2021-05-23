@@ -3130,13 +3130,10 @@
 		"message": "Urejevalnik organizacij"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Dodaj novo kategorijo"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Urejevalnik kategorij"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Dodaj novo kategorijo"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "Uredi vozlišče"
@@ -3154,9 +3151,6 @@
 		"message": "Kategorija:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategorija:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategorija:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {

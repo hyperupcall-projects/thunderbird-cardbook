@@ -2217,7 +2217,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					cardbookElementTools.addLabel(aRow, 'popularity_' + i + '_Textbox', mailPopularityValue, null, {readonly: 'true'});
 				} else {
 					cardbookElementTools.addLabel(aRow, 'pop_' + i + '_Textbox', popLabel, null, {});
-					cardbookElementTools.addTextbox(aRow, 'popularity_' + i + '_Textbox', mailPopularityValue, {});
+					cardbookElementTools.addTextbox(aRow, 'popularity_' + i + '_Textbox', mailPopularityValue, {type:"number", min:"0", max:"100000", class:"size5"});
 				}
 				cardbookElementTools.addLabel(aRow, 'email_' + i + '_Textbox', email, null, {hidden: 'true'});
 				cardbookWindowUtils.addMemberOf(aCard.dirPrefId, email, aOrigBox, i, aCard.isAList);

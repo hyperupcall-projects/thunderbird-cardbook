@@ -3130,13 +3130,10 @@
 		"message": "Συντάκτης οργανισμός"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Προσθέστε μια νέα κατηγορία"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Επεξεργασία κατηγορίας"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Προσθέστε μια νέα κατηγορία"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "Επεξεργασία κόμβου"
@@ -3154,9 +3151,6 @@
 		"message": "Κατηγορία:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Κατηγορία:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Κατηγορία:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {

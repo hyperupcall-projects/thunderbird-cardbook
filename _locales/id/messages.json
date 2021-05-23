@@ -3130,13 +3130,10 @@
 		"message": "Editor Organisasi"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Tambahkan kategori baru"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Editor kategori"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Tambahkan kategori baru"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "??Edit Node??"
@@ -3154,9 +3151,6 @@
 		"message": "Kategori:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategori:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategori:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {

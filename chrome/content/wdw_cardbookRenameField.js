@@ -42,20 +42,23 @@ function onLoadDialog () {
 			var tmpArray = cardbookRepository.cardbookUtils.unescapeArray(cardbookRepository.cardbookUtils.escapeString(orgStructure).split(";"));
 			var idArray = window.arguments[0].id.split("::");
 			document.getElementById('typeLabel').value = cardbookRepository.extension.localeData.localizeMessage("wdw_cardbookRenameField" + window.arguments[0].context + "Label", [tmpArray[idArray.length - 2]]);
+		} else {
+			document.getElementById('typeLabel').value = cardbookRepository.extension.localeData.localizeMessage("orgNodeLabel");
 		}
 	} else {
 		document.getElementById('typeLabel').value = cardbookRepository.extension.localeData.localizeMessage("wdw_cardbookRenameField" + window.arguments[0].context + "Label");
 	}
 
-	if (window.arguments[0].context == "EditNode") {
-		document.getElementById('colorRow').hidden = true;
-	} else if ('color' in window.arguments[0]) {
-		if (window.arguments[0].color) {
-			document.getElementById('useColorCheck').checked = window.arguments[0].color;
-			document.getElementById('colorInput').value = window.arguments[0].color;
-		}
+	if ('color' in window.arguments[0]) {
+		document.getElementById('useColorCheck').checked = window.arguments[0].color;
+		document.getElementById('colorInput').value = window.arguments[0].color;
 	} else {
 		document.getElementById('colorRow').hidden = true;
+	}
+	if ('mailpop' in window.arguments[0]) {
+		document.getElementById('mailPopTextBox').value = window.arguments[0].mailpop;
+	} else {
+		document.getElementById('mailPopRow').hidden = true;
 	}
 	document.getElementById('typeTextBox').value = window.arguments[0].type;
 	document.getElementById('typeTextBox').focus();

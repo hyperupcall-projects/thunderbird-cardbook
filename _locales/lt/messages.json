@@ -3130,13 +3130,10 @@
 		"message": "Organizacijos redaktorius"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Pridėti naują kategoriją"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Kategorijų redaktorius"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Pridėti naują kategoriją"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "??Edit Node??"
@@ -3154,9 +3151,6 @@
 		"message": "Kategorija:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategorija:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategorija:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {
