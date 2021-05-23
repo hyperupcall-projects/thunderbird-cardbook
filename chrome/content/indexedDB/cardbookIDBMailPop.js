@@ -99,7 +99,7 @@ var cardbookIDBMailPop = {
 			return;
 		}
 		let mailPop;
-		if (aCount) {
+		if (aCount != 0) {
 			if (cardbookRepository.cardbookMailPopularityIndex[aEmail]) {
 				mailPop = {email: aEmail, count: aCount, mailPopId: cardbookRepository.cardbookMailPopularityIndex[aEmail].mailPopId};
 			} else {

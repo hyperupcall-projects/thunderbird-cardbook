@@ -329,7 +329,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				} else {
 					let type = document.getElementById('remotePageType').value;
 					let username = document.getElementById('remotePageUsername').value;
-					let validateEmailButton = document.getElementById('validateEmailButton').value;
 					canValidate = wdw_addressbooksAdd.validateEmail();
 					let eList = curPage.getElementsByAttribute('required', 'true');
 					for (let i = 0; i < eList.length && canValidate; ++i) {
@@ -348,32 +347,26 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			let canValidate = true;
 			let type = document.getElementById('remotePageType').value;
 			let username = document.getElementById('remotePageUsername').value;
-			let validateEmailButton = document.getElementById('validateEmailButton');
+			let myRemotePageUsernameInfo = document.getElementById("remotePageUsernameInfo");
 			if (type == 'GOOGLE2' || type == 'YAHOO') {
 				canValidate = wdw_addressbooksAdd.isValidAddress(username);
 				if (canValidate) {
-					validateEmailButton.setAttribute('label', '✔');
+					myRemotePageUsernameInfo.classList.remove("icon-warning");
+					myRemotePageUsernameInfo.removeAttribute('tooltiptext');
 				} else {
-					validateEmailButton.setAttribute('label', '!');
+					myRemotePageUsernameInfo.classList.add("icon-warning");
+					myRemotePageUsernameInfo.setAttribute('tooltiptext', cardbookRepository.extension.localeData.localizeMessage("ValidatingEmailFailedLabel"));
 				}
 			}
 			return canValidate;
-		},
-
-		changeEmail: function () {
-			let type = document.getElementById('remotePageType').value;
-			let username = document.getElementById('remotePageUsername').value;
-			if (type == 'GOOGLE2' || type == 'YAHOO') {
-				if (!wdw_addressbooksAdd.isValidAddress(username)) {
-					cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "ValidatingEmailFailedLabel");
-				}
-			}
 		},
 
 		remotePageSelect: function () {
 			wdw_addressbooksAdd.gValidateURL = false;
 			document.getElementById('remotePageURI').value = "";
 			document.getElementById('remotePageUsername').value = "";
+			document.getElementById("remotePageUsernameInfo").classList.remove("icon-warning");
+			document.getElementById("remotePageUsernameInfo").removeAttribute('tooltiptext');
 			document.getElementById('remotePagePassword').value = "";
 			
 			var type = document.getElementById('remotePageType').value;
@@ -384,9 +377,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('remotePagePasswordLabel').disabled=true;
 				document.getElementById('remotePagePassword').disabled=true;
 				document.getElementById('remotePagePassword').setAttribute('required', 'false');
-				document.getElementById('remotePagePasswordCheckbox').disabled=true;
 				document.getElementById('rememberPasswordCheckbox').disabled=true;
-				document.getElementById('validateEmailButton').setAttribute('hidden', 'false');
 			} else if (type == 'YAHOO') {
 				document.getElementById('remotePageUriLabel').disabled=true;
 				document.getElementById('remotePageURI').disabled=true;
@@ -394,9 +385,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('remotePagePasswordLabel').disabled=true;
 				document.getElementById('remotePagePassword').disabled=true;
 				document.getElementById('remotePagePassword').setAttribute('required', 'false');
-				document.getElementById('remotePagePasswordCheckbox').disabled=true;
 				document.getElementById('rememberPasswordCheckbox').disabled=true;
-				document.getElementById('validateEmailButton').setAttribute('hidden', 'true');
 			} else if (type == 'APPLE') {
 				document.getElementById('remotePageUriLabel').disabled=true;
 				document.getElementById('remotePageURI').disabled=true;
@@ -404,9 +393,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('remotePagePasswordLabel').disabled=false;
 				document.getElementById('remotePagePassword').disabled=false;
 				document.getElementById('remotePagePassword').setAttribute('required', 'true');
-				document.getElementById('remotePagePasswordCheckbox').disabled=false;
 				document.getElementById('rememberPasswordCheckbox').disabled=false;
-				document.getElementById('validateEmailButton').setAttribute('hidden', 'true');
 			} else {
 				document.getElementById('remotePageUriLabel').disabled=false;
 				document.getElementById('remotePageURI').disabled=false;
@@ -414,9 +401,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('remotePagePasswordLabel').disabled=false;
 				document.getElementById('remotePagePassword').disabled=false;
 				document.getElementById('remotePagePassword').setAttribute('required', 'true');
-				document.getElementById('remotePagePasswordCheckbox').disabled=false;
 				document.getElementById('rememberPasswordCheckbox').disabled=false;
-				document.getElementById('validateEmailButton').setAttribute('hidden', 'true');
 			}
 			wdw_addressbooksAdd.checklocationNetwork();
 			cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "OK");
@@ -484,12 +469,19 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			wdw_addressbooksAdd.gSearchDefinition.rules = JSON.parse(JSON.stringify(mySearch.rules));
 		},
 
-		showPassword: function (aCheckBox) {
-			var myPasswordTextbox = document.getElementById(aCheckBox.id.replace(/Checkbox$/, ''));
-			if (myPasswordTextbox.type != "password") {
-				myPasswordTextbox.setAttribute('type', 'password');
+		showPassword: function () {
+			let myPasswordTextbox = document.getElementById("remotePagePassword");
+			if (!myPasswordTextbox.value) {
+				return;
+			}
+
+			let myPasswordTextboxInfo = document.getElementById("remotePagePasswordInfo");
+			if (myPasswordTextbox.type == "password") {
+				myPasswordTextbox.type = "text";
+				myPasswordTextboxInfo.classList.add("icon-visible");
 			} else {
-				myPasswordTextbox.removeAttribute('type');
+				myPasswordTextbox.type = "password";
+				myPasswordTextboxInfo.classList.remove("icon-visible");
 			}
 		},
 

@@ -3130,13 +3130,10 @@
 		"message": "Edytor organizacji"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Dodaj nową kategorię"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Edytor kategorii"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Dodaj nową kategorię"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "Edytuj Węzeł"
@@ -3154,9 +3151,6 @@
 		"message": "Kategoria:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategoria:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategoria:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {
@@ -3677,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Hasło:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Pokaż"
+	"showHidePassword.tooltip": {
+		"message": "Widoczne hasło"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Sprawdź"
@@ -4492,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "H"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Pokaż"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "P"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Uruchom w tle"

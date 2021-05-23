@@ -3135,9 +3135,6 @@
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "카테고리 편집기"
 	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "새 카테고리 추가"
-	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "노드 수정"
 	},
@@ -3154,9 +3151,6 @@
 		"message": "카테고리:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "카테고리:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "카테고리:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {
@@ -3677,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "암호:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "표시"
+	"showHidePassword.tooltip": {
+		"message": "비밀번호 표시/숨기기"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "유효성 검사"
@@ -4492,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "P"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "표시"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "S"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "백그라운드에서 실행"

@@ -985,15 +985,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				if (document.getElementById('mailPopularity_' + i + '_row')) {
 					var field = cardbookRepository.extension.localeData.localizeMessage("popularityLabel");
 					var data = document.getElementById('popularity_' + i + '_Textbox').value.trim() * 1;
-					if (data == "") {
-						i++;
-						continue;
-					} else if (data >=1 && data <= limit) {
-						i++;
-						continue;
+					if (data && (data > limit)) {
+						cardbookNotifications.setNotification(cardEditionNotification.errorNotifications, "validateIntegerMsg", [field, limit, data]);
+						return false;
 					}
-					cardbookNotifications.setNotification(cardEditionNotification.errorNotifications, "validateIntegerMsg", [field, limit, data]);
-					return false;
+					i++;
 				} else {
 					break;
 				}

@@ -1716,11 +1716,18 @@ var wdw_cardbookConfiguration = {
 	},
 
 	showPassword: function () {
-		var passwordType = document.getElementById('URLPhonePasswordTextBox').type;
-		if (passwordType != "password") {
-			document.getElementById('URLPhonePasswordTextBox').type = "password";
+		let myPasswordTextbox = document.getElementById("URLPhonePasswordTextBox");
+		if (!myPasswordTextbox.value) {
+			return;
+		}
+
+		let myPasswordTextboxInfo = document.getElementById("URLPhonePasswordTextBoxInfo");
+		if (myPasswordTextbox.type == "password") {
+			myPasswordTextbox.type = "text";
+			myPasswordTextboxInfo.classList.add("icon-visible");
 		} else {
-			document.getElementById('URLPhonePasswordTextBox').type = "";
+			myPasswordTextbox.type = "password";
+			myPasswordTextboxInfo.classList.remove("icon-visible");
 		}
 	},
 

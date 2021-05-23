@@ -3135,9 +3135,6 @@
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Upraviť kategóriu"
 	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Nová kategória"
-	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "Upraviť uzol"
 	},
@@ -3154,9 +3151,6 @@
 		"message": "Kategória:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategória:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategória:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {
@@ -3677,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Heslo:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Zobraziť"
+	"showHidePassword.tooltip": {
+		"message": "Zobraziť/skryť heslo"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Overiť"
@@ -4492,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "H"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Zobraziť"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "Z"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Spustiť na pozadí"

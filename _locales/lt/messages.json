@@ -3130,13 +3130,10 @@
 		"message": "Organizacijos redaktorius"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Pridėti naują kategoriją"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Kategorijų redaktorius"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Pridėti naują kategoriją"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "??Edit Node??"
@@ -3154,9 +3151,6 @@
 		"message": "Kategorija:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategorija:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategorija:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {
@@ -3677,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Slaptažodis:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Rodyti"
+	"showHidePassword.tooltip": {
+		"message": "Rodyti / slėpti slaptažodį*-9"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Patvirtinti"
@@ -4492,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "S"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Rodyti"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "R"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"

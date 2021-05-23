@@ -9,6 +9,8 @@
 <?xml-stylesheet href="chrome://messenger/content/notification.css" type="text/css"?>
 <!-- for the textbox -->
 <?xml-stylesheet type="text/css" href="chrome://messenger/skin/input-fields.css"?>
+<!-- for the password icon -->
+<?xml-stylesheet href="chrome://messenger/skin/creationDialog.css" type="text/css"?>
 
 <?xml-stylesheet href="chrome://messenger/content/messenger.css"?>
 <?xml-stylesheet href="chrome://messenger/content/preferences/handlers.css"?>
@@ -504,9 +506,14 @@
 												accesskey="__MSG_URLPhonePasswordAccesskey__"
 												control="URLPhonePasswordTextBox"
 												id="URLPhonePasswordLabel"/>
-											<html:input id="URLPhonePasswordTextBox" type="password" onchange="wdw_cardbookConfiguration.preferenceChanged('URLPhonePassword');"/>
-											<checkbox id="passwordCheckBox" label="__MSG_URLPhonePasswordShowLabel__" accesskey="__MSG_URLPhonePasswordShowAccesskey__"
-												oncommand="wdw_cardbookConfiguration.showPassword();"/>
+											<html:input id="URLPhonePasswordTextBox"
+												type="password"
+												class="hub-field"
+												onchange="wdw_cardbookConfiguration.preferenceChanged('URLPhonePassword');"/>
+											<image id="URLPhonePasswordTextBoxInfo"
+												class="form-icon icon-hidden"
+												tooltiptext="__MSG_showHidePassword.tooltip__"
+												onclick="wdw_cardbookConfiguration.showPassword();"/>
 										</row>
 										<row align="center">
 											<checkbox id="URLPhoneBackgroundCheckBox" label="__MSG_URLPhoneBackgroundLabel__"

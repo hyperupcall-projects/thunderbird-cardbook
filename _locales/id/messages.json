@@ -3130,13 +3130,10 @@
 		"message": "Editor Organisasi"
 	},
 	"wdw_cardbookRenameFieldCreateCatTitle": {
-		"message": "??Create Category??"
+		"message": "Tambahkan kategori baru"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
 		"message": "Editor kategori"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
-		"message": "Tambahkan kategori baru"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
 		"message": "??Edit Node??"
@@ -3154,9 +3151,6 @@
 		"message": "Kategori:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategori:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategori:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {
@@ -3677,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Sandi:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Menunjukkan"
+	"showHidePassword.tooltip": {
+		"message": "Tampilkan/Sembunyikan sandi"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Mengesahkan"
@@ -4492,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "S"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Menunjukkan"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "M"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"

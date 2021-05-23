@@ -3133,9 +3133,6 @@
 		"message": "??Create Category??"
 	},
 	"wdw_cardbookRenameFieldEditCatTitle": {
-		"message": "Uredi kategoriju"
-	},
-	"wdw_cardbookRenameFieldAddCatTitle": {
 		"message": "Dodajte novu kategoriju"
 	},
 	"wdw_cardbookRenameFieldEditNodeTitle": {
@@ -3154,9 +3151,6 @@
 		"message": "Kategorija:"
 	},
 	"wdw_cardbookRenameFieldEditCatLabel": {
-		"message": "Kategorija:"
-	},
-	"wdw_cardbookRenameFieldAddCatLabel": {
 		"message": "Kategorija:"
 	},
 	"wdw_cardbookRenameFieldEditNodeLabel": {
@@ -3677,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Lozinka:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Pokaži"
+	"showHidePassword.tooltip": {
+		"message": "Prikaži/sakrij lozinku"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Potvrdi"
@@ -4492,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "L"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Pokaži"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "P"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"
