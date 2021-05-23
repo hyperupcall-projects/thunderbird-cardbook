@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Lösenord:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Visa"
+	"showHidePassword.tooltip": {
+		"message": "Visa/dölj lösenord"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Validera/Testa"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "s"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Visa"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "V"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"

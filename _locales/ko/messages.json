@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "암호:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "표시"
+	"showHidePassword.tooltip": {
+		"message": "비밀번호 표시/숨기기"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "유효성 검사"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "P"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "표시"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "S"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "백그라운드에서 실행"

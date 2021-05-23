@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Şifre:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Göster"
+	"showHidePassword.tooltip": {
+		"message": "Parolayı göster/gizle"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Doğrula"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "P"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Göster"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "w"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Arka planda çalıştır"

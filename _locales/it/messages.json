@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Password:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Mostra"
+	"showHidePassword.tooltip": {
+		"message": "Mostra/Nascondi password"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Conferma"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "P"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Mostra"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "M"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Esegui in background"

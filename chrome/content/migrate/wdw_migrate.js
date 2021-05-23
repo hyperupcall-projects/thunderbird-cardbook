@@ -270,7 +270,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 						if (!myABCard.isMailList) {
 							cardbookRepository.cardbookServerCardSyncTotal[aDirPrefIdTarget]++;
 							let myDateFormat = cardbookRepository.getDateFormat(aDirPrefIdTarget, aVersion);
-							Services.tm.currentThread.dispatch({ run: function() {
+							Services.tm.currentThread.dispatch({ run: async function() {
 								await wdw_migrate.translateStandardCards(aDirPrefIdTarget, aDirPrefIdTargetName, myABCard, aVersion, myDateFormat);
 							}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 						}

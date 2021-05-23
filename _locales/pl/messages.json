@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Hasło:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Pokaż"
+	"showHidePassword.tooltip": {
+		"message": "Widoczne hasło"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Sprawdź"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "H"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Pokaż"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "P"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Uruchom w tle"

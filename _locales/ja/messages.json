@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "パスワード："
 	},
-	"remotePage.passwordShow.label": {
-		"message": "表示"
+	"showHidePassword.tooltip": {
+		"message": "パスワードを表示または隠す"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "検証"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "P"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "表示"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "S"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "バックグラウンドで実行"

@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Lozinka:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Pokaži"
+	"showHidePassword.tooltip": {
+		"message": "Prikaži/sakrij lozinku"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Potvrdi"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "L"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Pokaži"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "P"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"

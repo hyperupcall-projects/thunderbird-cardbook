@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Sandi:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Menunjukkan"
+	"showHidePassword.tooltip": {
+		"message": "Tampilkan/Sembunyikan sandi"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Mengesahkan"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "S"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Menunjukkan"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "M"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"

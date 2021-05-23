@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Jelszó:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Jelszó megjelenítése"
+	"showHidePassword.tooltip": {
+		"message": "Jelszó megjelenítése/elrejtése"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Érvényesít"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "e"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Jelszó megjelenítése"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "m"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Fut a háttérben"

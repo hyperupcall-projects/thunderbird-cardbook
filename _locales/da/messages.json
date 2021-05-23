@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Adgangskode:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Vis"
+	"showHidePassword.tooltip": {
+		"message": "Vis/skjul adgangskode"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Valider"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "A"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Vis"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "V"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Kør i baggrunden"

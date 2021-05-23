@@ -25,11 +25,20 @@ function validate () {
 			cardbookNotifications.setNotification(renameFieldNotification.errorNotifications, "valueAlreadyExists", [myValue]);
 			document.querySelector("dialog").getButton("accept").disabled = true;
 			return false;
-		} else {
-			cardbookNotifications.setNotification(renameFieldNotification.errorNotifications, "OK");
-			document.querySelector("dialog").getButton("accept").disabled = false;
-			return true;
 		}
+		if (window.arguments[0].context == "CreateCat" || window.arguments[0].context == "EditCat") {
+			var limit = 100000;
+			var field = cardbookRepository.extension.localeData.localizeMessage("popularityLabel");
+			var data = document.getElementById("mailPopTextBox").value.trim() * 1;
+			if (data && (data > limit)) {
+				cardbookNotifications.setNotification(renameFieldNotification.errorNotifications, "validateIntegerMsg", [field, limit, data]);
+				document.querySelector("dialog").getButton("accept").disabled = true;
+				return false;
+			}
+		}
+		cardbookNotifications.setNotification(renameFieldNotification.errorNotifications, "OK");
+		document.querySelector("dialog").getButton("accept").disabled = false;
+		return true;
 	}
 };
 
@@ -69,14 +78,14 @@ function onLoadDialog () {
 	document.getElementById('typeTextBox').focus();
 };
 
-function onAcceptDialog () {
+function onAcceptDialog (aEvent) {
 	if (validate()) {
 		window.arguments[0].type = document.getElementById('typeTextBox').value.trim();
 		if (document.getElementById('colorRow').getAttribute("hidden") != "true") {
 			window.arguments[0].color = document.getElementById('useColorCheck').checked ? document.getElementById('colorInput').value : '';
 		}
 		if (document.getElementById('mailPopRow').getAttribute("hidden") != "true") {
-			window.arguments[0].mailpop = document.getElementById('mailPopTextBox').value;
+			window.arguments[0].mailpop = document.getElementById('mailPopTextBox').value.trim() || 0;
 		}
 		window.arguments[0].typeAction="SAVE";
 		if (typeof window.arguments[0].onSaved == "function") {
@@ -84,6 +93,8 @@ function onAcceptDialog () {
 		}
 		close();
 	}
+	aEvent.preventDefault();
+	document.querySelector("dialog").getButton("accept").disabled = false;
 };
 
 function onCancelDialog () {

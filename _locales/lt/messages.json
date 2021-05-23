@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Slaptažodis:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Rodyti"
+	"showHidePassword.tooltip": {
+		"message": "Rodyti / slėpti slaptažodį*-9"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Patvirtinti"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "S"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Rodyti"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "R"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"

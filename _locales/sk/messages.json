@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Heslo:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Zobraziť"
+	"showHidePassword.tooltip": {
+		"message": "Zobraziť/skryť heslo"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Overiť"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "H"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Zobraziť"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "Z"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Spustiť na pozadí"

@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Wachtwoord:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Toon"
+	"showHidePassword.tooltip": {
+		"message": "Wachtwoord tonen/verbergen"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Controleren"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "W"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Toon"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "o"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Uitvoeren op de achtergrond"

@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Пароль:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Показати"
+	"showHidePassword.tooltip": {
+		"message": "Показати/Приховати пароль"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Підтвердження"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "П"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Показати"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "о"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"

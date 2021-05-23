@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "كلمه المرور:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "عرض"
+	"showHidePassword.tooltip": {
+		"message": "اعرض/أخفِ كلمة السر"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "تحقق"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "P"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "إظهار"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "w"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "تشغيل في الخلفية"

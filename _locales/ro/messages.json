@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Parolă:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Arată"
+	"showHidePassword.tooltip": {
+		"message": "Afișează/Ascunde parola"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Validează"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "P"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Arată"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "r"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "Rulează în background"

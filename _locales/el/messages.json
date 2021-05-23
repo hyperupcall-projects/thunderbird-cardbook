@@ -3671,8 +3671,8 @@
 	"remotePage.password.label": {
 		"message": "Κωδικός πρόσβασης:"
 	},
-	"remotePage.passwordShow.label": {
-		"message": "Προβολή"
+	"showHidePassword.tooltip": {
+		"message": "Εμφάνιση/Απόκρυψη κωδικού πρόσβασης"
 	},
 	"remotePage.validatebutton.label": {
 		"message": "Επικυρώνω"
@@ -4486,12 +4486,6 @@
 	},
 	"URLPhonePasswordAccesskey": {
 		"message": "Κ"
-	},
-	"URLPhonePasswordShowLabel": {
-		"message": "Προβολή"
-	},
-	"URLPhonePasswordShowAccesskey": {
-		"message": "ο"
 	},
 	"URLPhoneBackgroundLabel": {
 		"message": "??Run in background??"
