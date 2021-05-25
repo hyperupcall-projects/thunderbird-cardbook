@@ -2511,9 +2511,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						wdw_cardbook.loadCssRules();
 					}
 					if (nameChanged) {
-						cardbookIDBMailPop.updateMailPop(aNodeName, 0);
+						cardbookIDBMailPop.updateMailPop(aNodeName, "0");
 					}
-					let value = parseInt(myArgs.mailpop) || 0;
+					let value = parseInt(myArgs.mailpop) || "0";
 					cardbookIDBMailPop.updateMailPop(myArgs.type, value);
 					if (nameChanged && !uncategorized) {
 						cardbookActions.endAction(myActionId, true);
