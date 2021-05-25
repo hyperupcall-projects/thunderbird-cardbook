@@ -149,7 +149,7 @@ cardbookAutocompleteSearch.prototype = {
 					myComment += " [" + aType + ":" + aPopularity + "]";
 				}
 			}
-
+console.log("test aEmailValue : " + aEmailValue.toSource() + " : aPopularity : " + aPopularity.toSource());
 			this.searchResult._searchResults.push({
 										 value: aEmailValue,
 										 comment: myComment,
@@ -167,7 +167,7 @@ cardbookAutocompleteSearch.prototype = {
 		}
 	},
 
-	sortResult: function addResult() {
+	sortResult: function sortResult() {
 		if (this.sortUsePopularity) {
 			function comparePop(a, b) { if (a.popularity > b.popularity) {return 0} else {return 1}; };
 			this.searchResult._searchResults.sort(comparePop);

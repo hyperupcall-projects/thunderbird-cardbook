@@ -1293,7 +1293,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			while (true) {
 				if (document.getElementById('mailPopularity_' + i + '_row')) {
 					var email = document.getElementById('email_' + i + '_Textbox').value.toLowerCase();
-					var emailValue = parseInt(document.getElementById('popularity_' + i + '_Textbox').value) || 0;
+					var emailValue = parseInt(document.getElementById('popularity_' + i + '_Textbox').value) || "0";
 					cardbookIDBMailPop.updateMailPop(email, emailValue);
 					i++;
 				} else {
