@@ -149,7 +149,6 @@ cardbookAutocompleteSearch.prototype = {
 					myComment += " [" + aType + ":" + aPopularity + "]";
 				}
 			}
-console.log("test aEmailValue : " + aEmailValue.toSource() + " : aPopularity : " + aPopularity.toSource());
 			this.searchResult._searchResults.push({
 										 value: aEmailValue,
 										 comment: myComment,
