@@ -24,6 +24,12 @@ if ("undefined" == typeof(ovl_collected)) {
 			if (!cardbookRepository.isEmailRegistered(aEmail)) {
 				for (var i = 0; i < aEmailsCollections.length; i++) {
 					var dirPrefId = aEmailsCollections[i][2];
+					// check for the address book
+					let account = cardbookRepository.cardbookAccounts.filter(child => dirPrefId == child[4]);
+					if (account.length == 0) {
+						cardbookRepository.cardbookLog.updateStatusProgressInformation("Email collection : wrong dirPrefId : " + dirPrefId, "Error");
+						continue;
+					}
 					if (!cardbookRepository.cardbookPreferences.getReadOnly(dirPrefId)) {
 						if (aEmailsCollections[i][0] == "true") {
 							if ((aIdentity == aEmailsCollections[i][1]) || ("allMailAccounts" == aEmailsCollections[i][1])) {

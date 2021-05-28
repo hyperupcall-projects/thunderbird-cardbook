@@ -2494,7 +2494,7 @@ var cardbookSynchronization = {
 		cardbookSynchronization.getFileDataAsync(aFile.path, cardbookSynchronization.loadFileAsync, params);
 	},
 			
-	loadFileAsync: function (aContent, aParams) {
+	loadFileAsync: async function (aContent, aParams) {
 		try {
 			if (aContent) {
 				var re = /[\n\u0085\u2028\u2029]|\r\n?/;
@@ -2519,28 +2519,28 @@ var cardbookSynchronization = {
 						cardContent = cardContent + "\r\n" + fileContentArray[i];
 						try {
 							var myCard = new cardbookCardParser(cardContent, "", "", aParams.aPrefId);
-							Services.tm.currentThread.dispatch({ run: async function() {
-								if (myCard.version == "") {
-									if (aParams.aImportMode.startsWith("NOIMPORT")) {
-										cardbookRepository.cardbookServerCardSyncError[aParams.aPrefId]++;
-										cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
-									}
-								} else {
-									if (aParams.aImportMode.startsWith("NOIMPORT")) {
-										if (aParams.aPrefIdType === "DIRECTORY") {
-											cardbookRepository.cardbookUtils.setCacheURIFromValue(myCard, aParams.aFile.leafName)
-											await cardbookRepository.addCardToRepository(myCard, false);
-										} else if (aParams.aPrefIdType === "FILE") {
-											myCard.cardurl = "";
-											await cardbookRepository.addCardToRepository(myCard, false);
-										}
-									} else {
-										await cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
-																				aParams.aActionId);
-									}
+							// Services.tm.currentThread.dispatch({ run: async function() {
+							if (myCard.version == "") {
+								if (aParams.aImportMode.startsWith("NOIMPORT")) {
+									cardbookRepository.cardbookServerCardSyncError[aParams.aPrefId]++;
 									cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
 								}
-							}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
+							} else {
+								if (aParams.aImportMode.startsWith("NOIMPORT")) {
+									if (aParams.aPrefIdType === "DIRECTORY") {
+										cardbookRepository.cardbookUtils.setCacheURIFromValue(myCard, aParams.aFile.leafName)
+										await cardbookRepository.addCardToRepository(myCard, false);
+									} else if (aParams.aPrefIdType === "FILE") {
+										myCard.cardurl = "";
+										await cardbookRepository.addCardToRepository(myCard, false);
+									}
+								} else {
+									await cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
+																			aParams.aActionId);
+								}
+								cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
+							}
+							// }}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 						}
 						catch (e) {
 							if (e.message == "") {
@@ -2777,7 +2777,7 @@ var cardbookSynchronization = {
 		try {
 			var myDirectory = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 			// write dir in background
-			Services.tm.currentThread.dispatch({ run: function() {
+			Services.tm.currentThread.dispatch({ run: async function() {
 				for (var i = 0; i < aListofCard.length; i++) {
 					var myCard = aListofCard[i];
 					myDirectory.initWithPath(aDirName);
@@ -2787,10 +2787,10 @@ var cardbookSynchronization = {
 						myFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
 					}
 					// then write the files one by one to avoid freeze
-					Services.tm.currentThread.dispatch({ run: async function() {
-						let content = await cardbookRepository.cardbookUtils.cardToVcardData(myCard, aMediaConversion);
-						cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, content, "UTF8");
-					}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
+					// Services.tm.currentThread.dispatch({ run: async function() {
+					let content = await cardbookRepository.cardbookUtils.cardToVcardData(myCard, aMediaConversion);
+					cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, content, "UTF8");
+					// }}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 				}
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
 		}

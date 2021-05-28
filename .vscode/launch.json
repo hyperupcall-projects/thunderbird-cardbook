@@ -6,12 +6,12 @@
             "type": "firefox",
             "request": "launch",
             "reAttach": true,
-            "firefoxExecutable": "D:/Thunderbird78/thunderbird.exe",
+            "firefoxExecutable": "/usr/bin/thunderbird",
             "reloadOnChange": {
-                "watch": [ "${workspaceFolder}/**/*.xul", "${workspaceFolder}/**/*.js" ],
+                "watch": [ "${workspaceFolder}/**/*.xul", "${workspaceFolder}/**/*.js*" ],
                 "ignore": "**/node_modules/**"
             },
-            "profileDir": "C:/Users/vigneaup/AppData/Roaming/Thunderbird/Profiles/7geeemw9.current",
+            "profileDir": "/home/philou/.thunderbird/q605jelr.current1",
             "keepProfileChanges": false,
             "internalConsoleOptions": "openOnSessionStart",
             "addonPath": "${workspaceFolder}/"

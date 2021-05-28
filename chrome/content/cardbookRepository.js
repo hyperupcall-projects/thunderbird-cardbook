@@ -2046,7 +2046,7 @@ var cardbookRepository = {
 
 	asyncDeleteCards: function (aListOfCards, aActionId) {
 		try {
-			Services.tm.currentThread.dispatch({ run: function() {
+			Services.tm.currentThread.dispatch({ run: async function() {
 				for (let card of aListOfCards) {
 					var myDirPrefId = card.dirPrefId;
 					if (cardbookRepository.cardbookPreferences.getReadOnly(myDirPrefId) || !cardbookRepository.cardbookPreferences.getEnabled(myDirPrefId)) {
@@ -2055,30 +2055,30 @@ var cardbookRepository = {
 						}
 						continue;
 					}
-					Services.tm.currentThread.dispatch({ run: async function() {
-						if (aActionId && cardbookRepository.currentAction[aActionId]) {
-							await cardbookRepository.addCardToAction(aActionId, "oldCards", card);
-						}
-						var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(myDirPrefId);
-						var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
-						if (myDirPrefIdType === "FILE") {
-							await cardbookRepository.removeCardFromRepository(card, false);
-						} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
+					// Services.tm.currentThread.dispatch({ run: async function() {
+					if (aActionId && cardbookRepository.currentAction[aActionId]) {
+						await cardbookRepository.addCardToAction(aActionId, "oldCards", card);
+					}
+					var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(myDirPrefId);
+					var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
+					if (myDirPrefIdType === "FILE") {
+						await cardbookRepository.removeCardFromRepository(card, false);
+					} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
+						await cardbookRepository.removeCardFromRepository(card, true);
+					} else {
+						if (card.created) {
 							await cardbookRepository.removeCardFromRepository(card, true);
 						} else {
-							if (card.created) {
-								await cardbookRepository.removeCardFromRepository(card, true);
-							} else {
-								cardbookRepository.cardbookUtils.addTagDeleted(card);
-								await cardbookRepository.addCardToCache(card, true);
-								await cardbookRepository.removeCardFromRepository(card, false);
-							}
+							cardbookRepository.cardbookUtils.addTagDeleted(card);
+							await cardbookRepository.addCardToCache(card, true);
+							await cardbookRepository.removeCardFromRepository(card, false);
 						}
-						cardbookRepository.cardbookUtils.formatStringForOutput("cardDeleted", [myDirPrefIdName, card.fn]);
-						if (aActionId && cardbookRepository.currentAction[aActionId]) {
-							cardbookRepository.currentAction[aActionId].doneCards++;
-						}
-					}}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
+					}
+					cardbookRepository.cardbookUtils.formatStringForOutput("cardDeleted", [myDirPrefIdName, card.fn]);
+					if (aActionId && cardbookRepository.currentAction[aActionId]) {
+						cardbookRepository.currentAction[aActionId].doneCards++;
+					}
+					// }}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 				}
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
 		}
