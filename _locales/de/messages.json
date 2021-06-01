@@ -4014,13 +4014,13 @@
 		"message": "Z"
 	},
 	"autocompleteShowEmailTypeLabel": {
-		"message": "Email Typ anzeigen"
+		"message": "Zeige den Email Typ"
 	},
 	"autocompleteShowEmailTypeAccesskey": {
 		"message": "E"
 	},
 	"autocompleteShowPopularityLabel": {
-		"message": "Beliebtheit anzeigen"
+		"message": "Zeige die Beliebtheit"
 	},
 	"autocompleteShowPopularityAccesskey": {
 		"message": "B"
