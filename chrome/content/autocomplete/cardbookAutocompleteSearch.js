@@ -393,10 +393,10 @@ cardbookAutocompleteSearch.prototype = {
 
 									this.addPopularityToComment(myComment, myCurrentPopularity);
 									if (this.useOnlyEmail) {
-										this.addResult(card.email[l][0][0], myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
+										this.addResult(card.email[l][0][0], myEmailType+myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
 									} else {
 										var myCurrentEmail = MailServices.headerParser.makeMimeAddress(card.fn, card.email[l][0][0]);
-										this.addResult(myCurrentEmail, myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
+										this.addResult(myCurrentEmail, myEmailType+myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);
 									}
 								}
 								// add Lists
