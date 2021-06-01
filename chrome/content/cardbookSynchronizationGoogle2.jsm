@@ -179,7 +179,6 @@ var cardbookSynchronizationGoogle2 = {
 						let tmpArray = contactGroup.resourceName.split("/");
 						let uid = tmpArray[tmpArray.length - 1];
 						if (contactGroup.groupType == "SYSTEM_CONTACT_GROUP") {
-							console.log("test system contactGroup : " + contactGroup.toSource());
 							cardbookSynchronizationGoogle2.skippedLabels[aConnection.connPrefId].push(uid);
 							continue;
 						}
