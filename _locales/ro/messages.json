@@ -4013,6 +4013,18 @@
 	"autocompleteShowAddressbookAccesskey": {
 		"message": "n"
 	},
+	"autocompleteShowEmailTypeLabel": {
+		"message": "Afișează tipul email-ului"
+	},
+	"autocompleteShowEmailTypeAccesskey": {
+		"message": "e"
+	},
+	"autocompleteShowPopularityLabel": {
+		"message": "Afișează popularitatea"
+	},
+	"autocompleteShowPopularityAccesskey": {
+		"message": "p"
+	},
 	"autocompleteWithColorLabel": {
 		"message": "Utilizează culoarea agendei"
 	},

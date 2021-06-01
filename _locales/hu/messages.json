@@ -4013,6 +4013,18 @@
 	"autocompleteShowAddressbookAccesskey": {
 		"message": "m"
 	},
+	"autocompleteShowEmailTypeLabel": {
+		"message": "??Show email type??"
+	},
+	"autocompleteShowEmailTypeAccesskey": {
+		"message": "e"
+	},
+	"autocompleteShowPopularityLabel": {
+		"message": "??Show popularity??"
+	},
+	"autocompleteShowPopularityAccesskey": {
+		"message": "y"
+	},
 	"autocompleteWithColorLabel": {
 		"message": "Használja a névjegytár színét"
 	},

@@ -4013,6 +4013,18 @@
 	"autocompleteShowAddressbookAccesskey": {
 		"message": "Z"
 	},
+	"autocompleteShowEmailTypeLabel": {
+		"message": "Zobrazit druh e-mailu"
+	},
+	"autocompleteShowEmailTypeAccesskey": {
+		"message": "e"
+	},
+	"autocompleteShowPopularityLabel": {
+		"message": "Zobrazit oblíbenost"
+	},
+	"autocompleteShowPopularityAccesskey": {
+		"message": "o"
+	},
 	"autocompleteWithColorLabel": {
 		"message": "Použít barvu adresáře"
 	},

@@ -4013,6 +4013,18 @@
 	"autocompleteShowAddressbookAccesskey": {
 		"message": "S"
 	},
+	"autocompleteShowEmailTypeLabel": {
+		"message": "??Show email type??"
+	},
+	"autocompleteShowEmailTypeAccesskey": {
+		"message": "e"
+	},
+	"autocompleteShowPopularityLabel": {
+		"message": "??Show popularity??"
+	},
+	"autocompleteShowPopularityAccesskey": {
+		"message": "y"
+	},
 	"autocompleteWithColorLabel": {
 		"message": "استخدم لون دفتر العناوين"
 	},

@@ -4011,7 +4011,19 @@
 		"message": "Voir le nom du carnet d'adresses"
 	},
 	"autocompleteShowAddressbookAccesskey": {
-		"message": "V"
+		"message": "n"
+	},
+	"autocompleteShowEmailTypeLabel": {
+		"message": "Voir le type d'email"
+	},
+	"autocompleteShowEmailTypeAccesskey": {
+		"message": "t"
+	},
+	"autocompleteShowPopularityLabel": {
+		"message": "Voir la popularité"
+	},
+	"autocompleteShowPopularityAccesskey": {
+		"message": "p"
 	},
 	"autocompleteWithColorLabel": {
 		"message": "Utiliser la couleur du carnet d'adresses"

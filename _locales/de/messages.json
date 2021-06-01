@@ -4013,6 +4013,18 @@
 	"autocompleteShowAddressbookAccesskey": {
 		"message": "Z"
 	},
+	"autocompleteShowEmailTypeLabel": {
+		"message": "Email Typ anzeigen"
+	},
+	"autocompleteShowEmailTypeAccesskey": {
+		"message": "E"
+	},
+	"autocompleteShowPopularityLabel": {
+		"message": "Beliebtheit anzeigen"
+	},
+	"autocompleteShowPopularityAccesskey": {
+		"message": "B"
+	},
 	"autocompleteWithColorLabel": {
 		"message": "Benutze die Farbe des Adressbuchs"
 	},

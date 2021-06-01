@@ -110,17 +110,19 @@ if ("undefined" == typeof(wdw_imageEdition)) {
 
 		pasteImageCard: function () {
 			try {
-				var myType = "IMAGES";
+				let myType = "IMAGES";
 				if (cardbookClipboard.clipboardCanPaste(myType)) {
-					var data = cardbookClipboard.clipboardGetData(myType);
+					let data = cardbookClipboard.clipboardGetData(myType);
 					if (data.flavor.startsWith("image/")) {
-						var myExtension = data.flavor == "image/png" ? "png" : (data.flavor == "image/gif" ? "gif" : "jpg");
-						wdw_imageEdition.resizeImageCard({extension: myExtension, content: data.data}, true);
+						let extension = data.flavor == "image/png" ? "png" : (data.flavor == "image/gif" ? "gif" : "jpg");
+						let binaryImage = NetUtil.readInputStreamToString(data.data, data.data.available());
+						let image = btoa(binaryImage);
+						wdw_imageEdition.resizeImageCard({extension: extension, content: image}, true);
 					} else if (data.flavor == "application/x-moz-file") {
-						var myFile = data.data.QueryInterface(Components.interfaces.nsIFile);
+						let myFile = data.data.QueryInterface(Components.interfaces.nsIFile);
 						wdw_imageEdition.addImageCard(myFile);
 					} else if (data.flavor === "text/unicode" || data.flavor === "text/plain") {
-						var myTextArray = data.data.QueryInterface(Components.interfaces.nsISupportsString).data.split("\n");
+						let myTextArray = data.data.QueryInterface(Components.interfaces.nsISupportsString).data.split("\n");
 						for (let myText of myTextArray) {
 							if (myText.startsWith("https://") || myText.startsWith("http://") || myText.startsWith("file://")) {
 								wdw_imageEdition.addImageCard(myText);

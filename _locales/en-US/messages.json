@@ -4011,7 +4011,19 @@
 		"message": "Show address book name"
 	},
 	"autocompleteShowAddressbookAccesskey": {
-		"message": "S"
+		"message": "a"
+	},
+	"autocompleteShowEmailTypeLabel": {
+		"message": "Show email type"
+	},
+	"autocompleteShowEmailTypeAccesskey": {
+		"message": "e"
+	},
+	"autocompleteShowPopularityLabel": {
+		"message": "Show popularity"
+	},
+	"autocompleteShowPopularityAccesskey": {
+		"message": "y"
 	},
 	"autocompleteWithColorLabel": {
 		"message": "Use address book color"
