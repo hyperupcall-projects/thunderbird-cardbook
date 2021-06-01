@@ -13,6 +13,7 @@ var cardbookInit = {
 		prefs.setBoolPref("autocompleteSortByPopularity", true);
 		prefs.setBoolPref("proposeConcatEmails", false);
 		prefs.setBoolPref("autocompleteShowAddressbook", false);
+		prefs.setBoolPref("autocompleteShowEmailType", false);
 		prefs.setBoolPref("autocompleteWithColor", true);
 		prefs.setBoolPref("autocompleteRestrictSearch", false);
 		prefs.setCharPref("autocompleteRestrictSearchFields", cardbookRepository.defaultAutocompleteRestrictSearchFields);
