@@ -4011,19 +4011,19 @@
 		"message": "Zobraziť názov adresára"
 	},
 	"autocompleteShowAddressbookAccesskey": {
-		"message": "Z"
+		"message": "n"
 	},
 	"autocompleteShowEmailTypeLabel": {
-		"message": "??Show email type??"
+		"message": "Zobraziť typ emailu"
 	},
 	"autocompleteShowEmailTypeAccesskey": {
 		"message": "e"
 	},
 	"autocompleteShowPopularityLabel": {
-		"message": "??Show popularity??"
+		"message": "Zobraziť popularitu"
 	},
 	"autocompleteShowPopularityAccesskey": {
-		"message": "y"
+		"message": "p"
 	},
 	"autocompleteWithColorLabel": {
 		"message": "Použiť farbu adresára"

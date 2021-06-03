@@ -4014,16 +4014,16 @@
 		"message": "T"
 	},
 	"autocompleteShowEmailTypeLabel": {
-		"message": "??Show email type??"
+		"message": "Toon e-mail type"
 	},
 	"autocompleteShowEmailTypeAccesskey": {
 		"message": "e"
 	},
 	"autocompleteShowPopularityLabel": {
-		"message": "??Show popularity??"
+		"message": "Toon populariteit"
 	},
 	"autocompleteShowPopularityAccesskey": {
-		"message": "y"
+		"message": "p"
 	},
 	"autocompleteWithColorLabel": {
 		"message": "Gebruik de kleur van het adresboek"

@@ -4014,13 +4014,13 @@
 		"message": "S"
 	},
 	"autocompleteShowEmailTypeLabel": {
-		"message": "??Show email type??"
+		"message": "显示邮箱类型"
 	},
 	"autocompleteShowEmailTypeAccesskey": {
 		"message": "e"
 	},
 	"autocompleteShowPopularityLabel": {
-		"message": "??Show popularity??"
+		"message": "显示流行度"
 	},
 	"autocompleteShowPopularityAccesskey": {
 		"message": "y"

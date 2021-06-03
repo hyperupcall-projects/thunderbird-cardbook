@@ -4014,16 +4014,16 @@
 		"message": "M"
 	},
 	"autocompleteShowEmailTypeLabel": {
-		"message": "??Show email type??"
+		"message": "Mostra tipo email"
 	},
 	"autocompleteShowEmailTypeAccesskey": {
 		"message": "e"
 	},
 	"autocompleteShowPopularityLabel": {
-		"message": "??Show popularity??"
+		"message": "Mostra popolarità"
 	},
 	"autocompleteShowPopularityAccesskey": {
-		"message": "y"
+		"message": "p"
 	},
 	"autocompleteWithColorLabel": {
 		"message": "Usa colore rubrica"

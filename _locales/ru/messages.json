@@ -4014,16 +4014,16 @@
 		"message": "н"
 	},
 	"autocompleteShowEmailTypeLabel": {
-		"message": "??Show email type??"
+		"message": "Показывать тип адреса"
 	},
 	"autocompleteShowEmailTypeAccesskey": {
-		"message": "e"
+		"message": "т"
 	},
 	"autocompleteShowPopularityLabel": {
-		"message": "??Show popularity??"
+		"message": "Показывать частоту использования"
 	},
 	"autocompleteShowPopularityAccesskey": {
-		"message": "y"
+		"message": "ч"
 	},
 	"autocompleteWithColorLabel": {
 		"message": "Использовать цвет адресной книги"
@@ -5676,7 +5676,7 @@
 		"message": "м"
 	},
 	"mergeAllEditionLabel": {
-		"message": "??Merge All??"
+		"message": "Объединить все"
 	},
 	"mergeAllEditionAccesskey": {
 		"message": "M"
