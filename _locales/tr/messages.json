@@ -4011,19 +4011,19 @@
 		"message": "Adres defteri adı göster"
 	},
 	"autocompleteShowAddressbookAccesskey": {
-		"message": "S"
+		"message": "d"
 	},
 	"autocompleteShowEmailTypeLabel": {
-		"message": "??Show email type??"
+		"message": "E-posta türünü göster"
 	},
 	"autocompleteShowEmailTypeAccesskey": {
-		"message": "e"
+		"message": "E"
 	},
 	"autocompleteShowPopularityLabel": {
-		"message": "??Show popularity??"
+		"message": "Popülerliği göster"
 	},
 	"autocompleteShowPopularityAccesskey": {
-		"message": "y"
+		"message": "P"
 	},
 	"autocompleteWithColorLabel": {
 		"message": "Adres defteri rengi göster"
