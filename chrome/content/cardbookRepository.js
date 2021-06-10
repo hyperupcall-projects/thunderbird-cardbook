@@ -1933,13 +1933,11 @@ var cardbookRepository = {
 					await cardbookRepository.addCardToAction(aActionId, "oldCards", myCard);
 				}
 				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB" || myDirPrefIdType === "FILE") {
-					await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
 					await cardbookRepository.removeCardFromRepository(myCard, true);
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
 					await cardbookRepository.addCardToRepository(aNewCard, true);
 				} else {
-					await cardbookRepository.cardbookUtils.changeMediaFromFileToContent(aNewCard);
 					if (!aNewCard.created) {
 						cardbookRepository.cardbookUtils.addTagUpdated(aNewCard);
 					}
