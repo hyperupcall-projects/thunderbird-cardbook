@@ -2827,8 +2827,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				cardbookRepository.currentCopiedEntryValue = JSON.stringify(card[aFieldName][aFieldIndex]);
 			// date fields
 			} else if (cardbookRepository.dateFields.includes(aFieldName)) {
-				var newDate = cardbookRepository.cardbookDates.convertDateStringToDate(card[aFieldName], dateFormat);
-				cardbookRepository.currentCopiedEntryValue = cardbookRepository.cardbookDates.convertDateToDateString(newDate, "4.0");
+				var newDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(card[aFieldName], dateFormat);
+				cardbookRepository.currentCopiedEntryValue = cardbookRepository.cardbookDates.convertDateUTCToDateString(newDate, "4.0");
 			// structured org
 			} else if (aFieldName.startsWith("org.")) {
 				cardbookRepository.currentCopiedEntryValue = aFieldAllValue.trim();
@@ -2897,9 +2897,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (cardbookRepository.multilineFields.includes(cardbookRepository.currentCopiedEntryName)) {
 					myOutCard[cardbookRepository.currentCopiedEntryName].push(JSON.parse(cardbookRepository.currentCopiedEntryValue));
 				} else if (cardbookRepository.dateFields.includes(cardbookRepository.currentCopiedEntryName)) {
-					var newDate = cardbookRepository.cardbookDates.convertDateStringToDate(cardbookRepository.currentCopiedEntryValue, "4.0");
+					var newDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(cardbookRepository.currentCopiedEntryValue, "4.0");
 					var dateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId, myOutCard.version);
-					myOutCard[cardbookRepository.currentCopiedEntryName] = cardbookRepository.cardbookDates.convertDateToDateString(newDate, dateFormat);
+					myOutCard[cardbookRepository.currentCopiedEntryName] = cardbookRepository.cardbookDates.convertDateUTCToDateString(newDate, dateFormat);
 				} else if (cardbookRepository.newFields.includes(cardbookRepository.currentCopiedEntryName)) {
 					if (myOutCard.version == "4.0") {
 						myOutCard[cardbookRepository.currentCopiedEntryName] = JSON.parse(cardbookRepository.currentCopiedEntryValue);
@@ -2922,9 +2922,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					myOutCard[cardbookRepository.currentCopiedEntryName] = JSON.parse(cardbookRepository.currentCopiedEntryValue);
 				} else if (cardbookRepository.currentCopiedEntryName == 'event') {
 					var tmpArray = cardbookRepository.currentCopiedEntryValue.split("::");
-					var newDate = cardbookRepository.cardbookDates.convertDateStringToDate(tmpArray[0], "4.0");
+					var newDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(tmpArray[0], "4.0");
 					var dateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId, myOutCard.version);
-					var dateString = cardbookRepository.cardbookDates.convertDateToDateString(newDate, dateFormat);
+					var dateString = cardbookRepository.cardbookDates.convertDateUTCToDateString(newDate, dateFormat);
 					var dateLabel = tmpArray[1];
 					var datePref = (tmpArray[2] == "true");
 					var myPGNextNumber = cardbookRepository.cardbookTypes.rebuildAllPGs(myOutCard);

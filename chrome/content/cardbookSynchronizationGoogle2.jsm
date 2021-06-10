@@ -1164,11 +1164,11 @@ var cardbookSynchronizationGoogle2 = {
 		// 	GoogleContact.genders.push(gender);
 		// }
 
-		let isDate = cardbookRepository.cardbookDates.convertDateStringToDate(aCard.bday, dateFormat);
+		let isDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(aCard.bday, dateFormat);
 		if (isDate != "WRONGDATE") {
 			GoogleContact.birthdays = [];
 			let birthday = {};
-			let dateSplitted = cardbookDates.splitDateIntoComponents(isDate);
+			let dateSplitted = cardbookDates.splitUTCDateIntoComponents(isDate);
 			let day = parseInt(dateSplitted.day);
 			let month = parseInt(dateSplitted.month);
 			if (dateSplitted.year == "1604") {
@@ -1244,9 +1244,9 @@ var cardbookSynchronizationGoogle2 = {
 		let resultEvents = [];
 		let events = cardbookRepository.cardbookUtils.getEventsFromCard(aCard.note.split("\n"), aCard.others);
 		for (let event of events.result) {
-			let isDate = cardbookRepository.cardbookDates.convertDateStringToDate(event[0], dateFormat);
+			let isDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(event[0], dateFormat);
 			if (isDate != "WRONGDATE") {
-				let dateSplitted = cardbookDates.splitDateIntoComponents(isDate);
+				let dateSplitted = cardbookDates.splitUTCDateIntoComponents(isDate);
 				resultEvents.push([event[1], dateSplitted]);
 			}
 		}

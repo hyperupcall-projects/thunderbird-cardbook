@@ -1002,7 +1002,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			for (var field of cardbookRepository.dateFields) {
 				var myValue = document.getElementById(field + 'Datepicker').value.trim();
 				if (myValue.length > 0) {
-					var isDate = cardbookRepository.cardbookDates.convertDateStringToDate(myValue, dateFormat);
+					var isDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(myValue, dateFormat);
 					if (isDate == "WRONGDATE") {
 						cardbookNotifications.setNotification(cardEditionNotification.errorNotifications, "dateEntry2Wrong", [myValue, dateFormat]);
 						return false;
@@ -1014,7 +1014,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				if (document.getElementById('event_' + i + '_hbox')) {
 					var myEventDate = document.getElementById('event_' + i + '_valueDateBox').value.trim();
 					if (myEventDate != "") {
-						var isDate = cardbookRepository.cardbookDates.convertDateStringToDate(myEventDate, dateFormat);
+						var isDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(myEventDate, dateFormat);
 						if (isDate == "WRONGDATE") {
 							cardbookNotifications.setNotification(cardEditionNotification.errorNotifications, "dateEntry2Wrong", [myEventDate, dateFormat]);
 							return false;
