@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "r"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Najdi nazaj"
 	},
-	"previousEditionAccesskey": {
-		"message": "j"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Naprej"
-	},
-	"nextEditionAccesskey": {
-		"message": "N"
 	},
 	"createEditionLabel": {
 		"message": "Ustvari"

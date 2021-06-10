@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "Z"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Predchádzajúce"
 	},
-	"previousEditionAccesskey": {
-		"message": "P"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Nasledujúca"
-	},
-	"nextEditionAccesskey": {
-		"message": "a"
 	},
 	"createEditionLabel": {
 		"message": "Vytvoriť"

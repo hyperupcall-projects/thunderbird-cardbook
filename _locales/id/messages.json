@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "T"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Sebelumnya"
 	},
-	"previousEditionAccesskey": {
-		"message": "e"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Selanjutnya"
-	},
-	"nextEditionAccesskey": {
-		"message": "l"
 	},
 	"createEditionLabel": {
 		"message": "Buat"

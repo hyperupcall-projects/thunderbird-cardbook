@@ -1478,8 +1478,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		},
 
 		cancelPreviousNext: function () {
-			document.getElementById('previousEditionLabel').setAttribute('hidden', 'true');
-			document.getElementById('nextEditionLabel').setAttribute('hidden', 'true');
+			document.getElementById('previousEditButton').setAttribute('hidden', 'true');
+			document.getElementById('nextEditButton').setAttribute('hidden', 'true');
 		},
 
 		changePreviousNext: function () {
@@ -1497,16 +1497,16 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				let card = cardbookRepository.cardbookDisplayCards[myCurrentAccountId].cards[i];
 				if (card.cbid == window.arguments[0].cardIn.cbid) {
 					if (i == 0 && i != cardbookRepository.cardbookDisplayCards[myCurrentAccountId].cards.length - 1) {
-						document.getElementById('previousEditionLabel').setAttribute('hidden', 'true');
-						document.getElementById('nextEditionLabel').removeAttribute('hidden');
+						document.getElementById('previousEditButton').setAttribute('hidden', 'true');
+						document.getElementById('nextEditButton').removeAttribute('hidden');
 					} else if (i == 0 && i == cardbookRepository.cardbookDisplayCards[myCurrentAccountId].cards.length - 1) {
 						wdw_cardEdition.cancelPreviousNext();
 					} else if (i == cardbookRepository.cardbookDisplayCards[myCurrentAccountId].cards.length - 1) {
-						document.getElementById('previousEditionLabel').removeAttribute('hidden');
-						document.getElementById('nextEditionLabel').setAttribute('hidden', 'true');
+						document.getElementById('previousEditButton').removeAttribute('hidden');
+						document.getElementById('nextEditButton').setAttribute('hidden', 'true');
 					} else {
-						document.getElementById('previousEditionLabel').removeAttribute('hidden');
-						document.getElementById('nextEditionLabel').removeAttribute('hidden');
+						document.getElementById('previousEditButton').removeAttribute('hidden');
+						document.getElementById('nextEditButton').removeAttribute('hidden');
 					}
 					break;
 				};

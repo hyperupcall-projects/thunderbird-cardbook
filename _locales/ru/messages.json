@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "р"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Назад"
 	},
-	"previousEditionAccesskey": {
-		"message": "Н"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Следующая"
-	},
-	"nextEditionAccesskey": {
-		"message": "л"
 	},
 	"createEditionLabel": {
 		"message": "Создать"

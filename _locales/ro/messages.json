@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "A"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Înapoi"
 	},
-	"previousEditionAccesskey": {
-		"message": "i"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Înainte"
-	},
-	"nextEditionAccesskey": {
-		"message": "e"
 	},
 	"createEditionLabel": {
 		"message": "Creează"

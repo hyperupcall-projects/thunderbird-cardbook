@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "V"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "前へ"
 	},
-	"previousEditionAccesskey": {
-		"message": "P"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "次へ"
-	},
-	"nextEditionAccesskey": {
-		"message": "N"
 	},
 	"createEditionLabel": {
 		"message": "作成"

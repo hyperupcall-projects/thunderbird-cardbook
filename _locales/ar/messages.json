@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "V"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "السابق"
 	},
-	"previousEditionAccesskey": {
-		"message": "P"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "التالية"
-	},
-	"nextEditionAccesskey": {
-		"message": "N"
 	},
 	"createEditionLabel": {
 		"message": "إنشاء"

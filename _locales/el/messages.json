@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "τ"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Προηγούμενο"
 	},
-	"previousEditionAccesskey": {
-		"message": "Π"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Επόμενη"
-	},
-	"nextEditionAccesskey": {
-		"message": "E"
 	},
 	"createEditionLabel": {
 		"message": "Δημιουργία"

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="chrome://global/skin/global.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/content/skin/cardbookMain.css" type="text/css"?>
+<?xml-stylesheet href="chrome://cardbook/content/skin/cardbookEdition.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/content/skin/cardbookAddressBooks.css" type="text/css"?>
 <?xml-stylesheet href="chrome://cardbook/content/skin/cardbookEmpty.css" type="text/css"?>
 <!-- for the icons of the CardBook menus -->
@@ -520,8 +521,10 @@
 			<!-- notificationbox will be added here lazily. -->
 		</vbox>
 		<spacer flex="1"/>
-		<button id="previousEditionLabel" label="__MSG_previousEditionLabel__" accesskey="__MSG_previousEditionAccesskey__" oncommand="wdw_cardEdition.changeContact('previous');"/>
-		<button id="nextEditionLabel" label="__MSG_nextEditionLabel__" accesskey="__MSG_nextEditionAccesskey__" oncommand="wdw_cardEdition.changeContact('next');"/>
+		<button id="openTemplateButton" tooltiptext="__MSG_previousEditButton.tooltip__" oncommand="wdw_cardEdition.changeContact('previous');"/>
+		<button id="saveTemplateButton" tooltiptext="__MSG_nextEditButton.tooltip__" oncommand="wdw_cardEdition.changeContact('next');"/>
+		<button id="previousEditButton" tooltiptext="__MSG_previousEditButton.tooltip__" oncommand="wdw_cardEdition.changeContact('previous');"/>
+		<button id="nextEditButton" tooltiptext="__MSG_nextEditButton.tooltip__" oncommand="wdw_cardEdition.changeContact('next');"/>
 		<menulist id="fieldsMenulist" flex="1">
 			<menupopup id="fieldsMenupopup"
 				onpopuphiding="wdw_cardEdition.changeEditionFields();return event.explicitOriginalTarget.localName != 'menuitem'" ignorekeys="true">

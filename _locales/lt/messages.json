@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "P"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Ankstesnis"
 	},
-	"previousEditionAccesskey": {
-		"message": "n"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Kitas"
-	},
-	"nextEditionAccesskey": {
-		"message": "K"
 	},
 	"createEditionLabel": {
 		"message": "Sukurti"

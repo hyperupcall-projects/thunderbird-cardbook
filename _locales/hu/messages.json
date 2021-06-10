@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "r"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Előző"
 	},
-	"previousEditionAccesskey": {
-		"message": "E"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Tovább"
-	},
-	"nextEditionAccesskey": {
-		"message": "T"
 	},
 	"createEditionLabel": {
 		"message": "Létrehoz"

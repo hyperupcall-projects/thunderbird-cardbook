@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "V"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Předchozí"
 	},
-	"previousEditionAccesskey": {
-		"message": "P"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Další"
-	},
-	"nextEditionAccesskey": {
-		"message": "D"
 	},
 	"createEditionLabel": {
 		"message": "Vytvořit"

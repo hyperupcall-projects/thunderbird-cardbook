@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "V"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Anterior"
 	},
-	"previousEditionAccesskey": {
-		"message": "A"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Próxima"
-	},
-	"nextEditionAccesskey": {
-		"message": "P"
 	},
 	"createEditionLabel": {
 		"message": "Criar"

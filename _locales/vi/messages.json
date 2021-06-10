@@ -5615,17 +5615,11 @@
 	"viewResultEditionAccesskey": {
 		"message": "X"
 	},
-	"previousEditionLabel": {
+	"previousEditButton.tooltip": {
 		"message": "Trước"
 	},
-	"previousEditionAccesskey": {
-		"message": "r"
-	},
-	"nextEditionLabel": {
+	"nextEditButton.tooltip": {
 		"message": "Tiếp"
-	},
-	"nextEditionAccesskey": {
-		"message": "i"
 	},
 	"createEditionLabel": {
 		"message": "Tạo"
