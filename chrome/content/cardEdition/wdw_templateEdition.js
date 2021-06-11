@@ -94,10 +94,21 @@ if ("undefined" == typeof(wdw_templateEdition)) {
 						let dateFormat = cardbookRepository.getDateFormat(myTempCard.dirPrefId, myTempCard.version);
 						let myEvents = cardbookRepository.cardbookUtils.getEventsFromCard(myTemplateCard.note.split("\n"), myTemplateCard.others);
 						let myPGNextNumber = cardbookRepository.cardbookTypes.rebuildAllPGs(myTempCard);
-						console.log("test myEvents.result : " + myEvents.result.toSource());
+						for (let entryLine of myEvents.result) {
+							entryLine[1] = cardbookRepository.cardbookUtils.getStringFromFormula(entryLine[1], data);
+						}
 						cardbookRepository.cardbookUtils.addEventstoCard(myTempCard, myEvents.result, myPGNextNumber, dateFormat);
-			
 
+						for (let type of ["personal", "org"]) {
+							for (let custom of cardbookRepository.customFields[type]) {
+								let tempCustomValue = cardbookRepository.cardbookUtils.getCardValueByField(myTempCard, custom[0], false);
+								let templateCustomValue = cardbookRepository.cardbookUtils.getCardValueByField(myTemplateCard, custom[0], false);
+								if (tempCustomValue.length == 0 && templateCustomValue.length != 0) {
+									let value = cardbookRepository.cardbookUtils.getStringFromFormula(templateCustomValue[0], data);
+									cardbookRepository.cardbookUtils.setCardValueByField(myTempCard, custom[0], value);
+								}
+							}
+						}
 
 						wdw_cardEdition.cloneCard(myTempCard, wdw_cardEdition.workingCard);
 						wdw_cardEdition.displayCard(wdw_cardEdition.workingCard);
