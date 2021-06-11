@@ -786,26 +786,32 @@ var cardbookUtils = {
 		}
 	},
 
-	getDisplayedNameFromFormula: function(aDirPrefId, aNewN, aNewOrg) {
-		var result =  "";
-		var myFnFormula = cardbookRepository.cardbookPreferences.getFnFormula(aDirPrefId);
-		var orgStructure = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
-		var myOrg = aNewOrg[0];
+	getFnDataForFormula: function(aNewN, aNewOrg) {
+		let orgStructure = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
+		let myOrg = aNewOrg[0];
+		let myOrgArray = [];
 		if (orgStructure != "") {
-			var myOrgArray = cardbookUtils.unescapeArray(cardbookUtils.escapeString(myOrg).split(";"));
-			var myOrgStructureArray = cardbookUtils.unescapeArray(cardbookUtils.escapeString(orgStructure).split(";"));
-			for (var i = myOrgArray.length; i < myOrgStructureArray.length; i++) {
+			myOrgArray = cardbookUtils.unescapeArray(cardbookUtils.escapeString(myOrg).split(";"));
+			let myOrgStructureArray = cardbookUtils.unescapeArray(cardbookUtils.escapeString(orgStructure).split(";"));
+			for (let i = myOrgArray.length; i < myOrgStructureArray.length; i++) {
 				myOrgArray.push("");
 			}
 		} else {
-			var myOrgArray = [cardbookUtils.unescapeString(cardbookUtils.escapeString(myOrg))];
+			myOrgArray = [cardbookUtils.unescapeString(cardbookUtils.escapeString(myOrg))];
 		}
-		var myArray = [];
-		myArray = myArray.concat(aNewN);
-		myArray = myArray.concat(myOrgArray);
-		myArray = myArray.concat(aNewOrg[1]);
-		myArray = myArray.concat(aNewOrg[2]);
-		result = cardbookUtils.getStringFromFormula(myFnFormula, myArray);
+		let fnData = [];
+		fnData = fnData.concat(aNewN);
+		fnData = fnData.concat(myOrgArray);
+		fnData = fnData.concat(aNewOrg[1]);
+		fnData = fnData.concat(aNewOrg[2]);
+		return fnData;
+	},
+
+	getDisplayedNameFromFormula: function(aDirPrefId, aNewN, aNewOrg) {
+		var result =  "";
+		var myFnFormula = cardbookRepository.cardbookPreferences.getFnFormula(aDirPrefId);
+		let data = cardbookUtils.getFnDataForFormula(aNewN, aNewOrg);
+		result = cardbookUtils.getStringFromFormula(myFnFormula, data);
 		return result.trim();
 	},
 

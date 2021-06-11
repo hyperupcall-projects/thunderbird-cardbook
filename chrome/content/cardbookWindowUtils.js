@@ -2166,7 +2166,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			var dateFormat = cardbookRepository.getDateFormat(aDirPrefId, aVersion);
 			var myFormattedDate = cardbookRepository.cardbookDates.getFormattedDateForDateString(aEventType[0], dateFormat, cardbookRepository.dateDisplayedFormat);
 			var myDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(aEventType[0], dateFormat);
-			var myDateString = cardbookRepository.cardbookDates.convertDateUTCToDateString(myDate, "4.0");
+			var myDateString = cardbookRepository.cardbookDates.convertUTCDateToDateString(myDate, "4.0");
 			var myValueTextbox1 = cardbookElementTools.addLabel(aRow, aType + '_' + aIndex + '_typeBox', myFormattedDate, null, {readonly: 'true',
 												fieldValue: myDateString + "::" + aEventType[1] + "::" + aEventType[2]});
 	

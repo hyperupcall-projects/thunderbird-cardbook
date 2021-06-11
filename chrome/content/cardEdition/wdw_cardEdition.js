@@ -1583,7 +1583,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					myOutCard.uid = "urn:uuid:" + myOutCard.uid;
 				}
 				window.arguments[0].cardOut = myOutCard;
-				
+
 				if (window.arguments[0].editionMode == "AddEmail") {
 					wdw_cardEdition.cloneCard(window.arguments[0].cardOut, window.arguments[0].cardIn);
 				}

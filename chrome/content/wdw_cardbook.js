@@ -2828,7 +2828,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			// date fields
 			} else if (cardbookRepository.dateFields.includes(aFieldName)) {
 				var newDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(card[aFieldName], dateFormat);
-				cardbookRepository.currentCopiedEntryValue = cardbookRepository.cardbookDates.convertDateUTCToDateString(newDate, "4.0");
+				cardbookRepository.currentCopiedEntryValue = cardbookRepository.cardbookDates.convertUTCDateToDateString(newDate, "4.0");
 			// structured org
 			} else if (aFieldName.startsWith("org.")) {
 				cardbookRepository.currentCopiedEntryValue = aFieldAllValue.trim();
@@ -2899,7 +2899,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				} else if (cardbookRepository.dateFields.includes(cardbookRepository.currentCopiedEntryName)) {
 					var newDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(cardbookRepository.currentCopiedEntryValue, "4.0");
 					var dateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId, myOutCard.version);
-					myOutCard[cardbookRepository.currentCopiedEntryName] = cardbookRepository.cardbookDates.convertDateUTCToDateString(newDate, dateFormat);
+					myOutCard[cardbookRepository.currentCopiedEntryName] = cardbookRepository.cardbookDates.convertUTCDateToDateString(newDate, dateFormat);
 				} else if (cardbookRepository.newFields.includes(cardbookRepository.currentCopiedEntryName)) {
 					if (myOutCard.version == "4.0") {
 						myOutCard[cardbookRepository.currentCopiedEntryName] = JSON.parse(cardbookRepository.currentCopiedEntryValue);
@@ -2924,7 +2924,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var tmpArray = cardbookRepository.currentCopiedEntryValue.split("::");
 					var newDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(tmpArray[0], "4.0");
 					var dateFormat = cardbookRepository.getDateFormat(myOutCard.dirPrefId, myOutCard.version);
-					var dateString = cardbookRepository.cardbookDates.convertDateUTCToDateString(newDate, dateFormat);
+					var dateString = cardbookRepository.cardbookDates.convertUTCDateToDateString(newDate, dateFormat);
 					var dateLabel = tmpArray[1];
 					var datePref = (tmpArray[2] == "true");
 					var myPGNextNumber = cardbookRepository.cardbookTypes.rebuildAllPGs(myOutCard);

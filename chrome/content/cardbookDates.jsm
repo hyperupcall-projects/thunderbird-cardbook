@@ -307,7 +307,7 @@ var cardbookDates = {
 		lDay = cardbookDates.lPad(lDay);
 		return {day: lDay, month: lMonth, year: lYear};
 	},
-
+	
 	convertUTCDateToDateString: function (aDate, aDateFormat) {
 		let dateSplitted = cardbookDates.splitUTCDateIntoComponents(aDate);
 		return cardbookDates.getFinalDateString(dateSplitted.day, dateSplitted.month, dateSplitted.year, aDateFormat);
@@ -412,7 +412,7 @@ var cardbookDates = {
 				var myFieldValue = aCard[field];
 				var isDate = cardbookDates.convertDateStringToDateUTC(myFieldValue, aSourceDateFormat);
 				if (isDate != "WRONGDATE") {
-					aCard[field] = cardbookDates.convertDateUTCToDateString(isDate, aTargetDateFormat);
+					aCard[field] = cardbookDates.convertUTCDateToDateString(isDate, aTargetDateFormat);
 					var cardChanged = true;
 				} else {
 					cardbookRepository.cardbookUtils.formatStringForOutput("dateEntry1Wrong", [aDirPrefName, aCard.fn, myFieldValue, aSourceDateFormat], "Warning");
@@ -429,7 +429,7 @@ var cardbookDates = {
 				var myFieldValue = myEvents.result[i][0];
 				var isDate = cardbookDates.convertDateStringToDateUTC(myFieldValue, aSourceDateFormat);
 				if (isDate != "WRONGDATE") {
-					myEvents.result[i][0] = cardbookDates.convertDateUTCToDateString(isDate, aTargetDateFormat);
+					myEvents.result[i][0] = cardbookDates.convertUTCDateToDateString(isDate, aTargetDateFormat);
 				} else {
 					cardbookRepository.cardbookUtils.formatStringForOutput("dateEntry1Wrong", [aDirPrefName, aCard.fn, myFieldValue, aSourceDateFormat], "Warning");
 				}
