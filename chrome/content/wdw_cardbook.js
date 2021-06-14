@@ -742,7 +742,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					wdw_cardbook.writeCardsToCSVFile(aFile.path, aFile.leafName, aListOfSelectedCard);
 				} else {
 					cardbookRepository.cardbookSynchronization.writeCardsToFile(aFile.path, aListOfSelectedCard, true);
-					wdw_cardbook.finishExportToFile(aListOfSelectedCard.length, aFile.leafName);
+					cardbookRepository.cardbookSynchronization.finishExportToFile(window, aListOfSelectedCard.length, aFile.leafName);
 				}
 			}
 			catch (e) {
@@ -789,24 +789,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					// a final blank line
 					output = output + "\r\n";
 					cardbookRepository.cardbookUtils.writeContentToFile(aFileName, output, "UTF8");
-					wdw_cardbook.finishExportToFile(aListofCard.length, aFileLeafName);
+					cardbookRepository.cardbookSynchronization.finishExportToFile(window, aListofCard.length, aFileLeafName);
 				}
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_cardbook.writeCardsToCSVFile error : " + e, "Error");
-			}
-		},
-
-		finishExportToFile: function (aListOfSelectedCardLength, aFileName) {
-			let alertTitle = cardbookRepository.extension.localeData.localizeMessage("exportCardToFileLabel");
-			if (aListOfSelectedCardLength > 1) {
-				cardbookRepository.cardbookUtils.formatStringForOutput("exportsOKIntoFile", [aFileName]);
-				let alertMessage = cardbookRepository.extension.localeData.localizeMessage("exportsOKIntoFile", [aFileName]);
-				Services.prompt.alert(window, alertTitle, alertMessage);
-			} else {
-				cardbookRepository.cardbookUtils.formatStringForOutput("exportOKIntoFile", [aFileName]);
-				let alertMessage = cardbookRepository.extension.localeData.localizeMessage("exportOKIntoFile", [aFileName]);
-				Services.prompt.alert(window, alertTitle, alertMessage);
 			}
 		},
 
@@ -832,17 +819,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					}
 	
 					cardbookRepository.cardbookSynchronization.writeCardsToDir(aDirectory.path, aListOfSelectedCard, true);
-
-					let alertTitle = cardbookRepository.extension.localeData.localizeMessage("exportCardToFileLabel");
-					if (aListOfSelectedCard.length > 1) {
-						cardbookRepository.cardbookUtils.formatStringForOutput("exportsOKIntoDir", [aDirectory.leafName]);
-						let alertMessage = cardbookRepository.extension.localeData.localizeMessage("exportsOKIntoDir", [aDirectory.leafName]);
-						Services.prompt.alert(window, alertTitle, alertMessage);
-					} else {
-						cardbookRepository.cardbookUtils.formatStringForOutput("exportOKIntoDir", [aDirectory.leafName]);
-						let alertMessage = cardbookRepository.extension.localeData.localizeMessage("exportOKIntoDir", [aDirectory.leafName]);
-						Services.prompt.alert(window, alertTitle, alertMessage);
-					}
+					cardbookRepository.cardbookSynchronization.finishExportToDir(window, aListOfSelectedCard.length, aDirectory.leafName);
 				}
 			}
 			catch (e) {

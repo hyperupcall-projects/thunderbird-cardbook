@@ -16,6 +16,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 
 		translateStandardCards: async function (aDirPrefIdTarget, aDirPrefIdTargetName, aABCard, aVersion, aDateFormat) {
 			try {
+				console.log("test start translateStandardCards")
 				var myCard = new cardbookCardParser();
 				myCard.dirPrefId = aDirPrefIdTarget;
 				myCard.version = aVersion;
@@ -100,8 +101,12 @@ if ("undefined" == typeof(wdw_migrate)) {
 				var photoURI = aABCard.getProperty("PhotoURI", "");
 				var photoType = aABCard.getProperty("PhotoType", "");
 				if (photoType == "file" || photoType == "web") {
+					console.log("test translateStandardCards myCard.fn: " + myCard.fn + " : photoType : " + photoType + " : photoURI : " + photoURI.toSource());
 					myCard.photo.extension = cardbookRepository.cardbookUtils.getFileExtension(photoURI);
-					let base64 = await cardbookRepository.cardbookUtils.getImageFromURI(myCard.fn, "import standard AB", photoURI);
+					let test = cardbookRepository.cardbookUtils.getImageFromURI(myCard.fn, "import standard AB", photoURI);
+					console.debug(test);
+					let base64 = await test;
+					console.log("test translateStandardCards myCard.fn: " + myCard.fn + " : base64 : " + base64.toSource());
 					myCard.photo.value = base64;
 				}
 				wdw_migrate.getNotNullFn(myCard, aABCard);
@@ -125,8 +130,9 @@ if ("undefined" == typeof(wdw_migrate)) {
 				} else if (PreferMailFormat == "2") {
 					myCard.others.push(cardbookRepository.defaultEmailFormat + ":TRUE");
 				}
-
+				console.log("test myCard.fn: " + myCard.fn)
 				await cardbookRepository.saveCardFromUpdate({}, myCard, "", true);
+				console.log("test myCard.fn: " + myCard.fn + " save finished")
 
 				var email = aABCard.getProperty("PrimaryEmail", "").toLowerCase();
 				var emailValue = parseInt(aABCard.getProperty("PopularityIndex", "0"));
@@ -135,6 +141,7 @@ if ("undefined" == typeof(wdw_migrate)) {
 				}
 
 				cardbookRepository.cardbookServerCardSyncDone[aDirPrefIdTarget]++;
+				console.log("test fin myCard.fn: " + myCard.fn + " finished")
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_migrate.translateStandardCards error : " + e, "Error");

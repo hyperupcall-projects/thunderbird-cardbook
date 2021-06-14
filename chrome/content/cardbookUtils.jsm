@@ -660,14 +660,15 @@ var cardbookUtils = {
 		}
 	},
 
-	getImageFromURI: async function (aCardName, aDirname, aImageURI) {
+	getImageFromURI: function (aCardName, aDirname, aImageURI) {
 		return new Promise(function (resolve, reject) {
+			console.log("test getImageFromURI aImageURI : " + aImageURI.toSource());
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGettingImage", [aDirname, aCardName]);
 			var xhr = new XMLHttpRequest();
 			xhr.open("GET", aImageURI, true);
 			xhr.responseType = "arraybuffer";
 			
-			xhr.addEventListener("load", function () {
+			xhr.onload = function () {
 				if (xhr.status === 200) {
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageOK", [aDirname, aCardName]);
 					let uInt8Array = new Uint8Array(this.response);
@@ -677,21 +678,22 @@ var cardbookUtils = {
 						binaryString[i] = String.fromCharCode(uInt8Array[i]);
 					}
 					let data = binaryString.join('');
-					let base64 = btoa(data);
+					var base64 = btoa(data);
 					resolve(base64);
+					console.log("test getImageFromURI resolved base64 : " + base64.toSource());
 				} else {
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aDirname, aCardName, aImageURI, xhr.status]);
 					reject();
 				}
-			}, false);
-			xhr.addEventListener("error", function () {
+			};
+			xhr.onerror = function () {
 				cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aDirname, aCardName, aImageURI, xhr.status]);
 				reject();
-			}, false);
-			xhr.addEventListener("timeout", function () {
+			};
+			xhr.ontimeout = function () {
 				cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aDirname, aCardName, aImageURI, xhr.status]);
 				reject();
-			}, false);
+			};
 			xhr.send();
 		});
 	},

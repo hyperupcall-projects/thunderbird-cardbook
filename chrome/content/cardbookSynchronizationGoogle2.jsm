@@ -612,31 +612,36 @@ var cardbookSynchronizationGoogle2 = {
 				} else if (response && (status > 199 && status < 400)) {
 					cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aConnection.connPrefId] = cardbookSynchronization.getCardsNumber(aConnection.connPrefId);
 					let responseJSON = JSON.parse(response);
-					console.debug(responseJSON);
-					for (let resource of responseJSON.connections) {
-						let tmpArray = resource.resourceName.split("/");
-						let uid = tmpArray[tmpArray.length - 1];
-						let href = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + uid;
-						let etag = resource.metadata.sources[0].etag;
-						cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid] = { href: href, etag: etag, memberships: resource.memberships, resourceEtag: resource.etag};
-						cardbookRepository.cardbookServerCardSyncTotal[aConnection.connPrefId]++;
-						cardbookRepository.cardbookServerSyncCompareCardWithCacheTotal[aConnection.connPrefId]++;
-					}
-					if (responseJSON.nextPageToken == null) {
-						for (let uid in cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId]) {
-							let card = cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid];
-							let aCardConnection = {accessToken: aConnection.accessToken, connPrefId: aConnection.connPrefId, connUrl: card.href, connDescription: aConnection.connDescription,
-													connUser: aConnection.connUser};
-							await cardbookSynchronizationGoogle2.compareServerCardWithCache(aCardConnection, uid, card.etag, uid);
-							if (cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid]) {
-								delete cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid];
-								cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aCardConnection.connPrefId]--;
-							}
+					if (responseJSON.connections) {
+						for (let resource of responseJSON.connections) {
+							let tmpArray = resource.resourceName.split("/");
+							let uid = tmpArray[tmpArray.length - 1];
+							let href = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + uid;
+							let etag = resource.metadata.sources[0].etag;
+							cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid] = { href: href, etag: etag, memberships: resource.memberships, resourceEtag: resource.etag};
+							cardbookRepository.cardbookServerCardSyncTotal[aConnection.connPrefId]++;
+							cardbookRepository.cardbookServerSyncCompareCardWithCacheTotal[aConnection.connPrefId]++;
 						}
-						await cardbookSynchronizationGoogle2.handleRemainingCardCache(aConnection);
+						if (responseJSON.nextPageToken == null) {
+							for (let uid in cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId]) {
+								let card = cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid];
+								let aCardConnection = {accessToken: aConnection.accessToken, connPrefId: aConnection.connPrefId, connUrl: card.href, connDescription: aConnection.connDescription,
+														connUser: aConnection.connUser};
+								await cardbookSynchronizationGoogle2.compareServerCardWithCache(aCardConnection, uid, card.etag, uid);
+								if (cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid]) {
+									delete cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid];
+									cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aCardConnection.connPrefId]--;
+								}
+							}
+							await cardbookSynchronizationGoogle2.handleRemainingCardCache(aConnection);
+						} else {
+							cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
+							cardbookSynchronizationGoogle2.googleSyncContacts(aConnection, responseJSON.nextPageToken)
+						}
 					} else {
-						cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
-						cardbookSynchronizationGoogle2.googleSyncContacts(aConnection, responseJSON.nextPageToken)
+						console.debug(responseJSON);
+						cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "googleSyncContacts", aConnection.connUrl, status], "Error");
+						cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
 					}
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 				} else {
