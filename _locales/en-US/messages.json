@@ -1872,7 +1872,7 @@
         }
 	},
 	"addressbookDeleted": {
-		"message": "$P1$ : Address book closed",
+		"message": "$P1$ : Address book deleted",
         "placeholders": {
             "P1": {
                 "content": "$1"

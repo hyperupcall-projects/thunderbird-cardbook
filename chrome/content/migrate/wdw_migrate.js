@@ -99,12 +99,10 @@ if ("undefined" == typeof(wdw_migrate)) {
 
 				var photoURI = aABCard.getProperty("PhotoURI", "");
 				var photoType = aABCard.getProperty("PhotoType", "");
-				if (photoType == "file") {
+				if (photoType == "file" || photoType == "web") {
 					myCard.photo.extension = cardbookRepository.cardbookUtils.getFileExtension(photoURI);
-					myCard.photo.value = cardbookRepository.cardbookUtils.getFileBinary(photoURI);
-				} else if (photoType == "web") {
-					myCard.photo.extension = cardbookRepository.cardbookUtils.getFileExtension(photoURI);
-					myCard.photo.URI = photoURI;
+					let base64 = await cardbookRepository.cardbookUtils.getImageFromURI(myCard.fn, "import standard AB", photoURI);
+					myCard.photo.value = base64;
 				}
 				wdw_migrate.getNotNullFn(myCard, aABCard);
 				

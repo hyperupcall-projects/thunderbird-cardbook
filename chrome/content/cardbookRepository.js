@@ -1059,8 +1059,7 @@ var cardbookRepository = {
 					cardbookIDBCard.addCard(myDirPrefIdName, aCard);
 				}
 			}
-		}
-		catch(e) {
+		}	catch(e) {
 			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookRepository.addCardToCache error : " + e, "Error");
 		}
 	},

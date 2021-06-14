@@ -1872,7 +1872,7 @@
         }
 	},
 	"addressbookDeleted": {
-		"message": "$P1$ : Carnet d'adresses fermé",
+		"message": "$P1$ : Carnet d'adresses supprimé",
         "placeholders": {
             "P1": {
                 "content": "$1"

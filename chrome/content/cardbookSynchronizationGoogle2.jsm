@@ -612,6 +612,7 @@ var cardbookSynchronizationGoogle2 = {
 				} else if (response && (status > 199 && status < 400)) {
 					cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aConnection.connPrefId] = cardbookSynchronization.getCardsNumber(aConnection.connPrefId);
 					let responseJSON = JSON.parse(response);
+					console.debug(responseJSON);
 					for (let resource of responseJSON.connections) {
 						let tmpArray = resource.resourceName.split("/");
 						let uid = tmpArray[tmpArray.length - 1];
@@ -895,6 +896,7 @@ var cardbookSynchronizationGoogle2 = {
 				} else {
 					cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] + length;
 					cardbookRepository.cardbookServerMultiGetError[aConnection.connPrefId]++;
+					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetFailed", [aConnection.connDescription, aConnection.connUrl, status], "Error");
 				}
 				cardbookRepository.cardbookServerMultiGetResponse[aConnection.connPrefId]++;
 			}

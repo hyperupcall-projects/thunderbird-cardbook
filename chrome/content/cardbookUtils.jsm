@@ -2306,12 +2306,11 @@ var cardbookUtils = {
 		try {
 			var myPrefName = cardbookUtils.getPrefNameFromPrefId(aCard.dirPrefId);
 			if (aCard[aField].value != "") {
-				await cardbookIDBImage.addImage( aField, myPrefName, 
-															{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: aCard[aField].value},
-															aCard.fn)
-						.then( () => {
-							aCard[aField].value = ""
-						});
+				cardbookIDBImage.addImage( aField, myPrefName, 
+											{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: aCard[aField].value},
+											aCard.fn, function () {
+												aCard[aField].value = "";
+											});
 			} else if (aCard[aField].localURI) {
 				let imageFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 				imageFile.initWithPath(aCard[aField].localURI.replace("file://", ""));
@@ -2320,12 +2319,11 @@ var cardbookUtils = {
 					let filenameArray = imageFile.leafName.split(".");
 					let uid = filenameArray[0];
 					let extension =  filenameArray[filenameArray.length-1];
-					await cardbookIDBImage.addImage( aField, myPrefName,
-																{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: base64},
-																aCard.fn)
-						.then( () => {
-							aCard[aField].localURI = null;
-						});
+					cardbookIDBImage.addImage( aField, myPrefName,
+												{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: base64},
+												aCard.fn, function () {
+													aCard[aField].localURI = null;
+												});
 				} else {
 					aCard[aField].localURI = null;
 				}
@@ -2334,9 +2332,9 @@ var cardbookUtils = {
 				let filenameArray = aCard[aField].URI.split(".");
 				let uid = filenameArray[0];
 				let extension =  filenameArray[filenameArray.length-1];
-				await cardbookIDBImage.addImage( aField, myPrefName,
-															{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: base64},
-															aCard.fn);
+				cardbookIDBImage.addImage( aField, myPrefName,
+											{cbid: aCard.dirPrefId+"::"+aCard.uid, dirPrefId: aCard.dirPrefId, extension: aCard[aField].extension, content: base64},
+											aCard.fn);
 			}
 		}
 		catch(e) {
