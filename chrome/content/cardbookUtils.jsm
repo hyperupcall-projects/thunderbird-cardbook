@@ -661,11 +661,9 @@ var cardbookUtils = {
 	},
 
 	getImageFromURI: function (aCardName, aDirname, aImageURI) {
-		return new Promise(function (resolve, reject) {
-			console.log("test getImageFromURI aImageURI : " + aImageURI.toSource());
+		return new Promise((resolve, reject) => {
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGettingImage", [aDirname, aCardName]);
-			var xhr = new XMLHttpRequest();
-			xhr.open("GET", aImageURI, true);
+			let xhr = new XMLHttpRequest();
 			xhr.responseType = "arraybuffer";
 			
 			xhr.onload = function () {
@@ -678,9 +676,8 @@ var cardbookUtils = {
 						binaryString[i] = String.fromCharCode(uInt8Array[i]);
 					}
 					let data = binaryString.join('');
-					var base64 = btoa(data);
+					let base64 = btoa(data);
 					resolve(base64);
-					console.log("test getImageFromURI resolved base64 : " + base64.toSource());
 				} else {
 					cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aDirname, aCardName, aImageURI, xhr.status]);
 					reject();
@@ -694,6 +691,7 @@ var cardbookUtils = {
 				cardbookRepository.cardbookUtils.formatStringForOutput("serverCardGetImageFailed", [aDirname, aCardName, aImageURI, xhr.status]);
 				reject();
 			};
+			xhr.open("GET", aImageURI, true);
 			xhr.send();
 		});
 	},
