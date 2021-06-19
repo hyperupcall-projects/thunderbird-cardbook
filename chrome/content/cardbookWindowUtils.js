@@ -229,10 +229,10 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 
 		openEditionWindow: function(aCard, aMode) {
 			try {
-				var windowsList = Services.wm.getEnumerator("CardBook:contactEditionWindow");
-				var found = false;
+				let windowsList = Services.wm.getEnumerator("CardBook:contactEditionWindow");
+				let found = false;
 				while (windowsList.hasMoreElements()) {
-					var myWindow = windowsList.getNext();
+					let myWindow = windowsList.getNext();
 					if (myWindow.arguments[0] && myWindow.arguments[0].cardIn && myWindow.arguments[0].cardIn.cbid == aCard.cbid) {
 						myWindow.focus();
 						found = true;
@@ -240,7 +240,11 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					}
 				}
 				if (!found) {
-					var myArgs = {cardIn: aCard, cardOut: {}, editionMode: aMode, cardEditionAction: "", editionCallback: cardbookWindowUtils.openEditionWindowSave};
+					let callback = cardbookWindowUtils.saveEditionWindow;
+					if (aMode == "EditTemplate") {
+						callback = wdw_templateEdition.saveTemplate;
+					}
+					let myArgs = {cardIn: aCard, cardOut: {}, editionMode: aMode, cardEditionAction: "", editionCallback: callback};
 					Services.wm.getMostRecentWindow(null).openDialog("chrome://cardbook/content/cardEdition/wdw_cardEdition.xhtml", "", cardbookRepository.windowParams, myArgs);
 				}
 			}
@@ -249,7 +253,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			}
 		},
 
-		openEditionWindowSave: async function(aOrigCard, aOutCard, aMode) {
+		saveEditionWindow: async function(aOrigCard, aOutCard, aMode) {
 			try {
 				switch (aMode) {
 					// case "EditList":
@@ -272,7 +276,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
-				cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookWindowUtils.openEditionWindowSave error : " + e, "Error");
+				cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookWindowUtils.saveEditionWindow error : " + e, "Error");
 			}
 		},
 

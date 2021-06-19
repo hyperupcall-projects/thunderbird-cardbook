@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "Zobrazit seznam"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "Upravit šablonu"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "Náhled tisku - $P1$ - CardBook - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "Vytvoří novou skupinu"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Upravit"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "Poznámky"
+	},
+	"helpTabLabel": {
+		"message": "Nápověda"
 	},
 	"miscGroupboxLabel": {
 		"message": "Další"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "Importovat ze souboru"
+	},
+	"definitionLabel": {
+		"message": "Definice"
+	},
+	"fieldsLabel": {
+		"message": "Prvky"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Sdílet e-mailem"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "Generování zobrazovaného jména v CardBooku je možné přizpůsobit. Tento vzorec se skládá z bloků ohraničených “()”. V těchto blocích může být více částí oddělených “|”."
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Pokud je {{1}} prázdný, potom je blok nahrazen obsahem {{2}}."
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "Uložit šablonu"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "Převést vizitky"

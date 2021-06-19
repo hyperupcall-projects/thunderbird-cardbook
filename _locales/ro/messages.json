@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "Vizualizează lista"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "Editează șablonul"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "$P1$ - Previzualizare tipărire - Contacte - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "Creează o listă nouă cu adrese de email"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Modifică"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "Notițe"
+	},
+	"helpTabLabel": {
+		"message": "Ajutor"
 	},
 	"miscGroupboxLabel": {
 		"message": "Diverse"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "Importă dintr-un fișier"
+	},
+	"definitionLabel": {
+		"message": "Definiție"
+	},
+	"fieldsLabel": {
+		"message": "Câmpuri"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Distribuie prin email"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "Este posibil să personalizezi modul în care CardBook generează numele afișat. Această formulă constă în blocuri închise de „()”. În aceste blocuri pot exista mai multe părți delimitate de „|”."
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Dacă {{1}} este gol, atunci blocul va fi înlocuit de {{2}}."
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "Salvează șablonul"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "Convertește vCard-urile"

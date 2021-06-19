@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "Listeyi Gör"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "Şablonu Düzenle"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "Baskı Önizleme $P1$ - CardBook - Thunderbird",
 		"placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "Yeni Posta Listesi"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Düzenle"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "Notlar"
+	},
+	"helpTabLabel": {
+		"message": "Yardım"
 	},
 	"miscGroupboxLabel": {
 		"message": "Çeşitli"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "Dosyadan içe aktar"
+	},
+	"definitionLabel": {
+		"message": "Tanım"
+	},
+	"fieldsLabel": {
+		"message": "Alanlar"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "E-posta ile paylaş"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "CardBook'un Görünen İsim'i oluşturmasının özelleştirmesi mümkündür. Bu ilinti \"()\" ile kapatılmış bloklardan oluşur. Bu bloklarda “|” ile ayrılmış çok sayıda parça olabilir. "
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Eğer {{1}} boşsa, blok şununla değiştirilecek {{2}}."
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "Şablonu kaydet"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "vCards'ı Dönüştür"

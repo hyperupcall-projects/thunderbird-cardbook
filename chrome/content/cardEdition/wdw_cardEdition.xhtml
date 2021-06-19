@@ -101,6 +101,7 @@
 			<tab id="noteTab" label="__MSG_noteTabLabel__"/>
 			<tab id="listTab" label="__MSG_listsTabLabel__"/>
 			<tab id="keyTab" label="__MSG_keyTabLabel__"/>
+			<tab id="helpTab" label="__MSG_helpTabLabel__"/>
 		</tabs>
 
 		<tabpanels id="mainEditionBox" flex="1">
@@ -514,6 +515,66 @@
 				</hbox>
 				<spacer id="keyTabSpacer" flex="100"/>
 			</tabpanel>
+
+			<tabpanel id="helpTabpanel" orient="vertical" style="overflow:auto">
+				<groupbox flex="1">
+					<vbox flex="1">
+						<hbox flex="1">
+							<label><html:h2>__MSG_definitionLabel__</html:h2></label>
+						</hbox>
+						<description class="indent">__MSG_templateFormulaExplanation__</description>
+					</vbox>
+					<separator class="thin"/>
+					<vbox flex="1">
+						<hbox flex="1">
+							<label><html:h2>__MSG_fieldsLabel__</html:h2></label>
+						</hbox>
+						<hbox flex="1">
+							<vbox class="indent" flex="1">
+								<grid align="center" flex="1">
+									<columns>
+										<column/>
+										<column flex="1"/>
+									</columns>
+									<rows id="formulaSampleRows">
+										<row align="center">
+											<label id="formulaMemberLabel1"/>
+										</row>
+										<row align="center">
+											<label id="formulaMemberLabel2"/>
+										</row>
+										<row align="center">
+											<label id="formulaMemberLabel3"/>
+										</row>
+										<row align="center">
+											<label id="formulaMemberLabel4"/>
+										</row>
+										<row align="center">
+											<label id="formulaMemberLabel5"/>
+										</row>
+										<row align="center">
+											<label id="formulaMemberLabel6"/>
+										</row>
+									</rows>
+								</grid>
+							</vbox>
+						</hbox>
+					</vbox>
+					<separator class="thin"/>
+					<vbox flex="1">
+						<hbox flex="1">
+							<label><html:h2>__MSG_formulasLabel__</html:h2></label>
+						</hbox>
+						<description class="indent">__MSG_formulaExplanation1__</description>
+						<description class="indent">__MSG_formulaExplanation2__</description>
+						<description class="indent">__MSG_formulaExplanation3__</description>
+						<description class="indent">__MSG_formulaExplanation4__</description>
+						<description class="indent">__MSG_formulaExplanation5__</description>
+						<description class="indent">__MSG_formulaExplanation6__</description>
+					</vbox>
+				</groupbox>
+				<spacer id="helpTabSpacer" flex="100"/>
+			</tabpanel>
 		</tabpanels>
 	</tabbox>
 
@@ -521,9 +582,10 @@
 		<vbox id="errorNotificationsHbox" class="notification-inline">
 			<!-- notificationbox will be added here lazily. -->
 		</vbox>
-		<spacer flex="1"/>
+		<button id="createTemplateButton" tooltiptext="__MSG_createTemplateLabel__" oncommand="wdw_templateEdition.createTemplate();"/>
 		<button id="openTemplateButton" tooltiptext="__MSG_loadTemplateLabel__" oncommand="wdw_templateEdition.loadTemplate();"/>
-		<button id="saveTemplateButton" tooltiptext="__MSG_saveTemplateLabel__" oncommand="wdw_templateEdition.saveTemplate();"/>
+		<button id="applyTemplateButton" tooltiptext="__MSG_applyTemplateLabel__" oncommand="wdw_templateEdition.applyTemplate();"/>
+		<spacer flex="1"/>
 		<button id="previousEditButton" tooltiptext="__MSG_previousEditButton.tooltip__" oncommand="wdw_cardEdition.changeContact('previous');"/>
 		<button id="nextEditButton" tooltiptext="__MSG_nextEditButton.tooltip__" oncommand="wdw_cardEdition.changeContact('next');"/>
 		<menulist id="fieldsMenulist" flex="1">

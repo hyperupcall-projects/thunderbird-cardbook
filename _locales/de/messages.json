@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "Liste anzeigen"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "Vorlage bearbeiten"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "Druckvorschau von $P1$ - CardBook - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "Neue Verteilerliste erstellen"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Bearbeiten"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "Notizen"
+	},
+	"helpTabLabel": {
+		"message": "Hilfe"
 	},
 	"miscGroupboxLabel": {
 		"message": "Sonstiges"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "Import aus Datei"
+	},
+	"definitionLabel": {
+		"message": "Definition"
+	},
+	"fieldsLabel": {
+		"message": "Felder"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Per E-Mail senden"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "Man kann in CardBook einstellen, wie der Anzeigename dargestellt wird. Die Formel besteht aus Blöcken, die in Klammern „()” eingeschlossen werden. Innerhalb dieser Blöcke können mehrere Elemente durch “|” voneinander abgegrenzt werden."
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Wenn {{1}} leer ist, wird es durch {{2}} ersetzt."
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "Als Vorlage speichern"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "Konvertiere vCards"

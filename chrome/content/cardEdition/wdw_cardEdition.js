@@ -486,6 +486,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('saveEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
 				document.getElementById('modernRows').setAttribute('hidden', 'true');
+				document.getElementById('helpTab').setAttribute("collapsed", true);
 			} else if (window.arguments[0].editionMode == "ViewResultHideCreate") {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('addressbookMenulistReadOnlyGroupbox').setAttribute('hidden', 'true');
@@ -507,6 +508,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('cardbookSwitchButtonUp').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
 				document.getElementById('modernRows').setAttribute('hidden', 'true');
+				document.getElementById('helpTab').setAttribute("collapsed", true);
 			} else if (window.arguments[0].editionMode == "ViewContact" || window.arguments[0].editionMode == "ViewList") {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').setAttribute('hidden', 'true');
 				document.getElementById('addressbookMenulistReadOnlyGroupbox').removeAttribute('hidden');
@@ -530,6 +532,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('saveEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('cardbookSwitchButtonDown').setAttribute('hidden', 'true');
 				document.getElementById('cardbookSwitchButtonUp').setAttribute('hidden', 'true');
+				document.getElementById('helpTab').setAttribute("collapsed", true);
 				var panesView = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.panesView");
 				if (panesView == "classical") {
 					document.getElementById('modernRows').setAttribute('hidden', 'true');
@@ -557,6 +560,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
 				document.getElementById('modernRows').setAttribute('hidden', 'true');
+				document.getElementById('helpTab').setAttribute("collapsed", true);
 			} else if (window.arguments[0].editionMode == "CreateContact" || window.arguments[0].editionMode == "CreateList") {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').removeAttribute('hidden');
 				document.getElementById('addressbookMenulist').disabled = false;
@@ -577,6 +581,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
 				document.getElementById('modernRows').setAttribute('hidden', 'true');
+				document.getElementById('helpTab').setAttribute("collapsed", true);
 			} else if (window.arguments[0].editionMode == "AddEmail") {
 				wdw_cardEdition.emailToAdd = wdw_cardEdition.workingCard.email[0];
 				document.getElementById('addressbookMenulistReadWriteGroupbox').removeAttribute('hidden');
@@ -598,6 +603,28 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'true');
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
 				document.getElementById('modernRows').setAttribute('hidden', 'true');
+				document.getElementById('helpTab').setAttribute("collapsed", true);
+			} else if (window.arguments[0].editionMode == "EditTemplate") {
+				document.getElementById('addressbookMenulistReadWriteGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('addressbookMenulist').disabled = false;
+				document.getElementById('addressbookMenulistLabel').value = cardbookRepository.extension.localeData.localizeMessage("addressbookHeader");
+				document.getElementById('addressbookMenulistReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('existingDataGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('contactMenulist').setAttribute('hidden', 'true');
+				document.getElementById('categoriesReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('categoriesReadWriteGroupbox').removeAttribute('hidden');
+				document.getElementById('listReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('listReadWriteGroupbox').removeAttribute('hidden');
+				document.getElementById('keyReadOnlyHbox').setAttribute('hidden', 'true');
+				document.getElementById('keyReadWriteHbox').removeAttribute('hidden');
+				document.getElementById('keyReadWriteToolsVbox').removeAttribute('hidden');
+				document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
+				document.getElementById('PreferMailFormatReadWriteGroupbox').removeAttribute('hidden');
+				document.getElementById('createEditionLabel').setAttribute('hidden', 'true');
+				document.getElementById('createAndReplaceEditionLabel').setAttribute('hidden', 'true');
+				document.getElementById('classicalRows').setAttribute('hidden', 'true');
+				document.getElementById('modernRows').setAttribute('hidden', 'true');
+				document.getElementById('helpTab').setAttribute("collapsed", false);
 			}
 			if (window.arguments[0].cardIn.isAList) {
 				document.getElementById('contactGroupbox').setAttribute('hidden', 'true');
@@ -684,7 +711,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			function isElementInPref(element) {
 				return (wdw_cardEdition.editionFields.includes(element) || wdw_cardEdition.editionFields[0] == "allFields");
 			}
-			if (isElementInPref("addressbook")) {
+			if (isElementInPref("addressbook") && window.arguments[0].editionMode != "EditTemplate") {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').removeAttribute('hidden');
 			} else {
 				document.getElementById('addressbookMenulistReadWriteGroupbox').setAttribute('hidden', 'true');
@@ -699,12 +726,12 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			} else {
 				document.getElementById('noteTab').setAttribute("collapsed", true);
 			}
-			if (isElementInPref("list")) {
+			if (isElementInPref("list") && window.arguments[0].editionMode != "EditTemplate") {
 				document.getElementById('listTab').setAttribute("collapsed", false);
 			} else {
 				document.getElementById('listTab').setAttribute("collapsed", true);
 			}
-			if (isElementInPref("key")) {
+			if (isElementInPref("key") && window.arguments[0].editionMode != "EditTemplate") {
 				document.getElementById('keyTab').setAttribute("collapsed", false);
 			} else {
 				document.getElementById('keyTab').setAttribute("collapsed", true);
@@ -787,6 +814,41 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			}
 			
 			cardbookWindowUtils.updateComplexMenulist('fields', 'fieldsMenupopup');
+		},
+
+		loadHelpTab: function () {
+			var orgStructure = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.orgStructure");
+			if (orgStructure != "") {
+				var allOrg = cardbookRepository.cardbookUtils.unescapeArray(cardbookRepository.cardbookUtils.escapeString(orgStructure).split(";"));
+			} else {
+				var allOrg = [];
+			}
+			document.getElementById('formulaMemberLabel1').value = "{{1}} : " + cardbookRepository.extension.localeData.localizeMessage("prefixnameLabel");
+			document.getElementById('formulaMemberLabel2').value = "{{2}} : " + cardbookRepository.extension.localeData.localizeMessage("firstnameLabel");
+			document.getElementById('formulaMemberLabel3').value = "{{3}} : " + cardbookRepository.extension.localeData.localizeMessage("othernameLabel");
+			document.getElementById('formulaMemberLabel4').value = "{{4}} : " + cardbookRepository.extension.localeData.localizeMessage("lastnameLabel");
+			document.getElementById('formulaMemberLabel5').value = "{{5}} : " + cardbookRepository.extension.localeData.localizeMessage("suffixnameLabel");
+			document.getElementById('formulaMemberLabel6').value = "{{6}} : " + cardbookRepository.extension.localeData.localizeMessage("nicknameLabel");
+		
+			let count = 6;
+			let rows = document.getElementById('formulaSampleRows');
+			if (allOrg.length == 0) {
+				count++;
+				let row = cardbookElementTools.addGridRow(rows, 'formulaSampleTextRow' + count, {align: 'center'});
+				let label = cardbookElementTools.addLabel(row, 'formulaMemberLabel' + count, "{{" + count + "}} : " + cardbookRepository.extension.localeData.localizeMessage("orgLabel"), null, {});		
+			} else {
+				for (let org of allOrg) {
+					count++;
+					let row = cardbookElementTools.addGridRow(rows, 'formulaSampleTextRow' + count, {align: 'center'});
+					let label = cardbookElementTools.addLabel(row, 'formulaMemberLabel' + count, "{{" + count + "}} : " + org, null, {});
+				}
+			}
+			count++;
+			let rowTitle = cardbookElementTools.addGridRow(rows, 'formulaSampleTextRow' + count, {align: 'center'});
+			let labelTitle = cardbookElementTools.addLabel(rowTitle, 'formulaMemberLabel' + count, "{{" + count + "}} : " + cardbookRepository.extension.localeData.localizeMessage("titleLabel"), null, {});
+			count++;
+			let rowRole = cardbookElementTools.addGridRow(rows, 'formulaSampleTextRow' + count, {align: 'center'});
+			let labelRole = cardbookElementTools.addLabel(rowRole, 'formulaMemberLabel' + count, "{{" + count + "}} : " + cardbookRepository.extension.localeData.localizeMessage("roleLabel"), null, {});
 		},
 
 		setEditionFields: function () {
@@ -1247,6 +1309,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			wdw_cardEdition.loadEditionMode();
 			wdw_cardEdition.setEditionFields();
 			wdw_cardEdition.changePreviousNext();
+			wdw_cardEdition.loadHelpTab();
 
 			var ABList = document.getElementById('addressbookMenulist');
 			var ABPopup = document.getElementById('addressbookMenupopup');
@@ -1491,6 +1554,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				case "CreateContact":
 				case "CreateList":
 				case "AddEmail":
+				case "EditTemplate":
 					return;
 			}
 			for (var i = 0; i < cardbookRepository.cardbookDisplayCards[myCurrentAccountId].cards.length; i++) {

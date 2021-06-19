@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "表示リスト"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "テンプレートを編集"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "$P1$の印刷プレビュー - CardBook - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "新しいアドレスリスト（メーリングリスト）を作成します"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "編集"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "メモ"
+	},
+	"helpTabLabel": {
+		"message": "ヘルプ"
 	},
 	"miscGroupboxLabel": {
 		"message": "雑多"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "ファイルからインポート"
+	},
+	"definitionLabel": {
+		"message": "定義リスト - 説明"
+	},
+	"fieldsLabel": {
+		"message": "フィールド"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "メールで共有"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "CardBookが表示名を生成する方法をカスタマイズすることができます。この式は 「()」で囲まれ、「 |」で区切られたブロックで構成されています。"
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : もし {{1}} が空であれば、ブロックは {{2}} で置き換えられます。"
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "テンプレートを保存"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "vCardへ変換"

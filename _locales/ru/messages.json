@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "Просмотр списка"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "Редактировать шаблон"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "Предварительный просмотр печати - $P1$ - CardBook - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "Создание нового списка рассылки"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Редактировать"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "Заметка"
+	},
+	"helpTabLabel": {
+		"message": "Помощь"
 	},
 	"miscGroupboxLabel": {
 		"message": "Разное"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "Импорт из файла"
+	},
+	"definitionLabel": {
+		"message": "Определение"
+	},
+	"fieldsLabel": {
+		"message": "Поля"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Поделиться по email"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "Для формирования поля «Отображаемое имя» возможно задать правило выполнения операций над полями. Правило состоит из блоков, ограниченных «()». В каждом из блоков может присутствовать множество частей, разделяемых «|»."
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}): Если значение поля {{1}} является пустым, то будет использоваться значение поля {{2}}."
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "Сохранить шаблон"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "Преобразовать формат vCard"

@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "查看列表"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "编辑模板"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "打印预览 $P1$ - CardBook - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "新建邮件列表"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "编辑"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "备注"
+	},
+	"helpTabLabel": {
+		"message": "帮助"
 	},
 	"miscGroupboxLabel": {
 		"message": "杂项"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "从文件导入"
+	},
+	"definitionLabel": {
+		"message": "定义"
+	},
+	"fieldsLabel": {
+		"message": "字段"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "以电子邮件分享"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "你可以自定义 CardBook 生成显示姓名的方式。公式包含在“()”中，其中不同部分以“|”隔开。"
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : 若 {{1}} 为空，则块会被 {{2}} 替换。"
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "保存模板"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "转换 vCard"

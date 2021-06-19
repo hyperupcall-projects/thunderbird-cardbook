@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "Toon lijst"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "Sjabloon bewerken"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "Afdrukvoorbeeld van $P1$ - CardBook - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "Een nieuwe lijst aanmaken"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Wijzigen"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "Notities"
+	},
+	"helpTabLabel": {
+		"message": "Help"
 	},
 	"miscGroupboxLabel": {
 		"message": "Overig"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "Uit een bestand importeren"
+	},
+	"definitionLabel": {
+		"message": "Definitie"
+	},
+	"fieldsLabel": {
+		"message": "Velden"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Gegevens van contactpersoon aan iemand anders mailen"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "Het is mogelijk om de manier waarop CardBook de getoonde naam genereert, zelf samen te stellen. Dat gebeurt met een formule die bestaat uit blokken, omsloten door haakjes, “()”. In deze blokken mogen verschillende onderdelen gescheiden worden door “|”."
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Als {{1}} leeg is, dan wordt het blok vervangen door {{2}}."
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "Bewaar sjabloon"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "Converteren van vCard-versie"

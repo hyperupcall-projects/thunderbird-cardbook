@@ -618,9 +618,12 @@ var cardbookSynchronizationGoogle2 = {
 							let uid = tmpArray[tmpArray.length - 1];
 							let href = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + uid;
 							let etag = resource.metadata.sources[0].etag;
-							cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid] = { href: href, etag: etag, memberships: resource.memberships, resourceEtag: resource.etag};
-							cardbookRepository.cardbookServerCardSyncTotal[aConnection.connPrefId]++;
-							cardbookRepository.cardbookServerSyncCompareCardWithCacheTotal[aConnection.connPrefId]++;
+							// Google sometimes answers the same contacts
+							if (typeof cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid] == "undefined") {
+								cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid] = { href: href, etag: etag, memberships: resource.memberships, resourceEtag: resource.etag};
+								cardbookRepository.cardbookServerCardSyncTotal[aConnection.connPrefId]++;
+								cardbookRepository.cardbookServerSyncCompareCardWithCacheTotal[aConnection.connPrefId]++;
+							}
 						}
 						if (responseJSON.nextPageToken == null) {
 							for (let uid in cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId]) {

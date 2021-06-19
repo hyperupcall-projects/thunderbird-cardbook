@@ -445,6 +445,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			wdw_cardbook.createCard(myNewCard, "CreateList");
 		},
 
+		createTemplate: function () {
+			var myNewCard = new cardbookCardParser();
+			wdw_cardbook.createCard(myNewCard, "EditTemplate");
+		},
+
 		createCard: function (aCard, aEditionMode) {
 			let myTree = document.getElementById('accountsOrCatsTree');
 			if (myTree.currentIndex != -1) {

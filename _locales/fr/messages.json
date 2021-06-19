@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "Consulter la liste"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "Modifier le modèle"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "Aperçu avant impression de $P1$ - CardBook - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "Créer une nouvelle liste de diffusion"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "Nouveau modèle"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "Créer un nouveau modèle"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Modifier"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "Notes"
+	},
+	"helpTabLabel": {
+		"message": "Aide"
 	},
 	"miscGroupboxLabel": {
 		"message": "Divers"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "Importer depuis un fichier"
+	},
+	"definitionLabel": {
+		"message": "Définition"
+	},
+	"fieldsLabel": {
+		"message": "Champs"
+	},
+	"formulasLabel": {
+		"message": "Formules"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Partager par email"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "Il est possible de choisir comment CardBook génère ses Noms affichés. Cette formule est une succession de blocs délimités par « () ». Ces blocs peuvent être constitués de plusieurs parties délimitées par « | »."
+	},
+	"templateFormulaExplanation": {
+		"message": "Il est possible de définir des modèles avec des champs pré-définis. Par exemple on peut définir un modèle qui contient l'email  ”({{2}}).({{4}})@mycompany.org”. Une fois le modèle appliqué à un contact qui a ”John” et ”Doe” comme prénom et nom de famille, un email ”john.doe@mycompany.org” sera ajouté au contact."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Si {{1}} est vide, alors le bloc est remplacé par {{2}}."
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "Sauver le modèle"
+	},
+	"applyTemplateLabel": {
+		"message": "Appliquer le modèle"
+	},
+	"createTemplateLabel": {
+		"message": "Créer un modèle"
 	},
 	"convertVCardsLabel": {
 		"message": "Convertir les vCards"

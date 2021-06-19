@@ -32,6 +32,7 @@ Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookClipboard
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookTreeCols.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/observers/cardBookWindowObserver.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookDirTree.js", window, "UTF-8");
+Services.scriptloader.loadSubScript("chrome://cardbook/content/cardEdition/wdw_templateEdition.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardEdition/wdw_imageEdition.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardEdition/wdw_cardEdition.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/mailContact/ovl_cardbookFindEmails.js", window, "UTF-8");
@@ -315,6 +316,12 @@ function onLoad(wasAlreadyOpen) {
 						label="__MSG_cardbookToolbarAddListButtonLabel__"
 						tooltiptext="__MSG_cardbookToolbarAddListButtonTooltip__"
 						oncommand="wdw_cardbook.createList();"
+						mode="dialog"
+						class="toolbarbutton-1"/>
+					<toolbarbutton id="cardbookToolbarAddTemplateButton"
+						label="__MSG_cardbookToolbarAddTemplateButtonLabel__"
+						tooltiptext="__MSG_cardbookToolbarAddTemplateButtonTooltip__"
+						oncommand="wdw_cardbook.createTemplate();"
 						mode="dialog"
 						class="toolbarbutton-1"/>
 					<toolbarbutton id="cardbookToolbarEditButton"

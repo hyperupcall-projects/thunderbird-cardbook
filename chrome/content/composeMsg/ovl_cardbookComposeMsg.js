@@ -43,8 +43,18 @@ var ovl_cardbookComposeMsg = {
 
 	newInCardBook: function() {
 		try {
-			var myNewCard = new cardbookCardParser();
-			cardbookWindowUtils.openEditionWindow(myNewCard, "CreateContact");
+			let myNewCard = new cardbookCardParser();
+			let dirPrefId = ""
+			for (let account of cardbookRepository.cardbookAccounts) {
+				if (account[1] && account[5] && (account[6] != "SEARCH")) {
+					dirPrefId = account[4];
+					break;
+				}
+			}
+			if (dirPrefId) {
+				myNewCard.dirPrefId = dirPrefId;
+				cardbookWindowUtils.openEditionWindow(myNewCard, "CreateContact");
+			}
 		}
 		catch (e) {
 			var errorTitle = "newInCardBook";

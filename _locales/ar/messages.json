@@ -2909,6 +2909,9 @@
 	"wdw_cardEditionViewListTitle": {
 		"message": "عرض القائمة"
 	},
+	"wdw_cardEditionEditTemplateTitle": {
+		"message": "حرر القالب"
+	},
 	"wdw_cardbookPrintTitleLong": {
 		"message": "معاينة الطباعة لـ$P1$ - CardBook - Thunderbird",
         "placeholders": {
@@ -5117,6 +5120,12 @@
 	"cardbookToolbarAddListButtonTooltip": {
 		"message": "قائمة بريدية جديدة"
 	},
+	"cardbookToolbarAddTemplateButtonLabel": {
+		"message": "??New Template??"
+	},
+	"cardbookToolbarAddTemplateButtonTooltip": {
+		"message": "??Create a new template??"
+	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "تعديل"
 	},
@@ -5203,6 +5212,9 @@
 	},
 	"noteTabLabel": {
 		"message": "الملاحظات"
+	},
+	"helpTabLabel": {
+		"message": "مساعدة"
 	},
 	"miscGroupboxLabel": {
 		"message": "متنوع"
@@ -5314,6 +5326,15 @@
 	},
 	"searchForLocalKeyEditButton.tooltip": {
 		"message": "استورِد من ملف"
+	},
+	"definitionLabel": {
+		"message": "تعريف"
+	},
+	"fieldsLabel": {
+		"message": "??Fields??"
+	},
+	"formulasLabel": {
+		"message": "??Formulas??"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "شارك بالبريد الإلكتروني"
@@ -5461,6 +5482,9 @@
 	},
 	"fnFormulaExplanation": {
 		"message": "من الممكن تخصيص طريقة إنشاء CardBook لاسم العرض الخاص به. تتكون هذه الصيغة من كتل محاطة بعلامة '()'. في هذه الكتل قد يكون هناك العديد من الأجزاء المحددة بعلامة '|'."
+	},
+	"templateFormulaExplanation": {
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : إذا {{1}} فارغ، فسيتم إستبدال الكتلة بــ {{2}}."
@@ -5698,6 +5722,12 @@
 	},
 	"saveTemplateLabel": {
 		"message": "إحفظ قالب"
+	},
+	"applyTemplateLabel": {
+		"message": "??Apply template??"
+	},
+	"createTemplateLabel": {
+		"message": "??Create template??"
 	},
 	"convertVCardsLabel": {
 		"message": "حوّل vCards"
