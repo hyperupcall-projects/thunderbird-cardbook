@@ -1062,12 +1062,14 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 		validateDateFields: function () {
 			var dateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId, wdw_cardEdition.workingCard.version);
 			for (var field of cardbookRepository.dateFields) {
-				var myValue = document.getElementById(field + 'Datepicker').value.trim();
-				if (myValue.length > 0) {
-					var isDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(myValue, dateFormat);
-					if (isDate == "WRONGDATE") {
-						cardbookNotifications.setNotification(cardEditionNotification.errorNotifications, "dateEntry2Wrong", [myValue, dateFormat]);
-						return false;
+				if (document.getElementById(field + 'Datepicker')) {
+					var myValue = document.getElementById(field + 'Datepicker').value.trim();
+					if (myValue.length > 0) {
+						var isDate = cardbookRepository.cardbookDates.convertDateStringToDateUTC(myValue, dateFormat);
+						if (isDate == "WRONGDATE") {
+							cardbookNotifications.setNotification(cardEditionNotification.errorNotifications, "dateEntry2Wrong", [myValue, dateFormat]);
+							return false;
+						}
 					}
 				}
 			}
@@ -1130,7 +1132,9 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				cardbookWindowUtils.displayPref(aCard.version);
 				var dateFormat = cardbookRepository.getDateFormat(wdw_cardEdition.workingCard.dirPrefId, wdw_cardEdition.workingCard.version);
 				for (var field of cardbookRepository.dateFields) {
-					document.getElementById(field + 'Datepicker').value = cardbookRepository.cardbookDates.getDateStringFromVCardDate(aCard[field], dateFormat);
+					if (document.getElementById(field + 'Datepicker')) {
+						document.getElementById(field + 'Datepicker').value = cardbookRepository.cardbookDates.getDateStringFromVCardDate(aCard[field], dateFormat);
+					}
 				}
 			} else {
 				cardbookWindowUtils.adjustFields();
@@ -1462,13 +1466,11 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				aCard[media].extension = document.getElementById(media + 'ExtensionTextBox').value;
 			}
 
-			var typesList = [ 'email', 'tel', 'url', 'adr' ];
-			for (var type of typesList) {
-				aCard[type] = cardbookWindowUtils.getAllTypes(type, true);
+			for (let field of cardbookRepository.multilineFields) {
+				aCard[field] = cardbookWindowUtils.getAllTypes(field, true);
 			}
-			aCard.impp = cardbookWindowUtils.getIMPPTypes();
 
-			var keys = cardbookWindowUtils.getAllKeys(type, true);
+			var keys = cardbookWindowUtils.getAllKeys(true);
 			var re = /[\n\u0085\u2028\u2029]|\r\n?/g;
 			keys = keys.map(key => {
 				key.value = key.value.replace(/-----(BEGIN|END) PGP PUBLIC KEY BLOCK-----/g, "").trim().replace(re, "\\r\\n"); //key.value.replaceAll("\n", "\\n").replaceAll("\r", "\\r");

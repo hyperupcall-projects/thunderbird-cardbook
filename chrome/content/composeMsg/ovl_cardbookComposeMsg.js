@@ -44,7 +44,7 @@ var ovl_cardbookComposeMsg = {
 	newInCardBook: function() {
 		try {
 			let myNewCard = new cardbookCardParser();
-			let dirPrefId = ""
+			let dirPrefId = "";
 			for (let account of cardbookRepository.cardbookAccounts) {
 				if (account[1] && account[5] && (account[6] != "SEARCH")) {
 					dirPrefId = account[4];

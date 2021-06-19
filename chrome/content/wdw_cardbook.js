@@ -447,7 +447,17 @@ if ("undefined" == typeof(wdw_cardbook)) {
 
 		createTemplate: function () {
 			var myNewCard = new cardbookCardParser();
-			wdw_cardbook.createCard(myNewCard, "EditTemplate");
+			let dirPrefId = "";
+			for (let account of cardbookRepository.cardbookAccounts) {
+				if (account[1] && account[5] && (account[6] != "SEARCH")) {
+					dirPrefId = account[4];
+					break;
+				}
+			}
+			if (dirPrefId) {
+				myNewCard.dirPrefId = dirPrefId;
+				wdw_cardbook.createCard(myNewCard, "EditTemplate");
+			}
 		},
 
 		createCard: function (aCard, aEditionMode) {

@@ -53,22 +53,18 @@ if ("undefined" == typeof(wdw_templateEdition)) {
 			}
 		},
 
-		saveTemplate: function () {
-			if (wdw_cardEdition.validate()) {
-				cardbookWindowUtils.callFilePicker("fileCreationTPLTitle", "SAVE", "TPL", "", "", wdw_templateEdition.saveTemplateNext);
-			}
+		saveTemplate: function (aCardIn, aCardOut, aMode) {
+			cardbookWindowUtils.callFilePicker("fileCreationTPLTitle", "SAVE", "TPL", "", "", wdw_templateEdition.saveTemplateNext, aCardOut);
 		},
 
-		saveTemplateNext: async function (aFile) {
+		saveTemplateNext: async function (aFile, aCardOut) {
 			try {
 				if (!(aFile.exists())) {
 					aFile.create(Components.interfaces.nsIFile.NORMAL_FILE_TYPE, 420);
 				}
 
-				var myOutCard = new cardbookCardParser();
-				wdw_cardEdition.calculateResult(myOutCard);
-
-				cardbookRepository.cardbookUtils.writeContentToFile(aFile.path, await cardbookRepository.cardbookUtils.getvCardForEmail(myOutCard), "UTF8");
+				let content = await cardbookRepository.cardbookUtils.getvCardForEmail(aCardOut);
+				cardbookRepository.cardbookUtils.writeContentToFile(aFile.path, content, "UTF8");
 			} catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("saveTemplateNext error : " + e, "Error");
 			}
@@ -108,7 +104,6 @@ if ("undefined" == typeof(wdw_templateEdition)) {
 							return;
 						}
 
-						console.log("test calculateResult myTempCard : " + myTempCard.toSource())
 						let listFields = ["prefixname", "firstname", "othername", "lastname", "suffixname", "nickname", "org", "title", "role"]
 						for (let field of listFields) {
 							if (myTempCard[field] == "" && myTemplateCard[field] != "") {
@@ -122,17 +117,13 @@ if ("undefined" == typeof(wdw_templateEdition)) {
 						let myN = [myTempCard.prefixname, myTempCard.firstname, myTempCard.othername, myTempCard.lastname,
 									myTempCard.suffixname, myTempCard.nickname];
 						let data = cardbookRepository.cardbookUtils.getFnDataForFormula(myN, myOrg);
-						console.log("test data : " + data.toSource())
 						
 						function stringify(aEntryLine) {
-							return aEntryLine[0].join(",") + "," + aEntryLine[1].join(",") +
-												"," + aEntryLine[2] + "," + aEntryLine[3].join(",");
+							return aEntryLine[0].join(",");
 						};
 						function addIfMissing(aEntryLine, aEntryLines) {
 							let lineToAdd = stringify(aEntryLine);
-							console.log("test lineToAdd : " + lineToAdd.toSource())
 							for (let entryLine of aEntryLines) {
-								console.log("test JSON.stringify(entryLine) : " + JSON.stringify(entryLine).toSource())
 								if (stringify(entryLine) == lineToAdd) {
 									return;
 								}
@@ -143,13 +134,11 @@ if ("undefined" == typeof(wdw_templateEdition)) {
 							if (type == "adr") {
 								for (let entryLine of myTemplateCard[type]) {
 									addIfMissing(entryLine, myTempCard[type])
-									// myTempCard[type].push(entryLine);
 								}
 							} else {
 								for (let entryLine of myTemplateCard[type]) {
 									entryLine[0][0] = cardbookRepository.cardbookUtils.getStringFromFormula(entryLine[0][0], data).toLowerCase();
 									addIfMissing(entryLine, myTempCard[type])
-									// myTempCard[type].push(entryLine);
 								}
 							}
 						}

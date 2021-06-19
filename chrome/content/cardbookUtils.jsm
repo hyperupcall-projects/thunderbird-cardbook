@@ -766,10 +766,9 @@ var cardbookUtils = {
 	},
 
 	getDisplayedNameFromRest: function(aCard) {
-		for (var i in cardbookRepository.multilineFields) {
-			let myType = cardbookRepository.multilineFields[i];
-			if (aCard[myType][0]) {
-				aCard.fn = aCard[myType][0][0][0];
+		for (let field of cardbookRepository.multilineFields) {
+			if (aCard[field][0]) {
+				aCard.fn = aCard[field][0][0][0];
 				if (aCard.fn != "") {
 					return;
 				}

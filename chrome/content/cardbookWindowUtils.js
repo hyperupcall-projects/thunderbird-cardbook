@@ -864,18 +864,17 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				}
 			} else {
 				cardbookElementTools.deleteRowsAllTypes();
-				for (var i in cardbookRepository.multilineFields) {
-					let myType = cardbookRepository.multilineFields[i];
+				for (let field of cardbookRepository.multilineFields) {
 					if (aReadOnly) {
-						if (aCard[myType].length > 0) {
-							cardbookWindowUtils.constructStaticRows(aCard.dirPrefId, myType, aCard[myType], aCard.version);
+						if (aCard[field].length > 0) {
+							cardbookWindowUtils.constructStaticRows(aCard.dirPrefId, field, aCard[field], aCard.version);
 						}
 					} else {
-						if (myType == "impp") {
-							cardbookRepository.cardbookTypes.loadIMPPs(aCard[myType]);
-							cardbookRepository.cardbookUtils.sortMultipleArrayByString(aCard[myType],1,1);
+						if (field == "impp") {
+							cardbookRepository.cardbookTypes.loadIMPPs(aCard[field]);
+							cardbookRepository.cardbookUtils.sortMultipleArrayByString(aCard[field],1,1);
 						}
-						cardbookWindowUtils.constructDynamicRows(myType, aCard[myType], aCard.version);
+						cardbookWindowUtils.constructDynamicRows(field, aCard[field], aCard.version);
 					}
 				}
 				if (aReadOnly) {
@@ -1080,9 +1079,8 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			}
 			return result;
 		},
-			
+
 		getTypeForLine: function (aType, aIndex) {
-			var myLineResult = [];
 			var myLineTypeResult = cardbookWindowUtils.getPrefForLine(aType, aIndex);
 
 			if (document.getElementById(aType + '_' + aIndex + '_othersTypesBox')) {
@@ -1143,6 +1141,26 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 						break;
 					}
 				}
+			} else if (aType == "impp") {
+				var myLineTypeValue = [];
+				myLineTypeValue.push(document.getElementById(aType + '_' + aIndex + '_valueBox').value);
+				if (myLineTypeValue.join("") != "") {
+					function removeServiceType(element) {
+						return (element == element.replace(/^X-SERVICE-TYPE=/i, ""));
+					}
+					myLineTypeResult = myLineTypeResult.filter(removeServiceType);
+					var code = "";
+					if (document.getElementById(aType + '_' + aIndex + '_menulistIMPP').value) {
+						code = document.getElementById(aType + '_' + aIndex + '_menulistIMPP').value
+					}
+					var serviceLine = cardbookRepository.cardbookTypes.getIMPPLineForCode(code);
+
+					if (serviceLine[0]) {
+						var myRegexp = new RegExp("^" + serviceLine[2] + ":");
+						myLineTypeValue[0] = myLineTypeValue[0].replace(myRegexp, "");
+						myLineTypeValue[0] = serviceLine[2] + ":" + myLineTypeValue[0];
+					}
+				}
 			} else {
 				var myLineTypeValue = [ "" ];
 				if (document.getElementById(aType + '_' + aIndex + '_valueBox').value) {
@@ -1150,41 +1168,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				}
 			}
 			
-			if (aType == "impp" && document.getElementById(aType + '_' + aIndex + '_menulistIMPP').selectedItem) {
-				return [myLineTypeValue, myLineTypeResult, myPgName, myOutputPg, document.getElementById(aType + '_' + aIndex + '_menulistIMPP').value];
-			} else {
-				return [myLineTypeValue, myLineTypeResult, myPgName, myOutputPg, ""];
-			}
-		},
-
-		getIMPPTypes: function () {
-			var i = 0;
-			var myResult = [];
-			while (true) {
-				if (document.getElementById('impp_' + i + '_hbox')) {
-					var lineResult = cardbookWindowUtils.getTypeForLine('impp', i);
-					if (lineResult[0].join("") != "") {
-						function removeServiceType(element) {
-							return (element == element.replace(/^X-SERVICE-TYPE=/i, ""));
-						}
-						lineResult[1] = lineResult[1].filter(removeServiceType);
-						lineResult[1].push("X-SERVICE-TYPE=" + lineResult[4]);
-
-						var myValue = lineResult[0].join(" ");
-						serviceLine = cardbookRepository.cardbookTypes.getIMPPLineForCode(lineResult[4])
-						if (serviceLine[0]) {
-							var myRegexp = new RegExp("^" + serviceLine[2] + ":");
-							myValue = myValue.replace(myRegexp, "");
-							myValue = serviceLine[2] + ":" + myValue;
-						}
-						myResult.push([[myValue], lineResult[1], "", []]);
-					}
-					i++;
-				} else {
-					break;
-				}
-			}
-			return myResult;
+			return [myLineTypeValue, myLineTypeResult, myPgName, myOutputPg];
 		},
 
 		getAllTypes: function (aType, aRemoveNull) {
@@ -1194,7 +1178,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				if (document.getElementById(aType + '_' + i + '_hbox')) {
 					var lineResult = cardbookWindowUtils.getTypeForLine(aType, i);
 					if (lineResult[0].join("") != "" || !aRemoveNull) {
-						myResult.push(lineResult);
+						myResult.push([lineResult[0], lineResult[1], lineResult[2], lineResult[3]]);
 					}
 					i++;
 				} else {
@@ -1496,14 +1480,13 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 
 		displayPref: function (aVersion) {
 			var usePreferenceValue = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.usePreferenceValue");
-			for (var i in cardbookRepository.multilineFields) {
-				let myType = cardbookRepository.multilineFields[i];
-				if (document.getElementById(myType + 'Groupbox')) {
+			for (let field of cardbookRepository.multilineFields) {
+				if (document.getElementById(field + 'Groupbox')) {
 					var j = 0;
 					while (true) {
-						if (document.getElementById(myType + '_' + j + '_prefWeightBox')) {
-							var myPrefWeightBoxLabel = document.getElementById(myType + '_' + j + '_prefWeightBoxLabel');
-							var myPrefWeightBox = document.getElementById(myType + '_' + j + '_prefWeightBox');
+						if (document.getElementById(field + '_' + j + '_prefWeightBox')) {
+							var myPrefWeightBoxLabel = document.getElementById(field + '_' + j + '_prefWeightBoxLabel');
+							var myPrefWeightBox = document.getElementById(field + '_' + j + '_prefWeightBox');
 							if (aVersion === "4.0" && usePreferenceValue) {
 								myPrefWeightBoxLabel.removeAttribute('hidden');
 								myPrefWeightBox.removeAttribute('hidden');
@@ -1511,7 +1494,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 								myPrefWeightBoxLabel.setAttribute('hidden', 'true');
 								myPrefWeightBox.setAttribute('hidden', 'true');
 							}
-							if (document.getElementById(myType + '_' + j + '_PrefImage').getAttribute('haspref')) {
+							if (document.getElementById(field + '_' + j + '_PrefImage').getAttribute('haspref')) {
 								myPrefWeightBoxLabel.removeAttribute('readonly');
 							} else {
 								myPrefWeightBoxLabel.setAttribute('readonly', 'true');

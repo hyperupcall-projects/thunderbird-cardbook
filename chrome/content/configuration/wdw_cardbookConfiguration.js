@@ -1424,9 +1424,8 @@ var wdw_cardbookConfiguration = {
 		for (var i in ABTypes) {
 			var myABType = ABTypes[i];
 			wdw_cardbookConfiguration.allTypes[myABType] = {};
-			for (var j in cardbookRepository.multilineFields) {
-				let myType = cardbookRepository.multilineFields[j];
-				wdw_cardbookConfiguration.allTypes[myABType][myType] = cardbookRepository.cardbookTypes.getTypes(myABType, myType, false);
+			for (let field of cardbookRepository.multilineFields) {
+				wdw_cardbookConfiguration.allTypes[myABType][field] = cardbookRepository.cardbookTypes.getTypes(myABType, field, false);
 			}
 		}
 	},
