@@ -8,6 +8,7 @@ Services.scriptloader.loadSubScript("chrome://cardbook/content/indexedDB/cardboo
 Services.scriptloader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBUndo.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBImage.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBMailPop.js", window, "UTF-8");
+Services.scriptloader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBPrefDispName.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookIDBSearch.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookActions.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js", window, "UTF-8");
@@ -678,9 +679,9 @@ function onLoad(wasAlreadyOpen) {
 									 ondblclick="wdw_cardbook.doubleClickAccountOrCat(event);"/>
 					</tree>
 				</vbox>
-	
+
 				<splitter id="dirTreeSplitter" collapse="before" persist="state orient" class="cardbookVerticalSplitterClass"/>
-	
+
 				<box id="cardsBox" flex="1">
 					<vbox id="rightPaneUpHbox1" flex="1" persist="width height collapsed" ondragover="wdw_cardbook.canDropOnContactBox(event);" ondrop="wdw_cardbook.dragCards(event);">
 						<vbox id="searchRemoteHbox">
@@ -695,9 +696,9 @@ function onLoad(wasAlreadyOpen) {
 						   <treechildren id="cardsTreeChildren" ondragstart="wdw_cardbook.startDrag(event);" ondblclick="wdw_cardbook.doubleClickCardsTree(event);"/>
 						</tree>
 					</vbox>
-					
+
 					<splitter id="resultsSplitter" collapse="after" orient="vertical" persist="state orient" class="cardbookHorizontalSplitterClass"/>
-	
+
 					<hbox id="rightPaneDownHbox1" context="" persist="width height collapsed" class="cardbookBackgroundColorClass">
 						<vbox flex="1">
 							<vbox>

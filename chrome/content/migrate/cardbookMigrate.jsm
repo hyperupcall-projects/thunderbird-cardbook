@@ -61,7 +61,7 @@ var cardbookMigrate = {
 				if (myMapData != "") {
 					myCard[myListMap[i][2]].push([[myMapData], myListMap[i][1], "", []]);
 					if (myListMap[i][2] == "email" && myPreferDisplayName == "0") {
-						cardbookRepository.cardbookPreferDisplayNameIndex[myMapData.toLowerCase()] = 1
+						cardbookIDBPrefDispName.addPrefDispName({email: myMapData});
 					}
 				}
 			}
@@ -279,7 +279,6 @@ var cardbookMigrate = {
 				break;
 			}
 		}
-		cardbookRepository.cardbookPreferDisplayName.writePreferDisplayName();
 		cardbookRepository.writePossibleCustomFields();
 		cardbookRepository.cardbookDBCardResponse[aDirPrefIdTarget]++;
 	}

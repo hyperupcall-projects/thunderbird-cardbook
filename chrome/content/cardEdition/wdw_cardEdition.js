@@ -1371,26 +1371,18 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 
 		savePreferDisplayName: function () {
 			var i = 0;
-			var save = false;
 			while (true) {
 				if (document.getElementById('mailPopularity_' + i + '_row')) {
 					var email = document.getElementById('email_' + i + '_Textbox').value;
 					if (document.getElementById("preferDisplayNameCheckBox").getAttribute("checked") == "true") {
-						if (cardbookRepository.cardbookPreferDisplayNameIndex[email]) {
-							delete cardbookRepository.cardbookPreferDisplayNameIndex[email];
-							save = true;
-						}
+						cardbookIDBPrefDispName.removePrefDispName(email);
 					} else {
-						cardbookRepository.cardbookPreferDisplayNameIndex[email] = 1;
-						save = true;
+						cardbookIDBPrefDispName.addPrefDispName({email: email});
 					}
 					i++;
 				} else {
 					break;
 				}
-			}
-			if (save) {
-				cardbookRepository.cardbookPreferDisplayName.writePreferDisplayName();
 			}
 		},
 
