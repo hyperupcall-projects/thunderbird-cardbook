@@ -5213,9 +5213,6 @@
 	"noteTabLabel": {
 		"message": "メモ"
 	},
-	"helpTabLabel": {
-		"message": "ヘルプ"
-	},
 	"miscGroupboxLabel": {
 		"message": "雑多"
 	},
@@ -5484,7 +5481,7 @@
 		"message": "CardBookが表示名を生成する方法をカスタマイズすることができます。この式は 「()」で囲まれ、「 |」で区切られたブロックで構成されています。"
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as given name and family name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : もし {{1}} が空であれば、ブロックは {{2}} で置き換えられます。"

@@ -5121,10 +5121,10 @@
 		"message": "Nova Lista de Correspondência"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "Novo Template"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "Criar um template"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Editar"
@@ -5212,9 +5212,6 @@
 	},
 	"noteTabLabel": {
 		"message": "Notas"
-	},
-	"helpTabLabel": {
-		"message": "Ajuda"
 	},
 	"miscGroupboxLabel": {
 		"message": "Diversos"
@@ -5334,7 +5331,7 @@
 		"message": "Campos"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "Fórmulas"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Partilhar por E-mail"
@@ -5484,7 +5481,7 @@
 		"message": "É possível personalizar a forma como o CardBook gera o Nome a Mostrar. Esta fórmula consiste em blocos fechados por “()”. Nesses blocos poderá haver várias partes delimitadas por “|”."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "É possível definir templates com campos predefinidos. Por exemplo, pode-se definir um template com o e-mail ”({{2}}).({{4}})@mycompany.org”. Uma vez aplicado a um contacto que tem ”John” e ”Doe” como nome e apelido, um e-mail ”john.doe@mycompany.org” será adicionado ao contacto."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Se {{1}} estiver vazio, então o bloco será substituído por {{2}}."
@@ -5724,10 +5721,10 @@
 		"message": "Gravar modelo"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "Aplicar template"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "Criar template"
 	},
 	"convertVCardsLabel": {
 		"message": "Converter vCards"

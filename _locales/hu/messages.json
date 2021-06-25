@@ -5121,10 +5121,10 @@
 		"message": "Egy új lista létrehozása"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "Új sablon"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "Új sablon létrehozása"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Szerkesztés"
@@ -5212,9 +5212,6 @@
 	},
 	"noteTabLabel": {
 		"message": "Jegyzetek"
-	},
-	"helpTabLabel": {
-		"message": "Súgó"
 	},
 	"miscGroupboxLabel": {
 		"message": "Különféle"
@@ -5334,7 +5331,7 @@
 		"message": "Mezők"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "Képletek"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Új üzenet (névjegy melléklettel)"
@@ -5484,7 +5481,7 @@
 		"message": "Lehetőség van a megszokott módon névjegyzék állítja elő az megjelenített neve. Ez a képlet áll blokkok által közrezárt „()”. Ezekben a blokkokban sok rész lehet, amelyeket „|” határol."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "Lehetőség van előre meghatározott mezőkkel rendelkező sablonok meghatározására. Például meghatározhat egy sablont a(z) „({{2}}).({{4}})@cégem.hu” e-mail-címmel. Ha egy névjegyre alkalmazzák, amelynek keresztnévként és családnévként „János” és „Kovács” szerepel, a „jános.kovács@cégem.hu” e-mailt hozzáadjuk a névjegyhez."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Ha a(z) {{1}} üres, akkor a blokk helyébe a(z) {{2}} lép."
@@ -5724,10 +5721,10 @@
 		"message": "Sablon mentése"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "Sablon alkalmazása"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "Sablon létrehozása"
 	},
 	"convertVCardsLabel": {
 		"message": "vCard átalakítása"

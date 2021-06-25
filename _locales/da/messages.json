@@ -1132,7 +1132,7 @@
         }
 	},
 	"serverGetLabelsFailed": {
-		"message": "$P1$ : mærkater kunne ikke erhverves på server (url : $P2$, status : $P3$)",
+		"message": "$P1$ : mærkater kunne ikke erhverves fra server (url : $P2$, status : $P3$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1168,7 +1168,7 @@
         }
 	},
 	"serverGetCardLabelsFailed": {
-		"message": "$P1$ : Kontakt $P2$ : mærkater kunne ikke erhverves på server (url : $P3$, status : $P4$)",
+		"message": "$P1$ : Kontakt $P2$ : mærkater kunne ikke erhverves fra server (url : $P3$, status : $P4$)",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1872,7 +1872,7 @@
         }
 	},
 	"addressbookDeleted": {
-		"message": "$P1$ : Adressebog lukket",
+		"message": "$P1$ : Adressebog slettet",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -5118,13 +5118,13 @@
 		"message": "Ny liste"
 	},
 	"cardbookToolbarAddListButtonTooltip": {
-		"message": "Ny mailingliste"
+		"message": "Opret en ny liste"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "Ny skabelon"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "Opret en ny skabelon"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Rediger"
@@ -5212,9 +5212,6 @@
 	},
 	"noteTabLabel": {
 		"message": "Noter"
-	},
-	"helpTabLabel": {
-		"message": "Hjælp"
 	},
 	"miscGroupboxLabel": {
 		"message": "Diverse"
@@ -5331,10 +5328,10 @@
 		"message": "Definition"
 	},
 	"fieldsLabel": {
-		"message": "??Fields??"
+		"message": "Felter"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "Formler"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Del via e-mail"
@@ -5484,7 +5481,7 @@
 		"message": "Det er muligt at indstille den måde CardBook formaterer sine viste navne. Denne formel består af blokke omgivet af “()”. I disse blokke kan der være mange dele adskilt af “|”."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "Det er muligt at definere skabeloner med foruddefinerede felter. For eksempel kan man definere en skabelon med e-mailen ”({{2}}).({{4}})@mycompany.org”. Når anvendt på en kontakt der har ”John” og ”Doe” som fornavn og efternavn, vil e-mailadressen ”john.doe@mycompany.org” blive tilføjet til kontakten."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Hvis {{1}} er tom vil blokken blive erstattet med {{2}}."
@@ -5724,10 +5721,10 @@
 		"message": "Gem skabelon"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "Anvend skabelon"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "Opret skabelon"
 	},
 	"convertVCardsLabel": {
 		"message": "Konverter vCards"

@@ -456,6 +456,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 			if (dirPrefId) {
 				myNewCard.dirPrefId = dirPrefId;
+				myNewCard.fn = cardbookRepository.cardbookPreferences.getFnFormula(wdw_cardEdition.workingCard.dirPrefId);
 				wdw_cardbook.createCard(myNewCard, "EditTemplate");
 			}
 		},

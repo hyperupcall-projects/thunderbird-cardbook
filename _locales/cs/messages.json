@@ -5121,10 +5121,10 @@
 		"message": "Vytvoří novou skupinu"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "Nová šablona"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "Vytvořit novou šablonu"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Upravit"
@@ -5212,9 +5212,6 @@
 	},
 	"noteTabLabel": {
 		"message": "Poznámky"
-	},
-	"helpTabLabel": {
-		"message": "Nápověda"
 	},
 	"miscGroupboxLabel": {
 		"message": "Další"
@@ -5334,7 +5331,7 @@
 		"message": "Prvky"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "Vzorce"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Sdílet e-mailem"
@@ -5484,7 +5481,7 @@
 		"message": "Generování zobrazovaného jména v CardBooku je možné přizpůsobit. Tento vzorec se skládá z bloků ohraničených “()”. V těchto blocích může být více částí oddělených “|”."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "Je možné vytvořit šablony s předdefinovanými poli. Je například možné definovat šablonu s e-mailem ”({{2}}).({{4}})@mycompany.org”. Pokud je tto šablona použita na kontakt, který má ”John” jako křestní jméno a ”Doe” jako příjmení, bude mu nastavena e-mailová adresa ”john.doe@mycompany.org”."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Pokud je {{1}} prázdný, potom je blok nahrazen obsahem {{2}}."
@@ -5724,10 +5721,10 @@
 		"message": "Uložit šablonu"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "Použít šablonu"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "Vytvořit šablonu"
 	},
 	"convertVCardsLabel": {
 		"message": "Převést vizitky"

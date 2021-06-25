@@ -625,6 +625,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				document.getElementById('classicalRows').setAttribute('hidden', 'true');
 				document.getElementById('modernRows').setAttribute('hidden', 'true');
 				document.getElementById('helpTab').setAttribute("collapsed", false);
+				document.getElementById('applyTemplateButton').setAttribute('hidden', 'true');
 			}
 			if (window.arguments[0].cardIn.isAList) {
 				document.getElementById('contactGroupbox').setAttribute('hidden', 'true');

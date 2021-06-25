@@ -1021,6 +1021,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				let found = false;
 				// first OAuth 
 				for (var j in cardbookRepository.cardbookOAuthData) {
+					if (j == "GOOGLE"){
+						continue;
+					}
 					if (email.endsWith(cardbookRepository.cardbookOAuthData[j].EMAIL_TYPE)) {
 						wdw_addressbooksAdd.createBoxesForFinds(j, email, null, cardbookRepository.cardbookOAuthData[j].VCARD_VERSIONS.toString(),
 																	cardbookRepository.cardbookOAuthData[j].ROOT_API, email);

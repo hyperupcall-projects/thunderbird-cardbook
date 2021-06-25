@@ -5213,9 +5213,6 @@
 	"noteTabLabel": {
 		"message": "Notatki"
 	},
-	"helpTabLabel": {
-		"message": "Pomoc"
-	},
 	"miscGroupboxLabel": {
 		"message": "Różne"
 	},
@@ -5484,7 +5481,7 @@
 		"message": "Można zmienić sposób w jaki CardBook generuje Wyświetlaną Nazwę. Ta formuła składa się z bloków otoczonych “()”. W tych blokach może znajdować się wiele części oddzielonych “|”."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as given name and family name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Jeśli {{1}} jest pusty to blok będzie zamieniony przez {{2}}."

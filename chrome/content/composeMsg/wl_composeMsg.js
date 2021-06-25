@@ -37,6 +37,9 @@ function onLoad(wasAlreadyOpen) {
 	// contact sidebar
 	// usefull at startup if the contact sidebar is already open
 	if (!document.getElementById("sidebar-box").hidden) {
+		if ("undefined" == typeof(setTimeout)) {
+			var { setTimeout } = ChromeUtils.import("resource://gre/modules/Timer.jsm");
+		}
 		setTimeout(toggleAddressPicker, 0, false);
 		setTimeout(toggleAddressPicker, 0, false);
 	}

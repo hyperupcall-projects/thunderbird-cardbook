@@ -1872,7 +1872,7 @@
         }
 	},
 	"addressbookDeleted": {
-		"message": "$P1$ : Libreta de direcciones cerrada",
+		"message": "$P1$ : Libreta de direcciones borrada",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -5118,13 +5118,13 @@
 		"message": "Nueva lista"
 	},
 	"cardbookToolbarAddListButtonTooltip": {
-		"message": "Nueva lista de correo"
+		"message": "Crear una nueva lista"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "Nueva plantilla"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "Crear una nueva plantilla"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Editar"
@@ -5172,7 +5172,7 @@
 		"message": "Búsqueda guardada"
 	},
 	"cardbookToolbarComplexSearchTooltip": {
-		"message": "Crea una nueva carpeta de búsqueda guardada"
+		"message": "Crear una nueva carpeta de búsqueda guardada"
 	},
 	"cardbookToolbarNewEventLabel": {
 		"message": "Evento"
@@ -5212,9 +5212,6 @@
 	},
 	"noteTabLabel": {
 		"message": "Notas"
-	},
-	"helpTabLabel": {
-		"message": "Ayuda"
 	},
 	"miscGroupboxLabel": {
 		"message": "Diverso"
@@ -5334,7 +5331,7 @@
 		"message": "Campos"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "Fórmulas"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Compartir por correo electrónico"
@@ -5484,7 +5481,7 @@
 		"message": "Es posible configurar el formato del campo “Nombre mostrado” generado por Cardbook. La fórmula consiste en bloques delimitados por “()”. Estos bloques pueden contener varias partes delimitadas por “|”."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "Es posible definir plantillas con campos predefinidos. Por ejemplo, se puede definir una plantilla con el correo electrónico ”({{2}}).({{4}})@mycompany.org”. Una vez aplicado a un contacto que tiene ”John” y ”Doe” como primer nombre y nombre de pila, se añadirá el correo electrónico ”john.doe@mycompany.org” al contacto."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}): Si {{1}} está vacío, entonces el bloque será reemplazado por {{2}}."
@@ -5724,10 +5721,10 @@
 		"message": "Guardar el modelo"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "Aplicar plantilla"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "Crear plantilla"
 	},
 	"convertVCardsLabel": {
 		"message": "Convertir las vCards"

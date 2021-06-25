@@ -5213,9 +5213,6 @@
 	"noteTabLabel": {
 		"message": "Σημειώσεις"
 	},
-	"helpTabLabel": {
-		"message": "Βοήθεια"
-	},
 	"miscGroupboxLabel": {
 		"message": "Διάφορα"
 	},
@@ -5484,7 +5481,7 @@
 		"message": "Είναι δυνατό να προσαρμόσετε τον τρόπο με τον οποίο οι επαφές δημιουργούν το εμφανιζόμενο όνομα. Αυτός ο τύπος συνίσταται σε μπλοκ που περικλείονται από το «()». ??In these blocks there might be many parts delimited by «|».??"
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as given name and family name, an email ”john.doe@mycompany.org” will be added to the contact.??"
 	},
 	"formulaExplanation1": {
 		"message": "??({{1}}|{{2}}) : If {{1}} is empty, then the block will be replaced by {{2}}.??"

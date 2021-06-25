@@ -1872,7 +1872,7 @@
         }
 	},
 	"addressbookDeleted": {
-		"message": "$P1$ : Agendă închisă",
+		"message": "$P1$ : Agendă ștearsă",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -5118,13 +5118,13 @@
 		"message": "Listă nouă"
 	},
 	"cardbookToolbarAddListButtonTooltip": {
-		"message": "Creează o listă nouă cu adrese de email"
+		"message": "Creează o listă nouă"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "Șablon nou"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "Creează un șablon nou"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Modifică"
@@ -5212,9 +5212,6 @@
 	},
 	"noteTabLabel": {
 		"message": "Notițe"
-	},
-	"helpTabLabel": {
-		"message": "Ajutor"
 	},
 	"miscGroupboxLabel": {
 		"message": "Diverse"
@@ -5334,7 +5331,7 @@
 		"message": "Câmpuri"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "Formule"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Distribuie prin email"
@@ -5484,7 +5481,7 @@
 		"message": "Este posibil să personalizezi modul în care CardBook generează numele afișat. Această formulă constă în blocuri închise de „()”. În aceste blocuri pot exista mai multe părți delimitate de „|”."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "Este posibil să definiți șabloane cu câmpuri predefinite. De exemplu, se poate defini un șablon cu e-mailul „({{2}}).({{4}})@mycompany.org”. Odată aplicat unui contact care are „John” și „Doe” ca prenume și nume, va fi adăugată adresa de e-mail „john.doe@mycompany.org” la contact."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Dacă {{1}} este gol, atunci blocul va fi înlocuit de {{2}}."
@@ -5724,10 +5721,10 @@
 		"message": "Salvează șablonul"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "Aplică șablonul"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "Creează șablon"
 	},
 	"convertVCardsLabel": {
 		"message": "Convertește vCard-urile"

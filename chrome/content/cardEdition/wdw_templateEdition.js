@@ -7,6 +7,7 @@ if ("undefined" == typeof(wdw_templateEdition)) {
 		createTemplate: function () {
 			let myCard = new cardbookCardParser();
 			myCard.dirPrefId = wdw_cardEdition.workingCard.dirPrefId;
+			myCard.fn = cardbookRepository.cardbookPreferences.getFnFormula(wdw_cardEdition.workingCard.dirPrefId);
 			cardbookWindowUtils.openEditionWindow(myCard, "EditTemplate");
 		},
 
@@ -27,13 +28,15 @@ if ("undefined" == typeof(wdw_templateEdition)) {
 
 		loadTemplateNext2: function (aContent) {
 			if (aContent) {
- 				let re = /[\n\u0085\u2028\u2029]|\r\n?/;
+				let re = /[\n\u0085\u2028\u2029]|\r\n?/;
 				let fileContentArray = cardbookRepository.cardbookUtils.cleanArrayWithoutTrim(aContent.split(re));
 				let fileContentArrayLength = fileContentArray.length
 				let cardContent = "";
 				for (let i = 0; i < fileContentArrayLength; i++) {
 					if (fileContentArray[i].toUpperCase().startsWith("BEGIN:VCARD")) {
 						cardContent = fileContentArray[i];
+					} else if (fileContentArray[i].toUpperCase() == "FN:") {
+						cardContent = cardContent + "\r\n" + "FN:" + cardbookRepository.cardbookPreferences.getFnFormula(wdw_cardEdition.workingCard.dirPrefId);
 					} else if (fileContentArray[i].toUpperCase().startsWith("END:VCARD")) {
 						cardContent = cardContent + "\r\n" + fileContentArray[i];
 						let myTemplateCard = new cardbookCardParser(cardContent, "", "", wdw_cardEdition.workingCard.dirPrefId);
@@ -117,7 +120,14 @@ if ("undefined" == typeof(wdw_templateEdition)) {
 						let myN = [myTempCard.prefixname, myTempCard.firstname, myTempCard.othername, myTempCard.lastname,
 									myTempCard.suffixname, myTempCard.nickname];
 						let data = cardbookRepository.cardbookUtils.getFnDataForFormula(myN, myOrg);
-						
+
+						if (myTemplateCard.fn.includes("{{")) {
+							myTempCard.fn = cardbookRepository.cardbookUtils.getStringFromFormula(myTemplateCard.fn, data);
+						} else {
+							let myFnFormula = cardbookRepository.cardbookPreferences.getFnFormula(aDirPrefId);
+							myTempCard.fn = cardbookRepository.cardbookUtils.getStringFromFormula(myFnFormula, data);
+						}
+
 						function stringify(aEntryLine) {
 							return aEntryLine[0].join(",");
 						};

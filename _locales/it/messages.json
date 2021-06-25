@@ -5121,10 +5121,10 @@
 		"message": "Crea una nuova lista"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "Nuovo Modello"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "Crea un nuovo modello"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Modifica"
@@ -5212,9 +5212,6 @@
 	},
 	"noteTabLabel": {
 		"message": "Note"
-	},
-	"helpTabLabel": {
-		"message": "Supporto"
 	},
 	"miscGroupboxLabel": {
 		"message": "Varie"
@@ -5334,7 +5331,7 @@
 		"message": "Campi"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "Formule"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "Condividi con email"
@@ -5484,7 +5481,7 @@
 		"message": "È possibile personalizzare il modo in cui CardBook genera il suo Nome Visualizzato. Questa formula consiste in blocchi racchiusi tra «()». In questi blocchi potrebbero esserci molte parti delimitate da «|»."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "E' possibile definire modelli con campi predefiniti. Ad esempio si può definire un modello con l'email «({{2}}).({{4}})@mycompany.org». Una volta applicato a un contatto che ha «John» e «Doe» come nome e cognome, verrà aggiunta una email «john.doe@mycompany.org» al contatto."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Se {{1}} è vuoto, il blocco verrà sostituito da {{2}}."
@@ -5724,10 +5721,10 @@
 		"message": "Salva modello"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "Applica modello"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "Crea modello"
 	},
 	"convertVCardsLabel": {
 		"message": "Converti vCard"

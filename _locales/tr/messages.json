@@ -5121,10 +5121,10 @@
 		"message": "Yeni Posta Listesi"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "Yeni Şablon"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "Yeni bir şablon oluştur"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "Düzenle"
@@ -5212,9 +5212,6 @@
 	},
 	"noteTabLabel": {
 		"message": "Notlar"
-	},
-	"helpTabLabel": {
-		"message": "Yardım"
 	},
 	"miscGroupboxLabel": {
 		"message": "Çeşitli"
@@ -5334,7 +5331,7 @@
 		"message": "Alanlar"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "Formüller"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "E-posta ile paylaş"
@@ -5484,25 +5481,25 @@
 		"message": "CardBook'un Görünen İsim'i oluşturmasının özelleştirmesi mümkündür. Bu ilinti \"()\" ile kapatılmış bloklardan oluşur. Bu bloklarda “|” ile ayrılmış çok sayıda parça olabilir. "
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as firstname and given name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "Şablonları, önceden tanımlanmış alanlarla tanımlamak mümkündür. Örneğin biri, bir şablonu şu e-posta ile tanımlayabilir ”({{2}}).({{4}})@sirketim.org”. ”Falan” ve ”Falankes” şeklinde isim ve soyisme sahip bir kişiye bu şablon uygulanırsa, ”falan.falankes@sirketim.org” şeklinde bir e-posta rehbere eklenmiş olur."
 	},
 	"formulaExplanation1": {
-		"message": "({{1}}|{{2}}) : Eğer {{1}} boşsa, blok şununla değiştirilecek {{2}}."
+		"message": "({{1}}|{{2}}) : Eğer {{1}} boşsa, blok {{2}} ile değiştirilecek."
 	},
 	"formulaExplanation2": {
-		"message": "({{1}}|{{2}}|{{3}}) : Eğer {{1}} eşitse {{2}}, blok şununla değiştirilecek {{3}}."
+		"message": "({{1}}|{{2}}|{{3}}) : Eğer {{1}} {{2}}'ye eşitse, blok {{3}} ile değiştirilecek."
 	},
 	"formulaExplanation3": {
-		"message": "({{1}}|{{2}}|{{3}}|{{4}}) : Eğer {{1}} eşitse {{2}}, blok şununla değiştirilecek {{3}}, başka şununla {{4}}."
+		"message": "({{1}}|{{2}}|{{3}}|{{4}}) : Eğer {{1}} {{2}}'ye eşitse, blok {{3}} veya {{4}} ile değiştirilecek."
 	},
 	"formulaExplanation4": {
-		"message": "({{1}}|*|{{2}}|{{3}}|{{4}}) : Eğer {{1}} içerirse {{2}}, blok şununla değiştirilecek {{3}}, başka bununla {{4}}."
+		"message": "({{1}}|*|{{2}}|{{3}}|{{4}}) : Eğer {{1}} {{2}}'yi içerirse, blok {{3}} ya da {{4}} ile değiştirilecek."
 	},
 	"formulaExplanation5": {
-		"message": "({{1}}|^|{{2}}|{{3}}|{{4}}) : Eğer {{1}} ile başlarsa {{2}}, blok şununla değiştirilecek {{3}}, başka şununla {{4}}."
+		"message": "({{1}}|^|{{2}}|{{3}}|{{4}}) : Eğer {{1}} {{2}} ile başlarsa, blok {{3}} ya da {{4}} ile değiştirilecek."
 	},
 	"formulaExplanation6": {
-		"message": "({{1}}|$|{{2}}|{{3}}|{{4}}) : Eğer {{1}} ile biterse {{2}}, blok şununla değiştirilecek {{3}}, başka şununla {{4}}."
+		"message": "({{1}}|$|{{2}}|{{3}}|{{4}}) : Eğer {{1}} , {{2}} ile biterse blok {{3}} ya da {{4}} ile değiştirilecek."
 	},
 	"settingsTitlelabel": {
 		"message": "Yazdırma Seçenekleri"
@@ -5724,10 +5721,10 @@
 		"message": "Şablonu kaydet"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "Şablon uygula"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "Şablon oluştur"
 	},
 	"convertVCardsLabel": {
 		"message": "vCards'ı Dönüştür"
