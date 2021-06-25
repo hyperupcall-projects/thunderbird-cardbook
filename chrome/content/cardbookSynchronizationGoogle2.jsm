@@ -1222,12 +1222,16 @@ var cardbookSynchronizationGoogle2 = {
 			}
 		}
 		if (cardbookSynchronizationGoogle2.contacts[aCard.dirPrefId][aCard.uid]) {
-			for (let membership of cardbookSynchronizationGoogle2.contacts[aCard.dirPrefId][aCard.uid].memberships) {
-				if (!GoogleContact.memberships) {
-					GoogleContact.memberships = [];
-				}
-				if (cardbookSynchronizationGoogle2.skippedLabels[aCard.dirPrefId].includes(membership.contactGroupMembership.contactGroupId)) {
-					GoogleContact.memberships.push(membership);
+			if (cardbookSynchronizationGoogle2.contacts[aCard.dirPrefId][aCard.uid].memberships) {
+				for (let membership of cardbookSynchronizationGoogle2.contacts[aCard.dirPrefId][aCard.uid].memberships) {
+					if (!GoogleContact.memberships) {
+						GoogleContact.memberships = [];
+					}
+					if (membership.contactGroupMembership && membership.contactGroupMembership.contactGroupId) {
+						if (cardbookSynchronizationGoogle2.skippedLabels[aCard.dirPrefId].includes(membership.contactGroupMembership.contactGroupId)) {
+							GoogleContact.memberships.push(membership);
+						}
+					}
 				}
 			}
 		}
