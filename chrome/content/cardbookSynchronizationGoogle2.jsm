@@ -625,26 +625,22 @@ var cardbookSynchronizationGoogle2 = {
 								cardbookRepository.cardbookServerSyncCompareCardWithCacheTotal[aConnection.connPrefId]++;
 							}
 						}
-						if (responseJSON.nextPageToken == null) {
-							for (let uid in cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId]) {
-								let card = cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid];
-								let aCardConnection = {accessToken: aConnection.accessToken, connPrefId: aConnection.connPrefId, connUrl: card.href, connDescription: aConnection.connDescription,
-														connUser: aConnection.connUser};
-								await cardbookSynchronizationGoogle2.compareServerCardWithCache(aCardConnection, uid, card.etag, uid);
-								if (cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid]) {
-									delete cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid];
-									cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aCardConnection.connPrefId]--;
-								}
+					}
+					if (responseJSON.nextPageToken == null) {
+						for (let uid in cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId]) {
+							let card = cardbookSynchronizationGoogle2.contacts[aConnection.connPrefId][uid];
+							let aCardConnection = {accessToken: aConnection.accessToken, connPrefId: aConnection.connPrefId, connUrl: card.href, connDescription: aConnection.connDescription,
+													connUser: aConnection.connUser};
+							await cardbookSynchronizationGoogle2.compareServerCardWithCache(aCardConnection, uid, card.etag, uid);
+							if (cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid]) {
+								delete cardbookRepository.cardbookCardsFromCache[aCardConnection.connPrefId][uid];
+								cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aCardConnection.connPrefId]--;
 							}
-							await cardbookSynchronizationGoogle2.handleRemainingCardCache(aConnection);
-						} else {
-							cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
-							cardbookSynchronizationGoogle2.googleSyncContacts(aConnection, responseJSON.nextPageToken)
 						}
+						await cardbookSynchronizationGoogle2.handleRemainingCardCache(aConnection);
 					} else {
-						console.debug(responseJSON);
-						cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "googleSyncContacts", aConnection.connUrl, status], "Error");
-						cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
+						cardbookRepository.cardbookServerSyncRequest[aConnection.connPrefId]++;
+						cardbookSynchronizationGoogle2.googleSyncContacts(aConnection, responseJSON.nextPageToken)
 					}
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
 				} else {
