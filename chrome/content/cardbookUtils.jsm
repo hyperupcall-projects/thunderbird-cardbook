@@ -2236,7 +2236,7 @@ var cardbookUtils = {
 			if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].forget) {
 				continue;
 			}
-			if (aType == 'APPLE') {
+			if (aType == 'APPLE' || aType == 'YAHOO') {
 				cardbookRepository.cardbookServerValidation[aDirPrefId][url].version = [ "3.0" ];
 			}
 			if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName) {

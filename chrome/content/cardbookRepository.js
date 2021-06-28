@@ -366,30 +366,15 @@ var cardbookRepository = {
 							REFRESH_REQUEST_URL:        "https://accounts.google.com/o/oauth2/token",
 							REFRESH_REQUEST_TYPE:       "POST",
 							REFRESH_REQUEST_GRANT_TYPE: "refresh_token",
-							ROOT_API:                   "https://www.googleapis.com"},
-						"YAHOO": {
-							EMAIL_TYPE:                 "@yahoo.com",
-							VCARD_VERSIONS:             [ "3.0" ],
-							CLIENT_ID:                  "dj0yJmk9eWRXYWc2QmNYWndYJmQ9WVdrOVZuVkdlazl3TXpZbWNHbzlNQS0tJnM9Y29uc3VtZXJzZWNyZXQmeD0xOQ--",
-							CLIENT_SECRET:              "a2d17e955c6c96e4d3ec08cff76f4c39fe084f78",
-							REDIRECT_URI:               "oob",
-							REDIRECT_TITLE:             "Sharing approval",
-							AUTH_PREFIX_CONTACTS:       "chrome://cardbook/oauth",
-							RESPONSE_TYPE:              "code",
-							LANGUAGE:                   "en-us",
-							OAUTH_URL:                  "https://api.login.yahoo.com/oauth2/request_auth",
-							TOKEN_REQUEST_URL:          "https://api.login.yahoo.com/oauth2/get_token",
-							TOKEN_REQUEST_TYPE:         "POST",
-							TOKEN_REQUEST_GRANT_TYPE:   "authorization_code",
-							REFRESH_REQUEST_URL:        "https://api.login.yahoo.com/oauth2/get_token",
-							REFRESH_REQUEST_TYPE:       "POST",
-							REFRESH_REQUEST_GRANT_TYPE: "refresh_token",
-							ROOT_API:                   "https://carddav.address.yahoo.com"}
+							ROOT_API:                   "https://www.googleapis.com"}
 						},
 
 	APPLE_API: "https://contacts.icloud.com",
 	APPLE_VCARD_VERSIONS: [ "3.0" ],
-	
+
+	YAHOO_API: "https://carddav.address.yahoo.com",
+	YAHOO_VCARD_VERSIONS: [ "3.0" ],
+
 	cardbookBirthdayPopup: 0,
 
 	// actions
@@ -2221,7 +2206,7 @@ var cardbookRepository = {
 
 	getDateFormat: function (aDirPrefId, aVersion) {
 		var myType = cardbookRepository.cardbookPreferences.getType(aDirPrefId);
-		if ( myType == 'GOOGLE' || myType == 'APPLE') {
+		if ( myType == 'GOOGLE' || myType == 'APPLE' || myType == 'YAHOO') {
 			return "YYYY-MM-DD";
 		} else {
 			return aVersion;
@@ -2287,7 +2272,6 @@ loader.loadSubScript("chrome://cardbook/content/cardbookUtils.jsm", cardbookRepo
 loader.loadSubScript("chrome://cardbook/content/cardbookSynchronization.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookSynchronizationGoogle.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookSynchronizationGoogle2.jsm", cardbookRepository);
-loader.loadSubScript("chrome://cardbook/content/cardbookSynchronizationYahoo.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookLog.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookPasswordManager.jsm", cardbookRepository);
 loader.loadSubScript("chrome://cardbook/content/cardbookTypes.jsm", cardbookRepository);

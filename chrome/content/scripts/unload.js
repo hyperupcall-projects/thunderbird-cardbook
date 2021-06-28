@@ -84,7 +84,6 @@ let JSMs = [
 	"chrome://cardbook/content/cardbookSynchronization.jsm",
 	"chrome://cardbook/content/cardbookSynchronizationGoogle2.jsm",
 	"chrome://cardbook/content/cardbookSynchronizationGoogle.jsm",
-	"chrome://cardbook/content/cardbookSynchronizationYahoo.jsm",
 	"chrome://cardbook/content/cardbookTreeCols.js",
 	"chrome://cardbook/content/cardbookTreeUtils.js",
 	"chrome://cardbook/content/cardbookTypes.jsm",
