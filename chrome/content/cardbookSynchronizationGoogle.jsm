@@ -1243,7 +1243,9 @@ var cardbookSynchronizationGoogle = {
 								if ( cardbookRepository.cardbookServerUpdatedCatRequest[aPrefId] +  cardbookRepository.cardbookServerCreatedCatRequest[aPrefId] + cardbookRepository.cardbookServerDeletedCatRequest[aPrefId] == 0) {
 									cardbookSynchronizationGoogle.getNewAccessTokenForGoogleCarddav(connection, "GOOGLE", params);
 								} else {
-									let { setTimeout } = ChromeUtils.import("resource:///modules/imXPCOMUtils.jsm");
+									if ("undefined" == typeof(setTimeout)) {
+										var { setTimeout } = ChromeUtils.import("resource://gre/modules/Timer.jsm");
+									}
 									setTimeout(function() {
 										cardbookSynchronizationGoogle.getNewAccessTokenForGoogleCarddav(connection, "GOOGLE", params);
 										}, waitTime);

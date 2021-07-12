@@ -1618,7 +1618,9 @@ var cardbookSynchronizationGoogle2 = {
 									cardbookSynchronization.finishMultipleOperations(aPrefId);
 									// to avoid other sync during the wait time
 									cardbookRepository.cardbookSyncMode[aPrefId] = 1;
-									let { setTimeout } = ChromeUtils.import("resource:///modules/imXPCOMUtils.jsm");
+									if ("undefined" == typeof(setTimeout)) {
+										var { setTimeout } = ChromeUtils.import("resource://gre/modules/Timer.jsm");
+									}
 									setTimeout(function() {
 											cardbookSynchronization.syncAccount(aPrefId, true);
 										}, 10000);               
