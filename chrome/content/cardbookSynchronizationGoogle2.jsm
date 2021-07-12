@@ -1482,15 +1482,17 @@ var cardbookSynchronizationGoogle2 = {
 			}
 		}
 		if (aGoogleContact.events) {
-			let events = []
+			let events = [];
 			for (let event of aGoogleContact.events) {
-				let eventDate = "";
-				if (event.date.year && String(event.date.year).length == 4) {
-					eventDate = cardbookRepository.cardbookDates.getFinalDateString(String(event.date.day), String(event.date.month), String(event.date.year), cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0]);
-				} else {
-					eventDate = cardbookRepository.cardbookDates.getFinalDateString(String(event.date.day), String(event.date.month), "", cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0]);
+				if (event.metadata && event.metadata.source && event.metadata.source.type && event.metadata.source.type == "CONTACT") {
+					let eventDate = "";
+					if (event.date.year && String(event.date.year).length == 4) {
+						eventDate = cardbookRepository.cardbookDates.getFinalDateString(String(event.date.day), String(event.date.month), String(event.date.year), cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0]);
+					} else {
+						eventDate = cardbookRepository.cardbookDates.getFinalDateString(String(event.date.day), String(event.date.month), "", cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0]);
+					}
+					events.push([eventDate, event.type, (event.metadata && event.metadata.primary == true)]);
 				}
-				events.push([eventDate, event.type, (event.metadata && event.metadata.primary == true)]);
 			}
 			let dateFormat = cardbookRepository.getDateFormat(aCard.dirPrefId, aCard.version);
 			let myPGNextNumber = cardbookRepository.cardbookTypes.rebuildAllPGs(aCard);
@@ -1528,53 +1530,63 @@ var cardbookSynchronizationGoogle2 = {
 		}
 		if (aGoogleContact.emailAddresses) {
 			for (let email of aGoogleContact.emailAddresses) {
-				let emailLine = buildLine(email, "email", [ email.value ]);
-				addPrefToLine(emailLine, email);
-				aCard.email.push(emailLine);
+				if (email.metadata && email.metadata.source && email.metadata.source.type && email.metadata.source.type == "CONTACT") {
+					let emailLine = buildLine(email, "email", [ email.value ]);
+					addPrefToLine(emailLine, email);
+					aCard.email.push(emailLine);
+				}
 			}
 		}
 		if (aGoogleContact.phoneNumbers) {
 			for (let tel of aGoogleContact.phoneNumbers) {
-				let telLine = buildLine(tel, "tel", [ tel.value ]);
-				addPrefToLine(telLine, tel);
-				aCard.tel.push(telLine);
+				if (tel.metadata && tel.metadata.source && tel.metadata.source.type && tel.metadata.source.type == "CONTACT") {
+					let telLine = buildLine(tel, "tel", [ tel.value ]);
+					addPrefToLine(telLine, tel);
+					aCard.tel.push(telLine);
+				}
 			}
 		}
 		if (aGoogleContact.urls) {
 			for (let url of aGoogleContact.urls) {
-				let urlLine = buildLine(url, "url", [ url.value ]);
-				addPrefToLine(urlLine, url);
-				aCard.url.push(urlLine);
+				if (url.metadata && url.metadata.source && url.metadata.source.type && url.metadata.source.type == "CONTACT") {
+					let urlLine = buildLine(url, "url", [ url.value ]);
+					addPrefToLine(urlLine, url);
+					aCard.url.push(urlLine);
+				}
 			}
 		}
 		if (aGoogleContact.addresses) {
 			for (let adr of aGoogleContact.addresses) {
-				let country = adr.countryCode || adr.country || "";
-				let region = adr.region || "";
-				let city = adr.city || "";
-				let poBox = adr.poBox || "";
-				let postalCode = adr.postalCode || "";
-				let streetAddress = adr.streetAddress || "";
-				let extendedAddress = adr.extendedAddress || "";
-				let adrLine = buildLine(adr, "adr", [ poBox, extendedAddress, streetAddress, city, region, postalCode, country ]);
-				addPrefToLine(adrLine, adr);
-				aCard.adr.push(adrLine);
+				if (adr.metadata && adr.metadata.source && adr.metadata.source.type && adr.metadata.source.type == "CONTACT") {
+					let country = adr.countryCode || adr.country || "";
+					let region = adr.region || "";
+					let city = adr.city || "";
+					let poBox = adr.poBox || "";
+					let postalCode = adr.postalCode || "";
+					let streetAddress = adr.streetAddress || "";
+					let extendedAddress = adr.extendedAddress || "";
+					let adrLine = buildLine(adr, "adr", [ poBox, extendedAddress, streetAddress, city, region, postalCode, country ]);
+					addPrefToLine(adrLine, adr);
+					aCard.adr.push(adrLine);
+				}
 			}
 		}
 		if (aGoogleContact.imClients) {
 			for (let impp of aGoogleContact.imClients) {
-				let serviceLine = [];
-				if (impp.protocol) {
-					serviceLine = cardbookRepository.cardbookTypes.getIMPPLineForCode(impp.protocol);
+				if (impp.metadata && impp.metadata.source && impp.metadata.source.type && impp.metadata.source.type == "CONTACT") {
+					let serviceLine = [];
+					if (impp.protocol) {
+						serviceLine = cardbookRepository.cardbookTypes.getIMPPLineForCode(impp.protocol);
+					}
+					let protocol = serviceLine[2] || impp.protocol;
+					let value = impp.username;
+					if (protocol) {
+						value = protocol + ":" + value;
+					}
+					let imppLine = [ [ value ], [], "", [], "" ];
+					addPrefToLine(imppLine, impp);
+					aCard.impp.push(imppLine);
 				}
-				let protocol = serviceLine[2] || impp.protocol;
-				let value = impp.username;
-				if (protocol) {
-					value = protocol + ":" + value;
-				}
-				let imppLine = [ [ value ], [], "", [], "" ];
-				addPrefToLine(imppLine, impp);
-				aCard.impp.push(imppLine);
 			}
 		}
 		cardbookRepository.cardbookUtils.setCalculatedFields(aCard);
