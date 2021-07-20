@@ -1440,44 +1440,46 @@ var cardbookSynchronizationGoogle2 = {
 		}
 		if (aGoogleContact.userDefined) {
 			for (let custom of aGoogleContact.userDefined) {
-				let found = false;
-				for (let customCB of cardbookRepository.customFields.personal) {
-					if (customCB[1] == custom.key) {
-						cardbookRepository.cardbookUtils.setCardValueByField(aCard, customCB[0], custom.value);
-						found = true;
-						break;
-					}
-				}
-				if (!found) {
-					for (let customCB of cardbookRepository.customFields.org) {
+				if (custom.value) {
+					let found = false;
+					for (let customCB of cardbookRepository.customFields.personal) {
 						if (customCB[1] == custom.key) {
 							cardbookRepository.cardbookUtils.setCardValueByField(aCard, customCB[0], custom.value);
 							found = true;
 							break;
 						}
 					}
-				}
-				if (!found) {
-					let i = 0;
-					let condition = true;
-					let rootName = "X-GOOGLE";
-					while (condition) {
-						let newfound = false;
-						for (let customCB of cardbookRepository.customFields.personal) {
-							if (rootName + i == customCB[0]) {
-								newfound = true;
+					if (!found) {
+						for (let customCB of cardbookRepository.customFields.org) {
+							if (customCB[1] == custom.key) {
+								cardbookRepository.cardbookUtils.setCardValueByField(aCard, customCB[0], custom.value);
+								found = true;
 								break;
 							}
 						}
-						if (newfound) {
-							i++;
-						} else {
-							condition = false;
-						}
 					}
-					cardbookRepository.cardbookPreferences.setCustomFields('personal', cardbookRepository.customFields.personal.length, rootName + i + ":" + custom.key);
-					cardbookRepository.loadCustoms();
-					cardbookRepository.cardbookUtils.setCardValueByField(aCard, rootName + i, custom.value);
+					if (!found) {
+						let i = 0;
+						let condition = true;
+						let rootName = "X-GOOGLE";
+						while (condition) {
+							let newfound = false;
+							for (let customCB of cardbookRepository.customFields.personal) {
+								if (rootName + i == customCB[0]) {
+									newfound = true;
+									break;
+								}
+							}
+							if (newfound) {
+								i++;
+							} else {
+								condition = false;
+							}
+						}
+						cardbookRepository.cardbookPreferences.setCustomFields('personal', cardbookRepository.customFields.personal.length, rootName + i + ":" + custom.key);
+						cardbookRepository.loadCustoms();
+						cardbookRepository.cardbookUtils.setCardValueByField(aCard, rootName + i, custom.value);
+					}
 				}
 			}
 		}
