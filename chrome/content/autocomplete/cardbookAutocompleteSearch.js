@@ -533,12 +533,12 @@ cardbookAutocompleteSearch.prototype = {
 								}
 							} else {
 								var myABList = contactManager.getDirectory(myABCard.mailListURI);
-								var lSearchString = myDisplayName + myABList.listNickName + myABList.description;
+								var lSearchString = myABList.dirName + myABList.listNickName + myABList.description;
 								lSearchString = cardbookRepository.makeSearchString(lSearchString);
 								if (lSearchString.indexOf(newSearchString) >= 0) {
 									var myPopularity = myABCard.getProperty("PopularityIndex", "0");
 									this.addPopularityToComment(myComment, myPopularity);
-									this.addResult(MailServices.headerParser.makeMimeAddress(myDisplayName, myDisplayName), myComment, myPopularity, "TH_LIST", myStyle, myDisplayName.toLowerCase(), contact.dirPrefId, myDisplayName);
+									this.addResult(MailServices.headerParser.makeMimeAddress(myABList.dirName, myABList.dirName), myComment, myPopularity, "TH_LIST", myStyle, myABList.dirName.toLowerCase(), contact.dirPrefId, myABList.dirName);
 								}
 							}
 						}
