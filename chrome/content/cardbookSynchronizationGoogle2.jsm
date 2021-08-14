@@ -647,6 +647,8 @@ var cardbookSynchronizationGoogle2 = {
 					cardbookRepository.cardbookUtils.formatStringForOutput("synchronizationFailed", [aConnection.connDescription, "googleSyncContacts", aConnection.connUrl, status], "Error");
 					cardbookRepository.cardbookServerCardSyncError[aConnection.connPrefId]++;
 					cardbookRepository.cardbookServerSyncResponse[aConnection.connPrefId]++;
+					cardbookRepository.cardbookServerSyncHandleRemainingCardDone[aConnection.connPrefId] = cardbookRepository.cardbookServerSyncHandleRemainingCardTotal[aConnection.connPrefId];
+					cardbookRepository.cardbookServerCardSyncDone[aConnection.connPrefId] = cardbookRepository.cardbookServerCardSyncTotal[aConnection.connPrefId];
 				}
 			}
 		};
