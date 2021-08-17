@@ -3168,7 +3168,7 @@
 		"message": "Définition d'une restriction sur un compte courrier"
 	},
 	"wdw_cardbookConfigurationAddEmailsCollectionTitle": {
-		"message": "Définition d'une collecte d'emails sortants sur un compte courrier"
+		"message": "Définition d'une collecte d'adresses de courriel sortants sur un compte courrier"
 	},
 	"ignoreCaseIgnoreDiacriticLabel": {
 		"message": "Ignorer la casse et les diacritiques"
@@ -3999,7 +3999,7 @@
 		"message": "Remplace la suggestion d'emails standard par celle fournie par CardBook. Si active, les emails vont être récupérés dans les carnets d'adresses CardBook et dans les emails collectés."
 	},
 	"autocompleteSortByPopularityLabel": {
-		"message": "Trier les courriels par popularité"
+		"message": "Trier les adresses de courriel par popularité"
 	},
 	"autocompleteSortByPopularityAccesskey": {
 		"message": "T"
