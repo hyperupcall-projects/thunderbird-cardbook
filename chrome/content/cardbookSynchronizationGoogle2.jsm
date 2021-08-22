@@ -1127,22 +1127,30 @@ var cardbookSynchronizationGoogle2 = {
 		}
 		GoogleContact.names = [];                                                          
 		let name = {};
-		name.displayName = aCard.fn;
-		name.unstructuredName = aCard.fn;
+		let setFn = false;
 		if (aCard.lastname) {
 			name.familyName = aCard.lastname;
+			setFn = true;
 		}
 		if (aCard.firstname) {
 			name.givenName = aCard.firstname;
+			setFn = true;
 		}
 		if (aCard.prefixname) {
 			name.honorificPrefix = aCard.prefixname;
+			setFn = true;
 		}
 		if (aCard.suffixname) {
 			name.honorificSuffix = aCard.suffixname;
+			setFn = true;
 		}
 		if (aCard.othername) {
 			name.middleName = aCard.othername;
+			setFn = true;
+		}
+		if (setFn) {
+			name.displayName = aCard.fn;
+			name.unstructuredName = aCard.fn;
 		}
 		GoogleContact.names.push(name);
 
@@ -1359,7 +1367,9 @@ var cardbookSynchronizationGoogle2 = {
 		cardbookRepository.cardbookUtils.setCacheURIFromCard(aCard, "GOOGLE2");
 		if (aGoogleContact.names && aGoogleContact.names[0]) {
 			let name = aGoogleContact.names[0];
-			aCard.fn = name.displayName;
+			if (name.displayName) {
+				aCard.fn = name.displayName;
+			}
 			if (name.familyName) {
 				aCard.lastname = name.familyName;
 			}
@@ -1593,6 +1603,9 @@ var cardbookSynchronizationGoogle2 = {
 				}
 			}
 		}
+		cardbookRepository.cardbookUtils.getDisplayedName(aCard, aCard.dirPrefId,
+			[aCard.prefixname, aCard.firstname, aCard.othername, aCard.lastname, aCard.suffixname, aCard.nickname],
+			[aCard.org, aCard.title, aCard.role]);
 		cardbookRepository.cardbookUtils.setCalculatedFields(aCard);
 		console.debug(aCard);
 		return aCard;
