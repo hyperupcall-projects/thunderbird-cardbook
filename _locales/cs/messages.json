@@ -5481,7 +5481,7 @@
 		"message": "Generování zobrazovaného jména v CardBooku je možné přizpůsobit. Tento vzorec se skládá z bloků ohraničených “()”. V těchto blocích může být více částí oddělených “|”."
 	},
 	"templateFormulaExplanation": {
-		"message": "Je možné vytvořit šablony s předdefinovanými poli. Je například možné definovat šablonu s e-mailem ”({{2}}).({{4}})@mycompany.org”. Pokud je tto šablona použita na kontakt, který má ”John” jako křestní jméno a ”Doe” jako příjmení, bude mu nastavena e-mailová adresa ”john.doe@mycompany.org”."
+		"message": "Je možné vytvořit šablony s předdefinovanými poli. Je například možné definovat šablonu s e-mailem ”({{2}}).({{4}})@mojefirma.cz”. Pokud je tato šablona použita na kontakt se jménem ”Jan” a příjmením ”Novák”, bude mu nastavena e-mailová adresa ”jan.novak@mojefirma.cz”."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Pokud je {{1}} prázdný, potom je blok nahrazen obsahem {{2}}."
