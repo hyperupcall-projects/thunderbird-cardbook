@@ -1603,9 +1603,11 @@ var cardbookSynchronizationGoogle2 = {
 				}
 			}
 		}
-		cardbookRepository.cardbookUtils.getDisplayedName(aCard, aCard.dirPrefId,
-			[aCard.prefixname, aCard.firstname, aCard.othername, aCard.lastname, aCard.suffixname, aCard.nickname],
-			[aCard.org, aCard.title, aCard.role]);
+		if (!aCard.fn) {
+			cardbookRepository.cardbookUtils.getDisplayedName(aCard, aCard.dirPrefId,
+				[aCard.prefixname, aCard.firstname, aCard.othername, aCard.lastname, aCard.suffixname, aCard.nickname],
+				[aCard.org, aCard.title, aCard.role]);
+		}
 		cardbookRepository.cardbookUtils.setCalculatedFields(aCard);
 		console.debug(aCard);
 		return aCard;
