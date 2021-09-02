@@ -1199,7 +1199,7 @@ var cardbookSynchronizationGoogle2 = {
 		if (aCard.org || aCard.title) {
 			GoogleContact.organizations = [];
 			let organization = {};
-			let orgArray = cardbookRepository.cardbookUtils.escapeStringSemiColon(aCard.org).split("::")
+			let orgArray = cardbookRepository.cardbookUtils.unescapeArray(cardbookRepository.cardbookUtils.escapeString(aCard.org).split(";"));
 			if (orgArray[1]) {
 				organization.department = cardbookRepository.cardbookUtils.unescapeStringSemiColon(orgArray[1]);
 			}
@@ -1612,7 +1612,6 @@ var cardbookSynchronizationGoogle2 = {
 		console.debug(aCard);
 		return aCard;
 	},
-
 	
 	waitForGoogleSyncFinished: function (aPrefId, aPrefName) {
 		// wait 10 s to be sure the category were memorized by Google
