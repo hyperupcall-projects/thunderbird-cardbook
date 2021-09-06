@@ -3029,7 +3029,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				wdw_cardbook.setElementIdLabelWithBundle('cardbookAccountMenuReadOnlyOrReadWriteAddressbook', "readWriteFromAccountsOrCats");
 			} else if (myTree.currentIndex != -1) {
 				var myPrefId = myTree.view.getCellText(myTree.currentIndex, myTree.columns.getNamedColumn('accountRoot'));
+				var myType = cardbookRepository.cardbookPreferences.getType(myPrefId);
 				wdw_cardbook.enableOrDisableElement(['cardbookAccountMenuEditServer', 'cardbookAccountMenuCloseServer', 'cardbookAccountMenuEnableOrDisableAddressbook', 'cardbookAccountMenuReadOnlyOrReadWriteAddressbook'], false);
+				if (myType == "GOOGLE3") {
+					wdw_cardbook.enableOrDisableElement(['cardbookAccountMenuReadOnlyOrReadWriteAddressbook'], true);
+				}
 				if (cardbookRepository.cardbookPreferences.getEnabled(myPrefId)) {
 					var myType = cardbookRepository.cardbookPreferences.getType(myPrefId);
 					if (cardbookRepository.cardbookUtils.isMyAccountLocal(myType)) {
@@ -3265,7 +3269,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 															'readOnlyOrReadWriteFromAccountsOrCats'], true);
 				} else {
 					wdw_cardbook.enableOrDisableElement(['editAccountFromAccountsOrCats', 'removeAccountFromAccountsOrCats', 'enableOrDisableFromAccountsOrCats'], false);
-					if (myType == "SEARCH") {
+					if (myType == "SEARCH" || myType == "GOOGLE3") {
 						wdw_cardbook.enableOrDisableElement(['readOnlyOrReadWriteFromAccountsOrCats'], true);
 					} else {
 						wdw_cardbook.enableOrDisableElement(['readOnlyOrReadWriteFromAccountsOrCats'], false);

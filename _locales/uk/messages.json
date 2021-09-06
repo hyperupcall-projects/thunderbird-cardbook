@@ -3650,6 +3650,9 @@
 	"remotePage.google.label": {
 		"message": "Гугл"
 	},
+	"remotePage.googleWorkspace.label": {
+		"message": "Google Workspace"
+	},
 	"remotePage.apple.label": {
 		"message": "Яблучний"
 	},

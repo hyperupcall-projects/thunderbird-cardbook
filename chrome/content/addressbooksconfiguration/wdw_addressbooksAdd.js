@@ -1156,7 +1156,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 								aReadonly = true;
 							}
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, url: aAddressbookURL, name: aAddressbookName, username: aAddressbookUsername, color: aAddressbookColor,
-																	vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId,
+																	vcard: aAddressbookVCard, readonly: aReadonly, dirPrefId: aAddressbookId,
 																	DBcached: aAddressbookDBCached, firstAction: false});
 						} else if (myType == "LOCALDB") {
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, name: aAddressbookName, username: "", color: aAddressbookColor, vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId,

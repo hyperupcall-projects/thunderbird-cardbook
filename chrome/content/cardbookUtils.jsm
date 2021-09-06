@@ -1706,7 +1706,7 @@ var cardbookUtils = {
 			if (aCard.cardurl) {
 				aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.cardurl);
 			} else {
-				if (aPrefIdType == "GOOGLE" || aPrefIdType == "GOOGLE2") {
+				if (aPrefIdType == "GOOGLE" || aPrefIdType == "GOOGLE2" || aPrefIdType == "GOOGLE3") {
 					aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.uid);
 				} else {
 					aCard.cacheuri = cardbookUtils.getFileNameFromUrl(aCard.uid) + ".vcf";

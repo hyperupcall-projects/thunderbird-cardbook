@@ -12,7 +12,7 @@ var cardbookRepository = {
 	cardbookPrefDispNameDatabase: {},
 	cardbookSearchDatabase: {},
 	cardbookImageDatabase: {},
-	
+
 	extension: ExtensionParent.GlobalManager.getExtension("cardbook@vigneau.philippe"),
 	
 	windowParams: "chrome,titlebar,resizable,all,dialog=no",
@@ -83,6 +83,12 @@ var cardbookRepository = {
 										"impp" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
 										"addnew" : true },
 						"GOOGLE2": { "adr" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"] ],
+										"email" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"] ],
+										"tel" : [ ["hometype", "home"], ["worktype", "work"], ["celltype", "mobile"], ["pagertype", "pager"], ["workfaxtype", "workFax"], ["homefaxtype", "homeFax"], ["othertype", "other"], ["maintype", "main"] ],
+ 										"url" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"], ["blogtype", "blog"], ["homepagetype", "homePage"], ["profiletype", "profile"] ],
+										"impp" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"] ],
+										"addnew" : true },
+						"GOOGLE3": { "adr" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"] ],
 										"email" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"] ],
 										"tel" : [ ["hometype", "home"], ["worktype", "work"], ["celltype", "mobile"], ["pagertype", "pager"], ["workfaxtype", "workFax"], ["homefaxtype", "homeFax"], ["othertype", "other"], ["maintype", "main"] ],
  										"url" : [ ["hometype", "home"], ["worktype", "work"], ["othertype", "other"], ["blogtype", "blog"], ["homepagetype", "homePage"], ["profiletype", "profile"] ],
@@ -357,6 +363,40 @@ var cardbookRepository = {
 							GET_PERSON_FIELDS:          "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,metadata,names,nicknames,organizations,phoneNumbers,photos,urls,userDefined",
 							UPDATE_PERSON_FIELDS:       "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,names,nicknames,organizations,phoneNumbers,urls,userDefined",
 							CREATE_PERSON_FIELDS:       "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,metadata,names,nicknames,organizations,phoneNumbers,urls,userDefined",
+							OBJECT_TYPE:				"CONTACT",
+							UPDATEPHOTO_PERSON_FIELDS:  "metadata",
+							DELETEPHOTO_PERSON_FIELDS:  "metadata",
+							OAUTH_URL:                  "https://accounts.google.com/o/oauth2/auth",
+							TOKEN_REQUEST_URL:          "https://accounts.google.com/o/oauth2/token",
+							TOKEN_REQUEST_TYPE:         "POST",                                                                      
+							TOKEN_REQUEST_GRANT_TYPE:   "authorization_code",
+							REFRESH_REQUEST_URL:        "https://accounts.google.com/o/oauth2/token",
+							REFRESH_REQUEST_TYPE:       "POST",
+							REFRESH_REQUEST_GRANT_TYPE: "refresh_token",
+							ROOT_API:                   "https://www.googleapis.com"},
+						"GOOGLE3": {
+							VCARD_VERSIONS:             [ "3.0" ],
+							CLIENT_ID:                  "779554755808-957jloa2c3c8n0rrm1a5304fkik7onf0.apps.googleusercontent.com",
+							CLIENT_SECRET:              "h3NUkhofCKAW2E1X_NKSn4C_",
+							REDIRECT_URI:               "urn:ietf:wg:oauth:2.0:oob",
+							REDIRECT_TITLE:             "Success code=",
+							RESPONSE_TYPE:              "code",
+							SCOPE_CONTACTS:             "https://www.googleapis.com/auth/directory.readonly",
+							AUTH_PREFIX_CONTACTS:       "chrome://cardbook/oauth/directory",
+							LABELS:                     "contactGroups",
+							LABELS_URL:                 "https://people.googleapis.com/v1/contactGroups",
+							LABELS_URL_SIZE:            "1000",
+							CONTACTS_URL:               "https://people.googleapis.com/v1/people:listDirectoryPeople",
+							CONTACTS_URL_SIZE:          "1000",
+							CONTACTS_SOURCES:			"DIRECTORY_SOURCE_TYPE_DOMAIN_PROFILE",
+							OBJECT_TYPE:				"DOMAIN_PROFILE",
+							CONTACT_URL:                "https://people.googleapis.com/v1/people",
+							BATCH_GET_URL:              "https://people.googleapis.com/v1/people:batchGet",
+							BATCH_GET_URL_SIZE:         "50",
+							SYNC_PERSON_FIELDS:         "metadata,memberships",
+							GET_PERSON_FIELDS:          "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,metadata,names,nicknames,organizations,phoneNumbers,photos,urls,userDefined",
+							UPDATE_PERSON_FIELDS:       "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,names,nicknames,organizations,phoneNumbers,urls,userDefined",
+							CREATE_PERSON_FIELDS:       "addresses,biographies,birthdays,emailAddresses,events,imClients,memberships,metadata,names,nicknames,organizations,phoneNumbers,urls,userDefined",
 							UPDATEPHOTO_PERSON_FIELDS:  "metadata",
 							DELETEPHOTO_PERSON_FIELDS:  "metadata",
 							OAUTH_URL:                  "https://accounts.google.com/o/oauth2/auth",
@@ -367,7 +407,7 @@ var cardbookRepository = {
 							REFRESH_REQUEST_TYPE:       "POST",
 							REFRESH_REQUEST_GRANT_TYPE: "refresh_token",
 							ROOT_API:                   "https://www.googleapis.com"}
-						},
+							},
 
 	APPLE_API: "https://contacts.icloud.com",
 	APPLE_VCARD_VERSIONS: [ "3.0" ],
@@ -1844,7 +1884,7 @@ var cardbookRepository = {
 				}
 				var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(myDirPrefId);
 				var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
-				if (myDirPrefIdType == "GOOGLE" || myDirPrefIdType == "GOOGLE2") {
+				if (myDirPrefIdType == "GOOGLE" || myDirPrefIdType == "GOOGLE2" || myDirPrefIdType == "GOOGLE3") {
 					if (aListOfCategories[i].created) {
 						cardbookRepository.removeCategoryFromRepository(aListOfCategories[i], true, myDirPrefId);
 					} else {
@@ -2228,6 +2268,7 @@ var cardbookRepository = {
 			case "CARDDAV":
 			case "GOOGLE":
 			case "GOOGLE2":
+			case "GOOGLE3":
 			case "YAHOO":
 				return "remote";
 				break;

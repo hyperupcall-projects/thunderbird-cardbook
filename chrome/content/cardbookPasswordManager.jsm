@@ -64,7 +64,8 @@ var cardbookPasswordManager = {
 		} else {
 			if (aUrl == cardbookRepository.cardbookOAuthData.GOOGLE.AUTH_PREFIX_CONTACTS ||
 				aUrl == cardbookRepository.cardbookOAuthData.GOOGLE.AUTH_PREFIX_LABELS ||
-				aUrl == cardbookRepository.cardbookOAuthData.GOOGLE2.AUTH_PREFIX_CONTACTS) {
+				aUrl == cardbookRepository.cardbookOAuthData.GOOGLE2.AUTH_PREFIX_CONTACTS ||
+				aUrl == cardbookRepository.cardbookOAuthData.GOOGLE3.AUTH_PREFIX_CONTACTS) {
 				var logins = Services.logins.findLogins(aUrl, "User Refresh Token", null);
 			} else {
 				var logins = Services.logins.findLogins(cardbookPasswordManager.getRootUrl(aUrl), "User login", null);
