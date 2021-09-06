@@ -32,9 +32,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		gSearchDefinition: {},
 		gFirstFirstStepDone: false,
 		
-		lTimerRefreshTokenAll : {},
-		lTimerDiscoveryAll : {},
-		
+		lTimerRefreshTokenAll: {},
+		lTimerDiscoveryAll: {},
+
 		initSearchDefinition: function () {
 			if (window.arguments[0].dirPrefId && cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId]) {
 				wdw_addressbooksAdd.gSearchDefinition.searchAB = cardbookRepository.cardbookComplexSearch[window.arguments[0].dirPrefId].searchAB;
@@ -348,7 +348,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			let type = document.getElementById('remotePageType').value;
 			let username = document.getElementById('remotePageUsername').value;
 			let myRemotePageUsernameInfo = document.getElementById("remotePageUsernameInfo");
-			if (type == 'GOOGLE2') {
+			if (type == 'GOOGLE2' || type == 'GOOGLE3') {
 				canValidate = wdw_addressbooksAdd.isValidAddress(username);
 				if (canValidate) {
 					myRemotePageUsernameInfo.classList.remove("icon-warning");
@@ -370,7 +370,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			document.getElementById('remotePagePassword').value = "";
 			
 			var type = document.getElementById('remotePageType').value;
-			if (type == 'GOOGLE2') {
+			if (type == 'GOOGLE2' || type == 'GOOGLE3') {
 				document.getElementById('remotePageUriLabel').disabled=true;
 				document.getElementById('remotePageURI').disabled=true;
 				document.getElementById('remotePageURI').setAttribute('required', 'false');
@@ -416,7 +416,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		remotePageAdvance: function () {
 			let myType = document.getElementById('remotePageType').value;
 			// APPLE, YAHOO or CARDDAV have already been added to gAccountsFound
-			if (myType == "GOOGLE2") {
+			if (myType == "GOOGLE2" || myType == "GOOGLE3") {
 				wdw_addressbooksAdd.gAccountsFound = [];
 				wdw_addressbooksAdd.gAccountsFound.push([myType,
 															cardbookRepository.cardbookOAuthData[myType].ROOT_API,
@@ -485,8 +485,8 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			var type = document.getElementById('remotePageType').value;
 			var username = document.getElementById('remotePageUsername').value;
 			var password = document.getElementById('remotePagePassword').value;
-			if (type == 'GOOGLE2') {
-				var url = cardbookRepository.cardbookOAuthData.GOOGLE2.ROOT_API;
+			if (type == 'GOOGLE2' || type == 'GOOGLE3') {
+				url = cardbookRepository.cardbookOAuthData[type].ROOT_API;
 			} else if (type == 'YAHOO') {
 				var url = cardbookRepository.YAHOO_API;
 				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookRepository.cardbookSynchronization.getSlashedUrl(url), true]); // [url, discovery]
@@ -505,11 +505,11 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			}
 			
 			var dirPrefId = cardbookRepository.cardbookUtils.getUUID();
-			if (type == 'GOOGLE2') {
+			if (type == 'GOOGLE2' || type == 'GOOGLE3') {
 				cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [url], "PRIORITY_INFO_MEDIUM");
 				cardbookRepository.cardbookSynchronization.initMultipleOperations(dirPrefId);
 				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
-				var connection = {connUser: username, connPrefId: dirPrefId, connDescription: wdw_addressbooksAdd.gValidateDescription};
+				var connection = {connUser: username, connPrefId: dirPrefId, connType: type, connDescription: wdw_addressbooksAdd.gValidateDescription};
 				cardbookRepository.cardbookSynchronizationGoogle2.requestNewRefreshTokenForGooglePeople(connection, null, type, null);
 				wdw_addressbooksAdd.waitForRefreshTokenFinished(dirPrefId, url, type, username);
 			} else {
@@ -551,10 +551,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			var myURL = document.getElementById('findPageURLTextbox' + aRowId).value;
 			var myUsername = document.getElementById('findUsernameTextbox' + aRowId).value;
 
-			if (myType == 'GOOGLE2') {
+			if (myType == 'GOOGLE2' || myType == 'GOOGLE3') {
 				cardbookRepository.cardbookSynchronization.initMultipleOperations(dirPrefId);
 				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
-				var connection = {connUser: myUsername, connPrefId: dirPrefId, connDescription: wdw_addressbooksAdd.gValidateDescription};
+				var connection = {connUser: myUsername, connPrefId: dirPrefId, connType: myType, connDescription: wdw_addressbooksAdd.gValidateDescription};
 				cardbookRepository.cardbookSynchronizationGoogle2.requestNewRefreshTokenForGooglePeople(connection, null, myType, null);
 				wdw_addressbooksAdd.waitForFindRefreshTokenFinished(aRowId, dirPrefId, myURL, myType, myUsername);
 			} else {
@@ -1001,10 +1001,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				let found = false;
 				// first OAuth 
 				for (var j in cardbookRepository.cardbookOAuthData) {
-					if (j == "GOOGLE"){
+					if (j == "GOOGLE" || j == "GOOGLE3"){
 						continue;
 					}
-					if (email.endsWith(cardbookRepository.cardbookOAuthData[j].EMAIL_TYPE)) {
+					if (cardbookRepository.cardbookOAuthData[j].EMAIL_TYPE && email.endsWith(cardbookRepository.cardbookOAuthData[j].EMAIL_TYPE)) {
 						wdw_addressbooksAdd.createBoxesForFinds(j, email, null, cardbookRepository.cardbookOAuthData[j].VCARD_VERSIONS.toString(),
 																	cardbookRepository.cardbookOAuthData[j].ROOT_API, email);
 						found = true;
@@ -1150,6 +1150,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 								aAddressbookURL = cardbookRepository.APPLE_API;
 							} else if (myType == 'YAHOO') {
 								aAddressbookURL = cardbookRepository.YAHOO_API;
+							}
+							let aReadonly = false;
+							if (myType == 'GOOGLE3') {
+								aReadonly = true;
 							}
 							wdw_addressbooksAdd.gFinishParams.push({type: aAddressbookValidationType, url: aAddressbookURL, name: aAddressbookName, username: aAddressbookUsername, color: aAddressbookColor,
 																	vcard: aAddressbookVCard, readonly: false, dirPrefId: aAddressbookId,
