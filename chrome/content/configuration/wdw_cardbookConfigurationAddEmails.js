@@ -16,7 +16,7 @@ function loadAB () {
 	}
 	var ABList = document.getElementById('CardBookABMenulist');
 	var ABPopup = document.getElementById('CardBookABMenupopup');
-	cardbookElementTools.loadAddressBooks(ABPopup, ABList, window.arguments[0].addressBookId, true, false, true, aIncludeSearch, false);
+	cardbookElementTools.loadAddressBooks(ABPopup, ABList, window.arguments[0].addressBookId, true, false, false, aIncludeSearch, false);
 };
 
 function loadCategories () {
