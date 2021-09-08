@@ -167,6 +167,9 @@ function onLoadDialog () {
 	document.getElementById("urlTextBox").value = cardbookRepository.cardbookPreferences.getUrl(window.arguments[0].dirPrefId);
 	document.getElementById("usernameTextBox").value = cardbookRepository.cardbookPreferences.getUser(window.arguments[0].dirPrefId);
 	document.getElementById("readonlyCheckBox").setAttribute('checked', cardbookRepository.cardbookPreferences.getReadOnly(window.arguments[0].dirPrefId));
+	if (type == "GOOGLE3") {
+		document.getElementById('readonlyCheckBox').disabled = true;
+	}
 	document.getElementById("vCardVersionTextBox").value = initialVCardVersion;
 
 	document.getElementById("urnuuidCheckBox").setAttribute('checked', cardbookRepository.cardbookPreferences.getUrnuuid(window.arguments[0].dirPrefId));
