@@ -59,28 +59,30 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 		},
 
 		getDisplayNameColumn: function(aEmails, aContext) {
-			var showCondensedAddresses = cardbookRepository.cardbookPreferences.getBoolPref("mail.showCondensedAddresses");
-			var exclusive = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
-			var results = [];
+			let showCondensedAddresses = cardbookRepository.cardbookPreferences.getBoolPref("mail.showCondensedAddresses");
+			let exclusive = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
+			let results = [];
+			let myCardBookResult = {};
 			let addresses = MailServices.headerParser.parseEncodedHeaderW(aEmails);
 			for (let address of addresses) {
 				var identity = ovl_formatEmailCorrespondents.getIdentityForEmail(address.email);
 				if (showCondensedAddresses) {
-					let myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(address.email, address.name);
+					myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(address.email, address.name);
 					if (identity) {
-						if (address.name) {
-							results.push(address.name);
-						} else {
+						if (identity.fullName) {
 							results.push(identity.fullName);
+						} else {
+							results.push(address.name);
 						}
 					} else if (exclusive) {
 						results.push(myCardBookResult.result);
 					} else {
 						if (!myCardBookResult.found) {
 							var card = DisplayNameUtils.getCardForEmail(address.email).card;
+							var displayName = null;
 							if (card) {
 								if (card.getProperty("PreferDisplayName", "1") == "1") {
-									var displayName = card.displayName || null;
+									displayName = card.displayName;
 								}
 							}
 							if (displayName) {
