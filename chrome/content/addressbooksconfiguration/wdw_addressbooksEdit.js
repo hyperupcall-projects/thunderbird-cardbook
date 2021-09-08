@@ -162,7 +162,9 @@ function onLoadDialog () {
 	document.getElementById("nameTextBox").value = cardbookRepository.cardbookPreferences.getName(window.arguments[0].dirPrefId);
 	document.getElementById("nodeRadiogroup").value = initialNodeType;
 	document.getElementById("colorInput").value = cardbookRepository.cardbookPreferences.getColor(window.arguments[0].dirPrefId);
-	document.getElementById("typeTextBox").value = cardbookRepository.cardbookPreferences.getType(window.arguments[0].dirPrefId);
+
+	let type = cardbookRepository.cardbookPreferences.getType(window.arguments[0].dirPrefId);
+	document.getElementById("typeTextBox").value = type;
 	
 	document.getElementById("urlTextBox").value = cardbookRepository.cardbookPreferences.getUrl(window.arguments[0].dirPrefId);
 	document.getElementById("usernameTextBox").value = cardbookRepository.cardbookPreferences.getUser(window.arguments[0].dirPrefId);
