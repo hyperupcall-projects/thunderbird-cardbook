@@ -928,6 +928,7 @@ var cardbookRepository = {
 
 	removeCardFromRepository: async function (aCard, aCacheDeletion) {
 		try {
+			console.log("test removeCardFromRepository start")
 			cardbookRepository.removeCardFromLongSearch(aCard);
 			cardbookRepository.removeCardFromShortSearch(aCard);
 			cardbookRepository.removeCardFromEmails(aCard);
@@ -1211,6 +1212,7 @@ var cardbookRepository = {
 	},
 		
 	removeCardFromDisplayAndCat: function(aCard, aDirPrefId, aCacheDeletion) {
+		console.log("test removeCardFromDisplayAndCat start")
 		if (cardbookRepository.cardbookDisplayCards[aDirPrefId]) {
 			let ABType = cardbookRepository.cardbookPreferences.getType(aDirPrefId);
 			cardbookRepository.cardbookDisplayCards[aDirPrefId].cards = cardbookRepository.cardbookDisplayCards[aDirPrefId].cards.filter(child => child.dirPrefId + child.uid != aCard.dirPrefId + aCard.uid);
@@ -1253,6 +1255,7 @@ var cardbookRepository = {
 			cardbookRepository.removeCardFromDisplayModified(aCard, cardbookRepository.cardbookSearchValue);
 		}
 		cardbookRepository.setEmptyContainer(aDirPrefId);
+		console.log("test removeCardFromDisplayAndCat end")
 	},
 
 	removeCategoryFromDisplay: function(aCategory, aDirPrefId) {
@@ -1921,6 +1924,7 @@ var cardbookRepository = {
 
 	saveCard: async function(aOldCard, aNewCard, aActionId, aCheckCategory) {
 		try {
+			console.log("test saveCard start")
 			if (cardbookRepository.cardbookPreferences.getReadOnly(aNewCard.dirPrefId) || !cardbookRepository.cardbookPreferences.getEnabled(aNewCard.dirPrefId)) {
 				if (aActionId && cardbookRepository.currentAction[aActionId]) {
 					cardbookRepository.currentAction[aActionId].doneCards++;
@@ -1954,6 +1958,7 @@ var cardbookRepository = {
 
 			// Existing card
 			if (aOldCard.dirPrefId && cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid] && aOldCard.dirPrefId == aNewCard.dirPrefId) {
+				console.log("test saveCard existing card case")
 				var myCard = cardbookRepository.cardbookCards[aOldCard.dirPrefId+"::"+aNewCard.uid];
 				if (aActionId && cardbookRepository.currentAction[aActionId]) {
 					await cardbookRepository.addCardToAction(aActionId, "oldCards", myCard);
@@ -1967,8 +1972,11 @@ var cardbookRepository = {
 					if (!aNewCard.created) {
 						cardbookRepository.cardbookUtils.addTagUpdated(aNewCard);
 					}
+					console.log("test saveCard before removeCardFromRepository")
 					await cardbookRepository.removeCardFromRepository(myCard, true);
+					console.log("test saveCard after removeCardFromRepository")
 					await cardbookRepository.addCardToRepository(aNewCard, true);
+					console.log("test saveCard after addCardToRepository")
 				}
 				cardbookRepository.cardbookUtils.formatStringForOutput("cardUpdated", [myDirPrefIdName, aNewCard.fn]);
 			// Moved card
