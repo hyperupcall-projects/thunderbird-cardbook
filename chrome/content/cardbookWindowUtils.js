@@ -244,6 +244,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					if (aMode == "EditTemplate") {
 						callback = wdw_templateEdition.saveTemplate;
 					}
+					console.log("test before edition")
 					let myArgs = {cardIn: aCard, cardOut: {}, editionMode: aMode, cardEditionAction: "", editionCallback: callback};
 					Services.wm.getMostRecentWindow(null).openDialog("chrome://cardbook/content/cardEdition/wdw_cardEdition.xhtml", "", cardbookRepository.windowParams, myArgs);
 				}
@@ -255,6 +256,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 
 		saveEditionWindow: async function(aOrigCard, aOutCard, aMode) {
 			try {
+				console.log("test saveEditionWindow aMode : " + aMode)
 				switch (aMode) {
 					// case "EditList":
 					// case "EditContact":
@@ -272,6 +274,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 					var myTopic = "cardCreated";
 				}
 				var myActionId = cardbookActions.startAction(myTopic, [aOutCard.fn]);
+				console.log("test before saveCardFromUpdate")
 				await cardbookRepository.saveCardFromUpdate(aOrigCard, aOutCard, myActionId, true);
 				cardbookActions.endAction(myActionId);
 			}
