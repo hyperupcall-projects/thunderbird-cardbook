@@ -2487,6 +2487,7 @@ var wdw_cardbookConfiguration = {
 	},
 
 	load: function () {
+		console.log("test pref loaded")
 		i18n.updateDocument({ extension: cardbookRepository.extension });
 		wdw_cardbookConfiguration.loadInitialPane();
 		wdw_cardbookConfiguration.loadTitle();
