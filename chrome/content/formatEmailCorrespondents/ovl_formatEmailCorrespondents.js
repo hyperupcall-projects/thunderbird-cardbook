@@ -65,17 +65,23 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 			let myCardBookResult = {};
 			let addresses = MailServices.headerParser.parseEncodedHeaderW(aEmails);
 			for (let address of addresses) {
-				var identity = ovl_formatEmailCorrespondents.getIdentityForEmail(address.email);
 				if (showCondensedAddresses) {
 					myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(address.email, address.name);
-					if (identity) {
-						if (identity.fullName) {
-							results.push(identity.fullName);
+					if (exclusive) {
+						if (!myCardBookResult.found) {
+							let identity = ovl_formatEmailCorrespondents.getIdentityForEmail(address.email);
+							if (identity && identity.fullName) {
+								results.push(identity.fullName);
+							} else {
+								if (address.name) {
+									results.push(address.name);
+								} else {
+									results.push(address.email);
+								}
+							}
 						} else {
-							results.push(address.name);
+							results.push(myCardBookResult.result);
 						}
-					} else if (exclusive) {
-						results.push(myCardBookResult.result);
 					} else {
 						if (!myCardBookResult.found) {
 							var card = DisplayNameUtils.getCardForEmail(address.email).card;
@@ -88,10 +94,15 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 							if (displayName) {
 								results.push(displayName);
 							} else {
-								if (address.name) {
-									results.push(address.name);
+								let identity = ovl_formatEmailCorrespondents.getIdentityForEmail(address.email);
+								if (identity && identity.fullName) {
+									results.push(identity.fullName);
 								} else {
-									results.push(address.email);
+									if (address.name) {
+										results.push(address.name);
+									} else {
+										results.push(address.email);
+									}
 								}
 							}
 						} else {
