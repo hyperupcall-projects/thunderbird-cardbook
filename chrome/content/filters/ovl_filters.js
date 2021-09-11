@@ -456,6 +456,51 @@ if ("undefined" == typeof(ovl_filters)) {
 			};
 			MailServices.filters.addCustomAction(removeAll);
 			
+			// insertion of a filter for marking emails from CardBook contacts as not junk
+			let cardbookFilterName = cardbookRepository.extension.localeData.localizeMessage("cardbook.filterForNotJunk");
+			let cardbookFilterDesc = "#automatically inserted by CardBook for junk";
+			let gFilterListMsgWindow = Components.classes["@mozilla.org/messenger/msgwindow;1"].createInstance(Components.interfaces.nsIMsgWindow);
+			for (let server of MailServices.accounts.allServers) {
+				if (server.canHaveFilters) {
+					let folder = server.rootFolder;
+					let gCurrentFilterList = folder.getEditableFilterList(gFilterListMsgWindow);
+					let found = false;
+					let filterCount = gCurrentFilterList.filterCount;
+					for (let i = 0; i < filterCount; i++) {
+						let filterInserted = gCurrentFilterList.getFilterAt(i);
+						if (filterInserted.filterDesc == cardbookFilterDesc) {
+							found = true;
+							break;
+						}
+					}
+
+					if (!found) {
+						let filter = gCurrentFilterList.createFilter(cardbookFilterName);
+
+						let term = filter.createTerm();
+						term.attrib = Components.interfaces.nsMsgSearchAttrib.Custom;
+						term.op = Components.interfaces.nsMsgSearchOp.IsInAB;
+						term.booleanAnd = true;
+						let termValue = term.value;
+						termValue.attrib = term.attrib;
+						termValue.str = "allAddressBooks";
+						term.value = termValue;
+						term.customId = "cardbook#searchFrom";
+						filter.appendTerm(term);
+
+						let filterAction = filter.createAction();
+						filterAction.type = Components.interfaces.nsMsgFilterAction.JunkScore;
+						filterAction.junkScore = 0;
+						filter.appendAction(filterAction);
+
+						filter.enabled = true;
+						filter.filterDesc = cardbookFilterDesc;
+						filter.filterType = Components.interfaces.nsMsgFilterType.InboxRule;
+						gCurrentFilterList.insertFilterAt(0, filter);
+					}
+				}
+			}
+
 			cardbookRepository.filtersInitialized = true;
 		}
 	};
