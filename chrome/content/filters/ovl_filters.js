@@ -495,7 +495,7 @@ if ("undefined" == typeof(ovl_filters)) {
 
 						filter.enabled = true;
 						filter.filterDesc = cardbookFilterDesc;
-						filter.filterType = Components.interfaces.nsMsgFilterType.InboxRule;
+						filter.filterType = Components.interfaces.nsMsgFilterType.InboxRule | Components.interfaces.nsMsgFilterType.Manual;
 						gCurrentFilterList.insertFilterAt(0, filter);
 					}
 				}
