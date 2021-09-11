@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Удалить из полей «От», «Кому», «Копия» или «Скрытая копия» в CardBook"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "URL загружен : $P1$",
         "placeholders": {

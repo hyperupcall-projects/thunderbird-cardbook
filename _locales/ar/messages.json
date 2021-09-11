@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "إحذف من، إلى، ن.ك أو ن.ك.م من CardBook"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "حُمل الرابط : $P1$",
         "placeholders": {

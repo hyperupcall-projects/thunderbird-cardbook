@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Hapus Dari, Kepada, Salinan atau Salinan buta dari Kontak"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "Alamat URL diunduh : $P1$",
         "placeholders": {

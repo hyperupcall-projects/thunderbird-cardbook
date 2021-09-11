@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Usunąć Od, Do, Kopia lub Ukryta kopia z Cardbook"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "Pobrany URL: $P1$",
         "placeholders": {

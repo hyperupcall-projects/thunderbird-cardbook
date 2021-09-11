@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "CardBookのアドレス帳から差出人、宛先、CcおよびBCCを削除"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "ダウンロードしたURL：$P1$",
         "placeholders": {

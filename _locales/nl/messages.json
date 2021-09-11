@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Verwijderen contactpersoon van Aan, Van, Cc of Bcc uit CardBook"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "URL gedownload : $P1$",
         "placeholders": {

@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Izbriši Od, Za, kp ali Skp iz kartice CardBook"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "Prenesen URL: $P1$",
         "placeholders": {

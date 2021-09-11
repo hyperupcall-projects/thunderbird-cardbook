@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Von (From), An (To), Kopie (Cc) oder Blindkopie (Bcc) von CardBook löschen"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "URL heruntergeladen: $P1$",
         "placeholders": {

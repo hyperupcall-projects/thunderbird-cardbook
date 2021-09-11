@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Remove De Para, Cc or Bcc do CardBook"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "URL : $P1$",
         "placeholders": {

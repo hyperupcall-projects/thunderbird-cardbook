@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Feladó, címzett, másolat és rejtett másolat eltávolítás Névjegyzékből"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "Webcím letöltött : $P1$",
         "placeholders": {

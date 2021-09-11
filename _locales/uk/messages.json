@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Видаліть Від, Кому, Копія або Прихована копія з Контакти"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "URL-адресу завантажено : $P1$",
         "placeholders": {

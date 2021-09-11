@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "CardBook에서 보내는 사람,받는 사람,참조 또는 숨은 참조 제거"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "다운로드 된 URL: $P1$",
         "placeholders": {

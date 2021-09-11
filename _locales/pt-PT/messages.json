@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Apagar De, Para, Cc ou Bcc do CardBook"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "URL transferida: $P1$",
         "placeholders": {

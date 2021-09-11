@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "CardBook'tan Kimden, Kime, Cc ya da Bcc'yi kaldır"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "Link indirildi : $P1$",
 		"placeholders": {

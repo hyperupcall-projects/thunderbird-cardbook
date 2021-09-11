@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "从 CardBook 删除除来自，发至，抄送，密送"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "URL 下载 : $P1$",
         "placeholders": {

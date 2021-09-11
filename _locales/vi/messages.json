@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Xóa Gửi Từ, Tới, Cc hoặc là Bcc khỏi Danh bạ"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "Đã tải xuống Địa chỉ URL : $P1$",
         "placeholders": {

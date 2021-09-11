@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Odstrániť Od, Komu, Kópiu alebo Skrytú kópiu (Bcc) z CardBooku"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "Stiahnuté URL : $P1$",
         "placeholders": {

@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Pašalinti Kas, Kam, Kopija arba Nematomoji kopija iš Kontaktai"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "Atsiųstas URL : $P1$",
         "placeholders": {

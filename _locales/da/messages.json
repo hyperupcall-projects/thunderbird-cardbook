@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Fjern Fra, Til, Cc eller Bcc fra CardBook"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "??Mark emails from a CardBook contact as non junk??"
+	},
 	"urlDownloaded": {
 		"message": "URL hentet : $P1$",
         "placeholders": {
