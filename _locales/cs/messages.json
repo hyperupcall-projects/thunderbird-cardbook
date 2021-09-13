@@ -2408,6 +2408,9 @@
 	"cardbook.removeAll.name": {
 		"message": "Odstranit od, komu, kopii nebo skrytou kopii z CardBooku"
 	},
+	"cardbook.filterForNotJunk": {
+		"message": "Kontakt není spam"
+	},
 	"urlDownloaded": {
 		"message": "URL stažena : $P1$",
         "placeholders": {
