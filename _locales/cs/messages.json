@@ -2409,7 +2409,7 @@
 		"message": "Odstranit od, komu, kopii nebo skrytou kopii z CardBooku"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "Kontakt není spam"
+		"message": "E-maily od kontaktů v CardBooku neoznačovat jako spam"
 	},
 	"urlDownloaded": {
 		"message": "URL stažena : $P1$",
