@@ -2409,7 +2409,7 @@
 		"message": "Remove De Para, Cc or Bcc do CardBook"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Marcar emails do contato do CardBook como não sendo lixo"
 	},
 	"urlDownloaded": {
 		"message": "URL : $P1$",
