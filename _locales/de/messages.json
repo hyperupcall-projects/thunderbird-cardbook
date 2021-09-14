@@ -2409,7 +2409,7 @@
 		"message": "Von (From), An (To), Kopie (Cc) oder Blindkopie (Bcc) von CardBook löschen"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Mails von CardBook nie als Spam kennzeichnen"
 	},
 	"urlDownloaded": {
 		"message": "URL heruntergeladen: $P1$",
@@ -5646,7 +5646,7 @@
 		"message": "Zurück"
 	},
 	"nextEditButton.tooltip": {
-		"message": "Vor"
+		"message": "Nächster"
 	},
 	"createEditionLabel": {
 		"message": "Erstellen"
