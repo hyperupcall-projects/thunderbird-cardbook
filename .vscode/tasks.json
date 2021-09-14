@@ -6,7 +6,10 @@
         {
             "label": "compile",
             "type": "shell",
-            "command": "/home/philou/CardBook/runAuto/runGit.sh",
+            "command": "D:\\compile\\compile.bat",
+            "args": [
+                "${file}"
+            ],
             "problemMatcher": [],
             "group": {
                 "kind": "build",

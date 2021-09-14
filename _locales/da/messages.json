@@ -2409,7 +2409,7 @@
 		"message": "Fjern Fra, Til, Cc eller Bcc fra CardBook"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Mærk e-mails fra en CardBook-kontakt som ikke skrammel"
 	},
 	"urlDownloaded": {
 		"message": "URL hentet : $P1$",
