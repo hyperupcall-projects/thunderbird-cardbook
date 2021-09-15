@@ -122,7 +122,7 @@ if ("undefined" == typeof(cardbookRichContext)) {
 		fireTypeContext: function(aEvent) {
 			if (wdw_cardbook) {
 				aEvent.stopImmediatePropagation();
-				var myType = event.target.id.split('_')[0];
+				var myType = aEvent.target.id.split('_')[0];
 				wdw_cardbook.setCurrentTypeFromEvent(aEvent);
 				var myPoint = document.elementFromPoint(aEvent.clientX, aEvent.clientY);
 				document.getElementById(myType +'TreeContextMenu').openPopup(myPoint, 'after_start', 0, 0, true);
