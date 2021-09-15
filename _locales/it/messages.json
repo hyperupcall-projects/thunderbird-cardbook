@@ -2409,7 +2409,7 @@
 		"message": "Rimuovi Da, A, Cc oppure Ccn da CardBook"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Segna i messaggi provenienti da contatti CardBook come non indesiderati"
 	},
 	"urlDownloaded": {
 		"message": "URL scaricati: $P1$",
