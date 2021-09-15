@@ -2409,7 +2409,7 @@
 		"message": "Verwijderen contactpersoon van Aan, Van, Cc of Bcc uit CardBook"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Markeer berichten van CardBook-contactpersonen nooit als spam"
 	},
 	"urlDownloaded": {
 		"message": "URL gedownload : $P1$",
