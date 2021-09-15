@@ -2409,7 +2409,7 @@
 		"message": "Odstrániť Od, Komu, Kópiu alebo Skrytú kópiu (Bcc) z CardBooku"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Neoznačovať emaily od kontaktov v CardBook ako spam"
 	},
 	"urlDownloaded": {
 		"message": "Stiahnuté URL : $P1$",

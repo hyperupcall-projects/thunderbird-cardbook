@@ -2409,7 +2409,7 @@
 		"message": "CardBook에서 보내는 사람,받는 사람,참조 또는 숨은 참조 제거"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "CardBook 연락처로부터 수신한 이메일을 스팸이 아닌 것으로 표시"
 	},
 	"urlDownloaded": {
 		"message": "다운로드 된 URL: $P1$",
