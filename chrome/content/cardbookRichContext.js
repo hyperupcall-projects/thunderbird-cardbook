@@ -114,7 +114,7 @@ if ("undefined" == typeof(cardbookRichContext)) {
 			menuItem.setAttribute("label", message);
 			menu.appendChild(menuItem);
 
-			var myPoint = document.elementFromPoint(event.clientX, event.clientY);
+			var myPoint = document.elementFromPoint(aEvent.clientX, aEvent.clientY);
 			document.getElementById('basicFieldContextMenu').openPopup(myPoint, 'after_start', 0, 0, true);
 		},
 
