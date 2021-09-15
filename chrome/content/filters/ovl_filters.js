@@ -469,8 +469,12 @@ if ("undefined" == typeof(ovl_filters)) {
 					for (let i = 0; i < filterCount; i++) {
 						let filterInserted = gCurrentFilterList.getFilterAt(i);
 						if (filterInserted.filterDesc == cardbookFilterDesc) {
-							found = true;
-							break;
+							if (filterInserted.filterName.includes("??")) {
+								gCurrentFilterList.removeFilterAt(i);
+							} else {
+								found = true;
+								break;
+							}
 						}
 					}
 
