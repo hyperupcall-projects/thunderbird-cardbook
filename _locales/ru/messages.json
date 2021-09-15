@@ -2409,7 +2409,7 @@
 		"message": "Удалить из полей «От», «Кому», «Копия» или «Скрытая копия» в CardBook"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Исключить попадание в спам писем от контакта из CardBook"
 	},
 	"urlDownloaded": {
 		"message": "URL загружен : $P1$",
@@ -3507,7 +3507,7 @@
 		"message": "Редактировать в CardBook"
 	},
 	"editInCardBookMenuAccesskey": {
-		"message": "П"
+		"message": "Р"
 	},
 	"deleteInCardBookMenuLabel": {
 		"message": "Удалить в CardBook"
@@ -5487,7 +5487,7 @@
 		"message": "Для формирования поля «Отображаемое имя» возможно задать правило выполнения операций над полями. Правило состоит из блоков, ограниченных «()». В каждом из блоков может присутствовать множество частей, разделяемых «|»."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as given name and family name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "Для заполнения полей возможно использовать шаблоны с подстановкой. Например: для поля адреса электронной почты возможно задать шаблон «({{2}}).({{4}})@mycompany.org». При применении такого шаблона к контакту с именем Василий и фамилией Пупкин в контакт будет добавлен адрес электронной почты «Василий.Пупкин@mycompany.org». Примечание: да, использование адресов эл. почты, содержащих символы UNICODE, возможно."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}): Если значение поля {{1}} является пустым, то будет использоваться значение поля {{2}}."
