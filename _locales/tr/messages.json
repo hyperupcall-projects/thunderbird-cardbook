@@ -2409,7 +2409,7 @@
 		"message": "CardBook'tan Kimden, Kime, Cc ya da Bcc'yi kaldır"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Bir CardBook kişisinden gelen e-postaları spam değil şeklinde işaretle"
 	},
 	"urlDownloaded": {
 		"message": "Link indirildi : $P1$",
@@ -3654,7 +3654,7 @@
 		"message": "Google"
 	},
 	"remotePage.googleWorkspace.label": {
-		"message": "Google Workspace"
+		"message": "Google Çalışma Alanı"
 	},
 	"remotePage.apple.label": {
 		"message": "Apple"
