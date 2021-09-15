@@ -2409,7 +2409,7 @@
 		"message": "Von (From), An (To), Kopie (Cc) oder Blindkopie (Bcc) von CardBook löschen"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "Mails von CardBook nie als Spam kennzeichnen"
+		"message": "Mails von CardBook-Adressaten nie als Spam kennzeichnen"
 	},
 	"urlDownloaded": {
 		"message": "URL heruntergeladen: $P1$",
