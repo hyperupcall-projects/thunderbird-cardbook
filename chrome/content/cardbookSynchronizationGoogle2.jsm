@@ -1780,6 +1780,8 @@ var cardbookSynchronizationGoogle2 = {
 												ovl_birthdays.onLoad();
 												cardbookRepository.initialSync = false;
 											}
+											// final step for synchronizations
+											cardbookSynchronization.startDiscovery();
 										}
 									}
 								}
