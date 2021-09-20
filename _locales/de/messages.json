@@ -159,7 +159,7 @@
 		"message": "Überprüfung erfolgreich"
 	},
 	"passwordApplicationRequiredLabel": {
-		"message": "??For this account, an application password is required??"
+		"message": "Für dieses Konto ist ein Anwendungspasswort erforderlich"
 	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "Benutzerdefinierte Felder sollten in Großbuchstaben sein: $P1$",
