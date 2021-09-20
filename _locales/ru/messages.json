@@ -158,6 +158,9 @@
 	"ValidationOKLabel": {
 		"message": "Проверка прошла успешна"
 	},
+	"passwordApplicationRequiredLabel": {
+		"message": "Для этой учетной записи требуется пароль приложения"
+	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "Названия пользовательских полей должны быть в верхнем регистре: $P1$",
         "placeholders": {
@@ -3647,20 +3650,29 @@
 	"remotePage.type.label": {
 		"message": "Тип"
 	},
-	"remotePage.carddav.label": {
+	"remotePageType.carddav.label": {
 		"message": "CardDAV"
 	},
-	"remotePage.google.label": {
+	"remotePageType.google2.label": {
 		"message": "Google"
 	},
-	"remotePage.googleWorkspace.label": {
+	"remotePageType.google3.label": {
 		"message": "Google Workspace"
 	},
-	"remotePage.apple.label": {
+	"remotePageType.apple.label": {
 		"message": "Apple"
 	},
-	"remotePage.yahoo.label": {
+	"remotePageType.yahoo.label": {
 		"message": "Yahoo!"
+	},
+	"remotePageType.aol.com.label": {
+		"message": "AOL"
+	},
+	"remotePageType.gmx.label": {
+		"message": "GMX"
+	},
+	"remotePageType.mykolab.com.label": {
+		"message": "myKolab"
 	},
 	"remotePage.connection.label": {
 		"message": "Соединиться"

@@ -158,6 +158,9 @@
 	"ValidationOKLabel": {
 		"message": "인증 성공"
 	},
+	"passwordApplicationRequiredLabel": {
+		"message": "??For this account, an application password is required??"
+	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "사용자 정의 필드 이름은 대문자여야합니다: $P1$",
         "placeholders": {
@@ -3647,20 +3650,29 @@
 	"remotePage.type.label": {
 		"message": "유형"
 	},
-	"remotePage.carddav.label": {
+	"remotePageType.carddav.label": {
 		"message": "CardDAV"
 	},
-	"remotePage.google.label": {
+	"remotePageType.google2.label": {
 		"message": "Google"
 	},
-	"remotePage.googleWorkspace.label": {
+	"remotePageType.google3.label": {
 		"message": "Google Workspace"
 	},
-	"remotePage.apple.label": {
+	"remotePageType.apple.label": {
 		"message": "Apple"
 	},
-	"remotePage.yahoo.label": {
+	"remotePageType.yahoo.label": {
 		"message": "Yahoo!"
+	},
+	"remotePageType.aol.com.label": {
+		"message": "AOL"
+	},
+	"remotePageType.gmx.label": {
+		"message": "GMX"
+	},
+	"remotePageType.mykolab.com.label": {
+		"message": "myKolab"
 	},
 	"remotePage.connection.label": {
 		"message": "연결"

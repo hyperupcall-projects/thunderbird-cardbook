@@ -28,7 +28,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		gFinishParams: [],
 		gValidateURL: false,
 		gValidateDescription: "Validation module",
-		gAutoconfigURL: "https://gitlab.com/CardBook/CardBook/raw/master/autoconfig/",
 		gSearchDefinition: {},
 		gFirstFirstStepDone: false,
 		
@@ -325,10 +324,8 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			if (curPage) {
 				document.getElementById('addressbook-wizard').canAdvance = wdw_addressbooksAdd.gValidateURL;
 				if (wdw_addressbooksAdd.gValidateURL) {
-					document.getElementById('validateButton').disabled = !wdw_addressbooksAdd.gValidateURL;
+					document.getElementById('validateButton').disabled = wdw_addressbooksAdd.gValidateURL;
 				} else {
-					let type = document.getElementById('remotePageType').value;
-					let username = document.getElementById('remotePageUsername').value;
 					canValidate = wdw_addressbooksAdd.validateEmail();
 					let eList = curPage.getElementsByAttribute('required', 'true');
 					for (let i = 0; i < eList.length && canValidate; ++i) {
@@ -345,7 +342,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 
 		validateEmail: function () {
 			let canValidate = true;
-			let type = document.getElementById('remotePageType').value;
+			let type = document.getElementById('remotePageTypeMenulist').value;
 			let username = document.getElementById('remotePageUsername').value;
 			let myRemotePageUsernameInfo = document.getElementById("remotePageUsernameInfo");
 			if (type == 'GOOGLE2' || type == 'GOOGLE3') {
@@ -369,7 +366,8 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			document.getElementById("remotePageUsernameInfo").removeAttribute('tooltiptext');
 			document.getElementById('remotePagePassword').value = "";
 			
-			var type = document.getElementById('remotePageType').value;
+			let type = document.getElementById('remotePageTypeMenulist').value;
+			let connection = cardbookRepository.supportedConnections.filter(connection => connection.id == type);
 			if (type == 'GOOGLE2' || type == 'GOOGLE3') {
 				document.getElementById('remotePageUriLabel').disabled=true;
 				document.getElementById('remotePageURI').disabled=true;
@@ -380,7 +378,10 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('rememberPasswordCheckbox').disabled=true;
 			} else if (type == 'APPLE' || type == 'YAHOO') {
 				document.getElementById('remotePageUriLabel').disabled=true;
-				document.getElementById('remotePageURI').disabled=true;
+				if (connection[0].url) {
+					document.getElementById('remotePageURI').value = connection[0].url;
+					document.getElementById('remotePageURI').disabled=true;
+				}
 				document.getElementById('remotePageURI').setAttribute('required', 'false');
 				document.getElementById('remotePagePasswordLabel').disabled=false;
 				document.getElementById('remotePagePassword').disabled=false;
@@ -389,14 +390,23 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			} else {
 				document.getElementById('remotePageUriLabel').disabled=false;
 				document.getElementById('remotePageURI').disabled=false;
+				let connection = cardbookRepository.supportedConnections.filter(connection => connection.id == type);
+				if (connection[0].url) {
+					document.getElementById('remotePageURI').value = connection[0].url;
+					document.getElementById('remotePageURI').disabled=true;
+				}
 				document.getElementById('remotePageURI').setAttribute('required', 'true');
 				document.getElementById('remotePagePasswordLabel').disabled=false;
 				document.getElementById('remotePagePassword').disabled=false;
 				document.getElementById('remotePagePassword').setAttribute('required', 'true');
 				document.getElementById('rememberPasswordCheckbox').disabled=false;
-			}
+			}	
 			wdw_addressbooksAdd.checklocationNetwork();
-			cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "OK");
+			if (connection[0].pwdapp && connection[0].pwdapp == "true") {
+				cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "passwordApplicationRequiredLabel", null, "PRIORITY_INFO_MEDIUM");
+			} else {
+				cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "OK");
+			}
 		},
 
 		remotePageTextboxInput: function () {
@@ -406,27 +416,15 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		},
 
 		remotePageShow: function () {
-			var pwdMgrBundle = Services.strings.createBundle("chrome://passwordmgr/locale/passwordmgr.properties");
+			let pwdMgrBundle = Services.strings.createBundle("chrome://passwordmgr/locale/passwordmgr.properties");
 			document.getElementById('rememberPasswordCheckbox').setAttribute('label', pwdMgrBundle.GetStringFromName("rememberPassword"));
+			wdw_addressbooksAdd.gAccountsFound = [];
+			let remotePageTypeMenulist = document.getElementById('remotePageTypeMenulist');
+			let remotePageTypeMenupopup = document.getElementById('remotePageTypeMenupopup');
+			cardbookElementTools.loadRemotePageTypes(remotePageTypeMenupopup, remotePageTypeMenulist, "GOOGLE2");
 			wdw_addressbooksAdd.checklocationNetwork();
 			wdw_addressbooksAdd.validateEmail();
 			wdw_addressbooksAdd.remotePageSelect();
-		},
-
-		remotePageAdvance: function () {
-			let myType = document.getElementById('remotePageType').value;
-			// APPLE, YAHOO or CARDDAV have already been added to gAccountsFound
-			if (myType == "GOOGLE2" || myType == "GOOGLE3") {
-				wdw_addressbooksAdd.gAccountsFound = [];
-				wdw_addressbooksAdd.gAccountsFound.push([myType,
-															cardbookRepository.cardbookOAuthData[myType].ROOT_API,
-															document.getElementById('remotePageUsername').value,
-															document.getElementById('remotePageUsername').value,
-															cardbookRepository.cardbookOAuthData[myType].VCARD_VERSIONS,
-															"",
-															"",
-															false]);
-			}
 		},
 
 		constructComplexSearch: function () {
@@ -461,7 +459,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			wdw_addressbooksAdd.gSearchDefinition.rules = JSON.parse(JSON.stringify(mySearch.rules));
 		},
 
-		showPassword: function () {
+		showPassword1: function () {
 			let myPasswordTextbox = document.getElementById("remotePagePassword");
 			if (!myPasswordTextbox.value) {
 				return;
@@ -477,109 +475,97 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			}
 		},
 
+		showPassword2: function (aCheckBox) {
+			let myPasswordTextbox = document.getElementById(aCheckBox.id.replace("Checkbox", ""));
+			if (!myPasswordTextbox.value) {
+				return;
+			}
+
+			if (myPasswordTextbox.type == "password") {
+				myPasswordTextbox.type = "text";
+			} else {
+				myPasswordTextbox.type = "password";
+			}
+		},
+
 		validateURL: function () {
 			document.getElementById('addressbook-wizard').canAdvance = false;
 			document.getElementById('remotePageURI').value = cardbookRepository.cardbookUtils.decodeURL(document.getElementById('remotePageURI').value.trim());
 			document.getElementById('validateButton').disabled = true;
 
-			var type = document.getElementById('remotePageType').value;
-			var username = document.getElementById('remotePageUsername').value;
-			var password = document.getElementById('remotePagePassword').value;
-			if (type == 'GOOGLE2' || type == 'GOOGLE3') {
-				url = cardbookRepository.cardbookOAuthData[type].ROOT_API;
-			} else if (type == 'YAHOO') {
-				var url = cardbookRepository.YAHOO_API;
-				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookRepository.cardbookSynchronization.getSlashedUrl(url), true]); // [url, discovery]
-			} else if (type == 'APPLE') {
-				var url = cardbookRepository.APPLE_API;
-				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookRepository.cardbookSynchronization.getSlashedUrl(url), true]); // [url, discovery]
+			let dirPrefId = cardbookRepository.cardbookUtils.getUUID();
+			let type = document.getElementById('remotePageTypeMenulist').value;
+			let url = document.getElementById('remotePageURI').value;
+			let username = document.getElementById('remotePageUsername').value;
+			let password = document.getElementById('remotePagePassword').value;
+			let validationButton = document.getElementById('validateButton');
+			wdw_addressbooksAdd.launchRequests(dirPrefId, type, url, username, password, 
+						document.getElementById("rememberPasswordCheckbox").checked, validationButton, ABAddNotification.resultNotifications);
+		},
+
+		validateFindLine: function (aRowId) {
+			let dirPrefId = cardbookRepository.cardbookUtils.getUUID();
+			document.getElementById('findPageValidateButton' + aRowId).setAttribute('dirPrefId', dirPrefId);
+			let type = document.getElementById('findPageValidateButton' + aRowId).getAttribute('validationType');
+			let url = document.getElementById('findPageURLTextbox' + aRowId).value;
+			let username = document.getElementById('findUsernameTextbox' + aRowId).value;
+			let password = "";
+			if (document.getElementById('findPasswordTextbox' + aRowId)) {
+				password = document.getElementById('findPasswordTextbox' + aRowId).value;
+			}
+			let validationButton = document.getElementById('findPageValidateButton' + aRowId);
+			wdw_addressbooksAdd.launchRequests(dirPrefId, type, url, username, password, true, validationButton, null);
+		},
+
+		launchRequests: function (aDirPrefId, aType, aUrl, aUsername, aPassword, aKeepPassword, aValidationButton, aNotification) {
+			let url;
+			if (aType == 'GOOGLE2' || aType == 'GOOGLE3') {
+				url = cardbookRepository.cardbookOAuthData[aType].ROOT_API;
 			} else {
-				var url = document.getElementById('remotePageURI').value;
-				if (cardbookRepository.cardbookSynchronization.getRootUrl(url) == "") {
-					cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "ValidatingURLFailedLabel");
-					return;
-				}
+				url = aUrl.replace("%EMAILADDRESS%", aUsername);
 				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookRepository.cardbookSynchronization.getSlashedUrl(url), false]); // [url, discovery]
 				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookRepository.cardbookSynchronization.getSlashedUrl(url), true]);
 				wdw_addressbooksAdd.gCardDAVURLs.push([cardbookRepository.cardbookSynchronization.getWellKnownUrl(url), true]);
 			}
 			
-			var dirPrefId = cardbookRepository.cardbookUtils.getUUID();
-			if (type == 'GOOGLE2' || type == 'GOOGLE3') {
-				cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [url], "PRIORITY_INFO_MEDIUM");
-				cardbookRepository.cardbookSynchronization.initMultipleOperations(dirPrefId);
-				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
-				var connection = {connUser: username, connPrefId: dirPrefId, connType: type, connDescription: wdw_addressbooksAdd.gValidateDescription};
-				cardbookRepository.cardbookSynchronizationGoogle2.requestNewRefreshTokenForGooglePeople(connection, null, type, null);
-				wdw_addressbooksAdd.waitForRefreshTokenFinished(dirPrefId, url, type, username);
+			if (aType == 'GOOGLE2' || aType == 'GOOGLE3') {
+				if (aNotification) {
+					cardbookNotifications.setNotification(aNotification, "Validating1Label", [url], "PRIORITY_INFO_MEDIUM");
+				}
+				cardbookRepository.cardbookSynchronization.initMultipleOperations(aDirPrefId);
+				cardbookRepository.cardbookServerSyncRequest[aDirPrefId]++;
+				let connection = {connUser: aUsername, connPrefId: aDirPrefId, connType: aType, connDescription: wdw_addressbooksAdd.gValidateDescription};
+				cardbookRepository.cardbookSynchronizationGoogle2.requestNewRefreshTokenForGooglePeople(connection, null, aType, null);
+				wdw_addressbooksAdd.waitForRefreshTokenFinished(aDirPrefId, aUsername, aType, aValidationButton, aNotification);
 			} else {
-				cardbookRepository.cardbookSynchronization.initDiscoveryOperations(dirPrefId);
-				wdw_addressbooksAdd.validateCardDAVURL(dirPrefId, username, password, type);
+				cardbookRepository.cardbookSynchronization.initDiscoveryOperations(aDirPrefId);
+				wdw_addressbooksAdd.gRunningDirPrefId.push(aDirPrefId);
+				// works because all URLs have the same root URL
+				cardbookRepository.cardbookPasswordManager.rememberPassword(aUsername, wdw_addressbooksAdd.gCardDAVURLs[0][0], aPassword, aKeepPassword);
+				wdw_addressbooksAdd.launchCardDAVRequest(aDirPrefId, aUsername, aType, aValidationButton, aNotification);
 			}
 		},
 
-		validateCardDAVURL: function (aDirPrefId, aUsername, aPassword, aType) {
-			cardbookRepository.cardbookPreferences.setId(aDirPrefId, aDirPrefId);
-			cardbookRepository.cardbookPreferences.setUrl(aDirPrefId, wdw_addressbooksAdd.gCardDAVURLs[0][0]);
-			wdw_addressbooksAdd.gRunningDirPrefId.push(aDirPrefId);
-			cardbookRepository.cardbookPasswordManager.rememberPassword(aUsername, wdw_addressbooksAdd.gCardDAVURLs[0][0], aPassword, document.getElementById("rememberPasswordCheckbox").checked);
-			
+		launchCardDAVRequest: function (aDirPrefId, aUsername, aType, aValidationButton, aNotification) {
 			if (wdw_addressbooksAdd.gCardDAVURLs.length > 0) {
-				cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
+				if (aNotification) {
+					cardbookNotifications.setNotification(aNotification, "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
+				}
 				cardbookRepository.cardbookSynchronization.initMultipleOperations(aDirPrefId);
 				cardbookRepository.cardbookServerValidation[aDirPrefId] = {length: 0, user: aUsername};
 				cardbookRepository.cardbookServerSyncRequest[aDirPrefId]++;
-				var connection = {connUser: aUsername, connPrefId: aDirPrefId, connUrl: wdw_addressbooksAdd.gCardDAVURLs[0][0], connDescription: wdw_addressbooksAdd.gValidateDescription};
-				var params = {aPrefIdType: aType};
+				let connection = {connUser: aUsername, connPrefId: aDirPrefId, connUrl: wdw_addressbooksAdd.gCardDAVURLs[0][0], connDescription: wdw_addressbooksAdd.gValidateDescription};
+				let params = {aPrefIdType: aType};
 				if (wdw_addressbooksAdd.gCardDAVURLs[0][1]) {
 					cardbookRepository.cardbookSynchronization.discoverPhase1(connection, "GETDISPLAYNAME", params);
 				} else {
 					cardbookRepository.cardbookSynchronization.validateWithoutDiscovery(connection, "GETDISPLAYNAME", params);
 				}
-				wdw_addressbooksAdd.waitForDiscoveryFinished(aDirPrefId, aUsername, aPassword, aType);
+				wdw_addressbooksAdd.waitForDiscoveryFinished(aDirPrefId, aUsername, aType, aValidationButton, aNotification);
 			}
 		},
 
-		validateFindLine: function (aRowId) {
-			if (document.getElementById('findPageValidateButton' + aRowId).getAttribute('validated') == "true") {
-				return;
-			}
-			var dirPrefId = cardbookRepository.cardbookUtils.getUUID();
-			document.getElementById('findPageValidateButton' + aRowId).setAttribute('dirPrefId', dirPrefId);
-			
-			var myType = document.getElementById('findPageValidateButton' + aRowId).getAttribute('validationType');
-			var myURL = document.getElementById('findPageURLTextbox' + aRowId).value;
-			var myUsername = document.getElementById('findUsernameTextbox' + aRowId).value;
-
-			if (myType == 'GOOGLE2' || myType == 'GOOGLE3') {
-				cardbookRepository.cardbookSynchronization.initMultipleOperations(dirPrefId);
-				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
-				var connection = {connUser: myUsername, connPrefId: dirPrefId, connType: myType, connDescription: wdw_addressbooksAdd.gValidateDescription};
-				cardbookRepository.cardbookSynchronizationGoogle2.requestNewRefreshTokenForGooglePeople(connection, null, myType, null);
-				wdw_addressbooksAdd.waitForFindRefreshTokenFinished(aRowId, dirPrefId, myURL, myType, myUsername);
-			} else {
-				var myPassword = document.getElementById('findPasswordTextbox' + aRowId).value;
-				cardbookRepository.cardbookSynchronization.initDiscoveryOperations(dirPrefId);
-				cardbookRepository.cardbookPreferences.setId(dirPrefId, dirPrefId);
-				cardbookRepository.cardbookPreferences.setUrl(dirPrefId, myURL);
-				wdw_addressbooksAdd.gRunningDirPrefId.push(dirPrefId);
-				cardbookRepository.cardbookPasswordManager.rememberPassword(myUsername, myURL, myPassword, document.getElementById("rememberPasswordCheckbox").checked);
-				
-				cardbookRepository.cardbookSynchronization.initMultipleOperations(dirPrefId);
-				cardbookRepository.cardbookServerValidation[dirPrefId] = {length: 0, user: myUsername};
-				cardbookRepository.cardbookServerSyncRequest[dirPrefId]++;
-				var connection = {connUser: myUsername, connPrefId: dirPrefId, connUrl: myURL, connDescription: wdw_addressbooksAdd.gValidateDescription};
-				var params = {aPrefIdType: myType};
-				if (myURL.endsWith(".well-known/carddav")) {
-					cardbookRepository.cardbookSynchronization.discoverPhase1(connection, "GETDISPLAYNAME", params);
-				} else {
-					cardbookRepository.cardbookSynchronization.validateWithoutDiscovery(connection, "GETDISPLAYNAME", params);
-				}
-				wdw_addressbooksAdd.waitForFindDiscoveryFinished(aRowId, dirPrefId, myUsername, myPassword, myType);
-			}
-		},
-
-		waitForDiscoveryFinished: function (aDirPrefId, aUsername, aPassword, aType) {
+		waitForDiscoveryFinished: function (aDirPrefId, aUsername, aType, aValidationButton, aNotification) {
 			wdw_addressbooksAdd.lTimerDiscoveryAll[aDirPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 			var lTimerDiscovery = wdw_addressbooksAdd.lTimerDiscoveryAll[aDirPrefId];
 			lTimerDiscovery.initWithCallback({ notify: function(lTimerDiscovery) {
@@ -592,44 +578,45 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 							if (cardbookRepository.cardbookServerValidation[aDirPrefId] && cardbookRepository.cardbookServerValidation[aDirPrefId].length == 0) {
 								cardbookRepository.cardbookSynchronization.finishMultipleOperations(aDirPrefId);
 								if (wdw_addressbooksAdd.gCardDAVURLs.length == 0) {
-									cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "ValidationFailedLabel");
+									wdw_addressbooksAdd.setResultsFlags(0, aValidationButton, aNotification);
 									wdw_addressbooksAdd.gValidateURL = false;
 									wdw_addressbooksAdd.checklocationNetwork();
 									lTimerDiscovery.cancel();
 								} else {
-									document.getElementById('validateButton').disabled = true;
+									aValidationButton.disabled = true;
 									lTimerDiscovery.cancel();
-									wdw_addressbooksAdd.validateCardDAVURL(aDirPrefId, aUsername, aPassword, aType);
+									wdw_addressbooksAdd.launchCardDAVRequest(aDirPrefId, aUsername, aType, aValidationButton, aNotification);
 								}
 							} else {
 								cardbookRepository.cardbookSynchronization.finishMultipleOperations(aDirPrefId);
-								cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "ValidationFailedLabel");
+								wdw_addressbooksAdd.setResultsFlags(0, aValidationButton, aNotification);
 								wdw_addressbooksAdd.gValidateURL = false;
 								wdw_addressbooksAdd.checklocationNetwork();
 								lTimerDiscovery.cancel();
 							}
 						} else if (cardbookRepository.cardbookServerDiscoveryRequest[aDirPrefId] !== cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] || cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] === 0) {
-							cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
+							wdw_addressbooksAdd.setResultsFlags(1, aValidationButton, aNotification);
 						} else {
 							wdw_addressbooksAdd.gCardDAVURLs.shift();
 							if (cardbookRepository.cardbookServerValidation[aDirPrefId] && cardbookRepository.cardbookServerValidation[aDirPrefId].length == 0) {
 								cardbookRepository.cardbookSynchronization.finishMultipleOperations(aDirPrefId);
 								if (wdw_addressbooksAdd.gCardDAVURLs.length == 0) {
-									cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "ValidationFailedLabel");
+									wdw_addressbooksAdd.setResultsFlags(0, aValidationButton, aNotification);
 									wdw_addressbooksAdd.gValidateURL = false;
 									wdw_addressbooksAdd.checklocationNetwork();
 									lTimerDiscovery.cancel();
 								} else {
-									document.getElementById('validateButton').disabled = true;
+									aValidationButton.disabled = true;
 									lTimerDiscovery.cancel();
-									wdw_addressbooksAdd.validateCardDAVURL(aDirPrefId, aUsername, aPassword, aType);
+									wdw_addressbooksAdd.launchCardDAVRequest(aDirPrefId, aUsername, aType, aValidationButton, aNotification);
 								}
 							} else {
 								wdw_addressbooksAdd.gCardDAVURLs = [];
-								cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "OK");
+								wdw_addressbooksAdd.setResultsFlags(2, aValidationButton, aNotification);
 								wdw_addressbooksAdd.gValidateURL = true;
 								wdw_addressbooksAdd.checklocationNetwork();
-								wdw_addressbooksAdd.gAccountsFound = cardbookRepository.cardbookUtils.fromValidationToArray(aDirPrefId, aType);
+								let accountsFound = cardbookRepository.cardbookUtils.fromValidationToArray(aDirPrefId, aType);
+								wdw_addressbooksAdd.gAccountsFound = wdw_addressbooksAdd.gAccountsFound.concat(accountsFound);
 								cardbookRepository.cardbookSynchronization.stopDiscoveryOperations(aDirPrefId);
 								cardbookRepository.cardbookSynchronization.finishMultipleOperations(aDirPrefId);
 								lTimerDiscovery.cancel();
@@ -639,79 +626,57 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
 		},
 
-		waitForFindDiscoveryFinished: function (aRowId, aDirPrefId, aUsername, aPassword, aType) {
-			wdw_addressbooksAdd.lTimerDiscoveryAll[aDirPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
-			var lTimerDiscovery = wdw_addressbooksAdd.lTimerDiscoveryAll[aDirPrefId];
-			lTimerDiscovery.initWithCallback({ notify: function(lTimerDiscovery) {
-						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(wdw_addressbooksAdd.gValidateDescription + " : debug mode : cardbookRepository.cardbookServerDiscoveryRequest : ", cardbookRepository.cardbookServerDiscoveryRequest[aDirPrefId]);
-						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(wdw_addressbooksAdd.gValidateDescription + " : debug mode : cardbookRepository.cardbookServerDiscoveryResponse : ", cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId]);
-						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(wdw_addressbooksAdd.gValidateDescription + " : debug mode : cardbookRepository.cardbookServerDiscoveryError : ", cardbookRepository.cardbookServerDiscoveryError[aDirPrefId]);
-						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(wdw_addressbooksAdd.gValidateDescription + " : debug mode : cardbookRepository.cardbookServerValidation : ", cardbookRepository.cardbookServerValidation[aDirPrefId]);
-						var myButton = document.getElementById('findPageValidateButton' + aRowId);
-						if (cardbookRepository.cardbookServerDiscoveryError[aDirPrefId] >= 1) {
-							myButton.setAttribute('validated', 'false');
-							myButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("ValidationFailedLabel"));
-							wdw_addressbooksAdd.checkFindLinesRequired();
-							cardbookRepository.cardbookSynchronization.finishMultipleOperations(aDirPrefId);
-							lTimerDiscovery.cancel();
-						} else if (cardbookRepository.cardbookServerDiscoveryRequest[aDirPrefId] !== cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] || cardbookRepository.cardbookServerDiscoveryResponse[aDirPrefId] === 0) {
-							myButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("Validating2Label"));
-						} else {
-							myButton.setAttribute('validated', 'true');
-							myButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("ValidationOKLabel"));
-							wdw_addressbooksAdd.checkFindLinesRequired();
-							cardbookRepository.cardbookSynchronization.finishMultipleOperations(aDirPrefId);
-							lTimerDiscovery.cancel();
-						}
-					}
-					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
-		},
-
-		waitForRefreshTokenFinished: function (aPrefId, aUrl, aType, aUsername) {
-			wdw_addressbooksAdd.lTimerRefreshTokenAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
-			let lTimerRefreshToken = wdw_addressbooksAdd.lTimerRefreshTokenAll[aPrefId];
+		waitForRefreshTokenFinished: function (aDirPrefId, aUsername, aType, aValidationButton, aNotification) {
+			wdw_addressbooksAdd.lTimerRefreshTokenAll[aDirPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
+			let lTimerRefreshToken = wdw_addressbooksAdd.lTimerRefreshTokenAll[aDirPrefId];
 			lTimerRefreshToken.initWithCallback({ notify: function(lTimerRefreshToken) {
-						if (cardbookRepository.cardbookRefreshTokenError[aPrefId] >= 1) {
-							cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "ValidationFailedLabel");
+						if (cardbookRepository.cardbookRefreshTokenError[aDirPrefId] >= 1) {
+							wdw_addressbooksAdd.setResultsFlags(0, aValidationButton, aNotification);
 							wdw_addressbooksAdd.gValidateURL = false;
 							wdw_addressbooksAdd.checklocationNetwork();
-							cardbookRepository.cardbookSynchronization.finishMultipleOperations(aPrefId);
+							cardbookRepository.cardbookSynchronization.finishMultipleOperations(aDirPrefId);
 							lTimerRefreshToken.cancel();
-						} else if (cardbookRepository.cardbookRefreshTokenResponse[aPrefId] !== cardbookRepository.cardbookRefreshTokenRequest[aPrefId]) {
-							cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "Validating1Label", [aUrl], "PRIORITY_INFO_MEDIUM");
+						} else if (cardbookRepository.cardbookRefreshTokenResponse[aDirPrefId] !== cardbookRepository.cardbookRefreshTokenRequest[aDirPrefId]) {
+							wdw_addressbooksAdd.setResultsFlags(1, aValidationButton, aNotification);
 						} else {
-							cardbookNotifications.setNotification(ABAddNotification.resultNotifications, "OK");
+							wdw_addressbooksAdd.gAccountsFound.push([aType,
+								cardbookRepository.cardbookOAuthData[aType].ROOT_API,
+								aUsername,
+								aUsername,
+								cardbookRepository.cardbookOAuthData[aType].VCARD_VERSIONS,
+								"",
+								"",
+								false]);
+							wdw_addressbooksAdd.setResultsFlags(2, aValidationButton, aNotification);
 							wdw_addressbooksAdd.gValidateURL = true;
 							wdw_addressbooksAdd.checklocationNetwork();
-							cardbookRepository.cardbookSynchronization.finishMultipleOperations(aPrefId);
+							cardbookRepository.cardbookSynchronization.finishMultipleOperations(aDirPrefId);
 							lTimerRefreshToken.cancel();
 						}
 					}
 					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
 		},
 
-		waitForFindRefreshTokenFinished: function (aRowId, aPrefId, aUrl, aType, aUsername) {
-			wdw_addressbooksAdd.lTimerRefreshTokenAll[aPrefId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
-			let lTimerRefreshToken = wdw_addressbooksAdd.lTimerRefreshTokenAll[aPrefId];
-			lTimerRefreshToken.initWithCallback({ notify: function(lTimerRefreshToken) {
-						var myButton = document.getElementById('findPageValidateButton' + aRowId);
-						if (cardbookRepository.cardbookRefreshTokenError[aPrefId] >= 1) {
-							myButton.setAttribute('validated', 'false');
-							myButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("ValidationFailedLabel"));
-							wdw_addressbooksAdd.checkFindLinesRequired();
-							cardbookRepository.cardbookSynchronization.finishMultipleOperations(aPrefId);
-							lTimerRefreshToken.cancel();
-						} else if (cardbookRepository.cardbookRefreshTokenResponse[aPrefId] !== cardbookRepository.cardbookRefreshTokenRequest[aPrefId]) {
-							myButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("Validating2Label"));
-						} else {
-							myButton.setAttribute('validated', 'true');
-							myButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("ValidationOKLabel"));
-							wdw_addressbooksAdd.checkFindLinesRequired();
-							cardbookRepository.cardbookSynchronization.finishMultipleOperations(aPrefId);
-							lTimerRefreshToken.cancel();
-						}
-					}
-					}, 1000, Components.interfaces.nsITimer.TYPE_REPEATING_SLACK);
+		setResultsFlags: function (aStatus, aValidationButton, aNotification) {
+			if (aStatus == 0) {
+				if (aNotification) {
+					cardbookNotifications.setNotification(aNotification, "ValidationFailedLabel");
+				}
+				aValidationButton.setAttribute('validated', 'false');
+				aValidationButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("ValidationFailedLabel"));
+			} else if (aStatus == 1) {
+				if (aNotification && wdw_addressbooksAdd.gCardDAVURLs[0]) {
+					cardbookNotifications.setNotification(aNotification, "Validating1Label", [wdw_addressbooksAdd.gCardDAVURLs[0][0]], "PRIORITY_INFO_MEDIUM");
+				}
+				aValidationButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("Validating2Label"));
+			} else {
+				if (aNotification) {
+					cardbookNotifications.setNotification(aNotification, "OK");
+				}
+				aValidationButton.setAttribute('validated', 'true');
+				aValidationButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("ValidationOKLabel"));
+				aValidationButton.disabled = true;
+			}
 		},
 
 		loadSearchName: function () {
@@ -817,21 +782,16 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			} else {
 				document.getElementById('namesPageDescription').hidden = true;
 			}
-			for (var myAccountFound of wdw_addressbooksAdd.gAccountsFound) {
-				if (myAccountFound[4].length > 0) {
-					wdw_addressbooksAdd.createBoxesForNames(myAccountFound[0], myAccountFound[1], myAccountFound[3],
+			for (let myAccountFound of wdw_addressbooksAdd.gAccountsFound) {
+				wdw_addressbooksAdd.createBoxesForNames(myAccountFound[0], myAccountFound[1], myAccountFound[3],
 													myAccountFound[4], myAccountFound[2], myAccountFound[5], myAccountFound[6], myAccountFound[7]);
-				} else {
-					wdw_addressbooksAdd.createBoxesForNames(myAccountFound[0], myAccountFound[1], myAccountFound[3],
-													[ "3.0", "4.0" ], myAccountFound[2], myAccountFound[5], myAccountFound[6], myAccountFound[7]);
-				}
 			}
 			wdw_addressbooksAdd.checkNamesLinesRequired();
 		},
 
 		namesAdvance: function () {
 			var page = document.getElementsByAttribute('pageid', 'namesPage')[0];
-			wdw_addressbooksAdd.prepareAddressbook();
+			wdw_addressbooksAdd.prepareAddressbooks();
 			if (window.arguments[0].action == "first" && !wdw_addressbooksAdd.gFirstFirstStepDone) {
 				page.next = 'finishFirstPage';
 			} else {
@@ -839,51 +799,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			}
 		},
 
-		sendRequestForFinds: function (aEmail, aDomain) {
-			let request = CardbookHttpRequest(wdw_addressbooksAdd.gAutoconfigURL + aDomain, "");
-			request.open('GET', wdw_addressbooksAdd.gAutoconfigURL + aDomain, true);
-			request.onreadystatechange = function() {
-				if (request.readyState == 4) {
-					if (request.status > 199 && request.status < 400) {
-						try {
-							let xmlParser = new DOMParser();
-							xmlParser.forceEnableXULXBL();
-							let responseXML = xmlParser.parseFromString(request.responseText, "text/xml");
-							let responseJSON = new XMLToJSONParser(responseXML);
-							if (responseJSON && responseJSON.clientConfig && responseJSON.clientConfig[0] && responseJSON.clientConfig[0].carddavProvider
-								 && responseJSON.clientConfig[0].carddavProvider[0]) {
-								let infos = responseJSON.clientConfig[0].carddavProvider[0];
-								if (!infos.carddavURL[0]) {
-									return;
-								}
-								let url = infos.carddavURL[0].replace("%EMAILADDRESS%", aEmail);
-								let password = "";
-								let domain = aEmail.split("@")[1];
-								let foundLogins = Services.logins.findLogins("smtp://smtp." + domain, "", "");
-								if (foundLogins.length > 0) {
-									password = foundLogins[0].password;
-								}
-								let vCardVersion = "";
-								if (infos.vCardVersion && infos.vCardVersion[0]) {
-									vCardVersion = infos.vCardVersion[0];
-								}
-								wdw_addressbooksAdd.createBoxesForFinds("CARDDAV", aEmail, password, vCardVersion, url, aEmail);
-								wdw_addressbooksAdd.setFindLinesHeader();
-							}
-						} catch(e) {}
-					} else {
-						// if file fastmail.fr is not found let's check for file fastmail 
-						let domain = aDomain.split(".")[0];
-						if (domain != aDomain) {
-							wdw_addressbooksAdd.sendRequestForFinds(aEmail, domain);
-						}
-					}
-				}
-			};
-			request.send(null);
-		},
-
-		createBoxesForFinds: function (aType, aUsername, aPassword, aVCardVersion, aUrl, aABName) {
+		createBoxesForFinds: function (aConnectionId, aConnectionType, aUsername, aPassword, aVCardVersion, aUrl, aABName) {
 			var aListRows = document.getElementById('findRows');
 			var aId = aListRows.childNodes.length - 1;
 			var aRow = cardbookElementTools.addGridRow(aListRows, 'findRows' + aId, {flex: '1'});
@@ -893,7 +809,8 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			aButton.setAttribute('id', 'findPageValidateButton' + aId);
 			aButton.setAttribute("aria-labelledby", "findPageValidateLabel");
 			aButton.setAttribute('flex', '1');
-			aButton.setAttribute('validationType', aType);
+			aButton.setAttribute('validationId', aConnectionId);
+			aButton.setAttribute('validationType', aConnectionType);
 			aButton.setAttribute('validated', 'false');
 			aButton.setAttribute('label', cardbookRepository.extension.localeData.localizeMessage("noValidatedEntryTooltip"));
 			aButton.addEventListener("command", function() {
@@ -923,7 +840,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				aCheckbox.setAttribute('id', 'findPasswordTextbox' + aId + 'Checkbox');
 				aCheckbox.setAttribute("aria-labelledby", "findPagePasswordShowLabel");
 				aCheckbox.addEventListener("command", function() {
-						wdw_addressbooksAdd.showPassword(this);
+						wdw_addressbooksAdd.showPassword2(this);
 					}, false);
 			} else {
 				var aHbox = document.createXULElement('hbox');
@@ -970,6 +887,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 		},
 
 		loadFinds: function () {
+			wdw_addressbooksAdd.gAccountsFound = [];
 			wdw_addressbooksAdd.deleteBoxes('findRows', 'findHeadersRow');
 			if (window.arguments[0].action == "first") {
 				wdw_addressbooksAdd.setCanRewindFalse();
@@ -982,7 +900,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				for (account of setupCardDAVAccountsArray) {
 					var accountValue = account.split('::');
 					var vCardVersion = accountValue[2] ? accountValue[2] : "";
-					wdw_addressbooksAdd.createBoxesForFinds("CARDDAV", accountValue[0], "", vCardVersion, accountValue[1], "");
+					wdw_addressbooksAdd.createBoxesForFinds("CARDDAV", "CARDDAV", accountValue[0], "", vCardVersion, accountValue[1], "");
 				}
 			}
 			var sortedEmailAccounts = [];
@@ -1005,7 +923,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						continue;
 					}
 					if (cardbookRepository.cardbookOAuthData[j].EMAIL_TYPE && email.endsWith(cardbookRepository.cardbookOAuthData[j].EMAIL_TYPE)) {
-						wdw_addressbooksAdd.createBoxesForFinds(j, email, null, cardbookRepository.cardbookOAuthData[j].VCARD_VERSIONS.toString(),
+						wdw_addressbooksAdd.createBoxesForFinds(j, j, email, null, cardbookRepository.cardbookOAuthData[j].VCARD_VERSIONS.toString(),
 																	cardbookRepository.cardbookOAuthData[j].ROOT_API, email);
 						found = true;
 						break;
@@ -1014,7 +932,34 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				// then CARDDAV
 				if (!found) {
 					let domain = email.split("@")[1];
-					wdw_addressbooksAdd.sendRequestForFinds(email, domain);
+					let domainShort = domain.split(".")[0];
+
+					for (let connection of cardbookRepository.supportedConnections) {
+						if (connection.id == "GOOGLE2" || connection.id == "GOOGLE3" || connection.id == "APPLE"){
+							continue;
+						}
+						if (connection.id == domain.toUpperCase()){
+							let password = "";
+							let foundLogins = Services.logins.findLogins("smtp://smtp." + domain, "", "");
+							if (foundLogins.length > 0) {
+								password = foundLogins[0].password;
+							}
+							let url = connection.url.replace("%EMAILADDRESS%", email);
+							wdw_addressbooksAdd.createBoxesForFinds(connection.id, connection.type, email, password, connection.vCard, url, email);
+							found = true;
+							break;
+						} else if (connection.id == domainShort.toUpperCase()){
+							let password = "";
+							let foundLogins = Services.logins.findLogins("smtp://smtp." + domain, "", "");
+							if (foundLogins.length > 0) {
+								password = foundLogins[0].password;
+							}
+							let url = connection.url.replace("%EMAILADDRESS%", email);
+							wdw_addressbooksAdd.createBoxesForFinds(connection.id, connection.type, email, password, connection.vCard, url, email);
+							found = true;
+							break;
+						}
+					}
 				}
 			}
 			wdw_addressbooksAdd.setFindLinesHeader();
@@ -1037,45 +982,6 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 				document.getElementById('findPageName1Description').setAttribute('hidden', 'true');
 				document.getElementById('findPageName2Description').setAttribute('hidden', 'true');
 				document.getElementById('findPageName3Description').removeAttribute('hidden');
-			}
-		},
-
-		findAdvance: function () {
-			wdw_addressbooksAdd.gAccountsFound = [];
-			var i = 0;
-			while (true) {
-				if (document.getElementById('findPageValidateButton' + i)) {
-					if (document.getElementById('findPageValidateButton' + i).getAttribute('validated') == "true") {
-						var type = document.getElementById('findPageValidateButton' + i).getAttribute('validationType');
-						var dirPrefId = document.getElementById('findPageValidateButton' + i).getAttribute('dirPrefId');
-						var vCard = document.getElementById('findPageVCardVersionsTextbox' + i).value.split(",");
-						var name = document.getElementById('findPageABNameTextbox' + i).value;
-						if (type == "CARDDAV") {
-							var result = cardbookRepository.cardbookUtils.fromValidationToArray(dirPrefId, type);
-							for (var j = 0; j < result.length; j++) {
-								if (name != "") {
-									result[j][3] = name;
-								}
-								if (vCard != "") {
-									result[j][4] = vCard;
-								}
-								wdw_addressbooksAdd.gAccountsFound.push(result[j]);
-							}
-						} else {
-							wdw_addressbooksAdd.gAccountsFound.push([type,
-																	document.getElementById('findPageURLTextbox' + i).value,
-																	document.getElementById('findUsernameTextbox' + i).value,
-																	name,
-																	vCard,
-																	"",
-																	"",
-																	false]);
-						}
-					}
-					i++
-				} else {
-					break;
-				}
 			}
 		},
 
@@ -1125,7 +1031,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 														dirPrefId: dirPrefId, DBcached: false, firstAction: false});
 		},
 
-		prepareAddressbook: function () {
+		prepareAddressbooks: function () {
 			wdw_addressbooksAdd.gFinishParams = [];
 			var i = 0;
 			while (true) {
@@ -1146,10 +1052,9 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 						var aAddressbookSourceCollected = (aCheckbox.getAttribute('sourceCollected') == 'true');
 						if (cardbookRepository.cardbookUtils.isMyAccountRemote(myType)) {
 							// the discover should be redone at every sync
-							if (myType == 'APPLE') {
-								aAddressbookURL = cardbookRepository.APPLE_API;
-							} else if (myType == 'YAHOO') {
-								aAddressbookURL = cardbookRepository.YAHOO_API;
+							if (myType == 'APPLE' || myType == 'YAHOO') {
+								let connection = cardbookRepository.supportedConnections.filter(connection => connection.id == myType);
+								aAddressbookURL = connection[0].url;
 							}
 							let aReadonly = false;
 							if (myType == 'GOOGLE3') {

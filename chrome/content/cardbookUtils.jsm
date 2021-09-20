@@ -2236,15 +2236,23 @@ var cardbookUtils = {
 			if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].forget) {
 				continue;
 			}
-			if (aType == 'APPLE' || aType == 'YAHOO') {
-				cardbookRepository.cardbookServerValidation[aDirPrefId][url].version = [ "3.0" ];
-			}
-			if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName) {
-				aTargetArray.push([aType, url, cardbookRepository.cardbookServerValidation[aDirPrefId].user, cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName,
-								cardbookRepository.cardbookServerValidation[aDirPrefId][url].version, "", "", false]);
+			let version = [];
+			let connection = cardbookRepository.supportedConnections.filter(connection => connection.id == aType);
+			if (connection[0].vCard) {
+				version = JSON.parse(JSON.stringify(connection[0].vCard));
+			} else if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].version && 
+							cardbookRepository.cardbookServerValidation[aDirPrefId][url].version.length > 0) {
+				version = cardbookRepository.cardbookServerValidation[aDirPrefId][url].version;
 			} else {
-				aTargetArray.push([aType, url, cardbookRepository.cardbookServerValidation[aDirPrefId].user, cardbookRepository.cardbookServerValidation[aDirPrefId].user,
-								cardbookRepository.cardbookServerValidation[aDirPrefId][url].version, "", "", false]);
+				version = JSON.parse(JSON.stringify(cardbookRepository.supportedVersion));
+			}
+			let type = connection[0].type;
+			if (cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName) {
+				aTargetArray.push([type, url, cardbookRepository.cardbookServerValidation[aDirPrefId].user, cardbookRepository.cardbookServerValidation[aDirPrefId][url].displayName,
+								version, "", "", false]);
+			} else {
+				aTargetArray.push([type, url, cardbookRepository.cardbookServerValidation[aDirPrefId].user, cardbookRepository.cardbookServerValidation[aDirPrefId].user,
+								version, "", "", false]);
 			}
 		}
 		return aTargetArray;

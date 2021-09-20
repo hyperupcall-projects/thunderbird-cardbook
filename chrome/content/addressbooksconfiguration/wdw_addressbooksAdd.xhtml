@@ -137,13 +137,9 @@
 					<rows>
 						<description>__MSG_remotePage.description__</description>
 						<row align="center">
-							<radiogroup id="remotePageType" onselect="wdw_addressbooksAdd.remotePageSelect();" class="indent">
-								<radio value="CARDDAV" label="__MSG_remotePage.carddav.label__" selected="true"/>
-								<radio value="GOOGLE2" label="__MSG_remotePage.google.label__"/>
-								<radio value="GOOGLE3" label="__MSG_remotePage.googleWorkspace.label__"/>
-								<radio value="APPLE" label="__MSG_remotePage.apple.label__"/>
-								<radio value="YAHOO" label="__MSG_remotePage.yahoo.label__"/>
-							</radiogroup>
+							<menulist id="remotePageTypeMenulist" flex="1" oncommand="wdw_addressbooksAdd.remotePageSelect();">
+								<menupopup id="remotePageTypeMenupopup" flex="1"/>
+							</menulist>
 						</row>
 					</rows>
 				</grid>
@@ -195,7 +191,7 @@
 							<image id="remotePagePasswordInfo"
 								class="form-icon icon-hidden"
 								tooltiptext="__MSG_showHidePassword.tooltip__"
-								onclick="wdw_addressbooksAdd.showPassword();"/>
+								onclick="wdw_addressbooksAdd.showPassword1();"/>
 				   		</row>
 						<row align="center">
 							<label id="rememberPasswordLabel" control="rememberPasswordCheckbox"/>

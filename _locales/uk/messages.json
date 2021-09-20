@@ -158,6 +158,9 @@
 	"ValidationOKLabel": {
 		"message": "Перевірка гаразд"
 	},
+	"passwordApplicationRequiredLabel": {
+		"message": "??For this account, an application password is required??"
+	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "Спеціальні назви полів мають бути у верхньому регістрі: $P1$",
         "placeholders": {
@@ -3647,20 +3650,29 @@
 	"remotePage.type.label": {
 		"message": "Тип"
 	},
-	"remotePage.carddav.label": {
+	"remotePageType.carddav.label": {
 		"message": "КартаDAV «CardDAV»"
 	},
-	"remotePage.google.label": {
+	"remotePageType.google2.label": {
 		"message": "Гугл"
 	},
-	"remotePage.googleWorkspace.label": {
+	"remotePageType.google3.label": {
 		"message": "Google Workspace"
 	},
-	"remotePage.apple.label": {
+	"remotePageType.apple.label": {
 		"message": "Яблучний"
 	},
-	"remotePage.yahoo.label": {
+	"remotePageType.yahoo.label": {
 		"message": "Yahoo!"
+	},
+	"remotePageType.aol.com.label": {
+		"message": "AOL"
+	},
+	"remotePageType.gmx.label": {
+		"message": "GMX"
+	},
+	"remotePageType.mykolab.com.label": {
+		"message": "myKolab"
 	},
 	"remotePage.connection.label": {
 		"message": "З’єднання"

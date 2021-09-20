@@ -484,7 +484,7 @@ var cardbookPreferences = {
 	},
 
 	getEnabled: function (aDirPrefId) {
-		return this.getBoolPref(this.prefCardBookData + aDirPrefId + "." + "enabled", true);
+		return this.getBoolPref(this.prefCardBookData + aDirPrefId + "." + "enabled", false);
 	},
 
 	setEnabled: function (aDirPrefId, enabled) {

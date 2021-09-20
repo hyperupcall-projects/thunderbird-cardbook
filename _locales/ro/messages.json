@@ -158,6 +158,9 @@
 	"ValidationOKLabel": {
 		"message": "Validarea a reușit"
 	},
+	"passwordApplicationRequiredLabel": {
+		"message": "Pentru acest cont, este necesară o parolă de aplicație"
+	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "Numele câmpurilor personalizate trebuie să fie scrise cu majuscule: $P1$",
         "placeholders": {
@@ -2409,7 +2412,7 @@
 		"message": "Elimină De la, Către, Copie sau Copie ascunsă din CardBook"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "Marchează email-urile de la un contact CardBook ca non-junk"
 	},
 	"urlDownloaded": {
 		"message": "Adresă URL descărcată : $P1$",
@@ -3647,20 +3650,29 @@
 	"remotePage.type.label": {
 		"message": "Tip"
 	},
-	"remotePage.carddav.label": {
+	"remotePageType.carddav.label": {
 		"message": "CardDAV"
 	},
-	"remotePage.google.label": {
+	"remotePageType.google2.label": {
 		"message": "Google"
 	},
-	"remotePage.googleWorkspace.label": {
+	"remotePageType.google3.label": {
 		"message": "Google Workspace"
 	},
-	"remotePage.apple.label": {
+	"remotePageType.apple.label": {
 		"message": "Apple"
 	},
-	"remotePage.yahoo.label": {
+	"remotePageType.yahoo.label": {
 		"message": "Yahoo!"
+	},
+	"remotePageType.aol.com.label": {
+		"message": "AOL"
+	},
+	"remotePageType.gmx.label": {
+		"message": "GMX"
+	},
+	"remotePageType.mykolab.com.label": {
+		"message": "myKolab"
 	},
 	"remotePage.connection.label": {
 		"message": "Conexiune"
@@ -5487,7 +5499,7 @@
 		"message": "Este posibil să personalizezi modul în care CardBook generează numele afișat. Această formulă constă în blocuri închise de „()”. În aceste blocuri pot exista mai multe părți delimitate de „|”."
 	},
 	"templateFormulaExplanation": {
-		"message": "Este posibil să definiți șabloane cu câmpuri predefinite. De exemplu, se poate defini un șablon cu e-mailul „({{2}}).({{4}})@mycompany.org”. Odată aplicat unui contact care are „John” și „Doe” ca prenume și nume, va fi adăugată adresa de e-mail „john.doe@mycompany.org” la contact."
+		"message": "Este posibil să definiți șabloane cu câmpuri predefinite. De exemplu, se poate defini un șablon cu email-ul „({{2}}).({{4}})@mycompany.org”. Odată aplicat unui contact care are „John” și „Doe” ca prenume și nume, va fi adăugată adresa de e-mail „john.doe@mycompany.org” la contact."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : Dacă {{1}} este gol, atunci blocul va fi înlocuit de {{2}}."

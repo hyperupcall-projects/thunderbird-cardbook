@@ -463,6 +463,35 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			aMenu.selectedIndex = defaultIndex;
 		},
 
+		loadRemotePageTypes: function (aPopup, aMenu, aDefaultId) {
+			cardbookElementTools.deleteRows(aPopup.id);
+			let defaultIndex = 0;
+			let j = 0;
+			let sortedConnections = [];
+			for (let connection of cardbookRepository.supportedConnections) {
+				sortedConnections.push([connection.id, connection.type, connection.url]);
+			}
+
+			cardbookRepository.cardbookUtils.sortMultipleArrayByString(sortedConnections,0,1);
+			for (let connection of sortedConnections) {
+				let menuItem = document.createXULElement("menuitem");
+				let id = connection[0].toLowerCase();
+				let label = cardbookRepository.extension.localeData.localizeMessage(`remotePageType.${id}.label`) ||
+								id[0].toUpperCase() + id.substr(1).toLowerCase();
+				menuItem.setAttribute("label", label);
+				menuItem.setAttribute("value", connection[0]);
+				menuItem.setAttribute("type", connection[1]);
+				menuItem.setAttribute("url", connection[2]);
+				menuItem.setAttribute("class", "menuitem-iconic");
+				aPopup.appendChild(menuItem);
+				if (connection[0] == aDefaultId) {
+					defaultIndex=j;
+				}
+				j++;
+			}
+			aMenu.selectedIndex = defaultIndex;
+		},
+
 		loadSyncAddressBooks: function (aPopup) {
 			cardbookElementTools.deleteRows(aPopup.id);
 			var sortedAddressBooks = [];

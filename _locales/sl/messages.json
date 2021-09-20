@@ -158,6 +158,9 @@
 	"ValidationOKLabel": {
 		"message": "Veljavnost je v redu"
 	},
+	"passwordApplicationRequiredLabel": {
+		"message": "??For this account, an application password is required??"
+	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "Imena polj po meri morajo biti z velikimi črkami: $P1$",
         "placeholders": {
@@ -3647,20 +3650,29 @@
 	"remotePage.type.label": {
 		"message": "Vrsta"
 	},
-	"remotePage.carddav.label": {
+	"remotePageType.carddav.label": {
 		"message": "CardDAV"
 	},
-	"remotePage.google.label": {
-		"message": "Google"
-	},
-	"remotePage.googleWorkspace.label": {
+	"remotePageType.google3.label": {
 		"message": "Google Workspace"
 	},
-	"remotePage.apple.label": {
+	"remotePageType.google2.label": {
+		"message": "Google"
+	},
+	"remotePageType.apple.label": {
 		"message": "Apple"
 	},
-	"remotePage.yahoo.label": {
+	"remotePageType.yahoo.label": {
 		"message": "Yahoo!"
+	},
+	"remotePageType.aol.com.label": {
+		"message": "AOL"
+	},
+	"remotePageType.gmx.label": {
+		"message": "GMX"
+	},
+	"remotePageType.mykolab.com.label": {
+		"message": "myKolab"
 	},
 	"remotePage.connection.label": {
 		"message": "Povezava"

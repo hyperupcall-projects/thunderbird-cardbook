@@ -158,6 +158,9 @@
 	"ValidationOKLabel": {
 		"message": "Validering O.k."
 	},
+	"passwordApplicationRequiredLabel": {
+		"message": "Til denne konto kræves en programadgangskode"
+	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "Brugerdefinerede feltnavne bør være med store bogstaver : $P1$",
         "placeholders": {
@@ -3647,20 +3650,23 @@
 	"remotePage.type.label": {
 		"message": "Type"
 	},
-	"remotePage.carddav.label": {
+	"remotePageType.carddav.label": {
 		"message": "CardDAV"
 	},
-	"remotePage.google.label": {
+	"remotePageType.google2.label": {
 		"message": "Google"
 	},
-	"remotePage.googleWorkspace.label": {
+	"remotePageType.google3.label": {
 		"message": "Google Workspace"
 	},
-	"remotePage.apple.label": {
+	"remotePageType.apple.label": {
 		"message": "Apple"
 	},
-	"remotePage.yahoo.label": {
+	"remotePageType.yahoo.label": {
 		"message": "Yahoo!"
+	},
+	"remotePageType.aol.com.label": {
+		"message": "AOL"
 	},
 	"remotePage.connection.label": {
 		"message": "Forbindelse"
