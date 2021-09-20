@@ -159,7 +159,7 @@
 		"message": "Validação OK"
 	},
 	"passwordApplicationRequiredLabel": {
-		"message": "??For this account, an application password is required??"
+		"message": "Para esta conta, uma senha de aplicativo é necessária"
 	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "Campos customizaveis devem estar em maiusculas: $P1$",
