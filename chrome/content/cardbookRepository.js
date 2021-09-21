@@ -421,6 +421,7 @@ var cardbookRepository = {
 		{ id: "FRUUX", type: "CARDDAV", url: "https://dav.fruux.com", vCard: [ "3.0" ], pwdapp: "false"},
 		{ id: "GMX", type: "CARDDAV", url: "https://carddav.gmx.net", vCard: [ "3.0" ]},
 		{ id: "LAPOSTE.NET", type: "CARDDAV", url: "https://webmail.laposte.net/dav/%EMAILADDRESS%/contacts", vCard: [ "3.0" ]},
+		{ id: "LIBERTA.VIP", type: "CARDDAV", url: "https://cloud.liberta.vip/", vCard: [ "3.0" ], pwdapp: "false"},
 		{ id: "MAIL.DE", type: "CARDDAV", url: "https://adressbuch.mail.de", vCard: [ "3.0" ]},
 		{ id: "MAILBOX.ORG", type: "CARDDAV", url: "https://dav.mailbox.org", vCard: [ "3.0" ]},
 		{ id: "MAILFENCE.COM", type: "CARDDAV", url: "https://mailfence.com", vCard: [ "3.0" ]},
