@@ -159,7 +159,7 @@
 		"message": "Overenie úspešné"
 	},
 	"passwordApplicationRequiredLabel": {
-		"message": "??For this account, an application password is required??"
+		"message": "Pre toto konto sa vyžaduje heslo aplikácie"
 	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "Názvy vlastných polí by mali byť veľkými písmenami: $P1$",
