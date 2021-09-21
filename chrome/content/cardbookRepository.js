@@ -418,6 +418,7 @@ var cardbookRepository = {
 		{ id: "AOL.COM", type: "CARDDAV", url: "https://carddav.aol.com", vCard: [ "3.0" ]},
 		{ id: "ECLIPSO", type: "CARDDAV", url: "https://www.eclipso.de", vCard: [ "3.0" ]},
 		{ id: "FASTMAIL", type: "CARDDAV", url: "https://carddav.fastmail.com", vCard: [ "3.0" ], pwdapp: "true"},
+		{ id: "FRUUX", type: "CARDDAV", url: "https://dav.fruux.com", vCard: [ "3.0" ], pwdapp: "false"},
 		{ id: "GMX", type: "CARDDAV", url: "https://carddav.gmx.net", vCard: [ "3.0" ]},
 		{ id: "LAPOSTE.NET", type: "CARDDAV", url: "https://webmail.laposte.net/dav/%EMAILADDRESS%/contacts", vCard: [ "3.0" ]},
 		{ id: "MAIL.DE", type: "CARDDAV", url: "https://adressbuch.mail.de", vCard: [ "3.0" ]},
@@ -428,10 +429,11 @@ var cardbookRepository = {
 		{ id: "POSTEO", type: "CARDDAV", url: "https://posteo.de:8843", vCard: [ "3.0" ]},
 		{ id: "WEB.DE", type: "CARDDAV", url: "https://carddav.web.de", vCard: [ "3.0" ]},
 		{ id: "YANDEX.RU", type: "CARDDAV", url: "https://carddav.yandex.ru/addressbook/%EMAILADDRESS%/addressbook", vCard: [ "3.0" ]},
+		{ id: "ZACLYS", type: "CARDDAV", url: "https://ncloud.zaclys.com", vCard: [ "3.0" ], pwdapp: "false"},
 		{ id: "ZOHO.COM", type: "CARDDAV", url: "https://contacts.zoho.com", vCard: [ "3.0" ]},
 		{ id: "ZIGGO.NL", type: "CARDDAV", url: "https://sync.ziggo.nl", vCard: [ "3.0" ], pwdapp: "false"}
 	],
-	
+		
 	cardbookBirthdayPopup: 0,
 
 	// actions
