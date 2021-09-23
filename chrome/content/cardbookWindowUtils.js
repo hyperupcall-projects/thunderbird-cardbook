@@ -808,6 +808,8 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				}
 			}
 
+			cardbookElementTools.addCategoriesRow(cardbookRepository.cardbookUtils.sortArrayByString(aCard.categories,1));
+
 			if (aCard.isAList) {
 				if (aReadOnly) {
 					document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');
@@ -936,6 +938,7 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 			}
 
 			cardbookElementTools.deleteRows('orgRows');
+			cardbookElementTools.deleteRows('categoriesmodernRow');
 			
 			// need to remove the Custom from Pers
 			// for the Org, everything is cleared out

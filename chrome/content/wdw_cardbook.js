@@ -261,7 +261,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			cardbookWindowUtils.clearCard();
 			cardbookElementTools.deleteRowsAllTypes();
 			cardbookElementTools.deleteRows('categoriesclassicalRow');
-			cardbookElementTools.deleteRows('categoriesmodernRow');
 			cardbookWindowUtils.adjustFields();
 		},
 		
@@ -270,7 +269,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			cardbookWindowUtils.displayCard(aCard, true);
 			document.getElementById('vcardTextBox').value = await cardbookRepository.cardbookUtils.cardToVcardData(aCard, false);
 			document.getElementById('vcardTextBox').setAttribute('readonly', 'true');
-			cardbookElementTools.addCategoriesRow(cardbookRepository.cardbookUtils.sortArrayByString(aCard.categories,1));
 			cardbookWindowUtils.adjustFields();
 		},
 		

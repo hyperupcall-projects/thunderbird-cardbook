@@ -24,6 +24,8 @@
 <?xml-stylesheet type="text/css" href="chrome://messenger/skin/input-fields.css"?>
 <!-- for the display -->
 <?xml-stylesheet type="text/css" href="chrome://messenger/skin/themeableDialog.css"?>
+<!-- for the tagvalue attribute -->
+<?xml-stylesheet href="chrome://messenger/skin/messageHeader.css" type="text/css"?>
 
 <window xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
 	xmlns:html="http://www.w3.org/1999/xhtml"
@@ -130,8 +132,8 @@
 								<groupbox id="categoriesReadOnlyGroupbox">
 									<vbox>
 										<label id="categoriesLabel" class="header">__MSG_categoriesHeader__</label>
-										<hbox flex="1" class="input-container">
-											<html:input id="categoriesTextBox" style="min-height:36px;" readonly="true" class="indent"/>
+										<hbox id="categoriesmodernHbox" flex="1" class="indent">
+											<vbox id="categoriesmodernRow"/>
 										</hbox>
 									</vbox>
 								</groupbox>

@@ -1126,7 +1126,6 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			
 			// specific
 			document.getElementById('addressbookTextBox').value = cardbookRepository.cardbookPreferences.getName(aCard.dirPrefId);
-			document.getElementById('categoriesTextBox').value = cardbookRepository.cardbookUtils.formatCategories(aCard.categories);
 			if (!aReadOnly) {
 				wdw_cardEdition.loadCategories(aCard.categories);
 				cardbookElementTools.loadGender("genderMenupopup", "genderMenulist", wdw_cardEdition.workingCard.gender);
