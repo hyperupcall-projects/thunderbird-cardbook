@@ -1269,10 +1269,11 @@ var cardbookSynchronizationGoogle2 = {
 			let month = parseInt(dateSplitted.month);
 			if (dateSplitted.year == "1604") {
 				birthday.date = {month: month, day: day};
+				birthday.text = dateSplitted.day + "/" + dateSplitted.month;
 			} else {
 				birthday.date = {year: dateSplitted.year, month: month, day: day};
+				birthday.text = dateSplitted.day + "/" + dateSplitted.month + "/" + dateSplitted.year;
 			}
-			// birthday.text = dateSplitted.day + "/" + dateSplitted.month + "/" + dateSplitted.year;
 			GoogleContact.birthdays.push(birthday);
 		}
 		
@@ -1494,6 +1495,15 @@ var cardbookSynchronizationGoogle2 = {
 				let month = cardbookRepository.cardbookDates.lPad(birthday.date.month);
 				if (birthday.date.year) {
 					aCard.bday = cardbookRepository.cardbookDates.getFinalDateString(day, month, birthday.date.year, cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0]);
+				} else {
+					aCard.bday = cardbookRepository.cardbookDates.getFinalDateString(day, month, "", cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0]);
+				}
+			} else if (birthday.text) {
+				let dateArray = birthday.text.split("/");
+				let day = cardbookRepository.cardbookDates.lPad(dateArray[0]);
+				let month = cardbookRepository.cardbookDates.lPad(dateArray[1]);
+				if (dateArray[2]) {
+					aCard.bday = cardbookRepository.cardbookDates.getFinalDateString(day, month, dateArray[2], cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0]);
 				} else {
 					aCard.bday = cardbookRepository.cardbookDates.getFinalDateString(day, month, "", cardbookRepository.cardbookOAuthData.GOOGLE2.VCARD_VERSIONS[0]);
 				}
