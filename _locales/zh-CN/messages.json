@@ -159,7 +159,7 @@
 		"message": "验证成功"
 	},
 	"passwordApplicationRequiredLabel": {
-		"message": "??For this account, an application password is required??"
+		"message": "此帐户需要应用程序密码"
 	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "自定义字段名称应为大写: $P1$",
@@ -2412,7 +2412,7 @@
 		"message": "从 CardBook 删除除来自，发至，抄送，密送"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "将CardBook 联系人的电子邮件标记为非垃圾邮件"
 	},
 	"urlDownloaded": {
 		"message": "URL 下载 : $P1$",
