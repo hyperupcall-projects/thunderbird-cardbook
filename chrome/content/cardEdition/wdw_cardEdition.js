@@ -1137,6 +1137,8 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 					}
 				}
 			} else {
+				let aParent = document.getElementById('categoriesmodernRow');
+				cardbookElementTools.addCategoriesRow(aParent, cardbookRepository.cardbookUtils.sortArrayByString(aCard.categories,1));
 				cardbookWindowUtils.adjustFields();
 				document.getElementById('dirPrefIdTextBox').setAttribute('hidden', 'true');
 				document.getElementById('uidTextBox').setAttribute('hidden', 'true');

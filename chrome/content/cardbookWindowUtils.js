@@ -808,8 +808,6 @@ if ("undefined" == typeof(cardbookWindowUtils)) {
 				}
 			}
 
-			cardbookElementTools.addCategoriesRow(cardbookRepository.cardbookUtils.sortArrayByString(aCard.categories,1));
-
 			if (aCard.isAList) {
 				if (aReadOnly) {
 					document.getElementById('PreferMailFormatReadOnlyGroupbox').setAttribute('hidden', 'true');

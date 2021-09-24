@@ -35,9 +35,7 @@ if ("undefined" == typeof(cardbookElementTools)) {
 			} catch (e) {}
 		},
 
-		addCategoriesRow: function (aCategories) {
-			var panesView = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.panesView");
-			var aParent = document.getElementById('categories' + panesView + 'Row');
+		addCategoriesRow: function (aParent, aCategories) {
 			cardbookElementTools.deleteRows(aParent.id);
 
 			for (category of aCategories) {

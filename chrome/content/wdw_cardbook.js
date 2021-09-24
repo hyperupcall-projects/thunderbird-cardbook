@@ -267,6 +267,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		displayCard: async function (aCard) {
 			wdw_cardbook.clearCard();
 			cardbookWindowUtils.displayCard(aCard, true);
+			let panesView = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.panesView");
+			let aParent = document.getElementById('categories' + panesView + 'Row');
+			cardbookElementTools.addCategoriesRow(aParent, cardbookRepository.cardbookUtils.sortArrayByString(aCard.categories,1));
 			document.getElementById('vcardTextBox').value = await cardbookRepository.cardbookUtils.cardToVcardData(aCard, false);
 			document.getElementById('vcardTextBox').setAttribute('readonly', 'true');
 			cardbookWindowUtils.adjustFields();
