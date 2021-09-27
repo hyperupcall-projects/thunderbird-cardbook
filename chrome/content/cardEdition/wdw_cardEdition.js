@@ -1573,7 +1573,7 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 			}
 		},
 
-		changeContact: function (aOrder) {
+		changeContactFromOrder: function (aOrder) {
 			var myCurrentAccountId = wdw_cardEdition.getCurrentAccountId();
 			window.arguments[0].cardEditionAction = "SAVE";
 			wdw_cardEdition.saveFinal(false);

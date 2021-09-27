@@ -589,8 +589,8 @@
 		<button id="openTemplateButton" tooltiptext="__MSG_loadTemplateLabel__" oncommand="wdw_templateEdition.loadTemplate();"/>
 		<button id="applyTemplateButton" tooltiptext="__MSG_applyTemplateLabel__" oncommand="wdw_templateEdition.applyTemplate();"/>
 		<spacer flex="1"/>
-		<button id="previousEditButton" tooltiptext="__MSG_previousEditButton.tooltip__" oncommand="wdw_cardEdition.changeContact('previous');"/>
-		<button id="nextEditButton" tooltiptext="__MSG_nextEditButton.tooltip__" oncommand="wdw_cardEdition.changeContact('next');"/>
+		<button id="previousEditButton" tooltiptext="__MSG_previousEditButton.tooltip__" oncommand="wdw_cardEdition.changeContactFromOrder('previous');"/>
+		<button id="nextEditButton" tooltiptext="__MSG_nextEditButton.tooltip__" oncommand="wdw_cardEdition.changeContactFromOrder('next');"/>
 		<menulist id="fieldsMenulist" flex="1">
 			<menupopup id="fieldsMenupopup"
 				onpopuphiding="wdw_cardEdition.changeEditionFields();return event.explicitOriginalTarget.localName != 'menuitem'" ignorekeys="true">
