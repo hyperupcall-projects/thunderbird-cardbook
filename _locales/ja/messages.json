@@ -159,7 +159,7 @@
 		"message": "検証済み"
 	},
 	"passwordApplicationRequiredLabel": {
-		"message": "??For this account, an application password is required??"
+		"message": "このアカウントにはアプリ パスワードが必要です"
 	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "カスタムフィールド名は大文字にする必要があります：$P1$",
@@ -2412,7 +2412,7 @@
 		"message": "CardBookのアドレス帳から差出人、宛先、CcおよびBCCを削除"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "CardBookの連絡先からのメールを非迷惑メールとしてマーク"
 	},
 	"urlDownloaded": {
 		"message": "ダウンロードしたURL：$P1$",
