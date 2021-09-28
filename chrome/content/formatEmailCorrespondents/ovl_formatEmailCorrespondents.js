@@ -216,6 +216,9 @@ var myFormatObserver = {
 	},
 	
 	unregister: function() {
+		gDBView.removeColumnHandler("senderCol");
+		gDBView.removeColumnHandler("recipientCol");
+		gDBView.removeColumnHandler("correspondentCol");
 		Services.obs.removeObserver(this, "MsgCreateDBView");
 	},
 	
