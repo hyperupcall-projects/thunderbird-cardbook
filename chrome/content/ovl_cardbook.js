@@ -45,7 +45,9 @@ var cardbookTabMonitor = {
 			}
 			document.getElementById("totalMessageCount").removeAttribute("tooltiptext");
 			document.getElementById("unreadMessageCount").hidden=false;
-			document.getElementById("cardbookTabPanel").setAttribute("collapsed", "true");
+			if (document.getElementById("cardbookTabPanel")) {
+				document.getElementById("cardbookTabPanel").setAttribute("collapsed", "true");
+			}
 		}
 	}
 };
@@ -272,10 +274,28 @@ var ovl_cardbook = {
 	},
 
 	unload: function() {
+		// observers
 		cardBookObserver.unregister();
 		myFormatObserver.unregister();
-		let tabmail = document.getElementById("tabmail");
+
+		// functions
+		setupEmailAddressPopup = ovl_cardbookMailContacts.origFunctions.setupEmailAddressPopup;
+		UpdateEmailNodeDetails = ovl_cardbookMailContacts.origFunctions.UpdateEmailNodeDetails;
+		onClickEmailStar = ovl_cardbookMailContacts.origFunctions.onClickEmailStar;
+		fillMailContextMenu = ovl_cardbookMailContacts.origFunctions.fillMailContextMenu;
+
+		DisplayNameUtils.formatDisplayName = ovl_formatEmailCorrespondents.origFunctions.formatDisplayName;
+
+		InitViewLayoutStyleMenu = ovl_cardbookLayout.origFunctions.InitViewLayoutStyleMenu;
+		InitEditMessagesMenu = ovl_cardbookLayout.origFunctions.InitEditMessagesMenu;
+
+		onShowSaveAttachmentMenuMultiple = ovl_attachments.origFunctions.onShowSaveAttachmentMenuMultiple;
+		onShowSaveAttachmentMenuSingle = ovl_attachments.origFunctions.onShowSaveAttachmentMenuSingle;
+		goUpdateAttachmentCommands = ovl_attachments.origFunctions.goUpdateAttachmentCommands;
+		onShowAttachmentItemContextMenu = ovl_attachments.origFunctions.onShowAttachmentItemContextMenu;
+
 		// closing tabs
+		let tabmail = document.getElementById("tabmail");
 		let cardbookMode = tabmail.tabModes.cardbook;
 		if (cardbookMode.tabs.length == 1) {
 			tabmail.closeTab(cardbookMode.tabs[0]);
