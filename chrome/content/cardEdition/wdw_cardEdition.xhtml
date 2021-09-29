@@ -89,7 +89,7 @@
 		<menuitem id="pasteAdr" label="__MSG_pasteCardFromCardsLabel__" oncommand="wdw_cardEdition.pasteAdr();"/>
 	</menupopup>
 
-	<menupopup id="availableCardsTreeContextMenu" onpopupshowing="wdw_cardEdition.availableCardsTreeContextShowing(event);">
+	<menupopup id="availableCardsTreeContextMenu" onpopupshowing="return wdw_cardEdition.availableCardsTreeContextShowing(event);">
 		<menuitem id="appendlistavailableCardsTreeMenu" label="__MSG_appendContactLabel__" oncommand="wdw_cardEdition.modifyLists(this);"/>
 	</menupopup>
 

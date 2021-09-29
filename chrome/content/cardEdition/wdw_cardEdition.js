@@ -424,6 +424,9 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 						myPopup.appendChild(menuItem);
 					}
 				}
+				return true;
+			} else {
+				return false;
 			}
 		},
 
