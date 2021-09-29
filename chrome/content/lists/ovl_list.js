@@ -2,6 +2,8 @@ var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardb
 var { MimeParser } = ChromeUtils.import("resource:///modules/mimeParser.jsm");
 
 var ovl_list = {
+	origFunctions: {},
+
 	expandRecipientsFromCardBook: function () {
 		let myFields = window.gMsgCompose.compFields;
 		for (let field of ["to", "cc", "bcc"]) {
@@ -57,12 +59,12 @@ var ovl_list = {
 // expandRecipients
 (function() {
 	// Keep a reference to the original function.
-	var _original = expandRecipients;
+	ovl_list.origFunctions.expandRecipients = expandRecipients;
 	
 	// Override a function.
 	expandRecipients = function() {
 		// Execute original function.
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_list.origFunctions.expandRecipients.apply(null, arguments);
 		
 		// Execute some action afterwards.
 		ovl_list.expandRecipientsFromCardBook();
@@ -76,12 +78,12 @@ var ovl_list = {
 // updateSendLock
 (function() {
 	// Keep a reference to the original function.
-	var _original = updateSendLock;
+	ovl_list.origFunctions.updateSendLock = updateSendLock;
 	
 	// Override a function.
 	updateSendLock = function() {
 		// Execute original function.
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_list.origFunctions.updateSendLock.apply(null, arguments);
 		
 		// Execute some action afterwards.
 		ovl_list.mailListNameExists();

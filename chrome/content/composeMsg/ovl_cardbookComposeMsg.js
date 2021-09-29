@@ -2,6 +2,8 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 var ovl_cardbookComposeMsg = {
+	origFunctions: {},
+
 	GenericSendMessage: function() {
 		if (gSendFormat == Components.interfaces.nsIMsgCompSendFormat.AskUser) {
 			let myFields = gMsgCompose.compFields;
@@ -64,7 +66,9 @@ var ovl_cardbookComposeMsg = {
 
 	setAB: function() {
 		document.getElementById("tasksMenuAddressBook").removeAttribute("key");
-		document.getElementById("key_addressbook").setAttribute("key", "");
+		if (document.getElementById("key_addressbook")) {
+			document.getElementById("key_addressbook").setAttribute("key", "");
+		}
 		var exclusive = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
 		var myPopup = document.getElementById("menu_NewPopup");
 		if (exclusive) {
@@ -88,6 +92,14 @@ var ovl_cardbookComposeMsg = {
 
 	unloadMsg: function () {
 		cardBookComposeMsgObserver.unregister();
+
+		// functions
+		LoadIdentity = ovl_cardbookComposeMsg.origFunctions.LoadIdentity;
+		GenericSendMessage = ovl_cardbookComposeMsg.origFunctions.GenericSendMessage;
+		toggleAddressPicker = ovl_cardbookComposeMsg.origFunctions.toggleAddressPicker;
+
+		expandRecipients = ovl_list.origFunctions.expandRecipients;
+		updateSendLock = ovl_list.origFunctions.updateSendLock;
 	},
 
 	loadMsg: function () {
@@ -106,12 +118,12 @@ var ovl_cardbookComposeMsg = {
 // LoadIdentity
 (function() {
 	// Keep a reference to the original function.
-	var _original = LoadIdentity;
+	ovl_cardbookComposeMsg.origFunctions.LoadIdentity = LoadIdentity;
 
 	// Override a function.
 	LoadIdentity = function() {
 		// Execute original function.
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_cardbookComposeMsg.origFunctions.LoadIdentity.apply(null, arguments);
 
 		// Execute some action afterwards.
 		ovl_cardbookComposeMsg.LoadIdentity();
@@ -124,7 +136,7 @@ var ovl_cardbookComposeMsg = {
 // GenericSendMessage
 (function() {
 	// Keep a reference to the original function.
-	var _original = GenericSendMessage;
+	ovl_cardbookComposeMsg.origFunctions.GenericSendMessage = GenericSendMessage;
 
 	// Override a function.
 	GenericSendMessage = function() {
@@ -136,8 +148,7 @@ var ovl_cardbookComposeMsg = {
 			expandRecipients();
 			ovl_cardbookComposeMsg.GenericSendMessage();
 		}
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_cardbookComposeMsg.origFunctions.GenericSendMessage.apply(null, arguments);
 		return rv;
 	};
 })();
-

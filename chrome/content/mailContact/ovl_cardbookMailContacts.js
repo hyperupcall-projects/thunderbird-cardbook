@@ -5,6 +5,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 
 	var ovl_cardbookMailContacts = {
 		knownContacts: false,
+		origFunctions: {},
 
 		getIdentityKey: function() {
 			var result = "";
@@ -171,13 +172,13 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 // setupEmailAddressPopup
 (function() {
 	// Keep a reference to the original function.
-	var _original = setupEmailAddressPopup;
+	ovl_cardbookMailContacts.origFunctions.setupEmailAddressPopup = setupEmailAddressPopup;
 	
 	// Override a function.
 	setupEmailAddressPopup = function() {
 
 		// Execute original function.
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_cardbookMailContacts.origFunctions.setupEmailAddressPopup.apply(null, arguments);
 		
 		// Execute some action afterwards.
 		var exclusive = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
@@ -228,7 +229,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 // UpdateEmailNodeDetails
 (function() {
 	// Keep a reference to the original function.
-	var _original = UpdateEmailNodeDetails;
+	ovl_cardbookMailContacts.origFunctions.UpdateEmailNodeDetails = UpdateEmailNodeDetails;
 
 	// Override a function.
 	UpdateEmailNodeDetails = function() {
@@ -236,7 +237,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 		// one case where the standard function did not work
 		var rv = "";
 		try {
-			rv = _original.apply(null, arguments);
+			rv = ovl_cardbookMailContacts.origFunctions.UpdateEmailNodeDetails.apply(null, arguments);
 		} catch (e) {}
 
 		// Execute some action afterwards.
@@ -266,7 +267,7 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 // 	
 (function() {
 	// Keep a reference to the original function.
-	var _original = onClickEmailStar;
+	ovl_cardbookMailContacts.origFunctions.onClickEmailStar = onClickEmailStar;
 	
 	// Override a function.
 	onClickEmailStar = function() {
@@ -275,14 +276,14 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 			if (ovl_cardbookMailContacts.isEmailRegistered(arguments[1].getAttribute('emailAddress'))) {
 				ovl_cardbookMailContacts.editOrViewContact(arguments[1]);
 			} else {
-				var rv = _original.apply(null, arguments);
+				var rv = ovl_cardbookMailContacts.origFunctions.onClickEmailStar.apply(null, arguments);
 			}
 		} else {
 			var myAccount = cardbookRepository.cardbookUtils.getFirstAvailableAccount();
 			if (myAccount != "-1") {
 				ovl_cardbookMailContacts.addToCardBook(myAccount, arguments[1]);
 			} else {
-				var rv = _original.apply(null, arguments);
+				var rv = ovl_cardbookMailContacts.origFunctions.onClickEmailStar.apply(null, arguments);
 			}
 		}
 	};
@@ -293,12 +294,12 @@ if ("undefined" == typeof(ovl_cardbookMailContacts)) {
 // fillMailContextMenu
 (function() {
 	// Keep a reference to the original function.
-	var _original = fillMailContextMenu;
+	ovl_cardbookMailContacts.origFunctions.fillMailContextMenu = fillMailContextMenu;
 
 	// Override a function.
 	fillMailContextMenu = function() {
 
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_cardbookMailContacts.origFunctions.fillMailContextMenu.apply(null, arguments);
 
 		// Execute some action afterwards.
 		if (gContextMenu) {

@@ -3,7 +3,7 @@ var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
 
 (function() {
 	// Keep a reference to the original function.
-	var _original = toggleAddressPicker;
+	ovl_cardbookComposeMsg.origFunctions.toggleAddressPicker = toggleAddressPicker;
 	
 	// Override a function.
 	toggleAddressPicker = function(aFocus = true) {

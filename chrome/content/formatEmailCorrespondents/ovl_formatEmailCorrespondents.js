@@ -5,6 +5,8 @@ if ("undefined" == typeof(ovl_formatEmailCorrespondents)) {
 	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var ovl_formatEmailCorrespondents = {
+		origFunctions: {},
+
 		getIdentityForEmail: function(aEmail) {
 			let emailAddress = aEmail.toLowerCase();
 			for (let identity of MailServices.accounts.allIdentities) {
@@ -234,7 +236,6 @@ var myFormatObserver = {
 		}
 	}
 };
-
 myFormatObserver.register();
 
 // for displaying the undo and redo
@@ -243,7 +244,7 @@ myFormatObserver.register();
 	// for the standalone window, does not exist
 	if ("undefined" != typeof(DisplayNameUtils.formatDisplayName)) {
 		// Keep a reference to the original function.
-		var _original = DisplayNameUtils.formatDisplayName;
+		ovl_formatEmailCorrespondents.origFunctions.formatDisplayName = DisplayNameUtils.formatDisplayName;
 		
 		// Override a function.
 		DisplayNameUtils.formatDisplayName = function() {
@@ -252,7 +253,7 @@ myFormatObserver.register();
 			var exclusive = cardbookRepository.cardbookPreferences.getBoolPref("extensions.cardbook.exclusive");
 			var identity = ovl_formatEmailCorrespondents.getIdentityForEmail(arguments[0]);
 			if (identity) {
-				return _original.apply(null, arguments);
+				return ovl_formatEmailCorrespondents.origFunctions.formatDisplayName.apply(null, arguments);
 			} else if (showCondensedAddresses) {
 				var myCardBookResult = {};
 				myCardBookResult = ovl_formatEmailCorrespondents.getCardBookDisplayNameFromEmail(arguments[0], arguments[1]);
@@ -264,7 +265,7 @@ myFormatObserver.register();
 					}
 				} else {
 					if (!myCardBookResult.found) {
-						return _original.apply(null, arguments);
+						return ovl_formatEmailCorrespondents.origFunctions.formatDisplayName.apply(null, arguments);
 					} else {
 						return myCardBookResult.result;
 					}

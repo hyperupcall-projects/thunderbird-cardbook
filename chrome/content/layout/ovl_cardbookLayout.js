@@ -3,6 +3,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var ovl_cardbookLayout = {
+		origFunctions: {},
 
 		changeResizePanes: function(aPref, aSplitter) {
 			if (aSplitter) {
@@ -106,7 +107,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 	// for the standalone window, does not exist
 	if ("undefined" != typeof(InitViewLayoutStyleMenu)) {
 		// Keep a reference to the original function.
-		var _original = InitViewLayoutStyleMenu;
+		ovl_cardbookLayout.origFunctions.InitViewLayoutStyleMenu = InitViewLayoutStyleMenu;
 		
 		// Override a function.
 		InitViewLayoutStyleMenu = function() {
@@ -117,7 +118,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 				ovl_cardbookLayout.setBoxes(arguments[0]);
 			} else {
 				// Execute original function.
-				_original.apply(null, arguments);
+				ovl_cardbookLayout.origFunctions.InitViewLayoutStyleMenu.apply(null, arguments);
 			}
 		};
 	}
@@ -129,7 +130,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 	// for the standalone window, does not exist
 	if ("undefined" != typeof(InitEditMessagesMenu)) {
 		// Keep a reference to the original function.
-		var _original = InitEditMessagesMenu;
+		ovl_cardbookLayout.origFunctions.InitEditMessagesMenu = InitEditMessagesMenu;
 		
 		// Override a function.
 		InitEditMessagesMenu = function() {
@@ -139,7 +140,7 @@ if ("undefined" == typeof(ovl_cardbookLayout)) {
 				cardbookActions.setUndoAndRedoMenuAndButton();
 			} else {
 				// Execute original function.
-				_original.apply(null, arguments);
+				ovl_cardbookLayout.origFunctions.InitEditMessagesMenu.apply(null, arguments);
 			}
 		};
 	}

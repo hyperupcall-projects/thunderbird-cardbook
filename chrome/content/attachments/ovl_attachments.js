@@ -3,6 +3,7 @@ if ("undefined" == typeof(ovl_attachments)) {
 	var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardbookRepository.js");
 
 	var ovl_attachments = {
+		origFunctions: {},
 		
 		setCardBookMenus: function (aValue) {
 			document.getElementById('attachments1CardBookImport').disabled = aValue;
@@ -95,13 +96,13 @@ if ("undefined" == typeof(ovl_attachments)) {
 // onShowSaveAttachmentMenuMultiple
 (function() {
 	// Keep a reference to the original function.
-	var _original = onShowSaveAttachmentMenuMultiple;
+	ovl_attachments.origFunctions.onShowSaveAttachmentMenuMultiple = onShowSaveAttachmentMenuMultiple;
 	
 	// Override a function.
 	onShowSaveAttachmentMenuMultiple = function() {
 		
 		// Execute original function.
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_attachments.origFunctions.onShowSaveAttachmentMenuMultiple.apply(null, arguments);
 		ovl_attachments.displayCardBookMenu();
 		
 		// return the original result
@@ -114,13 +115,13 @@ if ("undefined" == typeof(ovl_attachments)) {
 // onShowSaveAttachmentMenuSingle
 (function() {
 	// Keep a reference to the original function.
-	var _original = onShowSaveAttachmentMenuSingle;
+	ovl_attachments.origFunctions.onShowSaveAttachmentMenuSingle = onShowSaveAttachmentMenuSingle;
 	
 	// Override a function.
 	onShowSaveAttachmentMenuSingle = function() {
 		
 		// Execute original function.
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_attachments.origFunctions.onShowSaveAttachmentMenuSingle.apply(null, arguments);
 		ovl_attachments.displayCardBookMenu();
 		
 		// return the original result
@@ -133,13 +134,13 @@ if ("undefined" == typeof(ovl_attachments)) {
 // goUpdateAttachmentCommands
 (function() {
 	// Keep a reference to the original function.
-	var _original = goUpdateAttachmentCommands;
+	ovl_attachments.origFunctions.goUpdateAttachmentCommands = goUpdateAttachmentCommands;
 	
 	// Override a function.
 	goUpdateAttachmentCommands = function() {
 		
 		// Execute original function.
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_attachments.origFunctions.goUpdateAttachmentCommands.apply(null, arguments);
 		ovl_attachments.displayCardBookMenu();
 		
 		// return the original result
@@ -152,13 +153,13 @@ if ("undefined" == typeof(ovl_attachments)) {
 // onShowAttachmentItemContextMenu
 (function() {
 	// Keep a reference to the original function.
-	var _original = onShowAttachmentItemContextMenu;
+	ovl_attachments.origFunctions.onShowAttachmentItemContextMenu = onShowAttachmentItemContextMenu;
 	
 	// Override a function.
 	onShowAttachmentItemContextMenu = function() {
 		
 		// Execute original function.
-		var rv = _original.apply(null, arguments);
+		var rv = ovl_attachments.origFunctions.onShowAttachmentItemContextMenu.apply(null, arguments);
 		ovl_attachments.displayCardBookMenu();
 		
 		// return the original result

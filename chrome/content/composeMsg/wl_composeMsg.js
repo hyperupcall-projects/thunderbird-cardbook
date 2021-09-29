@@ -1,7 +1,5 @@
 // Import any needed modules.
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
-Services.scriptloader.loadSubScript("chrome://cardbook/content/contactsSidebar/ovl_cardbookContactsSidebarMain.js", window, "UTF-8");
-
 Services.scriptloader.loadSubScript("chrome://cardbook/content/attachvCard/ovl_attachvCard.js", window, "UTF-8");
 
 Services.scriptloader.loadSubScript("chrome://cardbook/content/indexedDB/cardbookEncryptor.js", window, "UTF-8");
@@ -18,9 +16,6 @@ Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookActions.j
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookCardParser.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/collected/ovl_collected.js", window, "UTF-8");
 
-Services.scriptloader.loadSubScript("chrome://cardbook/content/lists/cardbookListConversion.js", window, "UTF-8");
-Services.scriptloader.loadSubScript("chrome://cardbook/content/lists/ovl_list.js", window, "UTF-8");
-
 Services.scriptloader.loadSubScript("chrome://cardbook/content/autocomplete/cardbookAutocompleteSearch.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/autocomplete/cardbookAutocomplete.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/composeMsg/ovl_cardbookComposeMsg.js", window, "UTF-8");
@@ -30,8 +25,12 @@ Services.scriptloader.loadSubScript("chrome://cardbook/content/observers/cardBoo
 Services.scriptloader.loadSubScript("chrome://cardbook/content/observers/cardBookObserver.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/ovl_cardbook.js", window, "UTF-8");
 
+Services.scriptloader.loadSubScript("chrome://cardbook/content/lists/cardbookListConversion.js", window, "UTF-8");
+Services.scriptloader.loadSubScript("chrome://cardbook/content/lists/ovl_list.js", window, "UTF-8");
+
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookInit.js", window, "UTF-8");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/cardbookSynchro.js", window, "UTF-8");
+Services.scriptloader.loadSubScript("chrome://cardbook/content/contactsSidebar/ovl_cardbookContactsSidebarMain.js", window, "UTF-8");
 
 function onLoad(wasAlreadyOpen) {
 	// contact sidebar
