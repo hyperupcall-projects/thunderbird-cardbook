@@ -1343,7 +1343,7 @@ function onLoad(wasAlreadyOpen) {
 		},
 	};
 	QuickFilterManager.defineFilter(ABFacetingFilter);
-	window.QuickFilterBarMuxer._init();
+	window.QuickFilterBarMuxer._bindUI();
 };
 
 function onUnload(wasAlreadyOpen) {
