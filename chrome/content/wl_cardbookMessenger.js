@@ -54,7 +54,7 @@ var { cardbookRepository } = ChromeUtils.import("chrome://cardbook/content/cardb
 // for the quickfilter bar
 var { QuickFilterManager } = ChromeUtils.import("resource:///modules/QuickFilterManager.jsm");
 Services.scriptloader.loadSubScript("chrome://cardbook/content/filters/ovl_filters.js", window, "UTF-8");
-Services.scriptloader.loadSubScript("chrome://messenger/content/quickFilterBar.js", window, "UTF-8");
+// Services.scriptloader.loadSubScript("chrome://messenger/content/quickFilterBar.js", window, "UTF-8");
 XPCOMUtils.defineLazyGlobalGetters(this, ["InspectorUtils"]);
 
 // called on window load or on add-on activation while window is already open
