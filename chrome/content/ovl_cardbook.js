@@ -190,8 +190,6 @@ var cardbookTabType = {
 };
 	
 var ovl_cardbook = {
-	origFunctions: {},
-
 	openLogEdition: function () {
 		if (cardbookWindowUtils.getBroadcasterOnCardBook()) {
 			var windowsList = Services.wm.getEnumerator("CardBook:logEditionWindow");
@@ -284,8 +282,6 @@ var ovl_cardbook = {
 		myFormatObserver.unregister();
 
 		// functions
-		window.QuickFilterBarMuxer._bindUI = ovl_cardbook.origFunctions._bindUI;
-
 		setupEmailAddressPopup = ovl_cardbookMailContacts.origFunctions.setupEmailAddressPopup;
 		UpdateEmailNodeDetails = ovl_cardbookMailContacts.origFunctions.UpdateEmailNodeDetails;
 		onClickEmailStar = ovl_cardbookMailContacts.origFunctions.onClickEmailStar;
@@ -332,67 +328,3 @@ var ovl_cardbook = {
 		tabmail.openTab('cardbook', {title: cardbookRepository.extension.localeData.localizeMessage("cardbookTitle")});
 	}
 };
-
-// for displaying the quick filter cardbook button
-// window.QuickFilterBarMuxer._bindUI
-(function() {
-	// Keep a reference to the original function.
-	ovl_cardbook.origFunctions._bindUI = window.QuickFilterBarMuxer._bindUI;
-
-	// Override a function.
-	window.QuickFilterBarMuxer._bindUI = function() {
-		for (let filterDef of QuickFilterManager.filterDefs) {
-			if (filterDef.name != "cardbook") {
-				continue;
-			}
-			let domNode = document.getElementById(filterDef.domId);
-			// the loop let binding does not latch, at least in 1.9.2
-			let latchedFilterDef = filterDef;
-	
-			let handler;
-			console.debug(filterDef)
-			if (!("onCommand" in filterDef)) {
-				handler = function(aEvent) {
-					try {
-					let postValue = domNode.checked ? true : null;
-					window.QuickFilterBarMuxer.activeFilterer.setFilterValue(
-						latchedFilterDef.name,
-						postValue
-					);
-					window.QuickFilterBarMuxer.deferredUpdateSearch();
-					} catch (ex) {
-					Cu.reportError(ex);
-					}
-				};
-			} else {
-				handler = function(aEvent) {
-					let filterValues = window.QuickFilterBarMuxer.activeFilterer.filterValues;
-					let preValue =
-					latchedFilterDef.name in filterValues
-						? filterValues[latchedFilterDef.name]
-						: null;
-					let [postValue, update] = latchedFilterDef.onCommand(
-					preValue,
-					domNode,
-					aEvent,
-					document
-					);
-					window.QuickFilterBarMuxer.activeFilterer.setFilterValue(
-					latchedFilterDef.name,
-					postValue,
-					!update
-					);
-					if (update) {
-						window.QuickFilterBarMuxer.deferredUpdateSearch();
-					}
-				};
-			}
-			domNode.addEventListener("command", handler);
-	
-			if ("domBindExtra" in filterDef) {
-				filterDef.domBindExtra(document, this, domNode);
-			}	
-		}
-	};
-})();
-
