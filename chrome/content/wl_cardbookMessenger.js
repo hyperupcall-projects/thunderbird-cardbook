@@ -1343,7 +1343,24 @@ function onLoad(wasAlreadyOpen) {
 		},
 	};
 	QuickFilterManager.defineFilter(ABFacetingFilter);
-	window.QuickFilterBarMuxer._bindUI();
+
+	// window.QuickFilterBarMuxer._binUI();
+	let domNode = document.getElementById(ABFacetingFilter.domId);
+	// the loop let binding does not latch, at least in 1.9.2
+	let latchedFilterDef = ABFacetingFilter;
+	let	handler = function(aEvent) {
+			let filterValues = window.QuickFilterBarMuxer.activeFilterer.filterValues;
+			let preValue = latchedFilterDef.name in filterValues ? filterValues[latchedFilterDef.name] : null;
+			let [postValue, update] = latchedFilterDef.onCommand(preValue, domNode, aEvent, document);
+			window.QuickFilterBarMuxer.activeFilterer.setFilterValue(latchedFilterDef.name, postValue, !update);
+			if (update) {
+				window.QuickFilterBarMuxer.deferredUpdateSearch();
+			}
+		};
+	domNode.addEventListener("command", handler);
+	if ("domBindExtra" in ABFacetingFilter) {
+		ABFacetingFilter.domBindExtra(document, this, domNode);
+	}	
 };
 
 function onUnload(wasAlreadyOpen) {
