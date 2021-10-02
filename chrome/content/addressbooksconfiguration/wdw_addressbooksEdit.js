@@ -186,7 +186,6 @@ function onLoadDialog () {
 	setupEnabledCheckbox();
 	showAutoSyncInterval();
 	
-	showPane('generalTabPanel');
 	loadFnFormula();
 	searchForWrongCards();
 	populateApplyToAB();
