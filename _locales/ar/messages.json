@@ -159,7 +159,7 @@
 		"message": "نجح التحقق"
 	},
 	"passwordApplicationRequiredLabel": {
-		"message": "??For this account, an application password is required??"
+		"message": "لهذا الحساب، كلمة مرور التطبيق مطلوبة"
 	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "يجب أن تكون أسماء الحقول المخصصة بأحرف كبيرة: $P1$",
@@ -2412,7 +2412,7 @@
 		"message": "إحذف من، إلى، ن.ك أو ن.ك.م من CardBook"
 	},
 	"cardbook.filterForNotJunk": {
-		"message": "??Mark emails from a CardBook contact as non junk??"
+		"message": "قم بتمييز رسائل البريد الإلكتروني الواردة من جهة اتصال CardBook على أنها ليست رسائل غير مهمة"
 	},
 	"urlDownloaded": {
 		"message": "حُمل الرابط : $P1$",
@@ -5139,10 +5139,10 @@
 		"message": "قائمة بريدية جديدة"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "قالب جديد"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "إنشاء قالب جديد"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "تعديل"
@@ -5346,10 +5346,10 @@
 		"message": "تعريف"
 	},
 	"fieldsLabel": {
-		"message": "??Fields??"
+		"message": "الحقول"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "الصيغ"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "شارك بالبريد الإلكتروني"
