@@ -5499,7 +5499,7 @@
 		"message": "من الممكن تخصيص طريقة إنشاء CardBook لاسم العرض الخاص به. تتكون هذه الصيغة من كتل محاطة بعلامة '()'. في هذه الكتل قد يكون هناك العديد من الأجزاء المحددة بعلامة '|'."
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as given name and family name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "من الممكن تحديد قوالب مع حقول محددة مسبقاً. على سبيل المثال يمكن تحديد قالب مع البريد الإلكتروني '({{2}}).({{4}})@mycompany.org'. عندما يطبق على جهة اتصال بها 'John' و 'Doe' كاسم معين واسم عائلة، سيتم إضافة عنوان البريد 'john.doe@mycompany.org' إلى جهة الإتصال."
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : إذا {{1}} فارغ، فسيتم إستبدال الكتلة بــ {{2}}."
@@ -5739,10 +5739,10 @@
 		"message": "إحفظ قالب"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "تطبيق القالب"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "إنشاء قالب"
 	},
 	"convertVCardsLabel": {
 		"message": "حوّل vCards"
