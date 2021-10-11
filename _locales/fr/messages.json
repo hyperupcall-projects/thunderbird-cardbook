@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "Contacts exportés vers le fichier $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "Contacts exportés vers le répertoire $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "Action annulée ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "Contacts exportés dans le fichier $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "$P1$ contact exporté vers le répertoire $P2$;$P1$ contacts exportés vers le répertoire $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "Contact exporté dans le fichier $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "$P1$ contact exporté vers le fichier $P2$;$P1$ contacts exportés vers le fichier $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "Contacts exportés dans le répertoire $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "$P1$ contact importé du répertoire $P2$;$P1$ contacts importés du répertoire $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "Contact exporté dans le répertoire $P1$",
+	"importCardFromFileMessagePF": {
+		"message": "$P1$ contact importé du fichier $P2$;$P1$ contacts importés du fichier $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},

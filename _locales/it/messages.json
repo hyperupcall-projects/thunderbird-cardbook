@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "Contatti esportati nel file $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "Contatti esportati nella directory $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "Annulla fatto ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "Contatti esportati nel file $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "$P1$ contatto esportato nella directory $P2$;$P1$ contatti esportati nella directory $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "Contatto esportato nel file $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "$P1$ contatto esportato nel file $P2$;$P1$ contatti esportati nel file $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "Contatti esportati nella cartella $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "$P1$ contatto importato dalla directory $P2$;$P1$ contatti importati dalla directory $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "Contatti esportati nella cartella$P1$",
+	"importCardFromFileMessagePF": {
+		"message": "$P1$ contatto importato dal file $P2$;$P1$ contatti importati dal file $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},

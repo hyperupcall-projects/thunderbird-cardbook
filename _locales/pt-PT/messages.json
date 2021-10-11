@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "Contactos exportados para o ficheiro $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "Contactos exportados para a diretoria $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "Desfazer feito ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "Contactos exportados para o ficheiro $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "$P1$ contacto exportado para a diretoria $P2$;$P1$ contactos exportados para a diretoria $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "Contacto exportado para o ficheiro $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "$P1$ contacto exportado para o ficheiro $P2$;$P1$ contactos exportados para o ficheiro $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "Contactos exportados para a diretoria $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "$P1$ contacto importado da diretoria $P2$;$P1$ contactos importados da diretoria $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "Contacto exportado para a diretoria $P1$",
+	"importCardFromFileMessagePF": {
+		"message": "$P1$ contacto importado do ficheiro $P2$;$P1$ contactos importados do ficheiro $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},

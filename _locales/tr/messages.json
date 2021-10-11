@@ -2013,6 +2013,22 @@
 			}
 		}
 	},
+	"cardsExportedToFileUndo": {
+		"message": "Kişiler şu dosyaya aktarıldı $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "Kişiler şu klasöre aktarıldı $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "Geri alma tamamlandı ($P1$)",
 		"placeholders": {
@@ -2226,37 +2242,49 @@
 			}
 		}
 	},
-	"exportsOKIntoFile": {
-		"message": "Kişiler şu dosyaya aktarıldı $P1$",
-		"placeholders": {
-			"P1": {
-				"content": "$1"
-			}
-		}
+	"exportCardToDirMessagePF": {
+		"message": "$P1$ kişi şu klasöre aktarıldı $P2$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
+            }
+        }
 	},
-	"exportOKIntoFile": {
-		"message": "Kişi şu dosyaya aktarıldı $P1$",
-		"placeholders": {
-			"P1": {
-				"content": "$1"
-			}
-		}
+	"exportCardToFileMessagePF": {
+		"message": "$P1$ kişi şu dosyaya aktarıldı $P2$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
+            }
+        }
 	},
-	"exportsOKIntoDir": {
-		"message": "Kişiler şu klasöre aktarıldı $P1$",
-		"placeholders": {
-			"P1": {
-				"content": "$1"
-			}
-		}
+	"importCardFromDirMessagePF": {
+		"message": "$P1$ kişi şu klasörden aktarıldı $P2$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
+            }
+        }
 	},
-	"exportOKIntoDir": {
-		"message": "Kişi şu klasöre aktarıldı $P1$",
-		"placeholders": {
-			"P1": {
-				"content": "$1"
-			}
-		}
+	"importCardFromFileMessagePF": {
+		"message": "$P1$ kişi şu dosyadan aktarıldı $P2$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
+            }
+        }
 	},
 	"importNotIntoSameFile": {
 		"message": "Aynı dosyaya aktarılamaz"

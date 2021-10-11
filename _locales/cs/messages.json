@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "Kontakty exportovány do souboru $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "Kontakty exportovány do adresáře $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "Zpět hotovo ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "Kontakty exportovány do souboru $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "$P1$ kontakt exportován do adresáře $P2$;$P1$ kontakty exportovány do adresáře $P2$;$P1$ kontaktů exportováno do adresáře $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "Kontakt exportován do souboru $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "$P1$ kontakt exportován do souboru $P2$;$P1$ kontakty exportovány do souboru $P2$;$P1$ kontaktů exportováno do souboru $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "Kontakty exportovány do adresáře $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "$P1$ kontakt importován z adresáře $P2$;$P1$ kontakty importovány z adresáře $P2$;$P1$ kontaktů importováno z adresáře $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "Kontakt exportován do adresáře $P1$",
+	"importCardFromFileMessagePF": {
+		"message": "$P1$ kontakt importován ze souboru $P2$;$P1$ kontakty importovány ze souboru $P2$;$P1$ kontaktů importováno ze souboru $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},

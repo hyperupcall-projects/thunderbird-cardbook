@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "??Contacts exported to file $P1$??",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "??Contacts exported to directory $P1$??",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "完成撤销 ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "已导出联系人到文件 $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "??$P1$ contact exported into the directory $P2$;$P1$ contacts exported into the directory $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "已导出联系人到文件 $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "??$P1$ contact exported into the file $P2$;$P1$ contacts exported into the file $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "已导出联系人到目录 $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "??$P1$ contact imported from the directory $P2$;$P1$ contacts imported from the directory $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "已导出联系人到目录 $P1$",
+	"importCardFromFileMessagePF": {
+		"message": "??$P1$ contact imported from the file $P2$;$P1$ contacts imported from the file $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
@@ -5139,10 +5167,10 @@
 		"message": "新建邮件列表"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "新模板"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "创建新模板"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "编辑"
@@ -5349,7 +5377,7 @@
 		"message": "字段"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "公式"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "以电子邮件分享"
@@ -5499,7 +5527,7 @@
 		"message": "你可以自定义 CardBook 生成显示姓名的方式。公式包含在“()”中，其中不同部分以“|”隔开。"
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as given name and family name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "可以使用预定义字段定义模板。例如可以定制一个邮箱模板为 ({{2}}).({{4}})@mycompany.org。当为一个联系人应用 John 为名，Doe 为姓，则邮箱 john.doe@mycompany.org 会被添加到该联系人"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : 若 {{1}} 为空，则块会被 {{2}} 替换。"
@@ -5739,10 +5767,10 @@
 		"message": "保存模板"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "应用模板"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "创建模板"
 	},
 	"convertVCardsLabel": {
 		"message": "转换 vCard"

@@ -28,10 +28,10 @@
 		"message": "إحفظ الملف"
 	},
 	"dirSaveTitle": {
-		"message": "إحفظ المجلد"
+		"message": "إحفظ الدليل"
 	},
 	"dirChooseTitle": {
-		"message": "إختر المجلد"
+		"message": "إختر الدليل"
 	},
 	"fileCreationVCFTitle": {
 		"message": "قم بإنشاء ملف VCF جديد (بترميز UTF-8)"
@@ -43,7 +43,7 @@
 		"message": "استيراد ملف VCF (بترميز UTF-8)"
 	},
 	"dirImportTitle": {
-		"message": "إستيراد من مجلد"
+		"message": "إستيراد من الدليل"
 	},
 	"fileCreationTPLTitle": {
 		"message": "قم بإنشاء ملف TPL جديد"
@@ -564,7 +564,7 @@
         }
 	},
 	"synchroDirFinishedResult": {
-		"message": "$P1$ : تم فتح الدليل ، نتيجة جهات الاتصال :",
+		"message": "$P1$ : تم فتح المجلد، نتيجة جهات الاتصال :",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -1837,7 +1837,7 @@
         }
 	},
 	"directoryAlreadyOpen": {
-		"message": "المجلد $P1$ مفتوح بالفعل في CardBook",
+		"message": "الدليل $P1$ مفتوح بالفعل في CardBook",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2006,7 +2006,23 @@
         }
 	},
 	"cardsImportedFromDirUndo": {
-		"message": "المجلد $P1$ أستيرد",
+		"message": "الدليل $P1$ أستيرد",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToFileUndo": {
+		"message": "تم تصدير جهات الاتصال إلى الملف $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "تم تصدير جهات الاتصال إلى الدليل $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "تم تصدير جهات الاتصال إلى الملف $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "تم تصدير $P1$ جهة الإتصال إلى الدليل $P2$;تم تصدير $P1$ جهتين إتصال إلى الدليل $P2$;تم تصدير $P1$ جهات إتصال إلى الدليل $P2$;تم تصدير $P1$ جهة إتصال إلى الدليل $P2$;تم تصدير $P1$ جهات إتصال إلى الدليل $P2$;لم يتم تصدير أي جهة إتصال إلى الدليل $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "تم تصدير جهة الاتصال إلى الملف $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "تم تصدير $P1$ جهة الإتصال إلى الملف $P2$;تم تصدير $P1$ جهتين إتصال إلى الملف $P2$;تم تصدير $P1$ جهات إتصال إلى الملف $P2$;تم تصدير $P1$ جهة إتصال إلى الملف $P2$;تم تصدير $P1$ جهات إتصال إلى الملف $P2$;لم يتم تصدير أي جهة إتصال إلى الملف $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "تم تصدير جهات الاتصال إلى المجلد $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "تم إستيراد $P1$ جهة الإتصال من الدليل $P2$;تم إستيراد $P1$ جهتين إتصال من الدليل $P2$;تم إستيراد $P1$ جهات إتصال من الدليل $P2$;تم إستيراد $P1$ جهة إتصال من الدليل $P2$;تم إستيراد $P1$ جهات إتصال من الدليل $P2$;لم يتم إستيراد أي جهة إتصال من الدليل $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "تم تصدير جهة الاتصال إلى المجلد $P1$",
+	"importCardFromFileMessagePF": {
+		"message": "تم إستيراد $P1$ جهة الإتصال من الملف $P2$;تم إستيراد $P1$ جهتين إتصال من الملف $P2$;تم إستيراد $P1$ جهات إتصال من الملف $P2$;تم إستيراد $P1$ جهة إتصال من الملف $P2$;تم إستيراد $P1$ جهات إتصال من الملف $P2$;لم يتم إستيراد أي جهة إتصال من الملف $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
@@ -2262,7 +2290,7 @@
 		"message": "يحظر الاستيراد إلى نفس الملف"
 	},
 	"importNotIntoSameDir": {
-		"message": "يحظر الاستيراد إلى نفس المجلد"
+		"message": "يحظر الاستيراد إلى نفس الدليل"
 	},
 	"clipboardWrong": {
 		"message": "تعذر استيراد بيانات الحافظة"
@@ -3044,7 +3072,7 @@
         }
 	},
 	"accountDeletiondeleteContentDirMessage": {
-		"message": "إحذف المجلد $P1$",
+		"message": "إحذف الدليل $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3052,7 +3080,7 @@
         }
 	},
 	"directoryDeletionConfirmMessage": {
-		"message": "المجلد $P1$ ليس فارغ. هل أنت متأكد أنك تريد حذف جميع الكائنات من هذا الدليل؟",
+		"message": "الدليل $P1$ ليس فارغ. هل أنت متأكد أنك تريد حذف جميع الكائنات من هذا الدليل؟",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3618,13 +3646,13 @@
 		"message": "قم بإنشاء دفتر عناوين جديد"
 	},
 	"localPage.createDirectory.label": {
-		"message": "إنشاء دفتر عناوين جديد (مجلد)"
+		"message": "إنشاء دفتر عناوين جديد (دليل)"
 	},
 	"localPage.createFile.label": {
 		"message": "إنشاء دفتر عناوين جديد (ملف)"
 	},
 	"localPage.openDirectory.label": {
-		"message": "فتح دفتر عناوين موجود (مجلد)"
+		"message": "فتح دفتر عناوين موجود (دليل)"
 	},
 	"localPage.openFile.label": {
 		"message": "فتح دفتر عناوين موجود (ملف)"
@@ -3633,7 +3661,7 @@
 		"message": "الموقع"
 	},
 	"localPage.uri.label": {
-		"message": "المجلد أو الملف:"
+		"message": "الدليل أو الملف:"
 	},
 	"localPage.uri.description": {
 		"message": "باستخدام المتصفح، اختر موقع دفتر العناوين المحلي الجديد الخاص بك. إذا كنت تقوم بإنشاء ملف جديد ، فحدد .vcf كملحق الملف."
@@ -5406,13 +5434,13 @@
 		"message": "تصدير إلى ملف"
 	},
 	"exportCardToDirLabel": {
-		"message": "تصدير إلى مجلد"
+		"message": "تصدير إلى الدليل"
 	},
 	"importCardFromFileLabel": {
 		"message": "استيراد جهات الاتصال من ملف"
 	},
 	"importCardFromDirLabel": {
-		"message": "استيراد جهات الاتصال من مجلد"
+		"message": "استيراد جهات الاتصال من دليل"
 	},
 	"findDuplicatesFromAccountsOrCatsLabel": {
 		"message": "ابحث عن جهات اتصال مكررة في دفتر العناوين الحالي"

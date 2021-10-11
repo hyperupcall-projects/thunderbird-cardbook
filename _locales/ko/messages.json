@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "??Contacts exported to file $P1$??",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "??Contacts exported to directory $P1$??",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "실행 취소 완료 ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "파일 $P1$로 내 보낸 연락처",
+	"exportCardToDirMessagePF": {
+		"message": "??$P1$ contact exported into the directory $P2$;$P1$ contacts exported into the directory $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "연락처 파일 $P1$로 내 보낸",
+	"exportCardToFileMessagePF": {
+		"message": "??$P1$ contact exported into the file $P2$;$P1$ contacts exported into the file $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "디렉토리 $P1$로 내 보낸 연락처",
+	"importCardFromDirMessagePF": {
+		"message": "??$P1$ contact imported from the directory $P2$;$P1$ contacts imported from the directory $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "연락처 디렉토리 $P1$에 내 보낸 연락처",
+	"importCardFromFileMessagePF": {
+		"message": "??$P1$ contact imported from the file $P2$;$P1$ contacts imported from the file $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},

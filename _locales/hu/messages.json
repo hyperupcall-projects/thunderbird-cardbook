@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "Névjegyek exportálva a(z) $P1$ fájlba",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "Névjegyek exportálva a(z) $P1$ könyvtárba",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "Visszavonása kész ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "Névjegyek mentett fájlok $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "$P1$ névjegy exportálva a(z) $P2$ könyvtárba;$P1$ névjegy exportálva a(z) $P2$ könyvtárba",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "Névjegy mentett fájl $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "$P1$ névjegy exportálva a(z) $P2$ fájlba;$P1$ névjegy exportálva a(z) $P2$ fájlba",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "Névjegyek mentett mappák $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "$P1$ névjegy importálva a(z) $P2$ könyvtárból;$P1$ névjegy importálva a(z) $P2$ könyvtárból",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "Névjegy mentett mappa $P1$",
+	"importCardFromFileMessagePF": {
+		"message": "$P1$ névjegy importálva a(z) $P2$ fájlból;$P1$ névjegy importálva a(z) $P2$ fájlból",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},

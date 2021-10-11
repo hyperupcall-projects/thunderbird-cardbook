@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "Kontakty exportované do súboru $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "Kontakty exportované do priečinka $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "Späť vykonané ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "Kontakty exportované do súboru $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "$P1$ kontakt exportovaný do priečinka $P2$;$P1$ kontakty exportované do priečinka $P2$;$P1$ kontaktov exportovaných do priečinka $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "Kontakt exportovaný do súboru $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "$P1$ kontakt exportovaný do súboru $P2$;$P1$ kontakty exportované do súboru $P2$;$P1$ kontaktov exportovaných do súboru $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "Kontakty exportované do priečinka $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "$P1$ kontakt importovaný z priečinka $P2$;$P1$ kontakty importované z priečinka $P2$;$P1$ kontaktov importovaných z priečinka $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "Kontakt exportovaný do priečinka $P1$",
+	"importCardFromFileMessagePF": {
+		"message": "$P1$ kontakt importovaný zo súboru $P2$;$P1$ kontakty importované zo súboru $P2$;$P1$ kontaktov importovaných zo súboru $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},

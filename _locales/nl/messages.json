@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "Contactpersonen geëxporteerd naar bestand $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "Contactpersonen geëxporteerd naar map $P1$",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "Herstel uitgevoerd ($P1$)",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "Contactpersonen geëxporteerd naar bestand $P1$",
+	"exportCardToDirMessagePF": {
+		"message": "$P1$ contactpersoon geëxporteerd naar map $P2$;$P1$ contactpersonen geëxporteerd naar map $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "Contactpersoon geëxporteerd naar bestand $P1$",
+	"exportCardToFileMessagePF": {
+		"message": "$P1$ contactpersoon geëxporteerd naar bestand $P2$;$P1$ contactpersonen geëxporteerd naar bestand $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "Contactpersonen geëxporteerd naar map $P1$",
+	"importCardFromDirMessagePF": {
+		"message": "$P1$ contactpersoon geïmporteerd uit map $P2$;$P1$ contactpersonen geïmporteerd uit map $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "Contactpersoon geëxporteerd naar map $P1$",
+	"importCardFromFileMessagePF": {
+		"message": "$P1$ contactpersoon geïmporteerd uit bestand $P2$;$P1$ contactpersonen geïmporteerd uit bestand $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},

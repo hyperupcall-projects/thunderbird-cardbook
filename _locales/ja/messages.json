@@ -2013,6 +2013,22 @@
             }
         }
 	},
+	"cardsExportedToFileUndo": {
+		"message": "??Contacts exported to file $P1$??",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
+	"cardsExportedToDirUndo": {
+		"message": "??Contacts exported to directory $P1$??",
+        "placeholders": {
+            "P1": {
+                "content": "$1"
+            }
+        }
+	},
 	"undoActionDoneUndo": {
 		"message": "取り消しを完了しました（$P1$）",
         "placeholders": {
@@ -2226,35 +2242,47 @@
             }
         }
 	},
-	"exportsOKIntoFile": {
-		"message": "連絡先がファイル $P1$ にエクスポートされました",
+	"exportCardToDirMessagePF": {
+		"message": "??$P1$ contact exported into the directory $P2$;$P1$ contacts exported into the directory $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoFile": {
-		"message": "連絡先がファイル $P1$ にエクスポートされました",
+	"exportCardToFileMessagePF": {
+		"message": "??$P1$ contact exported into the file $P2$;$P1$ contacts exported into the file $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportsOKIntoDir": {
-		"message": "連絡先がディレクトリ $P1$ にエクスポートされました",
+	"importCardFromDirMessagePF": {
+		"message": "??$P1$ contact imported from the directory $P2$;$P1$ contacts imported from the directory $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
-	"exportOKIntoDir": {
-		"message": "連絡先がディレクトリ $P1$ にエクスポートされました",
+	"importCardFromFileMessagePF": {
+		"message": "??$P1$ contact imported from the file $P2$;$P1$ contacts imported from the file $P2$??",
         "placeholders": {
             "P1": {
                 "content": "$1"
+            },
+            "P2": {
+                "content": "$2"
             }
         }
 	},
@@ -4035,13 +4063,13 @@
 		"message": "S"
 	},
 	"autocompleteShowEmailTypeLabel": {
-		"message": "??Show email type??"
+		"message": "E-mailアドレスの種類を表示"
 	},
 	"autocompleteShowEmailTypeAccesskey": {
 		"message": "e"
 	},
 	"autocompleteShowPopularityLabel": {
-		"message": "??Show popularity??"
+		"message": "使用頻度を表示"
 	},
 	"autocompleteShowPopularityAccesskey": {
 		"message": "y"
@@ -5139,10 +5167,10 @@
 		"message": "新しいアドレスリスト（メーリングリスト）を作成します"
 	},
 	"cardbookToolbarAddTemplateButtonLabel": {
-		"message": "??New Template??"
+		"message": "新しいテンプレート"
 	},
 	"cardbookToolbarAddTemplateButtonTooltip": {
-		"message": "??Create a new template??"
+		"message": "新しいテンプレートを作成"
 	},
 	"cardbookToolbarEditButtonLabel": {
 		"message": "編集"
@@ -5349,7 +5377,7 @@
 		"message": "フィールド"
 	},
 	"formulasLabel": {
-		"message": "??Formulas??"
+		"message": "式"
 	},
 	"shareCardByEmailFromAccountsOrCatsLabel": {
 		"message": "メールで共有"
@@ -5499,7 +5527,7 @@
 		"message": "CardBookが表示名を生成する方法をカスタマイズすることができます。この式は 「()」で囲まれ、「 |」で区切られたブロックで構成されています。"
 	},
 	"templateFormulaExplanation": {
-		"message": "??It is possible to define templates with pre-defined fields. For example one may define a template with the email ”({{2}}).({{4}})@mycompany.org”. Once applied to a contact that has ”John” and ”Doe” as given name and family name, an email ”john.doe@mycompany.org” will be added to the contact.??"
+		"message": "あらかじめ用意されたフィールドを使ってテンプレートを定義できます。例えば、E-mailのテンプレートであれば“({{2}}).({{4}})@mycompany.org”という要領です。このテンプレートが名前“John”、姓“Doe”である連絡先に適用されると、その連絡先に“john.doe@mycompany.org”というE-mailアドレスが追加されます。"
 	},
 	"formulaExplanation1": {
 		"message": "({{1}}|{{2}}) : もし {{1}} が空であれば、ブロックは {{2}} で置き換えられます。"
@@ -5739,10 +5767,10 @@
 		"message": "テンプレートを保存"
 	},
 	"applyTemplateLabel": {
-		"message": "??Apply template??"
+		"message": "テンプレートを適用"
 	},
 	"createTemplateLabel": {
-		"message": "??Create template??"
+		"message": "テンプレートを作成"
 	},
 	"convertVCardsLabel": {
 		"message": "vCardへ変換"
