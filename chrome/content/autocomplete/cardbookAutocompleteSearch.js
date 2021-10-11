@@ -246,7 +246,6 @@ cardbookAutocompleteSearch.prototype = {
 	 */
 	startSearch: function startSearch(aSearchString, aSearchParam, aPreviousResult, aListener) {
 		this.searchResult = new cardbookAutocompleteResult(aSearchString);
-		console.log("test start aSearchString : " + aSearchString)
 		// If the search string isn't value, or contains a comma, or the user
 		// hasn't enabled autocomplete, then just return no matches / or the
 		// result ignored.
@@ -290,9 +289,7 @@ cardbookAutocompleteSearch.prototype = {
 		for (let account of cardbookRepository.cardbookAccounts) {
 			if (account[1] && account[5] && account[6] != "SEARCH") {
 				var myDirPrefId = account[4];
-				console.log("test myDirPrefId : " + myDirPrefId)
 				if (cardbookRepository.verifyABRestrictions(myDirPrefId, "allAddressBooks", this.ABExclRestrictions, this.ABInclRestrictions)) {
-					console.log("test myDirPrefId : " + myDirPrefId + " : restrictions passed")
 					var myType = cardbookRepository.getABIconType(account[6]);
 					var myComment = {};
 					this.addAddressbookToComment(myComment, account[0]);
@@ -303,7 +300,6 @@ cardbookAutocompleteSearch.prototype = {
 					for (var j in mySearchArray[myDirPrefId]) {
 						if (j.indexOf(newSearchString) >= 0 || newSearchString == "") {
 							for (let card of mySearchArray[myDirPrefId][j]) {
-								console.log("test card.fn : " + card.fn)
 								if (this.catExclRestrictions[myDirPrefId]) {
 									var add = true;
 									for (var l in this.catExclRestrictions[myDirPrefId]) {
@@ -394,7 +390,6 @@ cardbookAutocompleteSearch.prototype = {
 										this.addEmailTypeToComment(myComment, emailType);
 									}
 
-									console.log("test card.fn : " + card.fn + " : added")
 									this.addPopularityToComment(myComment, myCurrentPopularity);
 									if (this.useOnlyEmail) {
 										this.addResult(card.email[l][0][0], myComment, myCurrentPopularity, "CB_ONE", myStyle, card.fn.toLowerCase(), myDirPrefId,  card.email[l][0][0]);

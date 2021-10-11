@@ -1065,7 +1065,7 @@ var cardbookSynchronizationGoogle2 = {
 		if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookRepository.cardbookPreferences.getMaxModifsPushed()) {
 			let params = {updatePersonFields: cardbookRepository.cardbookOAuthData.GOOGLE2.UPDATE_PERSON_FIELDS};
 			let encodedParams = cardbookRepository.cardbookSynchronization.encodeParams(params);
-			aConnection.connUrl = aCard.cardurl + ":updateContact" + "?" + encodedParams;
+			aConnection.connUrl = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + aCard.uid + ":updateContact" + "?" + encodedParams;
 			let request = new cardbookWebDAV(aConnection, listener_update);
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardSendingUpdate", [aConnection.connDescription, aCard.fn]);
 			let GoogleContact = cardbookSynchronizationGoogle2.parseCardToGoogleContact(aCard);

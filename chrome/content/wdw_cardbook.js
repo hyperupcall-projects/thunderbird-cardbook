@@ -507,15 +507,17 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var myArgs = {cardsIn: listOfSelectedCard, cardsOut: [], hideCreate: false, action: ""};
 				var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/mergeCards/wdw_mergeCards.xhtml", "", cardbookRepository.modalWindowParams, myArgs);
 				var myTopic = "cardsMerged";
-				var myActionId = cardbookActions.startAction(myTopic);
+				var myActionId = cardbookActions.startAction(myTopic, null, null, listOfSelectedCard.length);
+				wdw_cardbook.bulkOperation(myActionId);
 				switch (myArgs.action) {
 					case "CREATEANDREPLACE":
+						cardbookRepository.currentAction[myActionId].totalCards = cardbookRepository.currentAction[myActionId].totalCards + myArgs.cardsIn.length;
 						await cardbookRepository.deleteCards(myArgs.cardsIn, myActionId);
 					case "CREATE":
 						await cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], myActionId, true);
 						break;
 				}
-				cardbookActions.endAction(myActionId);
+				await cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_cardbook.mergeCards error : " + e, "Error");
@@ -523,10 +525,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		duplicateCards: async function () {
-			var myTopic = "cardsDuplicated";
-			var myActionId = cardbookActions.startAction(myTopic);
 			var listOfSelectedCard = [];
 			listOfSelectedCard = cardbookWindowUtils.getCardsFromCards();
+			var myTopic = "cardsDuplicated";
+			var myActionId = cardbookActions.startAction(myTopic, null, null, listOfSelectedCard.length);
+			wdw_cardbook.bulkOperation(myActionId);
 			for (var i = 0; i < listOfSelectedCard.length; i++) {
 				var myCard = listOfSelectedCard[i];
 				if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
@@ -540,7 +543,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				cardbookRepository.cardbookUtils.setCardUUID(myOutCard);
 				await cardbookRepository.saveCardFromUpdate({}, myOutCard, myActionId, false);
 			}
-			cardbookActions.endAction(myActionId);
+			await cardbookActions.endAction(myActionId);
 		},
 
 		findDuplicatesFromAccountsOrCats: function () {
@@ -600,9 +603,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					return;
 				}
 				var myTargetName = cardbookRepository.cardbookPreferences.getName(myDirPrefId);
-				var myTopic = "displayNameGenerated";
-				var myActionId = cardbookActions.startAction(myTopic);
 				var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aAccountId].cards));
+				var myTopic = "displayNameGenerated";
+				var myActionId = cardbookActions.startAction(myTopic, null, null, myCards.length);
+				wdw_cardbook.bulkOperation(myActionId);
 				var counter = 0;
 				for (var i = 0; i < myCards.length; i++) {
 					var myCard = myCards[i];
@@ -618,7 +622,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					}
 				}
 				cardbookRepository.cardbookUtils.formatStringForOutput(myTopic, [myTargetName, counter]);
-				cardbookActions.endAction(myActionId);
+				await cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_cardbook.generateFn error : " + e, "Error");
@@ -678,8 +682,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 				if (Services.prompt.confirm(window, confirmTitle, confirmMsg)) {
 					var myTopic = "cardsDeleted";
-					var myActionId = cardbookActions.startAction(myTopic, listOfSelectedCard);
-					cardbookRepository.currentAction[myActionId].totalCards = listOfSelectedCard.length;
+					var myActionId = cardbookActions.startAction(myTopic, listOfSelectedCard, null, listOfSelectedCard.length);
+					wdw_cardbook.bulkOperation(myActionId);
+					cardbookRepository.currentAction[myActionId].totalCards = cardbookRepository.currentAction[myActionId].totalCards + listOfSelectedCard.length;
 					cardbookRepository.asyncDeleteCards(listOfSelectedCard, myActionId);
 					cardbookActions.endAsyncAction(myActionId);
 					return true;
@@ -755,10 +760,14 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					return;
 				}
 
+				var myTopic = "cardsExportedToFile";
+				var myActionId = cardbookActions.startAction(myTopic, [aFile.leafName]);
+				cardbookRepository.currentAction[myActionId].totalCards = aListOfSelectedCard.length;
+				wdw_cardbook.bulkOperation(myActionId);
 				if (cardbookRepository.cardbookUtils.getFileNameExtension(aFile.leafName).toLowerCase() == "csv") {
-					wdw_cardbook.writeCardsToCSVFile(aFile.path, aFile.leafName, aListOfSelectedCard);
+					wdw_cardbook.writeCardsToCSVFile(aFile.path, aFile.leafName, aListOfSelectedCard, myActionId, aListOfSelectedCard.length);
 				} else {
-					cardbookRepository.cardbookSynchronization.writeCardsToFile(aFile.path, aListOfSelectedCard, true);
+					cardbookRepository.cardbookSynchronization.writeCardsToFile(aFile.path, aListOfSelectedCard, true, myActionId, aListOfSelectedCard.length);
 					cardbookRepository.cardbookSynchronization.finishExportToFile(window, aListOfSelectedCard.length, aFile.leafName);
 				}
 			}
@@ -767,7 +776,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 		},
 
-		writeCardsToCSVFile: function (aFileName, aFileLeafName, aListofCard) {
+		writeCardsToCSVFile: function (aFileName, aFileLeafName, aListofCard, aActionId, aCount) {
 			try {
 				var output = "";
 				var myArgs = {template: [], mode: "export", includePref: false, lineHeader: true, columnSeparator: ";",
@@ -805,8 +814,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 	
 					// a final blank line
 					output = output + "\r\n";
-					cardbookRepository.cardbookUtils.writeContentToFile(aFileName, output, "UTF8");
-					cardbookRepository.cardbookSynchronization.finishExportToFile(window, aListofCard.length, aFileLeafName);
+					cardbookRepository.cardbookUtils.writeContentToFile(aFileName, output, "UTF8", aActionId, aCount);
+					cardbookActions.endAsyncAction(myActionId, {window: window, length: aListofCard.length, name: aFileLeafName});
 				}
 			}
 			catch (e) {
@@ -835,8 +844,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 						return;
 					}
 	
-					cardbookRepository.cardbookSynchronization.writeCardsToDir(aDirectory.path, aListOfSelectedCard, true);
-					cardbookRepository.cardbookSynchronization.finishExportToDir(window, aListOfSelectedCard.length, aDirectory.leafName);
+					let myTopic = "cardsExportedToDir";
+					let myActionId = cardbookActions.startAction(myTopic, [aDirectory.leafName]);
+					let length = aListOfSelectedCard.length;
+					cardbookRepository.currentAction[myActionId].totalCards = length;
+					wdw_cardbook.bulkOperation(myActionId);
+					cardbookRepository.cardbookSynchronization.writeCardsToDir(aDirectory.path, aListOfSelectedCard, true, myActionId);
+					cardbookActions.endAsyncAction(myActionId, {window: window, length: length, name: aDirectory.leafName});
 				}
 			}
 			catch (e) {
@@ -868,9 +882,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 				cardbookRepository.cardbookSynchronization.initMultipleOperations(myDirPrefId);
 				cardbookRepository.cardbookFileRequest[myDirPrefId]++;
-				wdw_cardbook.bulkOperation();
 				var myTopic = "cardsImportedFromFile";
 				var myActionId = cardbookActions.startAction(myTopic, [aFile.leafName]);
+				wdw_cardbook.bulkOperation(myActionId);
 				var myDirPrefId = cardbookRepository.cardbookUtils.getAccountId(myTarget);
 				if (cardbookRepository.cardbookUtils.getFileNameExtension(aFile.leafName).toLowerCase() == "csv") {
 					cardbookRepository.cardbookSynchronization.loadCSVFile(aFile, myDirPrefId, myTarget, "IMPORTFILE", myActionId);
@@ -880,7 +894,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					cardbookRepository.cardbookSynchronization.loadFile(aFile, myDirPrefId, myTarget, "IMPORTFILE", myActionId);
 				}
 				cardbookRepository.cardbookSynchronization.waitForImportFinished(myDirPrefId, myDirPrefIdName);
-				cardbookActions.endAsyncAction(myActionId);
+				cardbookActions.endAsyncAction(myActionId, {window: window, name: aFile.leafName});
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_cardbook.importCardsFromFileNext error : " + e, "Error");
@@ -911,13 +925,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				}
 				cardbookRepository.cardbookSynchronization.initMultipleOperations(myDirPrefId);
 				cardbookRepository.cardbookDirRequest[myDirPrefId]++;
-				wdw_cardbook.bulkOperation();
 				var myTopic = "cardsImportedFromDir";
 				var myActionId = cardbookActions.startAction(myTopic, [aDirectory.leafName]);
+				wdw_cardbook.bulkOperation(myActionId);
 				var myDirPrefId = cardbookRepository.cardbookUtils.getAccountId(myTarget);
 				cardbookRepository.cardbookSynchronization.loadDir(aDirectory, myDirPrefId, myTarget, "IMPORTDIR", myActionId);
 				cardbookRepository.cardbookSynchronization.waitForImportFinished(myDirPrefId, myDirPrefIdName);
-				cardbookActions.endAsyncAction(myActionId);
+				cardbookActions.endAsyncAction(myActionId, {window: window, name: aDirectory.leafName});
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_cardbook.importCardsFromDirNext error : " + e, "Error");
@@ -1001,24 +1015,23 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (cardbookClipboard.clipboardCanPaste(myType)) {
 					var data = cardbookClipboard.clipboardGetData(myType);
 					if (data.flavor === "text/x-moz-cardbook-id") {
-					var myText = data.data.QueryInterface(Components.interfaces.nsISupportsString).data;
+						var myText = data.data.QueryInterface(Components.interfaces.nsISupportsString).data;
+						var myTree = document.getElementById('accountsOrCatsTree');
+						var myTarget = myTree.view.getCellText(myTree.currentIndex, myTree.columns.getNamedColumn('accountId'));
+						var nodeArray = cardbookRepository.cardbookUtils.escapeStringSemiColon(myTarget).split("::");
+						var myDirPrefId = nodeArray[0];
+						var myNodeType = nodeArray[1];
+						var myNodeName = nodeArray[nodeArray.length-1];
+						nodeArray.shift();
+						nodeArray.shift();
+						var orgNode = cardbookRepository.cardbookUtils.unescapeStringSemiColon(nodeArray.join(";"));
+						var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
+						var myDirPrefIdEnabled = cardbookRepository.cardbookPreferences.getEnabled(myDirPrefId);
+						var myDirPrefIdReadOnly = cardbookRepository.cardbookPreferences.getReadOnly(myDirPrefId);
+						var myDirPrefIdVCardVersion = cardbookRepository.cardbookPreferences.getVCardVersion(myDirPrefId);
+						var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId, myDirPrefIdVCardVersion);
 
-					var myTree = document.getElementById('accountsOrCatsTree');
-					var myTarget = myTree.view.getCellText(myTree.currentIndex, myTree.columns.getNamedColumn('accountId'));
-					var nodeArray = cardbookRepository.cardbookUtils.escapeStringSemiColon(myTarget).split("::");
-					var myDirPrefId = nodeArray[0];
-					var myNodeType = nodeArray[1];
-					var myNodeName = nodeArray[nodeArray.length-1];
-					nodeArray.shift();
-					nodeArray.shift();
-					var orgNode = cardbookRepository.cardbookUtils.unescapeStringSemiColon(nodeArray.join(";"));
-					var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
-					var myDirPrefIdEnabled = cardbookRepository.cardbookPreferences.getEnabled(myDirPrefId);
-					var myDirPrefIdReadOnly = cardbookRepository.cardbookPreferences.getReadOnly(myDirPrefId);
-					var myDirPrefIdVCardVersion = cardbookRepository.cardbookPreferences.getVCardVersion(myDirPrefId);
-					var myDirPrefIdDateFormat = cardbookRepository.getDateFormat(myDirPrefId, myDirPrefIdVCardVersion);
-
-					if (myDirPrefIdType !== "SEARCH") {
+						if (myDirPrefIdType !== "SEARCH") {
 							if (myDirPrefIdEnabled) {
 								if (!myDirPrefIdReadOnly) {
 									var choice = cardbookRepository.importConflictChoiceImportValues.join("::");
@@ -1027,10 +1040,18 @@ if ("undefined" == typeof(wdw_cardbook)) {
 										cardbookRepository.importConflictChoicePersist[myDirPrefId] = {};
 									}
 									cardbookRepository.importConflictChoice[myDirPrefId][choice] = "update";
+									cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = false;
 									var dataArray = myText.split("@@@@@");
 									if (dataArray.length) {
-										var myTopic = "cardsPasted";
-										var myActionId = cardbookActions.startAction(myTopic);
+										let myTopic = "cardsPasted";
+										let length = 0;
+										for (var i = 0; i < dataLength; i++) {
+											if (cardbookRepository.cardbookCards[dataArray[i]]) {
+												length++
+											}
+										}
+										var myActionId = cardbookActions.startAction(myTopic, null, null, length);
+										wdw_cardbook.bulkOperation(myActionId);
 										var dataLength = dataArray.length
 										for (var i = 0; i < dataLength; i++) {
 											if (cardbookRepository.cardbookCards[dataArray[i]]) {
@@ -1053,8 +1074,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 														cardbookRepository.importConflictChoice[myDirPrefId][choice] = "update";
 														cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = true;
 													}
-												} else {
-													cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = false;
 												}
 												var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId, myCard.version);
 												// Services.tm.currentThread.dispatch({ run: async function() {
@@ -1096,8 +1115,13 @@ if ("undefined" == typeof(wdw_cardbook)) {
 			}
 		},
 
-		bulkOperation: function () {
+		bulkOperation: function (aActionId) {
 			if (cardbookWindowUtils.getBroadcasterOnCardBook()) {
+				if (aActionId && cardbookRepository.currentAction[aActionId] && cardbookRepository.currentAction[aActionId].totalEstimatedCards) {
+					if (cardbookRepository.currentAction[aActionId].totalEstimatedCards < 10) {
+						return;
+					}
+				}
 				var windowsList = Services.wm.getEnumerator("CardBook:bulkWindow");
 				var found = false;
 				while (windowsList.hasMoreElements()) {
@@ -1763,9 +1787,20 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				cardbookRepository.importConflictChoicePersist[myDirPrefId] = {};
 			}
 			cardbookRepository.importConflictChoice[myDirPrefId][choice] = "update";
+			cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = false;
 			aEvent.preventDefault();
-			var myTopic = "cardsDragged";
-			var myActionId = cardbookActions.startAction(myTopic);
+			let myTopic = "cardsDragged";
+			let length = 0;
+			for (var i = 0; i < aEvent.dataTransfer.mozItemCount; i++) {
+				var types = aEvent.dataTransfer.mozTypesAt(i);
+				for (var j = 0; j < types.length; j++) {
+					if (types[j] == "text/x-moz-cardbook-id") {
+						length++
+					}
+				}
+			}
+			let myActionId = cardbookActions.startAction(myTopic, null, null, length);
+			wdw_cardbook.bulkOperation(myActionId);
 			for (var i = 0; i < aEvent.dataTransfer.mozItemCount; i++) {
 				var types = aEvent.dataTransfer.mozTypesAt(i);
 				for (var j = 0; j < types.length; j++) {
@@ -1782,8 +1817,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							} else {
 								cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = true;
 							}
-						} else {
-							cardbookRepository.importConflictChoicePersist[myDirPrefId][choice] = false;
 						}
 						var mySourceDateFormat = cardbookRepository.getDateFormat(myCard.dirPrefId, myCard.version);
 						// Services.tm.currentThread.dispatch({ run: async function() {
@@ -2370,46 +2403,67 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		addCategoryToSelectedCards: async function (aCategory, aCategorySelect) {
-			var selectedId = cardbookWindowUtils.getSelectedCardsId();
+			let selectedId = cardbookWindowUtils.getSelectedCardsId();
+			let myTopic = "categorySelected";
 			if (aCategorySelect) { 
-				var myTopic = "categoryCreated";
-			} else {
-				var myTopic = "categorySelected";
+				myTopic = "categoryCreated";
 			}
-			var myActionId = cardbookActions.startAction(myTopic, [aCategory]);
-			for (var id of selectedId) {
+			let length = 0;
+			for (let id of selectedId) {
 				if (cardbookRepository.cardbookCards[id]) {
-					var myCard = cardbookRepository.cardbookCards[id];
+					let myCard = cardbookRepository.cardbookCards[id];
 					if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
 						continue;
 					}
-					var myOutCard = new cardbookCardParser();
+					length++
+				}
+			}
+			let myActionId = cardbookActions.startAction(myTopic, [aCategory], null, length);
+			wdw_cardbook.bulkOperation(myActionId);
+			for (let id of selectedId) {
+				if (cardbookRepository.cardbookCards[id]) {
+					let myCard = cardbookRepository.cardbookCards[id];
+					if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
+						continue;
+					}
+					let myOutCard = new cardbookCardParser();
 					cardbookRepository.cardbookUtils.cloneCard(myCard, myOutCard);
 					cardbookRepository.addCategoryToCard(myOutCard, aCategory);
 					await cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, false);
 				}
 			}
-			cardbookActions.endAction(myActionId);
+			await cardbookActions.endAction(myActionId);
 			wdw_cardbook.loadCssRules();
 		},
 
 		removeCategoryFromSelectedCards: async function (aCategoryName) {
-			var selectedId = cardbookWindowUtils.getSelectedCardsId();
-			var myTopic = "categoryUnselected";
-			var myActionId = cardbookActions.startAction(myTopic, [aCategoryName]);
-			for (var id of selectedId) {
+			let selectedId = cardbookWindowUtils.getSelectedCardsId();
+			let myTopic = "categoryUnselected";
+			let length = 0;
+			for (let id of selectedId) {
 				if (cardbookRepository.cardbookCards[id]) {
-					var myCard = cardbookRepository.cardbookCards[id];
+					let myCard = cardbookRepository.cardbookCards[id];
 					if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
 						continue;
 					}
-					var myOutCard = new cardbookCardParser();
+					length++
+				}
+			}
+			let myActionId = cardbookActions.startAction(myTopic, [aCategoryName], null, length);
+			wdw_cardbook.bulkOperation(myActionId);
+			for (let id of selectedId) {
+				if (cardbookRepository.cardbookCards[id]) {
+					let myCard = cardbookRepository.cardbookCards[id];
+					if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
+						continue;
+					}
+					let myOutCard = new cardbookCardParser();
 					cardbookRepository.cardbookUtils.cloneCard(myCard, myOutCard);
 					cardbookRepository.removeCategoryFromCard(myOutCard, aCategoryName);
 					await cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, true);
 				}
 			}
-			cardbookActions.endAction(myActionId);
+			await cardbookActions.endAction(myActionId);
 		},
 
 		renameNode: function (aDirPrefId, aNodeId, aNodeName, aNodeType, aNodeSelect) {
@@ -2436,6 +2490,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myTopic = aNodeType != "categories" ? "nodeRenamed" : "categoryRenamed";
 					var myNewNodeName = myArgs.type;
 					var myActionId = cardbookActions.startAction(myTopic, [aNodeName], aDirPrefId + "::" + aNodeType + "::" + myNewNodeName);
+					wdw_cardbook.bulkOperation(myActionId);
 					if (nameChanged) {
 						var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aNodeId].cards));
 						var allDirPrefIds = Array.from(myCards, item => item.dirPrefId);
@@ -2509,7 +2564,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					let value = parseInt(myArgs.mailpop) || "0";
 					cardbookIDBMailPop.updateMailPop(myArgs.type, value);
 					if (nameChanged && !uncategorized) {
-						cardbookActions.endAction(myActionId, true);
+						await cardbookActions.endAction(myActionId, true);
 					}
 				};
 				var myArgs = {type: aNodeName, id: aNodeId, context: myContext, typeAction: "", validationList: myValidationList, mailpop: "",
@@ -2539,7 +2594,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				if (removeValidation) {
 					var myTopic = aNodeType != "categories" ? "nodeDeleted" : "categoryDeleted";
 					var myActionId = cardbookActions.startAction(myTopic, [aNodeName], aDirPrefId);
-					var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
+					wdw_cardbook.bulkOperation(myActionId);
 					
 					var myCards = JSON.parse(JSON.stringify(cardbookRepository.cardbookDisplayCards[aNodeId].cards));
 					var allDirPrefIds = cardbookRepository.arrayUnique(Array.from(myCards, item => item.dirPrefId));
@@ -2574,7 +2629,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							delCat(aDirPrefId);
 						}
 					}
-					cardbookActions.endAction(myActionId, true);
+					await cardbookActions.endAction(myActionId, true);
 				}
 			}
 			catch (e) {
@@ -2593,7 +2648,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					myValidationList.push(cardbookRepository.cardbookUncategorizedCards);
 				}
 				var myContext = "CreateCat";
-				var onSaved = () => {
+				var onSaved = async () => {
 					var colorChanged = myArgs.color != myArgs.oldColor;
 					if (myArgs.typeAction != "SAVE" || myArgs.type == "") {
 						return;
@@ -2601,6 +2656,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myTopic = "categoryCreated";
 					var myNewNodeName = myArgs.type;
 					var myActionId = cardbookActions.startAction(myTopic, [myNewNodeName], aDirPrefId + "::" + aNodeType + "::" + myNewNodeName);
+					wdw_cardbook.bulkOperation(myActionId);
 					var newCat = new cardbookCategoryParser(myNewNodeName, aDirPrefId);
 					cardbookRepository.cardbookUtils.addTagCreated(newCat);
 					cardbookRepository.saveCategory({}, newCat, myActionId);
@@ -2611,7 +2667,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					}
 					let value = parseInt(myArgs.mailpop) || 0;
 					cardbookIDBMailPop.updateMailPop(myArgs.type, value);
-					cardbookActions.endAction(myActionId, true);
+					await cardbookActions.endAction(myActionId, true);
 				};
 				var myArgs = {type: "", id: "", context: myContext, typeAction: "", validationList: myValidationList, color: "", oldColor: "", mailpop: "", onSaved};
 				var myWindow = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/wdw_cardbookRenameField.xhtml", "", cardbookRepository.colorPickableModalDialogParams, myArgs);
@@ -2666,6 +2722,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var listOfUids = [];
 				var myTopic = "listCreatedFromNode";
 				var myActionId = cardbookActions.startAction(myTopic, [aNodeName]);
+				wdw_cardbook.bulkOperation(myActionId);
 				for (let card of cardbookRepository.cardbookDisplayCards[aNodeId].cards) {
 					if (!myDirPrefIds[aDirPrefId]) {
 						var myNewList = new cardbookCardParser();
@@ -2692,7 +2749,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					cardbookRepository.cardbookUtils.addMemberstoCard(myDirPrefIds[i].list, myDirPrefIds[i].members, "group");
 					await cardbookRepository.saveCardFromUpdate({}, myDirPrefIds[i].list, myActionId, true);
 				}
-				cardbookActions.endAction(myActionId);
+				await cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_cardbook.createListFromNode error : " + e, "Error");
@@ -2709,6 +2766,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				var myDirPrefIds = {};
 				var myTopic = aNodeType != "categories" ? "listCreatedFromNode" : "categoryConvertedToList";
 				var myActionId = cardbookActions.startAction(myTopic, [aNodeName]);
+				wdw_cardbook.bulkOperation(myActionId);
 				for (var i = 0; i < myCards.length; i++) {
 					var myCard = myCards[i];
 					// as it is possible to remove a category from a virtual folder
@@ -2739,7 +2797,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					cardbookRepository.cardbookUtils.addMemberstoCard(myDirPrefIds[i].list, myDirPrefIds[i].members, "group");
 					await cardbookRepository.saveCardFromUpdate({}, myDirPrefIds[i].list, myActionId, true);
 				}
-				cardbookActions.endAction(myActionId);
+				await cardbookActions.endAction(myActionId);
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_cardbook.convertNodeToList error : " + e, "Error");
@@ -2755,8 +2813,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				} else {
 					var myTopic = "listConvertedToCategory";
 					var myActionId = cardbookActions.startAction(myTopic, [myCard.fn]);
+					wdw_cardbook.bulkOperation(myActionId);
 					var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(myDirPrefId);
-					var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(myDirPrefId);
 					var myCategoryName = myCard.fn;
 					if (myCard.version == "4.0") {
 						for (var k = 0; k < myCard.member.length; k++) {
@@ -2790,8 +2848,9 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							}
 						}
 					}
+					cardbookRepository.currentAction[myActionId].totalCards++;
 					await cardbookRepository.deleteCards([myCard], myActionId);
-					cardbookActions.endAction(myActionId);
+					await cardbookActions.endAction(myActionId);
 				}
 			}
 			catch (e) {
@@ -2872,21 +2931,30 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		},
 
 		pasteFieldValue: async function () {
-			var myTopic = "linePasted";
-			var myActionId = cardbookActions.startAction(myTopic);
-			var listOfSelectedCard = [];
+			let listOfSelectedCard = [];
 			listOfSelectedCard = cardbookWindowUtils.getCardsFromCards();
+			let myTopic = "linePasted";
+			let length = 0;
+			for (let i = 0; i < listOfSelectedCard.length; i++) {
+				let myCard = listOfSelectedCard[i];
+				if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
+					continue;
+				}
+				length++
+			}
+			let myActionId = cardbookActions.startAction(myTopic, null, null, length);
+			wdw_cardbook.bulkOperation(myActionId);
 			if (cardbookRepository.currentCopiedEntryName == "" || cardbookRepository.currentCopiedEntryValue == "") {
 				cardbookRepository.cardbookUtils.formatStringForOutput("clipboardEmpty");
 				return;
 			}
 
-			for (var i = 0; i < listOfSelectedCard.length; i++) {
-				var myCard = listOfSelectedCard[i];
+			for (let i = 0; i < listOfSelectedCard.length; i++) {
+				let myCard = listOfSelectedCard[i];
 				if (cardbookRepository.cardbookPreferences.getReadOnly(myCard.dirPrefId)) {
 					continue;
 				}
-				var myOutCard = new cardbookCardParser();
+				let myOutCard = new cardbookCardParser();
 				cardbookRepository.cardbookUtils.cloneCard(myCard, myOutCard);
 				if (cardbookRepository.multilineFields.includes(cardbookRepository.currentCopiedEntryName)) {
 					myOutCard[cardbookRepository.currentCopiedEntryName].push(JSON.parse(cardbookRepository.currentCopiedEntryValue));
@@ -2927,8 +2995,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					var myIndex = cardbookRepository.currentCopiedEntryName.split('.')[1];
 					var node = "org::org";
 					let orgArray = cardbookRepository.cardbookUtils.escapeString(cardbookRepository.currentCopiedEntryValue).split("::");
-					for (var i = 0; i <= myIndex; i++) {
-						node = node + "::" + orgArray[i];
+					for (let j = 0; j <= myIndex; j++) {
+						node = node + "::" + orgArray[j];
 					}
 					cardbookRepository.addOrgToCard(myOutCard, node);
 				} else {
@@ -2939,7 +3007,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 				await cardbookRepository.saveCardFromUpdate(myCard, myOutCard, myActionId, false);
 				cardbookRepository.cardbookLog.updateStatusProgressInformation(cardbookRepository.extension.localeData.localizeMessage("linePastedToCard", [myOutCard.fn]));
 			}
-			cardbookActions.endAction(myActionId);
+			await cardbookActions.endAction(myActionId);
 		},
 
 		setCurrentTypeFromEvent: function (aEvent) {
@@ -3036,7 +3104,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					wdw_cardbook.enableOrDisableElement(['cardbookAccountMenuReadOnlyOrReadWriteAddressbook'], true);
 				}
 				if (cardbookRepository.cardbookPreferences.getEnabled(myPrefId)) {
-					var myType = cardbookRepository.cardbookPreferences.getType(myPrefId);
 					if (cardbookRepository.cardbookUtils.isMyAccountLocal(myType)) {
 						wdw_cardbook.enableOrDisableElement(['cardbookAccountMenuSync'], true);
 					} else {

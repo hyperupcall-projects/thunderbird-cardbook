@@ -16,14 +16,11 @@ if ("undefined" == typeof(wdw_logEdition)) {
 							let total = cardbookRepository.currentAction[actionId].totalCards;
 							let done = cardbookRepository.currentAction[actionId].doneCards;
 							let message = cardbookRepository.currentAction[actionId].message;
-							console.log("Test message : " + actionId + " : " + message + " : " + done + " / " + total)
 							if (total != done) {
 								if (!(document.getElementById("bulkProgressmeter_" + actionId))) {
-									let currentRow = cardbookElementTools.addTableRow(document.getElementById("bulkOperationTable"), 'bulkOperationRow_' + actionId);
-									let labelData = cardbookElementTools.addTableData(currentRow, 'bulkOperationRowLabel_' + actionId + '.1');
-									cardbookElementTools.addLabel(labelData, 'bulkOperationRowLabel_' + actionId, message, 'bulkOperationProgressmeter_' + actionId);
-									let progressmeterData = cardbookElementTools.addTableData(currentRow, 'bulkOperationRowLabel_' + actionId + '.2');
-									cardbookElementTools.addProgressmeter(progressmeterData, "bulkProgressmeter_" + actionId);
+									let currentRow = cardbookElementTools.addGridRow(document.getElementById("bulkOperationRows"), 'bulkOperationRow_' + actionId, {align: 'center'});
+									cardbookElementTools.addLabel(currentRow, 'bulkOperationRowLabel_' + actionId, message, 'bulkOperationProgressmeter_' + actionId);
+									cardbookElementTools.addProgressmeter(currentRow, "bulkProgressmeter_" + actionId);
 								}
 								let totalEstimated = cardbookRepository.currentAction[actionId].totalEstimatedCards || total;
 								let value = Math.round(done / totalEstimated * 100);

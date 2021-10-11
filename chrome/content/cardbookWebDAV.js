@@ -431,7 +431,10 @@ if ("undefined" == typeof(cardbookWebDAV)) {
 			catch(e) {
 				// var errorTitle = "sendHTTPRequest error";
 				// Services.prompt.alert(null, errorTitle, e);
-				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : 666 error : ", e);
+				// test
+				console.debug(e)
+				console.debug(this.url)
+				cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug1(this.logDescription + " : debug mode : 666 error : ", e.toSource());
 				if (this.target && this.target.onDAVQueryComplete) {
 					this.target.onDAVQueryComplete(666, "", this.askCertificate, "", 0);
 				}
