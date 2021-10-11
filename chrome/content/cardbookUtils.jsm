@@ -2377,7 +2377,7 @@ var cardbookUtils = {
 		}
 	},
 
-	writeContentToFile: function (aFileName, aContent, aConvertion) {
+	writeContentToFile: function (aFileName, aContent, aConvertion, aActionId, aCount) {
 		try {
 			var myFile = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 			myFile.initWithPath(aFileName);
@@ -2399,6 +2399,9 @@ var cardbookUtils = {
 			}
 			
 			outputStream.close();
+			if (aActionId && aCount && cardbookRepository.currentAction[aActionId]) {
+				cardbookRepository.currentAction[aActionId].doneCards += aCount;
+			}
 			cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : file rewritten : " + aFileName);
 		}
 		catch (e) {

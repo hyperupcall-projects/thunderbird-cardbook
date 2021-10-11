@@ -12,19 +12,22 @@ if ("undefined" == typeof(wdw_logEdition)) {
 			var lTimerBulkOperation = wdw_bulkOperation.lTimerBulkOperation[1];
 			lTimerBulkOperation.initWithCallback({ notify: function(lTimerBulkOperation) {
 						let close = true;
-						for (var dirPrefId in cardbookRepository.lTimerImportAll) {
-							let total = cardbookRepository.cardbookServerCardSyncTotal[dirPrefId];
-							let done = cardbookRepository.cardbookServerCardSyncDone[dirPrefId];
-							let request = cardbookRepository.cardbookSynchronization.getRequest(dirPrefId) + cardbookRepository.cardbookSynchronization.getTotal(dirPrefId);
-							let response = cardbookRepository.cardbookSynchronization.getResponse(dirPrefId) + cardbookRepository.cardbookSynchronization.getDone(dirPrefId);
-							if (request != response) {
-								if (!(document.getElementById("bulkProgressmeter_" + dirPrefId))) {
-									let currentRow = cardbookElementTools.addGridRow(document.getElementById("bulkOperationRows"), 'bulkOperationRow_' + dirPrefId, {align: 'center'});
-									cardbookElementTools.addLabel(currentRow, 'bulkOperationRowLabel_' + dirPrefId, cardbookRepository.cardbookPreferences.getName(dirPrefId), 'bulkOperationProgressmeter_' + dirPrefId);
-									cardbookElementTools.addProgressmeter(currentRow, "bulkProgressmeter_" + dirPrefId);
+						for (let actionId in cardbookRepository.currentAction) {
+							let total = cardbookRepository.currentAction[actionId].totalCards;
+							let done = cardbookRepository.currentAction[actionId].doneCards;
+							let message = cardbookRepository.currentAction[actionId].message;
+							console.log("Test message : " + actionId + " : " + message + " : " + done + " / " + total)
+							if (total != done) {
+								if (!(document.getElementById("bulkProgressmeter_" + actionId))) {
+									let currentRow = cardbookElementTools.addTableRow(document.getElementById("bulkOperationTable"), 'bulkOperationRow_' + actionId);
+									let labelData = cardbookElementTools.addTableData(currentRow, 'bulkOperationRowLabel_' + actionId + '.1');
+									cardbookElementTools.addLabel(labelData, 'bulkOperationRowLabel_' + actionId, message, 'bulkOperationProgressmeter_' + actionId);
+									let progressmeterData = cardbookElementTools.addTableData(currentRow, 'bulkOperationRowLabel_' + actionId + '.2');
+									cardbookElementTools.addProgressmeter(progressmeterData, "bulkProgressmeter_" + actionId);
 								}
-								let value = Math.round(done / total * 100);
-								document.getElementById("bulkProgressmeter_" + dirPrefId).value = value;
+								let totalEstimated = cardbookRepository.currentAction[actionId].totalEstimatedCards || total;
+								let value = Math.round(done / totalEstimated * 100);
+								document.getElementById("bulkProgressmeter_" + actionId).value = value;
 								close = false;
 							}
 						}

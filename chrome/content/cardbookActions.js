@@ -176,6 +176,8 @@ if ("undefined" == typeof(cardbookActions)) {
 					case "categorySelected":
 						iconClass = "addItem";
 						break;
+					case "cardsExportedToFile":
+					case "cardsExportedToDir":
 					case "cardsPasted":
 					case "cardsDragged":
 					case "linePasted":
@@ -198,7 +200,7 @@ if ("undefined" == typeof(cardbookActions)) {
 			
 		addUndoMessage: function(aActionId, aArray) {
 			if (cardbookRepository.currentAction[aActionId]) {
-				var myActionCode = cardbookRepository.currentAction[aActionId].actionCode;
+				let myActionCode = cardbookRepository.currentAction[aActionId].actionCode;
 				switch(myActionCode) {
 					case "cardsConverted":
 					case "outgoingEmailCollected":
@@ -214,6 +216,8 @@ if ("undefined" == typeof(cardbookActions)) {
 						break;
 					case "cardsImportedFromFile":
 					case "cardsImportedFromDir":
+					case "cardsExportedToFile":
+					case "cardsExportedToDir":
 					case "undoActionDone":
 					case "redoActionDone":
 					case "cardCreated":
@@ -241,26 +245,50 @@ if ("undefined" == typeof(cardbookActions)) {
 			}
 		},
 
-		startAction: function (aActionCode, aArray, aRefreshAccount) {
+		startAction: function (aActionCode, aArray, aRefreshAccount, aTotal) {
 			cardbookRepository.currentActionId++;
 			if (!cardbookRepository.currentAction[cardbookRepository.currentActionId]) {
-				cardbookRepository.currentAction[cardbookRepository.currentActionId] = {actionCode : aActionCode, message : "", oldCards: [], newCards: [], oldCats: [], newCats: [], totalCards: 0, doneCards: 0, totalCats: 0, doneCats: 0, files: [], refresh: ""};
+				cardbookRepository.currentAction[cardbookRepository.currentActionId] = {actionCode : aActionCode, message : "", oldCards: [], newCards: [], oldCats: [], newCats: [], addedCards: 0, totalCards: 0, doneCards: 0, totalCats: 0, doneCats: 0, files: [], refresh: ""};
 			}
 			if (aRefreshAccount) {
 				cardbookRepository.currentAction[cardbookRepository.currentActionId].refresh = aRefreshAccount;
+			}
+			if (aTotal) {
+				cardbookRepository.currentAction[cardbookRepository.currentActionId].totalEstimatedCards = aTotal;
 			}
 			cardbookActions.addUndoMessage(cardbookRepository.currentActionId, aArray);
 			return cardbookRepository.currentActionId;
 		},
 
-		endAsyncAction: function (aActionId) {
+		alertAction: function (aActionId, aFinishParams) {
+			if (cardbookRepository.currentAction[aActionId]) {
+				let myActionCode = cardbookRepository.currentAction[aActionId].actionCode;
+				switch(myActionCode) {
+					case "cardsImportedFromFile":
+						cardbookRepository.cardbookSynchronization.finishImportFromFile(aFinishParams.window, cardbookRepository.currentAction[aActionId].addedCards, aFinishParams.name);
+						break;
+					case "cardsImportedFromDir":
+						cardbookRepository.cardbookSynchronization.finishImportFromDir(aFinishParams.window, cardbookRepository.currentAction[aActionId].addedCards, aFinishParams.name);
+						break;
+					case "cardsExportedToDir":
+						cardbookRepository.cardbookSynchronization.finishExportToDir(aFinishParams.window, aFinishParams.length, aFinishParams.name);
+						break;
+					case "cardsExportedToFile":
+						cardbookRepository.cardbookSynchronization.finishExportToFile(aFinishParams.window, aFinishParams.length, aFinishParams.name);
+						break;
+				}
+			}
+		},
+
+		endAsyncAction: function (aActionId, aFinishParams) {
 			if (cardbookRepository.currentAction[aActionId]) {
 				cardbookActions.lTimerActionAll[aActionId] = Components.classes["@mozilla.org/timer;1"].createInstance(Components.interfaces.nsITimer);
 				var lTimerActions = cardbookActions.lTimerActionAll[aActionId];
 				lTimerActions.initWithCallback({ notify: function(lTimerActions) {
 					var myAction = cardbookRepository.currentAction[aActionId];
 					if (myAction.totalCards == myAction.doneCards && myAction.totalCats == myAction.doneCats) {
-						cardbookActions.endAction(aActionId);
+						cardbookActions.endAction(aActionId, null, aFinishParams);
+						cardbookActions.alertAction(aActionId, aFinishParams);
 						lTimerActions.cancel();
 					}
 				}
@@ -268,13 +296,15 @@ if ("undefined" == typeof(cardbookActions)) {
 			}
 		},
 
-		endAction: function (aActionId, aForceRefresh) {
+		endAction: async function (aActionId, aForceRefresh, aFinishParams) {
 			if (cardbookRepository.currentAction[aActionId]) {
 				var myAction = cardbookRepository.currentAction[aActionId];
 				if (myAction.files.length > 0) {
 					cardbookActions.addActivityFromUndo(aActionId);
-					if (myAction.actionCode != "undoActionDone" && myAction.actionCode != "redoActionDone"  && myAction.actionCode != "syncMyPhoneExplorer") {
-						cardbookActions.addUndoCardsAction(myAction.actionCode, myAction.message, myAction.oldCards, myAction.newCards, myAction.oldCats, myAction.newCats);
+					if (myAction.actionCode != "undoActionDone" && myAction.actionCode != "redoActionDone"  && myAction.actionCode != "syncMyPhoneExplorer"
+						&& myAction.actionCode != "cardsExportedToFile" && myAction.actionCode != "cardsExportedToDir"
+						&& myAction.doneCards != 0) {
+						await cardbookActions.addUndoCardsAction(myAction.actionCode, myAction.message, myAction.oldCards, myAction.newCards, myAction.oldCats, myAction.newCats);
 					}
 					if (myAction.refresh != "") {
 						cardbookRepository.cardbookUtils.notifyObservers(myAction.actionCode, "force::" + myAction.refresh);

@@ -1950,9 +1950,9 @@ var cardbookRepository = {
 
 			var myDirPrefIdType = cardbookRepository.cardbookPreferences.getType(aNewCard.dirPrefId);
 			var myDirPrefIdName = cardbookRepository.cardbookPreferences.getName(aNewCard.dirPrefId);
-			var myDirPrefIdUrl = cardbookRepository.cardbookPreferences.getUrl(aNewCard.dirPrefId);
 
 			if (aActionId && cardbookRepository.currentAction[aActionId]) {
+				cardbookRepository.currentAction[aActionId].addedCards++;
 				cardbookRepository.currentAction[aActionId].totalCards++;
 			}
 
@@ -1986,6 +1986,7 @@ var cardbookRepository = {
 				} else {
 					if (!aNewCard.created) {
 						cardbookRepository.cardbookUtils.addTagUpdated(aNewCard);
+						aNewCard.etag = myCard.etag;
 					}
 					await cardbookRepository.removeCardFromRepository(myCard, true);
 					await cardbookRepository.addCardToRepository(aNewCard, true);

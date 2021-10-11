@@ -361,6 +361,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 				var myActionId = cardbookActions.startAction(myTopic);
 				switch (myArgs.action) {
 					case "CREATEANDREPLACE":
+						cardbookRepository.currentAction[myActionId].totalCards = cardbookRepository.currentAction[myActionId].totalCards + myArgs.cardsIn.length;
 						await cardbookRepository.deleteCards(myArgs.cardsIn, myActionId);
 					case "CREATE":
 						await cardbookRepository.saveCardFromUpdate({}, myArgs.cardsOut[0], myActionId, true);

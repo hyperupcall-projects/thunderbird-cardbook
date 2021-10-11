@@ -239,11 +239,13 @@ var cardbookIDBUndo = {
 						if (myCardToCreate2.created === true) {
 							cardbookRepository.cardbookUtils.addTagCreated(myCardToDelete);
 							cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : executing undo " + cardbookRepository.currentUndoId + " deleting myCardToDelete.cbid : " + myCardToDelete.cbid);
+							cardbookRepository.currentAction[myActionId].totalCards++;
 							await cardbookRepository.deleteCards([myCardToDelete], myActionId);
 						} else {
 							cardbookRepository.cardbookUtils.addTagDeleted(myCardToDelete);
 							myCardToDelete.etag = myCardToCreate2.etag;
 							cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : executing undo " + cardbookRepository.currentUndoId + " deleting myCardToDelete.cbid : " + myCardToDelete.cbid);
+							cardbookRepository.currentAction[myActionId].totalCards++;
 							await cardbookRepository.deleteCards([myCardToDelete], myActionId);
 						}
 					}
@@ -327,11 +329,13 @@ var cardbookIDBUndo = {
 					if (myCardToCreate2.created === true) {
 						cardbookRepository.cardbookUtils.addTagCreated(myCardToDelete);
 						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : executing redo " + cardbookRepository.currentUndoId + " deleting myCardToDelete.cbid : " + myCardToDelete.cbid);
+						cardbookRepository.currentAction[myActionId].totalCards++;
 						await cardbookRepository.deleteCards([myCardToDelete], myActionId);
 					} else {
 						cardbookRepository.cardbookUtils.addTagDeleted(myCardToDelete);
 						myCardToDelete.etag = myCardToCreate2.etag;
 						cardbookRepository.cardbookLog.updateStatusProgressInformationWithDebug2("debug mode : executing redo " + cardbookRepository.currentUndoId + " deleting myCardToDelete.cbid : " + myCardToDelete.cbid);
+						cardbookRepository.currentAction[myActionId].totalCards++;
 						await cardbookRepository.deleteCards([myCardToDelete], myActionId);
 					}
 				}

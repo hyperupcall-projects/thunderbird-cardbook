@@ -1,4 +1,5 @@
 var { Services } = ChromeUtils.import("resource://gre/modules/Services.jsm");
+var { PluralForm } = ChromeUtils.import("resource://gre/modules/PluralForm.jsm");
 var { FileUtils } = ChromeUtils.import("resource://gre/modules/FileUtils.jsm");
 var { AppConstants } = ChromeUtils.import("resource://gre/modules/AppConstants.jsm");
 var { OS } = ChromeUtils.import("resource://gre/modules/osfile.jsm");
@@ -489,28 +490,30 @@ var cardbookSynchronization = {
 
 	finishExportToFile: function (aWindow, aListOfSelectedCardLength, aFileName) {
 		let alertTitle = cardbookRepository.extension.localeData.localizeMessage("exportCardToFileLabel");
-		if (aListOfSelectedCardLength > 1) {
-			cardbookRepository.cardbookUtils.formatStringForOutput("exportsOKIntoFile", [aFileName]);
-			let alertMessage = cardbookRepository.extension.localeData.localizeMessage("exportsOKIntoFile", [aFileName]);
-			Services.prompt.alert(aWindow, alertTitle, alertMessage);
-		} else {
-			cardbookRepository.cardbookUtils.formatStringForOutput("exportOKIntoFile", [aFileName]);
-			let alertMessage = cardbookRepository.extension.localeData.localizeMessage("exportOKIntoFile", [aFileName]);
-			Services.prompt.alert(aWindow, alertTitle, alertMessage);
-		}
+		let message = cardbookRepository.extension.localeData.localizeMessage("exportCardToFileMessagePF", [aListOfSelectedCardLength, aFileName]);
+		let alertMessage = PluralForm.get(aListOfSelectedCardLength, message);
+		Services.prompt.alert(aWindow, alertTitle, alertMessage);
 	},
 
 	finishExportToDir: function (aWindow, aListOfSelectedCardLength, aDirName) {
-		let alertTitle = cardbookRepository.extension.localeData.localizeMessage("exportCardToFileLabel");
-		if (aListOfSelectedCardLength > 1) {
-			cardbookRepository.cardbookUtils.formatStringForOutput("exportsOKIntoDir", [aDirName]);
-			let alertMessage = cardbookRepository.extension.localeData.localizeMessage("exportsOKIntoDir", [aDirName]);
-			Services.prompt.alert(aWindow, alertTitle, alertMessage);
-		} else {
-			cardbookRepository.cardbookUtils.formatStringForOutput("exportOKIntoDir", [aDirName]);
-			let alertMessage = cardbookRepository.extension.localeData.localizeMessage("exportOKIntoDir", [aDirName]);
-			Services.prompt.alert(aWindow, alertTitle, alertMessage);
-		}
+		let alertTitle = cardbookRepository.extension.localeData.localizeMessage("exportCardToDirLabel");
+		let message = cardbookRepository.extension.localeData.localizeMessage("exportCardToDirMessagePF", [aListOfSelectedCardLength, aDirName]);
+		let alertMessage = PluralForm.get(aListOfSelectedCardLength, message);
+		Services.prompt.alert(aWindow, alertTitle, alertMessage);
+	},
+
+	finishImportFromFile: function (aWindow, aListOfSelectedCardLength, aFileName) {
+		let alertTitle = cardbookRepository.extension.localeData.localizeMessage("importCardFromFileLabel");
+		let message = cardbookRepository.extension.localeData.localizeMessage("importCardFromFileMessagePF", [aListOfSelectedCardLength, aFileName]);
+		let alertMessage = PluralForm.get(aListOfSelectedCardLength, message);
+		Services.prompt.alert(aWindow, alertTitle, alertMessage);
+	},
+
+	finishImportFromDir: function (aWindow, aListOfSelectedCardLength, aDirName) {
+		let alertTitle = cardbookRepository.extension.localeData.localizeMessage("importCardFromDirLabel");
+		let message = cardbookRepository.extension.localeData.localizeMessage("importCardFromDirMessagePF", [aListOfSelectedCardLength, aDirName]);
+		let alertMessage = PluralForm.get(aListOfSelectedCardLength, message);
+		Services.prompt.alert(aWindow, alertTitle, alertMessage);
 	},
 
 	encodeParams: function(params) {
@@ -2551,7 +2554,7 @@ var cardbookSynchronization = {
 										await cardbookRepository.addCardToRepository(myCard, false);
 									}
 								} else {
-									await cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
+									await cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, aParams.aPrefIdDateFormat, aParams.aPrefIdDateFormat,
 																			aParams.aActionId);
 								}
 								cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
@@ -2664,7 +2667,7 @@ var cardbookSynchronization = {
 							}
 							continue;
 						}
-						await cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, myCard.version, aParams.aPrefIdDateFormat,
+						await cardbookSynchronization.importCard(myCard, aParams.aTarget, aParams.aPrefIdVersion, aParams.aPrefIdDateFormat, aParams.aPrefIdDateFormat,
 																aParams.aActionId);
 						myCard = null;
 						cardbookRepository.cardbookServerCardSyncDone[aParams.aPrefId]++;
@@ -2784,17 +2787,17 @@ var cardbookSynchronization = {
 		}
 	},
 
-	writeCardsToFile: async function (aFileName, aListofCard, aMediaConversion) {
+	writeCardsToFile: async function (aFileName, aListofCard, aMediaConversion, aActionId, aCount) {
 		try {
 			var output = await cardbookRepository.cardbookUtils.getDataForUpdatingFile(aListofCard, aMediaConversion);
-			cardbookRepository.cardbookUtils.writeContentToFile(aFileName, output, "UTF8");
+			cardbookRepository.cardbookUtils.writeContentToFile(aFileName, output, "UTF8", aActionId, aCount);
 		}
 		catch (e) {
 			cardbookRepository.cardbookLog.updateStatusProgressInformation("cardbookSynchronization.writeCardsToFile error : " + e, "Error");
 		}
 	},
 
-	writeCardsToDir: function (aDirName, aListofCard, aMediaConversion) {
+	writeCardsToDir: function (aDirName, aListofCard, aMediaConversion, aActionId) {
 		try {
 			var myDirectory = Components.classes["@mozilla.org/file/local;1"].createInstance(Components.interfaces.nsIFile);
 			// write dir in background
@@ -2810,7 +2813,7 @@ var cardbookSynchronization = {
 					// then write the files one by one to avoid freeze
 					// Services.tm.currentThread.dispatch({ run: async function() {
 					let content = await cardbookRepository.cardbookUtils.cardToVcardData(myCard, aMediaConversion);
-					cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, content, "UTF8");
+					cardbookRepository.cardbookUtils.writeContentToFile(myFile.path, content, "UTF8", aActionId, 1);
 					// }}, Components.interfaces.nsIEventTarget.DISPATCH_SYNC);
 				}
 			}}, Components.interfaces.nsIEventTarget.DISPATCH_NORMAL);
