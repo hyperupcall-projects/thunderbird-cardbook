@@ -2014,7 +2014,7 @@
         }
 	},
 	"cardsExportedToFileUndo": {
-		"message": "??Contacts exported to file $P1$??",
+		"message": "連絡先をファイル $P1$ にエクスポートしました",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2022,7 +2022,7 @@
         }
 	},
 	"cardsExportedToDirUndo": {
-		"message": "??Contacts exported to directory $P1$??",
+		"message": "連絡先をディレクトリ $P1$ にエクスポートしました",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2243,7 +2243,7 @@
         }
 	},
 	"exportCardToDirMessagePF": {
-		"message": "??$P1$ contact exported into the directory $P2$;$P1$ contacts exported into the directory $P2$??",
+		"message": "$P1$ 件の連絡先をディレクトリ $P2$ にエクスポートしました",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2254,7 +2254,7 @@
         }
 	},
 	"exportCardToFileMessagePF": {
-		"message": "??$P1$ contact exported into the file $P2$;$P1$ contacts exported into the file $P2$??",
+		"message": "$P1$ 件の連絡先をファイル $P2$ にエクスポートしました",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2265,7 +2265,7 @@
         }
 	},
 	"importCardFromDirMessagePF": {
-		"message": "??$P1$ contact imported from the directory $P2$;$P1$ contacts imported from the directory $P2$??",
+		"message": "$P1$ 件の連絡先をディレクトリ $P2$ からインポートしました",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2276,7 +2276,7 @@
         }
 	},
 	"importCardFromFileMessagePF": {
-		"message": "??$P1$ contact imported from the file $P2$;$P1$ contacts imported from the file $P2$??",
+		"message": "$P1$ 件の連絡先をファイル $P2$ からインポートしました",
         "placeholders": {
             "P1": {
                 "content": "$1"

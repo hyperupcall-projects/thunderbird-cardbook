@@ -1291,6 +1291,10 @@ var cardbookSynchronizationGoogle = {
 										}
 									}
 								}
+								// convertion forced
+								if (cardbookRepository.cardbookPreferences.getType(aPrefId) == "GOOGLE") {
+									cardbookRepository.cardbookPreferences.setType(aPrefId, "GOOGLE2");
+								}
 								lTimerSync.cancel();
 							}
 						}

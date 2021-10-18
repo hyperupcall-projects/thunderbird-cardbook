@@ -458,6 +458,7 @@ cardbookAutocompleteSearch.prototype = {
 								if (cardbookRepository.cardbookMailPopularityIndex[lowerCat] && cardbookRepository.cardbookMailPopularityIndex[lowerCat].count) {
 									myCurrentPopularity = cardbookRepository.cardbookMailPopularityIndex[lowerCat].count;
 								}
+								myCurrentPopularity = myCurrentPopularity || 1;
 								this.addPopularityToComment(myComment, myCurrentPopularity);
 								this.addResult(category, myComment, myCurrentPopularity, "CB_CAT", myStyle, lowerCat, myDirPrefId, category);
 							}

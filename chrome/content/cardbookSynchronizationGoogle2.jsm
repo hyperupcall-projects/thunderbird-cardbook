@@ -937,7 +937,7 @@ var cardbookSynchronizationGoogle2 = {
 		};
 		let params = {personFields: cardbookRepository.cardbookOAuthData.GOOGLE2.GET_PERSON_FIELDS};
 		let encodedParams = cardbookRepository.cardbookSynchronization.encodeParams(params);
-		aConnection.connUrl = aCacheCard.cardurl + "?" + encodedParams;
+		aConnection.connUrl = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + aCard.uid + "?" + encodedParams;
 		let request = new cardbookWebDAV(aConnection, listener_get, "");
 		request.get();
 	},
@@ -1020,7 +1020,7 @@ var cardbookSynchronizationGoogle2 = {
 			}
 		};
 		if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookRepository.cardbookPreferences.getMaxModifsPushed()) {
-			aConnection.connUrl = aCard.cardurl + ":deleteContact";
+			aConnection.connUrl = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + aCard.uid + ":deleteContact";
 			let request = new cardbookWebDAV(aConnection, listener_delete, aCard.etag);
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardSendingDeletion", [aConnection.connDescription, aCard.fn]);
 			request.delete();
@@ -1148,7 +1148,7 @@ var cardbookSynchronizationGoogle2 = {
 		if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookRepository.cardbookPreferences.getMaxModifsPushed()) {
 			let params = {personFields: cardbookRepository.cardbookOAuthData.GOOGLE2.UPDATEPHOTO_PERSON_FIELDS};
 			let encodedParams = cardbookRepository.cardbookSynchronization.encodeParams(params);
-			aConnection.connUrl = aCard.cardurl + ":updateContactPhoto" + "?" + encodedParams;
+			aConnection.connUrl = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + aCard.uid + ":updateContactPhoto" + "?" + encodedParams;
 			let request = new cardbookWebDAV(aConnection, listener_updatephoto);
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardSendingUpdate", [aConnection.connDescription, aCard.fn]);
 			let photo = { "photoBytes": aCard.photo.value };
@@ -1185,7 +1185,7 @@ var cardbookSynchronizationGoogle2 = {
 		if (cardbookSynchronization.getModifsPushed(aConnection.connPrefId) <= cardbookRepository.cardbookPreferences.getMaxModifsPushed()) {
 			let params = {personFields: cardbookRepository.cardbookOAuthData.GOOGLE2.UPDATEPHOTO_PERSON_FIELDS};
 			let encodedParams = cardbookRepository.cardbookSynchronization.encodeParams(params);
-			aConnection.connUrl = aCard.cardurl + ":deleteContactPhoto" + "?" + encodedParams;
+			aConnection.connUrl = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + aCard.uid + ":deleteContactPhoto" + "?" + encodedParams;
 			let request = new cardbookWebDAV(aConnection, listener_deletephoto);
 			cardbookRepository.cardbookUtils.formatStringForOutput("serverCardSendingUpdate", [aConnection.connDescription, aCard.fn]);
 			request.delete();
