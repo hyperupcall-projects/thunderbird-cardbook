@@ -22,7 +22,7 @@ var cardbookSynchronizationGoogle2 = {
 	requestNewRefreshTokenForGooglePeople: function (aConnection, aCallback, aFollowAction) {
 		cardbookRepository.cardbookRefreshTokenRequest[aConnection.connPrefId]++;
 		var myArgs = {email: aConnection.connUser, dirPrefId: aConnection.connPrefId, clientID: cardbookRepository.cardbookOAuthData[aConnection.connType].CLIENT_ID, scopeURL: cardbookRepository.cardbookOAuthData[aConnection.connType].SCOPE_CONTACTS};
-		var wizard = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.xhtml", "", "chrome,resizable,scrollbars=no,status=no", myArgs);
+		var wizard = Services.wm.getMostRecentWindow("mail:3pane").openDialog("chrome://cardbook/content/addressbooksconfiguration/wdw_newToken.xhtml", "", cardbookRepository.windowParams, myArgs);
 		wizard.addEventListener("load", function onloadListener() {
 			var browser = wizard.document.getElementById("browser");
 			var url = cardbookSynchronizationGoogle2.getGoogleOAuthURLForGooglePeople(aConnection.connUser, aConnection.connType);
@@ -1231,6 +1231,9 @@ var cardbookSynchronizationGoogle2 = {
 		if (setFn) {
 			name.displayName = aCard.fn;
 			name.unstructuredName = aCard.fn;
+		} else {
+			name.displayName = aCard.fn;
+			name.givenName = aCard.fn;
 		}
 		GoogleContact.names.push(name);
 

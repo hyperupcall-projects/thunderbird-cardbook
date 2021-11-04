@@ -555,6 +555,7 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		preload: function () {
+			cardbookRepository.cardbookDuplicateIndex = {};
 			cardbookDuplicate.loadDuplicate();
 		},
 
@@ -566,7 +567,6 @@ if ("undefined" == typeof(wdw_findDuplicates)) {
 		},
 
 		cancel: function () {
-			cardbookRepository.cardbookDuplicateIndex = {};
 			close();
 		}
 

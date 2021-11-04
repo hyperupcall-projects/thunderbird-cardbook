@@ -159,7 +159,7 @@
 		"message": "인증 성공"
 	},
 	"passwordApplicationRequiredLabel": {
-		"message": "??For this account, an application password is required??"
+		"message": "해당 계정에 대한 앱 비밀번호가 필요합니다"
 	},
 	"customFieldsErrorUPPERCASE": {
 		"message": "사용자 정의 필드 이름은 대문자여야합니다: $P1$",
@@ -2014,7 +2014,7 @@
         }
 	},
 	"cardsExportedToFileUndo": {
-		"message": "??Contacts exported to file $P1$??",
+		"message": "파일 $P1$ 로 연락처를 내보냈습니다",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2022,7 +2022,7 @@
         }
 	},
 	"cardsExportedToDirUndo": {
-		"message": "??Contacts exported to directory $P1$??",
+		"message": "디렉토리 $P1$ 로 연락처를 내보냈습니다",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2243,7 +2243,7 @@
         }
 	},
 	"exportCardToDirMessagePF": {
-		"message": "??$P1$ contact exported into the directory $P2$;$P1$ contacts exported into the directory $P2$??",
+		"message": "$P1$개의 연락처를 디렉토리 $P2$ 로 내보냈습니다",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2254,7 +2254,7 @@
         }
 	},
 	"exportCardToFileMessagePF": {
-		"message": "??$P1$ contact exported into the file $P2$;$P1$ contacts exported into the file $P2$??",
+		"message": "$P1$ 개의 연락처를 파일 $P2$ 로 내보냈습니다",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2265,7 +2265,7 @@
         }
 	},
 	"importCardFromDirMessagePF": {
-		"message": "??$P1$ contact imported from the directory $P2$;$P1$ contacts imported from the directory $P2$??",
+		"message": "$P1$ 개의 연락처를 디렉토리 $P2$ 에서 가져왔습니다",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2276,7 +2276,7 @@
         }
 	},
 	"importCardFromFileMessagePF": {
-		"message": "??$P1$ contact imported from the file $P2$;$P1$ contacts imported from the file $P2$??",
+		"message": "$P1$ 개의 연락처를 파일 $P2$ 에서 가져왔습니다",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3018,7 +3018,7 @@
 		"message": "링크 생성…"
 	},
 	"selectedCardsDeletionConfirmMessagePF": {
-		"message": "선택한 연락처를 삭제하시겠습니까?;선택한 연락처 $P1$ 개를 삭제 하시겠습니까?",
+		"message": "선택한 연락처를 삭제하시겠습니까?",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3026,7 +3026,7 @@
         }
 	},
 	"catDeletionsConfirmMessagePF": {
-		"message": "한개의 연락처를 포함한 카테고리 $P2$를 삭제하시겠습니까?;$P1$ 연락처가 포함 된 카테고리 $P2$를 삭제 하시겠습니까?",
+		"message": "연락처가 포함되어 있는 카테고리 $P2$를 삭제하시겠습니까?",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -3037,7 +3037,7 @@
         }
 	},
 	"nodeDeletionsConfirmMessagePF": {
-		"message": "$P1$개의 연락처를 포함한 노드 $P2$를 삭제하려는 것이 맞습니까?;$P1$개의 연락처를 포함한 노드 $P2$를 삭제하려는 것이 맞습니까?",
+		"message": "연락처가 포함되어 있는 노드 $P2$를 삭제하시겠습니까?",
         "placeholders": {
             "P1": {
                 "content": "$1"

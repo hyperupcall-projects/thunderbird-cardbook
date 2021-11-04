@@ -455,10 +455,11 @@ if ("undefined" == typeof(ovl_filters)) {
 				}
 			};
 			MailServices.filters.addCustomAction(removeAll);
-			
+
 			// insertion of a filter for marking emails from CardBook contacts as not junk
 			let cardbookFilterName = cardbookRepository.extension.localeData.localizeMessage("cardbook.filterForNotJunk");
-			let cardbookFilterDesc = "#automatically inserted by CardBook for junk";
+			let cardbookFilterDescOld = "#automatically inserted by CardBook for junk";
+			let cardbookFilterDesc = "#automatically inserted by CardBook for junk (v2)";
 			let gFilterListMsgWindow = Components.classes["@mozilla.org/messenger/msgwindow;1"].createInstance(Components.interfaces.nsIMsgWindow);
 			for (let server of MailServices.accounts.allServers) {
 				if (server.canHaveFilters) {
@@ -468,8 +469,10 @@ if ("undefined" == typeof(ovl_filters)) {
 					let filterCount = gCurrentFilterList.filterCount;
 					for (let i = 0; i < filterCount; i++) {
 						let filterInserted = gCurrentFilterList.getFilterAt(i);
-						if (filterInserted.filterDesc == cardbookFilterDesc) {
-							if (filterInserted.filterName.includes("??")) {
+						if (filterInserted.filterDesc == cardbookFilterDescOld) {
+							gCurrentFilterList.removeFilterAt(i);
+						} else if (filterInserted.filterDesc == cardbookFilterDesc) {
+							if (filterInserted.filterName.includes("??") ) {
 								gCurrentFilterList.removeFilterAt(i);
 							} else {
 								found = true;
@@ -499,7 +502,8 @@ if ("undefined" == typeof(ovl_filters)) {
 
 						filter.enabled = true;
 						filter.filterDesc = cardbookFilterDesc;
-						filter.filterType = Components.interfaces.nsMsgFilterType.InboxRule | Components.interfaces.nsMsgFilterType.Manual;
+						filter.filterType = Components.interfaces.nsMsgFilterType.PostPlugin | Components.interfaces.nsMsgFilterType.Manual;
+						
 						gCurrentFilterList.insertFilterAt(0, filter);
 					}
 				}

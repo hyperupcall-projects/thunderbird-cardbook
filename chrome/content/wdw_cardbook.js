@@ -815,8 +815,8 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					// a final blank line
 					output = output + "\r\n";
 					cardbookRepository.cardbookUtils.writeContentToFile(aFileName, output, "UTF8", aActionId, aCount);
-					cardbookActions.endAsyncAction(myActionId, {window: window, length: aListofCard.length, name: aFileLeafName});
 				}
+				cardbookActions.endAsyncAction(aActionId, {window: window, length: aListofCard.length, name: aFileLeafName});
 			}
 			catch (e) {
 				cardbookRepository.cardbookLog.updateStatusProgressInformation("wdw_cardbook.writeCardsToCSVFile error : " + e, "Error");
