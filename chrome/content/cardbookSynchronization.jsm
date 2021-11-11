@@ -2321,6 +2321,7 @@ var cardbookSynchronization = {
 	loadAccount: function (aDirPrefId, aSync, aAddAccount, aRunBirthdaysAfterLoad = true) {
 		var myPrefName = cardbookRepository.cardbookPreferences.getName(aDirPrefId);
 		if (myPrefName == "") {
+			cardbookRepository.cardbookPreferences.delAccount(aDirPrefId);
 			return;
 		} else {
 			var myPrefType = cardbookRepository.cardbookPreferences.getType(aDirPrefId);
