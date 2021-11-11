@@ -2267,7 +2267,6 @@ var cardbookSynchronization = {
 		cardbookSynchronization.initMultipleOperations(aDirPrefId);
 		cardbookRepository.cardbookComplexSearchRequest[aDirPrefId]++;
 		if (aSearch && aSearch.rules && aSearch.rules.length) {
-			cardbookRepository.cardbookComplexSearchReloadRequest[aDirPrefId]++;
 			cardbookRepository.cardbookComplexSearch[aDirPrefId] = {}
 			cardbookRepository.cardbookComplexSearch[aDirPrefId].searchAB = aSearch.searchAB;
 			cardbookRepository.cardbookComplexSearch[aDirPrefId].matchAll = aSearch.matchAll;
@@ -2282,10 +2281,11 @@ var cardbookSynchronization = {
 	},
 	
 	loadComplexSearchAccountFinished: function (aDirPrefId) {
-		cardbookRepository.cardbookComplexSearchResponse[aDirPrefId]++;
 		if (!cardbookRepository.initialSync) {
+			cardbookRepository.cardbookComplexSearchReloadRequest[aDirPrefId]++;
 			cardbookSynchronization.loadComplexSearchCards(aDirPrefId);
 		}
+		cardbookRepository.cardbookComplexSearchResponse[aDirPrefId]++;
 	},
 	
 	loadComplexSearchCards: function (aComplexSearchDirPrefId) {
