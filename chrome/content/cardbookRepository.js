@@ -104,7 +104,7 @@ var cardbookRepository = {
 									"addnew" : true },
 						"YAHOO": { "adr" : [ ["hometype", "HOME;HOME,POSTAL,PARCEL,WORK"], ["worktype", "WORK;WORK,POSTAL,PARCEL"] ],
 									"email" : [ ["hometype", "HOME;HOME,INTERNET"], ["worktype", "WORK;WORK,INTERNET"] ],
-									"tel" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["faxtype", "FAX"], ["pagertype", "PAGER"] ],
+									"tel" : [ ["hometype", "HOME"], ["worktype", "WORK"], ["faxtype", "FAX"], ["celltype", "CELL"] ],
 									"url" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
 									"impp" : [ ["hometype", "HOME"], ["worktype", "WORK"] ],
 									"addnew" : false },
