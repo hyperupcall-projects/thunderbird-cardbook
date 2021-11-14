@@ -937,7 +937,7 @@ var cardbookSynchronizationGoogle2 = {
 		};
 		let params = {personFields: cardbookRepository.cardbookOAuthData.GOOGLE2.GET_PERSON_FIELDS};
 		let encodedParams = cardbookRepository.cardbookSynchronization.encodeParams(params);
-		aConnection.connUrl = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + aCard.uid + "?" + encodedParams;
+		aConnection.connUrl = cardbookRepository.cardbookOAuthData.GOOGLE2.CONTACT_URL + "/" + aCacheCard.uid + "?" + encodedParams;
 		let request = new cardbookWebDAV(aConnection, listener_get, "");
 		request.get();
 	},
