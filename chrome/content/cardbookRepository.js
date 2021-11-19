@@ -1978,7 +1978,12 @@ var cardbookRepository = {
 				if (aActionId && cardbookRepository.currentAction[aActionId]) {
 					await cardbookRepository.addCardToAction(aActionId, "oldCards", myCard);
 				}
-				if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB" || myDirPrefIdType === "FILE") {
+				if (myDirPrefIdType === "FILE") {
+					await cardbookRepository.removeCardFromRepository(myCard, false);
+					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
+					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
+					await cardbookRepository.addCardToRepository(aNewCard, true);
+				} else if (myDirPrefIdType === "DIRECTORY" || myDirPrefIdType === "LOCALDB") {
 					await cardbookRepository.removeCardFromRepository(myCard, true);
 					cardbookRepository.cardbookUtils.nullifyTagModification(aNewCard);
 					cardbookRepository.cardbookUtils.nullifyEtag(aNewCard);
