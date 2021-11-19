@@ -3535,6 +3535,11 @@ if ("undefined" == typeof(wdw_cardbook)) {
 													'addContactFromCards', 'addListFromCards'], false);
 		},
 	
+		enableListCreation: function () {
+			wdw_cardbook.enableOrDisableElement(['cardbookToolbarAddListButton', 'cardbookContactsMenuAddList', 'addListFromCards'], false);
+		},
+	
+	
 		enableCardModification: function () {
 			if (cardbookRepository.cardbookUtils.getAvailableAccountNumber() === 0) {
 				wdw_cardbook.disableCardModification();
@@ -3566,6 +3571,10 @@ if ("undefined" == typeof(wdw_cardbook)) {
 		disableCardCreation: function () {
 			wdw_cardbook.enableOrDisableElement(['cardbookToolbarAddContactButton', 'cardbookToolbarAddListButton', 'cardbookContactsMenuAddContact', 'cardbookContactsMenuAddList', 'addContactFromCards',
 													'addListFromCards'], true);
+		},
+		
+		disableListCreation: function () {
+			wdw_cardbook.enableOrDisableElement(['cardbookToolbarAddListButton', 'cardbookContactsMenuAddList', 'addListFromCards'], true);
 		},
 		
 		disableCardModification: function () {
@@ -3673,6 +3682,7 @@ if ("undefined" == typeof(wdw_cardbook)) {
 					} else {
 						wdw_cardbook.enableCardDeletion();
 					}
+					wdw_cardbook.disableListCreation();
 					wdw_cardbook.enableOrDisableElement(['cardbookToolbarSyncButton', 'cardbookAccountMenuSyncs'], !cardbookRepository.cardbookUtils.isThereNetworkAccountToSync());
 				} else {
 					var myTree = document.getElementById('accountsOrCatsTree');
@@ -3696,6 +3706,12 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							} else {
 								wdw_cardbook.enableCardModification();
 								wdw_cardbook.enableCardIM();
+							}
+							if (cardbookRepository.cardbookPreferences.getType(myPrefId).startsWith("GOOGLE")) {
+								wdw_cardbook.disableListCreation();
+							} else {
+								console.log("test enabled")
+								wdw_cardbook.enableListCreation();
 							}
 						} else {
 							wdw_cardbook.disableCardCreation();
