@@ -124,7 +124,7 @@
 		"message": "H"
 	},
 	"noContactsDuplicated": {
-		"message": "未找到重复联系人"
+		"message": "未找到重复联系人。"
 	},
 	"targetCategoryLabel": {
 		"message": "结果"
@@ -2014,7 +2014,7 @@
         }
 	},
 	"cardsExportedToFileUndo": {
-		"message": "??Contacts exported to file $P1$??",
+		"message": "已导出联系人到文件 $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2022,7 +2022,7 @@
         }
 	},
 	"cardsExportedToDirUndo": {
-		"message": "??Contacts exported to directory $P1$??",
+		"message": "已导出联系人到目录 $P1$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2243,7 +2243,7 @@
         }
 	},
 	"exportCardToDirMessagePF": {
-		"message": "??$P1$ contact exported into the directory $P2$;$P1$ contacts exported into the directory $P2$??",
+		"message": "$P1$ 联系人导出到目录 $P2$;$P1$ 联系人导出到目录 $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2254,7 +2254,7 @@
         }
 	},
 	"exportCardToFileMessagePF": {
-		"message": "??$P1$ contact exported into the file $P2$;$P1$ contacts exported into the file $P2$??",
+		"message": "$P1$ 联系人导出到文件 $P2$;$P1$ 联系人导出到文件 $P2$",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2265,7 +2265,7 @@
         }
 	},
 	"importCardFromDirMessagePF": {
-		"message": "??$P1$ contact imported from the directory $P2$;$P1$ contacts imported from the directory $P2$??",
+		"message": "$P1$ 位联系人已从目录 $P2$导入;$P1$ 位联系人已从目录 $P2$ 中导入",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -2276,7 +2276,7 @@
         }
 	},
 	"importCardFromFileMessagePF": {
-		"message": "??$P1$ contact imported from the file $P2$;$P1$ contacts imported from the file $P2$??",
+		"message": "$P1$ 位联系人已从目录 $P2$导入;$P1$ 位联系人已从目录 $P2$ 中导入",
         "placeholders": {
             "P1": {
                 "content": "$1"
@@ -5443,7 +5443,7 @@
 		"message": "从目录导入联系人"
 	},
 	"findDuplicatesFromAccountsOrCatsLabel": {
-		"message": "在当前通讯录中查找重复联系人"
+		"message": "搜索重复的联系人"
 	},
 	"generateFnFromAccountsOrCatsLabel": {
 		"message": "生成显示名称"
