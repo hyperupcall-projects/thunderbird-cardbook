@@ -3710,7 +3710,6 @@ if ("undefined" == typeof(wdw_cardbook)) {
 							if (cardbookRepository.cardbookPreferences.getType(myPrefId).startsWith("GOOGLE")) {
 								wdw_cardbook.disableListCreation();
 							} else {
-								console.log("test enabled")
 								wdw_cardbook.enableListCreation();
 							}
 						} else {
