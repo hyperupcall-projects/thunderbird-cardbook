@@ -1631,7 +1631,9 @@ if ("undefined" == typeof(wdw_cardEdition)) {
 				wdw_cardEdition.updateFormFields();
 				// no change, no save
 				if (window.arguments[0].editionMode != "ViewResult" && window.arguments[0].editionMode != "ViewResultHideCreate") {
+					cardbookRepository.cardbookUtils.sortArrayByString(window.arguments[0].cardIn.categories,1)
 					var cardin = await cardbookRepository.cardbookUtils.cardToVcardData(window.arguments[0].cardIn, true);
+					cardbookRepository.cardbookUtils.sortArrayByString(myOutCard.categories,1)
 					var cardout = await cardbookRepository.cardbookUtils.cardToVcardData(myOutCard, true);
 					if (cardin == cardout && window.arguments[0].cardIn.dirPrefId == myOutCard.dirPrefId) {
 						if (aClose) {

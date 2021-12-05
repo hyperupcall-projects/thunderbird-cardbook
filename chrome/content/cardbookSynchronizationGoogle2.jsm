@@ -1367,11 +1367,28 @@ var cardbookSynchronizationGoogle2 = {
 			}
 		}
 		
-		function buildElement(aElement, aLine, aLineValue) {
-			let type = aLine[1].filter(type => type.toLowerCase().includes("type=") && type.toLowerCase() != "type=pref");
-			if (type.length) {
-				aElement.type = type[0].replace(/type=/i, "");
+		function buildElement(aType, aElement, aLine, aLineValue) {
+			let types = [];
+			types = cardbookRepository.cardbookUtils.getOnlyTypesFromTypes(aLine[1]);
+			let labels = [];
+			if (aLine[3].length != 0 && aLine[2] != "") {
+				let found = false;
+				for (let j = 0; j < aLine[3].length; j++) {
+					let tmpArray = aLine[3][j].split(":");
+					if (tmpArray[0] == "X-ABLABEL") {
+						labels.push(tmpArray[1]);
+						found = true;
+						break;
+					}
+				}
+				if (!found) {
+					labels.push(cardbookRepository.cardbookTypes.whichLabelTypeShouldBeChecked(aType, aCard.dirPrefId, aLine[1]));
+				}
+			} else {
+				labels.push(cardbookRepository.cardbookTypes.whichLabelTypeShouldBeChecked(aType, aCard.dirPrefId, aLine[1]));
 			}
+			aElement.type = labels[0];
+
 			let pref = aLine[1].filter(type => type.toLowerCase() == "pref=1" || type.toLowerCase() == "pref" || type.toLowerCase() == "type=pref");
 			if (pref.length) {
 				aElement.metadata = {}
@@ -1386,7 +1403,7 @@ var cardbookSynchronizationGoogle2 = {
 			GoogleContact.emailAddresses = [];
 			for (let emailLine of aCard.email) {
 				let emailAddress = {};
-				emailAddress = buildElement(emailAddress, emailLine, emailLine[0][0]);
+				emailAddress = buildElement("email", emailAddress, emailLine, emailLine[0][0]);
 				GoogleContact.emailAddresses.push(emailAddress);
 			}
 		}
@@ -1394,7 +1411,7 @@ var cardbookSynchronizationGoogle2 = {
 			GoogleContact.phoneNumbers = [];
 			for (let telLine of aCard.tel) {
 				let phoneNumber = {};
-				phoneNumber = buildElement(phoneNumber, telLine, telLine[0][0]);
+				phoneNumber = buildElement("tel", phoneNumber, telLine, telLine[0][0]);
 				GoogleContact.phoneNumbers.push(phoneNumber);
 			}
 		}
@@ -1402,7 +1419,7 @@ var cardbookSynchronizationGoogle2 = {
 			GoogleContact.urls = [];
 			for (let urlLine of aCard.url) {
 				let url = {};
-				url = buildElement(url, urlLine, urlLine[0][0]);
+				url = buildElement("url", url, urlLine, urlLine[0][0]);
 				GoogleContact.urls.push(url);
 			}
 		}
@@ -1410,7 +1427,7 @@ var cardbookSynchronizationGoogle2 = {
 			GoogleContact.addresses = [];
 			for (let adrLine of aCard.adr) {
 				let address = {};
-				address = buildElement(address, adrLine);
+				address = buildElement("adr", address, adrLine);
 				address.poBox = adrLine[0][0];
 				address.extendedAddress = adrLine[0][1];
 				address.streetAddress = adrLine[0][2];
@@ -1430,7 +1447,7 @@ var cardbookSynchronizationGoogle2 = {
 			GoogleContact.imClients = [];
 			for (let imppLine of aCard.impp) {
 				let imClient = {};
-				imClient = buildElement(imClient, imppLine);
+				imClient = buildElement("impp", imClient, imppLine);
 				let imppArray = imppLine[0][0].split(":");
 				imClient.protocol = imppArray[0];
 				imClient.username = imppArray[1];
