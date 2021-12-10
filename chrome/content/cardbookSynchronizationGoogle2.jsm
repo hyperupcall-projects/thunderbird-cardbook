@@ -1382,10 +1382,10 @@ var cardbookSynchronizationGoogle2 = {
 					}
 				}
 				if (!found) {
-					labels.push(cardbookRepository.cardbookTypes.whichLabelTypeShouldBeChecked(aType, aCard.dirPrefId, aLine[1]));
+					labels.push(cardbookRepository.cardbookTypes.whichLabelTypeShouldBeChecked(aType, aCard.dirPrefId, types));
 				}
 			} else {
-				labels.push(cardbookRepository.cardbookTypes.whichLabelTypeShouldBeChecked(aType, aCard.dirPrefId, aLine[1]));
+				labels.push(cardbookRepository.cardbookTypes.whichLabelTypeShouldBeChecked(aType, aCard.dirPrefId, types));
 			}
 			aElement.type = labels[0];
 
