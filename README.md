@@ -23,6 +23,7 @@
 * Connect directly to chat programs 
 (Google, 
 [Jabber](https://www.jabber.org/), 
+[Jami](https://jami.net/), 
 [Skype](https://www.skype.com/), 
 [QQ](http://www.imqq.com/)) 
 to chat using [IMPP](https://en.wikipedia.org/wiki/Instant_Messaging_and_Presence_Protocol)
