@@ -897,7 +897,7 @@ if ("undefined" == typeof(wdw_addressbooksAdd)) {
 			var setupCardDAVAccounts = cardbookRepository.cardbookPreferences.getStringPref("extensions.cardbook.setupCardDAVAccounts");
 			if (setupCardDAVAccounts != "") {
 				var setupCardDAVAccountsArray = setupCardDAVAccounts.split(',');
-				for (account of setupCardDAVAccountsArray) {
+				for (let account of setupCardDAVAccountsArray) {
 					var accountValue = account.split('::');
 					var vCardVersion = accountValue[2] ? accountValue[2] : "";
 					wdw_addressbooksAdd.createBoxesForFinds("CARDDAV", "CARDDAV", accountValue[0], "", vCardVersion, accountValue[1], "");
